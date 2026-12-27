@@ -244,7 +244,7 @@ function parseHoldingOcr(raw){
  return out;
 }
 function renderOcrPreview(){
- const box=document.getElementById("ocrPreview");box.innerHTML="<p class=muted>请检查代码、名称、数量、成本价；识别不准的字段可直接修改。持仓金额将自动计算。</p>"+ocrRows.map((x,i)=>"<div class='ocr-row'><input aria-label='代码' value='"+esc(x.code)+"' onchange='ocrRows["+i+"].code=this.value'><input aria-label='名称' value='"+esc(x.name)+"' placeholder='名称' onchange='ocrRows["+i+"].name=this.value'><input aria-label='数量' type='number' value='"+(x.qty||"")+"' placeholder='数量' onchange='ocrRows["+i+"].qty=Number(this.value)'><input aria-label='成本价' type='number' step='.0001' value='"+(x.cost||"")+"' placeholder='成本价' onchange='ocrRows["+i+"].cost=Number(this.value)'></div>").join("");
+ const box=document.getElementById("ocrPreview");box.innerHTML="<p class=muted>请检查证券代码、名称、数量、成本价。名称反查成功的代码已自动补齐；未匹配或有歧义的项目请手动核实。持仓金额将按数量×成本价计算。</p>"+ocrRows.map((x,i)=>"<div class='ocr-row'><input aria-label='代码' value='"+esc(x.code)+"' placeholder='证券代码' onchange='ocrRows["+i+"].code=this.value'><input aria-label='名称' value='"+esc(x.name)+"' placeholder='证券/ETF名称' onchange='ocrRows["+i+"].name=this.value'><input aria-label='数量' type='number' value='"+(x.qty||"")+"' placeholder='数量' onchange='ocrRows["+i+"].qty=Number(this.value)'><input aria-label='成本价' type='number' step='.0001' value='"+(x.cost||"")+"' placeholder='成本价' onchange='ocrRows["+i+"].cost=Number(this.value)'><div class=muted>"+esc(x.matchStatus||"代码/名称已识别，请核对")+"</div></div>").join("");
 }
 function clearOcrPreview(){ocrRows=[];document.getElementById("ocrPreview").innerHTML="";document.getElementById("ocrStatus").textContent="识别结果已清空"}
 async function applyOcrHoldings(){
