@@ -66,7 +66,7 @@ const EM_API="https://panda-eastmoney-gateway.onrender.com";
 let emBusy=false,emLastOk=0,emKlineAt=0;
 function money(v){return Number.isFinite(v)?v.toFixed(3):"—"}
 function chinaClock(){const p=new Intl.DateTimeFormat("en-US",{timeZone:"Asia/Shanghai",weekday:"short",hour:"2-digit",minute:"2-digit",hourCycle:"h23"}).formatToParts(new Date());return Object.fromEntries(p.map(x=>[x.type,x.value]))}
-function isChinaTradingTime(){const p=chinaClock(),day=["Mon","Tue","Wed","Thu","Fri"].includes(p.weekday),m=Number(p.hour)*60+Number(p.minute);return day&&((m>=555&&m<=690)||(m>=780&&m<=900))}
+function isChinaTradingTime(){const p=chinaClock(),day=["Mon","Tue","Wed","Thu","Fri"].includes(p.weekday),m=Number(p.hour)*60+Number(p.minute),dateParts=new Intl.DateTimeFormat("en-CA",{timeZone:"Asia/Shanghai",year:"numeric",month:"2-digit",day:"2-digit"}).formatToParts(new Date()),d=Object.fromEntries(dateParts.map(x=>[x.type,x.value])),ymd=d.year+"-"+d.month+"-"+d.day,holidays=["2027-01-01","2027-02-05","2027-02-06","2027-02-07","2027-02-08","2027-02-09","2027-02-10","2027-02-11","2027-02-12","2027-02-13","2027-04-03","2027-04-04","2027-04-05","2027-05-01","2027-05-02","2027-05-03","2027-05-04","2027-05-05","2027-06-09","2027-09-15","2027-10-01","2027-10-02","2027-10-03","2027-10-04","2027-10-05","2027-10-06","2027-10-07"];return day&&!holidays.includes(ymd)&&((m>=555&&m<=690)||(m>=780&&m<=900))}
 async function pollEastmoney(manual=false){
  if(emBusy||(!manual&&(!isChinaTradingTime()||document.hidden)))return;
  emBusy=true;const status=document.getElementById("emStatus");if(manual){status.textContent="手动刷新中…";status.className="pill warn"}
