@@ -64,7 +64,7 @@ button.secondary{background:linear-gradient(180deg,#fff,#f1f4f8);color:#344054}
 <div class="dialog-section"><b>手动录入 / 修改</b><div class="row"><div><label>所属账户</label><select id="hAccount"><option>张波</option><option>杜玲玲</option><option>张佳伦</option><option>张佳铭</option></select></div><div><label>股票代码</label><input id="hCode" placeholder="例如 600000" inputmode="numeric"></div><div><label>股票名称（自动查询）</label><input id="hName" placeholder="输入代码后自动填充"></div></div><div class="row"><div><label>买入价 / 成本价</label><input id="hCost" type="number" step=".0001" placeholder="10.00"></div><div><label>股票数量</label><input id="hQty" type="number" step="1" placeholder="100"></div><div><label>持仓金额（自动计算）</label><div class="amount-preview" id="hAmountPreview">¥0.00</div></div></div><div class="row"><button class="primary" id="holdSaveBtn" onclick="addHolding()">保存持仓</button><button class="secondary" id="holdCancelBtn" onclick="cancelHoldEdit()" style="display:none">取消编辑</button></div><p id="holdEditHint" class="muted">新增或编辑时，持仓金额=买入价×数量。</p></div>
 <div class="dialog-section"><b>图片识别导入持仓</b><p class="muted">选择券商持仓截图，OCR识别代码、名称和数字。不同券商截图列顺序不同，识别结果需核对后再更新。</p><label>导入到哪个账户</label><select id="ocrAccount"><option>张波</option><option>杜玲玲</option><option>张佳伦</option><option>张佳铭</option></select><input id="holdingImage" type="file" accept="image/*"><button class="secondary" onclick="recognizeHoldingImage()">识别图片</button><span id="ocrStatus" class="muted">尚未识别</span><div id="ocrPreview"></div><div class="row"><button class="primary" onclick="applyOcrHoldings()">核对无误，更新该账户持仓</button><button class="secondary" onclick="clearOcrPreview()">清空识别结果</button></div><p class="muted">确认更新时仅替换所选账户的持仓，不影响其他三个账户；若识别错误，请先在下方预览表修改。</p></div>
 </div></dialog></div></section>
-<section id="pick" class="panel"><div class="card"><div class="row"><b>每日ETF精选 · 10只观察池</b><button class="secondary" onclick="loadEtfRecommendations(true)">↻ 更新推荐</button></div><p class="muted">基准快照：2026-12-25收盘。综合趋势、5/20/60日动量、流动性、波动率评分。每日北京时间14:50刷新；无有效数据不强行推荐。</p><div id="etfAsOf" class="muted">正在读取2026-12-25历史行情…</div><div id="etfRecommendations" class="muted">正在计算ETF候选…</div></div><div class="card"><b>个股推荐 · MA10 双确认</b><p class="muted">588110确认牛熊 → 选择对应股票池 → 个股连续两日站上MA10 → 按绝对偏离度升序 → Top4。ETF与个股分开排名。</p><div id="recommendations" class="muted">尚无可验证股票池。请导入真实数据文件。</div></div><div class="card"><b>导入行情与股票池</b><p class="muted">导入真实 JSON。文件不会自动补造股票或历史K线。</p><input type="file" id="jsonFile" accept=".json,application/json"><button class="primary" onclick="importJSON()">导入并校验</button> <button class="secondary" onclick="downloadTemplate()">下载数据模板</button></div><div class="card"><b>单股 MA10 校验器</b><label>最近10个收盘价（从早到晚，逗号分隔）</label><textarea id="closes" rows="2" placeholder="10.1,10.2,10.0,……"></textarea><label>当前参考价</label><input id="refPrice" type="number" step=".0001"><button class="secondary" onclick="calcOne()">计算 MA10</button><p id="oneResult" class="muted"></p></div></section>
+<section id="pick" class="panel"><div class="card"><div class="row"><b>每日ETF精选 · 10只观察池</b><button class="secondary" onclick="loadEtfRecommendations(true)">↻ 更新推荐</button></div><p class="muted">基准快照：2026-12-25收盘。综合趋势、5/20/60日动量、流动性、波动率评分。每日北京时间14:50刷新；无有效数据不强行推荐。</p><div id="etfAsOf" class="muted">正在读取2026-12-25历史行情…</div><div id="etfRecommendations" class="muted">正在计算ETF候选…</div></div><div class="card"><b>个股推荐 · MA10 双确认</b><p class="muted">专业多因子选股：盈利质量、估值、成长、20/60/120日动量、均线趋势、量价配合、成交量比、换手率、KDJ与波动风险综合评分。588110决定市场股票池；MA10双日确认作为交易时机过滤，不再单独决定排名。财务数据缺失会明确标注，不会伪造。</p><button class="secondary" onclick="runProfessionalScreener()">↻ 重新计算个股多因子排名</button><div id="recommendations" class="muted">尚无可验证股票池。请导入真实数据文件。</div></div><div class="card"><b>导入行情与股票池</b><p class="muted">导入真实 JSON。文件不会自动补造股票或历史K线。</p><input type="file" id="jsonFile" accept=".json,application/json"><button class="primary" onclick="importJSON()">导入并校验</button> <button class="secondary" onclick="downloadTemplate()">下载数据模板</button></div><div class="card"><b>单股 MA10 校验器</b><label>最近10个收盘价（从早到晚，逗号分隔）</label><textarea id="closes" rows="2" placeholder="10.1,10.2,10.0,……"></textarea><label>当前参考价</label><input id="refPrice" type="number" step=".0001"><button class="secondary" onclick="calcOne()">计算 MA10</button><p id="oneResult" class="muted"></p></div></section>
 <section id="sim" class="panel"><div class="card"><b>模拟盘 · 非实盘</b><p class="muted">独立模拟账户；不连接券商，不构成真实交易。</p><div class="grid"><div><span class="muted">可用资金</span><div class="metric" id="cash">100,000</div></div><div><span class="muted">模拟持仓数</span><div class="metric" id="simCount">0</div></div></div><label>股票代码</label><input id="sCode"><div class="row"><div><label>方向</label><select id="sSide"><option value="buy">买入</option><option value="sell">卖出</option></select></div><div><label>数量（100股整数倍）</label><input id="sQty" type="number" step="100"></div></div><div class="row"><div><label>成交价</label><input id="sPrice" type="number" step=".01"></div><div><label>当日涨跌幅%</label><input id="sChange" type="number" step=".01"></div></div><label><input id="sHalt" type="checkbox" style="width:auto"> 停牌</label><button class="primary" onclick="simTrade()">记录模拟交易</button><p class="muted">佣金万2.5、卖出印花税千1、滑点0.1%；T+1；涨跌停/停牌校验，缺少涨跌幅数据时拦截交易。</p><div id="simLog"></div></div></section>
 <section id="rules" class="panel"><div class="card"><b>策略参数基线 · configVersion r864（只读）</b><table><tr><td>最短持有期</td><td>5个交易日</td></tr><tr><td>换仓评分差</td><td>大于1分</td></tr><tr><td>移动止损 / 预警</td><td>10% / 8%（自适应关闭）</td></tr><tr><td>最多持仓 / 单只上限</td><td>4只 / 15%</td></tr><tr><td>行业上限 / 同行业数量</td><td>30% / 2只</td></tr><tr><td>风险预算</td><td>0.6%</td></tr><tr><td>牛 / 震荡 / 熊 / 极端风险</td><td>60% / 40% / 25% / 15%</td></tr><tr><td>准入阈值</td><td>牛市6 / 熊市3</td></tr></table><p class="muted">退出优先级：止损（无视最短持有期）→牛熊切换→排名跌出→偏离过大→减仓。参数锁定；基线不一致时禁止信号。</p><div id="audit" class="muted">尚未运行自检</div></div><div class="card"><b>版本与数据边界</b><p class="muted">本项目是依据当前可获得的《STRATEGY_MANUAL.md》建立的独立重建版，不冒充原版 r884 源码。原版完整 3,742 行源码、原始 D 数据、股票池及历史 K 线未取得，因此不伪造实时行情或 Top4。</p></div></section></main><footer class="bottom">熊猫策略 · 手册规则重建版 · 仅供策略研究，不是投资建议</footer>
 <script>
@@ -85,7 +85,82 @@ function paintMarketState(value){
  el.classList.add("state-"+kind);if(card)card.classList.add("market-"+kind);
 }
 
-function render(){if(!DATA)return;let m=ma(DATA.vane.closes),p=Number(DATA.vane.price||DATA.vane.closes.at(-1)),dv=dev(p,m),above=p>m,confirmed=DATA.vane.consecutiveAbove>=2&&above,below=DATA.vane.consecutiveBelow>=2&&!above;let state=confirmed?"牛市":below?"熊市":"待确认";document.getElementById("vane").textContent=p.toFixed(4);document.getElementById("vaneDate").textContent=DATA.asOf+" · MA10 "+m.toFixed(4);paintMarketState(state);document.getElementById("cap").textContent=confirmed?"60%":below?"25%":"—";document.getElementById("marketNote").textContent="588110 MA10偏离 "+dv.toFixed(2)+"%；"+(dv>3?"偏离超过3%，禁止状态切换并警示。":"偏离保护未触发。");let pool=confirmed?"bull":below?"bear":null;let rows=pool?DATA.stocks.filter(s=>s.pool===pool&&s.type!=="etf"&&validBars(s.closes)&&s.consecutiveAbove>=2).map(s=>{let avg=ma(s.closes),price=Number(s.price||s.closes.at(-1));return {...s,ma10:avg,deviation:dev(price,avg),ma10DevScore:Math.max(0,Math.round((10-dev(price,avg))*10)/10)}}).sort((a,b)=>a.deviation-b.deviation).slice(0,4):[];if(dv>3)rows=[];document.getElementById("pickCount").textContent=rows.length;document.getElementById("recommendations").innerHTML=rows.length?"<table><tr><th>代码/名称</th><th>MA10</th><th>偏离</th><th>评分</th></tr>"+rows.map(s=>"<tr><td>"+esc(s.code)+" "+esc(s.name)+"</td><td>"+s.ma10.toFixed(4)+"</td><td>"+s.deviation.toFixed(2)+"%</td><td>"+s.ma10DevScore.toFixed(1)+"</td></tr>").join("")+"</table>":"当前条件不满足，不生成推荐";document.getElementById("plan").textContent=rows.length?"已按双日确认、偏离度升序计算候选；仍需人工复核数据来源与风险。":"没有符合全部条件的候选；不生成买入信号。"}
+function render(){
+ if(!DATA)return;
+ let m=ma(DATA.vane.closes),p=Number(DATA.vane.price||DATA.vane.closes.at(-1)),dv=dev(p,m),above=p>m,confirmed=DATA.vane.consecutiveAbove>=2&&above,below=DATA.vane.consecutiveBelow>=2&&!above;
+ let state=confirmed?"牛市":below?"熊市":"待确认";
+ document.getElementById("vane").textContent=p.toFixed(4);document.getElementById("vaneDate").textContent=DATA.asOf+" · MA10 "+m.toFixed(4);paintMarketState(state);document.getElementById("cap").textContent=confirmed?"60%":below?"25%":"—";
+ document.getElementById("marketNote").textContent="588110 MA10偏离 "+dv.toFixed(2)+"%；"+(dv>3?"偏离超过3%，禁止状态切换并警示。":"偏离保护未触发。");
+ const pool=confirmed?"bull":below?"bear":null;
+ document.getElementById("pickCount").textContent="计算中…";
+ document.getElementById("recommendations").textContent=pool?"正在读取股票池历史K线、成交量、换手率及估值数据…":"市场状态未双日确认，暂不生成个股推荐。";
+ if(dv>3){document.getElementById("pickCount").textContent="0";document.getElementById("recommendations").textContent="588110偏离超过3%，按策略保护暂停推荐。";return}
+ if(pool)runProfessionalScreener();
+ document.getElementById("plan").textContent="多因子排名用于发现候选；MA10双日确认、市场仓位上限及风险约束仍需独立通过，排名不等于买入信号。";
+}
+const FACTOR_WEIGHTS={quality:15,value:10,growth:10,momentum:20,trend:15,volume:10,turnover:10,kdj:5,risk:5};
+function clampScore(x){return Math.max(0,Math.min(100,x))}
+function bandScore(v,steps){if(!Number.isFinite(v))return null;for(const [max,score] of steps)if(v<=max)return score;return steps.at(-1)[1]}
+function calcKDJ(bars){
+ if(bars.length<9)return null;let K=50,D=50,J=50;
+ for(let i=8;i<bars.length;i++){const w=bars.slice(i-8,i+1),hh=Math.max(...w.map(x=>x.high)),ll=Math.min(...w.map(x=>x.low)),c=bars[i].close,rsv=hh===ll?50:(c-ll)/(hh-ll)*100;K=2/3*K+1/3*rsv;D=2/3*D+1/3*K;J=3*K-2*D}
+ return {K,D,J};
+}
+function scoreStockFactors(stock,bars,quote){
+ if(!bars||bars.length<60)return null;
+ const closes=bars.map(x=>x.close),last=closes.at(-1),prev=closes.at(-2),avg=n=>closes.slice(-n).reduce((s,x)=>s+x,0)/n;
+ const ma10=avg(10),ma20=avg(20),ma60=avg(60),r20=(last/closes.at(-21)-1)*100,r60=(last/closes.at(-61)-1)*100,r120=closes.length>=121?(last/closes.at(-121)-1)*100:null;
+ const vols=bars.map(x=>x.volume),priorVols=vols.slice(-21,-1),vAvg=priorVols.reduce((s,x)=>s+x,0)/Math.max(1,priorVols.length),volumeRatio=vAvg>0?vols.at(-1)/vAvg:null;
+ const amounts=bars.map(x=>x.amount).filter(x=>x>0),amount20=amounts.slice(-20).reduce((s,x)=>s+x,0)/Math.max(1,amounts.slice(-20).length);
+ const turns=bars.map(x=>x.turnover).filter(x=>Number.isFinite(x)&&x>0),turnover=Number(quote?.turnover)>0?Number(quote.turnover):(turns.length?turns.at(-1):null);
+ const ret=closes.slice(-21).slice(1).map((v,i)=>v/closes.slice(-21)[i]-1),volatility=ret.length>1?Math.sqrt(ret.reduce((s,x)=>s+x*x,0)/ret.length)*Math.sqrt(250)*100:null;
+ const kdj=calcKDJ(bars),metrics={},q=quote||{};
+ const roe=Number(stock.roe),profitGrowth=Number(stock.profitGrowth??stock.netProfitGrowth),revenueGrowth=Number(stock.revenueGrowth),debt=Number(stock.debtRatio),cashflow=Number(stock.operatingCashflow);
+ const qualityInputs=[];
+ if(Number.isFinite(roe)&&stock.roe!==undefined)qualityInputs.push(clampScore((roe+5)*5));
+ if(Number.isFinite(profitGrowth)&&(stock.profitGrowth!==undefined||stock.netProfitGrowth!==undefined))qualityInputs.push(clampScore(50+profitGrowth*1.5));
+ if(Number.isFinite(debt)&&stock.debtRatio!==undefined)qualityInputs.push(clampScore(100-debt*.9));
+ if(Number.isFinite(cashflow)&&stock.operatingCashflow!==undefined)qualityInputs.push(cashflow>0?85:20);
+ if(qualityInputs.length>=2)metrics.quality=qualityInputs.reduce((a,b)=>a+b,0)/qualityInputs.length;
+ const pe=Number(q.pe??stock.pe),pb=Number(q.pb??stock.pb),valueInputs=[];
+ if(Number.isFinite(pe)&&pe>0)valueInputs.push(bandScore(pe,[[15,100],[25,85],[40,65],[60,40],[100,20],[Infinity,5]]));
+ if(Number.isFinite(pb)&&pb>0)valueInputs.push(bandScore(pb,[[1.5,100],[3,80],[5,60],[8,35],[12,15],[Infinity,5]]));
+ if(valueInputs.length)metrics.value=valueInputs.reduce((a,b)=>a+b,0)/valueInputs.length;
+ const growthInputs=[];
+ if(Number.isFinite(revenueGrowth)&&stock.revenueGrowth!==undefined)growthInputs.push(clampScore(50+revenueGrowth*1.5));
+ if(Number.isFinite(profitGrowth)&&(stock.profitGrowth!==undefined||stock.netProfitGrowth!==undefined))growthInputs.push(clampScore(50+profitGrowth*1.5));
+ if(growthInputs.length)metrics.growth=growthInputs.reduce((a,b)=>a+b,0)/growthInputs.length;
+ metrics.momentum=clampScore(50+r20*1.3+r60*.65+(r120===null?0:r120*.35));
+ metrics.trend=(last>ma10?25:0)+(ma10>ma20?25:0)+(ma20>ma60?25:0)+(last>ma20?25:0);
+ if(volumeRatio!==null){const volumeScore=bandScore(volumeRatio,[[.5,20],[.8,45],[1.2,70],[2.5,100],[4,65],[Infinity,30]]);metrics.volume=clampScore(volumeScore+(last>prev&&volumeRatio>1.2?10:0)-(last<prev&&volumeRatio>1.8?20:0))}
+ if(turnover!==null)metrics.turnover=bandScore(turnover,[[.2,20],[.5,40],[1,65],[3,90],[8,100],[15,65],[Infinity,20]]);
+ if(kdj)metrics.kdj=clampScore((kdj.K>kdj.D?65:35)+(kdj.J>=20&&kdj.J<=90?25:kdj.J>100?-20:kdj.J<0?-15:5));
+ if(volatility!==null)metrics.risk=bandScore(volatility,[[15,100],[25,85],[35,65],[50,40],[70,20],[Infinity,5]]);
+ const present=Object.keys(metrics),weight=present.reduce((s,k)=>s+FACTOR_WEIGHTS[k],0),score=weight?present.reduce((s,k)=>s+metrics[k]*FACTOR_WEIGHTS[k],0)/weight:0;
+ const consecutive=Number(stock.consecutiveAbove)||0;
+ return {...stock,last,ma10,ma20,ma60,r20,r60,r120,volumeRatio,amount20,turnover,volatility,kdj,metrics,score:Math.round(score*10)/10,coverage:weight,tradeConfirmed:consecutive>=2&&last>ma10,pe:Number.isFinite(pe)&&pe>0?pe:null,pb:Number.isFinite(pb)&&pb>0?pb:null,asOf:bars.at(-1).date};
+}
+async function runProfessionalScreener(){
+ const box=document.getElementById("recommendations");if(!DATA?.stocks?.length){box.textContent="尚未导入真实股票池，不能凭空生成个股推荐。";return}
+ const market=document.getElementById("marketState")?.textContent||"",pool=/牛市/.test(market)?"bull":/熊市/.test(market)?"bear":null;
+ if(!pool){box.textContent="588110牛熊状态尚未完成双日确认，暂不生成正式候选。";return}
+ const universe=DATA.stocks.filter(s=>s.type!=="etf"&&s.pool===pool&&/^\d{6}$/.test(String(s.code)));
+ if(!universe.length){box.textContent="当前"+pool+"股票池没有可用股票代码。";return}
+ box.textContent="正在从东方财富读取"+universe.length+"只股票的日K、成交量及实时报价…";
+ try{
+  const codes=universe.map(s=>s.code),[kr,qr]=await Promise.all([fetch(EM_API+"/api/klines?codes="+codes.join(",")+"&end=20500101&fqt=0",{cache:"no-store"}),fetch(EM_API+"/api/quotes?codes="+codes.join(",") ,{cache:"no-store"})]);
+  if(!kr.ok||!qr.ok)throw Error("东方财富历史K线或报价接口暂不可用");
+  const [kj,qj]=await Promise.all([kr.json(),qr.json()]);if(!kj.ok||!Array.isArray(kj.data))throw Error(kj.error||"历史K线数据异常");
+  const quotes={};(qj.data||[]).forEach(x=>quotes[x.code]=x);
+  const barsByCode={};kj.data.forEach(x=>{if(x.error||!Array.isArray(x.klines))return;barsByCode[x.code]=x.klines.map(line=>{const a=line.split(",");return {date:a[0],open:+a[1],close:+a[2],high:+a[3],low:+a[4],volume:+a[5],amount:+a[6],turnover:+a[10]}}).filter(x=>x.close>0&&x.high>0&&x.low>0)});
+  let rows=universe.map(s=>scoreStockFactors(s,barsByCode[s.code],quotes[s.code])).filter(Boolean);
+  rows=rows.filter(x=>x.coverage>=60&&x.score>0).sort((a,b)=>b.score-a.score);
+  const top=rows.slice(0,4),missing=universe.length-Object.keys(barsByCode).length,coverage=top.length?Math.round(top.reduce((s,x)=>s+x.coverage,0)/top.length):0;
+  document.getElementById("pickCount").textContent=top.length;
+  const pct=x=>x===null||x===undefined?"—":Number(x).toFixed(1)+"%";
+  box.innerHTML="<p><b>市场股票池："+(pool==="bull"?"牛市池":"熊市池")+" · 计算日期："+(rows[0]?.asOf||DATA.asOf)+" · 有效历史K线："+Object.keys(barsByCode).length+"/"+universe.length+"</b></p><p class=muted>综合评分按可用因子权重归一化；当前Top4平均因子覆盖率："+coverage+"%。财务数据如未导入会明确缺失，不会用虚构数据补齐。以下为研究候选，不能直接视为买入信号。</p><div style='overflow-x:auto'><table><tr><th>排名/股票</th><th>综合分</th><th>20/60日动量</th><th>量比</th><th>换手率</th><th>KDJ(K/D/J)</th><th>PE/PB</th><th>MA趋势</th><th>交易确认</th></tr>"+top.map((x,i)=>"<tr><td>"+(i+1)+" · "+esc(x.code)+"<br>"+esc(x.name)+"</td><td><b>"+x.score+"</b><br><span class=muted>覆盖"+x.coverage+"%</span></td><td>"+pct(x.r20)+" / "+pct(x.r60)+"</td><td>"+(x.volumeRatio===null?"—":x.volumeRatio.toFixed(2)+"倍")+"</td><td>"+(x.turnover===null?"—":x.turnover.toFixed(2)+"%")+"</td><td>"+(x.kdj?x.kdj.K.toFixed(0)+"/"+x.kdj.D.toFixed(0)+"/"+x.kdj.J.toFixed(0):"—")+"</td><td>"+(x.pe??"—")+" / "+(x.pb??"—")+"</td><td>"+(x.last>x.ma10&&x.ma10>x.ma20&&x.ma20>x.ma60?"多头排列":x.last>x.ma20?"趋势偏强":x.last<x.ma20?"趋势偏弱":"震荡")+"</td><td class='"+(x.tradeConfirmed?"up":"warn")+"'>"+(x.tradeConfirmed?"MA10双日确认":"未确认·观察")+"</td></tr>").join("")+"</table></div><p class=muted>因子权重：质量15、估值10、成长10、动量20、趋势15、量价10、换手/流动性10、KDJ5、风险5。量比=最新日成交量/前20日均量；KDJ采用9,3,3；波动风险采用近20日收益率年化估算。</p>"+(missing?"<p class=warn>"+missing+"只股票未取得有效K线，已排除。</p>":"")+(top.some(x=>x.coverage<100)?"<p class=warn>注意：部分财务因子未取得，当前排名属于可用数据条件下的暂定评分；补齐ROE、营收/利润增长、负债率、经营现金流后，才适合进行完整多因子回测。</p>":"");
+ }catch(e){document.getElementById("pickCount").textContent="—";box.innerHTML="<p class=warn>多因子计算失败："+esc(e.message)+"。没有使用旧排名冒充新结果。</p>"}
+}
 function esc(x){return String(x??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
 let editingHoldingIndex=-1;
 
