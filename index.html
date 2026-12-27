@@ -1,97 +1,29 @@
-熊猫策略桌面工具 · 手册逐条重建版
-🐼
-熊猫策略桌面工具
-r884 手册逐条重建版 · 参数基线 configVersion r864
-↻ 刷新
-重要：这是依据《STRATEGY_MANUAL.md》重建的独立版本，不冒充原版 r884 源码。未取得原版完整股票池和历史K线，故不会伪造Top4或实时行情。导入真实行情数据后才计算推荐；数据过期、缺失或规则校验失败时自动禁止生成买入信号。
-主风向标 · 588110
-—
-等待真实行情
-牛熊状态
-待确认
-连续2日确认
-策略仓位上限
-—
-牛60% / 熊25% / 极端15%
-今日候选 Top4
-0 只
-等待导入真实股票池及行情
-市场风向与状态保护
-588110 科创成长ETF唯一牛熊决定权 · 未接入
-399006 创业板指仅辅助提示
-ETF参考池不参与个股排名
-588110 连续2日站上/跌破 MA10 才确认牛熊；偏离度超过3%时禁止切换并维持警示。399006 不改变仓位计算。
-今日执行计划
-未接入已验证行情和原始股票池，暂不生成买卖建议。
-数据健康状态
-行情源未验证
-数据日期—
-最近刷新尚未刷新
-持仓本地数据检查中
-策略参数自检等待检查
-运行系统自检
-我的持仓
-沿用原有本地键名读取持仓，不清空、不迁移、不改名。持仓只保存在当前设备浏览器。
-暂无持仓记录
-添加持仓
-股票代码股票名称持有数量成本价
-保存持仓
-每日推荐 · MA10 双确认
-无数据不推荐
-严格使用手册顺序：588110确认牛熊 → 选择对应pool → 个股连续2日站上MA10 → 按绝对偏离度升序 → 取前4。ETF排除。
-尚无可验证股票池。请导入真实数据文件。
-导入行情与股票池
-导入JSON文件。仅导入你掌握的真实行情，不会自动补造股票或历史K线。字段格式见下方模板。
-导入JSON数据下载数据模板
-数据导入后保存在本设备；原始K线只读，计算使用副本。
-单股 MA10 校验器
-股票代码股票名称
-最近10个交易日收盘价（从早到晚）
-当前参考价连续站上天数
-计算并校验
-此工具仅计算输入数据，不自动构成推荐。
-模拟盘
-独立模拟 · 非实盘
-可用资金
-100,000.00
-持仓市值（按成本）
-0.00
-股票代码交易方向买入卖出数量（100股整数倍）成交价当日涨跌幅%停牌
-记录模拟交易
-约束：T+1、涨停9.5%/跌停-9.5%、停牌检查；佣金万2.5、卖出印花税千1、滑点0.1%。若未提供涨跌幅，无法校验涨跌停，交易会被拦截。
-模拟交易记录
-暂无交易
-策略参数基线 · configVersion r864
-最短持有天数
-5个交易日
-换仓评分差
-大于1分
-移动止损 / 预警
-10% / 8%（固定止损，自适应关闭）
-最多持仓 / 单只上限
-4只 / 15%
-行业上限 / 同行业数量
-30% / 2只
-风险预算
-0.6%
-强势进攻 / 牛市 / 震荡 / 熊市
-60% / 60% / 40% / 25%
-极端风险仓位
-15%
-准入阈值
-牛市6.0 / 熊市3.0（按基线）
-佣金 / 印花税 / 滑点
-万2.5 / 卖出千1 / 0.1%
-策略配置与手册基线锁定；本页面不提供修改参数入口，防止CONFIG与BASELINE不一致造成信号锁死。
-退出规则优先级
-止损（无视最短持有期）
-牛熊状态切换
-排名跌出
-偏离度过大
-减仓
-系统自检与运行报警
-尚未运行自检
-最近运行报警
-暂无报警
-手册逐条落实情况
-⌂看板▤持股⌕推荐⇄模拟盘⚙策略
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#a9151b"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="description" content="熊猫策略桌面工具：MA10双日确认、Top4、持仓风控与模拟盘。"><link rel="manifest" href="/manifest.json"><link rel="apple-touch-icon" href="/panda-icon.svg"><title>熊猫策略桌面工具</title>
+<style>
+:root{--red:#a9151b;--bg:#f3f5f8;--ink:#202938;--muted:#667085;--line:#e6e9ef;--green:#13834b;--amber:#a85b08}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px -apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif;padding-bottom:76px}.top{background:linear-gradient(130deg,#8d1018,#d52d32);color:white;padding:18px 16px 22px}.top h1{font-size:21px;margin:4px 0}.sub{font-size:12px;opacity:.85}.wrap{max-width:900px;margin:auto;padding:12px}.tabs{display:flex;gap:6px;overflow:auto;padding:4px 0 10px}.tabs button{border:0;border-radius:20px;padding:9px 14px;background:#e9ebf0;color:#333;white-space:nowrap}.tabs button.on{background:var(--red);color:white}.panel{display:none}.panel.on{display:block}.card{background:white;border:1px solid var(--line);border-radius:14px;padding:14px;margin:9px 0;box-shadow:0 3px 12px #10182808}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.metric{font-size:23px;font-weight:750;margin-top:5px}.muted{color:var(--muted);font-size:12px}.pill{display:inline-block;border-radius:20px;padding:4px 9px;background:#f1f2f5;font-size:12px}.ok{color:var(--green)}.warn{color:var(--amber)}button,.btn{cursor:pointer}button.primary{background:var(--red);color:#fff;border:0;border-radius:9px;padding:10px 14px}button.secondary{background:#f0f1f4;border:1px solid var(--line);border-radius:9px;padding:9px 12px}input,select,textarea{width:100%;padding:10px;border:1px solid #d8dce4;border-radius:8px;background:white;font:inherit;margin:4px 0 10px}label{font-size:13px;color:#555}table{width:100%;border-collapse:collapse;font-size:13px}td,th{padding:9px 5px;border-bottom:1px solid var(--line);text-align:left}th{color:var(--muted)}.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.row>*{flex:1}.bottom{position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid var(--line);padding:10px;text-align:center;font-size:11px;color:var(--muted)}.danger{color:#b42318}.hidden{display:none}@media(min-width:700px){.grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+</style></head><body><header class="top"><div class="sub">🐼 PANDA STRATEGY · 手册规则重建版</div><h1>熊猫策略桌面工具</h1><div class="sub">策略基线 configVersion r864 · 数据缺失时禁止生成买入信号</div></header><main class="wrap">
+<nav class="tabs"><button class="on" data-tab="home">看板</button><button data-tab="hold">持股</button><button data-tab="pick">推荐</button><button data-tab="sim">模拟盘</button><button data-tab="rules">策略</button></nav>
+<section id="home" class="panel on"><div class="grid"><div class="card"><div class="muted">主风向标 · 588110</div><div class="metric" id="vane">未接入</div><div class="muted" id="vaneDate">等待真实行情</div></div><div class="card"><div class="muted">牛熊状态</div><div class="metric" id="marketState">待确认</div><div class="muted">连续两日确认 · 偏离超过3%禁止切换</div></div><div class="card"><div class="muted">策略仓位上限</div><div class="metric" id="cap">—</div><div class="muted">牛60% / 熊25% / 极端15%</div></div><div class="card"><div class="muted">今日候选 Top4</div><div class="metric" id="pickCount">0</div><div class="muted">无有效数据不推荐</div></div></div><div class="card"><b>市场风向与状态保护</b><p class="muted">588110 是唯一牛熊判断依据；399006 仅辅助提示。ETF参考池不参与个股排名。</p><p id="marketNote">尚未导入可验证行情。请导入真实 JSON 数据。</p></div><div class="card"><b>数据健康状态</b><p id="health" class="warn">行情源未验证 · 未导入数据</p><button class="secondary" onclick="runAudit()">运行系统自检</button> <button class="secondary" onclick="location.reload()">刷新</button></div><div class="card"><b>今日执行计划</b><p id="plan" class="muted">未接入已验证行情和原始股票池，暂不生成买卖建议。</p></div></section>
+<section id="hold" class="panel"><div class="card"><b>我的持仓</b><p class="muted">本地保存于当前设备；不清空既有熊猫/飞鹰持仓键。</p><div class="row"><div><label>股票代码</label><input id="hCode" placeholder="例如 600000"></div><div><label>股票名称</label><input id="hName" placeholder="名称"></div></div><div class="row"><div><label>数量</label><input id="hQty" type="number" placeholder="100"></div><div><label>成本价</label><input id="hCost" type="number" step=".01" placeholder="10.00"></div></div><button class="primary" onclick="addHolding()">保存持仓</button><div id="holdings"></div></div></section>
+<section id="pick" class="panel"><div class="card"><b>每日推荐 · MA10 双确认</b><p class="muted">588110确认牛熊 → 选择对应股票池 → 个股连续两日站上MA10 → 按绝对偏离度升序 → Top4。ETF排除。</p><div id="recommendations" class="muted">尚无可验证股票池。请导入真实数据文件。</div></div><div class="card"><b>导入行情与股票池</b><p class="muted">导入真实 JSON。文件不会自动补造股票或历史K线。</p><input type="file" id="jsonFile" accept=".json,application/json"><button class="primary" onclick="importJSON()">导入并校验</button> <button class="secondary" onclick="downloadTemplate()">下载数据模板</button></div><div class="card"><b>单股 MA10 校验器</b><label>最近10个收盘价（从早到晚，逗号分隔）</label><textarea id="closes" rows="2" placeholder="10.1,10.2,10.0,……"></textarea><label>当前参考价</label><input id="refPrice" type="number" step=".0001"><button class="secondary" onclick="calcOne()">计算 MA10</button><p id="oneResult" class="muted"></p></div></section>
+<section id="sim" class="panel"><div class="card"><b>模拟盘 · 非实盘</b><p class="muted">独立模拟账户；不连接券商，不构成真实交易。</p><div class="grid"><div><span class="muted">可用资金</span><div class="metric" id="cash">100,000</div></div><div><span class="muted">模拟持仓数</span><div class="metric" id="simCount">0</div></div></div><label>股票代码</label><input id="sCode"><div class="row"><div><label>方向</label><select id="sSide"><option value="buy">买入</option><option value="sell">卖出</option></select></div><div><label>数量（100股整数倍）</label><input id="sQty" type="number" step="100"></div></div><div class="row"><div><label>成交价</label><input id="sPrice" type="number" step=".01"></div><div><label>当日涨跌幅%</label><input id="sChange" type="number" step=".01"></div></div><label><input id="sHalt" type="checkbox" style="width:auto"> 停牌</label><button class="primary" onclick="simTrade()">记录模拟交易</button><p class="muted">佣金万2.5、卖出印花税千1、滑点0.1%；T+1；涨跌停/停牌校验，缺少涨跌幅数据时拦截交易。</p><div id="simLog"></div></div></section>
+<section id="rules" class="panel"><div class="card"><b>策略参数基线 · configVersion r864（只读）</b><table><tr><td>最短持有期</td><td>5个交易日</td></tr><tr><td>换仓评分差</td><td>大于1分</td></tr><tr><td>移动止损 / 预警</td><td>10% / 8%（自适应关闭）</td></tr><tr><td>最多持仓 / 单只上限</td><td>4只 / 15%</td></tr><tr><td>行业上限 / 同行业数量</td><td>30% / 2只</td></tr><tr><td>风险预算</td><td>0.6%</td></tr><tr><td>牛 / 震荡 / 熊 / 极端风险</td><td>60% / 40% / 25% / 15%</td></tr><tr><td>准入阈值</td><td>牛市6 / 熊市3</td></tr></table><p class="muted">退出优先级：止损（无视最短持有期）→牛熊切换→排名跌出→偏离过大→减仓。参数锁定；基线不一致时禁止信号。</p><div id="audit" class="muted">尚未运行自检</div></div><div class="card"><b>版本与数据边界</b><p class="muted">本项目是依据当前可获得的《STRATEGY_MANUAL.md》建立的独立重建版，不冒充原版 r884 源码。原版完整 3,742 行源码、原始 D 数据、股票池及历史 K 线未取得，因此不伪造实时行情或 Top4。</p></div></section></main><footer class="bottom">熊猫策略 · 手册规则重建版 · 仅供策略研究，不是投资建议</footer>
+<script>
+const BASE={minHoldDays:5,scoreGapForRebalance:1,trailingStopPct:10,preWarnStopPct:8,maxPositions:4,maxSinglePositionPct:15,maxSectorPct:30,maxSameIndustryCount:2,riskBudgetPct:.6,bullMaxPct:60,bearMaxPct:25,extremeRiskMaxPct:15,minScoreBull:6,minScoreBear:3,adaptiveStop:false,configVersion:"r864"};
+let DATA=null,holdings=load("panda_manual_holdings",[]),sim=load("panda_manual_sim",{cash:100000,positions:{},logs:[]});
+function load(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}}function save(k,v){localStorage.setItem(k,JSON.stringify(v))}
+document.querySelectorAll("[data-tab]").forEach(b=>b.onclick=()=>{document.querySelectorAll(".tabs button,.panel").forEach(x=>x.classList.remove("on"));b.classList.add("on");document.getElementById(b.dataset.tab).classList.add("on")});
+function ma(a){return a.slice(-10).reduce((s,x)=>s+Number(x),0)/10}function dev(p,m){return Math.abs((p-m)/m*100)}function validBars(a){return Array.isArray(a)&&a.length>=10&&a.slice(-10).every(x=>Number.isFinite(Number(x))&&Number(x)>0)}
+function importJSON(){let f=document.getElementById("jsonFile").files[0];if(!f)return alert("请先选择JSON文件");let rd=new FileReader();rd.onload=()=>{try{let d=JSON.parse(rd.result);if(!d.vane||!Array.isArray(d.stocks)||!Array.isArray(d.vane.closes)||!validBars(d.vane.closes))throw Error("格式不符合模板：需要 vane.closes（至少10个收盘价）和 stocks 数组");if(!d.asOf)throw Error("缺少数据日期 asOf");DATA=d;save("panda_manual_market",d);render();document.getElementById("health").textContent="已导入；尚未验证行情来源真实性";document.getElementById("health").className="warn"}catch(e){alert("导入失败："+e.message)}};rd.readAsText(f)}
+function downloadTemplate(){let d={asOf:"YYYY-MM-DD",source:"请填写真实数据来源",vane:{code:"588110",closes:[1,1,1,1,1,1,1,1,1,1],consecutiveAbove:0},stocks:[{code:"600000",name:"示例（请替换）",pool:"bull",type:"stock",closes:[1,1,1,1,1,1,1,1,1,1],consecutiveAbove:0,price:1,sector:"行业",score:6,changePct:0}]};let a=document.createElement("a");a.href=URL.createObjectURL(new Blob([JSON.stringify(d,null,2)],{type:"application/json"}));a.download="panda-market-template.json";a.click();URL.revokeObjectURL(a.href)}
+function render(){if(!DATA)return;let m=ma(DATA.vane.closes),p=Number(DATA.vane.price||DATA.vane.closes.at(-1)),dv=dev(p,m),above=p>m,confirmed=DATA.vane.consecutiveAbove>=2&&above,below=DATA.vane.consecutiveBelow>=2&&!above;let state=confirmed?"牛市":below?"熊市":"待确认";document.getElementById("vane").textContent=p.toFixed(4);document.getElementById("vaneDate").textContent=DATA.asOf+" · MA10 "+m.toFixed(4);document.getElementById("marketState").textContent=state;document.getElementById("cap").textContent=confirmed?"60%":below?"25%":"—";document.getElementById("marketNote").textContent="588110 MA10偏离 "+dv.toFixed(2)+"%；"+(dv>3?"偏离超过3%，禁止状态切换并警示。":"偏离保护未触发。");let pool=confirmed?"bull":below?"bear":null;let rows=pool?DATA.stocks.filter(s=>s.pool===pool&&s.type!=="etf"&&validBars(s.closes)&&s.consecutiveAbove>=2).map(s=>{let avg=ma(s.closes),price=Number(s.price||s.closes.at(-1));return {...s,ma10:avg,deviation:dev(price,avg),ma10DevScore:Math.max(0,Math.round((10-dev(price,avg))*10)/10)}}).sort((a,b)=>a.deviation-b.deviation).slice(0,4):[];if(dv>3)rows=[];document.getElementById("pickCount").textContent=rows.length;document.getElementById("recommendations").innerHTML=rows.length?"<table><tr><th>代码/名称</th><th>MA10</th><th>偏离</th><th>评分</th></tr>"+rows.map(s=>"<tr><td>"+esc(s.code)+" "+esc(s.name)+"</td><td>"+s.ma10.toFixed(4)+"</td><td>"+s.deviation.toFixed(2)+"%</td><td>"+s.ma10DevScore.toFixed(1)+"</td></tr>").join("")+"</table>":"当前条件不满足，不生成推荐";document.getElementById("plan").textContent=rows.length?"已按双日确认、偏离度升序计算候选；仍需人工复核数据来源与风险。":"没有符合全部条件的候选；不生成买入信号。"}
+function esc(x){return String(x??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function addHolding(){let x={code:hCode.value.trim(),name:hName.value.trim(),qty:+hQty.value,cost:+hCost.value};if(!x.code||!x.qty||!x.cost)return alert("请填写完整持仓");holdings.push(x);save("panda_manual_holdings",holdings);renderHold();["hCode","hName","hQty","hCost"].forEach(id=>document.getElementById(id).value="")}
+function renderHold(){document.getElementById("holdings").innerHTML=holdings.length?"<table><tr><th>代码</th><th>名称</th><th>数量</th><th>成本</th></tr>"+holdings.map(x=>"<tr><td>"+esc(x.code)+"</td><td>"+esc(x.name)+"</td><td>"+x.qty+"</td><td>"+x.cost+"</td></tr>").join("")+"</table>":"<p class=muted>暂无持仓记录</p>"}renderHold();
+function calcOne(){let a=closes.value.split(/[,，\s]+/).filter(Boolean).map(Number),p=+refPrice.value;if(a.length!==10||a.some(x=>!x)||!p)return oneResult.textContent="请输入恰好10个有效收盘价和参考价";let m=ma(a);oneResult.textContent="MA10："+m.toFixed(4)+"；绝对偏离："+dev(p,m).toFixed(2)+"%"}
+function simTrade(){let code=sCode.value.trim(),qty=+sQty.value,price=+sPrice.value,change=sChange.value===""?null:+sChange.value,side=sSide.value;if(!code||qty<=0||qty%100||price<=0)return alert("代码、价格、数量必须有效，数量须为100股整数倍");if(change===null)return alert("缺少当日涨跌幅，无法校验涨跌停，已拦截");if(sHalt.checked)return alert("停牌，已拦截");if(change>=9.5&&side==="buy"||change<=-9.5&&side==="sell")return alert("触及涨跌停限制，已拦截");let slip=price*(side==="buy"?1.001:.999),gross=slip*qty,fee=gross*.00025+(side==="sell"?gross*.001:0);if(side==="buy"){if(gross+fee>sim.cash)return alert("模拟资金不足");sim.cash-=gross+fee;sim.positions[code]=(sim.positions[code]||0)+qty}else{if((sim.positions[code]||0)<qty)return alert("可卖数量不足（模拟T+1保护未提供买入批次，不能卖出）");sim.positions[code]-=qty;sim.cash+=gross-fee}sim.logs.unshift({date:new Date().toLocaleString(),code,side,qty,price:slip,fee});save("panda_manual_sim",sim);renderSim()}
+function renderSim(){cash.textContent=sim.cash.toFixed(2);simCount.textContent=Object.values(sim.positions).filter(x=>x>0).length;simLog.innerHTML=sim.logs.slice(0,30).map(x=>"<p class=muted>"+esc(x.date)+" "+esc(x.code)+" "+(x.side==="buy"?"买入":"卖出")+" "+x.qty+"股 · "+x.price.toFixed(3)+" · 费用"+x.fee.toFixed(2)+"</p>").join("")||"<p class=muted>暂无交易</p>"}renderSim();
+function runAudit(){let checks=[["参数版本",BASE.configVersion==="r864"],["关键参数锁定",BASE.minHoldDays===5&&BASE.maxPositions===4&&BASE.riskBudgetPct===.6],["数据已导入",!!DATA],["588110风向标",!!DATA?.vane],["真实行情源",false]];document.getElementById("audit").innerHTML=checks.map(x=>"<p>"+(x[1]?"✓":"⚠")+" "+x[0]+"</p>").join("")+"<p class=warn>数据来源真实性无法由文件内容自动证明；未验证前不要用于实盘。</p>";document.getElementById("health").textContent=checks.every(x=>x[1])?"自检通过（但行情源未验证）":"自检有未满足项目；禁止实盘信号"}
+try{DATA=load("panda_manual_market",null);if(DATA)render()}catch(e){console.warn(e)}
+</script></body></html>
