@@ -140,7 +140,7 @@ const FACTOR_WEIGHTS={shortMomentum:30,trend:20,volume:15,turnover:10,liquidity:
 function clampScore(x){return Math.max(0,Math.min(100,x))}
 function bandScore(v,steps){if(!Number.isFinite(v))return null;for(const [max,score] of steps)if(v<=max)return score;return steps.at(-1)[1]}
 function calcKDJ(bars){if(bars.length<9)return null;let K=50,D=50,J=50;for(let i=8;i<bars.length;i++){const w=bars.slice(i-8,i+1),hh=Math.max(...w.map(x=>x.high)),ll=Math.min(...w.map(x=>x.low)),c=bars[i].close,rsv=hh===ll?50:(c-ll)/(hh-ll)*100;K=2/3*K+1/3*rsv;D=2/3*D+1/3*K;J=3*K-2*D}return {K,D,J}}
-const SECURITY_NAME_FIXED={"588110":"科创成长ETF","399006":"创业板指"};let SECURITY_NAME_DIRECTORY={};
+const SECURITY_NAME_FIXED={"588110":"科创成长ETF","399006":"创业板指","510300":"沪深300ETF","510500":"中证500ETF","512100":"中证1000ETF","159915":"创业板ETF","588060":"科创50ETF","510050":"上证50ETF","563360":"中证A500ETF","512480":"半导体ETF","518880":"黄金ETF","511020":"国债ETF"};let SECURITY_NAME_DIRECTORY={};
 function cleanSecurityName(value,code){if(SECURITY_NAME_FIXED[String(code||"")])return SECURITY_NAME_FIXED[String(code)];const n=String(value??"").replace(/[\\u0000-\\u001f]/g,"").trim();if(!n||n==="undefined"||n==="null"||n.length>24||/[�]|锟斤拷|Ã|Â|æ|å|ä|ç|è/.test(n)||!/[\\u3400-\\u9fff]/.test(n))return "";return n;}
 function resolveSecurityName(code,...values){const key=String(code||""),fixed=SECURITY_NAME_FIXED[key];if(fixed)return fixed;const directory=cleanSecurityName(SECURITY_NAME_DIRECTORY[key],key);if(directory)return directory;for(const value of values){const n=cleanSecurityName(value,key);if(n)return n}return String(code||"未知证券");}
 function scoreStockFactors(stock,bars,quote){
