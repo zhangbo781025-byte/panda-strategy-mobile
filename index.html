@@ -155,33 +155,64 @@ function openHoldEditor(){const d=document.getElementById("holdDialog");if(d&&!d
 function closeHoldEditor(){const d=document.getElementById("holdDialog");if(d?.open)d.close()}
 function updateHoldingAmount(){const qty=Number(document.getElementById("hQty").value)||0,cost=Number(document.getElementById("hCost").value)||0;document.getElementById("hAmountPreview").textContent="¥"+(qty*cost).toLocaleString("zh-CN",{minimumFractionDigits:2,maximumFractionDigits:2})}
 ["hQty","hCost"].forEach(id=>document.getElementById(id).addEventListener("input",updateHoldingAmount));
-let nameLookupTimer=null,lookupSeq=0,stockDirectoryCache=null,stockDirectoryAt=0;
-async function getStockDirectory(){
- if(stockDirectoryCache&&Date.now()-stockDirectoryAt<30*60*1000)return stockDirectoryCache;
- const r=await fetch(EM_API+"/api/stock-list",{cache:"no-store"});if(!r.ok)throw Error("证券列表接口暂不可用");
- const j=await r.json();if(!j.ok||!Array.isArray(j.data))throw Error(j.error||"证券列表数据格式异常");
- stockDirectoryCache=j.data.map(x=>({code:String(x.f12||x.code||""),name:String(x.f14||x.name||"").trim()})).filter(x=>/^\d{6}$/.test(x.code)&&x.name);stockDirectoryAt=Date.now();return stockDirectoryCache;
+let nameLookupTimer=null,lookupSeq=0,stockDirectoryCache=null,stockDirectoryAt=0,lastResolvedCode="";
+function normalizeSecurityCode(v){const d=String(v||"").replace(/[^0-9]/g,"");return /^\\d{6}$/.test(d)?d:""}
+async function getStockDirectory(force=false){
+ if(!force&&stockDirectoryCache&&Date.now()-stockDirectoryAt<5*60*1000)return stockDirectoryCache;
+ const r=await fetch(EM_API+"/api/stock-list?_= "+Date.now(),{cache:"no-store"});
+ if(!r.ok)throw Error("证券列表接口HTTP "+r.status);
+ const j=await r.json();if(!j||j.ok!==true)throw Error(j?.error||"证券列表接口返回失败");
+ const raw=j.data;const rows=Array.isArray(raw)?raw:Array.isArray(raw?.diff)?raw.diff:Array.isArray(raw?.items)?raw.items:[];
+ const list=rows.map(x=>({code:String(x.f12??x.code??"").trim(),name:String(x.f14??x.name??"").trim()})).filter(x=>/^\\d{6}$/.test(x.code)&&x.name);
+ if(!list.length)throw Error("东方财富证券列表为空（接口未返回有效代码/名称）");
+ stockDirectoryCache=list;stockDirectoryAt=Date.now();return list;
 }
 async function resolveSecurity(input){
  const value=String(input||"").trim();if(!value)return null;
- if(/^\d{6}$/.test(value)){
-  try{const r=await fetch(EM_API+"/api/quote?code="+encodeURIComponent(value),{cache:"no-store"});const j=await r.json();const x=Array.isArray(j.data)?j.data.find(z=>String(z.code)===value)||j.data[0]:j.data;if(x?.name&&!x.error)return {code:value,name:x.name,source:x.source||"行情报价"};}catch(e){}
-  const list=await getStockDirectory(),x=list.find(z=>z.code===value);return x?{...x,source:"证券列表"}:null;
+ const code=normalizeSecurityCode(value);
+ if(code){
+  let listError="";
+  try{const list=await getStockDirectory();const exact=list.find(z=>z.code===code);if(exact)return {...exact,source:"东方财富证券列表"};}catch(e){listError=e.message}
+  try{
+   const r=await fetch(EM_API+"/api/quote?code="+encodeURIComponent(code)+"&_="+Date.now(),{cache:"no-store"});
+   if(!r.ok)throw Error("行情接口HTTP "+r.status);
+   const j=await r.json(),rows=Array.isArray(j?.data)?j.data:(j?.data?[j.data]:[]);
+   const x=rows.find(z=>String(z.code||"").replace(/[^0-9]/g,"")===code&&z.name&&!z.error);
+   if(x)return {code,name:String(x.name).trim(),source:x.source||"东方财富行情"};
+   const err=rows.find(z=>z.error)?.error;
+   throw Error(err||j?.error||"行情接口没有返回该代码的证券名称");
+  }catch(e){throw Error("代码 "+code+" 查询失败；证券列表："+(listError||"未匹配")+"；行情查询："+e.message)}
  }
- const key=value.replace(/[\s证券股份Ａ-Ｚ]/g,"").toLowerCase();if(!key)return null;
+ const key=value.replace(/[\\s证券股份Ａ-Ｚ]/g,"").toLowerCase();if(!key)return null;
  const list=await getStockDirectory();
  let hits=list.filter(x=>x.name.toLowerCase()===key||x.name.replace(/(ETF|LOF|基金|A|C)$/i,"").toLowerCase()===key);
- if(!hits.length&&key.length>=3)hits=list.filter(x=>x.name.toLowerCase().includes(key)||key.includes(x.name.toLowerCase()));
- return hits.length===1?{...hits[0],source:"名称反查"}:hits.length>1?{ambiguous:true,hits:hits.slice(0,8)}:null;
+ if(!hits.length&&key.length>=2)hits=list.filter(x=>x.name.toLowerCase().includes(key)||key.includes(x.name.toLowerCase()));
+ return hits.length===1?{...hits[0],source:"东方财富名称反查"}:hits.length>1?{ambiguous:true,hits:hits.slice(0,10)}:null;
 }
-document.getElementById("hCode").addEventListener("input",()=>{
- clearTimeout(nameLookupTimer);const input=document.getElementById("hCode").value.trim(),seq=++lookupSeq;
- document.getElementById("hName").value="";
- if(/^\d{6}$/.test(input)){nameLookupTimer=setTimeout(async()=>{try{const x=await resolveSecurity(input);if(seq!==lookupSeq||document.getElementById("hCode").value.trim()!==input)return;document.getElementById("hName").value=x?.name||"";document.getElementById("holdEditHint").textContent=x?"已识别："+x.name+"（"+x.source+"）": "未查到该代码，请检查代码或稍后重试。";}catch(e){if(seq===lookupSeq)document.getElementById("holdEditHint").textContent="名称查询暂时失败："+e.message}},350)}
-});
+async function lookupHoldingCode(raw,seq){
+ const code=normalizeSecurityCode(raw);if(!code)return;
+ try{
+  const x=await resolveSecurity(code);
+  if(seq!==lookupSeq||normalizeSecurityCode(document.getElementById("hCode").value)!==code)return;
+  if(!x?.name)throw Error("未找到证券名称");
+  document.getElementById("hCode").value=code;document.getElementById("hName").value=x.name;lastResolvedCode=code;
+  document.getElementById("holdEditHint").textContent="识别成功："+x.name+"（"+code+"；"+x.source+"）";
+ }catch(e){
+  if(seq===lookupSeq)document.getElementById("holdEditHint").textContent="代码查询失败："+e.message+"。请稍后重试，不能确认名称时不要保存。";
+ }
+}
+function scheduleHoldingCodeLookup(){
+ clearTimeout(nameLookupTimer);const raw=document.getElementById("hCode").value.trim(),code=normalizeSecurityCode(raw),seq=++lookupSeq;
+ if(!code){lastResolvedCode="";return}
+ if(code!==lastResolvedCode)document.getElementById("hName").value="";
+ if(code.length===6)nameLookupTimer=setTimeout(()=>lookupHoldingCode(raw,seq),250);
+}
+document.getElementById("hCode").addEventListener("input",scheduleHoldingCodeLookup);
+document.getElementById("hCode").addEventListener("change",scheduleHoldingCodeLookup);
+document.getElementById("hCode").addEventListener("blur",()=>{const code=normalizeSecurityCode(document.getElementById("hCode").value);if(code&&document.getElementById("hName").value.trim()===""){const seq=++lookupSeq;lookupHoldingCode(code,seq)}});
 document.getElementById("hName").addEventListener("blur",async()=>{
- const name=document.getElementById("hName").value.trim();if(!name||/^\d{6}$/.test(document.getElementById("hCode").value.trim()))return;
- try{const x=await resolveSecurity(name);if(x&&!x.ambiguous){document.getElementById("hCode").value=x.code;document.getElementById("holdEditHint").textContent="名称反查成功："+x.name+"（"+x.code+"）";}else if(x?.ambiguous){document.getElementById("holdEditHint").textContent="名称对应多个证券，请输入完整名称或代码："+x.hits.map(z=>z.name+"("+z.code+")").join("、");}else document.getElementById("holdEditHint").textContent="未找到对应证券代码，请核对名称。";}catch(e){document.getElementById("holdEditHint").textContent="名称反查失败："+e.message}
+ const name=document.getElementById("hName").value.trim();if(!name||normalizeSecurityCode(document.getElementById("hCode").value))return;
+ try{const x=await resolveSecurity(name);if(x&&!x.ambiguous){document.getElementById("hCode").value=x.code;document.getElementById("hName").value=x.name;lastResolvedCode=x.code;document.getElementById("holdEditHint").textContent="名称反查成功："+x.name+"（"+x.code+"）";}else if(x?.ambiguous){document.getElementById("holdEditHint").textContent="名称对应多个证券，请输入完整名称或代码："+x.hits.map(z=>z.name+"("+z.code+")").join("、");}else document.getElementById("holdEditHint").textContent="未找到对应证券代码，请核对名称。";}catch(e){document.getElementById("holdEditHint").textContent="名称反查失败："+e.message}
 });
 function addHolding(){
  const el=id=>document.getElementById(id),x={account:el("hAccount").value,code:el("hCode").value.trim(),name:el("hName").value.trim(),qty:Number(el("hQty").value),cost:Number(el("hCost").value)};
