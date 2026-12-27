@@ -242,3 +242,4 @@ window.addEventListener("online",()=>{if(isChinaTradingTime())pollEastmoney(fals
 renderResearch();renderCloseAnalysis();closeAnalysisScheduler();holdingSignalAnalysis();paintMarketState(document.getElementById("marketState")?.textContent||"待确认");const savedEtfs=load("panda_etf_recommendations",null);if(savedEtfs)renderEtfRecommendations(savedEtfs,true);else loadEtfRecommendations(false,true);etfDailyScheduler();
 const savedQuotes=load("panda_eastmoney_quotes",null);if(savedQuotes?.quotes){window.EM_QUOTES=savedQuotes.quotes;renderHold();document.getElementById("emTime").textContent="最近缓存："+new Date(savedQuotes.at).toLocaleString()+" · 非实时标记";}emSchedule();
 </script></body></html>
+<!-- Render auto-deploy retry: 2026-12-28 -->
