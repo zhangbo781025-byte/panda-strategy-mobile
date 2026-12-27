@@ -13,7 +13,7 @@ function marketPrefix(code){return /^(5|6|9)/.test(String(code))?"sh":"sz"}
 function parseEastmoneyKlines(j){return (j?.data?.klines||[]).map(x=>{const a=String(x).split(",");return {date:a[0],open:+a[1],close:+a[2],high:+a[3],low:+a[4],volume:+a[5],amount:+a[6],turnover:+a[10]||null}}).filter(x=>x.date&&x.close>0&&x.high>0&&x.low>0)}
 async function tencentKlines(code,limit=120,fqt="0"){
  const c=String(code),market=marketPrefix(c),suffix=String(fqt)==="2"?"hfq":String(fqt)==="1"?"qfq":"";
- const param=[market+c,"day","",String(Math.min(240,Math.max(60,limit))),suffix].join(",");
+ const param=[market+c,"day","","",String(Math.min(240,Math.max(60,limit))),suffix].join(",");
  const url="https://web.ifzq.gtimg.cn/appstock/app/fqkline/get?param="+encodeURIComponent(param)+"&_="+Date.now();
  const r=await fetch(url,{headers:{"User-Agent":headers["User-Agent"],"Referer":"https://gu.qq.com/"},signal:AbortSignal.timeout(12000)});
  if(!r.ok)throw new Error("腾讯日K HTTP "+r.status);
@@ -27,7 +27,7 @@ async function getKlines(code,{limit=120,end="20500101",fqt="0"}={}){
  const id=secid(code),params={secid:id,fields1:"f1,f2,f3,f4,f5,f6",fields2:"f51,f52,f53,f54,f55,f56,f57,f58,f59,f60,f61",klt:"101",fqt:String(fqt),end,lmt:String(Math.min(250,Math.max(60,Number(limit)||120))),ut:"7eea3edcaed734bea9cbfc24409ed989"};
  const urls=["https://push2his.eastmoney.com","https://push2delay.eastmoney.com","https://push2.eastmoney.com"].map(host=>{const q=new URL("/api/qt/stock/kline/get",host);for(const [k,v] of Object.entries(params))q.searchParams.set(k,v);return q.toString()});
  let errors=[];
- for(let attempt=0;attempt<2;attempt++){try{const j=await upstream(urls);const bars=parseEastmoneyKlines(j);if(bars.length>=60)return {klines:bars,source:"东方财富日K",serverTime:new Date().toISOString()};errors.push("东方财富有效K线不足60根："+bars.length)}catch(e){errors.push("东方财富："+String(e?.message||e))}if(attempt===0)await new Promise(r=>setTimeout(r,500))}
+ for(let attempt=0;attempt<2;attempt++){try{const j=await Promise.any(urls.map(url=>upstream([url])));const bars=parseEastmoneyKlines(j);if(bars.length>=60)return {klines:bars,source:"东方财富日K",serverTime:new Date().toISOString()};errors.push("东方财富有效K线不足60根："+bars.length)}catch(e){errors.push("东方财富："+String(e?.message||e))}if(attempt===0)await new Promise(r=>setTimeout(r,500))}
  try{return {klines:await tencentKlines(code,limit,fqt),source:"腾讯财经备用日K",serverTime:new Date().toISOString(),fallback:true}}catch(e){errors.push("腾讯备用："+String(e?.message||e))}
  throw new Error(errors.join("；"));
 }
