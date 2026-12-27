@@ -1,0 +1,41 @@
+name: Refresh Panda ETF Recommendations
+on:
+  schedule:
+    - cron: "50 6 * * 1-5"
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: panda-etf-recommendations
+  cancel-in-progress: false
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Fetch latest ETF ranking at China 14:50
+        env:
+          TZ: Asia/Shanghai
+        run: |
+          TODAY="$(date +%F)"
+          echo "China date: $TODAY"
+          curl --fail --silent --show-error --location \
+            --retry 8 --retry-all-errors --retry-delay 10 --max-time 180 \
+            "https://panda-eastmoney-gateway.onrender.com/api/recommendations?refresh=1" \
+            -o recommendations.json
+          jq -e --arg today "$TODAY" '.ok == true and .asOf == $today and (.items | length) > 0' recommendations.json >/dev/null || {
+            echo "No fresh A-share ETF data for $TODAY; keep previous recommendation file."
+            exit 1
+          }
+      - name: Commit refreshed list
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add recommendations.json
+          if git diff --cached --quiet; then
+            echo "Recommendation file unchanged."
+          else
+            git commit -m "Refresh daily ETF recommendations"
+            git push
+          fi
