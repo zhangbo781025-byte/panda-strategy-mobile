@@ -378,7 +378,7 @@ async function applyOcrHoldings(){
  save("panda_manual_holdings",holdings);renderHold();renderResearch();clearOcrPreview();closeHoldEditor();alert("账户持仓已更新。请再次核对数量、成本价和总金额。");
 }
 function renderHold(){
- const q=window.EM_QUOTES||{},priced=holdings.map(x=>{const z=q[x.code],price=z&&Number(z.price)>0?Number(z.price):null,qty=Number(x.qty)||0,cost=Number(x.cost)||0,value=price===null?null:price*qty,costValue=cost*qty,pnl=value===null?null:value-costValue,day=value===null||!Number(z.preClose)?null:(price-Number(z.preClose))*qty;return {...x,price,value,costValue,pnl,day}});
+ const q=window.EM_QUOTES||{},priced=holdings.map(x=>{const z=q[x.code],price=z&&Number(z.price)>0?Number(z.price):null,qty=Number(x.qty)||0,cost=Number(x.cost)||0,value=price===null?null:price*qty,costValue=cost*qty,pnl=value===null?null:value-costValue,day=value===null||!Number(z.preClose)?null:(price-Number(z.preClose))*qty;return {...x,name:cleanSecurityName(z?.name)||cleanSecurityName(x.name)||String(x.code),price,value,costValue,pnl,day}});
  const fmt=n=>Number(n).toLocaleString("zh-CN",{minimumFractionDigits:2,maximumFractionDigits:2}),signed=n=>(n>0?"+":"")+fmt(n),color=n=>n>0?"up":n<0?"down":"flat";
  const stats=acc=>{const a=priced.filter(x=>x.account===acc),quoted=a.filter(x=>x.value!==null),value=quoted.reduce((s,x)=>s+x.value,0),day=quoted.reduce((s,x)=>s+(x.day||0),0),pnl=quoted.reduce((s,x)=>s+(x.pnl||0),0);return {count:a.length,value,day,pnl,quoted:quoted.length}};
  const all=ACCOUNTS.map(stats),sum=all.reduce((a,x)=>({count:a.count+x.count,value:a.value+x.value,day:a.day+x.day,pnl:a.pnl+x.pnl,quoted:a.quoted+x.quoted}),{count:0,value:0,day:0,pnl:0,quoted:0});
