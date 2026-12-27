@@ -404,15 +404,15 @@ async function runFullSystemCheck(){
  add("关键界面组件",missing.length===0,missing.length?"缺少："+missing.join("、"):"关键组件齐全",true);
  const scriptText=[...document.scripts].map(x=>x.textContent||"").join(" "),core=["render","scoreStockFactors","runProfessionalScreener","openSecurityDetail","pollEastmoney","renderHold"],dup=core.filter(n=>scriptText.split("function "+n+"(").length>2);
  add("旧逻辑/重复函数",dup.length===0,dup.length?"发现重复声明："+dup.join("、"):"核心函数未发现重复声明",true);
- add("应用版本",typeof APP_BUILD==="string"&&APP_BUILD.length>0,"当前版本 "+APP_BUILD,true);
+ add("应用版本",typeof APP_BUILD==="string"&&APP_BUILD.length>0,"当前版本 "+APP_BUILD,true);add("静态演示行情残留",!scriptText.includes("12/25收盘")&&!scriptText.includes("2026-12-25历史参考"),"看板不再以旧快照冒充实时行情",true);
  add("本地策略数据",!!DATA&&Array.isArray(DATA.stocks)&&DATA.vane&&Array.isArray(DATA.vane.closes),"本地数据"+(DATA?"已加载":"未导入")+"；缺失数据不会自动用演示数据补齐",false);
  try{
   const [hr,qr,kr,vr]=await Promise.all([fetch(EM_API+"/api/health?ts="+Date.now(),{cache:"no-store"}),fetch(EM_API+"/api/quotes?codes=588110,399006&ts="+Date.now(),{cache:"no-store"}),fetch(EM_API+"/api/kline?code=588110&limit=120&end=20500101&fqt=0&ts="+Date.now(),{cache:"no-store"}),fetch("/version.json?ts="+Date.now(),{cache:"no-store"})]);
   const [h,q,k,v]=await Promise.all([hr.json(),qr.json(),kr.json(),vr.json()]);
   add("行情网关",hr.ok&&h.ok,"HTTP "+hr.status+"；进程在线"+(h.productionReady?"":"；免费实例和上游仍可能中断"),true);
   const quotes=Array.isArray(q.data)?q.data:[],valid=quotes.filter(x=>Number(x.price)>0),named=quotes.filter(x=>resolveSecurityName(x.code,x.name)!==String(x.code));
-  add("双风向标报价",qr.ok&&q.ok&&valid.length===2,"有效报价 "+valid.length+"/2；名称有效 "+named.length+"/2；"+quotes.map(x=>x.code+":"+resolveSecurityName(x.code,x.name)).join("，"),true);
-  const bars=Array.isArray(k.klines)?k.klines:[];add("历史日K完整性",kr.ok&&k.ok&&bars.length>=60,"有效日K "+bars.length+" 根；来源 "+(k.source||"未知")+(k.fallback?"（备用源）":""),true);
+  const quoteMath=valid.every(x=>Number(x.preClose)>0&&Math.abs((Number(x.price)/Number(x.preClose)-1)*100-Number(x.changePct))<0.6);add("双风向标报价",qr.ok&&q.ok&&valid.length===2&&quoteMath,"有效报价 "+valid.length+"/2；名称有效 "+named.length+"/2；涨跌幅与前收盘一致："+(quoteMath?"是":"否")+"；"+quotes.map(x=>x.code+":"+resolveSecurityName(x.code,x.name)).join("，"),true);
+  const bars=Array.isArray(k.klines)?k.klines:[],lastBar=bars.at(-1),dates=bars.map(x=>String(x.date)),ascending=dates.every((d,i)=>i===0||d>dates[i-1]),ohlc=bars.every(x=>Number(x.close)>0&&Number(x.high)>=Math.max(Number(x.open),Number(x.close))&&Number(x.low)<=Math.min(Number(x.open),Number(x.close))&&Number(x.volume)>=0),ageDays=lastBar?Math.floor((Date.now()-new Date(lastBar.date+"T15:00:00+08:00").getTime())/86400000):999;add("历史日K完整性",kr.ok&&k.ok&&bars.length>=60&&ascending&&ohlc,"有效日K "+bars.length+" 根；日期 "+(lastBar?.date||"无")+(ageDays>4?"（数据日期偏旧）":"")+"；来源 "+(k.source||"未知")+(k.fallback?"（备用源）":""),true);add("K线时序与OHLC校验",ascending&&ohlc,ascending&&ohlc?"日期递增、OHLC关系合理":"存在日期倒序/重复或OHLC异常",true);add("行情数据日期",!!lastBar&&ageDays<=4,"最新日K "+(lastBar?.date||"无")+"；与当前日期相差 "+ageDays+" 天",false);
   add("前端版本一致性",vr.ok&&v.version===APP_BUILD,"页面 "+APP_BUILD+"；发布 "+(v.version||"读取失败"),true);
  }catch(e){add("行情接口综合连通",false,String(e?.message||e),true)}
  const badNames=holdings.filter(x=>resolveSecurityName(x.code,x.name)===String(x.code)).length;add("持仓名称质量",badNames===0,badNames?"有 "+badNames+" 只持仓名称需由行情源反查":"持仓名称均可识别",false);
