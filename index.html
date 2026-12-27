@@ -33,7 +33,7 @@ function money(v){return Number.isFinite(v)?v.toFixed(3):"—"}
 async function pollEastmoney(){if(emBusy||document.hidden)return;emBusy=true;try{
  const codes=["588110","399006",...holdings.map(x=>x.code)].filter((x,i,a)=>x&&a.indexOf(x)===i).slice(0,30);
  const r=await fetch(EM_API+"/api/quotes?codes="+codes.join(","),{cache:"no-store"});if(!r.ok)throw Error("行情接口HTTP "+r.status);const j=await r.json();if(!j.ok||!Array.isArray(j.data))throw Error(j.error||"返回数据异常");
- const q={};j.data.forEach(x=>{const price=Number(x.price)/1000,chg=Number(x.changePct)/100;if(Number.isFinite(price)&&price>0)q[x.code]={...x,price,changePct:chg}});
+ const q={};j.data.forEach(x=>{const price=Number(x.price)/100,chg=Number(x.changePct)/100;if(Number.isFinite(price)&&price>0)q[x.code]={...x,price,changePct:chg}});
  window.EM_QUOTES=q;emLastOk=Date.now();document.getElementById("emStatus").textContent="已连接";document.getElementById("emStatus").className="pill ok";
  document.getElementById("emQuotes").innerHTML="<table><tr><th>标的</th><th>最新价</th><th>涨跌幅</th><th>行情时间</th></tr>"+["588110","399006",...holdings.map(x=>x.code)].filter((x,i,a)=>a.indexOf(x)===i&&q[x]).map(c=>{let x=q[c];return "<tr><td>"+esc(c)+" "+esc(x.name)+"</td><td>"+money(x.price)+"</td><td class='"+(x.changePct>=0?"ok":"danger")+"'>"+(x.changePct>=0?"+":"")+x.changePct.toFixed(2)+"%</td><td>"+esc(x.updateTime||"实时")+"</td></tr>"}).join("")+"</table>";
  document.getElementById("emTime").textContent="最近成功获取："+new Date().toLocaleString()+" · 来源：东方财富";
