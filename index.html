@@ -155,9 +155,34 @@ function openHoldEditor(){const d=document.getElementById("holdDialog");if(d&&!d
 function closeHoldEditor(){const d=document.getElementById("holdDialog");if(d?.open)d.close()}
 function updateHoldingAmount(){const qty=Number(document.getElementById("hQty").value)||0,cost=Number(document.getElementById("hCost").value)||0;document.getElementById("hAmountPreview").textContent="¥"+(qty*cost).toLocaleString("zh-CN",{minimumFractionDigits:2,maximumFractionDigits:2})}
 ["hQty","hCost"].forEach(id=>document.getElementById(id).addEventListener("input",updateHoldingAmount));
-let nameLookupTimer=null;
-document.getElementById("hCode").addEventListener("input",()=>{clearTimeout(nameLookupTimer);const code=document.getElementById("hCode").value.trim();if(/^[0-9]{6}$/.test(code)){nameLookupTimer=setTimeout(()=>lookupHoldingName(code),450)}});
-async function lookupHoldingName(code){try{const r=await fetch(EM_API+"/api/quote?code="+encodeURIComponent(code),{cache:"no-store"}),j=await r.json(),x=j.data?.[0];if(x?.name&&document.getElementById("hCode").value.trim()===code)document.getElementById("hName").value=x.name}catch(e){console.warn("股票名称查询失败",e)}}
+let nameLookupTimer=null,lookupSeq=0,stockDirectoryCache=null,stockDirectoryAt=0;
+async function getStockDirectory(){
+ if(stockDirectoryCache&&Date.now()-stockDirectoryAt<30*60*1000)return stockDirectoryCache;
+ const r=await fetch(EM_API+"/api/stock-list",{cache:"no-store"});if(!r.ok)throw Error("证券列表接口暂不可用");
+ const j=await r.json();if(!j.ok||!Array.isArray(j.data))throw Error(j.error||"证券列表数据格式异常");
+ stockDirectoryCache=j.data.map(x=>({code:String(x.f12||x.code||""),name:String(x.f14||x.name||"").trim()})).filter(x=>/^\d{6}$/.test(x.code)&&x.name);stockDirectoryAt=Date.now();return stockDirectoryCache;
+}
+async function resolveSecurity(input){
+ const value=String(input||"").trim();if(!value)return null;
+ if(/^\d{6}$/.test(value)){
+  try{const r=await fetch(EM_API+"/api/quote?code="+encodeURIComponent(value),{cache:"no-store"});const j=await r.json();const x=Array.isArray(j.data)?j.data.find(z=>String(z.code)===value)||j.data[0]:j.data;if(x?.name&&!x.error)return {code:value,name:x.name,source:x.source||"行情报价"};}catch(e){}
+  const list=await getStockDirectory(),x=list.find(z=>z.code===value);return x?{...x,source:"证券列表"}:null;
+ }
+ const key=value.replace(/[\s证券股份Ａ-Ｚ]/g,"").toLowerCase();if(!key)return null;
+ const list=await getStockDirectory();
+ let hits=list.filter(x=>x.name.toLowerCase()===key||x.name.replace(/(ETF|LOF|基金|A|C)$/i,"").toLowerCase()===key);
+ if(!hits.length&&key.length>=3)hits=list.filter(x=>x.name.toLowerCase().includes(key)||key.includes(x.name.toLowerCase()));
+ return hits.length===1?{...hits[0],source:"名称反查"}:hits.length>1?{ambiguous:true,hits:hits.slice(0,8)}:null;
+}
+document.getElementById("hCode").addEventListener("input",()=>{
+ clearTimeout(nameLookupTimer);const input=document.getElementById("hCode").value.trim(),seq=++lookupSeq;
+ document.getElementById("hName").value="";
+ if(/^\d{6}$/.test(input)){nameLookupTimer=setTimeout(async()=>{try{const x=await resolveSecurity(input);if(seq!==lookupSeq||document.getElementById("hCode").value.trim()!==input)return;document.getElementById("hName").value=x?.name||"";document.getElementById("holdEditHint").textContent=x?"已识别："+x.name+"（"+x.source+"）": "未查到该代码，请检查代码或稍后重试。";}catch(e){if(seq===lookupSeq)document.getElementById("holdEditHint").textContent="名称查询暂时失败："+e.message}},350)}
+});
+document.getElementById("hName").addEventListener("blur",async()=>{
+ const name=document.getElementById("hName").value.trim();if(!name||/^\d{6}$/.test(document.getElementById("hCode").value.trim()))return;
+ try{const x=await resolveSecurity(name);if(x&&!x.ambiguous){document.getElementById("hCode").value=x.code;document.getElementById("holdEditHint").textContent="名称反查成功："+x.name+"（"+x.code+"）";}else if(x?.ambiguous){document.getElementById("holdEditHint").textContent="名称对应多个证券，请输入完整名称或代码："+x.hits.map(z=>z.name+"("+z.code+")").join("、");}else document.getElementById("holdEditHint").textContent="未找到对应证券代码，请核对名称。";}catch(e){document.getElementById("holdEditHint").textContent="名称反查失败："+e.message}
+});
 function addHolding(){
  const el=id=>document.getElementById(id),x={account:el("hAccount").value,code:el("hCode").value.trim(),name:el("hName").value.trim(),qty:Number(el("hQty").value),cost:Number(el("hCost").value)};
  if(!x.code||!/^[0-9]{6}$/.test(x.code))return alert("请输入6位股票/ETF代码");
@@ -184,20 +209,37 @@ async function recognizeHoldingImage(){
  const file=document.getElementById("holdingImage").files[0];if(!file)return alert("请先选择持仓截图");
  const status=document.getElementById("ocrStatus"),preview=document.getElementById("ocrPreview");status.textContent="正在加载中文识别引擎…";preview.innerHTML="";
  try{
-  if(!window.Tesseract){await new Promise((resolve,reject)=>{const s=document.createElement("script");s.src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js";s.onload=resolve;s.onerror=()=>reject(Error("OCR组件加载失败，请检查网络"));document.head.appendChild(s)})}
+  if(!window.Tesseract){await new Promise((resolve,reject)=>{const el=document.createElement("script");el.src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js";el.onload=resolve;el.onerror=()=>reject(Error("OCR组件加载失败，请检查网络"));document.head.appendChild(el)})}
   status.textContent="正在识别图片文字…";const result=await Tesseract.recognize(file,"chi_sim+eng",{logger:m=>{if(m.status==="recognizing text")status.textContent="图片识别中："+Math.round((m.progress||0)*100)+"%"}}),raw=result.data.text||"";
-  ocrRows=parseHoldingOcr(raw);if(!ocrRows.length){preview.innerHTML="<p class=warn>未识别到清晰的6位证券代码。可尝试上传更清晰、完整的持仓列表截图。</p><pre>"+esc(raw.slice(0,3000))+"</pre>";status.textContent="识别完成，但未解析出持仓行";return}
-  status.textContent="识别到 "+ocrRows.length+" 条候选记录，请逐项核对。";renderOcrPreview();
+  ocrRows=parseHoldingOcr(raw);if(!ocrRows.length){preview.innerHTML="<p class=warn>没有识别出证券名称或六位代码，请上传更清晰、完整的持仓截图。</p><pre>"+esc(raw.slice(0,3000))+"</pre>";status.textContent="未识别到证券";return}
+  status.textContent="正在根据证券名称/代码匹配东方财富证券列表…";
+  const directory=await getStockDirectory();
+  for(const row of ocrRows){
+   if(row.code){const found=directory.find(x=>x.code===row.code);if(found)row.name=found.name;else{try{const q=await resolveSecurity(row.code);if(q)row.name=q.name}catch(e){}}}
+   else if(row.name){
+    const key=row.name.replace(/[\s证券股份]/g,"");
+    let hits=directory.filter(x=>x.name===key||x.name.replace(/(ETF|LOF|基金)$/i,"")===key);
+    if(!hits.length&&key.length>=3)hits=directory.filter(x=>x.name.includes(key)||key.includes(x.name));
+    if(hits.length===1){row.code=hits[0].code;row.name=hits[0].name;row.matchStatus="已匹配"}
+    else if(hits.length>1){row.matchStatus="名称有歧义："+hits.slice(0,5).map(x=>x.name+"("+x.code+")").join("、")}
+    else row.matchStatus="未匹配到代码，请手动补充";
+   }
+  }
+  status.textContent="识别完成："+ocrRows.filter(x=>/^\d{6}$/.test(x.code)).length+"/"+ocrRows.length+"条已匹配代码，请核对数量和成本价。";renderOcrPreview();
  }catch(e){status.textContent="识别失败："+e.message}
 }
 function parseHoldingOcr(raw){
  const out=[],seen=new Set();
- for(const line of raw.split(/\r?\n/)){const m=line.match(/(?:^|\D)(\d{6})(?:\D|$)/);if(!m)continue;const code=m[1];if(seen.has(code))continue;seen.add(code);
-  const rest=line.replace(code," "),nums=(rest.match(/\d+(?:\.\d+)?/g)||[]).map(Number).filter(n=>Number.isFinite(n)&&n>0);
-  const qty=nums.find(n=>Number.isInteger(n)&&n>=1&&n<=100000000)||0,decimals=nums.filter(n=>!Number.isInteger(n)&&n>0&&n<100000);
-  const cost=decimals.length?decimals[decimals.length-1]:0;
-  const name=rest.replace(/[\d.,%￥¥\s:：-]/g,"").slice(0,18);
-  out.push({code,name,qty,cost});
+ for(const line of raw.split(/\r?\n/)){
+  const m=line.match(/(?:^|\D)(\d{6})(?:\D|$)/),code=m?m[1]:"";
+  let rest=code?line.replace(code," "):line;
+  const name=(rest.match(/[\u4e00-\u9fffA-Za-z]{2,16}(?:ETF|LOF)?/g)||[]).sort((a,b)=>b.length-a.length)[0]||"";
+  if(!code&&!name)continue;
+  const key=code||name;if(seen.has(key))continue;seen.add(key);
+  const nums=(rest.replace(name," ").match(/\d+(?:\.\d+)?/g)||[]).map(Number).filter(n=>Number.isFinite(n)&&n>0);
+  const qty=nums.find(n=>Number.isInteger(n)&&n>=1&&n<=100000000)||0;
+  const decimals=nums.filter(n=>!Number.isInteger(n)&&n>0&&n<100000),cost=decimals.length?decimals[decimals.length-1]:0;
+  out.push({code,name,qty,cost,matchStatus:code?"识别到代码，名称待校验":"等待名称反查"});
  }
  return out;
 }
