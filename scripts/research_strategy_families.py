@@ -60,7 +60,60 @@ def fetch_broad_market_index():
                 errors.append(code + " " + host + " bars=" + str(len(bars)))
             except Exception as exc:
                 errors.append(code + " " + host + " " + str(exc))
-    raise RuntimeError("无法取得中证全指/上证指数有效历史日线：" + "；".join(errors[-8:]))
+        # Independent Tencent daily-bar fallback.
+        try:
+            symbol = "sh" + code
+            param = ",".join((symbol, "day", "", "", "760", "qfq"))
+            url = "https://web.ifzq.gtimg.cn/appstock/app/fqkline/get?" + urllib.parse.urlencode({"param": param})
+            req = urllib.request.Request(url, headers=headers)
+            with urllib.request.urlopen(req, timeout=18) as response:
+                payload = json.loads(response.read().decode("utf-8", "replace"))
+            node = ((payload.get("data") or {}).get(symbol) or {})
+            rows = node.get("qfqday") or node.get("day") or []
+            bars = []
+            for row in rows:
+                if isinstance(row, dict):
+                    date = row.get("date") or row.get("day")
+                    close = float(row.get("close") or 0)
+                    op = float(row.get("open") or close)
+                    high = float(row.get("high") or close)
+                    low = float(row.get("low") or close)
+                else:
+                    if not isinstance(row, (list, tuple)) or len(row) < 5:
+                        continue
+                    date, op, close, high, low = row[:5]
+                    op, close, high, low = float(op or close), float(close or 0), float(high or close), float(low or close)
+                if close > 0:
+                    bars.append({"date": str(date)[:10], "open": op, "close": close, "high": high, "low": low})
+            if len(bars) >= 700:
+                return code, bars[-760:], "腾讯财经"
+            errors.append(code + " Tencent bars=" + str(len(bars)))
+        except Exception as exc:
+            errors.append(code + " Tencent " + str(exc))
+        # Sina is a second independent fallback.
+        try:
+            symbol = "sh" + code
+            url = "https://money.finance.sina.com.cn/quotes_service/api/json_v2.php/CN_MarketData.getKLineData?" + urllib.parse.urlencode({
+                "symbol": symbol, "scale": "240", "ma": "no", "datalen": "760"
+            })
+            req = urllib.request.Request(url, headers=headers)
+            with urllib.request.urlopen(req, timeout=18) as response:
+                payload = json.loads(response.read().decode("utf-8", "replace"))
+            bars = []
+            for row in payload if isinstance(payload, list) else []:
+                close = float(row.get("close") or 0)
+                if close > 0:
+                    bars.append({
+                        "date": str(row.get("day") or row.get("date"))[:10],
+                        "open": float(row.get("open") or close), "close": close,
+                        "high": float(row.get("high") or close), "low": float(row.get("low") or close)
+                    })
+            if len(bars) >= 700:
+                return code, bars[-760:], "新浪财经"
+            errors.append(code + " Sina bars=" + str(len(bars)))
+        except Exception as exc:
+            errors.append(code + " Sina " + str(exc))
+    raise RuntimeError("无法取得中证全指/上证指数有效历史日线：" + "；".join(errors[-12:]))
 
 
 def benchmark_summary(bars, folds):
@@ -378,15 +431,15 @@ def optimize(label, items, market_bars, broad_bars, broad_code, is_etf):
     evaluated = []
     train_n = max(1, n_windows//2)
     val_n = max(1, (n_windows-train_n)//2)
-    for cfg in configs:
+    for config_n, cfg in enumerate(configs, 1):
         actual_cfg = dict(cfg)
         actual_cfg["family"] = cfg["family"]
         results = [simulate(days, features, market, actual_cfg, sell_fee) for days in folds]
         train = summarize(results[:train_n])
         validation = summarize(results[train_n:train_n+val_n])
         holdout = summarize(results[train_n+val_n:])
-        tr_obj = (train["meanReturnPct"] or -999) - 0.45*(train["meanMaxDrawdownPct"] or 0) + 0.03*train["positiveFoldsPct"]
-        va_obj = (validation["meanReturnPct"] or -999) - 0.45*(validation["meanMaxDrawdownPct"] or 0) + 0.03*validation["positiveFoldsPct"]
+        tr_obj = (train["meanReturnPct"] if train["meanReturnPct"] is not None else -999) - 0.65*(train["meanMaxDrawdownPct"] or 0) - 0.10*(train["maxFoldDrawdownPct"] or 0) + 0.05*train["positiveFoldsPct"]
+        va_obj = (validation["meanReturnPct"] if validation["meanReturnPct"] is not None else -999) - 0.65*(validation["meanMaxDrawdownPct"] or 0) - 0.10*(validation["maxFoldDrawdownPct"] or 0) + 0.05*validation["positiveFoldsPct"]
         objective = tr_obj + 0.75*va_obj
         evaluated.append({
             "config": cfg, "train": train, "validation": validation, "holdout": holdout,
@@ -395,6 +448,8 @@ def optimize(label, items, market_bars, broad_bars, broad_code, is_etf):
                        "role": "train" if i < train_n else ("validation" if i < train_n+val_n else "final_holdout"),
                        **results[i]} for i in range(n_windows)]
         })
+        if config_n % 200 == 0:
+            print(label, "optimized", config_n, "of", len(configs), flush=True)
     evaluated.sort(key=lambda x:x["objective"], reverse=True)
     best = evaluated[0]
     family_summary = {}
@@ -439,7 +494,7 @@ def optimize(label, items, market_bars, broad_bars, broad_code, is_etf):
         "windows": [{"start": f[0], "end": f[-1], "days": len(f),
                      "role": "train" if i < train_n else ("validation" if i < train_n+val_n else "final_holdout")}
                     for i,f in enumerate(folds)],
-        "configsTested": len(configs), "outlierFilter60Session": {"testedStockPairs":[[50,-25],[80,-40],[120,-50]],"testedEtfPairs":[[30,-20],[50,-30],[80,-40]],"appliedTo":"new entry candidates only"}, "marketBenchmark588110": market_benchmark, "broadMarketBenchmark": {"indexCode": broad_code, "indexName": "中证全指" if broad_code == "000985" else "上证指数", **broad_benchmark}, "familySummary": family_summary,
+        "configsTested": len(configs), "outlierFilter60Session": {"testedStockPairs":[[50,-25],[80,-40],[120,-50]],"testedEtfPairs":[[30,-20],[50,-30],[80,-40]],"appliedTo":"new entry candidates only"}, "marketBenchmark588110": market_benchmark, "broadMarketBenchmark": {"indexCode": broad_code, "indexName": "中证全指" if broad_code == "000985" else "上证指数", "source": broad_source, **broad_benchmark}, "familySummary": family_summary,
         "outlierThresholdSensitivity": {"testedPairs": threshold_pairs, "selectionUsesTrainValidationOnly": True},
         "bestOverallByTrainValidation": best,
         "prequalifiedCount": len(prequalified),
@@ -493,13 +548,14 @@ def main():
     etfs = [x for x in (etf.get("items") or []) if x.get("adjustment") == "前复权" and len(x.get("history") or []) >= 180]
     if len(stocks) < 50 or len(etfs) < 25 or len(market) < 700:
         raise RuntimeError("历史数据覆盖不足，停止策略家族研究")
-    broad_code, broad_market = fetch_broad_market_index()
-    print("Fetched broad market index", broad_code, "bars", len(broad_market), flush=True)
+    broad_code, broad_market, broad_source = fetch_broad_market_index()
+    print("Fetched broad market index", broad_code, "source", broad_source, "bars", len(broad_market), flush=True)
     report = {
         "version": "2026.12.29.family-research.3",
         "generatedAt": dt.datetime.now(dt.timezone.utc).isoformat(),
         "dataAsOf": stock.get("asOf"),
         "broadMarketIndex": broad_code,
+        "broadMarketSource": broad_source,
         "stock": optimize("个股", stocks, market, broad_market, broad_code, False),
         "etf": optimize("ETF", etfs, market, broad_market, broad_code, True),
         "researchNote": "本报告用于比较不同策略家族，不将单一最优参数直接视为成熟策略。只有最终留出期也通过才允许晋级。"
