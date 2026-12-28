@@ -101,7 +101,16 @@ th,td{white-space:normal;overflow-wrap:anywhere;word-break:break-word;vertical-a
 #holdDialog .batch-field input[readonly]{background:#f3f5f8;color:#344054}
 #holdDialog .batch-amount output{display:block;padding:9px 5px;min-height:38px;font-weight:750;color:#344054;white-space:nowrap}
 #holdDialog .batch-status{grid-column:1/-1;color:#667085;font-size:11px;min-height:14px}
-@media(max-width:700px){#holdDialog .batch-rows{max-height:none;overflow:visible}#holdDialog .batch-row{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;padding:8px}#holdDialog .batch-status{grid-column:1/-1}#holdDialog .batch-field label{font-size:12px}}
+/* 每条持仓固定单行；手机端通过手指左右滑动查看完整字段 */
+#holdDialog .batch-rows{display:flex;flex-direction:column;gap:7px;max-height:none;overflow-x:auto;overflow-y:visible;padding:4px 2px 12px;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch;touch-action:pan-x pan-y}
+#holdDialog .batch-row{display:grid;grid-template-columns:112px 112px 150px 118px 118px 140px 190px;gap:7px;align-items:end;min-width:980px;width:max-content;padding:8px;background:#fff;border:1px solid #e1e7ef;border-radius:10px}
+#holdDialog .batch-status{grid-column:auto;align-self:center;max-width:190px}
+#holdDialog .batch-field{min-width:0}
+#holdDialog .batch-field label{display:block;font-size:12px;margin-bottom:2px;white-space:nowrap}
+#holdDialog .batch-field input,#holdDialog .batch-field select{margin:0;min-width:0;width:100%;padding:8px 6px;min-height:38px;font-size:13px}
+#holdDialog .batch-field input[readonly]{background:#f3f5f8;color:#344054}
+#holdDialog .batch-amount output{display:block;padding:9px 5px;min-height:38px;font-weight:750;color:#344054;white-space:nowrap}
+@media(max-width:700px){#holdDialog .batch-rows{overflow-x:auto;overflow-y:visible}#holdDialog .batch-row{grid-template-columns:112px 112px 150px 118px 118px 140px 190px;min-width:980px;width:max-content}#holdDialog .batch-status{grid-column:auto}#holdDialog .batch-field label{font-size:12px}}
 </style></head><body><header class="top"><div class="sub">🐼 PANDA STRATEGY · 手册规则重建版</div><h1>熊猫策略桌面工具</h1><div class="row" style="margin-top:8px"><div class="sub">策略基线 configVersion r864 · 行情按交易时段自动刷新</div><button class="secondary" style="flex:0 0 auto;background:#fff;color:#a9151b;border:0;font-weight:700" onclick="manualRefresh()">↻ 更新/刷新</button></div></header><main class="wrap">
 <nav class="tabs"><button class="on" data-tab="home">看板</button><button data-tab="hold">持股</button><button data-tab="pick">推荐</button><button data-tab="sim">模拟盘</button><button data-tab="rules">策略</button><button data-tab="research">研究中心</button></nav>
 <section id="research" class="panel"><div class="card"><b>专业量化研究中心</b><p class="muted">研究工具不改变手册原有MA10双确认与Top4交易规则。研究排名仅用于分析，不自动成为交易信号。</p><div class="grid"><div><div class="muted">持仓市值</div><div class="metric" id="rxValue">—</div></div><div><div class="muted">持仓浮盈亏</div><div class="metric" id="rxPnl">—</div></div><div><div class="muted">最大单一持仓占比</div><div class="metric" id="rxSingle">—</div></div><div><div class="muted">最大行业集中度</div><div class="metric" id="rxSector">—</div></div></div><button class="secondary" onclick="renderResearch()">↻ 更新组合风险分析</button><div id="rxRisk" class="muted">等待持仓和行情数据</div></div><div class="card"><b>多因子研究筛选器</b><p class="muted">使用已导入的真实股票池及历史K线，计算趋势、20/60日动量、MA10偏离和流动性；不改变官方Top4规则。</p><div class="row"><div><label>筛选市场</label><select id="rxPool"><option value="all">全部</option><option value="bull">牛市池</option><option value="bear">熊市池</option></select></div><div><label>趋势条件</label><select id="rxTrend"><option value="all">全部</option><option value="up">收盘高于MA20</option><option value="strong">MA10&gt;MA20&gt;MA60</option></select></div></div><button class="secondary" onclick="runResearchScreener()">运行多因子筛选</button><div id="rxScreener" class="muted">导入历史K线后可筛选。</div></div><div class="card"><b>策略绩效分析 / 回测结果导入</b><p class="muted">上传按日期排序的净值CSV，至少包含 date,nav 两列；可选 benchmark。计算年化收益、最大回撤、波动率、Sharpe、Calmar和相对基准收益。没有净值序列不显示虚构绩效。</p><input id="rxBacktestFile" type="file" accept=".csv,text/csv"><button class="primary" onclick="importBacktestSeries()">分析净值曲线</button><div id="rxBacktest" class="muted">尚未导入回测净值序列。</div></div><div class="card"><b>数据质量与审计中心</b><div id="rxDataAudit" class="muted">运行审计后显示数据日期、行情源、缺失字段及风险。</div><button class="secondary" onclick="runResearchAudit()">运行数据质量审计</button></div></section>
@@ -118,7 +127,7 @@ th,td{white-space:normal;overflow-wrap:anywhere;word-break:break-word;vertical-a
 <div class="row"><button class="primary" onclick="saveHoldingBatch()">保存全部20条持仓</button><button class="secondary" onclick="resetHoldingBatch()">重新载入已保存持仓</button></div>
 <p id="holdEditHint" class="muted">可一次性维护四个账户的持仓。保存前会检查代码、名称、成本价、数量和重复记录。</p>
 </div>
-<div class="dialog-section"><b>图片识别导入持仓</b><p class="muted">选择券商持仓截图，OCR识别代码、名称和数字。不同券商截图列顺序不同，识别结果需核对后再更新。</p><label>导入到哪个账户</label><select id="ocrAccount"><option>张波</option><option>杜玲玲</option><option>张佳伦</option><option>张佳铭</option></select><input id="holdingImage" type="file" accept="image/*"><button class="secondary" onclick="recognizeHoldingImage()">识别图片</button><span id="ocrStatus" class="muted">尚未识别</span><div id="ocrPreview"></div><div class="row"><button class="primary" onclick="applyOcrHoldings()">核对无误，更新该账户持仓</button><button class="secondary" onclick="clearOcrPreview()">清空识别结果</button></div><p class="muted">确认更新时仅替换所选账户的持仓，不影响其他三个账户；若识别错误，请先在下方预览表修改。</p></div>
+<div class="dialog-section"><b>图片识别导入持仓</b><p class="muted">选择完整、清晰的券商持仓截图。识别代码和名称后，数量/成本仅在字段标签明确时自动填入；否则留空待核对，避免把市值或可用数量误当买入数据。</p><label>导入到哪个账户</label><select id="ocrAccount"><option>张波</option><option>杜玲玲</option><option>张佳伦</option><option>张佳铭</option></select><input id="holdingImage" type="file" accept="image/*"><button class="secondary" onclick="recognizeHoldingImage()">识别图片</button><span id="ocrStatus" class="muted">尚未识别</span><div id="ocrPreview"></div><div class="row"><button class="primary" onclick="applyOcrHoldings()">核对无误，更新该账户持仓</button><button class="secondary" onclick="clearOcrPreview()">清空识别结果</button></div><p class="muted">确认更新时仅替换所选账户的持仓，不影响其他三个账户；若识别错误，请先在下方预览表修改。</p></div>
 </div></dialog></div></section>
 <section id="pick" class="panel"><div class="card"><div class="row"><b>每日ETF精选 · 10只观察池</b><button class="secondary" onclick="loadEtfRecommendations(true)">↻ 更新推荐</button></div><p class="muted">按最新可用有效日K计算趋势、5/20/60日动量、流动性和波动率。数据日期随行情源更新；缺失或过期数据不强行补位。</p><div id="etfAsOf" class="muted">等待获取有效日K</div><div id="etfRecommendations" class="muted">正在计算ETF候选…</div></div><div class="card"><b>个股推荐 · MA10 双确认</b><p class="muted">专业多因子选股：盈利质量、估值、成长、3/5/7日短周期动量、MA5/10/20/60趋势、量价配合、成交量比、换手率、近20日成交额流动性、KDJ与波动风险综合评分。588110决定市场股票池；MA10双日确认作为交易时机过滤，不再单独决定排名。财务数据缺失会明确标注，不会伪造。</p><button class="secondary" onclick="runProfessionalScreener()">↻ 重新计算个股多因子排名</button><div id="recommendations" class="muted">尚无可验证股票池。请导入真实数据文件。</div><dialog id="stockDetailDialog"><div class="sd-head"><div class="row"><b id="sdTitle">证券全量数据</b><button class="secondary" style="flex:0 0 auto" onclick="document.getElementById('stockDetailDialog').close()">关闭</button></div><div class="muted" id="sdMeta"></div></div><div class="sd-body" id="sdBody"></div></dialog><dialog id="signalExplainDialog"><div class="sd-head"><div class="row"><b id="signalExplainTitle">买卖点触发说明</b><button class="secondary" style="flex:0 0 auto" onclick="document.getElementById('signalExplainDialog').close()">关闭</button></div><div class="muted" id="signalExplainMeta"></div></div><div class="sd-body" id="signalExplainBody"></div></dialog></div><div class="card"><b>导入行情与股票池</b><p class="muted">导入真实 JSON。文件不会自动补造股票或历史K线。</p><input type="file" id="jsonFile" accept=".json,application/json"><button class="primary" onclick="importJSON()">导入并校验</button> <button class="secondary" onclick="downloadTemplate()">下载数据模板</button></div><div class="card"><b>单股 MA10 校验器</b><label>最近10个收盘价（从早到晚，逗号分隔）</label><textarea id="closes" rows="2" placeholder="10.1,10.2,10.0,……"></textarea><label>当前参考价</label><input id="refPrice" type="number" step=".0001"><button class="secondary" onclick="calcOne()">计算 MA10</button><p id="oneResult" class="muted"></p></div></section>
 <section id="sim" class="panel"><div class="card"><b>模拟盘 · 非实盘</b><p class="muted">独立模拟账户；不连接券商，不构成真实交易。</p><div class="grid"><div><span class="muted">可用资金</span><div class="metric" id="cash">100,000</div></div><div><span class="muted">模拟持仓数</span><div class="metric" id="simCount">0</div></div></div><label>股票代码</label><input id="sCode"><div class="row"><div><label>方向</label><select id="sSide"><option value="buy">买入</option><option value="sell">卖出</option></select></div><div><label>数量（100股整数倍）</label><input id="sQty" type="number" step="100"></div></div><div class="row"><div><label>成交价</label><input id="sPrice" type="number" step=".01"></div><div><label>当日涨跌幅%</label><input id="sChange" type="number" step=".01"></div></div><label><input id="sHalt" type="checkbox" style="width:auto"> 停牌</label><button class="primary" onclick="simTrade()">记录模拟交易</button><p class="muted">佣金万2.5、卖出印花税千1、滑点0.1%；T+1；涨跌停/停牌校验，缺少涨跌幅数据时拦截交易。</p><div id="simLog"></div></div></section>
@@ -287,18 +296,29 @@ function updateBatchAmount(row){
 }
 function batchRowValues(row){const get=k=>row.querySelector("[data-field="+k+"]")?.value??"";return {account:get("account"),code:normalizeSecurityCode(get("code")),name:get("name").trim(),cost:Number(get("cost")),qty:Number(get("qty"))}}
 function scheduleBatchCodeLookup(row,immediate=false){
- if(!row)return;const input=row.querySelector("[data-field=code]"),code=normalizeSecurityCode(input.value),seq=++lookupSeq;
- clearTimeout(nameLookupTimer);
+ if(!row)return;
+ const input=row.querySelector("[data-field=code]"),code=normalizeSecurityCode(input.value);
+ row._lookupSeq=(row._lookupSeq||0)+1;const seq=row._lookupSeq;
+ if(row._lookupTimer)clearTimeout(row._lookupTimer);
  if(!code){row.querySelector("[data-field=name]").value="";row.querySelector("[data-field=status]").textContent=input.value?"请输入完整6位代码":"等待录入";return}
  if(code.length!==6)return;
  const run=async()=>{
-  const status=row.querySelector("[data-field=status]");status.textContent="正在查询证券名称…";
-  try{const x=await resolveSecurity(code);if(seq!==lookupSeq&&row.querySelector("[data-field=code]").value!==code)return;
+  const status=row.querySelector("[data-field=status]");
+  status.textContent="正在查询证券名称…";
+  try{
+   const x=await resolveSecurity(code);
+   if(seq!==row._lookupSeq||normalizeSecurityCode(row.querySelector("[data-field=code]").value)!==code)return;
    if(!x?.name)throw Error("证券目录未返回名称");
-   row.querySelector("[data-field=code]").value=code;row.querySelector("[data-field=name]").value=x.name;status.textContent="名称匹配成功："+x.name;
-  }catch(e){status.textContent="名称查询失败："+e.message+"；请稍后重试";row.querySelector("[data-field=name]").value=""}
+   row.querySelector("[data-field=code]").value=code;
+   row.querySelector("[data-field=name]").value=x.name;
+   status.textContent="名称匹配成功："+x.name;
+  }catch(e){
+   if(seq!==row._lookupSeq)return;
+   status.textContent="名称查询失败："+e.message+"；请稍后重试";
+   row.querySelector("[data-field=name]").value="";
+  }
  };
- if(immediate)run();else nameLookupTimer=setTimeout(run,350);
+ if(immediate)run();else row._lookupTimer=setTimeout(run,350);
 }
 async function getStockDirectory(force=false){
  if(!force&&stockDirectoryCache&&Date.now()-stockDirectoryAt<5*60*1000)return stockDirectoryCache;
@@ -442,32 +462,30 @@ async function recognizeHoldingImage(){
  }finally{for(const w of workers){try{await w.terminate()}catch(e){}}if(button)button.disabled=false}
 }
 function parseHoldingOcr(raw,data){
- // 优先使用Tesseract的完整行文本；不再把words聚类、lines和raw重复拼接后抢先去重。
+ // 以完整识别行作为基础；优先保留证券代码及名称，不根据无标签数字猜测买入数量/成本。
  let lines=[];
  if(Array.isArray(data?.lines)&&data.lines.length)lines=data.lines.map(x=>String(x.text||"").trim()).filter(Boolean);
  else if(Array.isArray(data?.words)&&data.words.length){
   const words=data.words.filter(w=>w.text&&w.bbox&&Number.isFinite(w.bbox.y0)&&Number.isFinite(w.bbox.y1)).map(w=>({text:String(w.text).trim(),x:(w.bbox.x0+w.bbox.x1)/2,y:(w.bbox.y0+w.bbox.y1)/2,h:Math.max(1,w.bbox.y1-w.bbox.y0)})).filter(w=>w.text).sort((a,b)=>a.y-b.y||a.x-b.x);
-  const groups=[];for(const w of words){let g=groups.find(z=>Math.abs(z.y-w.y)<=Math.max(7,Math.min(z.h,w.h)*.55));if(!g){g={y:w.y,h:w.h,words:[]};groups.push(g)}g.words.push(w);g.y=g.words.reduce((n,x)=>n+x.y,0)/g.words.length;g.h=Math.max(g.h,w.h)}
+  const groups=[];
+  for(const w of words){let g=groups.find(z=>Math.abs(z.y-w.y)<=Math.max(7,Math.min(z.h,w.h)*.55));if(!g){g={y:w.y,h:w.h,words:[]};groups.push(g)}g.words.push(w);g.y=g.words.reduce((n,x)=>n+x.y,0)/g.words.length;g.h=Math.max(g.h,w.h)}
   lines=groups.map(g=>g.words.sort((a,b)=>a.x-b.x).map(w=>w.text).join(" "));
- }else lines=String(raw||"").split(/\\r?\\n/);
- const out=[],seen=new Set(),ignore=/^(证券代码|股票代码|代码|证券名称|股票名称|名称|持仓|持仓数量|股票余额|可用数量|成本价|最新价|市值|盈亏|盈亏比例|资产|总资产|查询|买入|卖出|股份|数量)$/;
+ }else lines=String(raw||"").split(/\r?\n/);
+ const out=[],seen=new Set();
+ const ignore=/^(证券代码|股票代码|代码|证券名称|股票名称|名称|持仓|持仓数量|股票余额|可用数量|成本价|最新价|市值|盈亏|盈亏比例|资产|总资产|查询|买入|卖出|股份|数量)$/;
  for(const source of lines){
-  const line=String(source).replace(/[，,]/g," ").replace(/[：:]/g," ").replace(/\\s+/g," ").trim();
-  const m=line.match(/(?:^|\\D)(\\d{6})(?:\\D|$)/);if(!m)continue;
+  const line=String(source).replace(/[，,]/g," ").replace(/[：:]/g," ").replace(/\s+/g," ").trim();
+  const m=line.match(/(?:^|\D)(\d{6})(?:\D|$)/);if(!m)continue;
   const code=m[1],rest=line.replace(code," ");
-  const names=(rest.match(/[\\u4e00-\\u9fffA-Za-z]{2,18}(?:ETF|LOF)?/g)||[]).filter(n=>!ignore.test(n)&&!/(证券代码|股票代码|持仓数量|可用数量|成本价|最新价|盈亏比例)/.test(n));
-  const name=names.sort((x,y)=>y.length-x.length)[0]||"";
-  const key=code;if(seen.has(key))continue;seen.add(key);
-  const qtyMatch=line.match(/(?:持仓数量|股票余额|持有数量|证券余额|股份|数量)\\s*[:：]?\\s*([\\d,]+)/);
-  const costMatch=line.match(/(?:摊薄成本|持仓成本|成本价|买入均价|成本)\\s*[:：]?\\s*(\\d+(?:\\.\\d+)?)/);
-  const nums=rest.replace(name," ").match(/\\d[\\d,]*(?:\\.\\d+)?/g)||[];
-  const values=nums.map(v=>Number(v.replace(/,/g,""))).filter(n=>Number.isFinite(n)&&n>0);
-  // 未找到明确列名时只作候选值，预览中明确提示核对，绝不静默写入账户。
-  const qty=qtyMatch?Number(qtyMatch[1].replace(/,/g,"")):(values.find(n=>Number.isInteger(n)&&n>=1&&n<=100000000)||0);
-  const decimals=values.filter(n=>!Number.isInteger(n)&&n>0&&n<100000);
-  const cost=costMatch?Number(costMatch[1]):(decimals[0]||0);
+  const names=(rest.match(/[\u4e00-\u9fffA-Za-z]{2,18}(?:ETF|LOF)?/g)||[]).filter(n=>!ignore.test(n)&&!/(证券代码|股票代码|持仓数量|可用数量|成本价|最新价|盈亏比例)/.test(n));
+  const name=names.sort((a,b)=>b.length-a.length)[0]||"";
+  if(seen.has(code))continue;seen.add(code);
+  const qtyMatch=line.match(/(?:持仓数量|股票余额|持有数量|证券余额|股份|数量)\s*[:：]?\s*([\d,]+)/);
+  const costMatch=line.match(/(?:摊薄成本|持仓成本|成本价|买入均价|成本)\s*[:：]?\s*(\d+(?:\.\d+)?)/);
+  const qty=qtyMatch?Number(qtyMatch[1].replace(/,/g,"")):0;
+  const cost=costMatch?Number(costMatch[1]):0;
   const explicit=!!qtyMatch&&!!costMatch;
-  out.push({code,name,qty,cost,matchStatus:explicit?"字段标签匹配，请核对":"代码已提取；数量/成本为候选值，请逐项核对"});
+  out.push({code,name,qty,cost,matchStatus:explicit?"字段标签匹配，请核对":(!qtyMatch&&!costMatch?"已提取代码；截图未提供可明确定位的数量/成本字段，需手动补录":"部分字段已识别；未明确的数量或成本留空，需手动核对")});
  }
  return out;
 }
