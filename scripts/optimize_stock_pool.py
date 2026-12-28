@@ -191,6 +191,7 @@ def market_ok(market, previous_market, mode):
 
 
 def simulate_portfolio(dates, features, market, cfg):
+    """Daily portfolio simulator: close signals execute next open; T+1 is explicit."""
     cash = 1.0
     positions = {}
     pending_sells = set()
@@ -199,101 +200,92 @@ def simulate_portfolio(dates, features, market, cfg):
     max_dd = 0.0
     equity_curve = []
     completed_trades = []
+
+    def close_position(code, pos, fill):
+        nonlocal cash
+        cash += pos["shares"] * fill * (1 - SELL_FEE)
+        completed_trades.append(fill / pos["entry"] * (1 - BUY_FEE) * (1 - SELL_FEE) - 1)
+        positions.pop(code, None)
+        pending_sells.discard(code)
+
     for date_index, day in enumerate(dates):
         today = {code: rows.get(day) for code, rows in features.items()}
-        # Execute close-generated sell instructions at the next session open.
+
+        # Close signals generated yesterday are executed at today's open.
         for code in list(pending_sells):
-            pos = positions.get(code)
-            f = today.get(code)
+            pos, f = positions.get(code), today.get(code)
             if pos and f:
-                bar = f["bar"]
-                proceeds = pos["shares"] * float(bar["open"]) * (1 - SELL_FEE)
-                completed_trades.append(float(bar["open"]) / pos["entry"] * (1 - BUY_FEE) * (1 - SELL_FEE) - 1)
-                cash += proceeds
-                del positions[code]
-                pending_sells.discard(code)
-        # Stops use the peak close known before today's session; no same-day high/low look-ahead.
+                close_position(code, pos, float(f["bar"]["open"]))
+
+        # Protective stops: only positions carried into this session are sellable (T+1).
         for code in list(positions):
-            pos = positions[code]
-            f = today.get(code)
-            if not f:
+            pos, f = positions[code], today.get(code)
+            if not f or pos["entry_date"] == day:
                 continue
             bar = f["bar"]
-            # A-share T+1: a position opened at today's open cannot be stopped/sold today.
-            if pos["hold"] == 0:
-                continue
             stop = max(pos["entry"] * (1 - cfg["stop"]), pos["peak"] * (1 - cfg["stop"]))
             open_price, low = float(bar["open"]), float(bar["low"])
             fill = open_price if open_price <= stop else (stop if low <= stop else None)
             if fill is not None:
-                cash += pos["shares"] * fill * (1 - SELL_FEE)
-                completed_trades.append(fill / pos["entry"] * (1 - BUY_FEE) * (1 - SELL_FEE) - 1)
-                del positions[code]
-                pending_sells.discard(code)
-        # Execute eligible buys at today's open, with no more than four equal-weight slots.
+                close_position(code, pos, fill)
+
+        # Execute previous-close buy signals at today's open.
         for code in pending_buys:
             if code in positions or len(positions) >= MAX_POSITIONS:
                 continue
             f = today.get(code)
             if not f or cash <= 0:
                 continue
-            bar = f["bar"]
-            open_price = float(bar["open"])
+            open_price = float(f["bar"]["open"])
             equity_open = cash + sum(p["shares"] * p["last_close"] for p in positions.values())
             budget = min(cash, equity_open / MAX_POSITIONS)
             if open_price <= 0 or budget <= 0:
                 continue
             shares = budget * (1 - BUY_FEE) / open_price
             cash -= budget
-            positions[code] = {"shares": shares, "entry": open_price, "peak": open_price, "hold": 0, "last_close": open_price}
+            positions[code] = {
+                "shares": shares, "entry": open_price, "peak": open_price,
+                "entry_date": day, "hold_days": 0, "last_close": open_price
+            }
         pending_buys = []
-        # Intraday stop checks, then update close/holding state.
+
+        # Mark carried positions at close and update trailing peaks.
         for code in list(positions):
-            pos = positions[code]
-            f = today.get(code)
+            pos, f = positions[code], today.get(code)
             if not f:
                 continue
-            bar = f["bar"]
-            # Enforce T+1 for positions opened earlier in this same session.
-            if pos["hold"] == 0:
-                continue
-            stop = max(pos["entry"] * (1 - cfg["stop"]), pos["peak"] * (1 - cfg["stop"]))
-            open_price, low = float(bar["open"]), float(bar["low"])
-            fill = open_price if open_price <= stop else (stop if low <= stop else None)
-            if fill is not None:
-                cash += pos["shares"] * fill * (1 - SELL_FEE)
-                completed_trades.append(fill / pos["entry"] * (1 - BUY_FEE) * (1 - SELL_FEE) - 1)
-                del positions[code]
-                continue
-            pos["hold"] += 1
-            pos["last_close"] = float(bar["close"])
+            if pos["entry_date"] != day:
+                bar = f["bar"]
+                stop = max(pos["entry"] * (1 - cfg["stop"]), pos["peak"] * (1 - cfg["stop"]))
+                open_price, low = float(bar["open"]), float(bar["low"])
+                fill = open_price if open_price <= stop else (stop if low <= stop else None)
+                if fill is not None:
+                    close_position(code, pos, fill)
+                    continue
+                pos["hold_days"] += 1
+            pos["last_close"] = float(f["bar"]["close"])
             pos["peak"] = max(pos["peak"], pos["last_close"])
+
         equity = cash + sum(p["shares"] * p["last_close"] for p in positions.values())
         equity_peak = max(equity_peak, equity)
-        max_dd = max(max_dd, (equity_peak - equity) / equity_peak if equity_peak else 0)
+        max_dd = max(max_dd, (equity_peak - equity) / equity_peak if equity_peak else 0.0)
         equity_curve.append(equity)
-        # Signals are computed at today's close and can only trade next session.
+
+        # Generate exit/buy signals after the close; fills can occur no earlier than tomorrow.
         for code, pos in list(positions.items()):
             f = today.get(code)
             if not f or not f["prev"]:
                 continue
             exit_period = cfg["exit"]
             ma_now = f.get("ma" + str(exit_period))
-            ma_prev = None
-            prev = f["prev"]
-            idx = f["i"]
-            # Reconstruct prior exit MA from the preceding feature record.
-            prev_rows = features[code]
-            prev_feature = prev_rows.get(prev["date"])
-            if prev_feature:
-                ma_prev = prev_feature.get("ma" + str(exit_period))
-            below = ma_now is not None and ma_prev is not None and f["close"] < ma_now and f["prev_close"] < ma_prev
-            # Ordinary MA exits respect the 5-session minimum hold; max-hold, hard stop,
-            # and market-regime exits remain higher-priority exceptions.
-            if (below and pos["hold"] >= 5) or pos["hold"] >= cfg["max_hold"]:
+            prev_feature = features[code].get(f["prev"]["date"])
+            ma_prev = prev_feature.get("ma" + str(exit_period)) if prev_feature else None
+            below = (ma_now is not None and ma_prev is not None
+                     and f["close"] < ma_now and f["prev_close"] < ma_prev)
+            if (below and pos["hold_days"] >= 5) or pos["hold_days"] >= cfg["max_hold"]:
                 pending_sells.add(code)
+
         m = market.get(day)
-        # Exit only after two consecutive daily closes below their own MA10 values.
         risk_off = bool(m and m.get("below10x2"))
         if cfg["regime_exit"] and risk_off:
             pending_sells.update(positions.keys())
@@ -310,20 +302,20 @@ def simulate_portfolio(dates, features, market, cfg):
                     candidates.append((rank_score(f, cfg["score"]), code))
             candidates.sort(reverse=True)
             pending_buys = [code for _, code in candidates[:MAX_POSITIONS-len(positions)]]
-    # Liquidate open positions at the final close for comparable fold returns.
-    for pos in positions.values():
-        cash += pos["shares"] * pos["last_close"] * (1 - SELL_FEE)
-        completed_trades.append(pos["last_close"] / pos["entry"] * (1 - BUY_FEE) * (1 - SELL_FEE) - 1)
+
+    # Mark all remaining holdings to the final available close and liquidate for fold accounting.
+    for code, pos in list(positions.items()):
+        close_position(code, pos, pos["last_close"])
     final_return = (cash - 1) * 100
     wins = sum(1 for x in completed_trades if x > 0)
     return {
-        "returnPct": final_return, "maxDrawdownPct": max_dd * 100,
+        "returnPct": final_return,
+        "maxDrawdownPct": max_dd * 100,
         "trades": len(completed_trades),
         "winRatePct": wins / len(completed_trades) * 100 if completed_trades else None,
-        "equityEnd": cash
+        "equityEnd": cash,
+        "equityCurve": equity_curve
     }
-
-
 def summarize(results):
     if not results:
         return {"folds": 0, "meanReturnPct": None, "medianReturnPct": None, "positiveFoldsPct": 0, "meanMaxDrawdownPct": None, "trades": 0, "winRatePct": None}
