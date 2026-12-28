@@ -266,6 +266,7 @@ def optimize(label, items, market_bars, is_etf):
     n_windows = min(WINDOWS, len(calendar)//WINDOW_DAYS)
     start = len(calendar)-n_windows*WINDOW_DAYS
     folds = [calendar[start+i*WINDOW_DAYS:start+(i+1)*WINDOW_DAYS] for i in range(n_windows)]
+    outlier_upper, outlier_lower = (50, -30) if is_etf else (80, -40)
     configs = []
     for family in ("trend", "breakout", "reversal", "residual", "dual_momentum"):
         for hold in (5, 7, 10):
@@ -277,7 +278,6 @@ def optimize(label, items, market_bars, is_etf):
                             "market": market_mode, "regime_exit": regime_exit
                         })
     sell_fee = SELL_FEE_ETF if is_etf else SELL_FEE_STOCK
-    outlier_upper, outlier_lower = (50, -30) if is_etf else (80, -40)
     evaluated = []
     train_n = max(1, n_windows//2)
     val_n = max(1, (n_windows-train_n)//2)
