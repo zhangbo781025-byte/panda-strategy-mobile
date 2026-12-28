@@ -71,7 +71,7 @@ def tencent(code):
         if c<=0:continue
         bars.append({"date":str(day)[:10],"open":o or c,"close":c,"high":hi or c,"low":lo or c,"volume":v,"amount":amt,"turnover":None,"source":"腾讯财经日K","adjustment":"前复权"})
     if len(bars)<60:raise RuntimeError("腾讯前复权有效日K不足60根: "+str(len(bars)))
-    return bars[-240:]
+    return bars[-760:]
 
 def fetch(item):
     errors=[]
