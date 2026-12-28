@@ -17,7 +17,7 @@ def eastmoney(code):
     market="1" if code.startswith(("5","6","9")) else "0"
     p={"secid":f"{market}.{code}","fields1":"f1,f2,f3,f4,f5,f6","fields2":"f51,f52,f53,f54,f55,f56,f57,f58,f59,f60,f61","klt":"101","fqt":"1","end":"20500101","lmt":"240","ut":"7eea3edcaed734bea9cbfc24409ed989"}
     errors=[]
-    for host in ("https://push2his.eastmoney.com",):
+    for host in ("https://push2his.eastmoney.com","https://push2delay.eastmoney.com","https://push2.eastmoney.com"):
         try:
             j=get_json(host+"/api/qt/stock/kline/get?"+urllib.parse.urlencode(p))
             rows=(j.get("data") or {}).get("klines") or []
@@ -41,13 +41,35 @@ def tencent(code):
     j=get_json(url,"https://gu.qq.com/")
     node=((j.get("data") or {}).get(symbol) or {})
     rows=node.get("qfqday") or []
+    if isinstance(rows,dict):
+        for key in ("data","klines","list","rows","qfqday"):
+            if isinstance(rows.get(key),list):
+                rows=rows[key];break
+        else:
+            rows=[rows] if any(k in rows for k in ("date","day","close")) else list(rows.values())
+    def num(value,default=0.0):
+        if isinstance(value,dict):
+            for key in ("value","price","close","amount","volume","v","data"):
+                if key in value:
+                    return num(value[key],default)
+            for child in value.values():
+                try:return num(child,default)
+                except Exception:pass
+            return default
+        try:return float(value) if value not in (None,"") else default
+        except Exception:return default
     bars=[]
     for a in rows:
-        if len(a)<6:continue
-        c=float(a[2] or 0)
+        if isinstance(a,dict):
+            day=a.get("date") or a.get("day") or a.get("time") or ""
+            c=num(a.get("close"))
+            o=num(a.get("open"),c);hi=num(a.get("high"),c);lo=num(a.get("low"),c)
+            v=num(a.get("volume"));amt=num(a.get("amount"),v*c*100)
+        else:
+            if not isinstance(a,(list,tuple)) or len(a)<6:continue
+            day=a[0];o=num(a[1]);c=num(a[2]);hi=num(a[3],c);lo=num(a[4],c);v=num(a[5]);amt=num(a[6],v*c*100) if len(a)>6 else v*c*100
         if c<=0:continue
-        v=float(a[5] or 0)
-        bars.append({"date":str(a[0])[:10],"open":float(a[1] or c),"close":c,"high":float(a[3] or c),"low":float(a[4] or c),"volume":v,"amount":float(a[6]) if len(a)>6 else v*c*100,"turnover":None,"source":"腾讯财经日K","adjustment":"前复权"})
+        bars.append({"date":str(day)[:10],"open":o or c,"close":c,"high":hi or c,"low":lo or c,"volume":v,"amount":amt,"turnover":None,"source":"腾讯财经日K","adjustment":"前复权"})
     if len(bars)<60:raise RuntimeError("腾讯前复权有效日K不足60根: "+str(len(bars)))
     return bars[-240:]
 
