@@ -365,7 +365,7 @@ def self_test():
         }
     features = {"X": {"d1": feat("d1",100,100,99), "d2": feat("d2",100,90,80), "d3": feat("d3",80,80,79,50,0)}}
     market = {d: {"below20x2": False} for d in days}
-    cfg = {"family":"reversal","max_hold":5,"stop":"0.06","market":"none","regime_exit":False}
+    cfg = {"family":"reversal","max_hold":5,"stop":"0.06","market":"none","regime_exit":False,"outlierUpper60Pct":80,"outlierLower60Pct":-40}
     result = simulate(days, features, market, cfg, SELL_FEE_STOCK)
     if result["trades"] != 1 or not (-7 < result["returnPct"] < -4):
         raise RuntimeError("T+1/stop self-test failed: " + json.dumps(result))
