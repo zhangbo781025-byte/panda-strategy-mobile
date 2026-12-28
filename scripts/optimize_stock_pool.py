@@ -94,7 +94,8 @@ def make_market_features(bars):
         result[bar["date"]] = {
             "close": closes[i], "ma10": ma(10), "ma20": ma(20),
             "prev_close": closes[i-1] if i else None,
-            "prev_ma10": ma(10, i-1)
+            "prev_ma10": ma(10, i-1),
+            "above10x2": bool(ma(10) is not None and ma(10, i-1) is not None and closes[i] > ma(10) and closes[i-1] > ma(10, i-1))
         }
     return result
 
@@ -134,7 +135,7 @@ def market_ok(market, previous_market, mode):
         return True
     if not market or not previous_market or market["ma10"] is None or previous_market["ma10"] is None:
         return False
-    above = market["close"] > market["ma10"] and previous_market["close"] > previous_market["ma10"]
+    above = bool(market.get("above10x2"))
     if mode == "ma10":
         return above
     return above and market["ma20"] is not None and market["close"] > market["ma20"]
@@ -235,10 +236,13 @@ def simulate_portfolio(dates, features, market, cfg):
             if below or pos["hold"] >= cfg["max_hold"]:
                 pending_sells.add(code)
         m = market.get(day)
-        mi = dates.index(day) if False else date_index
-        prev_day = dates[mi-1] if mi > 0 else None
-        pm = market.get(prev_day) if prev_day else None
-        if len(positions) < MAX_POSITIONS and market_ok(m, pm, cfg["market"]):
+        risk_off = bool(m and m.get("ma10") is not None and not m.get("above10x2"))
+        if cfg["regime_exit"] and risk_off:
+            pending_sells.update(positions.keys())
+        allow_new = market_ok(m, None, cfg["market"])
+        if cfg["regime_exit"] and risk_off:
+            allow_new = False
+        if len(positions) < MAX_POSITIONS and allow_new:
             candidates = []
             for code, rows in features.items():
                 if code in positions:
@@ -290,18 +294,20 @@ def main():
     start0 = len(calendar) - folds * WINDOW
     fold_dates = [calendar[start0 + k*WINDOW:start0 + (k+1)*WINDOW] for k in range(folds)]
     configs = []
-    for entry in (5, 10, 12):
-        for trend in ("none", "ma20up", "ma60"):
+    for entry in (8, 10, 12):
+        for trend in ("ma20up", "ma60"):
             for exit_period in (5, 10, 20):
-                for stop in (0.06, 0.08, 0.10):
+                for stop in (0.08, 0.10):
                     for max_hold in (5, 7, 10):
                         for market_mode in ("none", "ma10", "ma10ma20"):
-                            for score_mode in ("fast", "balanced"):
-                                configs.append({
-                                    "entry": entry, "trend": trend, "exit": exit_period,
-                                    "stop": stop, "max_hold": max_hold,
-                                    "market": market_mode, "score": score_mode
-                                })
+                            for regime_exit in (False, True):
+                                for score_mode in ("fast", "balanced"):
+                                    configs.append({
+                                        "entry": entry, "trend": trend, "exit": exit_period,
+                                        "stop": stop, "max_hold": max_hold,
+                                        "market": market_mode, "regime_exit": regime_exit,
+                                        "score": score_mode
+                                    })
     evaluated = []
     for n, cfg in enumerate(configs, 1):
         fold_results = [simulate_portfolio(days, features, market, cfg) for days in fold_dates]
@@ -314,7 +320,7 @@ def main():
         if n % 100 == 0:
             print("Optimized", n, "of", len(configs), flush=True)
     evaluated.sort(key=lambda x: x["objective"], reverse=True)
-    baseline_cfg = {"entry": 10, "trend": "ma20up", "exit": 10, "stop": 0.10, "max_hold": 7, "market": "none", "score": "balanced"}
+    baseline_cfg = {"entry": 10, "trend": "ma20up", "exit": 10, "stop": 0.10, "max_hold": 7, "market": "none", "regime_exit": False, "score": "balanced"}
     baseline = next((x for x in evaluated if x["config"] == baseline_cfg), None)
     leaders = evaluated[:20]
     robust = [x for x in leaders if
@@ -327,11 +333,11 @@ def main():
     # No candidate is promoted unless it clears the unseen final fold.
     promoted = robust[0] if robust else None
     payload = {
-        "version": "2026.12.28.42", "generatedAt": dt.datetime.now(dt.timezone.utc).isoformat(),
+        "version": "2026.12.28.43", "generatedAt": dt.datetime.now(dt.timezone.utc).isoformat(),
         "asOf": calendar[-1], "universeCount": len(items), "marketVaneBars": len(vane),
         "historyBarsMedian": sorted(len(x.get("history") or []) for x in items)[len(items)//2],
         "folds": [{"start": x[0], "end": x[-1], "days": len(x)} for x in fold_dates],
-        "rounds": len(configs), "execution": "信号在收盘后生成，下一交易日开盘成交；止损仅使用此前已知高点与当日开盘/最低价；单边佣金万2.5、滑点0.1%，卖出印花税0.1%；最多4只、等权槽位、空仓保留现金。",
+        "rounds": len(configs), "execution": "信号在收盘后生成，下一交易日开盘成交；止损仅使用此前已知高点与当日开盘/最低价；可选588110连续两日跌破MA10后次日退出全部持仓；单边佣金万2.5、滑点0.1%，卖出印花税0.1%；最多4只、等权槽位、空仓保留现金。",
         "baseline": baseline, "bestTrainingCandidates": leaders[:10],
         "bestOutOfSampleAmongTop20": sorted(leaders, key=lambda x: x["outOfSample"]["meanReturnPct"] or -999, reverse=True)[:5],
         "promotedStrategy": promoted,
