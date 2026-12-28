@@ -77,7 +77,7 @@ def make_market_features(bars):
 
 
 def signal_score(f, family, m):
-    required = ("ma20", "ma60", "r5", "r20", "r60", "atr14", "rsi2")
+    required = ("ma20", "ma60", "ma60_prev10", "ma20_prev5", "ma5", "r5", "r20", "r60", "atr14", "rsi2")
     if not f or any(f.get(k) is None for k in required):
         return None
     c = f["close"]
