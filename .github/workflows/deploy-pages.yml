@@ -1,0 +1,67 @@
+name: Deploy Panda Strategy to GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: github-pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Prepare mobile PWA for GitHub Pages subpath
+        run: |
+          mkdir -p _site
+          cp index.html panda-icon.svg sw.js version.json recommendations.json _site/
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+          root = Path("_site")
+          manifest = json.loads((root / "manifest.json").read_text()) if (root / "manifest.json").exists() else {}
+          manifest["start_url"] = "./"
+          manifest["scope"] = "./"
+          for icon in manifest.get("icons", []):
+              icon["src"] = "./panda-icon.svg"
+          (root / "manifest.json").write_text(json.dumps(manifest, ensure_ascii=False))
+          html = (root / "index.html").read_text()
+          html = html.replace('href="/manifest.json"', 'href="./manifest.json"')
+          html = html.replace('href="/panda-icon.svg"', 'href="./panda-icon.svg"')
+          html = html.replace('register("/sw.js",{scope:"/"', 'register("./sw.js",{scope:"./"')
+          html = html.replace('fetch("/version.json?', 'fetch("./version.json?')
+          (root / "index.html").write_text(html)
+          sw = (root / "sw.js").read_text()
+          sw = sw.replace('cache.put("/", response.clone())', 'cache.put(self.registration.scope, response.clone())')
+          sw = sw.replace('caches.match("/")', 'caches.match(self.registration.scope)')
+          (root / "sw.js").write_text(sw)
+          PY
+
+      - name: Configure Pages
+        uses: actions/configure-pages@v5
+
+      - name: Upload site
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+  deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    needs: build
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
