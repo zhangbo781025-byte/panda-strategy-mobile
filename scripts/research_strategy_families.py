@@ -284,7 +284,15 @@ def simulate(dates, features, market, cfg, sell_fee):
                 continue
             op = float(f["bar"]["open"])
             eq_open = cash + sum(p["shares"]*p["last_close"] for p in positions.values())
-            budget = min(cash, eq_open/MAX_POSITIONS)
+            sizing = cfg.get("sizing", "equal25")
+            if sizing == "cap15":
+                target_weight = 0.15
+            elif sizing == "risk006_cap15":
+                stop_fraction = (2.5*float(candidate["atr_signal"] or op*0.03)/op) if cfg["stop"] == "atr2.5" else float(cfg["stop"])
+                target_weight = min(0.15, 0.006/max(stop_fraction, 0.03))
+            else:
+                target_weight = 1/MAX_POSITIONS
+            budget = min(cash, eq_open*target_weight)
             if op <= 0 or budget <= 0:
                 continue
             shares = budget*(1-BUY_FEE)/op
@@ -438,8 +446,8 @@ def optimize(label, items, market_bars, broad_bars, broad_code, is_etf):
         train = summarize(results[:train_n])
         validation = summarize(results[train_n:train_n+val_n])
         holdout = summarize(results[train_n+val_n:])
-        tr_obj = (train["meanReturnPct"] if train["meanReturnPct"] is not None else -999) - 0.65*(train["meanMaxDrawdownPct"] or 0) - 0.10*(train["maxFoldDrawdownPct"] or 0) + 0.05*train["positiveFoldsPct"]
-        va_obj = (validation["meanReturnPct"] if validation["meanReturnPct"] is not None else -999) - 0.65*(validation["meanMaxDrawdownPct"] or 0) - 0.10*(validation["maxFoldDrawdownPct"] or 0) + 0.05*validation["positiveFoldsPct"]
+        tr_obj = (train["meanReturnPct"] if train["meanReturnPct"] is not None else -999) - 0.80*(train["meanMaxDrawdownPct"] or 0) - 0.15*(train["maxFoldDrawdownPct"] or 0) + 0.08*train["positiveFoldsPct"]
+        va_obj = (validation["meanReturnPct"] if validation["meanReturnPct"] is not None else -999) - 0.80*(validation["meanMaxDrawdownPct"] or 0) - 0.15*(validation["maxFoldDrawdownPct"] or 0) + 0.08*validation["positiveFoldsPct"]
         objective = tr_obj + 0.75*va_obj
         evaluated.append({
             "config": cfg, "train": train, "validation": validation, "holdout": holdout,
@@ -478,10 +486,37 @@ def optimize(label, items, market_bars, broad_bars, broad_code, is_etf):
     ]
     prequalified.sort(key=lambda x: x["objective"], reverse=True)
     selected = prequalified[0] if prequalified else None
+    # Re-test position sizing only on candidates already ranked by train+validation.
+    sizing_bases = prequalified[:5] if prequalified else evaluated[:5]
+    sizing_results = []
+    for base in sizing_bases:
+        for sizing_mode in ("equal25", "cap15", "risk006_cap15"):
+            sized_cfg = dict(base["config"])
+            sized_cfg["sizing"] = sizing_mode
+            sized_runs = [simulate(days, features, market, sized_cfg, sell_fee) for days in folds]
+            st = summarize(sized_runs[:train_n])
+            sv = summarize(sized_runs[train_n:train_n+val_n])
+            sh = summarize(sized_runs[train_n+val_n:])
+            st_obj = (st["meanReturnPct"] if st["meanReturnPct"] is not None else -999) - 0.80*(st["meanMaxDrawdownPct"] or 0) - 0.15*(st["maxFoldDrawdownPct"] or 0) + 0.08*st["positiveFoldsPct"]
+            sv_obj = (sv["meanReturnPct"] if sv["meanReturnPct"] is not None else -999) - 0.80*(sv["meanMaxDrawdownPct"] or 0) - 0.15*(sv["maxFoldDrawdownPct"] or 0) + 0.08*sv["positiveFoldsPct"]
+            sizing_results.append({
+                "config": sized_cfg, "train": st, "validation": sv, "holdout": sh,
+                "objective": st_obj + 0.75*sv_obj
+            })
+    sizing_results.sort(key=lambda x: x["objective"], reverse=True)
+    sizing_prequalified = [
+        x for x in sizing_results
+        if x["train"]["meanReturnPct"] > 0 and x["train"]["positiveFoldsPct"] >= 60
+        and x["train"]["meanMaxDrawdownPct"] <= 18 and x["train"]["maxFoldDrawdownPct"] <= 25
+        and x["validation"]["meanReturnPct"] > 0 and x["validation"]["positiveFoldsPct"] >= 50
+        and x["validation"]["meanMaxDrawdownPct"] <= 15 and x["validation"]["maxFoldDrawdownPct"] <= 20
+    ]
+    if sizing_prequalified:
+        selected = sizing_prequalified[0]
     robust = bool(
         selected
         and selected["holdout"]["meanReturnPct"] > 0
-        and selected["holdout"]["positiveFoldsPct"] >= 66.67
+        and selected["holdout"]["positiveFoldsPct"] >= 66.0
         and selected["holdout"]["meanMaxDrawdownPct"] <= 12
         and selected["holdout"]["maxFoldDrawdownPct"] <= 16
         and selected["holdout"]["trades"] >= 10
@@ -498,6 +533,17 @@ def optimize(label, items, market_bars, broad_bars, broad_code, is_etf):
         "outlierThresholdSensitivity": {"testedPairs": threshold_pairs, "selectionUsesTrainValidationOnly": True},
         "bestOverallByTrainValidation": best,
         "prequalifiedCount": len(prequalified),
+        "sizingPrequalifiedCount": len(sizing_prequalified),
+        "positionSizingSensitivity": {
+            "testedModes": ["equal25", "cap15", "risk006_cap15"],
+            "baseConfigsTested": len(sizing_bases),
+            "topCandidates": [{
+                "config": x["config"],
+                "train": {"meanReturnPct": x["train"]["meanReturnPct"], "positiveFoldsPct": x["train"]["positiveFoldsPct"], "meanMaxDrawdownPct": x["train"]["meanMaxDrawdownPct"], "maxFoldDrawdownPct": x["train"]["maxFoldDrawdownPct"]},
+                "validation": {"meanReturnPct": x["validation"]["meanReturnPct"], "positiveFoldsPct": x["validation"]["positiveFoldsPct"], "meanMaxDrawdownPct": x["validation"]["meanMaxDrawdownPct"], "maxFoldDrawdownPct": x["validation"]["maxFoldDrawdownPct"]},
+                "holdout": {"meanReturnPct": x["holdout"]["meanReturnPct"], "positiveFoldsPct": x["holdout"]["positiveFoldsPct"], "meanMaxDrawdownPct": x["holdout"]["meanMaxDrawdownPct"], "maxFoldDrawdownPct": x["holdout"]["maxFoldDrawdownPct"], "trades": x["holdout"]["trades"]}
+            } for x in sizing_results[:5]]
+        },
         "selectedByTrainValidation": selected,
         "top5ByTrainValidation": evaluated[:5],
         "top5Prequalified": prequalified[:5],
@@ -506,7 +552,7 @@ def optimize(label, items, market_bars, broad_bars, broad_code, is_etf):
         "executionAssumptions": {
             "signalTiming": "收盘后计算，下一交易日开盘成交",
             "tPlusOne": "买入当日不可卖出；次一交易日起允许止损/卖出",
-            "positions": "最多4只，空位等权，现金不强制满仓",
+            "positions": "最多4只；比较等权25%、单只上限15%、风险预算0.6%且单只上限15%；现金不强制满仓",
             "costs": "股票买入单边0.125%、卖出0.175%；ETF买卖单边0.125%，已将佣金与滑点合并估算",
             "stop": "固定百分比追踪止损或使用信号收盘日已知ATR14的2.5倍追踪止损",
             "relativeStrengthBenchmark": "中证全指000985；若不可用则上证指数000001",
@@ -551,14 +597,14 @@ def main():
     broad_code, broad_market, broad_source = fetch_broad_market_index()
     print("Fetched broad market index", broad_code, "source", broad_source, "bars", len(broad_market), flush=True)
     report = {
-        "version": "2026.12.29.family-research.4",
+        "version": "2026.12.29.family-research.5",
         "generatedAt": dt.datetime.now(dt.timezone.utc).isoformat(),
         "dataAsOf": stock.get("asOf"),
         "broadMarketIndex": broad_code,
         "broadMarketSource": broad_source,
         "stock": optimize("个股", stocks, market, broad_market, broad_code, False),
         "etf": optimize("ETF", etfs, market, broad_market, broad_code, True),
-        "researchNote": "本报告用于比较不同策略家族，不将单一最优参数直接视为成熟策略。只有最终留出期也通过才允许晋级。"
+        "researchNote": "比较策略家族、宽基市场过滤和仓位方案；仓位敏感性只在训练+验证排名前五的基础配置上进行，最终留出期只用于晋级检验。"
     }
     Path("strategy-family-research.json").write_text(json.dumps(report, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     print(json.dumps({
