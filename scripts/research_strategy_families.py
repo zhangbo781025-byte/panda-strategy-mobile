@@ -4,6 +4,8 @@ import datetime as dt
 import json
 import math
 import statistics
+import urllib.parse
+import urllib.request
 from pathlib import Path
 
 BUY_FEE = 0.00125
@@ -16,6 +18,63 @@ WINDOW_DAYS = 70
 
 def avg(xs):
     return sum(xs) / len(xs) if xs else None
+
+
+def fetch_broad_market_index():
+    """Fetch CSI All Share (000985), falling back to Shanghai Composite (000001)."""
+    errors = []
+    headers = {
+        "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/131.0 Safari/537.36",
+        "Accept": "application/json,text/plain,*/*",
+        "Referer": "https://quote.eastmoney.com/"
+    }
+    for code in ("000985", "000001"):
+        params = {
+            "secid": "1." + code, "fields1": "f1,f2,f3,f4,f5,f6",
+            "fields2": "f51,f52,f53,f54,f55,f56,f57,f58,f59,f60,f61",
+            "klt": "101", "fqt": "0", "end": "20500101", "lmt": "760",
+            "ut": "7eea3edcaed734bea9cbfc24409ed989"
+        }
+        for host in ("https://push2his.eastmoney.com", "https://push2delay.eastmoney.com", "https://push2.eastmoney.com"):
+            try:
+                url = host + "/api/qt/stock/kline/get?" + urllib.parse.urlencode(params)
+                req = urllib.request.Request(url, headers=headers)
+                with urllib.request.urlopen(req, timeout=18) as response:
+                    payload = json.loads(response.read().decode("utf-8", "replace"))
+                rows = (payload.get("data") or {}).get("klines") or []
+                bars = []
+                for row in rows:
+                    a = row.split(",")
+                    if len(a) < 5:
+                        continue
+                    close = float(a[2] or 0)
+                    if close <= 0:
+                        continue
+                    bars.append({
+                        "date": a[0], "open": float(a[1] or close),
+                        "close": close, "high": float(a[3] or close),
+                        "low": float(a[4] or close)
+                    })
+                if len(bars) >= 700:
+                    return code, bars[-760:]
+                errors.append(code + " " + host + " bars=" + str(len(bars)))
+            except Exception as exc:
+                errors.append(code + " " + host + " " + str(exc))
+    raise RuntimeError("无法取得中证全指/上证指数有效历史日线：" + "；".join(errors[-8:]))
+
+
+def benchmark_summary(bars, folds):
+    by_date = {x["date"]: x for x in bars}
+    returns = []
+    for fold in folds:
+        first, last = by_date[fold[0]], by_date[fold[-1]]
+        returns.append((float(last["close"]) / float(first["open"]) - 1) * 100 if float(first["open"]) else 0.0)
+    compounded = (math.prod(1 + x / 100 for x in returns) - 1) * 100 if returns else None
+    annualized = ((1 + compounded / 100) ** (252 / (WINDOW_DAYS * len(returns))) - 1) * 100 if returns and compounded is not None and compounded > -100 else None
+    return {
+        "foldReturnsPct": returns, "meanReturnPct": avg(returns),
+        "compoundedReturnPct": compounded, "annualizedReturnPct": annualized
+    }
 
 
 def make_features(items):
@@ -104,9 +163,9 @@ def signal_score(f, family, m, outlier_upper, outlier_lower):
             return None
         return -f["r5"] + (20-f["rsi2"])*0.08
     if family == "residual":
-        if not m or m.get("r20") is None or m.get("r60") is None:
+        if not m or m.get("broad_r20") is None or m.get("broad_r60") is None:
             return None
-        ex20, ex60 = f["r20"]-m["r20"], f["r60"]-m["r60"]
+        ex20, ex60 = f["r20"]-m["broad_r20"], f["r60"]-m["broad_r60"]
         if not (c > f["ma20"] and f["ma20"] > f["ma20_prev5"] and ex20 > 0 and ex60 > 0):
             return None
         return 0.55*ex20 + 0.45*ex60
@@ -124,7 +183,15 @@ def market_allowed(m, mode):
         return False
     if mode == "ma20":
         return bool(m.get("above20x2"))
-    return bool(m.get("above20x2") and m.get("ma20_rising") and m.get("close", 0) > (m.get("ma60") or float("inf")))
+    if mode == "ma20ma60":
+        return bool(m.get("above20x2") and m.get("ma20_rising") and m.get("close", 0) > (m.get("ma60") or float("inf")))
+    if mode == "broad_ma20":
+        return bool(m.get("broad_above20x2"))
+    if mode == "broad_ma20ma60":
+        return bool(m.get("broad_above20x2") and m.get("broad_ma20_rising") and m.get("broad_close", 0) > (m.get("broad_ma60") or float("inf")))
+    if mode == "both":
+        return bool(m.get("above20x2") and m.get("broad_above20x2"))
+    return False
 
 
 def simulate(dates, features, market, cfg, sell_fee):
@@ -275,8 +342,20 @@ def summarize(rows):
     }
 
 
-def optimize(label, items, market_bars, is_etf):
+def optimize(label, items, market_bars, broad_bars, broad_code, is_etf):
     market = make_market_features(market_bars)
+    broad = make_market_features(broad_bars)
+    for day, m in market.items():
+        b = broad.get(day)
+        if b:
+            m["broad_close"] = b["close"]
+            m["broad_ma20"] = b["ma20"]
+            m["broad_ma60"] = b["ma60"]
+            m["broad_ma20_rising"] = b["ma20_rising"]
+            m["broad_above20x2"] = b["above20x2"]
+            m["broad_below20x2"] = b["below20x2"]
+            m["broad_r20"] = b["r20"]
+            m["broad_r60"] = b["r60"]
     features = make_features(items)
     calendar = [x["date"] for x in market_bars]
     n_windows = min(WINDOWS, len(calendar)//WINDOW_DAYS)
@@ -289,7 +368,7 @@ def optimize(label, items, market_bars, is_etf):
         for upper, lower in threshold_pairs:
             for hold in (5, 7, 10):
                 for stop in ("0.06", "0.08", "0.10", "atr2.5"):
-                    for market_mode in ("none", "ma20", "ma20ma60"):
+                    for market_mode in ("none", "ma20", "ma20ma60", "broad_ma20", "broad_ma20ma60", "both"):
                         for regime_exit in (False, True):
                             configs.append({
                                 "family": family, "max_hold": hold, "stop": stop, "outlierUpper60Pct": upper, "outlierLower60Pct": lower,
@@ -329,23 +408,28 @@ def optimize(label, items, market_bars, is_etf):
             "validationPositiveConfigPct": sum(x["validation"]["meanReturnPct"]>0 for x in group)/len(group)*100,
             "holdoutPositiveConfigPct": sum(x["holdout"]["meanReturnPct"]>0 for x in group)/len(group)*100
         }
-    market_by_date = {x["date"]: x for x in market_bars}
-    bench_folds = []
-    for fold in folds:
-        first, last = market_by_date[fold[0]], market_by_date[fold[-1]]
-        bench_folds.append((float(last["close"])/float(first["open"])-1)*100 if float(first["open"]) else 0.0)
-    market_benchmark = {
-        "foldReturnsPct": bench_folds,
-        "meanReturnPct": avg(bench_folds),
-        "compoundedReturnPct": (math.prod(1+x/100 for x in bench_folds)-1)*100,
-        "annualizedReturnPct": (math.prod(1+x/100 for x in bench_folds)**(252/(WINDOW_DAYS*len(bench_folds)))-1)*100
-    }
+    market_benchmark = benchmark_summary(market_bars, folds)
+    broad_benchmark = benchmark_summary(broad_bars, folds)
+    prequalified = [
+        x for x in evaluated
+        if x["train"]["meanReturnPct"] > 0
+        and x["train"]["positiveFoldsPct"] >= 60
+        and x["train"]["meanMaxDrawdownPct"] <= 18
+        and x["train"]["maxFoldDrawdownPct"] <= 25
+        and x["validation"]["meanReturnPct"] > 0
+        and x["validation"]["positiveFoldsPct"] >= 50
+        and x["validation"]["meanMaxDrawdownPct"] <= 15
+        and x["validation"]["maxFoldDrawdownPct"] <= 20
+    ]
+    prequalified.sort(key=lambda x: x["objective"], reverse=True)
+    selected = prequalified[0] if prequalified else None
     robust = bool(
-        best["train"]["meanReturnPct"] > 0 and best["train"]["positiveFoldsPct"] >= 60
-        and best["validation"]["meanReturnPct"] > 0 and best["validation"]["positiveFoldsPct"] >= 50
-        and best["validation"]["meanMaxDrawdownPct"] <= 15
-        and best["holdout"]["meanReturnPct"] > 0 and best["holdout"]["positiveFoldsPct"] >= 66.67
-        and best["holdout"]["meanMaxDrawdownPct"] <= 15 and best["holdout"]["trades"] >= 10
+        selected
+        and selected["holdout"]["meanReturnPct"] > 0
+        and selected["holdout"]["positiveFoldsPct"] >= 66.67
+        and selected["holdout"]["meanMaxDrawdownPct"] <= 12
+        and selected["holdout"]["maxFoldDrawdownPct"] <= 16
+        and selected["holdout"]["trades"] >= 10
     )
     return {
         "universe": label, "asOf": calendar[-1], "start": folds[0][0], "end": folds[-1][-1],
@@ -355,17 +439,23 @@ def optimize(label, items, market_bars, is_etf):
         "windows": [{"start": f[0], "end": f[-1], "days": len(f),
                      "role": "train" if i < train_n else ("validation" if i < train_n+val_n else "final_holdout")}
                     for i,f in enumerate(folds)],
-        "configsTested": len(configs), "outlierFilter60Session": {"testedStockPairs":[[50,-25],[80,-40],[120,-50]],"testedEtfPairs":[[30,-20],[50,-30],[80,-40]],"appliedTo":"new entry candidates only"}, "marketBenchmark588110": market_benchmark, "familySummary": family_summary,
+        "configsTested": len(configs), "outlierFilter60Session": {"testedStockPairs":[[50,-25],[80,-40],[120,-50]],"testedEtfPairs":[[30,-20],[50,-30],[80,-40]],"appliedTo":"new entry candidates only"}, "marketBenchmark588110": market_benchmark, "broadMarketBenchmark": {"indexCode": broad_code, "indexName": "中证全指" if broad_code == "000985" else "上证指数", **broad_benchmark}, "familySummary": family_summary,
         "outlierThresholdSensitivity": {"testedPairs": threshold_pairs, "selectionUsesTrainValidationOnly": True},
-        "selectedByTrainValidation": best, "top5ByTrainValidation": evaluated[:5],
-        "promoted": best if robust else None,
+        "bestOverallByTrainValidation": best,
+        "prequalifiedCount": len(prequalified),
+        "selectedByTrainValidation": selected,
+        "top5ByTrainValidation": evaluated[:5],
+        "top5Prequalified": prequalified[:5],
+        "promoted": selected if robust else None,
         "status": "ROBUST_HOLDOUT_PASS" if robust else "NO_ROBUST_HOLDOUT_PASS",
         "executionAssumptions": {
             "signalTiming": "收盘后计算，下一交易日开盘成交",
             "tPlusOne": "买入当日不可卖出；次一交易日起允许止损/卖出",
             "positions": "最多4只，空位等权，现金不强制满仓",
             "costs": "股票买入单边0.125%、卖出0.175%；ETF买卖单边0.125%，已将佣金与滑点合并估算",
-            "stop": "固定百分比追踪止损或买入时ATR14的2.5倍追踪止损",
+            "stop": "固定百分比追踪止损或使用信号收盘日已知ATR14的2.5倍追踪止损",
+            "relativeStrengthBenchmark": "中证全指000985；若不可用则上证指数000001",
+            "marketFilterComparison": "588110、宽基指数及双重过滤分别比较；风险切换退出仍按588110双日跌破MA20触发",
             "limitations": "当前池是现存股票/ETF池，未含退市证券的历史全量样本；未按历史ST标签/停复牌/涨跌停逐笔模拟；不等于可成交实盘成绩。"
         }
     }
@@ -403,22 +493,25 @@ def main():
     etfs = [x for x in (etf.get("items") or []) if x.get("adjustment") == "前复权" and len(x.get("history") or []) >= 180]
     if len(stocks) < 50 or len(etfs) < 25 or len(market) < 700:
         raise RuntimeError("历史数据覆盖不足，停止策略家族研究")
+    broad_code, broad_market = fetch_broad_market_index()
+    print("Fetched broad market index", broad_code, "bars", len(broad_market), flush=True)
     report = {
-        "version": "2026.12.29.family-research.2",
+        "version": "2026.12.29.family-research.3",
         "generatedAt": dt.datetime.now(dt.timezone.utc).isoformat(),
         "dataAsOf": stock.get("asOf"),
-        "stock": optimize("个股", stocks, market, False),
-        "etf": optimize("ETF", etfs, market, True),
+        "broadMarketIndex": broad_code,
+        "stock": optimize("个股", stocks, market, broad_market, broad_code, False),
+        "etf": optimize("ETF", etfs, market, broad_market, broad_code, True),
         "researchNote": "本报告用于比较不同策略家族，不将单一最优参数直接视为成熟策略。只有最终留出期也通过才允许晋级。"
     }
     Path("strategy-family-research.json").write_text(json.dumps(report, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     print(json.dumps({
         "version": report["version"], "stockStatus": report["stock"]["status"],
         "etfStatus": report["etf"]["status"],
-        "stockBest": report["stock"]["selectedByTrainValidation"]["config"],
-        "etfBest": report["etf"]["selectedByTrainValidation"]["config"],
-        "stockHoldout": report["stock"]["selectedByTrainValidation"]["holdout"],
-        "etfHoldout": report["etf"]["selectedByTrainValidation"]["holdout"]
+        "stockPrequalified": report["stock"]["prequalifiedCount"],
+        "etfPrequalified": report["etf"]["prequalifiedCount"],
+        "stockSelected": report["stock"]["selectedByTrainValidation"]["config"] if report["stock"]["selectedByTrainValidation"] else None,
+        "etfSelected": report["etf"]["selectedByTrainValidation"]["config"] if report["etf"]["selectedByTrainValidation"] else None
     }, ensure_ascii=False), flush=True)
 
 
