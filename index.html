@@ -429,12 +429,17 @@ async function recognizeHoldingImage(){
   status.textContent="第2步：加载识别程序…";engine=await loadHoldingOcrEngine();
   status.textContent="第3步：启动中文识别引擎（首次需要下载语言包）…";
   let worker;
+  let chineseFailure="中文引擎启动失败（未返回具体原因）";
   try{worker=await createHoldingOcrWorker(engine,"chi_sim+eng",progress);workers.push(worker)}
-  catch(chineseError){
+  catch(chineseErr){
+   chineseFailure=chineseErr&&typeof chineseErr==="object"&&chineseErr.message?String(chineseErr.message):String(chineseErr||"未知错误");
    engineMode="英文数字备用识别";
    status.textContent="中文语言包暂不可用，正在切换数字识别备用模式…";
    try{worker=await createHoldingOcrWorker(engine,"eng",progress);workers.push(worker)}
-   catch(englishError){throw Error("识别引擎启动失败。中文引擎："+(chineseError.message||chineseError)+"；数字备用引擎："+(englishError.message||englishError))}
+   catch(englishErr){
+    const englishFailure=englishErr&&typeof englishErr==="object"&&englishErr.message?String(englishErr.message):String(englishErr||"未知错误");
+    throw Error("识别引擎启动失败。中文引擎："+chineseFailure+"；数字备用引擎："+englishFailure);
+   }
   }
   for(let i=0;i<canvases.length;i++){
    await worker.setParameters({tessedit_pageseg_mode:i===0?"6":"11",preserve_interword_spaces:"1"});
