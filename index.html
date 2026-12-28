@@ -282,14 +282,14 @@ function renderHoldingBatch(){
  const page=holdings.slice(batchStartIndex,batchStartIndex+20);
  box.innerHTML=Array.from({length:20},(_,i)=>holdingBatchRowHtml(i,page[i]||{})).join("");
  document.getElementById("batchCount").textContent="当前显示第"+(batchStartIndex+1)+"–"+(batchStartIndex+20)+"条 · 已保存"+holdings.length+"条";
- // 使用事件委托监听 input/change/focusout；focusout 会冒泡，避免父容器 blur 漏掉。
- box.addEventListener("input",e=>{
+ // 使用可覆盖的事件委托属性，避免每次重绘20行编辑框时重复注册监听器。
+ box.oninput=e=>{
   const row=e.target.closest(".batch-row");if(!row)return;
   if(e.target.dataset.field==="cost"||e.target.dataset.field==="qty")updateBatchAmount(row);
   if(e.target.dataset.field==="code")scheduleBatchCodeLookup(row);
- });
- box.addEventListener("change",e=>{if(e.target.dataset.field==="code")scheduleBatchCodeLookup(e.target.closest(".batch-row"),true)});
- box.addEventListener("focusout",e=>{if(e.target.dataset.field==="code")scheduleBatchCodeLookup(e.target.closest(".batch-row"),true)});
+ };
+ box.onchange=e=>{if(e.target.dataset.field==="code")scheduleBatchCodeLookup(e.target.closest(".batch-row"),true)};
+ box.onfocusout=e=>{if(e.target.dataset.field==="code")scheduleBatchCodeLookup(e.target.closest(".batch-row"),true)};
 }
 function updateBatchAmount(row){
  const cost=Number(row.querySelector("[data-field=cost]").value)||0,qty=Number(row.querySelector("[data-field=qty]").value)||0;
