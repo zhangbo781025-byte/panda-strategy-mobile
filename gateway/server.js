@@ -25,16 +25,26 @@ async function tencentKlines(code,limit=120,fqt="0"){
 }
 async function sinaKlines(code,limit=120){
  const c=String(code),market=marketPrefix(c),symbol=market+c;
- const url=new URL("https://money.finance.sina.com.cn/quotes_service/api/json_v2.php/CN_MarketData.getKLineData");
- url.searchParams.set("symbol",symbol);url.searchParams.set("scale","240");url.searchParams.set("ma","no");url.searchParams.set("datalen",String(Math.min(1023,Math.max(60,limit))));
- const r=await fetch(url,{headers:{"User-Agent":headers["User-Agent"],"Referer":"https://finance.sina.com.cn/","Accept":"application/json,text/plain,*/*"},signal:AbortSignal.timeout(15000)});
- if(!r.ok)throw new Error("新浪日K HTTP "+r.status);
- const raw=await r.text();let rows;
- try{rows=JSON.parse(raw)}catch{throw new Error("新浪日K返回内容不是JSON："+raw.slice(0,100))}
- if(!Array.isArray(rows))throw new Error("新浪日K返回空数据");
- const bars=rows.map(x=>{const volume=Number(x.volume)||0,close=Number(x.close)||0;return {date:String(x.day||"").slice(0,10),open:Number(x.open),close,high:Number(x.high),low:Number(x.low),volume,amount:Number(x.amount)||volume*close,turnover:null,source:"新浪财经日K",adjustment:"未复权"}}).filter(x=>/^\\d{4}-\\d{2}-\\d{2}$/.test(x.date)&&x.close>0&&x.high>0&&x.low>0);
- if(bars.length<60)throw new Error("新浪日K有效数据不足60根："+bars.length);
- return bars.slice(-Math.min(240,Math.max(60,limit)));
+ const bases=[
+  "https://quotes.sina.cn/cn/api/json_v2.php/CN_MarketDataService.getKLineData",
+  "https://quotes.sina.cn/cn/api/json_v2.php/CN_MarketData.getKLineData",
+  "https://money.finance.sina.com.cn/quotes_service/api/json_v2.php/CN_MarketData.getKLineData"
+ ];
+ const errors=[];
+ for(const base of bases){
+  try{
+   const url=new URL(base);url.searchParams.set("symbol",symbol);url.searchParams.set("scale","240");url.searchParams.set("ma","no");url.searchParams.set("datalen",String(Math.min(1023,Math.max(60,limit))));
+   const r=await fetch(url,{headers:{"User-Agent":headers["User-Agent"],"Referer":"https://finance.sina.com.cn/","Accept":"application/json,text/plain,*/*"},signal:AbortSignal.timeout(12000)});
+   if(!r.ok)throw new Error("HTTP "+r.status);
+   const raw=(await r.text()).trim();let rows;
+   try{rows=JSON.parse(raw)}catch{const m=raw.match(/^\\w+\\s*\\((.*)\\)\\s*;?$/s);if(m){try{rows=JSON.parse(m[1])}catch{}}}
+   if(!Array.isArray(rows))throw new Error("响应不是日K数组："+raw.slice(0,120));
+   const bars=rows.map(x=>{const volume=Number(x.volume)||0,close=Number(x.close)||0;return {date:String(x.day||"").slice(0,10),open:Number(x.open),close,high:Number(x.high),low:Number(x.low),volume,amount:Number(x.amount)||volume*close,turnover:null,source:"新浪财经日K",adjustment:"未复权"}}).filter(x=>/^\\d{4}-\\d{2}-\\d{2}$/.test(x.date)&&x.close>0&&x.high>0&&x.low>0);
+   if(bars.length>=60)return bars.slice(-Math.min(240,Math.max(60,limit)));
+   throw new Error("有效日K不足60根："+bars.length);
+  }catch(e){errors.push(base.split("/")[2]+": "+String(e?.message||e))}
+ }
+ throw new Error(errors.join("；"));
 }
 async function fetchKlines(code,{limit=120,end="20500101",fqt="0"}={}){
  const id=secid(code),params={secid:id,fields1:"f1,f2,f3,f4,f5,f6",fields2:"f51,f52,f53,f54,f55,f56,f57,f58,f59,f60,f61",klt:"101",fqt:String(fqt),end,lmt:String(Math.min(250,Math.max(60,Number(limit)||120))),ut:"7eea3edcaed734bea9cbfc24409ed989"};
