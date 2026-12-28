@@ -7,7 +7,7 @@ import statistics
 from pathlib import Path
 
 BUY_FEE = 0.00125
-SELL_FEE_STOCK = 0.00225
+SELL_FEE_STOCK = 0.00175
 SELL_FEE_ETF = 0.00125
 MAX_POSITIONS = 4
 WINDOWS = 10
