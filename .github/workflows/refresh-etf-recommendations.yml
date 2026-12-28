@@ -3,6 +3,7 @@ on:
   push:
     paths:
       - ".github/workflows/refresh-etf-recommendations.yml"
+      - "gateway/server.js"
   schedule:
     - cron: "50 6 * * 1-5"
   workflow_dispatch:
