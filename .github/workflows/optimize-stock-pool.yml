@@ -1,0 +1,48 @@
+name: Walk-forward Optimize Panda Top4 Strategy
+on:
+  push:
+    paths:
+      - "stock-pool-data.json"
+      - "scripts/optimize_stock_pool.py"
+      - ".github/workflows/optimize-stock-pool.yml"
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: panda-stock-pool-optimize
+  cancel-in-progress: true
+jobs:
+  optimize:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Validate source coverage
+        run: |
+          python3 - <<'PY'
+          import json,sys
+          d=json.load(open("stock-pool-data.json",encoding="utf-8"))
+          print("Stock records:",len(d.get("items",[])),"fresh:",d.get("fresh"),"cached:",d.get("cached"),"588110 bars:",len(d.get("marketVane",[])))
+          if len(d.get("items",[])) < 80 or len(d.get("marketVane",[])) < 180:
+              sys.exit("Insufficient history; do not publish an optimization report.")
+          PY
+      - name: Run 1,296 walk-forward Top4 combinations
+        run: |
+          python3 -m py_compile scripts/optimize_stock_pool.py
+          python3 scripts/optimize_stock_pool.py
+      - name: Commit optimization report
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+users.noreply.github.com"
+          git add stock-pool-optimization.json
+          if git diff --cached --quiet; then
+            echo "Optimization report unchanged."
+          else
+            git commit -m "Publish walk-forward Top4 strategy optimization"
+            git pull --rebase origin main
+            git push
+          fi
