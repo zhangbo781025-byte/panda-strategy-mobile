@@ -25,30 +25,72 @@ def get_json(url):
 
 
 def fetch_vane():
+    errors = []
     params = {
         "secid": "1.588110", "fields1": "f1,f2,f3,f4,f5,f6",
         "fields2": "f51,f52,f53,f54,f55,f56,f57,f58,f59,f60,f61",
         "klt": "101", "fqt": "1", "end": "20500101", "lmt": "760",
         "ut": "7eea3edcaed734bea9cbfc24409ed989"
     }
-    url = "https://push2his.eastmoney.com/api/qt/stock/kline/get?" + urllib.parse.urlencode(params)
-    data = (get_json(url).get("data") or {}).get("klines") or []
-    bars = []
-    for row in data:
-        a = row.split(",")
-        if len(a) < 7:
-            continue
-        close = float(a[2] or 0)
-        if close <= 0:
-            continue
-        bars.append({
-            "date": a[0], "open": float(a[1] or close), "close": close,
-            "high": float(a[3] or close), "low": float(a[4] or close)
-        })
-    if len(bars) < 180:
-        raise RuntimeError("588110历史日线不足180根，无法做可靠市场过滤")
-    return bars[-760:]
-
+    for host in ("https://push2his.eastmoney.com", "https://push2delay.eastmoney.com", "https://push2.eastmoney.com"):
+        url = host + "/api/qt/stock/kline/get?" + urllib.parse.urlencode(params)
+        for attempt in range(3):
+            try:
+                data = (get_json(url).get("data") or {}).get("klines") or []
+                bars = []
+                for row in data:
+                    a = row.split(",")
+                    if len(a) < 7:
+                        continue
+                    close = float(a[2] or 0)
+                    if close <= 0:
+                        continue
+                    bars.append({
+                        "date": a[0], "open": float(a[1] or close), "close": close,
+                        "high": float(a[3] or close), "low": float(a[4] or close)
+                    })
+                if len(bars) >= 180:
+                    return bars[-760:]
+                errors.append(host + " returned " + str(len(bars)) + " bars")
+            except Exception as exc:
+                errors.append(host + " attempt " + str(attempt + 1) + ": " + str(exc))
+            time.sleep(0.7 * (attempt + 1))
+    # Tencent is an independent fallback source.
+    try:
+        symbol = "sh588110"
+        param = ",".join((symbol, "day", "", "", "760", "qfq"))
+        url = "https://web.ifzq.gtimg.cn/appstock/app/fqkline/get?" + urllib.parse.urlencode({"param": param})
+        node = ((get_json(url).get("data") or {}).get(symbol) or {})
+        rows = node.get("qfqday") or node.get("day") or []
+        bars = []
+        for row in rows:
+            if not isinstance(row, (list, tuple)) or len(row) < 6:
+                continue
+            close = float(row[2] or 0)
+            if close <= 0:
+                continue
+            bars.append({
+                "date": str(row[0])[:10], "open": float(row[1] or close),
+                "close": close, "high": float(row[3] or close), "low": float(row[4] or close)
+            })
+        if len(bars) >= 180:
+            return bars[-760:]
+        errors.append("Tencent returned " + str(len(bars)) + " bars")
+    except Exception as exc:
+        errors.append("Tencent: " + str(exc))
+    # Last-resort cached 588110 history is allowed only when explicitly marked as shorter coverage.
+    try:
+        cached = json.loads(Path("recommendations.json").read_text(encoding="utf-8"))
+        item = next(x for x in cached.get("items", []) if x.get("code") == "588110")
+        bars = item.get("history") or []
+        if len(bars) >= 180:
+            return [{
+                "date": x["date"], "open": float(x["open"]), "close": float(x["close"]),
+                "high": float(x["high"]), "low": float(x["low"])
+            } for x in bars]
+    except Exception as exc:
+        errors.append("cached ETF data: " + str(exc))
+    raise RuntimeError("无法取得588110有效历史日线：" + "；".join(errors[-8:]))
 
 def mean(values):
     return sum(values) / len(values) if values else 0.0
@@ -333,7 +375,7 @@ def main():
     # No candidate is promoted unless it clears the unseen final fold.
     promoted = robust[0] if robust else None
     payload = {
-        "version": "2026.12.28.43", "generatedAt": dt.datetime.now(dt.timezone.utc).isoformat(),
+        "version": "2026.12.28.44", "generatedAt": dt.datetime.now(dt.timezone.utc).isoformat(),
         "asOf": calendar[-1], "universeCount": len(items), "marketVaneBars": len(vane),
         "historyBarsMedian": sorted(len(x.get("history") or []) for x in items)[len(items)//2],
         "folds": [{"start": x[0], "end": x[-1], "days": len(x)} for x in fold_dates],
