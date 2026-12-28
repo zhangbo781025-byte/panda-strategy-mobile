@@ -513,6 +513,19 @@ def optimize(label, items, market_bars, broad_bars, broad_code, is_etf):
     ]
     if sizing_prequalified:
         selected = sizing_prequalified[0]
+    best_by_sizing_mode = {}
+    for mode in ("equal25", "cap15", "risk006_cap15"):
+        group = [x for x in sizing_results if x["config"].get("sizing") == mode]
+        if group:
+            candidate = max(group, key=lambda x: x["objective"])
+            h = candidate["holdout"]
+            best_by_sizing_mode[mode] = {
+                "config": candidate["config"],
+                "train": candidate["train"],
+                "validation": candidate["validation"],
+                "holdout": candidate["holdout"],
+                "holdoutPass": bool(h["meanReturnPct"] > 0 and h["positiveFoldsPct"] >= 66.0 and h["meanMaxDrawdownPct"] <= 12 and h["maxFoldDrawdownPct"] <= 16 and h["trades"] >= 10)
+            }
     robust = bool(
         selected
         and selected["holdout"]["meanReturnPct"] > 0
@@ -537,12 +550,13 @@ def optimize(label, items, market_bars, broad_bars, broad_code, is_etf):
         "positionSizingSensitivity": {
             "testedModes": ["equal25", "cap15", "risk006_cap15"],
             "baseConfigsTested": len(sizing_bases),
-            "topCandidates": [{
+            "bestByMode": best_by_sizing_mode,
+            "allCandidates": [{
                 "config": x["config"],
-                "train": {"meanReturnPct": x["train"]["meanReturnPct"], "positiveFoldsPct": x["train"]["positiveFoldsPct"], "meanMaxDrawdownPct": x["train"]["meanMaxDrawdownPct"], "maxFoldDrawdownPct": x["train"]["maxFoldDrawdownPct"]},
-                "validation": {"meanReturnPct": x["validation"]["meanReturnPct"], "positiveFoldsPct": x["validation"]["positiveFoldsPct"], "meanMaxDrawdownPct": x["validation"]["meanMaxDrawdownPct"], "maxFoldDrawdownPct": x["validation"]["maxFoldDrawdownPct"]},
-                "holdout": {"meanReturnPct": x["holdout"]["meanReturnPct"], "positiveFoldsPct": x["holdout"]["positiveFoldsPct"], "meanMaxDrawdownPct": x["holdout"]["meanMaxDrawdownPct"], "maxFoldDrawdownPct": x["holdout"]["maxFoldDrawdownPct"], "trades": x["holdout"]["trades"]}
-            } for x in sizing_results[:5]]
+                "train": {"meanReturnPct": x["train"]["meanReturnPct"], "compoundedReturnPct": x["train"]["compoundedReturnPct"], "annualizedReturnPct": x["train"]["annualizedReturnPct"], "positiveFoldsPct": x["train"]["positiveFoldsPct"], "meanMaxDrawdownPct": x["train"]["meanMaxDrawdownPct"], "maxFoldDrawdownPct": x["train"]["maxFoldDrawdownPct"]},
+                "validation": {"meanReturnPct": x["validation"]["meanReturnPct"], "compoundedReturnPct": x["validation"]["compoundedReturnPct"], "annualizedReturnPct": x["validation"]["annualizedReturnPct"], "positiveFoldsPct": x["validation"]["positiveFoldsPct"], "meanMaxDrawdownPct": x["validation"]["meanMaxDrawdownPct"], "maxFoldDrawdownPct": x["validation"]["maxFoldDrawdownPct"]},
+                "holdout": {"meanReturnPct": x["holdout"]["meanReturnPct"], "compoundedReturnPct": x["holdout"]["compoundedReturnPct"], "annualizedReturnPct": x["holdout"]["annualizedReturnPct"], "sharpe252": x["holdout"]["sharpe252"], "positiveFoldsPct": x["holdout"]["positiveFoldsPct"], "meanMaxDrawdownPct": x["holdout"]["meanMaxDrawdownPct"], "maxFoldDrawdownPct": x["holdout"]["maxFoldDrawdownPct"], "trades": x["holdout"]["trades"]}
+            } for x in sizing_results]
         },
         "selectedByTrainValidation": selected,
         "top5ByTrainValidation": evaluated[:5],
@@ -597,7 +611,7 @@ def main():
     broad_code, broad_market, broad_source = fetch_broad_market_index()
     print("Fetched broad market index", broad_code, "source", broad_source, "bars", len(broad_market), flush=True)
     report = {
-        "version": "2026.12.29.family-research.5",
+        "version": "2026.12.29.family-research.6",
         "generatedAt": dt.datetime.now(dt.timezone.utc).isoformat(),
         "dataAsOf": stock.get("asOf"),
         "broadMarketIndex": broad_code,
