@@ -361,33 +361,41 @@ def main():
     evaluated = []
     for n, cfg in enumerate(configs, 1):
         fold_results = [simulate_portfolio(days, features, market, cfg) for days in fold_dates]
-        split = max(1, len(fold_results) // 2)
-        train = summarize(fold_results[:split])
-        oos = summarize(fold_results[split:])
+        train_end = max(1, len(fold_results) // 2)
+        validation_end = train_end + max(1, (len(fold_results) - train_end) // 2)
+        train = summarize(fold_results[:train_end])
+        validation = summarize(fold_results[train_end:validation_end])
+        holdout = summarize(fold_results[validation_end:])
         all_stats = summarize(fold_results)
-        # Training objective rewards returns but penalizes drawdown and inconsistency.
-        objective = (train["meanReturnPct"] or -999) - 0.35 * (train["meanMaxDrawdownPct"] or 0) + 0.03 * train["positiveFoldsPct"]
-        fold_details = [{"start": fold_dates[i][0], "end": fold_dates[i][-1], "role": ("train" if i < split else "out_of_sample"), "returnPct": r["returnPct"], "maxDrawdownPct": r["maxDrawdownPct"], "trades": r["trades"], "winRatePct": r["winRatePct"]} for i, r in enumerate(fold_results)]
-        evaluated.append({"config": cfg, "train": train, "outOfSample": oos, "allFolds": all_stats, "foldDetails": fold_details, "objective": objective})
+        # Select on training + validation only. The final holdout is never ranked.
+        train_obj = (train["meanReturnPct"] if train["meanReturnPct"] is not None else -999) - 0.35 * (train["meanMaxDrawdownPct"] or 0) + 0.03 * train["positiveFoldsPct"]
+        validation_obj = (validation["meanReturnPct"] if validation["meanReturnPct"] is not None else -999) - 0.35 * (validation["meanMaxDrawdownPct"] or 0) + 0.03 * validation["positiveFoldsPct"]
+        objective = train_obj + 0.75 * validation_obj
+        fold_details = [{"start": fold_dates[i][0], "end": fold_dates[i][-1], "role": ("train" if i < train_end else ("validation" if i < validation_end else "final_holdout")), "returnPct": r["returnPct"], "maxDrawdownPct": r["maxDrawdownPct"], "trades": r["trades"], "winRatePct": r["winRatePct"]} for i, r in enumerate(fold_results)]
+        evaluated.append({"config": cfg, "train": train, "validation": validation, "holdout": holdout, "allFolds": all_stats, "foldDetails": fold_details, "objective": objective, "validationObjective": validation_obj})
         if n % 100 == 0:
             print("Optimized", n, "of", len(configs), flush=True)
     evaluated.sort(key=lambda x: x["objective"], reverse=True)
     baseline_cfg = {"entry": 10, "trend": "ma20up", "exit": 10, "stop": 0.10, "max_hold": 7, "market": "none", "regime_exit": False, "score": "balanced"}
     baseline = next((x for x in evaluated if x["config"] == baseline_cfg), None)
     leaders = evaluated[:20]
-    robust = [x for x in leaders if
-        (x["train"]["meanReturnPct"] or -999) > 0
-        and x["train"]["positiveFoldsPct"] >= 50
-        and (x["outOfSample"]["meanReturnPct"] or -999) > 0
-        and x["outOfSample"]["positiveFoldsPct"] >= 75
-        and x["outOfSample"]["meanMaxDrawdownPct"] <= 12
-        and x["outOfSample"]["trades"] >= 10
-    ]
-    # No candidate is promoted unless it clears all four unseen out-of-sample windows.
-    promoted = robust[0] if robust else None
+    # Pick one candidate using training + validation only; do not rank the final holdout.
+    selected = leaders[0] if leaders else None
+    robust = bool(selected
+        and (selected["train"]["meanReturnPct"] if selected["train"]["meanReturnPct"] is not None else -999) > 0
+        and selected["train"]["positiveFoldsPct"] >= 50
+        and (selected["validation"]["meanReturnPct"] if selected["validation"]["meanReturnPct"] is not None else -999) > 0
+        and selected["validation"]["positiveFoldsPct"] >= 50
+        and selected["validation"]["meanMaxDrawdownPct"] <= 15
+        and (selected["holdout"]["meanReturnPct"] if selected["holdout"]["meanReturnPct"] is not None else -999) > 0
+        and selected["holdout"]["positiveFoldsPct"] >= 50
+        and selected["holdout"]["meanMaxDrawdownPct"] <= 12
+        and selected["holdout"]["trades"] >= 10)
+    # Promote only the single preselected candidate if the untouched final holdout passes.
+    promoted = selected if robust else None
     def parameter_group(key, value):
         group=[x for x in evaluated if x["config"][key] == value]
-        return {"configs":len(group),"meanOosReturnPct":mean([x["outOfSample"]["meanReturnPct"] for x in group]),"positiveOosConfigsPct":sum(1 for x in group if (x["outOfSample"]["meanReturnPct"] or 0)>0)/len(group)*100 if group else 0,"meanOosDrawdownPct":mean([x["outOfSample"]["meanMaxDrawdownPct"] for x in group])}
+        return {"configs":len(group),"meanValidationReturnPct":mean([x["validation"]["meanReturnPct"] for x in group]),"positiveValidationConfigsPct":sum(1 for x in group if (x["validation"]["meanReturnPct"] or 0)>0)/len(group)*100 if group else 0,"meanValidationDrawdownPct":mean([x["validation"]["meanMaxDrawdownPct"] for x in group])}
     parameter_comparison={
         key:{str(value):parameter_group(key,value) for value in sorted({x["config"][key] for x in evaluated},key=str)}
         for key in ("trend","market","stop","max_hold","score","regime_exit")
@@ -396,15 +404,15 @@ def main():
         group=[x for x in evaluated if x["config"]["regime_exit"] is flag]
         return {
             "configs":len(group),
-            "meanOosReturnPct":mean([x["outOfSample"]["meanReturnPct"] for x in group]),
-            "positiveOosConfigsPct":sum(1 for x in group if (x["outOfSample"]["meanReturnPct"] or 0)>0)/len(group)*100 if group else 0,
-            "meanOosDrawdownPct":mean([x["outOfSample"]["meanMaxDrawdownPct"] for x in group])
+            "meanValidationReturnPct":mean([x["validation"]["meanReturnPct"] for x in group]),
+            "positiveValidationConfigsPct":sum(1 for x in group if (x["validation"]["meanReturnPct"] or 0)>0)/len(group)*100 if group else 0,
+            "meanValidationDrawdownPct":mean([x["validation"]["meanMaxDrawdownPct"] for x in group])
         }
-    best_oos_all=sorted(evaluated,key=lambda x:x["outOfSample"]["meanReturnPct"] if x["outOfSample"]["meanReturnPct"] is not None else -999,reverse=True)
+    best_oos_all=sorted(evaluated,key=lambda x:x["validation"]["meanReturnPct"] if x["validation"]["meanReturnPct"] is not None else -999,reverse=True)
     best_by_hold={}
     for hold in (5, 7, 10):
         group=[x for x in evaluated if x["config"]["max_hold"]==hold]
-        best_by_hold[str(hold)]=sorted(group,key=lambda x:x["outOfSample"]["meanReturnPct"] if x["outOfSample"]["meanReturnPct"] is not None else -999,reverse=True)[0] if group else None
+        best_by_hold[str(hold)]=sorted(group,key=lambda x:x["validation"]["meanReturnPct"] if x["validation"]["meanReturnPct"] is not None else -999,reverse=True)[0] if group else None
     last100_start=calendar[-100] if len(calendar)>=100 else calendar[0]
     last100_end=calendar[-1]
     last100_returns=[]
@@ -422,15 +430,18 @@ def main():
         "negativeStocks":sum(1 for x in last100_returns if x<0)
     }
     payload = {
-        "version": "2026.12.28.51", "generatedAt": dt.datetime.now(dt.timezone.utc).isoformat(),
+        "version": "2026.12.28.52", "generatedAt": dt.datetime.now(dt.timezone.utc).isoformat(),
         "asOf": calendar[-1], "universeCount": len(items), "marketVaneBars": len(vane),
         "historyBarsMedian": sorted(len(x.get("history") or []) for x in items)[len(items)//2],
-        "folds": [{"start": x[0], "end": x[-1], "days": len(x), "role": ("train" if i < max(1, len(fold_dates)//2) else "out_of_sample")} for i, x in enumerate(fold_dates)],
-        "outOfSampleWindows": len(fold_dates) - max(1, len(fold_dates)//2),
+        "folds": [{"start": x[0], "end": x[-1], "days": len(x), "role": ("train" if i < max(1,len(fold_dates)//2) else ("validation" if i < max(1,len(fold_dates)//2)+max(1,(len(fold_dates)-max(1,len(fold_dates)//2))//2) else "final_holdout"))} for i, x in enumerate(fold_dates)],
+        "validationWindows": max(1,(len(fold_dates)-max(1,len(fold_dates)//2))//2),
+        "finalHoldoutWindows": len(fold_dates)-max(1,len(fold_dates)//2)-max(1,(len(fold_dates)-max(1,len(fold_dates)//2))//2),
         "roundNumber": 2, "roundDesign": "MA20/MA20上行/MA60趋势；MA10/MA20双过滤；6/8/10/12%止损；5/7/10日持有；快速/均衡/慢速动量排序。",
+        "selectionMethod": "8段80日窗口：前4段训练、第5-6段验证、最后2段最终留出；参数只按训练+验证排序，最终留出只检验预选的单一组合，不参与选参。",
+        "selectedCandidate": selected,
         "rounds": len(configs), "execution": "信号在收盘后生成，下一交易日开盘成交；止损仅使用此前已知高点与当日开盘/最低价；可选588110连续两日跌破MA10后次日退出全部持仓；单边佣金万2.5、滑点0.1%，卖出印花税0.1%；最多4只、等权槽位、空仓保留现金。",
         "baseline": baseline, "bestTrainingCandidates": leaders[:10],
-        "bestOutOfSampleAmongTop20": sorted(leaders, key=lambda x: x["outOfSample"]["meanReturnPct"] or -999, reverse=True)[:5],
+        "bestValidationAmongTop20": sorted(leaders, key=lambda x: x["validationObjective"], reverse=True)[:5],
         "bestOutOfSampleAll": best_oos_all[:10],
         "bestOutOfSampleByHoldDays": best_by_hold,
         "cashBenchmark": {"returnPct": 0.0, "maxDrawdownPct": 0.0, "note": "样本外全程空仓，不承担股票下跌风险"},
@@ -438,15 +449,15 @@ def main():
         "regimeExitComparison": {"disabled": regime_group(False), "enabled": regime_group(True)},
         "parameterComparison": parameter_comparison,
         "promotedStrategy": promoted,
-        "status": "ROBUST_OOS_PASS" if promoted else "NO_ROBUST_POSITIVE_STRATEGY",
-        "conclusion": "将760根日线切分为8段80日窗口，前4段用于训练、后4段用于独立样本外验证；只有样本外平均收益为正、至少75%窗口盈利且平均最大回撤不超过12%才允许晋级。若无策略达标，保持现行参数，不把最优亏损组合伪装成可用策略。"
+        "status": "ROBUST_HOLDOUT_PASS" if promoted else "NO_ROBUST_HOLDOUT_PASS",
+        "conclusion": "将760根日线切分为8段80日窗口：前4段训练、第5-6段验证、最后2段最终留出。只按训练+验证选择一个候选，最终留出不参与选参；只有训练、验证和最终留出均满足收益与回撤门槛才允许晋级。若无策略达标，保持现行参数。"
     }
     Path("stock-pool-optimization.json").write_text(json.dumps(payload, ensure_ascii=False, separators=(",", ":")) + "\n", encoding="utf-8")
     print(json.dumps({
         "rounds": len(configs), "folds": len(fold_dates), "asOf": calendar[-1],
         "baseline": baseline, "status": payload["status"],
         "bestTraining": leaders[0] if leaders else None,
-        "bestOOSAmongTop20": payload["bestOutOfSampleAmongTop20"][:3]
+        "selectedCandidate": selected, "bestValidationAmongTop20": payload["bestValidationAmongTop20"][:3]
     }, ensure_ascii=False), flush=True)
 
 
