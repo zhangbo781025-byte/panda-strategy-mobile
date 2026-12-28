@@ -286,7 +286,9 @@ def simulate(dates, features, market, cfg, sell_fee):
             op = float(f["bar"]["open"])
             eq_open = cash + sum(p["shares"]*p["last_close"] for p in positions.values())
             sizing = cfg.get("sizing", "equal25")
-            if sizing == "cap15":
+            if cfg.get("position_weight") is not None:
+                target_weight = float(cfg["position_weight"])
+            elif sizing == "cap15":
                 target_weight = 0.15
             elif sizing == "cap30":
                 target_weight = 0.30
@@ -560,7 +562,8 @@ def optimize(label, items, market_bars, broad_bars, broad_code, is_etf):
             )
             continuous_pass = bool(
                 continuous["returnPct"] > 0
-                and (continuous["sharpe252"] or 0) > 0
+                and (continuous["annualizedReturnPct"] or 0) >= 5
+                and (continuous["sharpe252"] or 0) >= 0.5
                 and continuous["maxDrawdownPct"] <= 12
                 and continuous["trades"] >= 10
             )
@@ -622,6 +625,29 @@ def optimize(label, items, market_bars, broad_bars, broad_code, is_etf):
     }
 
 
+def benchmark_continuous(bars, dates):
+    by_date = {x["date"]: x for x in bars}
+    selected = [by_date[d] for d in dates if d in by_date]
+    if len(selected) != len(dates) or not selected or float(selected[0]["open"]) <= 0:
+        return {"returnPct": None, "annualizedReturnPct": None, "maxDrawdownPct": None, "tradingDays": len(selected)}
+    base = float(selected[0]["open"])
+    curve = [1.0] + [float(x["close"])/base for x in selected]
+    peak, max_dd = 1.0, 0.0
+    daily = []
+    for i in range(1, len(curve)):
+        daily.append(curve[i]/curve[i-1]-1 if curve[i-1] else 0.0)
+        peak = max(peak, curve[i])
+        max_dd = max(max_dd, (peak-curve[i])/peak if peak else 0.0)
+    ret = (curve[-1]-1)*100
+    sd = statistics.pstdev(daily) if len(daily)>1 else 0.0
+    return {
+        "tradingDays": len(dates), "returnPct": ret,
+        "annualizedReturnPct": ((1+ret/100)**(252/len(dates))-1)*100 if ret>-100 else None,
+        "maxDrawdownPct": max_dd*100,
+        "sharpe252": avg(daily)/sd*math.sqrt(252) if sd>0 else None
+    }
+
+
 def run_combined_portfolio(stocks, etfs, market_bars, broad_bars, stock_cfg, etf_cfg):
     market = make_market_features(market_bars)
     broad = make_market_features(broad_bars)
@@ -641,18 +667,20 @@ def run_combined_portfolio(stocks, etfs, market_bars, broad_bars, stock_cfg, etf
     n_windows = min(WINDOWS, len(calendar)//WINDOW_DAYS)
     start = len(calendar)-n_windows*WINDOW_DAYS
     folds = [calendar[start+i*WINDOW_DAYS:start+(i+1)*WINDOW_DAYS] for i in range(n_windows)]
-    # Each sleeve is 50% of capital. Two 30%-of-sleeve positions per sleeve
-    # equal 15% of total portfolio per position, four positions max, 60% max exposure.
-    scfg, ecfg = dict(stock_cfg), dict(etf_cfg)
-    scfg.update({"sizing": "cap30", "max_positions": 2})
-    ecfg.update({"sizing": "cap30", "max_positions": 2})
-    combined_rows = []
-    for days in folds:
+    train_n = max(1, n_windows//2)
+    val_n = max(1, (n_windows-train_n)//2)
+    holdout_dates = [day for fold in folds[train_n+val_n:] for day in fold]
+
+    def run_allocation(days, stock_weight, etf_weight):
+        scfg, ecfg = dict(stock_cfg), dict(etf_cfg)
+        # Two positions per sleeve; no position can exceed 15% of total capital.
+        scfg.update({"position_weight": min(0.50, 0.15/stock_weight), "max_positions": 2})
+        ecfg.update({"position_weight": min(0.50, 0.15/etf_weight), "max_positions": 2})
         sr = simulate(days, stock_features, market, scfg, SELL_FEE_STOCK)
         er = simulate(days, etf_features, market, ecfg, SELL_FEE_ETF)
         if len(sr["equityCurve"]) != len(er["equityCurve"]):
             raise RuntimeError("个股/ETF组合回测日序列不一致")
-        curve = [0.5*a + 0.5*b for a,b in zip(sr["equityCurve"], er["equityCurve"])]
+        curve = [stock_weight*a + etf_weight*b for a,b in zip(sr["equityCurve"], er["equityCurve"])]
         daily, previous, peak, max_dd = [], 1.0, 1.0, 0.0
         for equity in curve:
             daily.append(equity/previous-1 if previous else 0.0)
@@ -661,58 +689,72 @@ def run_combined_portfolio(stocks, etfs, market_bars, broad_bars, stock_cfg, etf
             max_dd = max(max_dd, (peak-equity)/peak if peak else 0.0)
         trades = sr["trades"] + er["trades"]
         wins = ((sr["winRatePct"] or 0)*sr["trades"] + (er["winRatePct"] or 0)*er["trades"])/trades if trades else None
-        combined_rows.append({
+        return {
             "returnPct": (curve[-1]-1)*100 if curve else 0.0,
             "maxDrawdownPct": max_dd*100, "trades": trades, "winRatePct": wins,
-            "equityCurve": curve, "dailyReturns": daily
+            "equityCurve": curve, "dailyReturns": daily,
+            "stockPositionWeightOfSleeve": scfg["position_weight"],
+            "etfPositionWeightOfSleeve": ecfg["position_weight"]
+        }
+
+    allocation_results = []
+    for stock_weight in (0.30, 0.50, 0.70):
+        etf_weight = 1-stock_weight
+        rows = [run_allocation(days, stock_weight, etf_weight) for days in folds]
+        train = summarize(rows[:train_n])
+        validation = summarize(rows[train_n:train_n+val_n])
+        fold_holdout = summarize(rows[train_n+val_n:])
+        continuous_run = run_allocation(holdout_dates, stock_weight, etf_weight)
+        continuous = summarize_continuous(continuous_run, holdout_dates)
+        train_obj = (train["meanReturnPct"] or -999) - 0.80*(train["meanMaxDrawdownPct"] or 0) - 0.15*(train["maxFoldDrawdownPct"] or 0) + 0.20*train["positiveFoldsPct"]
+        val_obj = (validation["meanReturnPct"] or -999) - 0.80*(validation["meanMaxDrawdownPct"] or 0) - 0.15*(validation["maxFoldDrawdownPct"] or 0) + 0.20*validation["positiveFoldsPct"]
+        qualification = bool(
+            train["meanReturnPct"] > 0 and train["positiveFoldsPct"] >= 60
+            and train["meanMaxDrawdownPct"] <= 18 and train["maxFoldDrawdownPct"] <= 25
+            and validation["meanReturnPct"] > 0 and validation["positiveFoldsPct"] >= 50
+            and validation["meanMaxDrawdownPct"] <= 15 and validation["maxFoldDrawdownPct"] <= 20
+        )
+        fold_pass = bool(
+            fold_holdout["meanReturnPct"] > 0 and fold_holdout["positiveFoldsPct"] >= 66.0
+            and fold_holdout["meanMaxDrawdownPct"] <= 10 and fold_holdout["maxFoldDrawdownPct"] <= 12
+            and fold_holdout["trades"] >= 20
+        )
+        continuous_pass = bool(
+            continuous["returnPct"] > 0 and (continuous["annualizedReturnPct"] or 0) >= 5
+            and (continuous["sharpe252"] or 0) >= 0.5
+            and continuous["maxDrawdownPct"] <= 10 and continuous["trades"] >= 20
+        )
+        allocation_results.append({
+            "allocation": {"stockPct": stock_weight*100, "etfPct": etf_weight*100,
+                           "maxPositionPctOfTotal": 15, "maxTotalExposurePct": 60,
+                           "cashReservePctAtLeast": 40},
+            "stockConfig": stock_cfg, "etfConfig": etf_cfg,
+            "train": train, "validation": validation, "foldHoldout": fold_holdout,
+            "continuousHoldout": continuous,
+            "qualificationPass": qualification, "foldHoldoutPass": fold_pass,
+            "continuousHoldoutPass": continuous_pass,
+            "promoted": bool(qualification and fold_pass and continuous_pass),
+            "objective": train_obj + 0.75*val_obj,
+            "foldResults": [{"start": folds[i][0], "end": folds[i][-1],
+                "role": "train" if i < train_n else ("validation" if i < train_n+val_n else "final_holdout"),
+                **rows[i]} for i in range(n_windows)]
         })
-    train_n = max(1, n_windows//2)
-    val_n = max(1, (n_windows-train_n)//2)
-    holdout_dates = [day for fold in folds[train_n+val_n:] for day in fold]
-    sr_cont = simulate(holdout_dates, stock_features, market, scfg, SELL_FEE_STOCK)
-    er_cont = simulate(holdout_dates, etf_features, market, ecfg, SELL_FEE_ETF)
-    combined_curve = [0.5*a + 0.5*b for a,b in zip(sr_cont["equityCurve"], er_cont["equityCurve"])]
-    combined_daily = []
-    prev, peak, combined_mdd = 1.0, 1.0, 0.0
-    for value in combined_curve:
-        combined_daily.append(value/prev-1 if prev else 0.0)
-        prev = value
-        peak = max(peak, value)
-        combined_mdd = max(combined_mdd, (peak-value)/peak if peak else 0.0)
-    combined_sd = statistics.pstdev(combined_daily) if len(combined_daily)>1 else 0.0
-    combined_trades = sr_cont["trades"] + er_cont["trades"]
-    combined_win = ((sr_cont["winRatePct"] or 0)*sr_cont["trades"] + (er_cont["winRatePct"] or 0)*er_cont["trades"])/combined_trades if combined_trades else None
-    combined_continuous = {
-        "tradingDays": len(holdout_dates), "returnPct": (combined_curve[-1]-1)*100 if combined_curve else 0.0,
-        "annualizedReturnPct": ((combined_curve[-1])**(252/max(1,len(holdout_dates)))-1)*100 if combined_curve and combined_curve[-1]>0 else None,
-        "maxDrawdownPct": combined_mdd*100,
-        "sharpe252": avg(combined_daily)/combined_sd*math.sqrt(252) if combined_sd>0 else None,
-        "trades": combined_trades, "winRatePct": combined_win
+    allocation_results.sort(key=lambda x:x["objective"], reverse=True)
+    eligible = [x for x in allocation_results if x["qualificationPass"]]
+    selected = eligible[0] if eligible else allocation_results[0]
+    selected["allocationSensitivity"] = [{
+        "allocation": x["allocation"], "qualificationPass": x["qualificationPass"],
+        "foldHoldoutPass": x["foldHoldoutPass"], "continuousHoldoutPass": x["continuousHoldoutPass"],
+        "promoted": x["promoted"], "train": x["train"], "validation": x["validation"],
+        "foldHoldout": x["foldHoldout"], "continuousHoldout": x["continuousHoldout"]
+    } for x in allocation_results]
+    selected["benchmarks"] = {
+        "588110": benchmark_continuous(market_bars, holdout_dates),
+        "000985": benchmark_continuous(broad_bars, holdout_dates)
     }
-    train = summarize(combined_rows[:train_n])
-    validation = summarize(combined_rows[train_n:train_n+val_n])
-    holdout = summarize(combined_rows[train_n+val_n:])
-    robust = bool(
-        train["meanReturnPct"] > 0 and train["positiveFoldsPct"] >= 60
-        and validation["meanReturnPct"] > 0 and validation["positiveFoldsPct"] >= 50
-        and holdout["meanReturnPct"] > 0 and holdout["positiveFoldsPct"] >= 66.0
-        and holdout["meanMaxDrawdownPct"] <= 8 and holdout["maxFoldDrawdownPct"] <= 12
-        and holdout["trades"] >= 20
-        and combined_continuous["returnPct"] > 0
-        and (combined_continuous["sharpe252"] or 0) > 0
-        and combined_continuous["maxDrawdownPct"] <= 10
-        and combined_continuous["trades"] >= 20
-    )
-    return {
-        "allocation": {"stockSleevePct": 50, "etfSleevePct": 50, "positionsPerSleeve": 2, "maxPositionPctOfTotal": 15, "maxTotalExposurePct": 60, "cashReservePctAtLeast": 40},
-        "stockConfig": scfg, "etfConfig": ecfg,
-        "windows": [{"start": f[0], "end": f[-1], "role": "train" if i < train_n else ("validation" if i < train_n+val_n else "final_holdout")} for i,f in enumerate(folds)],
-        "train": train, "validation": validation, "holdout": holdout,
-        "continuousHoldout": combined_continuous,
-        "foldResults": [{"start": folds[i][0], "end": folds[i][-1], "role": "train" if i < train_n else ("validation" if i < train_n+val_n else "final_holdout"), **combined_rows[i]} for i in range(n_windows)],
-        "status": "ROBUST_HOLDOUT_PASS" if robust else "NO_ROBUST_HOLDOUT_PASS",
-        "note": "个股与ETF各占组合一半；每个子组合最多2只，每只占子组合30%，即总资金15%；两类策略各自信号独立，合计最多4只。"
-    }
+    selected["status"] = "ROBUST_HOLDOUT_PASS" if selected["promoted"] else "NO_ROBUST_HOLDOUT_PASS"
+    selected["note"] = "股票与ETF仓位比例仅由训练+验证期决定；最终210交易日连续留出期不重置资金。单只持仓不超过总资金15%，总持仓上限60%，至少保留40%现金。"
+    return selected
 
 
 def self_test():
@@ -750,14 +792,14 @@ def main():
     broad_code, broad_market, broad_source = fetch_broad_market_index()
     print("Fetched broad market index", broad_code, "source", broad_source, "bars", len(broad_market), flush=True)
     report = {
-        "version": "2026.12.29.family-research.9",
+        "version": "2026.12.29.family-research.10",
         "generatedAt": dt.datetime.now(dt.timezone.utc).isoformat(),
         "dataAsOf": stock.get("asOf"),
         "broadMarketIndex": broad_code,
         "broadMarketSource": broad_source,
         "stock": optimize("个股", stocks, market, broad_market, broad_code, False),
         "etf": optimize("ETF", etfs, market, broad_market, broad_code, True),
-        "researchNote": "六类量化策略、极端涨跌过滤、市场过滤及仓位敏感性比较；训练/验证用于选择，最终210交易日留出期采用连续持仓、不重置资金进行独立验证；组合固定个股/ETF各50%。"
+        "researchNote": "六类量化策略、极端涨跌过滤、市场过滤、仓位和股票/ETF比例敏感性比较；训练/验证用于选择，最终210交易日留出期采用连续持仓、不重置资金进行独立验证。"
     }
     report["combinedPortfolio"] = run_combined_portfolio(
         stocks, etfs, market, broad_market,
