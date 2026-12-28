@@ -323,9 +323,13 @@ let ocrRows=[];
 async function loadHoldingOcrEngine(){
  if(window.Tesseract)return window.Tesseract;
  const urls=["https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js","https://unpkg.com/tesseract.js@5/dist/tesseract.min.js"];
- let lastError;
- for(const url of urls){try{await new Promise((resolve,reject)=>{const el=document.createElement("script");el.src=url;el.onload=resolve;el.onerror=()=>{el.remove();reject(Error("加载失败"))};document.head.appendChild(el)});if(window.Tesseract)return window.Tesseract}catch(e){lastError=e}}
- throw Error("中文识别组件无法加载，请检查网络后重试。"+(lastError?.message||""));
+ let errors=[];
+ for(const url of urls){try{await new Promise((resolve,reject)=>{const el=document.createElement("script");el.src=url;el.async=true;el.onload=resolve;el.onerror=()=>{el.remove();reject(Error("脚本CDN加载失败"))};document.head.appendChild(el)});if(window.Tesseract)return window.Tesseract}catch(e){errors.push(e.message)}}
+ throw Error("OCR程序本身加载失败（"+errors.join("；")+"）。请检查手机网络或内容拦截设置。");
+}
+async function createHoldingOcrWorker(engine,language,onProgress){
+ const base={workerPath:"https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/worker.min.js",corePath:"https://cdn.jsdelivr.net/npm/tesseract.js-core@5",langPath:"https://tessdata.projectnaptha.com/4.0.0",gzip:true,workerBlobURL:false,logger:onProgress};
+ return await engine.createWorker(language,1,base);
 }
 async function prepareHoldingImage(file){
  let img;try{if(window.createImageBitmap)img=await createImageBitmap(file)}catch(e){}
@@ -342,22 +346,56 @@ async function prepareHoldingImage(file){
 async function recognizeHoldingImage(){
  const input=document.getElementById("holdingImage"),file=input.files&&input.files[0];if(!file)return alert("请先选择持仓截图");
  const status=document.getElementById("ocrStatus"),preview=document.getElementById("ocrPreview"),button=document.querySelector('button[onclick="recognizeHoldingImage()"]');
- if(!/^image\//i.test(file.type||""))return alert("请选择图片文件");if(file.size>20*1024*1024)return alert("图片超过20MB，请先压缩或裁剪后上传");
- if(button)button.disabled=true;preview.innerHTML="";ocrRows=[];let worker=null;
+ if(!/^image\//i.test(file.type||""))return alert("请选择图片文件");
+ if(file.size>20*1024*1024)return alert("图片超过20MB，请先压缩或裁剪后上传");
+ if(button)button.disabled=true;preview.innerHTML="";ocrRows=[];
+ let workers=[],allResults=[],engine=null,engineMode="中文+英文";
+ const progress=m=>{if(m.status==="recognizing text")status.textContent="识别中："+Math.round((m.progress||0)*100)+"%"};
  try{
-  status.textContent="正在加载中文识别引擎…";const engine=await loadHoldingOcrEngine();status.textContent="正在增强图片清晰度…";const canvases=await prepareHoldingImage(file);
-  status.textContent="正在启动中文识别…";worker=await engine.createWorker("chi_sim+eng",1,{logger:m=>{if(m.status==="recognizing text")status.textContent="识别中："+Math.round((m.progress||0)*100)+"%"}});
-  const results=[];for(let i=0;i<canvases.length;i++){await worker.setParameters({tessedit_pageseg_mode:i===0?"6":"11",preserve_interword_spaces:"1"});status.textContent=i===0?"正在识别表格行…":"正在进行第二轮补充识别…";results.push(await worker.recognize(canvases[i]))}
-  const parsed=results.map(r=>parseHoldingOcr(r.data?.text||"",r.data)),merged=new Map();
-  for(const rows of parsed)for(const row of rows){const key=row.code||row.name;if(!key)continue;const old=merged.get(key);if(!old||((row.qty>0?1:0)+(row.cost>0?1:0))>((old.qty>0?1:0)+(old.cost>0?1:0)))merged.set(key,{...old,...row})}
+  status.textContent="第1步：读取图片…";const canvases=await prepareHoldingImage(file);
+  status.textContent="第2步：加载识别程序…";engine=await loadHoldingOcrEngine();
+  status.textContent="第3步：启动中文识别引擎（首次需要下载语言包）…";
+  let worker;
+  try{worker=await createHoldingOcrWorker(engine,"chi_sim+eng",progress);workers.push(worker)}
+  catch(chineseError){
+   engineMode="英文数字备用识别";
+   status.textContent="中文语言包暂不可用，正在切换数字识别备用模式…";
+   try{worker=await createHoldingOcrWorker(engine,"eng",progress);workers.push(worker)}
+   catch(englishError){throw Error("识别引擎启动失败。中文引擎："+(chineseError.message||chineseError)+"；数字备用引擎："+(englishError.message||englishError))}
+  }
+  for(let i=0;i<canvases.length;i++){
+   await worker.setParameters({tessedit_pageseg_mode:i===0?"6":"11",preserve_interword_spaces:"1"});
+   status.textContent="第4步："+(i===0?"识别原始增强图…":"识别高对比度图…");
+   const result=await worker.recognize(canvases[i]);allResults.push(result);
+  }
+  const parsed=allResults.map(r=>parseHoldingOcr(r.data?.text||"",r.data)),merged=new Map();
+  for(const rows of parsed)for(const row of rows){
+   const key=row.code||row.name;if(!key)continue;
+   const old=merged.get(key);
+   const score=x=>(x.code?4:0)+(x.name?2:0)+(Number(x.qty)>0?2:0)+(Number(x.cost)>0?2:0);
+   if(!old)merged.set(key,{...row});
+   else{const best=score(row)>score(old)?row:old;merged.set(key,{...old,...best,code:row.code||old.code,name:row.name||old.name,qty:Math.max(Number(old.qty)||0,Number(row.qty)||0),cost:Number(best.cost)||Number(old.cost)||Number(row.cost)||0})}
+  }
   ocrRows=[...merged.values()];
-  if(!ocrRows.length){const raw=results.map(r=>r.data?.text||"").filter(Boolean).join("\n---第二轮识别---\n");preview.innerHTML="<p class=warn>没有可靠识别到股票代码。请上传完整、清晰、未裁掉表头的持仓页面截图；也可尝试横屏截图。</p><details><summary>查看OCR原始识别文字</summary><pre>"+esc(raw.slice(0,5000))+"</pre></details>";status.textContent="未识别到有效证券代码。";return}
-  status.textContent="正在匹配证券名称…";let directory=[];try{directory=await getStockDirectory()}catch(e){status.textContent="证券目录暂不可用，先显示OCR结果…"}
-  for(const row of ocrRows){if(row.code){const found=directory.find(x=>x.code===row.code);if(found){row.name=found.name;row.matchStatus="代码已匹配；数量和成本请核对"}else{try{const q=await resolveSecurity(row.code);if(q)row.name=q.name}catch(e){}row.matchStatus=row.name?"已识别代码，名称待核对":"已识别代码，名称未匹配"}}
-   else if(row.name){const key=row.name.replace(/[\s证券股份]/g,"");let hits=directory.filter(x=>x.name===key||x.name.replace(/(ETF|LOF|基金)$/i,"")===key);if(!hits.length&&key.length>=3)hits=directory.filter(x=>x.name.includes(key)||key.includes(x.name));if(hits.length===1){row.code=hits[0].code;row.name=hits[0].name;row.matchStatus="名称已匹配"}else if(hits.length>1)row.matchStatus="名称有歧义，请核对代码";else row.matchStatus="未匹配到代码，请手动补充"}}
-  renderOcrPreview();const complete=ocrRows.filter(x=>/^\d{6}$/.test(x.code)&&x.name&&x.qty>0&&x.cost>0).length;status.textContent="识别到"+ocrRows.length+"条证券，完整识别"+complete+"条。请逐项核对；缺失数量或成本的项目不会自动导入。";
- }catch(e){status.textContent="识别失败："+(e?.message||String(e));preview.innerHTML="<p class=warn>图片识别没有完成："+esc(e?.message||String(e))+"。请检查网络，或改用清晰JPG/PNG截图。</p>"}
- finally{if(worker){try{await worker.terminate()}catch(e){}}if(button)button.disabled=false}
+  if(!ocrRows.length){
+   const raw=allResults.map(r=>r.data?.text||"").filter(Boolean).join("\n---第二轮---\n");
+   preview.innerHTML="<p class=warn>识别引擎已经运行，但没有从图片中提取到证券行。请上传包含证券代码和持仓数字的完整截图。</p><details><summary>查看识别原文</summary><pre>"+esc(raw.slice(0,5000))+"</pre></details>";
+   status.textContent="识别完成但未找到证券行（引擎："+engineMode+"）。";return;
+  }
+  status.textContent="第5步：根据代码匹配证券名称…";
+  let directory=[];try{directory=await getStockDirectory()}catch(e){}
+  for(const row of ocrRows){
+   if(row.code){const found=directory.find(x=>x.code===row.code);if(found){row.name=found.name;row.matchStatus="证券代码已匹配；请核对数量和成本价"}
+    else{try{const q=await resolveSecurity(row.code);if(q)row.name=q.name}catch(e){}row.matchStatus=row.name?"代码已识别，名称待核对":"代码已识别，名称未匹配"}}
+   else if(row.name){const key=row.name.replace(/[\s证券股份]/g,"");let hits=directory.filter(x=>x.name===key||x.name.replace(/(ETF|LOF|基金)$/i,"")===key);if(!hits.length&&key.length>=3)hits=directory.filter(x=>x.name.includes(key)||key.includes(x.name));if(hits.length===1){row.code=hits[0].code;row.name=hits[0].name;row.matchStatus="名称已匹配"}else row.matchStatus=hits.length?"名称有歧义，请手动确认":"未匹配到代码，请手动补充"}
+  }
+  renderOcrPreview();
+  const complete=ocrRows.filter(x=>/^\d{6}$/.test(x.code)&&x.name&&Number(x.qty)>0&&Number(x.cost)>0).length;
+  status.textContent="识别完成（"+engineMode+"）：提取"+ocrRows.length+"条，代码/名称/数量/成本完整"+complete+"条。请核对后再导入。";
+ }catch(e){
+  const msg=e?.message||String(e);status.textContent="识别失败："+msg;
+  preview.innerHTML="<p class=warn>"+esc(msg)+"</p><p class=muted>如果提示语言包、Worker、WASM或网络错误，说明识别引擎未能启动；如果提示没有证券行，则引擎已启动但图片内容未被识别。</p>";
+ }finally{for(const w of workers){try{await w.terminate()}catch(e){}}if(button)button.disabled=false}
 }
 function parseHoldingOcr(raw,data){
  const lines=[];
