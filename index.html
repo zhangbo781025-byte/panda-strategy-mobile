@@ -259,8 +259,8 @@ function render(){
  const pool=confirmed?"bull":below?"bear":null;
  document.getElementById("pickCount").textContent="计算中…";
  document.getElementById("recommendations").textContent=pool?"正在读取股票池历史K线、成交量、换手率及估值数据…":"市场状态未双日确认，暂不生成个股推荐。";
- if(dv>3){document.getElementById("pickCount").textContent="0";document.getElementById("recommendations").textContent="588110偏离超过3%，按策略保护暂停推荐。";return}
- if(pool)runProfessionalScreener();
+ if(dv>3){document.getElementById("pickCount").textContent="—";document.getElementById("recommendations").textContent="588110偏离超过3%，暂停交易信号；仍继续计算91只股票的每日研究排名。";runProfessionalScreener();return}
+ runProfessionalScreener();
  document.getElementById("plan").textContent="多因子排名用于发现候选；MA10双日确认、市场仓位上限及风险约束仍需独立通过，排名不等于买入信号。";
 }
 const FACTOR_WEIGHTS={shortMomentum:30,trend:20,volume:15,turnover:10,liquidity:5,kdj:10,risk:10};
