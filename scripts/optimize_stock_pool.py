@@ -217,18 +217,6 @@ def simulate_portfolio(dates, features, market, cfg):
             if pos and f:
                 close_position(code, pos, float(f["bar"]["open"]))
 
-        # Protective stops: only positions carried into this session are sellable (T+1).
-        for code in list(positions):
-            pos, f = positions[code], today.get(code)
-            if not f or pos["entry_date"] == day:
-                continue
-            bar = f["bar"]
-            stop = max(pos["entry"] * (1 - cfg["stop"]), pos["peak"] * (1 - cfg["stop"]))
-            open_price, low = float(bar["open"]), float(bar["low"])
-            fill = open_price if open_price <= stop else (stop if low <= stop else None)
-            if fill is not None:
-                close_position(code, pos, fill)
-
         # Execute previous-close buy signals at today's open.
         for code in pending_buys:
             if code in positions or len(positions) >= MAX_POSITIONS:
