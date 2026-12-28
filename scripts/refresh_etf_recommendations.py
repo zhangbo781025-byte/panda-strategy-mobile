@@ -436,12 +436,15 @@ def calculate(item, bars):
     else:
         signal = "站上MA10·观察" if last > ma10 else ("跌破MA10·观察" if last < ma10 else "MA10附近·观察")
         reason = "尚未满足连续两日买卖确认"
+    backtest_result = backtest(bars) if adjusted else {
+        "available": False, "reason": "备用日线未复权，不纳入正式历史回测", "bars": len(bars)
+    }
     return {**item, "asOf": bars[-1]["date"], "close": last,
             "changePct": (last / prev - 1) * 100, "ma10": ma10, "prevMa10": prev_ma10,
             "prevClose": prev, "ma20": ma20, "ma60": ma60, "r5": r5, "r20": r20, "r60": r60,
             "amount20": amount20, "volatility": vol, "score": score, "trend": trend,
             "signal": signal, "signalReason": reason, "buySignal": buy, "sellSignal": sell,
-            "backtest": backtest(bars), "bars": len(bars),
+            "backtest": backtest_result, "bars": len(bars),
             "dataSource": bars[-1].get("source", "未知"), "adjustment": bars[-1].get("adjustment", "未知"), "history": bars}
 
 
