@@ -152,6 +152,12 @@ def main():
             except Exception as e:
                 fails.append({**item,"error":str(e)})
                 print("[FAIL]",item["code"],str(e),file=sys.stderr,flush=True)
+    market_vane=[]
+    try:
+        _,market_vane=fetch({"code":"588110","name":"科创成长ETF"})
+        print("[OK] 588110 market regime history",len(market_vane),flush=True)
+    except Exception as e:
+        print("[WARN] 588110 market history unavailable:",str(e),file=sys.stderr,flush=True)
     results.sort(key=lambda x:x["score"],reverse=True)
     dates=[x["asOf"] for x in results]
     src={}
@@ -160,7 +166,7 @@ def main():
     summary={}
     if bt:
         summary={"tested":len(bt),"avgTotalReturn":avg([x["backtest"]["totalReturn"] for x in bt]),"medianTotalReturn":sorted(x["backtest"]["totalReturn"] for x in bt)[len(bt)//2],"avgAnnualizedReturn":avg([x["backtest"]["annualizedReturn"] for x in bt]),"avgMaxDrawdown":avg([x["backtest"]["maxDrawdown"] for x in bt]),"avgBuyHoldReturn":avg([x["backtest"]["buyHoldReturn"] for x in bt]),"avgExcessReturn":avg([x["backtest"]["excessReturn"] for x in bt]),"avgWinRate":avg([x["backtest"]["winRate"] for x in bt if x["backtest"]["winRate"] is not None]),"totalTrades":sum(x["backtest"]["trades"] for x in bt)}
-    payload={"ok":len(results)==len(POOL),"version":"2026.12.28.41","asOf":min(dates) if dates else None,"generatedAt":dt.datetime.now(dt.timezone.utc).isoformat(),"poolCount":len(POOL),"valid":len(results),"unavailable":fails,"sourceSummary":src,"backtestSummary":summary,"method":"用户指定91只个股候选池；每只最多760根前复权日线；按熊猫策略MA10双日确认+MA20过滤、5日最短持有、10%止损/移动止损做单股历史模拟；未复权/不足70根不纳入正式回测；回测为逐只独立模拟，不代表组合收益。","items":results}
+    payload={"ok":len(results)==len(POOL),"version":"2026.12.28.45","asOf":min(dates) if dates else None,"generatedAt":dt.datetime.now(dt.timezone.utc).isoformat(),"poolCount":len(POOL),"valid":len(results),"unavailable":fails,"sourceSummary":src,"backtestSummary":summary,"method":"用户指定91只个股候选池；每只最多760根前复权日线；按熊猫策略MA10双日确认+MA20过滤、5日最短持有、10%止损/移动止损做单股历史模拟；未复权/不足70根不纳入正式回测；回测为逐只独立模拟，不代表组合收益。","marketVane":market_vane,"items":results}
     Path("stock-pool-data.json").write_text(json.dumps(payload,ensure_ascii=False,separators=(",",":"))+"\n",encoding="utf-8")
     print(json.dumps({"pool":len(POOL),"valid":len(results),"unavailable":len(fails),"asOf":payload["asOf"],"sources":src,"backtest":summary},ensure_ascii=False),flush=True)
     return 0 if len(results)==len(POOL) else 1
