@@ -744,10 +744,42 @@ async function pollEastmoney(manual=false){
   document.getElementById("emQuotes").innerHTML="<table><tr><th>标的</th><th>最新价</th><th>涨跌幅</th><th>行情源</th><th>行情时间</th></tr>"+["588110","SH000001","399006","SH000688",...holdings.map(x=>x.code)].filter((x,i,a)=>a.indexOf(x)===i&&q[x]).map(c=>{const x=q[c],v=x.changePct,names={"SH000001":"上证指数","SH000688":"科创50指数"};return "<tr><td>"+esc(c)+" "+esc(names[c]||resolveSecurityName(c,x.name))+"</td><td>"+money(x.price)+"</td><td class='"+(v>0?"up":v<0?"down":"flat")+"'>"+(v>0?"+":"")+v.toFixed(2)+"%</td><td>"+esc(x.source||"行情源")+"</td><td>"+esc(x.updateTime||"数据源时间未提供")+"</td></tr>"}).join("")+"</table>";
   document.getElementById("emTime").textContent=(live?"最近盘中刷新：":"手动刷新获取：")+new Date().toLocaleString()+" · 来源：东方财富优先，腾讯备用";
   const v=q["588110"];if(v){document.getElementById("vane").textContent=money(v.price);document.getElementById("vaneDate").textContent="最新可用 "+(v.changePct>0?"+":"")+v.changePct.toFixed(2)+"% · "+(v.source||"行情源");document.getElementById("vane").className="metric "+(v.changePct>0?"up":v.changePct<0?"down":"flat")}
-  if(Date.now()-emKlineAt>60000||manual){emKlineAt=Date.now();try{const kr=await fetch(EM_API+"/api/kline?code=588110&limit=60&end=20500101",{cache:"no-store"});const kj=await kr.json();if(kj.ok&&kj.klines?.length>=10){const closes=kj.klines.map(x=>Number(typeof x==="string"?x.split(",")[2]:x.close)).filter(x=>x>0);if(closes.length>=10){const last=closes.at(-1),avg=closes.slice(-10).reduce((a,b)=>a+b,0)/10,dev=(last-avg)/avg*100;let above=0,below=0;for(let i=closes.length-1;i>=9;i--){const ma=closes.slice(i-9,i+1).reduce((a,b)=>a+b,0)/10;if(closes[i]>ma){if(below)break;above++}else if(closes[i]<ma){if(above)break;below++}else break}const locked=Math.abs(dev)>3;paintMarketState(locked?"熊市防御（沿用·偏离警示）":above>=2?"牛市":below>=2?"熊市":"待确认");document.getElementById("cap").textContent=locked||below>=2?"25%":above>=2?"60%":"—";document.getElementById("marketNote").textContent="日K："+(typeof kj.klines.at(-1)==="string"?kj.klines.at(-1).split(",")[0]:kj.klines.at(-1).date)+"；588110 MA10 "+avg.toFixed(4)+"；偏离 "+dev.toFixed(2)+"%；连续站上 "+above+"日 / 跌破 "+below+"日。"+(locked?"偏离超过3%，禁止切换，沿用原状态。":"")}}}catch(e){console.warn("588110 K线读取失败",e)}}
+
  }catch(e){const cache=load("panda_eastmoney_quotes",null);if(cache?.quotes){window.EM_QUOTES=cache.quotes;renderHold();document.getElementById("emQuotes").innerHTML="<p class=warn>本次请求失败，以下仅为最近成功缓存，不是实时行情。</p>";document.getElementById("emTime").textContent="缓存时间："+new Date(cache.at).toLocaleString()+" · 请求失败："+e.message}else document.getElementById("emTime").textContent="行情获取失败："+e.message+"；没有有效缓存。";status.textContent="连接异常";status.className="pill warn"}finally{emBusy=false}
 }
 const ETF_API="./recommendations.json";
+function applyVaneSnapshot(data){
+ const item=data?.items?.find(x=>String(x.code)==="588110");
+ const health=document.getElementById("health");
+ if(!item||item.adjustment!=="前复权"||!Array.isArray(item.history)||item.history.length<60){
+  if(health){health.textContent="ETF日线已加载，但588110缺少至少60根前复权日K；牛熊状态与仓位上限保持锁定。";health.className="warn"}
+  return false;
+ }
+ const bars=item.history.filter(x=>x&&Number(x.close)>0).sort((a,b)=>String(a.date).localeCompare(String(b.date)));
+ const closes=bars.map(x=>Number(x.close));
+ if(closes.length<60)return false;
+ const mean10=i=>closes.slice(i-9,i+1).reduce((a,b)=>a+b,0)/10;
+ const last=closes.length-1,ma10=mean10(last),prevMa10=mean10(last-1),price=closes[last],deviation=(price-ma10)/ma10*100;
+ let above=0,below=0;
+ for(let i=last;i>=9;i--){
+  const m=mean10(i);
+  if(closes[i]>m){if(below)break;above++}
+  else if(closes[i]<m){if(above)break;below++}
+  else break;
+ }
+ const locked=Math.abs(deviation)>3;
+ const state=below>=2?(locked?"熊市防御·偏离保护":"熊市"):above>=2?(locked?"牛市·偏离保护":"牛市"):(locked?"待确认·偏离保护":"待确认");
+ const vane=document.getElementById("vane"),date=document.getElementById("vaneDate"),cap=document.getElementById("cap"),note=document.getElementById("marketNote"),market=document.getElementById("marketState");
+ if(vane){vane.textContent=price.toFixed(4);vane.className="metric "+(price>ma10?"up":"down")}
+ if(date)date.textContent=bars[last].date+"收盘 · MA10 "+ma10.toFixed(4)+" · 前复权日K "+bars.length+"根";
+ if(market)paintMarketState(state);
+ if(cap)cap.textContent=below>=2?"25%":above>=2?"60%":"—";
+ if(note)note.textContent="588110："+bars[last].date+"收盘 "+price.toFixed(4)+"；MA10 "+ma10.toFixed(4)+"；偏离 "+deviation.toFixed(2)+"%；连续站上 "+above+"日 / 跌破 "+below+"日。"+(locked?"偏离超过3%，禁止切换牛熊状态。":"偏离保护未触发。");
+ const adjusted=(data.items||[]).filter(x=>x.adjustment==="前复权").length,unadjusted=(data.items||[]).length-adjusted;
+ if(health){health.textContent="ETF历史日线 "+(data.items||[]).length+"/44 · 588110前复权 "+bars.length+"根 · 数据截至 "+bars[last].date+" · 44只中前复权 "+adjusted+"只、未复权 "+unadjusted+"只（仅观察，不发正式信号）· r884原版41只个股名单尚未恢复，Top4继续锁定。";health.className=adjusted===44?"muted":"warn"}
+ window.PANDA_MARKET_SNAPSHOT={asOf:bars[last].date,price,ma10,prevMa10,deviation,above,below,state,adjustedEtfs:adjusted,unadjustedEtfs:unadjusted};
+ return true;
+}
 function cnParts(){const p=new Intl.DateTimeFormat("en-CA",{timeZone:"Asia/Shanghai",year:"numeric",month:"2-digit",day:"2-digit",weekday:"short",hour:"2-digit",minute:"2-digit",hourCycle:"h23"}).formatToParts(new Date());return Object.fromEntries(p.map(x=>[x.type,x.value]))}
 function renderEtfRecommendations(data,stale=false){
  window.ETF_RECOMMENDATION_DATA=data;
@@ -772,8 +804,8 @@ async function enableEtfNotifications(){
 function renderEtfFallback(){const box=document.getElementById("etfRecommendations"),meta=document.getElementById("etfAsOf");box.innerHTML="<p class=warn>ETF行情暂不可用，且没有可验证的历史缓存；已停止使用写死的旧行情补位。</p>";meta.textContent="数据源不可用";}
 async function loadEtfRecommendations(force=false,initial=false){
  const meta=document.getElementById("etfAsOf");
- try{const url=ETF_API+"?v="+Date.now();const r=await fetch(url,{cache:"no-store"});if(!r.ok)throw Error("ETF静态数据HTTP "+r.status);const d=await r.json();if(!d.ok||!Array.isArray(d.items)||d.items.length!==44||d.unavailable?.length)throw Error("ETF数据未达到44/44完整标准");save("panda_etf_recommendations",d);renderEtfRecommendations(d,false);return d}
- catch(e){const cache=load("panda_etf_recommendations",null),age=cache?.generatedAt?Date.now()-new Date(cache.generatedAt).getTime():Infinity;if(cache?.items?.length===44&&age>=0&&age<=24*60*60*1000){renderEtfRecommendations(cache,true);meta.textContent+=" · 本机缓存仅作参考，已"+Math.round(age/3600000)+"小时前生成";}else{renderEtfFallback();meta.textContent="数据获取失败："+e.message+"；无完整44只ETF数据"}return null}
+ try{const url=ETF_API+"?v="+Date.now();const r=await fetch(url,{cache:"no-store"});if(!r.ok)throw Error("ETF静态数据HTTP "+r.status);const d=await r.json();if(!d.ok||!Array.isArray(d.items)||d.items.length!==44||d.unavailable?.length)throw Error("ETF数据未达到44/44完整标准");save("panda_etf_recommendations",d);renderEtfRecommendations(d,false);applyVaneSnapshot(d);return d}
+ catch(e){const cache=load("panda_etf_recommendations",null),age=cache?.generatedAt?Date.now()-new Date(cache.generatedAt).getTime():Infinity;if(cache?.items?.length===44&&age>=0&&age<=24*60*60*1000){renderEtfRecommendations(cache,true);meta.textContent+=" · 本机缓存仅作参考，已"+Math.round(age/3600000)+"小时前生成";applyVaneSnapshot(cache);}else{renderEtfFallback();meta.textContent="数据获取失败："+e.message+"；无完整44只ETF数据"}return null}
 }
 
 let etfUpdatedDate="";
@@ -814,7 +846,7 @@ function renderResearch(){const q=window.EM_QUOTES||{},rows=holdings.map(x=>({..
 function runResearchScreener(){if(!DATA?.stocks?.length){rxScreener.textContent="未导入真实股票池与历史K线，无法筛选。";return}const pool=rxPool.value,trend=rxTrend.value;const rows=DATA.stocks.filter(s=>s.type!=="etf"&&(pool==="all"||s.pool===pool)&&Array.isArray(s.closes)&&s.closes.length>=60).map(s=>{const c=s.closes.map(Number),last=Number(s.price||c.at(-1)),m10=c.slice(-10).reduce((a,b)=>a+b,0)/10,m20=c.slice(-20).reduce((a,b)=>a+b,0)/20,m60=c.slice(-60).reduce((a,b)=>a+b,0)/60;return {...s,last,m10,m20,m60,r20:(last/c.at(-21)-1)*100,r60:(last/c.at(-61)-1)*100,deviation:Math.abs((last-m10)/m10*100)}}).filter(s=>(trend!=="up"||s.last>s.m20)&&(trend!=="strong"||s.m10>s.m20&&s.m20>s.m60)).sort((a,b)=>(b.r20+b.r60*.5-a.r20-a.r60*.5));rxScreener.innerHTML=rows.length?"<div style='overflow-x:auto'><table><tr><th>代码</th><th>名称</th><th>20日</th><th>60日</th><th>MA10偏离</th><th>趋势</th></tr>"+rows.map(s=>"<tr><td>"+esc(s.code)+"</td><td>"+esc(resolveSecurityName(s.code,s.name))+"</td><td class='"+(s.r20>0?"up":s.r20<0?"down":"flat")+"'>"+s.r20.toFixed(2)+"%</td><td class='"+(s.r60>0?"up":s.r60<0?"down":"flat")+"'>"+s.r60.toFixed(2)+"%</td><td>"+s.deviation.toFixed(2)+"%</td><td>"+(s.m10>s.m20&&s.m20>s.m60?"多头排列":s.last>s.m20?"站上MA20":"弱势")+"</td></tr>").join("")+"</table></div>":"没有符合筛选条件且历史数据完整的标的。";}
 function importBacktestSeries(){const file=rxBacktestFile.files[0];if(!file){rxBacktest.textContent="请先选择CSV文件。";return}const reader=new FileReader();reader.onload=()=>{try{const lines=String(reader.result).trim().split(/\r?\n/),head=lines.shift().split(",").map(x=>x.trim().toLowerCase()),di=head.indexOf("date"),ni=head.indexOf("nav"),bi=head.indexOf("benchmark");if(di<0||ni<0)throw Error("CSV必须包含date,nav列");const data=lines.map(l=>l.split(",")).map(x=>({date:x[di],nav:Number(x[ni]),benchmark:bi>=0?Number(x[bi]):null})).filter(x=>x.date&&x.nav>0).sort((a,b)=>a.date.localeCompare(b.date));if(data.length<30)throw Error("至少需要30个交易日净值");const rets=data.slice(1).map((x,i)=>x.nav/data[i].nav-1),mean=rets.reduce((a,b)=>a+b,0)/rets.length,sd=Math.sqrt(rets.reduce((a,b)=>a+(b-mean)**2,0)/Math.max(1,rets.length-1)),years=rets.length/250,annual=(data.at(-1).nav/data[0].nav)**(1/years)-1;let peak=data[0].nav,mdd=0;data.forEach(x=>{peak=Math.max(peak,x.nav);mdd=Math.min(mdd,x.nav/peak-1)});const sharpe=sd?mean/sd*Math.sqrt(250):0,calmar=mdd?annual/Math.abs(mdd):0,win=rets.filter(x=>x>0).length/rets.length;rxBacktest.innerHTML="<p>样本："+data[0].date+" 至 "+data.at(-1).date+"，"+rets.length+"个收益区间</p><div class=grid><div>累计收益 <b>"+((data.at(-1).nav/data[0].nav-1)*100).toFixed(2)+"%</b></div><div>年化收益 <b>"+(annual*100).toFixed(2)+"%</b></div><div>最大回撤 <b>"+(mdd*100).toFixed(2)+"%</b></div><div>年化波动 <b>"+(sd*Math.sqrt(250)*100).toFixed(2)+"%</b></div><div>Sharpe(无风险利率0) <b>"+sharpe.toFixed(3)+"</b></div><div>Calmar <b>"+calmar.toFixed(3)+"</b></div><div>日胜率 <b>"+(win*100).toFixed(1)+"%</b></div></div><p class=muted>说明：净值数据必须是扣除费用后的真实策略净值；当前计算未计无风险利率、基准超额、资金流入调整和交易级滑点复核。</p>";}catch(e){rxBacktest.textContent="分析失败："+e.message}};reader.readAsText(file)}
 function runResearchAudit(){const q=window.EM_QUOTES||{},items=[["手册风控参数基线",BASE.configVersion==="r864"&&BASE.maxPositions===4&&BASE.riskBudgetPct===.6],["本地行情数据",!!q&&Object.keys(q).length>0],["行情时间戳",Object.values(q).some(x=>x.updateTime)],["历史K线与股票池",!!DATA&&DATA.stocks?.length>0],["回测净值",!!load("panda_backtest_last",null)],["持仓数据完整",holdings.every(x=>x.code&&x.qty>0&&x.cost>0)]];rxDataAudit.innerHTML=items.map(x=>"<p>"+(x[1]?"✓ ":"⚠ ")+x[0]+"</p>").join("")+"<p class=warn>审计不通过项不得用作实盘判断；行情可达不等于数据完整或历史回测有效。</p>";}
-const APP_BUILD="2026.12.28.31";
+const APP_BUILD="2026.12.28.37";
 let pandaHadController=!!(navigator.serviceWorker&&navigator.serviceWorker.controller);
 async function registerPandaServiceWorker(){
  if(!("serviceWorker" in navigator))return null;
@@ -867,7 +899,7 @@ function emSchedule(){if(isChinaTradingTime())pollEastmoney(false);setTimeout(em
 document.addEventListener("visibilitychange",()=>{if(!document.hidden&&isChinaTradingTime())pollEastmoney(false)});
 window.addEventListener("online",()=>{if(isChinaTradingTime())pollEastmoney(false)});
 registerPandaServiceWorker();
-renderResearch();renderCloseAnalysis();closeAnalysisScheduler();holdingSignalAnalysis();paintMarketState(document.getElementById("marketState")?.textContent||"待确认");const savedEtfs=load("panda_etf_recommendations",null),savedEtfAge=savedEtfs?.generatedAt?Date.now()-new Date(savedEtfs.generatedAt).getTime():Infinity;if(savedEtfs?.items?.length&&savedEtfAge>=0&&savedEtfAge<=24*60*60*1000)renderEtfRecommendations(savedEtfs,true);else loadEtfRecommendations(false,true);etfDailyScheduler();
-const savedQuotes=load("panda_eastmoney_quotes",null);if(savedQuotes?.quotes){window.EM_QUOTES=savedQuotes.quotes;paintIndexCards(savedQuotes.quotes);renderHold();document.getElementById("emTime").textContent="最近缓存："+new Date(savedQuotes.at).toLocaleString()+" · 非实时标记";}emSchedule();preloadSecurityDirectory();
+renderResearch();renderCloseAnalysis();closeAnalysisScheduler();holdingSignalAnalysis();paintMarketState(document.getElementById("marketState")?.textContent||"待确认");const savedEtfs=load("panda_etf_recommendations",null),savedEtfAge=savedEtfs?.generatedAt?Date.now()-new Date(savedEtfs.generatedAt).getTime():Infinity;if(savedEtfs?.items?.length&&savedEtfAge>=0&&savedEtfAge<=24*60*60*1000){renderEtfRecommendations(savedEtfs,true);applyVaneSnapshot(savedEtfs)}else loadEtfRecommendations(false,true);etfDailyScheduler();
+const savedQuotes=load("panda_eastmoney_quotes",null);if(savedQuotes?.quotes){window.EM_QUOTES=savedQuotes.quotes;paintIndexCards(savedQuotes.quotes);renderHold();document.getElementById("emTime").textContent="最近缓存："+new Date(savedQuotes.at).toLocaleString()+" · 非实时标记";}emSchedule();preloadSecurityDirectory();setTimeout(()=>pollEastmoney(true),900);
 </script></body></html>
 <!-- Render auto-deploy retry: 2026-12-28 -->
