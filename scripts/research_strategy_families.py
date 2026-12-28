@@ -70,8 +70,8 @@ def make_market_features(bars):
             "close": c[i], "ma20": ma20, "ma60": ma60,
             "r20": (c[i]/c[i-20]-1)*100 if i >= 20 else None,
             "r60": (c[i]/c[i-60]-1)*100 if i >= 60 else None,
-            "above20x2": bool(ma20 and i >= 1 and c[i] > ma20 and c[i-1] > avg(c[i-20:i])),
-            "below20x2": bool(ma20 and i >= 1 and c[i] < ma20 and c[i-1] < avg(c[i-20:i])),
+            "above20x2": bool(ma20 and i >= 20 and c[i] > ma20 and c[i-1] > avg(c[i-20:i])),
+            "below20x2": bool(ma20 and i >= 20 and c[i] < ma20 and c[i-1] < avg(c[i-20:i])),
             "ma20_rising": bool(ma20 and ma20_prev and ma20 > ma20_prev)
         }
     return result
