@@ -15,7 +15,7 @@ def get_json(url, referer=None):
 
 def eastmoney(code):
     market="1" if code.startswith(("5","6","9")) else "0"
-    p={"secid":f"{market}.{code}","fields1":"f1,f2,f3,f4,f5,f6","fields2":"f51,f52,f53,f54,f55,f56,f57,f58,f59,f60,f61","klt":"101","fqt":"1","end":"20500101","lmt":"240","ut":"7eea3edcaed734bea9cbfc24409ed989"}
+    p={"secid":f"{market}.{code}","fields1":"f1,f2,f3,f4,f5,f6","fields2":"f51,f52,f53,f54,f55,f56,f57,f58,f59,f60,f61","klt":"101","fqt":"1","end":"20500101","lmt":"760","ut":"7eea3edcaed734bea9cbfc24409ed989"}
     errors=[]
     for host in ("https://push2his.eastmoney.com","https://push2delay.eastmoney.com","https://push2.eastmoney.com"):
         try:
@@ -28,7 +28,7 @@ def eastmoney(code):
                 c=float(a[2] or 0)
                 if c<=0: continue
                 bars.append({"date":a[0],"open":float(a[1] or c),"close":c,"high":float(a[3] or c),"low":float(a[4] or c),"volume":float(a[5] or 0),"amount":float(a[6] or 0),"turnover":float(a[10]) if len(a)>10 and a[10] else None,"source":"东方财富日K","adjustment":"前复权"})
-            if len(bars)>=60:return bars[-240:]
+            if len(bars)>=60:return bars[-760:]
             errors.append(host+" bars="+str(len(bars)))
         except Exception as e: errors.append(host+" "+str(e))
     raise RuntimeError("东方财富失败: "+"; ".join(errors))
@@ -36,7 +36,7 @@ def eastmoney(code):
 def tencent(code):
     market="sh" if code.startswith(("5","6","9")) else "sz"
     symbol=market+code
-    p=",".join((symbol,"day","","","240","qfq"))
+    p=",".join((symbol,"day","","","760","qfq"))
     url="https://web.ifzq.gtimg.cn/appstock/app/fqkline/get?"+urllib.parse.urlencode({"param":p})
     j=get_json(url,"https://gu.qq.com/")
     node=((j.get("data") or {}).get(symbol) or {})
@@ -160,7 +160,7 @@ def main():
     summary={}
     if bt:
         summary={"tested":len(bt),"avgTotalReturn":avg([x["backtest"]["totalReturn"] for x in bt]),"medianTotalReturn":sorted(x["backtest"]["totalReturn"] for x in bt)[len(bt)//2],"avgAnnualizedReturn":avg([x["backtest"]["annualizedReturn"] for x in bt]),"avgMaxDrawdown":avg([x["backtest"]["maxDrawdown"] for x in bt]),"avgBuyHoldReturn":avg([x["backtest"]["buyHoldReturn"] for x in bt]),"avgExcessReturn":avg([x["backtest"]["excessReturn"] for x in bt]),"avgWinRate":avg([x["backtest"]["winRate"] for x in bt if x["backtest"]["winRate"] is not None]),"totalTrades":sum(x["backtest"]["trades"] for x in bt)}
-    payload={"ok":len(results)==len(POOL),"version":"2026.12.28.38","asOf":min(dates) if dates else None,"generatedAt":dt.datetime.now(dt.timezone.utc).isoformat(),"poolCount":len(POOL),"valid":len(results),"unavailable":fails,"sourceSummary":src,"backtestSummary":summary,"method":"用户指定91只个股候选池；每只最多240根前复权日线；按熊猫策略MA10双日确认+MA20过滤、5日最短持有、10%止损/移动止损做单股历史模拟；未复权/不足70根不纳入正式回测；回测为逐只独立模拟，不代表组合收益。","items":results}
+    payload={"ok":len(results)==len(POOL),"version":"2026.12.28.41","asOf":min(dates) if dates else None,"generatedAt":dt.datetime.now(dt.timezone.utc).isoformat(),"poolCount":len(POOL),"valid":len(results),"unavailable":fails,"sourceSummary":src,"backtestSummary":summary,"method":"用户指定91只个股候选池；每只最多760根前复权日线；按熊猫策略MA10双日确认+MA20过滤、5日最短持有、10%止损/移动止损做单股历史模拟；未复权/不足70根不纳入正式回测；回测为逐只独立模拟，不代表组合收益。","items":results}
     Path("stock-pool-data.json").write_text(json.dumps(payload,ensure_ascii=False,separators=(",",":"))+"\n",encoding="utf-8")
     print(json.dumps({"pool":len(POOL),"valid":len(results),"unavailable":len(fails),"asOf":payload["asOf"],"sources":src,"backtest":summary},ensure_ascii=False),flush=True)
     return 0 if len(results)==len(POOL) else 1
