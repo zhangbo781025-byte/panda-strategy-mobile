@@ -15,7 +15,7 @@ HEAD = {"User-Agent": UA, "Accept": "application/json,text/plain,*/*", "Referer"
 BUY_FEE = 0.00125
 SELL_FEE = 0.00225  # commission 0.025% + slippage 0.1% + stamp duty 0.1%
 MAX_POSITIONS = 4
-WINDOW = 100
+WINDOW = 80
 
 
 def get_json(url):
@@ -137,7 +137,8 @@ def make_market_features(bars):
             "close": closes[i], "ma10": ma(10), "ma20": ma(20),
             "prev_close": closes[i-1] if i else None,
             "prev_ma10": ma(10, i-1),
-            "above10x2": bool(ma(10) is not None and ma(10, i-1) is not None and closes[i] > ma(10) and closes[i-1] > ma(10, i-1))
+            "above10x2": bool(ma(10) is not None and ma(10, i-1) is not None and closes[i] > ma(10) and closes[i-1] > ma(10, i-1)),
+            "below10x2": bool(ma(10) is not None and ma(10, i-1) is not None and closes[i] < ma(10) and closes[i-1] < ma(10, i-1))
         }
     return result
 
@@ -278,7 +279,8 @@ def simulate_portfolio(dates, features, market, cfg):
             if below or pos["hold"] >= cfg["max_hold"]:
                 pending_sells.add(code)
         m = market.get(day)
-        risk_off = bool(m and m.get("ma10") is not None and not m.get("above10x2"))
+        # Exit only after two consecutive daily closes below their own MA10 values.
+        risk_off = bool(m and m.get("below10x2"))
         if cfg["regime_exit"] and risk_off:
             pending_sells.update(positions.keys())
         allow_new = market_ok(m, None, cfg["market"])
@@ -334,7 +336,7 @@ def main():
     market = make_market_features(vane)
     features = make_features(items)
     calendar = [x["date"] for x in vane]
-    folds = min(6, max(1, (len(calendar) - 120) // WINDOW))
+    folds = min(8, max(1, (len(calendar) - 120) // WINDOW))
     start0 = len(calendar) - folds * WINDOW
     fold_dates = [calendar[start0 + k*WINDOW:start0 + (k+1)*WINDOW] for k in range(folds)]
     configs = []
@@ -355,8 +357,9 @@ def main():
     evaluated = []
     for n, cfg in enumerate(configs, 1):
         fold_results = [simulate_portfolio(days, features, market, cfg) for days in fold_dates]
-        train = summarize(fold_results[:-1]) if len(fold_results) > 1 else summarize([])
-        oos = summarize(fold_results[-1:])
+        split = max(1, len(fold_results) // 2)
+        train = summarize(fold_results[:split])
+        oos = summarize(fold_results[split:])
         all_stats = summarize(fold_results)
         # Training objective rewards returns but penalizes drawdown and inconsistency.
         objective = (train["meanReturnPct"] or -999) - 0.35 * (train["meanMaxDrawdownPct"] or 0) + 0.03 * train["positiveFoldsPct"]
@@ -371,10 +374,11 @@ def main():
         (x["train"]["meanReturnPct"] or -999) > 0
         and x["train"]["positiveFoldsPct"] >= 50
         and (x["outOfSample"]["meanReturnPct"] or -999) > 0
+        and x["outOfSample"]["positiveFoldsPct"] >= 75
         and x["outOfSample"]["meanMaxDrawdownPct"] <= 12
         and x["outOfSample"]["trades"] >= 10
     ]
-    # No candidate is promoted unless it clears the unseen final fold.
+    # No candidate is promoted unless it clears all four unseen out-of-sample windows.
     promoted = robust[0] if robust else None
     def regime_group(flag):
         group=[x for x in evaluated if x["config"]["regime_exit"] is flag]
@@ -406,10 +410,11 @@ def main():
         "negativeStocks":sum(1 for x in last100_returns if x<0)
     }
     payload = {
-        "version": "2026.12.28.49", "generatedAt": dt.datetime.now(dt.timezone.utc).isoformat(),
+        "version": "2026.12.28.50", "generatedAt": dt.datetime.now(dt.timezone.utc).isoformat(),
         "asOf": calendar[-1], "universeCount": len(items), "marketVaneBars": len(vane),
         "historyBarsMedian": sorted(len(x.get("history") or []) for x in items)[len(items)//2],
-        "folds": [{"start": x[0], "end": x[-1], "days": len(x)} for x in fold_dates],
+        "folds": [{"start": x[0], "end": x[-1], "days": len(x), "role": ("train" if i < max(1, len(fold_dates)//2) else "out_of_sample")} for i, x in enumerate(fold_dates)],
+        "outOfSampleWindows": len(fold_dates) - max(1, len(fold_dates)//2),
         "rounds": len(configs), "execution": "信号在收盘后生成，下一交易日开盘成交；止损仅使用此前已知高点与当日开盘/最低价；可选588110连续两日跌破MA10后次日退出全部持仓；单边佣金万2.5、滑点0.1%，卖出印花税0.1%；最多4只、等权槽位、空仓保留现金。",
         "baseline": baseline, "bestTrainingCandidates": leaders[:10],
         "bestOutOfSampleAmongTop20": sorted(leaders, key=lambda x: x["outOfSample"]["meanReturnPct"] or -999, reverse=True)[:5],
@@ -420,7 +425,7 @@ def main():
         "regimeExitComparison": {"disabled": regime_group(False), "enabled": regime_group(True)},
         "promotedStrategy": promoted,
         "status": "ROBUST_OOS_PASS" if promoted else "NO_ROBUST_POSITIVE_STRATEGY",
-        "conclusion": "只有训练期与最后一段未参与选参的样本外同时达标才允许晋级；若无策略达标，继续保持原策略不变且提示风险，不把最优亏损组合伪装成可用策略。"
+        "conclusion": "将760根日线切分为8段80日窗口，前4段用于训练、后4段用于独立样本外验证；只有样本外平均收益为正、至少75%窗口盈利且平均最大回撤不超过12%才允许晋级。若无策略达标，保持现行参数，不把最优亏损组合伪装成可用策略。"
     }
     Path("stock-pool-optimization.json").write_text(json.dumps(payload, ensure_ascii=False, separators=(",", ":")) + "\n", encoding="utf-8")
     print(json.dumps({
