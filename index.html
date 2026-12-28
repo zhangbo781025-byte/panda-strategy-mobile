@@ -312,7 +312,7 @@ function deleteBatchHolding(rowIndex){
  if(existing){
   const label=(existing.account||"张波")+" · "+existing.code+" "+(existing.name||"");
   if(!confirm("确认删除这条持仓记录？\\n"+label+"\\n删除后会立即从本机持仓中移除。"))return;
-  holdings.splice(absolute,1);save("panda_manual_holdings",holdings);renderHold();renderResearch();holdingSignalAnalysis();renderHoldingBatch();
+  holdings.splice(absolute,1);if(batchStartIndex>=holdings.length)batchStartIndex=Math.max(0,Math.floor(Math.max(0,holdings.length-1)/20)*20);save("panda_manual_holdings",holdings);renderHold();renderResearch();holdingSignalAnalysis();renderHoldingBatch();
   document.getElementById("holdEditHint").textContent="已删除："+label+"。请保存其他修改。";
  }else if(row){
   ["code","name","cost","qty"].forEach(k=>{const el=row.querySelector("[data-field="+k+"]");if(el)el.value=""});
