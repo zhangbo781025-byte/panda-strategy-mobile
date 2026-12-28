@@ -851,6 +851,7 @@ function applyVaneSnapshot(data){
  const adjusted=(data.items||[]).filter(x=>x.adjustment==="前复权").length,unadjusted=(data.items||[]).length-adjusted;
  if(health){health.textContent="ETF历史日线 "+(data.items||[]).length+"/44 · 588110前复权 "+bars.length+"根 · 数据截至 "+bars[last].date+" · 44只中前复权 "+adjusted+"只、未复权 "+unadjusted+"只（仅观察，不发正式信号）· 用户指定91只个股候选池，历史回测数据独立加载。";health.className=adjusted===44?"muted":"warn"}
  window.PANDA_MARKET_SNAPSHOT={asOf:bars[last].date,price,ma10,prevMa10,deviation,above,below,state,adjustedEtfs:adjusted,unadjustedEtfs:unadjusted};
+ if(PROFESSIONAL_PICK_ROWS.length)runProfessionalScreener();
  return true;
 }
 function cnParts(){const p=new Intl.DateTimeFormat("en-CA",{timeZone:"Asia/Shanghai",year:"numeric",month:"2-digit",day:"2-digit",weekday:"short",hour:"2-digit",minute:"2-digit",hourCycle:"h23"}).formatToParts(new Date());return Object.fromEntries(p.map(x=>[x.type,x.value]))}
