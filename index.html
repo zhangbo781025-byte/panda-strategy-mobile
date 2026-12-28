@@ -263,7 +263,7 @@ let editingHoldingIndex=-1;
 
 let batchStartIndex=0;
 let nameLookupTimer=null,lookupSeq=0,stockDirectoryCache=null,stockDirectoryAt=0;
-function normalizeSecurityCode(v){const d=String(v||"").replace(/[^0-9]/g,"");return /^\\d{6}$/.test(d)?d:""}
+function normalizeSecurityCode(v){let d=String(v??"").trim().replace(/[０-９]/g,ch=>String.fromCharCode(ch.charCodeAt(0)-65248));d=d.replace(/[^0-9]/g,"");return d.length===6?d:""}
 function openHoldEditor(){renderHoldingBatch();const d=document.getElementById("holdDialog");if(d&&!d.open)d.showModal()}
 function closeHoldEditor(){const d=document.getElementById("holdDialog");if(d?.open)d.close()}
 function holdingBatchRowHtml(i,x={}){
@@ -353,27 +353,36 @@ async function resolveSecurity(input){
  if(!hits.length&&key.length>=2)hits=list.filter(x=>x.name.toLowerCase().includes(key)||key.includes(x.name.toLowerCase()));
  return hits.length===1?{...hits[0],source:"东方财富名称反查"}:hits.length>1?{ambiguous:true,hits:hits.slice(0,10)}:null;
 }
-function saveHoldingBatch(){
+async function saveHoldingBatch(){
  const box=document.getElementById("holdingBatchRows"),rows=[...box.querySelectorAll(".batch-row")],next=[],seen=new Set(),errors=[];
- rows.forEach((row,i)=>{
-  const v=batchRowValues(row),rawCode=row.querySelector("[data-field=code]").value.trim();
-  const hasAny=rawCode||row.querySelector("[data-field=name]").value.trim()||row.querySelector("[data-field=cost]").value||row.querySelector("[data-field=qty]").value;
-  if(!hasAny)return;
-  if(!v.code){errors.push("第"+(i+1)+"行：股票代码必须是6位数字");return}
-  if(!v.name){errors.push("第"+(i+1)+"行："+v.code+"尚未匹配股票名称");return}
-  if(!(v.cost>0)){errors.push("第"+(i+1)+"行："+v.code+"成本价必须大于0");return}
-  if(!(Number.isInteger(v.qty)&&v.qty>0)){errors.push("第"+(i+1)+"行："+v.code+"买入数量必须是正整数");return}
-  const key=v.account+"_"+v.code;if(seen.has(key)){errors.push("重复记录："+v.account+"账户下"+v.code);return}seen.add(key);
-  next.push({...v,amount:v.cost*v.qty});
- });
- if(errors.length){document.getElementById("holdEditHint").textContent=errors.slice(0,5).join("；");return alert(errors.slice(0,8).join("\\n"))}
- const untouched=holdings.slice(batchStartIndex+20);
- const before=holdings.slice(0,batchStartIndex);
- holdings=before.concat(next,untouched);
- save("panda_manual_holdings",holdings);renderHold();renderResearch();holdingSignalAnalysis();
- document.getElementById("holdEditHint").textContent="保存成功：本页更新"+next.length+"条；其他页面及其他账户记录已保留。";
- document.getElementById("batchCount").textContent="已保存"+holdings.length+"条";
- alert("持仓已保存，共"+holdings.length+"条。");
+ const button=document.querySelector('#holdDialog button[onclick="saveHoldingBatch()"]');
+ if(button){button.disabled=true;button.textContent="正在检查代码和名称…"}
+ try{
+  for(let i=0;i<rows.length;i++){
+   const row=rows[i],codeInput=row.querySelector("[data-field=code]"),raw=codeInput.value.trim(),code=normalizeSecurityCode(raw);
+   const nameInput=row.querySelector("[data-field=name]"),costInput=row.querySelector("[data-field=cost]"),qtyInput=row.querySelector("[data-field=qty]");
+   const hasAny=raw||nameInput.value.trim()||costInput.value||qtyInput.value;
+   if(!hasAny)continue;
+   if(!code){errors.push("第"+(i+1)+"行：请输入完整6位数字股票代码");continue}
+   codeInput.value=code;
+   let name=nameInput.value.trim();
+   if(!name){
+    const status=row.querySelector("[data-field=status]");status.textContent="保存前正在补查股票名称…";
+    try{const x=await resolveSecurity(code);if(x&&x.name){name=x.name;nameInput.value=name;status.textContent="名称匹配成功："+name}else throw Error("证券目录未匹配")}
+    catch(e){errors.push("第"+(i+1)+"行："+code+"名称查询失败，请检查网络或稍后重试");continue}
+   }
+   const v={account:row.querySelector("[data-field=account]").value,code:code,name:name,cost:Number(costInput.value),qty:Number(qtyInput.value)};
+   if(!(v.cost>0)){errors.push("第"+(i+1)+"行："+code+"成本价必须大于0");continue}
+   if(!(Number.isInteger(v.qty)&&v.qty>0)){errors.push("第"+(i+1)+"行："+code+"买入数量必须是正整数");continue}
+   const key=v.account+"_"+v.code;if(seen.has(key)){errors.push("重复记录："+v.account+"账户下"+v.code);continue}seen.add(key);
+   next.push({...v,amount:v.cost*v.qty});
+  }
+  if(errors.length){document.getElementById("holdEditHint").textContent=errors.slice(0,5).join("；");alert(errors.slice(0,8).join("\n"));return}
+  const untouched=holdings.slice(batchStartIndex+20),before=holdings.slice(0,batchStartIndex);
+  holdings=before.concat(next,untouched);save("panda_manual_holdings",holdings);renderHold();renderResearch();holdingSignalAnalysis();
+  document.getElementById("holdEditHint").textContent="保存成功：本页更新"+next.length+"条；其他页面及其他账户记录已保留。";
+  document.getElementById("batchCount").textContent="已保存"+holdings.length+"条";alert("持仓已保存，共"+holdings.length+"条。");
+ }finally{if(button){button.disabled=false;button.textContent="保存全部20条持仓"}}
 }
 function resetHoldingBatch(){renderHoldingBatch();document.getElementById("holdEditHint").textContent="已重新载入本机保存的持仓数据。"}
 function editHolding(i){
