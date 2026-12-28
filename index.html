@@ -189,12 +189,12 @@ html,body{overflow-x:clip!important}
 <div id="holdings"></div>
 <dialog id="holdDialog"><div class="dialog-head"><div class="row"><b>编辑持仓 · 四账户管理</b><button class="secondary" style="flex:0 0 auto" onclick="closeHoldEditor()">关闭</button></div><p class="muted">持仓信息保存在当前设备。手动编辑时股票名称由你直接填写；识别图片后请核对数量和成本价，再确认更新。</p></div><div class="dialog-body">
 <div class="dialog-section batch-editor">
-<div class="row"><b>批量手动录入 / 修改（20条同时显示）</b><span class="muted" id="batchCount">已载入0条</span></div>
-<p class="muted">每行独立选择账户，股票代码和名称均可手动填写。持仓金额按买入成本价×买入数量计算；可删除已卖出的记录。保存时空白行不保留；已有第21条及以后的持仓不会被覆盖。</p>
+<div class="row"><b>批量手动录入 / 修改（编辑行数可增减）</b><span class="muted" id="batchCount">已载入0条</span></div>
+<p class="muted">每行独立选择账户，填写股票代码、名称、成本价和数量。每行最右侧可单独保存或清空；下方“＋ / －”可增减编辑行。也可一次保存当前列表，未显示的其他持仓记录不会被覆盖。</p>
 <div class="batch-rows" id="holdingBatchRows"></div>
 <div class="row batch-row-controls"><button class="secondary" type="button" onclick="adjustBatchRows(1)">＋ 添加一条</button><button class="secondary" type="button" onclick="adjustBatchRows(-1)">－ 减少一条</button><span class="muted" id="batchRowCount">当前编辑20条</span></div>
 <div class="row"><button class="primary" onclick="saveHoldingBatch()">保存当前列表</button><button class="secondary" onclick="resetHoldingBatch()">重新载入已保存持仓</button></div>
-<p id="holdEditHint" class="muted">可一次性维护四个账户的持仓。保存前会检查代码、名称、成本价、数量和重复记录。</p>
+<p id="holdEditHint" class="muted">支持四个账户分别维护。逐条保存或保存当前列表时，都会检查代码、名称、成本价、数量和重复记录。</p>
 </div>
 <div class="dialog-section"><b>图片识别导入持仓</b><p class="muted">选择完整、清晰的券商持仓截图。识别代码和名称后，数量/成本仅在字段标签明确时自动填入；否则留空待核对，避免把市值或可用数量误当买入数据。</p><label>导入到哪个账户</label><select id="ocrAccount"><option>张波</option><option>杜玲玲</option><option>张佳伦</option><option>张佳铭</option></select><input id="holdingImage" type="file" accept="image/*"><button class="secondary" onclick="recognizeHoldingImage()">识别图片</button><span id="ocrStatus" class="muted">尚未识别</span><div id="ocrPreview"></div><div class="row"><button class="primary" onclick="applyOcrHoldings()">核对无误，更新该账户持仓</button><button class="secondary" onclick="clearOcrPreview()">清空识别结果</button></div><p class="muted">确认更新时仅替换所选账户的持仓，不影响其他三个账户；若识别错误，请先在下方预览表修改。</p></div>
 </div></dialog></div></section>
