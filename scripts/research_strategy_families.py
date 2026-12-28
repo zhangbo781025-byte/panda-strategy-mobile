@@ -446,8 +446,8 @@ def optimize(label, items, market_bars, broad_bars, broad_code, is_etf):
         train = summarize(results[:train_n])
         validation = summarize(results[train_n:train_n+val_n])
         holdout = summarize(results[train_n+val_n:])
-        tr_obj = (train["meanReturnPct"] if train["meanReturnPct"] is not None else -999) - 0.80*(train["meanMaxDrawdownPct"] or 0) - 0.15*(train["maxFoldDrawdownPct"] or 0) + 0.08*train["positiveFoldsPct"]
-        va_obj = (validation["meanReturnPct"] if validation["meanReturnPct"] is not None else -999) - 0.80*(validation["meanMaxDrawdownPct"] or 0) - 0.15*(validation["maxFoldDrawdownPct"] or 0) + 0.08*validation["positiveFoldsPct"]
+        tr_obj = (train["meanReturnPct"] if train["meanReturnPct"] is not None else -999) - 0.80*(train["meanMaxDrawdownPct"] or 0) - 0.15*(train["maxFoldDrawdownPct"] or 0) + 0.20*train["positiveFoldsPct"]
+        va_obj = (validation["meanReturnPct"] if validation["meanReturnPct"] is not None else -999) - 0.80*(validation["meanMaxDrawdownPct"] or 0) - 0.15*(validation["maxFoldDrawdownPct"] or 0) + 0.20*validation["positiveFoldsPct"]
         objective = tr_obj + 0.75*va_obj
         evaluated.append({
             "config": cfg, "train": train, "validation": validation, "holdout": holdout,
@@ -497,8 +497,8 @@ def optimize(label, items, market_bars, broad_bars, broad_code, is_etf):
             st = summarize(sized_runs[:train_n])
             sv = summarize(sized_runs[train_n:train_n+val_n])
             sh = summarize(sized_runs[train_n+val_n:])
-            st_obj = (st["meanReturnPct"] if st["meanReturnPct"] is not None else -999) - 0.80*(st["meanMaxDrawdownPct"] or 0) - 0.15*(st["maxFoldDrawdownPct"] or 0) + 0.08*st["positiveFoldsPct"]
-            sv_obj = (sv["meanReturnPct"] if sv["meanReturnPct"] is not None else -999) - 0.80*(sv["meanMaxDrawdownPct"] or 0) - 0.15*(sv["maxFoldDrawdownPct"] or 0) + 0.08*sv["positiveFoldsPct"]
+            st_obj = (st["meanReturnPct"] if st["meanReturnPct"] is not None else -999) - 0.80*(st["meanMaxDrawdownPct"] or 0) - 0.15*(st["maxFoldDrawdownPct"] or 0) + 0.20*st["positiveFoldsPct"]
+            sv_obj = (sv["meanReturnPct"] if sv["meanReturnPct"] is not None else -999) - 0.80*(sv["meanMaxDrawdownPct"] or 0) - 0.15*(sv["maxFoldDrawdownPct"] or 0) + 0.20*sv["positiveFoldsPct"]
             sizing_results.append({
                 "config": sized_cfg, "train": st, "validation": sv, "holdout": sh,
                 "objective": st_obj + 0.75*sv_obj
@@ -526,14 +526,11 @@ def optimize(label, items, market_bars, broad_bars, broad_code, is_etf):
                 "holdout": candidate["holdout"],
                 "holdoutPass": bool(h["meanReturnPct"] > 0 and h["positiveFoldsPct"] >= 66.0 and h["meanMaxDrawdownPct"] <= 12 and h["maxFoldDrawdownPct"] <= 16 and h["trades"] >= 10)
             }
-    robust = bool(
-        selected
-        and selected["holdout"]["meanReturnPct"] > 0
-        and selected["holdout"]["positiveFoldsPct"] >= 66.0
-        and selected["holdout"]["meanMaxDrawdownPct"] <= 12
-        and selected["holdout"]["maxFoldDrawdownPct"] <= 16
-        and selected["holdout"]["trades"] >= 10
-    )
+    # Default to the 15% single-position cap: it matches the user's prior risk limit.
+    # Selection within this sizing mode uses training+validation only; holdout is pass/fail only.
+    if "cap15" in best_by_sizing_mode:
+        selected = best_by_sizing_mode["cap15"]
+    robust = bool(selected and selected.get("holdoutPass", False))
     return {
         "universe": label, "asOf": calendar[-1], "start": folds[0][0], "end": folds[-1][-1],
         "universeCount": len(items), "marketBars": len(market_bars),
@@ -611,14 +608,14 @@ def main():
     broad_code, broad_market, broad_source = fetch_broad_market_index()
     print("Fetched broad market index", broad_code, "source", broad_source, "bars", len(broad_market), flush=True)
     report = {
-        "version": "2026.12.29.family-research.6",
+        "version": "2026.12.29.family-research.7",
         "generatedAt": dt.datetime.now(dt.timezone.utc).isoformat(),
         "dataAsOf": stock.get("asOf"),
         "broadMarketIndex": broad_code,
         "broadMarketSource": broad_source,
         "stock": optimize("个股", stocks, market, broad_market, broad_code, False),
         "etf": optimize("ETF", etfs, market, broad_market, broad_code, True),
-        "researchNote": "比较策略家族、宽基市场过滤和仓位方案；仓位敏感性只在训练+验证排名前五的基础配置上进行，最终留出期只用于晋级检验。"
+        "researchNote": "比较策略家族、宽基市场过滤和仓位方案；默认晋级选择采用单只15%上限，仓位敏感性只在训练+验证排名前五的基础配置上进行，最终留出期只用于晋级检验。"
     }
     Path("strategy-family-research.json").write_text(json.dumps(report, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     print(json.dumps({
