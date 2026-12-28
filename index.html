@@ -179,6 +179,15 @@ html,body{overflow-x:clip!important}
 #holdDialog .batch-row-controls{display:flex;gap:8px;align-items:center;justify-content:flex-start;flex-wrap:wrap;padding:8px 2px}
 #holdDialog .batch-row-controls button{min-height:36px;padding:7px 13px}
 @media(max-width:700px){#holdDialog .batch-row{grid-template-columns:64px 64px 88px 70px 56px 78px 76px 48px 48px!important;min-width:600px!important}}
+
+/* OCR review UI: safer import and easier correction */
+#holdDialog .ocr-row{display:grid;grid-template-columns:1fr 1.2fr .8fr .8fr 64px;gap:7px;align-items:center;margin:6px 0}
+#holdDialog .ocr-row input{min-width:0;width:100%}
+#holdDialog .ocr-row .muted{grid-column:1/-1;font-size:11px}
+#holdDialog .ocr-head{font-size:11px;color:#667085;padding:4px 0}
+#holdDialog .ocr-replace-option{display:flex;gap:8px;align-items:center;margin:10px 0;padding:9px;border:1px solid #e7c7a2;background:#fff9f1;border-radius:9px}
+#holdDialog .ocr-replace-option input{width:18px;height:18px;flex:0 0 auto}
+@media(max-width:600px){#holdDialog .ocr-row{grid-template-columns:1fr 1fr 1fr 1fr 54px;gap:5px}#holdDialog .ocr-head{font-size:10px}}
 </style></head><body><header class="top"><div class="sub">🐼 PANDA STRATEGY · 手册规则重建版</div><h1>熊猫策略桌面工具</h1><div class="row" style="margin-top:8px"><div class="sub">策略基线 configVersion r864 · 行情按交易时段自动刷新</div><button class="secondary" style="flex:0 0 auto;background:#fff;color:#a9151b;border:0;font-weight:700" onclick="manualRefresh()">↻ 更新/刷新</button></div></header><main class="wrap">
 <nav class="tabs"><button class="on" data-tab="home">看板</button><button data-tab="hold">持仓</button><button data-tab="pick">推荐</button><button data-tab="sim">模拟盘</button><button data-tab="rules">策略</button><button data-tab="research">研究中心</button></nav>
 <section id="research" class="panel"><div class="card"><b>专业量化研究中心</b><p class="muted">研究工具不改变手册原有MA10双确认与Top4交易规则。研究排名仅用于分析，不自动成为交易信号。</p><div class="grid"><div><div class="muted">持仓市值</div><div class="metric" id="rxValue">—</div></div><div><div class="muted">持仓浮盈亏</div><div class="metric" id="rxPnl">—</div></div><div><div class="muted">最大单一持仓占比</div><div class="metric" id="rxSingle">—</div></div><div><div class="muted">最大行业集中度</div><div class="metric" id="rxSector">—</div></div></div><button class="secondary" onclick="renderResearch()">↻ 更新组合风险分析</button><div id="rxRisk" class="muted">等待持仓和行情数据</div></div><div class="card"><b>多因子研究筛选器</b><p class="muted">使用已导入的真实股票池及历史K线，计算趋势、20/60日动量、MA10偏离和流动性；不改变官方Top4规则。</p><div class="row"><div><label>筛选市场</label><select id="rxPool"><option value="all">全部</option><option value="bull">牛市池</option><option value="bear">熊市池</option></select></div><div><label>趋势条件</label><select id="rxTrend"><option value="all">全部</option><option value="up">收盘高于MA20</option><option value="strong">MA10&gt;MA20&gt;MA60</option></select></div></div><button class="secondary" onclick="runResearchScreener()">运行多因子筛选</button><div id="rxScreener" class="muted">导入历史K线后可筛选。</div></div><div class="card"><b>策略绩效分析 / 回测结果导入</b><p class="muted">上传按日期排序的净值CSV，至少包含 date,nav 两列；可选 benchmark。计算年化收益、最大回撤、波动率、Sharpe、Calmar和相对基准收益。没有净值序列不显示虚构绩效。</p><input id="rxBacktestFile" type="file" accept=".csv,text/csv"><button class="primary" onclick="importBacktestSeries()">分析净值曲线</button><div id="rxBacktest" class="muted">尚未导入回测净值序列。</div></div><div class="card"><b>数据质量与审计中心</b><div id="rxDataAudit" class="muted">运行审计后显示数据日期、行情源、缺失字段及风险。</div><button class="secondary" onclick="runResearchAudit()">运行数据质量审计</button></div></section>
@@ -196,7 +205,7 @@ html,body{overflow-x:clip!important}
 <div class="row"><button class="primary" onclick="saveHoldingBatch()">保存当前列表</button><button class="secondary" onclick="resetHoldingBatch()">重新载入已保存持仓</button></div>
 <p id="holdEditHint" class="muted">支持四个账户分别维护。逐条保存或保存当前列表时，都会检查代码、名称、成本价、数量和重复记录。</p>
 </div>
-<div class="dialog-section"><b>图片识别导入持仓</b><p class="muted">选择完整、清晰的券商持仓截图。识别代码和名称后，数量/成本仅在字段标签明确时自动填入；否则留空待核对，避免把市值或可用数量误当买入数据。</p><label>导入到哪个账户</label><select id="ocrAccount"><option>张波</option><option>杜玲玲</option><option>张佳伦</option><option>张佳铭</option></select><input id="holdingImage" type="file" accept="image/*"><button class="secondary" onclick="recognizeHoldingImage()">识别图片</button><span id="ocrStatus" class="muted">尚未识别</span><div id="ocrPreview"></div><div class="row"><button class="primary" onclick="applyOcrHoldings()">核对无误，更新该账户持仓</button><button class="secondary" onclick="clearOcrPreview()">清空识别结果</button></div><p class="muted">确认更新时仅替换所选账户的持仓，不影响其他三个账户；若识别错误，请先在下方预览表修改。</p></div>
+<div class="dialog-section"><b>图片识别导入持仓 · 准确性增强</b><p class="muted">建议上传券商“持仓”页面完整截图，保留表头和全部股票行。识别会对原图、增强灰度图和自动阈值图进行多轮识别；证券名称按代码匹配，数量和成本按表头列位置提取，不确定的数据留空，必须人工核对。</p><label>导入到哪个账户</label><select id="ocrAccount"><option>张波</option><option>杜玲玲</option><option>张佳伦</option><option>张佳铭</option></select><input id="holdingImage" type="file" accept="image/*"><button class="secondary" onclick="recognizeHoldingImage()">开始识别图片</button><span id="ocrStatus" class="muted">尚未识别</span><div id="ocrPreview"></div><label class="ocr-replace-option"><input id="ocrReplaceAccount" type="checkbox"> 替换该账户全部持仓（默认不勾选：仅合并更新识别出的股票，其他持仓保留）</label><div class="row"><button class="primary" onclick="applyOcrHoldings()">核对无误，导入该账户</button><button class="secondary" onclick="clearOcrPreview()">清空识别结果</button></div><p class="muted">默认采用安全合并模式：同代码更新数量和成本，未识别到的原有股票保留；只有主动勾选“替换全部持仓”才会清除未识别记录。不会影响其他三个账户。</p></div>
 </div></dialog></div></section>
 <section id="pick" class="panel"><div class="card"><div class="row"><b>每日ETF精选 · 10只观察池</b><button class="secondary" onclick="loadEtfRecommendations(true)">↻ 更新推荐</button></div><p class="muted">按最新可用有效日K计算趋势、5/20/60日动量、流动性和波动率。数据日期随行情源更新；缺失或过期数据不强行补位。</p><div id="etfAsOf" class="muted">等待获取有效日K</div><div id="etfRecommendations" class="muted">正在计算ETF候选…</div></div><div class="card"><b>个股推荐 · MA10 双确认</b><p class="muted">专业多因子选股：盈利质量、估值、成长、3/5/7日短周期动量、MA5/10/20/60趋势、量价配合、成交量比、换手率、近20日成交额流动性、KDJ与波动风险综合评分。588110决定市场股票池；MA10双日确认作为交易时机过滤，不再单独决定排名。财务数据缺失会明确标注，不会伪造。</p><button class="secondary" onclick="runProfessionalScreener()">↻ 重新计算个股多因子排名</button><div id="recommendations" class="muted">尚无可验证股票池。请导入真实数据文件。</div><dialog id="stockDetailDialog"><div class="sd-head"><div class="row"><b id="sdTitle">证券全量数据</b><button class="secondary" style="flex:0 0 auto" onclick="document.getElementById('stockDetailDialog').close()">关闭</button></div><div class="muted" id="sdMeta"></div></div><div class="sd-body" id="sdBody"></div></dialog><dialog id="signalExplainDialog"><div class="sd-head"><div class="row"><b id="signalExplainTitle">买卖点触发说明</b><button class="secondary" style="flex:0 0 auto" onclick="document.getElementById('signalExplainDialog').close()">关闭</button></div><div class="muted" id="signalExplainMeta"></div></div><div class="sd-body" id="signalExplainBody"></div></dialog></div><div class="card"><b>导入行情与股票池</b><p class="muted">导入真实 JSON。文件不会自动补造股票或历史K线。</p><input type="file" id="jsonFile" accept=".json,application/json"><button class="primary" onclick="importJSON()">导入并校验</button> <button class="secondary" onclick="downloadTemplate()">下载数据模板</button></div><div class="card"><b>单股 MA10 校验器</b><label>最近10个收盘价（从早到晚，逗号分隔）</label><textarea id="closes" rows="2" placeholder="10.1,10.2,10.0,……"></textarea><label>当前参考价</label><input id="refPrice" type="number" step=".0001"><button class="secondary" onclick="calcOne()">计算 MA10</button><p id="oneResult" class="muted"></p></div></section>
 <section id="sim" class="panel"><div class="card"><b>模拟盘 · 非实盘</b><p class="muted">独立模拟账户；不连接券商，不构成真实交易。</p><div class="grid"><div><span class="muted">可用资金</span><div class="metric" id="cash">100,000</div></div><div><span class="muted">模拟持仓数</span><div class="metric" id="simCount">0</div></div></div><label>股票代码</label><input id="sCode"><div class="row"><div><label>方向</label><select id="sSide"><option value="buy">买入</option><option value="sell">卖出</option></select></div><div><label>数量（100股整数倍）</label><input id="sQty" type="number" step="100"></div></div><div class="row"><div><label>成交价</label><input id="sPrice" type="number" step=".01"></div><div><label>当日涨跌幅%</label><input id="sChange" type="number" step=".01"></div></div><label><input id="sHalt" type="checkbox" style="width:auto"> 停牌</label><button class="primary" onclick="simTrade()">记录模拟交易</button><p class="muted">佣金万2.5、卖出印花税千1、滑点0.1%；T+1；涨跌停/停牌校验，缺少涨跌幅数据时拦截交易。</p><div id="simLog"></div></div></section>
@@ -517,128 +526,118 @@ function cancelHoldEdit(){resetHoldingBatch()}
 let ocrRows=[];
 async function loadHoldingOcrEngine(){
  if(window.Tesseract)return window.Tesseract;
- const urls=["https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js","https://unpkg.com/tesseract.js@5/dist/tesseract.min.js"];
- let errors=[];
- for(const url of urls){try{await new Promise((resolve,reject)=>{const el=document.createElement("script");el.src=url;el.async=true;el.onload=resolve;el.onerror=()=>{el.remove();reject(Error("脚本CDN加载失败"))};document.head.appendChild(el)});if(window.Tesseract)return window.Tesseract}catch(e){errors.push(e.message)}}
- throw Error("OCR程序本身加载失败（"+errors.join("；")+"）。请检查手机网络或内容拦截设置。");
+ const urls=["https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js","https://unpkg.com/tesseract.js@5.1.1/dist/tesseract.min.js"],errors=[];
+ for(const url of urls){try{await new Promise((resolve,reject)=>{const el=document.createElement("script");el.src=url;el.async=true;el.crossOrigin="anonymous";el.onload=resolve;el.onerror=()=>{el.remove();reject(Error("加载失败："+new URL(url).hostname))};document.head.appendChild(el)});if(window.Tesseract)return window.Tesseract}catch(e){errors.push(e.message)}}
+ throw Error("OCR识别程序无法加载："+errors.join("；")+"。请检查网络后重试。");
 }
 async function createHoldingOcrWorker(engine,language,onProgress){
- // 必须使用 Blob Worker：直接用 Worker() 加载跨域 CDN worker 在 Safari/iOS 中会被浏览器拦截。
- // Worker 内部再通过 importScripts 加载 CDN 脚本，要求 CDN 返回允许跨域的资源。
- const base={workerPath:"https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/worker.min.js",corePath:"https://cdn.jsdelivr.net/npm/tesseract.js-core@5",langPath:"https://tessdata.projectnaptha.com/4.0.0",gzip:true,workerBlobURL:true,logger:onProgress,errorHandler:e=>console.error("Tesseract Worker error",e)};
+ const base={workerPath:"https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/worker.min.js",corePath:"https://cdn.jsdelivr.net/npm/tesseract.js-core@5.1.1",langPath:"https://tessdata.projectnaptha.com/4.0.0",gzip:true,workerBlobURL:true,logger:onProgress,errorHandler:e=>console.error("Tesseract Worker error",e)};
  return await engine.createWorker(language,1,base);
 }
 async function prepareHoldingImage(file){
- let img;try{if(window.createImageBitmap)img=await createImageBitmap(file)}catch(e){}
- if(!img)img=await new Promise((resolve,reject)=>{const u=URL.createObjectURL(file),im=new Image();im.onload=()=>{URL.revokeObjectURL(u);resolve(im)};im.onerror=()=>{URL.revokeObjectURL(u);reject(Error("图片无法解码；请转换为JPG或PNG后重试"))};im.src=u});
+ let img;try{if(window.createImageBitmap)img=await createImageBitmap(file,{imageOrientation:"from-image"})}catch(e){}
+ if(!img)img=await new Promise((resolve,reject)=>{const u=URL.createObjectURL(file),im=new Image();im.onload=()=>{URL.revokeObjectURL(u);resolve(im)};im.onerror=()=>{URL.revokeObjectURL(u);reject(Error("图片无法解码，请改用JPG或PNG截图"))};im.src=u});
  const w=img.width||img.naturalWidth,h=img.height||img.naturalHeight;if(!w||!h)throw Error("图片尺寸无效");
- const scale=Math.min(2.6,3200/Math.max(w,h),Math.max(1,1800/w)),canvas=document.createElement("canvas");canvas.width=Math.max(1,Math.round(w*scale));canvas.height=Math.max(1,Math.round(h*scale));
- const ctx=canvas.getContext("2d",{willReadFrequently:true});ctx.fillStyle="#fff";ctx.fillRect(0,0,canvas.width,canvas.height);ctx.drawImage(img,0,0,canvas.width,canvas.height);if(img.close)img.close();
- const data=ctx.getImageData(0,0,canvas.width,canvas.height),d=data.data;
- for(let i=0;i<d.length;i+=4){const gray=.299*d[i]+.587*d[i+1]+.114*d[i+2],v=Math.max(0,Math.min(255,(gray-128)*1.35+128));d[i]=d[i+1]=d[i+2]=v}ctx.putImageData(data,0,0);
- const threshold=document.createElement("canvas");threshold.width=canvas.width;threshold.height=canvas.height;const tc=threshold.getContext("2d",{willReadFrequently:true});tc.drawImage(canvas,0,0);
- const td=tc.getImageData(0,0,threshold.width,threshold.height),p=td.data;for(let i=0;i<p.length;i+=4){const v=(p[i]*.299+p[i+1]*.587+p[i+2]*.114)>172?255:0;p[i]=p[i+1]=p[i+2]=v}tc.putImageData(td,0,0);
- return [canvas,threshold];
+ const scale=Math.min(2.4,3000/Math.max(w,h)),width=Math.max(1,Math.round(w*scale)),height=Math.max(1,Math.round(h*scale));
+ const original=document.createElement("canvas");original.width=width;original.height=height;
+ const oc=original.getContext("2d",{willReadFrequently:true});oc.fillStyle="#fff";oc.fillRect(0,0,width,height);oc.drawImage(img,0,0,width,height);if(img.close)img.close();
+ const gray=document.createElement("canvas");gray.width=width;gray.height=height;const gc=gray.getContext("2d",{willReadFrequently:true});gc.drawImage(original,0,0);
+ const data=gc.getImageData(0,0,width,height),px=data.data,hist=new Uint32Array(256);let total=0,sum=0;
+ for(let i=0;i<px.length;i+=4){const v=Math.max(0,Math.min(255,Math.round((.299*px[i]+.587*px[i+1]+.114*px[i+2]-128)*1.45+128)));px[i]=px[i+1]=px[i+2]=v;hist[v]++;sum+=v;total++}
+ gc.putImageData(data,0,0);
+ let sumB=0,wB=0,maxVariance=-1,threshold=172;
+ for(let t=0;t<256;t++){wB+=hist[t];if(!wB)continue;const wF=total-wB;if(!wF)break;sumB+=t*hist[t];const mB=sumB/wB,mF=(sum-sumB)/wF,variance=wB*wF*(mB-mF)*(mB-mF);if(variance>maxVariance){maxVariance=variance;threshold=t}}
+ const binary=document.createElement("canvas");binary.width=width;binary.height=height;const bc=binary.getContext("2d",{willReadFrequently:true}),bd=gc.getImageData(0,0,width,height),bp=bd.data;
+ for(let i=0;i<bp.length;i+=4){const v=bp[i]>threshold?255:0;bp[i]=bp[i+1]=bp[i+2]=v}bc.putImageData(bd,0,0);
+ return [{canvas:gray,psm:"6",label:"增强灰度"},{canvas:gray,psm:"11",label:"增强灰度·分散文字"},{canvas:binary,psm:"6",label:"自动阈值"},{canvas:original,psm:"11",label:"原图·分散文字"}];
+}
+function holdingOcrGroups(data){
+ const src=Array.isArray(data?.words)?data.words:[];
+ const words=src.filter(w=>w&&w.text&&w.bbox&&Number.isFinite(w.bbox.x0)&&Number.isFinite(w.bbox.y0)&&Number.isFinite(w.bbox.x1)&&Number.isFinite(w.bbox.y1)).map(w=>({text:String(w.text).trim(),x:(w.bbox.x0+w.bbox.x1)/2,y:(w.bbox.y0+w.bbox.y1)/2,h:Math.max(1,w.bbox.y1-w.bbox.y0),confidence:Number(w.confidence)||0})).filter(w=>w.text).sort((a,b)=>a.y-b.y||a.x-b.x);
+ if(!words.length)return [];
+ const heights=words.map(w=>w.h).sort((a,b)=>a-b),median=heights[Math.floor(heights.length/2)]||14,tol=Math.max(7,median*.62),groups=[];
+ for(const w of words){let best=null,dist=Infinity;for(const g of groups){const d=Math.abs(g.y-w.y);if(d<=Math.max(tol,Math.min(g.h,w.h)*.55)&&d<dist){best=g;dist=d}}if(!best){best={y:w.y,h:w.h,words:[]};groups.push(best)}best.words.push(w);best.y=best.words.reduce((n,x)=>n+x.y,0)/best.words.length;best.h=Math.max(best.h,w.h)}
+ return groups.map(g=>({...g,words:g.words.sort((a,b)=>a.x-b.x),text:g.words.map(w=>w.text).join(" ")})).sort((a,b)=>a.y-b.y);
+}
+function ocrCodeToken(value){
+ let t=String(value||"").toUpperCase().replace(/[^0-9OQＤIL|SB]/g,"").replace(/[OQＤ]/g,"0").replace(/[IL|]/g,"1").replace(/S/g,"5").replace(/B/g,"8");
+ return /^\d{6}$/.test(t)&&/\d{3}/.test(t)?t:"";
+}
+function ocrNumberToken(value){const t=String(value||"").replace(/[，,]/g,"").replace(/[￥¥]/g,"").replace(/[^0-9.]/g,"");if(!t||!/\d/.test(t))return null;const n=Number(t);return Number.isFinite(n)?n:null}
+function parseHoldingOcr(raw,data){
+ const groups=holdingOcrGroups(data),out=[],seen=new Set(),allText=groups.map(g=>g.text).join(" ");
+ const findHeaderX=(pattern,fragments)=>{for(const g of groups){if(!pattern.test(g.text.replace(/\s/g,"")))continue;const matched=g.words.filter(w=>fragments.some(x=>w.text.includes(x)));if(matched.length)return matched.reduce((n,w)=>n+w.x,0)/matched.length}return null};
+ const qtyX=findHeaderX(/(持仓数量|股票余额|证券余额|持有数量|股份数量|数量)/,["持仓","股票余额","证券余额","持有","数量","股份"]);
+ const costX=findHeaderX(/(摊薄成本|持仓成本|成本价|买入均价|成本)/,["摊薄","持仓成本","成本价","买入均价","成本"]);
+ const excluded=/可用数量|冻结数量|委托数量|最新价|现价|市值|盈亏|盈亏比例|参考市值/;
+ const headerQty=qtyX!==null&&!excluded.test(allText),headerCost=costX!==null;
+ for(const g of groups){
+  let code="",codeIndex=-1;
+  for(let i=0;i<g.words.length;i++){const candidate=ocrCodeToken(g.words[i].text);if(candidate){code=candidate;codeIndex=i;break}}
+  if(!code){for(let i=0;i<g.words.length-1;i++){const a=String(g.words[i].text).replace(/\D/g,""),b=String(g.words[i+1].text).replace(/\D/g,"");if(a.length===3&&b.length===3&&g.words[i+1].x-g.words[i].x<g.h*2.8){code=a+b;codeIndex=i;break}}}
+  if(!code){const m=g.text.match(/(?:^|\D)(\d{6})(?:\D|$)/);if(m)code=m[1]}
+  if(!code||seen.has(code))continue;seen.add(code);
+  const numeric=[];for(let i=0;i<g.words.length;i++){if(i===codeIndex)continue;const v=ocrNumberToken(g.words[i].text);if(v!==null&&v>=0)numeric.push({value:v,x:g.words[i].x})}
+  let qty=0,cost=0;
+  if(headerQty&&qtyX!==null){const n=numeric.filter(x=>Math.abs(x.x-qtyX)<Math.max(120,g.h*18)).sort((a,b)=>Math.abs(a.x-qtyX)-Math.abs(b.x-qtyX))[0];if(n&&Number.isInteger(n.value)&&n.value>0&&n.value<100000000)qty=n.value}
+  if(headerCost&&costX!==null){const n=numeric.filter(x=>Math.abs(x.x-costX)<Math.max(120,g.h*18)).sort((a,b)=>Math.abs(a.x-costX)-Math.abs(b.x-costX))[0];if(n&&n.value>0&&n.value<100000)cost=n.value}
+  const compact=g.text.replace(/\s/g,"");
+  if(!qty){const m=compact.match(/(?:持仓数量|股票余额|持有数量|证券余额|股份数量|数量)([\d,]+)/);if(m){const n=Number(m[1].replace(/,/g,""));if(Number.isInteger(n)&&n>0)qty=n}}
+  if(!cost){const m=compact.match(/(?:摊薄成本|持仓成本|成本价|买入均价|成本)(\d+(?:\.\d+)?)/);if(m){const n=Number(m[1]);if(n>0&&n<100000)cost=n}}
+  const nameTokens=g.words.filter((w,i)=>i!==codeIndex&&/[\u4e00-\u9fff]{2,}/.test(w.text)&&!/^(证券|股票|持仓|数量|余额|可用|市值|成本|最新|价格|盈亏|股份|买入|卖出|查询|操作|冻结)$/.test(w.text));
+  const name=nameTokens.map(w=>w.text).join("").replace(/[^\u4e00-\u9fffA-Za-z]/g,"").slice(0,18),conf=g.words.length?Math.round(g.words.reduce((n,w)=>n+w.confidence,0)/g.words.length):0;
+  const status=qty&&cost?"已识别数量和成本，请核对":(!headerQty||!headerCost?"表头未能同时定位数量/成本列，请手动核对":"代码已识别；数量或成本列未可靠识别");
+  out.push({code,name,qty,cost,confidence:conf,matchStatus:status});
+ }
+ if(out.length)return out;
+ const fallback=[],known=new Set();
+ for(const line of String(raw||"").split(/\r?\n/)){const m=line.match(/(?:^|\D)(\d{6})(?:\D|$)/);if(!m||known.has(m[1]))continue;known.add(m[1]);const compact=line.replace(/\s/g,""),q=compact.match(/(?:持仓数量|股票余额|持有数量|证券余额|股份数量|数量)([\d,]+)/),c=compact.match(/(?:摊薄成本|持仓成本|成本价|买入均价|成本)(\d+(?:\.\d+)?)/);fallback.push({code:m[1],name:"",qty:q?Number(q[1].replace(/,/g,"")):0,cost:c?Number(c[1]):0,confidence:0,matchStatus:"文字行备用解析，请逐项核对"})}
+ return fallback;
 }
 async function recognizeHoldingImage(){
  const input=document.getElementById("holdingImage"),file=input.files&&input.files[0];if(!file)return alert("请先选择持仓截图");
  const status=document.getElementById("ocrStatus"),preview=document.getElementById("ocrPreview"),button=document.querySelector('button[onclick="recognizeHoldingImage()"]');
- if(!/^image\//i.test(file.type||""))return alert("请选择图片文件");
- if(file.size>20*1024*1024)return alert("图片超过20MB，请先压缩或裁剪后上传");
- if(button)button.disabled=true;preview.innerHTML="";ocrRows=[];
- let workers=[],allResults=[],engine=null,engineMode="中文+英文";
- const progress=m=>{if(m.status==="recognizing text")status.textContent="识别中："+Math.round((m.progress||0)*100)+"%"};
+ if(!/^image\//i.test(file.type||""))return alert("请选择图片文件");if(file.size>20*1024*1024)return alert("图片超过20MB，请先压缩或裁剪后上传");
+ if(button)button.disabled=true;preview.innerHTML="";ocrRows=[];let worker=null,allResults=[],engineMode="中文+英文";
+ const progress=m=>{if(m.status==="recognizing text")status.textContent="图像识别中："+Math.round((m.progress||0)*100)+"%";else if(m.status==="loading language traineddata")status.textContent="正在加载中文语言包…"};
  try{
-  status.textContent="第1步：读取图片…";const canvases=await prepareHoldingImage(file);
-  status.textContent="第2步：加载识别程序…";engine=await loadHoldingOcrEngine();
-  status.textContent="第3步：启动中文识别引擎（首次需要下载语言包）…";
-  let worker;
-  let chineseFailure="中文引擎启动失败（未返回具体原因）";
-  try{worker=await createHoldingOcrWorker(engine,"chi_sim+eng",progress);workers.push(worker)}
-  catch(chineseErr){
-   chineseFailure=chineseErr&&typeof chineseErr==="object"&&chineseErr.message?String(chineseErr.message):String(chineseErr||"未知错误");
-   engineMode="英文数字备用识别";
-   status.textContent="中文语言包暂不可用，正在切换数字识别备用模式…";
-   try{worker=await createHoldingOcrWorker(engine,"eng",progress);workers.push(worker)}
-   catch(englishErr){
-    const englishFailure=englishErr&&typeof englishErr==="object"&&englishErr.message?String(englishErr.message):String(englishErr||"未知错误");
-    throw Error("识别引擎启动失败。中文引擎："+chineseFailure+"；数字备用引擎："+englishFailure);
-   }
-  }
-  for(let i=0;i<canvases.length;i++){
-   await worker.setParameters({tessedit_pageseg_mode:i===0?"6":"11",preserve_interword_spaces:"1"});
-   status.textContent="第4步："+(i===0?"识别原始增强图…":"识别高对比度图…");
-   const result=await worker.recognize(canvases[i]);allResults.push(result);
-  }
-  const parsed=allResults.map(r=>parseHoldingOcr(r.data?.text||"",r.data)),merged=new Map();
-  for(const rows of parsed)for(const row of rows){
-   const key=row.code||row.name;if(!key)continue;
-   const old=merged.get(key);
-   const score=x=>(x.code?4:0)+(x.name?2:0)+(Number(x.qty)>0?2:0)+(Number(x.cost)>0?2:0)+(String(x.matchStatus||"").includes("标签匹配")?2:0);
-   // 不把不同图像轮次的最大数量/成本拼接，避免把市值或可用数量错配成买入数量。
-   if(!old||score(row)>score(old))merged.set(key,{...row});
-  }
+  status.textContent="正在增强图片…";const variants=await prepareHoldingImage(file);
+  status.textContent="正在加载OCR识别程序…";const engine=await loadHoldingOcrEngine();
+  status.textContent="正在启动中文识别引擎（首次使用需下载语言包）…";
+  try{worker=await createHoldingOcrWorker(engine,"chi_sim+eng",progress)}catch(chineseErr){engineMode="英文数字备用";status.textContent="中文语言包暂不可用，切换备用识别…";try{worker=await createHoldingOcrWorker(engine,"eng",progress)}catch(englishErr){throw Error("识别引擎无法启动。中文："+(chineseErr?.message||chineseErr)+"；备用："+(englishErr?.message||englishErr))}}
+  for(let i=0;i<variants.length;i++){const v=variants[i];await worker.setParameters({tessedit_pageseg_mode:v.psm,preserve_interword_spaces:"1",user_defined_dpi:"300"});status.textContent="正在识别第"+(i+1)+"/"+variants.length+"种图像处理结果："+v.label+"…";const result=await worker.recognize(v.canvas);allResults.push({result,label:v.label})}
+  const merged=new Map();
+  for(const item of allResults){const rows=parseHoldingOcr(item.result.data?.text||"",item.result.data);for(const row of rows){const key=row.code||row.name;if(!key)continue;const old=merged.get(key),score=x=>(x.code?5:0)+(x.name?1:0)+(Number(x.qty)>0?3:0)+(Number(x.cost)>0?3:0)+(Number(x.confidence)||0)/100;if(!old||score(row)>score(old))merged.set(key,{...row,source:item.label})}}
   ocrRows=[...merged.values()];
-  if(!ocrRows.length){
-   const raw=allResults.map(r=>r.data?.text||"").filter(Boolean).join("\n---第二轮---\n");
-   preview.innerHTML="<p class=warn>识别引擎已经运行，但没有从图片中提取到证券行。请上传包含证券代码和持仓数字的完整截图。</p><details><summary>查看识别原文</summary><pre>"+esc(raw.slice(0,5000))+"</pre></details>";
-   status.textContent="识别完成但未找到证券行（引擎："+engineMode+"）。";return;
-  }
-  status.textContent="第5步：根据代码匹配证券名称…";
-  let directory=[];try{directory=await getStockDirectory()}catch(e){}
-  for(const row of ocrRows){
-   if(row.code){const found=directory.find(x=>x.code===row.code);if(found){row.name=found.name;row.matchStatus="证券代码已匹配；请核对数量和成本价"}
-    else{try{const q=await resolveSecurity(row.code);if(q)row.name=q.name}catch(e){}row.matchStatus=row.name?"代码已识别，名称待核对":"代码已识别，名称未匹配"}}
-   else if(row.name){const key=row.name.replace(/[\s证券股份]/g,"");let hits=directory.filter(x=>x.name===key||x.name.replace(/(ETF|LOF|基金)$/i,"")===key);if(!hits.length&&key.length>=3)hits=directory.filter(x=>x.name.includes(key)||key.includes(x.name));if(hits.length===1){row.code=hits[0].code;row.name=hits[0].name;row.matchStatus="名称已匹配"}else row.matchStatus=hits.length?"名称有歧义，请手动确认":"未匹配到代码，请手动补充"}
-  }
-  renderOcrPreview();
-  const complete=ocrRows.filter(x=>/^\d{6}$/.test(x.code)&&x.name&&Number(x.qty)>0&&Number(x.cost)>0).length;
-  status.textContent="识别完成（"+engineMode+"）：提取"+ocrRows.length+"条，代码/名称/数量/成本完整"+complete+"条。请核对后再导入。";
- }catch(e){
-  const msg=e?.message||String(e);status.textContent="识别失败："+msg;
-  preview.innerHTML="<p class=warn>"+esc(msg)+"</p><p class=muted>如果提示语言包、Worker、WASM或网络错误，说明识别引擎未能启动；如果提示没有证券行，则引擎已启动但图片内容未被识别。</p>";
- }finally{for(const w of workers){try{await w.terminate()}catch(e){}}if(button)button.disabled=false}
-}
-function parseHoldingOcr(raw,data){
- // 以完整识别行作为基础；优先保留证券代码及名称，不根据无标签数字猜测买入数量/成本。
- let lines=[];
- if(Array.isArray(data?.lines)&&data.lines.length)lines=data.lines.map(x=>String(x.text||"").trim()).filter(Boolean);
- else if(Array.isArray(data?.words)&&data.words.length){
-  const words=data.words.filter(w=>w.text&&w.bbox&&Number.isFinite(w.bbox.y0)&&Number.isFinite(w.bbox.y1)).map(w=>({text:String(w.text).trim(),x:(w.bbox.x0+w.bbox.x1)/2,y:(w.bbox.y0+w.bbox.y1)/2,h:Math.max(1,w.bbox.y1-w.bbox.y0)})).filter(w=>w.text).sort((a,b)=>a.y-b.y||a.x-b.x);
-  const groups=[];
-  for(const w of words){let g=groups.find(z=>Math.abs(z.y-w.y)<=Math.max(7,Math.min(z.h,w.h)*.55));if(!g){g={y:w.y,h:w.h,words:[]};groups.push(g)}g.words.push(w);g.y=g.words.reduce((n,x)=>n+x.y,0)/g.words.length;g.h=Math.max(g.h,w.h)}
-  lines=groups.map(g=>g.words.sort((a,b)=>a.x-b.x).map(w=>w.text).join(" "));
- }else lines=String(raw||"").split(/\r?\n/);
- const out=[],seen=new Set();
- const ignore=/^(证券代码|股票代码|代码|证券名称|股票名称|名称|持仓|持仓数量|股票余额|可用数量|成本价|最新价|市值|盈亏|盈亏比例|资产|总资产|查询|买入|卖出|股份|数量)$/;
- for(const source of lines){
-  const line=String(source).replace(/[，,]/g," ").replace(/[：:]/g," ").replace(/\s+/g," ").trim();
-  const m=line.match(/(?:^|\D)(\d{6})(?:\D|$)/);if(!m)continue;
-  const code=m[1],rest=line.replace(code," ");
-  const names=(rest.match(/[\u4e00-\u9fffA-Za-z]{2,18}(?:ETF|LOF)?/g)||[]).filter(n=>!ignore.test(n)&&!/(证券代码|股票代码|持仓数量|可用数量|成本价|最新价|盈亏比例)/.test(n));
-  const name=names.sort((a,b)=>b.length-a.length)[0]||"";
-  if(seen.has(code))continue;seen.add(code);
-  const qtyMatch=line.match(/(?:持仓数量|股票余额|持有数量|证券余额|股份|数量)\s*[:：]?\s*([\d,]+)/);
-  const costMatch=line.match(/(?:摊薄成本|持仓成本|成本价|买入均价|成本)\s*[:：]?\s*(\d+(?:\.\d+)?)/);
-  const qty=qtyMatch?Number(qtyMatch[1].replace(/,/g,"")):0;
-  const cost=costMatch?Number(costMatch[1]):0;
-  const explicit=!!qtyMatch&&!!costMatch;
-  out.push({code,name,qty,cost,matchStatus:explicit?"字段标签匹配，请核对":(!qtyMatch&&!costMatch?"已提取代码；截图未提供可明确定位的数量/成本字段，需手动补录":"部分字段已识别；未明确的数量或成本留空，需手动核对")});
- }
- return out;
+  if(!ocrRows.length){const raw=allResults.map(x=>"【"+x.label+"】\n"+(x.result.data?.text||"")).join("\n\n");preview.innerHTML="<p class=warn>识别程序已启动，但没有提取到有效证券代码。请确认截图包含证券代码列，尽量上传完整持仓列表。</p><details><summary>查看OCR原始识别文字</summary><pre>"+esc(raw.slice(0,6000))+"</pre></details>";status.textContent="未识别出证券代码，请更换清晰截图。";return}
+  status.textContent="正在根据证券代码补齐官方名称…";let directory=[];try{directory=await getStockDirectory()}catch(e){}
+  for(const row of ocrRows){if(row.code){const found=directory.find(x=>x.code===row.code);if(found){row.name=found.name;row.matchStatus+=(row.qty&&row.cost?"；":"；数量/成本请检查")}else{try{const q=await resolveSecurity(row.code);if(q)row.name=q.name}catch(e){}row.matchStatus+="；名称请核对"}}}
+  renderOcrPreview();const complete=ocrRows.filter(x=>/^\d{6}$/.test(x.code)&&x.name&&Number(x.qty)>0&&Number(x.cost)>0).length;
+  status.textContent="识别完成："+ocrRows.length+"条证券，"+complete+"条数量/成本齐全。请逐项核对后导入。";
+ }catch(e){const msg=e?.message||String(e);status.textContent="识别失败："+msg;preview.innerHTML="<p class=warn>"+esc(msg)+"</p><p class=muted>若提示Worker、WASM、语言包或网络错误，是识别引擎资源未能加载；若未识别出证券代码，则是图片内容识别不足。</p>"}
+ finally{if(worker){try{await worker.terminate()}catch(e){}}if(button)button.disabled=false}
 }
 function renderOcrPreview(){
- const box=document.getElementById("ocrPreview");box.innerHTML="<p class=muted>请检查证券代码、名称、数量、成本价。名称反查成功的代码已自动补齐；未匹配或有歧义的项目请手动核实。持仓金额将按数量×成本价计算。</p>"+ocrRows.map((x,i)=>"<div class='ocr-row'><input aria-label='代码' value='"+esc(x.code)+"' placeholder='证券代码' onchange='ocrRows["+i+"].code=this.value'><input aria-label='名称' value='"+esc(x.name)+"' placeholder='证券/ETF名称' onchange='ocrRows["+i+"].name=this.value'><input aria-label='数量' type='number' value='"+(x.qty||"")+"' placeholder='数量' onchange='ocrRows["+i+"].qty=Number(this.value)'><input aria-label='成本价' type='number' step='.0001' value='"+(x.cost||"")+"' placeholder='成本价' onchange='ocrRows["+i+"].cost=Number(this.value)'><div class=muted>"+esc(x.matchStatus||"代码/名称已识别，请核对")+"</div></div>").join("");
+ const box=document.getElementById("ocrPreview");
+ box.innerHTML="<p class=muted>请核对每条数据。证券名称按代码自动匹配；数量和成本只有在表头列位置明确时才自动填入，不确定的字段会留空。可直接修改或删除错误行，也可补录。</p><div class='ocr-row ocr-head'><b>证券代码</b><b>证券名称</b><b>持仓数量</b><b>成本价</b><b>操作</b></div>"+
+ ocrRows.map((x,i)=>"<div class='ocr-row'><input aria-label='代码' value='"+esc(x.code)+"' placeholder='证券代码' onchange='ocrRows["+i+"].code=this.value.trim()'><input aria-label='名称' value='"+esc(x.name)+"' placeholder='证券/ETF名称' onchange='ocrRows["+i+"].name=this.value.trim()'><input aria-label='数量' type='number' min='0' step='1' value='"+(x.qty||"")+"' placeholder='数量' onchange='ocrRows["+i+"].qty=Number(this.value)'><input aria-label='成本价' type='number' min='0' step='.0001' value='"+(x.cost||"")+"' placeholder='成本价' onchange='ocrRows["+i+"].cost=Number(this.value)'><button class='secondary' type='button' onclick='removeOcrRow("+i+")'>移除</button><div class=muted>识别置信度："+(x.confidence||0)+"% · "+esc(x.matchStatus||"请核对")+"</div></div>").join("")+"<button class='secondary' type='button' onclick='addOcrRow()'>＋ 手动补录一条</button>";
 }
+function addOcrRow(){ocrRows.push({code:"",name:"",qty:0,cost:0,confidence:0,matchStatus:"手动补录"});renderOcrPreview()}
+function removeOcrRow(i){if(i>=0&&i<ocrRows.length){ocrRows.splice(i,1);renderOcrPreview()}}
 function clearOcrPreview(){ocrRows=[];document.getElementById("ocrPreview").innerHTML="";document.getElementById("ocrStatus").textContent="识别结果已清空"}
 async function applyOcrHoldings(){
  if(!ocrRows.length)return alert("没有可导入的识别结果");
- const account=document.getElementById("ocrAccount").value,valid=ocrRows.filter(x=>/^\d{6}$/.test(String(x.code))&&String(x.name||"").trim()&&Number(x.qty)>0&&Number(x.cost)>0);
- if(!valid.length)return alert("请先补全至少一条记录的名称、数量和成本价");
- if(!confirm("将用这 "+valid.length+" 条识别记录替换账户“"+account+"”的全部现有持仓？其他账户不受影响。"))return;
- const names=await Promise.all(valid.map(async x=>{try{const r=await fetch(EM_API+"/api/quote?code="+x.code+"&_="+Date.now(),{cache:"no-store"}),j=await r.json(),q=(j.data||[]).find(v=>String(v.code)===String(x.code));return {...x,name:resolveSecurityName(x.code,q?.name,x.name)}}catch{return {...x,name:resolveSecurityName(x.code,x.name)}}}));
- holdings=holdings.filter(x=>x.account!==account).concat(names.map(x=>({account,code:String(x.code),name:x.name,qty:Number(x.qty),cost:Number(x.cost)})));
- save("panda_manual_holdings",holdings);renderHold();renderResearch();clearOcrPreview();closeHoldEditor();alert("账户持仓已更新。请再次核对数量、成本价和总金额。");
+ const account=document.getElementById("ocrAccount").value,replace=!!document.getElementById("ocrReplaceAccount")?.checked;
+ const valid=ocrRows.filter(x=>/^\d{6}$/.test(String(x.code))&&String(x.name||"").trim()&&Number(x.qty)>0&&Number.isInteger(Number(x.qty))&&Number(x.cost)>0);
+ if(!valid.length)return alert("请先补全至少一条记录的证券代码、名称、整数数量和成本价");
+ const duplicates=new Set();for(const x of valid){const k=String(x.code);if(duplicates.has(k))return alert("识别列表中存在重复代码："+k+"，请先删除重复行");duplicates.add(k)}
+ const action=replace?"替换":"合并更新";
+ if(!confirm("将"+valid.length+"条已核对记录"+action+"到账户“"+account+"”。"+(replace?"未出现在本次识别结果中的原持仓也会被删除。":"原账户其他未识别持仓将保留，同代码持仓会更新。")+"是否继续？"))return;
+ const imported=valid.map(x=>({account,code:String(x.code),name:resolveSecurityName(x.code,x.name),qty:Number(x.qty),cost:Number(x.cost)}));
+ const other=holdings.filter(x=>x.account!==account),current=replace?[]:holdings.filter(x=>x.account===account),byCode=new Map(current.map(x=>[String(x.code),x]));
+ for(const x of imported)byCode.set(x.code,x);
+ holdings=other.concat([...byCode.values()]);save("panda_manual_holdings",holdings);renderHold();renderResearch();clearOcrPreview();closeHoldEditor();
+ alert("已"+action+"账户“"+account+"”持仓："+imported.length+"条。"+(replace?"":"原有未识别记录已保留。"));
 }
 function renderHold(){
  const q=window.EM_QUOTES||{},priced=holdings.map(x=>{const z=q[x.code],price=z&&Number(z.price)>0?Number(z.price):null,qty=Number(x.qty)||0,cost=Number(x.cost)||0,value=price===null?null:price*qty,costValue=cost*qty,pnl=value===null?null:value-costValue,day=value===null||!Number(z.preClose)?null:(price-Number(z.preClose))*qty;return {...x,name:String(x.name||resolveSecurityName(x.code,z?.name)),price,value,costValue,pnl,day}});
