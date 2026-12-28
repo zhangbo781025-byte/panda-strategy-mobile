@@ -442,7 +442,7 @@ def calculate(item, bars):
             "amount20": amount20, "volatility": vol, "score": score, "trend": trend,
             "signal": signal, "signalReason": reason, "buySignal": buy, "sellSignal": sell,
             "backtest": backtest(bars), "bars": len(bars),
-            "dataSource": bars[-1].get("source", "未知"), "adjustment": bars[-1].get("adjustment", "未知")}
+            "dataSource": bars[-1].get("source", "未知"), "adjustment": bars[-1].get("adjustment", "未知"), "history": bars}
 
 
 def main():
