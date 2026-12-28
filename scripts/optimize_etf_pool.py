@@ -280,7 +280,9 @@ def simulate_portfolio(dates, features, market, cfg):
         allow_new = market_ok(m, None, cfg["market"])
         if cfg["regime_exit"] and risk_off:
             allow_new = False
-        if len(positions) < MAX_POSITIONS and allow_new:
+        planned_sells = sum(1 for code in pending_sells if code in positions)
+        available_slots = min(MAX_POSITIONS, MAX_POSITIONS - len(positions) + planned_sells)
+        if available_slots > 0 and allow_new:
             candidates = []
             for code, rows in features.items():
                 if code in positions:
@@ -289,7 +291,7 @@ def simulate_portfolio(dates, features, market, cfg):
                 if eligible(f, cfg):
                     candidates.append((rank_score(f, cfg["score"]), code))
             candidates.sort(reverse=True)
-            pending_buys = [code for _, code in candidates[:MAX_POSITIONS-len(positions)]]
+            pending_buys = [code for _, code in candidates[:available_slots]]
 
     # Mark all remaining holdings to the final available close and liquidate for fold accounting.
     for code, pos in list(positions.items()):
