@@ -385,8 +385,28 @@ def main():
             "meanOosDrawdownPct":mean([x["outOfSample"]["meanMaxDrawdownPct"] for x in group])
         }
     best_oos_all=sorted(evaluated,key=lambda x:x["outOfSample"]["meanReturnPct"] if x["outOfSample"]["meanReturnPct"] is not None else -999,reverse=True)
+    best_by_hold={}
+    for hold in (5, 7, 10):
+        group=[x for x in evaluated if x["config"]["max_hold"]==hold]
+        best_by_hold[str(hold)]=sorted(group,key=lambda x:x["outOfSample"]["meanReturnPct"] if x["outOfSample"]["meanReturnPct"] is not None else -999,reverse=True)[0] if group else None
+    last100_start=calendar[-100] if len(calendar)>=100 else calendar[0]
+    last100_end=calendar[-1]
+    last100_returns=[]
+    for item in items:
+        hist=[x for x in (item.get("history") or []) if last100_start <= x["date"] <= last100_end]
+        if len(hist)>=2 and float(hist[0]["close"])>0:
+            last100_returns.append((float(hist[-1]["close"])/float(hist[0]["close"])-1)*100)
+    vane_last100=(float(vane[-1]["close"])/float(vane[-100]["close"])-1)*100 if len(vane)>=100 else None
+    ordered_last100=sorted(last100_returns)
+    risk_context={
+        "windowStart":last100_start,"windowEnd":last100_end,"vaneReturnPct":vane_last100,
+        "stocksCovered":len(last100_returns),"meanStockReturnPct":mean(last100_returns),
+        "medianStockReturnPct":ordered_last100[len(ordered_last100)//2] if ordered_last100 else None,
+        "positiveStocks":sum(1 for x in last100_returns if x>0),
+        "negativeStocks":sum(1 for x in last100_returns if x<0)
+    }
     payload = {
-        "version": "2026.12.28.48", "generatedAt": dt.datetime.now(dt.timezone.utc).isoformat(),
+        "version": "2026.12.28.49", "generatedAt": dt.datetime.now(dt.timezone.utc).isoformat(),
         "asOf": calendar[-1], "universeCount": len(items), "marketVaneBars": len(vane),
         "historyBarsMedian": sorted(len(x.get("history") or []) for x in items)[len(items)//2],
         "folds": [{"start": x[0], "end": x[-1], "days": len(x)} for x in fold_dates],
@@ -394,6 +414,9 @@ def main():
         "baseline": baseline, "bestTrainingCandidates": leaders[:10],
         "bestOutOfSampleAmongTop20": sorted(leaders, key=lambda x: x["outOfSample"]["meanReturnPct"] or -999, reverse=True)[:5],
         "bestOutOfSampleAll": best_oos_all[:10],
+        "bestOutOfSampleByHoldDays": best_by_hold,
+        "cashBenchmark": {"returnPct": 0.0, "maxDrawdownPct": 0.0, "note": "样本外全程空仓，不承担股票下跌风险"},
+        "riskContextLast100Days": risk_context,
         "regimeExitComparison": {"disabled": regime_group(False), "enabled": regime_group(True)},
         "promotedStrategy": promoted,
         "status": "ROBUST_OOS_PASS" if promoted else "NO_ROBUST_POSITIVE_STRATEGY",
