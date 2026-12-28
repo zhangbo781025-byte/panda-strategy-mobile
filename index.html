@@ -531,8 +531,16 @@ async function loadHoldingOcrEngine(){
  throw Error("OCR识别程序无法加载："+errors.join("；")+"。请检查网络后重试。");
 }
 async function createHoldingOcrWorker(engine,language,onProgress){
- const base={workerPath:"https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/worker.min.js",corePath:"https://cdn.jsdelivr.net/npm/tesseract.js-core@5.1.1",langPath:"https://tessdata.projectnaptha.com/4.0.0",gzip:true,workerBlobURL:true,logger:onProgress,errorHandler:e=>console.error("Tesseract Worker error",e)};
- return await engine.createWorker(language,1,base);
+ const mirrors=[
+  {workerPath:"https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/worker.min.js",corePath:"https://cdn.jsdelivr.net/npm/tesseract.js-core@5.1.1"},
+  {workerPath:"https://unpkg.com/tesseract.js@5.1.1/dist/worker.min.js",corePath:"https://unpkg.com/tesseract.js-core@5.1.1"}
+ ];
+ const errors=[];
+ for(const mirror of mirrors){
+  try{return await engine.createWorker(language,1,{...mirror,langPath:"https://tessdata.projectnaptha.com/4.0.0",gzip:true,workerBlobURL:true,logger:onProgress,errorHandler:e=>console.error("Tesseract Worker error",e)})}
+  catch(e){errors.push((new URL(mirror.workerPath)).hostname+": "+(e?.message||e))}
+ }
+ throw Error("OCR识别引擎启动失败："+errors.join("；"));
 }
 async function prepareHoldingImage(file){
  let img;try{if(window.createImageBitmap)img=await createImageBitmap(file,{imageOrientation:"from-image"})}catch(e){}
@@ -566,11 +574,12 @@ function ocrCodeToken(value){
 function ocrNumberToken(value){const t=String(value||"").replace(/[，,]/g,"").replace(/[￥¥]/g,"").replace(/[^0-9.]/g,"");if(!t||!/\d/.test(t))return null;const n=Number(t);return Number.isFinite(n)?n:null}
 function parseHoldingOcr(raw,data){
  const groups=holdingOcrGroups(data),out=[],seen=new Set(),allText=groups.map(g=>g.text).join(" ");
- const findHeaderX=(pattern,fragments)=>{for(const g of groups){if(!pattern.test(g.text.replace(/\s/g,"")))continue;const matched=g.words.filter(w=>fragments.some(x=>w.text.includes(x)));if(matched.length)return matched.reduce((n,w)=>n+w.x,0)/matched.length}return null};
- const qtyX=findHeaderX(/(持仓数量|股票余额|证券余额|持有数量|股份数量|数量)/,["持仓","股票余额","证券余额","持有","数量","股份"]);
- const costX=findHeaderX(/(摊薄成本|持仓成本|成本价|买入均价|成本)/,["摊薄","持仓成本","成本价","买入均价","成本"]);
- const excluded=/可用数量|冻结数量|委托数量|最新价|现价|市值|盈亏|盈亏比例|参考市值/;
- const headerQty=qtyX!==null&&!excluded.test(allText),headerCost=costX!==null;
+ const findHeaderX=(pattern,fragments,exclude)=>{for(const g of groups){const compact=g.text.replace(/\s/g,"");if(exclude&&exclude.test(compact))continue;if(!pattern.test(compact))continue;const matched=g.words.filter(w=>fragments.some(x=>w.text.includes(x))&&!(exclude&&exclude.test(w.text)));if(matched.length)return matched.reduce((n,w)=>n+w.x,0)/matched.length}return null};
+ const qtyExclude=/可用数量|冻结数量|委托数量|最新价|现价|市值|盈亏|盈亏比例|参考市值/;
+ const qtyX=findHeaderX(/(持仓数量|股票余额|证券余额|持有数量|股份数量)/,["持仓","股票余额","证券余额","持有","股份","数量"],qtyExclude);
+ const qtyFallback=qtyX===null?findHeaderX(/^数量$/,["数量"],qtyExclude):qtyX;
+ const costX=findHeaderX(/(摊薄成本|持仓成本|成本价|买入均价)/,["摊薄","持仓成本","成本价","买入均价","成本"]);
+ const headerQty=qtyFallback!==null,headerCost=costX!==null;
  for(const g of groups){
   let code="",codeIndex=-1;
   for(let i=0;i<g.words.length;i++){const candidate=ocrCodeToken(g.words[i].text);if(candidate){code=candidate;codeIndex=i;break}}
@@ -579,7 +588,7 @@ function parseHoldingOcr(raw,data){
   if(!code||seen.has(code))continue;seen.add(code);
   const numeric=[];for(let i=0;i<g.words.length;i++){if(i===codeIndex)continue;const v=ocrNumberToken(g.words[i].text);if(v!==null&&v>=0)numeric.push({value:v,x:g.words[i].x})}
   let qty=0,cost=0;
-  if(headerQty&&qtyX!==null){const n=numeric.filter(x=>Math.abs(x.x-qtyX)<Math.max(120,g.h*18)).sort((a,b)=>Math.abs(a.x-qtyX)-Math.abs(b.x-qtyX))[0];if(n&&Number.isInteger(n.value)&&n.value>0&&n.value<100000000)qty=n.value}
+  if(headerQty&&qtyFallback!==null){const n=numeric.filter(x=>Math.abs(x.x-qtyFallback)<Math.max(120,g.h*18)).sort((a,b)=>Math.abs(a.x-qtyFallback)-Math.abs(b.x-qtyFallback))[0];if(n&&Number.isInteger(n.value)&&n.value>0&&n.value<100000000)qty=n.value}
   if(headerCost&&costX!==null){const n=numeric.filter(x=>Math.abs(x.x-costX)<Math.max(120,g.h*18)).sort((a,b)=>Math.abs(a.x-costX)-Math.abs(b.x-costX))[0];if(n&&n.value>0&&n.value<100000)cost=n.value}
   const compact=g.text.replace(/\s/g,"");
   if(!qty){const m=compact.match(/(?:持仓数量|股票余额|持有数量|证券余额|股份数量|数量)([\d,]+)/);if(m){const n=Number(m[1].replace(/,/g,""));if(Number.isInteger(n)&&n>0)qty=n}}
