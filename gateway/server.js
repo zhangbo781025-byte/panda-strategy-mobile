@@ -43,26 +43,28 @@ function avg(a,n){return a.slice(-n).reduce((s,x)=>s+x,0)/n}
 function backtestEtf(bars){
  const n=bars.length,warmup=60,fee=0.00125;
  if(n<=warmup+10)return {available:false,reason:"有效日线不足以完成回测",bars:n};
- let equity=1,peak=1,maxDD=0,inPosition=false,entryPrice=0,trades=[],equityPath=[];
+ let equity=1,peak=1,maxDD=0,inPosition=false,entryPrice=0,closedTrades=[],positionDays=0;
  for(let i=warmup;i<n;i++){
   const close=bars[i].close,prev=bars[i-1].close;
-  const ma=bars.slice(i-9,i+1).reduce((s,x)=>s+x.close,0)/10;
-  const prevMa=bars.slice(i-10,i).reduce((s,x)=>s+x.close,0)/10;
-  const prevPrev=bars[i-1].close,prevPrevMa=prevMa;
-  const buy=prevPrev>prevPrevMa&&close>ma&&close>bars.slice(i-19,i+1).reduce((s,x)=>s+x.close,0)/20;
-  const prev2Ma=bars.slice(i-11,i-1).reduce((s,x)=>s+x.close,0)/10;
-  const sell=prev<prevMa&&bars[i-2].close<prev2Ma;
+  const ma10=bars.slice(i-9,i+1).reduce((sum,x)=>sum+x.close,0)/10;
+  const prevMa10=bars.slice(i-10,i).reduce((sum,x)=>sum+x.close,0)/10;
+  const prev2Ma10=bars.slice(i-11,i-1).reduce((sum,x)=>sum+x.close,0)/10;
+  const ma20=bars.slice(i-19,i+1).reduce((sum,x)=>sum+x.close,0)/20;
+  const buy=prev>prevMa10&&close>ma10&&close>ma20;
+  const sell=prev<prevMa10&&bars[i-2].close<prev2Ma10;
   if(inPosition){
+   positionDays++;
    equity*=close/prev;
-   if(sell){equity*=1-fee;trades.push(entryPrice>0?(close/entryPrice)*(1-fee)*(1-fee)-1:0);inPosition=false;entryPrice=0;}
+   if(sell){equity*=1-fee;closedTrades.push((close/entryPrice)*(1-fee)*(1-fee)-1);inPosition=false;entryPrice=0;}
   }else if(buy){equity*=1-fee;inPosition=true;entryPrice=close;}
-  peak=Math.max(peak,equity);maxDD=Math.max(maxDD,(peak-equity)/peak);equityPath.push(equity);
+  peak=Math.max(peak,equity);maxDD=Math.max(maxDD,(peak-equity)/peak);
  }
- if(inPosition&&entryPrice>0)trades.push((bars[n-1].close/entryPrice)*(1-fee)*(1-fee)-1);
+ const openTradeReturn=inPosition&&entryPrice>0?(bars[n-1].close/entryPrice)*(1-fee)*(1-fee)-1:null;
  const finalEquity=inPosition?equity*(1-fee):equity;
- const totalReturn=(finalEquity-1)*100,days=Math.max(1,n-warmup),annualized=(Math.pow(Math.max(.000001,finalEquity),250/days)-1)*100;
+ const totalReturn=(finalEquity-1)*100,days=Math.max(1,n-warmup);
+ const annualized=(Math.pow(Math.max(.000001,finalEquity),250/days)-1)*100;
  const buyHold=(bars[n-1].close/bars[warmup-1].close-1)*100;
- return {available:true,bars:n,testBars:days,warmupBars:warmup,totalReturn,annualizedReturn:annualized,maxDrawdown:maxDD*100,trades:trades.length,winRate:trades.length?trades.filter(x=>x>0).length/trades.length*100:null,buyHoldReturn:buyHold,excessReturn:totalReturn-buyHold,exposurePct:equityPath.length?equityPath.filter((_,i)=>i>=0).length?null:null:null,feePerSidePct:fee*100,method:"MA10连续两日站上且收盘高于MA20买入；连续两日跌破MA10卖出；单边手续费+滑点0.125%，不计ETF印花税"}
+ return {available:true,bars:n,testBars:days,warmupBars:warmup,totalReturn,annualizedReturn:annualized,maxDrawdown:maxDD*100,trades:closedTrades.length,winRate:closedTrades.length?closedTrades.filter(x=>x>0).length/closedTrades.length*100:null,buyHoldReturn:buyHold,excessReturn:totalReturn-buyHold,exposurePct:positionDays/days*100,openPosition:inPosition,openTradeReturnPct:openTradeReturn===null?null:openTradeReturn*100,feePerSidePct:fee*100,method:"MA10连续两日站上且收盘高于MA20买入；连续两日跌破MA10卖出；单边成本按佣金0.025%+滑点0.1%估算，ETF不计印花税"}
 }
 async function buildEtfRecommendations(end){let cursor=0;const out=new Array(ETF_POOL.length);async function worker(){while(true){const i=cursor++;if(i>=ETF_POOL.length)return;const e=ETF_POOL[i];try{const bars=await etfKline(e.code,end);if(bars.length<60)throw new Error("历史K线不足60日");const bt=backtestEtf(bars),c=bars.map(x=>x.close),last=c.at(-1),prev=c.at(-2),ma10=avg(c,10),prevMa10=avg(c.slice(0,-1),10),ma20=avg(c,20),ma60=avg(c,60),r5=(last/c.at(-6)-1)*100,r20=(last/c.at(-21)-1)*100,r60=(last/c.at(-61)-1)*100,amount20=avg(bars.map(x=>x.amount),20)/1e8,rets=c.slice(-21).slice(1).map((v,i)=>v/c.slice(-21)[i]-1),vol=Math.sqrt(rets.reduce((s,x)=>s+x*x,0)/Math.max(1,rets.length))*Math.sqrt(250)*100,trend=(last>ma10?1:0)+(last>ma20?1:0)+(ma20>ma60?1:0),momentum=Math.max(0,Math.min(100,50+r5*4+r20*1.6+r60*.55)),liquidity=Math.max(0,Math.min(100,amount20/10*100)),volQuality=Math.max(0,Math.min(100,100-vol*2)),score=Math.round(Math.max(0,Math.min(100,momentum*.45+trend/3*30+liquidity*.15+volQuality*.10))),prevAbove=prev>prevMa10,nowAbove=last>ma10,buy=prevAbove&&nowAbove&&last>ma20&&score>=55,sell=prev<prevMa10&&last<ma10,signal=buy?"买入信号":sell?"卖出信号":last>ma10?"站上MA10·观察":last<ma10?"跌破MA10·观察":"MA10附近·观察",signalReason=buy?"连续两日站上各自MA10，且收盘高于MA20、评分达标":sell?"连续两日收盘跌破各自MA10，触发退出复核":"尚未满足连续两日买卖确认";out[i]={...e,asOf:bars.at(-1).date,close:last,changePct:(last/bars.at(-2).close-1)*100,ma10,prevMa10,prevClose:prev,ma20,ma60,r5,r20,r60,amount20,volatility:vol,score,trend,signal,signalReason,buySignal:buy,sellSignal:sell,backtest:bt,bars:bars.length}}catch(err){out[i]={...e,error:String(err?.message||err)}}}}await Promise.all(Array.from({length:8},worker));const ranked=out.filter(x=>!x.error).sort((a,b)=>b.score-a.score);return {ok:ranked.length>0,asOf:ranked[0]?.asOf||null,generatedAt:new Date().toISOString(),basis:end==="20261225"?"2026-12-25收盘历史快照":"最新可用日线/当前交易日数据",method:"45%动量 + 30%趋势 + 15%近20日成交额流动性 - 波动惩罚；只作候选排序，不等于买入信号",items:ranked,unavailable:out.filter(x=>x.error)}}
 async function mapLimit(items,limit,fn){const out=new Array(items.length);let cursor=0;await Promise.all(Array.from({length:Math.min(limit,items.length)},async()=>{while(true){const i=cursor++;if(i>=items.length)return;out[i]=await fn(items[i],i)}}));return out}
