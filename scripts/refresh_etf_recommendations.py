@@ -254,7 +254,7 @@ def eastmoney_bars(code):
     market = "1" if code.startswith(("5", "6", "9")) else "0"
     params = {
         "secid": f"{market}.{code}", "fields1": FIELDS1, "fields2": FIELDS2,
-        "klt": "101", "fqt": "1", "end": "20500101", "lmt": "240",
+        "klt": "101", "fqt": "1", "end": "20500101", "lmt": "760",
         "ut": "7eea3edcaed734bea9cbfc24409ed989",
     }
     errors = []
@@ -275,7 +275,7 @@ def eastmoney_bars(code):
                 if bar["close"] > 0 and bar["high"] > 0 and bar["low"] > 0:
                     bars.append(bar)
             if len(bars) >= 61:
-                return bars[-240:]
+                return bars[-760:]
             errors.append(f"{host}:有效日K={len(bars)}")
         except Exception as exc:
             errors.append(f"{host}:{exc}")
@@ -292,7 +292,7 @@ def sina_bars(code):
     errors = []
     for base in bases:
         try:
-            params = urllib.parse.urlencode({"symbol": symbol, "scale": "240", "ma": "no", "datalen": "240"})
+            params = urllib.parse.urlencode({"symbol": symbol, "scale": "240", "ma": "no", "datalen": "760"})
             rows = get_json(base + "?" + params, {"Referer": "https://finance.sina.com.cn/"})
             bars = []
             if isinstance(rows, list):
@@ -316,7 +316,7 @@ def sina_bars(code):
 
 def tencent_bars(code):
     market = "sh" if code.startswith(("5", "6", "9")) else "sz"
-    param = ",".join((market + code, "day", "", "", "240", "qfq"))
+    param = ",".join((market + code, "day", "", "", "760", "qfq"))
     url = "https://web.ifzq.gtimg.cn/appstock/app/fqkline/get?" + urllib.parse.urlencode({"param": param})
     data = get_json(url, {"Referer": "https://gu.qq.com/"})
     node = ((data.get("data") or {}).get(market + code) or {})
