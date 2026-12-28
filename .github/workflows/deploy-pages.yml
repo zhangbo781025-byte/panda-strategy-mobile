@@ -24,7 +24,7 @@ jobs:
       - name: Prepare mobile PWA for GitHub Pages subpath
         run: |
           mkdir -p _site
-          cp index.html panda-icon.svg sw.js version.json recommendations.json _site/
+          cp index.html manifest.json panda-icon.svg sw.js version.json recommendations.json _site/
           python3 - <<'PY'
           import json
           from pathlib import Path
