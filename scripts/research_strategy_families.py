@@ -494,7 +494,7 @@ def optimize(label, items, market_bars, broad_bars, broad_code, is_etf):
         "windows": [{"start": f[0], "end": f[-1], "days": len(f),
                      "role": "train" if i < train_n else ("validation" if i < train_n+val_n else "final_holdout")}
                     for i,f in enumerate(folds)],
-        "configsTested": len(configs), "outlierFilter60Session": {"testedStockPairs":[[50,-25],[80,-40],[120,-50]],"testedEtfPairs":[[30,-20],[50,-30],[80,-40]],"appliedTo":"new entry candidates only"}, "marketBenchmark588110": market_benchmark, "broadMarketBenchmark": {"indexCode": broad_code, "indexName": "中证全指" if broad_code == "000985" else "上证指数", "source": broad_source, **broad_benchmark}, "familySummary": family_summary,
+        "configsTested": len(configs), "outlierFilter60Session": {"testedStockPairs":[[50,-25],[80,-40],[120,-50]],"testedEtfPairs":[[30,-20],[50,-30],[80,-40]],"appliedTo":"new entry candidates only"}, "marketBenchmark588110": market_benchmark, "broadMarketBenchmark": {"indexCode": broad_code, "indexName": "中证全指" if broad_code == "000985" else "上证指数", **broad_benchmark}, "familySummary": family_summary,
         "outlierThresholdSensitivity": {"testedPairs": threshold_pairs, "selectionUsesTrainValidationOnly": True},
         "bestOverallByTrainValidation": best,
         "prequalifiedCount": len(prequalified),
@@ -551,7 +551,7 @@ def main():
     broad_code, broad_market, broad_source = fetch_broad_market_index()
     print("Fetched broad market index", broad_code, "source", broad_source, "bars", len(broad_market), flush=True)
     report = {
-        "version": "2026.12.29.family-research.3",
+        "version": "2026.12.29.family-research.4",
         "generatedAt": dt.datetime.now(dt.timezone.utc).isoformat(),
         "dataAsOf": stock.get("asOf"),
         "broadMarketIndex": broad_code,
