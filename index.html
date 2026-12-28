@@ -924,6 +924,6 @@ document.addEventListener("visibilitychange",()=>{if(!document.hidden&&isChinaTr
 window.addEventListener("online",()=>{if(isChinaTradingTime())pollEastmoney(false)});
 registerPandaServiceWorker();
 renderResearch();renderCloseAnalysis();closeAnalysisScheduler();holdingSignalAnalysis();paintMarketState(document.getElementById("marketState")?.textContent||"待确认");const savedEtfs=load("panda_etf_recommendations",null),savedEtfAge=savedEtfs?.generatedAt?Date.now()-new Date(savedEtfs.generatedAt).getTime():Infinity;if(savedEtfs?.items?.length&&savedEtfAge>=0&&savedEtfAge<=24*60*60*1000){renderEtfRecommendations(savedEtfs,true);applyVaneSnapshot(savedEtfs)}else loadEtfRecommendations(false,true);etfDailyScheduler();
-const savedQuotes=load("panda_eastmoney_quotes",null);if(savedQuotes?.quotes){window.EM_QUOTES=savedQuotes.quotes;paintIndexCards(savedQuotes.quotes);renderHold();document.getElementById("emTime").textContent="最近缓存："+new Date(savedQuotes.at).toLocaleString()+" · 非实时标记";}emSchedule();preloadSecurityDirectory();setTimeout(()=>pollEastmoney(true),900);
+const savedQuotes=load("panda_eastmoney_quotes",null);if(savedQuotes?.quotes){window.EM_QUOTES=savedQuotes.quotes;paintIndexCards(savedQuotes.quotes);renderHold();document.getElementById("emTime").textContent="最近缓存："+new Date(savedQuotes.at).toLocaleString()+" · 非实时标记";}emSchedule();preloadSecurityDirectory();setTimeout(()=>pollEastmoney(true),900);setTimeout(()=>runProfessionalScreener(),2500);
 </script></body></html>
 <!-- Render auto-deploy retry: 2026-12-28 -->
