@@ -1,5 +1,8 @@
 name: Refresh Panda ETF Recommendations
 on:
+  push:
+    paths:
+      - ".github/workflows/refresh-etf-recommendations.yml"
   schedule:
     - cron: "50 6 * * 1-5"
   workflow_dispatch:
@@ -24,8 +27,9 @@ jobs:
             --retry 8 --retry-all-errors --retry-delay 10 --max-time 180 \
             "https://panda-eastmoney-gateway.onrender.com/api/recommendations?refresh=1" \
             -o recommendations.json
-          jq -e --arg today "$TODAY" '.ok == true and .asOf == $today and (.items | length) > 0' recommendations.json >/dev/null || {
-            echo "No fresh A-share ETF data for $TODAY; keep previous recommendation file."
+          jq -e --arg today "$TODAY" '.ok == true and .asOf == $today and (.items | length) == 44 and (.unavailable | length) == 0' recommendations.json >/dev/null || {
+            echo "ETF coverage is incomplete for $TODAY; expected 44/44 valid ETFs, keep previous recommendation file."
+            jq -r '"有效ETF: " + ((.items // []) | length | tostring) + "/44；失败ETF: " + ((.unavailable // []) | length | tostring)' recommendations.json || true
             exit 1
           }
       - name: Commit refreshed list
