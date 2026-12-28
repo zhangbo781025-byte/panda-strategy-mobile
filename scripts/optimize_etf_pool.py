@@ -250,6 +250,9 @@ def simulate_portfolio(dates, features, market, cfg):
             if not f:
                 continue
             bar = f["bar"]
+            # Enforce T+1 for positions opened earlier in this same session.
+            if pos["hold"] == 0:
+                continue
             stop = max(pos["entry"] * (1 - cfg["stop"]), pos["peak"] * (1 - cfg["stop"]))
             open_price, low = float(bar["open"]), float(bar["low"])
             fill = open_price if open_price <= stop else (stop if low <= stop else None)
