@@ -65,7 +65,7 @@ def make_market_features(bars):
     for i, bar in enumerate(bars):
         ma20 = avg(c[i-19:i+1]) if i >= 19 else None
         ma60 = avg(c[i-59:i+1]) if i >= 59 else None
-        ma20_prev = avg(c[i-21:i-1]) if i >= 21 else None
+        ma20_prev = avg(c[i-20:i]) if i >= 20 else None
         result[bar["date"]] = {
             "close": c[i], "ma20": ma20, "ma60": ma60,
             "r20": (c[i]/c[i-20]-1)*100 if i >= 20 else None,
@@ -93,6 +93,12 @@ def signal_score(f, family, m, outlier_upper, outlier_lower):
         if f["prev_high20"] is None or not (c > f["prev_high20"] and c > f["ma60"] and f["ma60"] > f["ma60_prev10"]):
             return None
         return 100*(c/f["prev_high20"]-1) + 0.35*f["r20"] + 0.25*f["r60"]
+    if family == "volume_breakout":
+        if f["prev_high20"] is None or f["volume_ratio20"] is None:
+            return None
+        if not (c > f["prev_high20"] and f["volume_ratio20"] >= 1.5 and c > f["ma60"] and f["ma60"] > f["ma60_prev10"]):
+            return None
+        return 100*(c/f["prev_high20"]-1) + 0.25*f["r20"] + 0.20*f["r60"] + 2.0*math.log(max(f["volume_ratio20"], 1.0))
     if family == "reversal":
         if not (c > f["ma60"] and f["r5"] < -1.5 and f["rsi2"] <= 20 and c < f["ma5"]):
             return None
@@ -149,7 +155,8 @@ def simulate(dates, features, market, cfg, sell_fee):
                 sell(code, pos, float(f["bar"]["open"]))
 
         # Buys from yesterday's close are filled at today's open.
-        for code in pending_buys:
+        for candidate in pending_buys:
+            code = candidate["code"]
             if code in positions or len(positions) >= MAX_POSITIONS:
                 continue
             f = today.get(code)
@@ -164,7 +171,7 @@ def simulate(dates, features, market, cfg, sell_fee):
             cash -= budget
             positions[code] = {
                 "shares": shares, "entry": op, "peak": op, "entry_date": day,
-                "hold": 0, "last_close": op, "atr_entry": float(f["atr14"] or op*0.03)
+                "hold": 0, "last_close": op, "atr_entry": float(candidate["atr_signal"] or op*0.03)
             }
         pending_buys = []
 
@@ -225,13 +232,20 @@ def simulate(dates, features, market, cfg, sell_fee):
                 f = rows.get(day)
                 score = signal_score(f, cfg["family"], m, cfg["outlierUpper60Pct"], cfg["outlierLower60Pct"])
                 if score is not None:
-                    candidates.append((score, code))
-            candidates.sort(reverse=True)
-            pending_buys = [code for _, code in candidates[:available_slots]]
+                    candidates.append((score, code, f.get("atr14")))
+            candidates.sort(key=lambda x: (x[0], x[1]), reverse=True)
+            pending_buys = [{"code": code, "atr_signal": atr} for _, code, atr in candidates[:available_slots]]
 
     # Liquidate at the last available close for comparable fold accounting.
     for code, pos in list(positions.items()):
         sell(code, pos, pos["last_close"])
+    # Include end-of-window liquidation costs in final equity, drawdown and Sharpe series.
+    if curve:
+        peak_equity = max(peak_equity, cash)
+        max_dd = max(max_dd, (peak_equity-cash)/peak_equity if peak_equity else 0.0)
+        curve[-1] = cash
+        prior_equity = curve[-2] if len(curve) > 1 else 1.0
+        daily_returns[-1] = cash/prior_equity-1 if prior_equity else 0.0
     ret = (cash-1)*100
     return {
         "returnPct": ret, "maxDrawdownPct": max_dd*100,
@@ -270,15 +284,17 @@ def optimize(label, items, market_bars, is_etf):
     folds = [calendar[start+i*WINDOW_DAYS:start+(i+1)*WINDOW_DAYS] for i in range(n_windows)]
     outlier_upper, outlier_lower = (50, -30) if is_etf else (80, -40)
     configs = []
-    for family in ("trend", "breakout", "reversal", "residual", "dual_momentum"):
-        for hold in (5, 7, 10):
-            for stop in ("0.06", "0.08", "0.10", "atr2.5"):
-                for market_mode in ("none", "ma20", "ma20ma60"):
-                    for regime_exit in (False, True):
-                        configs.append({
-                            "family": family, "max_hold": hold, "stop": stop, "outlierUpper60Pct": outlier_upper, "outlierLower60Pct": outlier_lower,
-                            "market": market_mode, "regime_exit": regime_exit
-                        })
+    threshold_pairs = ([(50, -25), (80, -40), (120, -50)] if not is_etf else [(30, -20), (50, -30), (80, -40)])
+    for family in ("trend", "breakout", "volume_breakout", "reversal", "residual", "dual_momentum"):
+        for upper, lower in threshold_pairs:
+            for hold in (5, 7, 10):
+                for stop in ("0.06", "0.08", "0.10", "atr2.5"):
+                    for market_mode in ("none", "ma20", "ma20ma60"):
+                        for regime_exit in (False, True):
+                            configs.append({
+                                "family": family, "max_hold": hold, "stop": stop, "outlierUpper60Pct": upper, "outlierLower60Pct": lower,
+                                "market": market_mode, "regime_exit": regime_exit
+                            })
     sell_fee = SELL_FEE_ETF if is_etf else SELL_FEE_STOCK
     evaluated = []
     train_n = max(1, n_windows//2)
@@ -303,7 +319,7 @@ def optimize(label, items, market_bars, is_etf):
     evaluated.sort(key=lambda x:x["objective"], reverse=True)
     best = evaluated[0]
     family_summary = {}
-    for family in ("trend", "breakout", "reversal", "residual", "dual_momentum"):
+    for family in ("trend", "breakout", "volume_breakout", "reversal", "residual", "dual_momentum"):
         group = [x for x in evaluated if x["config"]["family"] == family]
         family_summary[family] = {
             "configCount": len(group),
@@ -340,6 +356,7 @@ def optimize(label, items, market_bars, is_etf):
                      "role": "train" if i < train_n else ("validation" if i < train_n+val_n else "final_holdout")}
                     for i,f in enumerate(folds)],
         "configsTested": len(configs), "outlierFilter60Session": {"stocksUpperPct":80,"stocksLowerPct":-40,"etfsUpperPct":50,"etfsLowerPct":-30,"appliedTo":"new entry candidates only"}, "marketBenchmark588110": market_benchmark, "familySummary": family_summary,
+        "outlierThresholdSensitivity": {"testedPairs": threshold_pairs, "selectionUsesTrainValidationOnly": True},
         "selectedByTrainValidation": best, "top5ByTrainValidation": evaluated[:5],
         "promoted": best if robust else None,
         "status": "ROBUST_HOLDOUT_PASS" if robust else "NO_ROBUST_HOLDOUT_PASS",
@@ -367,11 +384,14 @@ def self_test():
         }
     features = {"X": {"d1": feat("d1",100,100,99), "d2": feat("d2",100,90,80), "d3": feat("d3",80,80,79,50,0)}}
     market = {d: {"below20x2": False} for d in days}
-    cfg = {"family":"reversal","max_hold":5,"stop":"0.06","market":"none","regime_exit":False,"outlierUpper60Pct":80,"outlierLower60Pct":-40}
+    # ATR stop must use the prior-close signal ATR, not fill-day ATR.
+    features["X"]["d1"]["atr14"] = 1.0
+    features["X"]["d2"]["atr14"] = 20.0
+    cfg = {"family":"reversal","max_hold":5,"stop":"atr2.5","market":"none","regime_exit":False,"outlierUpper60Pct":80,"outlierLower60Pct":-40}
     result = simulate(days, features, market, cfg, SELL_FEE_STOCK)
-    if result["trades"] != 1 or not (-7 < result["returnPct"] < -4):
-        raise RuntimeError("T+1/stop self-test failed: " + json.dumps(result))
-    print("Simulator self-test passed: T+1 entry-day protection and next-day gap stop.", flush=True)
+    if result["trades"] != 1 or not (-4 < result["returnPct"] < -2):
+        raise RuntimeError("T+1/ATR point-in-time stop self-test failed: " + json.dumps(result))
+    print("Simulator self-test passed: T+1 entry-day protection, signal-date ATR and next-day gap stop.", flush=True)
 
 
 def main():
