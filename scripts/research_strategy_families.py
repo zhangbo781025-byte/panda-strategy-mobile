@@ -3,6 +3,7 @@
 import datetime as dt
 import json
 import math
+import statistics
 from pathlib import Path
 
 BUY_FEE = 0.00125
@@ -126,6 +127,8 @@ def simulate(dates, features, market, cfg, sell_fee):
     max_dd = 0.0
     trades = []
     curve = []
+    daily_returns = []
+    previous_equity = 1.0
 
     def sell(code, pos, fill):
         nonlocal cash
@@ -187,6 +190,8 @@ def simulate(dates, features, market, cfg, sell_fee):
         peak_equity = max(peak_equity, equity)
         max_dd = max(max_dd, (peak_equity-equity)/peak_equity if peak_equity else 0)
         curve.append(equity)
+        daily_returns.append(equity / previous_equity - 1 if previous_equity else 0.0)
+        previous_equity = equity
 
         # Exit logic is evaluated after close; execution is no earlier than next open.
         for code, pos in list(positions.items()):
@@ -227,17 +232,22 @@ def simulate(dates, features, market, cfg, sell_fee):
         "returnPct": ret, "maxDrawdownPct": max_dd*100,
         "trades": len(trades),
         "winRatePct": sum(x>0 for x in trades)/len(trades)*100 if trades else None,
-        "equityEnd": cash, "equityCurve": curve
+        "equityEnd": cash, "equityCurve": curve, "dailyReturns": daily_returns
     }
 
 
 def summarize(rows):
     rs = [x["returnPct"] for x in rows]
     dds = [x["maxDrawdownPct"] for x in rows]
+    daily = [r for x in rows for r in x.get("dailyReturns", [])]
+    daily_sd = statistics.pstdev(daily) if len(daily) > 1 else 0.0
+    compounded = (math.prod(1+x/100 for x in rs)-1)*100 if rs else None
+    annualized = ((1+compounded/100)**(252/(WINDOW_DAYS*len(rows)))-1)*100 if compounded is not None and compounded > -100 else None
     return {
         "folds": len(rows), "meanReturnPct": avg(rs),
         "medianReturnPct": sorted(rs)[len(rs)//2] if rs else None,
-        "compoundedReturnPct": ((math.prod(1+x/100 for x in rs)-1)*100) if rs else None,
+        "compoundedReturnPct": compounded, "annualizedReturnPct": annualized,
+        "sharpe252": (avg(daily)/daily_sd*math.sqrt(252)) if daily_sd > 0 else None,
         "positiveFoldsPct": sum(x>0 for x in rs)/len(rs)*100 if rs else 0,
         "meanMaxDrawdownPct": avg(dds),
         "maxFoldDrawdownPct": max(dds) if dds else None,
@@ -297,6 +307,17 @@ def optimize(label, items, market_bars, is_etf):
             "validationPositiveConfigPct": sum(x["validation"]["meanReturnPct"]>0 for x in group)/len(group)*100,
             "holdoutPositiveConfigPct": sum(x["holdout"]["meanReturnPct"]>0 for x in group)/len(group)*100
         }
+    market_by_date = {x["date"]: x for x in market_bars}
+    bench_folds = []
+    for fold in folds:
+        first, last = market_by_date[fold[0]], market_by_date[fold[-1]]
+        bench_folds.append((float(last["close"])/float(first["open"])-1)*100 if float(first["open"]) else 0.0)
+    market_benchmark = {
+        "foldReturnsPct": bench_folds,
+        "meanReturnPct": avg(bench_folds),
+        "compoundedReturnPct": (math.prod(1+x/100 for x in bench_folds)-1)*100,
+        "annualizedReturnPct": (math.prod(1+x/100 for x in bench_folds)**(252/(WINDOW_DAYS*len(bench_folds)))-1)*100
+    }
     robust = bool(
         best["train"]["meanReturnPct"] > 0 and best["train"]["positiveFoldsPct"] >= 60
         and best["validation"]["meanReturnPct"] > 0 and best["validation"]["positiveFoldsPct"] >= 50
@@ -312,7 +333,7 @@ def optimize(label, items, market_bars, is_etf):
         "windows": [{"start": f[0], "end": f[-1], "days": len(f),
                      "role": "train" if i < train_n else ("validation" if i < train_n+val_n else "final_holdout")}
                     for i,f in enumerate(folds)],
-        "configsTested": len(configs), "familySummary": family_summary,
+        "configsTested": len(configs), "marketBenchmark588110": market_benchmark, "familySummary": family_summary,
         "selectedByTrainValidation": best, "top5ByTrainValidation": evaluated[:5],
         "promoted": best if robust else None,
         "status": "ROBUST_HOLDOUT_PASS" if robust else "NO_ROBUST_HOLDOUT_PASS",
@@ -327,7 +348,28 @@ def optimize(label, items, market_bars, is_etf):
     }
 
 
+def self_test():
+    # Entry-day crash must not trigger a sale (T+1); the next day's gap must stop out.
+    days = ["d1", "d2", "d3"]
+    def feat(day, op, close, low, rsi=10, r5=-3):
+        return {
+            "bar": {"date": day, "open": op, "close": close, "low": low, "high": max(op, close)+1},
+            "prev": {"date": "prior"}, "close": close, "prev_close": close,
+            "ma5": close+1, "ma10": close, "ma20": 90, "ma60": 80,
+            "ma20_prev5": 89, "ma60_prev10": 79, "r5": r5, "r20": 5, "r60": 10,
+            "atr14": 1, "rsi2": rsi, "prev_high20": 100, "prev_low10": 95
+        }
+    features = {"X": {"d1": feat("d1",100,100,99), "d2": feat("d2",100,90,80), "d3": feat("d3",80,80,79,50,0)}}
+    market = {d: {"below20x2": False} for d in days}
+    cfg = {"family":"reversal","max_hold":5,"stop":"0.06","market":"none","regime_exit":False}
+    result = simulate(days, features, market, cfg, SELL_FEE_STOCK)
+    if result["trades"] != 1 or result["returnPct"] > -15:
+        raise RuntimeError("T+1/stop self-test failed: " + json.dumps(result))
+    print("Simulator self-test passed: T+1 entry-day protection and next-day gap stop.", flush=True)
+
+
 def main():
+    self_test()
     stock = json.loads(Path("stock-pool-data.json").read_text(encoding="utf-8"))
     etf = json.loads(Path("recommendations.json").read_text(encoding="utf-8"))
     market = stock.get("marketVane") or []
