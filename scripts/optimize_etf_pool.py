@@ -215,6 +215,9 @@ def simulate_portfolio(dates, features, market, cfg):
             if not f:
                 continue
             bar = f["bar"]
+            # A-share T+1: a position opened at today's open cannot be stopped/sold today.
+            if pos["hold"] == 0:
+                continue
             stop = max(pos["entry"] * (1 - cfg["stop"]), pos["peak"] * (1 - cfg["stop"]))
             open_price, low = float(bar["open"]), float(bar["low"])
             fill = open_price if open_price <= stop else (stop if low <= stop else None)
@@ -278,7 +281,9 @@ def simulate_portfolio(dates, features, market, cfg):
             if prev_feature:
                 ma_prev = prev_feature.get("ma" + str(exit_period))
             below = ma_now is not None and ma_prev is not None and f["close"] < ma_now and f["prev_close"] < ma_prev
-            if below or pos["hold"] >= cfg["max_hold"]:
+            # Ordinary MA exits respect the 5-session minimum hold; max-hold, hard stop,
+            # and market-regime exits remain higher-priority exceptions.
+            if (below and pos["hold"] >= 5) or pos["hold"] >= cfg["max_hold"]:
                 pending_sells.add(code)
         m = market.get(day)
         # Exit only after two consecutive daily closes below their own MA10 values.
@@ -439,7 +444,7 @@ def main():
         "roundNumber": 2, "roundDesign": "ETF独立池：MA8/MA10/MA12入场确认；MA20/MA20上行/MA60趋势；MA10/MA20双过滤；6/8/10/12%止损；5/7/10日持有；快速/均衡/慢速动量排序。ETF卖出不计印花税。",
         "selectionMethod": "按588110交易日切分最多8段80日窗口；参数只按训练+验证排序，最终留出只检验预选的单一组合，不参与选参。",
         "selectedCandidate": selected,
-        "rounds": len(configs), "execution": "信号在收盘后生成，下一交易日开盘成交；止损仅使用此前已知高点与当日开盘/最低价；可选588110连续两日跌破MA10后次日退出全部持仓；ETF单边佣金万2.5、滑点0.1%，不计印花税；最多4只、等权槽位、空仓保留现金。",
+        "rounds": len(configs), "execution": "信号在收盘后生成，下一交易日开盘成交；遵守T+1，普通均线退出最短持有5个交易日，硬止损和风向切换例外；止损仅使用此前已知高点与当日开盘/最低价；可选588110连续两日跌破MA10后次日退出全部持仓；ETF单边佣金万2.5、滑点0.1%，不计印花税；遵守T+1，普通均线退出最短持有5个交易日，硬止损和风向切换例外；最多4只、等权槽位、空仓保留现金。",
         "baseline": baseline, "bestTrainingCandidates": leaders[:10],
         "bestValidationAmongTop20": sorted(leaders, key=lambda x: x["validationObjective"], reverse=True)[:5],
         "bestOutOfSampleAll": best_oos_all[:10],
