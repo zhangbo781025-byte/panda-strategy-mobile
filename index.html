@@ -368,6 +368,12 @@ function adjustBatchRows(delta){
   if(existing){
    if(!confirm("减少一条将同时删除当前列表最后一条已保存持仓："+existing.code+" "+(existing.name||"")+"。是否继续？"))return;
    holdings.splice(index,1);save("panda_manual_holdings",holdings);renderHold();renderResearch();holdingSignalAnalysis();
+  }else{
+   const last=document.querySelector('.batch-row[data-row="'+(batchRowCount-1)+'"]');
+   const values=last?batchRowValues(last):null;
+   if(values&&(values.code||values.name||last.querySelector("[data-field=cost]").value||last.querySelector("[data-field=qty]").value)){
+    if(!confirm("最后一行还有未保存内容，减少后会清空这些内容。是否继续？"))return;
+   }
   }
  }
  batchRowCount=next;renderHoldingBatch();
@@ -401,9 +407,10 @@ function saveSingleBatchHolding(i){
   const v=result.value,index=batchStartIndex+Number(i);
   const duplicate=holdings.findIndex((x,j)=>j!==index&&x.account===v.account&&normalizeSecurityCode(x.code)===v.code);
   if(duplicate>=0)throw Error("该账户已存在股票代码 "+v.code+"，请检查重复记录");
-  if(index<holdings.length)holdings[index]=v;else holdings.push(v);
+  if(index<holdings.length)holdings[index]=v;else holdings.splice(Math.min(index,holdings.length),0,v);
   save("panda_manual_holdings",holdings);renderHold();renderResearch();holdingSignalAnalysis();
-  row.querySelector("[data-field=status]").textContent="已单条保存";
+  if(index>=holdings.length-1)renderHoldingBatch();
+  else row.querySelector("[data-field=status]").textContent="已单条保存";
   document.getElementById("holdEditHint").textContent="已保存："+v.account+" · "+v.code+" "+v.name;
   document.getElementById("batchCount").textContent="已保存"+holdings.length+"条";
  }catch(e){row.querySelector("[data-field=status]").textContent=e.message;alert("保存失败："+e.message)}
