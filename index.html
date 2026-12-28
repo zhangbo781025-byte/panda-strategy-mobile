@@ -302,7 +302,7 @@ function scheduleBatchCodeLookup(row,immediate=false){
 }
 async function getStockDirectory(force=false){
  if(!force&&stockDirectoryCache&&Date.now()-stockDirectoryAt<5*60*1000)return stockDirectoryCache;
- const r=await fetch(EM_API+"/api/stock-list?_= "+Date.now(),{cache:"no-store"});
+ const r=await fetch(EM_API+"/api/stock-list?_="+Date.now(),{cache:"no-store"});
  if(!r.ok)throw Error("证券列表接口HTTP "+r.status);
  const j=await r.json();if(!j||j.ok!==true)throw Error(j?.error||"证券列表接口返回失败");
  const raw=j.data;const rows=Array.isArray(raw)?raw:Array.isArray(raw?.diff)?raw.diff:Array.isArray(raw?.items)?raw.items:[];
@@ -416,9 +416,9 @@ async function recognizeHoldingImage(){
   for(const rows of parsed)for(const row of rows){
    const key=row.code||row.name;if(!key)continue;
    const old=merged.get(key);
-   const score=x=>(x.code?4:0)+(x.name?2:0)+(Number(x.qty)>0?2:0)+(Number(x.cost)>0?2:0);
-   if(!old)merged.set(key,{...row});
-   else{const best=score(row)>score(old)?row:old;merged.set(key,{...old,...best,code:row.code||old.code,name:row.name||old.name,qty:Math.max(Number(old.qty)||0,Number(row.qty)||0),cost:Number(best.cost)||Number(old.cost)||Number(row.cost)||0})}
+   const score=x=>(x.code?4:0)+(x.name?2:0)+(Number(x.qty)>0?2:0)+(Number(x.cost)>0?2:0)+(String(x.matchStatus||"").includes("标签匹配")?2:0);
+   // 不把不同图像轮次的最大数量/成本拼接，避免把市值或可用数量错配成买入数量。
+   if(!old||score(row)>score(old))merged.set(key,{...row});
   }
   ocrRows=[...merged.values()];
   if(!ocrRows.length){
@@ -442,19 +442,33 @@ async function recognizeHoldingImage(){
  }finally{for(const w of workers){try{await w.terminate()}catch(e){}}if(button)button.disabled=false}
 }
 function parseHoldingOcr(raw,data){
- const lines=[];
- if(data?.words?.length){const words=data.words.filter(w=>w.text&&w.bbox&&Number.isFinite(w.bbox.y0)&&Number.isFinite(w.bbox.y1)).map(w=>({text:String(w.text).trim(),x:(w.bbox.x0+w.bbox.x1)/2,y:(w.bbox.y0+w.bbox.y1)/2,h:Math.max(1,w.bbox.y1-w.bbox.y0)})).filter(w=>w.text);words.sort((a,b)=>a.y-b.y||a.x-b.x);const groups=[];
-  for(const word of words){let g=groups.find(z=>Math.abs(z.y-word.y)<=Math.max(10,Math.min(z.h,word.h)*.75));if(!g){g={y:word.y,h:word.h,words:[]};groups.push(g)}g.words.push(word);g.y=g.words.reduce((n,x)=>n+x.y,0)/g.words.length;g.h=Math.max(g.h,word.h)}
-  for(const g of groups)lines.push(g.words.sort((a,b)=>a.x-b.x).map(w=>w.text).join(" "))}
- if(data?.lines?.length)for(const l of data.lines)if(l.text)lines.push(String(l.text));lines.push(...String(raw||"").split(/\r?\n/));
+ // 优先使用Tesseract的完整行文本；不再把words聚类、lines和raw重复拼接后抢先去重。
+ let lines=[];
+ if(Array.isArray(data?.lines)&&data.lines.length)lines=data.lines.map(x=>String(x.text||"").trim()).filter(Boolean);
+ else if(Array.isArray(data?.words)&&data.words.length){
+  const words=data.words.filter(w=>w.text&&w.bbox&&Number.isFinite(w.bbox.y0)&&Number.isFinite(w.bbox.y1)).map(w=>({text:String(w.text).trim(),x:(w.bbox.x0+w.bbox.x1)/2,y:(w.bbox.y0+w.bbox.y1)/2,h:Math.max(1,w.bbox.y1-w.bbox.y0)})).filter(w=>w.text).sort((a,b)=>a.y-b.y||a.x-b.x);
+  const groups=[];for(const w of words){let g=groups.find(z=>Math.abs(z.y-w.y)<=Math.max(7,Math.min(z.h,w.h)*.55));if(!g){g={y:w.y,h:w.h,words:[]};groups.push(g)}g.words.push(w);g.y=g.words.reduce((n,x)=>n+x.y,0)/g.words.length;g.h=Math.max(g.h,w.h)}
+  lines=groups.map(g=>g.words.sort((a,b)=>a.x-b.x).map(w=>w.text).join(" "));
+ }else lines=String(raw||"").split(/\\r?\\n/);
  const out=[],seen=new Set(),ignore=/^(证券代码|股票代码|代码|证券名称|股票名称|名称|持仓|持仓数量|股票余额|可用数量|成本价|最新价|市值|盈亏|盈亏比例|资产|总资产|查询|买入|卖出|股份|数量)$/;
- for(const source of lines){const line=source.replace(/[，,]/g," ").replace(/[：:]/g," "),m=line.match(/(?:^|\D)(\d{6})(?:\D|$)/),code=m?m[1]:"",rest=code?line.replace(code," "):line;
-  const names=(rest.match(/[\u4e00-\u9fffA-Za-z]{2,16}(?:ETF|LOF)?/g)||[]).filter(n=>!ignore.test(n)&&!/(证券代码|股票代码|持仓数量|可用数量|成本价|最新价|盈亏比例)/.test(n)),name=names.sort((a,b)=>b.length-a.length)[0]||"";
-  if(!code&&!name)continue;if(!code&&name.length<2)continue;const key=code||name;if(seen.has(key))continue;seen.add(key);
-  const nums=(rest.replace(name," ").match(/\d[\d,]*(?:\.\d+)?/g)||[]).map(v=>Number(v.replace(/,/g,""))).filter(n=>Number.isFinite(n)&&n>0);
-  const lq=line.match(/(?:持仓数量|股票余额|持有数量|证券余额|数量)\s*(\d[\d,]*)/),lc=line.match(/(?:摊薄成本|持仓成本|成本价|买入均价|成本)\s*(\d+(?:\.\d+)?)/);
-  const qty=lq?Number(lq[1].replace(/,/g,"")):(nums.find(n=>Number.isInteger(n)&&n>=1&&n<=100000000)||0),decimals=nums.filter(n=>!Number.isInteger(n)&&n>0&&n<100000),cost=lc?Number(lc[1]):(decimals[0]||0);
-  out.push({code,name,qty,cost,matchStatus:code?"已识别代码，待匹配名称":"等待名称反查"})}
+ for(const source of lines){
+  const line=String(source).replace(/[，,]/g," ").replace(/[：:]/g," ").replace(/\\s+/g," ").trim();
+  const m=line.match(/(?:^|\\D)(\\d{6})(?:\\D|$)/);if(!m)continue;
+  const code=m[1],rest=line.replace(code," ");
+  const names=(rest.match(/[\\u4e00-\\u9fffA-Za-z]{2,18}(?:ETF|LOF)?/g)||[]).filter(n=>!ignore.test(n)&&!/(证券代码|股票代码|持仓数量|可用数量|成本价|最新价|盈亏比例)/.test(n));
+  const name=names.sort((x,y)=>y.length-x.length)[0]||"";
+  const key=code;if(seen.has(key))continue;seen.add(key);
+  const qtyMatch=line.match(/(?:持仓数量|股票余额|持有数量|证券余额|股份|数量)\\s*[:：]?\\s*([\\d,]+)/);
+  const costMatch=line.match(/(?:摊薄成本|持仓成本|成本价|买入均价|成本)\\s*[:：]?\\s*(\\d+(?:\\.\\d+)?)/);
+  const nums=rest.replace(name," ").match(/\\d[\\d,]*(?:\\.\\d+)?/g)||[];
+  const values=nums.map(v=>Number(v.replace(/,/g,""))).filter(n=>Number.isFinite(n)&&n>0);
+  // 未找到明确列名时只作候选值，预览中明确提示核对，绝不静默写入账户。
+  const qty=qtyMatch?Number(qtyMatch[1].replace(/,/g,"")):(values.find(n=>Number.isInteger(n)&&n>=1&&n<=100000000)||0);
+  const decimals=values.filter(n=>!Number.isInteger(n)&&n>0&&n<100000);
+  const cost=costMatch?Number(costMatch[1]):(decimals[0]||0);
+  const explicit=!!qtyMatch&&!!costMatch;
+  out.push({code,name,qty,cost,matchStatus:explicit?"字段标签匹配，请核对":"代码已提取；数量/成本为候选值，请逐项核对"});
+ }
  return out;
 }
 function renderOcrPreview(){
