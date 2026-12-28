@@ -1,0 +1,59 @@
+name: Refresh 91-stock Candidate Pool
+on:
+  push:
+    paths:
+      - "stock-pool.json"
+      - "scripts/refresh_stock_pool.py"
+      - ".github/workflows/refresh-stock-pool.yml"
+  schedule:
+    - cron: "25 7 * * 1-5"
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: panda-stock-pool-refresh
+  cancel-in-progress: false
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Validate script syntax
+        run: python3 -m py_compile scripts/refresh_stock_pool.py
+      - name: Fetch adjusted daily bars and run backtests
+        id: refresh
+        continue-on-error: true
+        run: python3 scripts/refresh_stock_pool.py
+      - name: Report data coverage
+        if: always()
+        run: |
+          if [ -f stock-pool-data.json ]; then
+            python3 - <<'PY'
+            import json
+            d=json.load(open("stock-pool-data.json",encoding="utf-8"))
+            print("Pool:",d.get("poolCount"),"Valid:",d.get("valid"),"Unavailable:",len(d.get("unavailable",[])),"AsOf:",d.get("asOf"))
+            print("Sources:",d.get("sourceSummary"))
+            print("Backtest:",d.get("backtestSummary"))
+            for x in d.get("unavailable",[]): print("MISSING",x.get("code"),x.get("name"),x.get("error"))
+            PY
+          else
+            echo "No stock-pool-data.json was generated."
+          fi
+      - name: Commit stock pool data and backtest
+        if: always() && hashFiles('stock-pool-data.json') != ''
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add stock-pool-data.json
+          if git diff --cached --quiet; then
+            echo "Stock pool data unchanged."
+          else
+            git commit -m "Refresh 91-stock candidate pool and daily backtests"
+            git pull --rebase origin main
+            git push
+          fi
