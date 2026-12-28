@@ -292,7 +292,7 @@ def sina_bars(code):
     errors = []
     for base in bases:
         try:
-            params = urllib.parse.urlencode({"symbol": symbol, "scale": "240", "ma": "no", "datalen": "760"})
+            params = urllib.parse.urlencode({"symbol": symbol, "scale": "760", "ma": "no", "datalen": "760"})
             rows = get_json(base + "?" + params, {"Referer": "https://finance.sina.com.cn/"})
             bars = []
             if isinstance(rows, list):
@@ -307,7 +307,7 @@ def sina_bars(code):
                                      "amount": float(row.get("amount") or volume * close),
                                      "turnover": None, "source": "新浪财经日K", "adjustment": "未复权"})
             if len(bars) >= 61:
-                return bars[-240:]
+                return bars[-760:]
             errors.append(f"{base}:有效日K={len(bars)}")
         except Exception as exc:
             errors.append(f"{base}:{exc}")
@@ -335,7 +335,7 @@ def tencent_bars(code):
                          "adjustment": "前复权" if node.get("qfqday") else "未复权"})
     if len(bars) < 61:
         raise RuntimeError(f"腾讯有效日K不足61根：{len(bars)}")
-    return bars[-240:]
+    return bars[-760:]
 
 
 def fetch_bars(item):
