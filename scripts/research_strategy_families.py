@@ -56,7 +56,7 @@ def fetch_broad_market_index():
                         "low": float(a[4] or close)
                     })
                 if len(bars) >= 700:
-                    return code, bars[-760:]
+                    return code, bars[-760:], "东方财富"
                 errors.append(code + " " + host + " bars=" + str(len(bars)))
             except Exception as exc:
                 errors.append(code + " " + host + " " + str(exc))
