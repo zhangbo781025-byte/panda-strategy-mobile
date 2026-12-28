@@ -40,5 +40,6 @@ jobs:
             echo "ETF data unchanged."
           else
             git commit -m "Refresh 44 ETF daily recommendations and history"
+            git pull --rebase origin main
             git push
           fi
