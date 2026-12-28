@@ -13,7 +13,7 @@ from pathlib import Path
 UA = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/131.0 Safari/537.36"
 HEAD = {"User-Agent": UA, "Accept": "application/json,text/plain,*/*", "Referer": "https://quote.eastmoney.com/"}
 BUY_FEE = 0.00125
-SELL_FEE = 0.00225  # commission 0.025% + slippage 0.1% + stamp duty 0.1%
+SELL_FEE = 0.00175  # commission 0.025% + slippage 0.1% + stamp duty 0.05% (since 2023-08-28)
 MAX_POSITIONS = 4
 WINDOW = 80
 
