@@ -574,7 +574,7 @@ function ocrCodeToken(value){
 function ocrNumberToken(value){const t=String(value||"").replace(/[，,]/g,"").replace(/[￥¥]/g,"").replace(/[^0-9.]/g,"");if(!t||!/\d/.test(t))return null;const n=Number(t);return Number.isFinite(n)?n:null}
 function parseHoldingOcr(raw,data){
  const groups=holdingOcrGroups(data),out=[],seen=new Set(),allText=groups.map(g=>g.text).join(" ");
- const findHeaderX=(pattern,fragments,exclude)=>{for(const g of groups){const compact=g.text.replace(/\s/g,"");if(exclude&&exclude.test(compact))continue;if(!pattern.test(compact))continue;const matched=g.words.filter(w=>fragments.some(x=>w.text.includes(x))&&!(exclude&&exclude.test(w.text)));if(matched.length)return matched.reduce((n,w)=>n+w.x,0)/matched.length}return null};
+ const findHeaderX=(pattern,fragments,exclude)=>{for(const g of groups){const compact=g.text.replace(/\s/g,"");if(!pattern.test(compact))continue;const matched=g.words.filter(w=>fragments.some(x=>w.text.includes(x))&&!(exclude&&exclude.test(w.text)));if(matched.length)return matched.reduce((n,w)=>n+w.x,0)/matched.length}return null};
  const qtyExclude=/可用数量|冻结数量|委托数量|最新价|现价|市值|盈亏|盈亏比例|参考市值/;
  const qtyX=findHeaderX(/(持仓数量|股票余额|证券余额|持有数量|股份数量)/,["持仓","股票余额","证券余额","持有","股份","数量"],qtyExclude);
  const qtyFallback=qtyX===null?findHeaderX(/^数量$/,["数量"],qtyExclude):qtyX;
