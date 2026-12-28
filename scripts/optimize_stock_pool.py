@@ -115,7 +115,7 @@ def make_features(items):
                 "bar": bar, "i": i, "close": closes[i],
                 "ma5": ma(5), "ma8": ma(8), "ma10": ma(10), "ma12": ma(12),
                 "ma20": ma(20), "ma20_prev5": ma(20, i-5), "ma60": ma(60),
-                "r5": ret(5), "r10": ret(10), "r20": ret(20),
+                "r5": ret(5), "r10": ret(10), "r20": ret(20), "r60": ret(60),
                 "prev": bars[i-1] if i else None,
                 "prev_close": closes[i-1] if i else None,
                 "prev_ma5": ma(5, i-1), "prev_ma8": ma(8, i-1),
@@ -162,7 +162,11 @@ def eligible(feature, cfg):
     if cfg["trend"] == "ma60":
         if feature["ma60"] is None or feature["close"] <= feature["ma60"]:
             return False
-    if None in (feature["r5"], feature["r10"], feature["r20"]):
+    if None in (feature["r5"], feature["r10"], feature["r20"], feature["r60"]):
+        return False
+    # Ex-ante outlier exclusion using only the trailing 60 sessions available
+    # at the signal close; no full-sample return or future information is used.
+    if feature["r60"] >= 80 or feature["r60"] <= -40:
         return False
     return True
 
@@ -350,7 +354,7 @@ def main():
     start0 = len(calendar) - folds * WINDOW
     fold_dates = [calendar[start0 + k*WINDOW:start0 + (k+1)*WINDOW] for k in range(folds)]
     configs = []
-    # Round 2: refine the stronger trend/momentum families and add slower ranking,
+    # Round 3: exclude extreme trailing-60-session movers before Top4 ranking; refine trend/momentum families and add slower ranking,
     # three trend filters, tighter/wider stops, and market-regime-only entries.
     for entry in (8, 10, 12):
         for trend in ("ma20", "ma20up", "ma60"):
@@ -438,16 +442,16 @@ def main():
         "negativeStocks":sum(1 for x in last100_returns if x<0)
     }
     payload = {
-        "version": "2026.12.28.52", "generatedAt": dt.datetime.now(dt.timezone.utc).isoformat(),
+        "version": "2026.12.28.53", "generatedAt": dt.datetime.now(dt.timezone.utc).isoformat(),
         "asOf": calendar[-1], "universeCount": len(items), "marketVaneBars": len(vane),
         "historyBarsMedian": sorted(len(x.get("history") or []) for x in items)[len(items)//2],
         "folds": [{"start": x[0], "end": x[-1], "days": len(x), "role": ("train" if i < max(1,len(fold_dates)//2) else ("validation" if i < max(1,len(fold_dates)//2)+max(1,(len(fold_dates)-max(1,len(fold_dates)//2))//2) else "final_holdout"))} for i, x in enumerate(fold_dates)],
         "validationWindows": max(1,(len(fold_dates)-max(1,len(fold_dates)//2))//2),
         "finalHoldoutWindows": len(fold_dates)-max(1,len(fold_dates)//2)-max(1,(len(fold_dates)-max(1,len(fold_dates)//2))//2),
-        "roundNumber": 2, "roundDesign": "MA20/MA20上行/MA60趋势；MA10/MA20双过滤；6/8/10/12%止损；5/7/10日持有；快速/均衡/慢速动量排序。",
+        "roundNumber": 3, "roundDesign": "MA20/MA20上行/MA60趋势；MA10/MA20双过滤；6/8/10/12%止损；5/7/10日持有；快速/均衡/慢速动量排序。",
         "selectionMethod": "8段80日窗口：前4段训练、第5-6段验证、最后2段最终留出；参数只按训练+验证排序，最终留出只检验预选的单一组合，不参与选参。",
         "selectedCandidate": selected,
-        "rounds": len(configs), "execution": "信号在收盘后生成，下一交易日开盘成交；遵守T+1，普通均线退出最短持有5个交易日，硬止损和风向切换例外；止损仅使用此前已知高点与当日开盘/最低价；可选588110连续两日跌破MA10后次日退出全部持仓；单边佣金万2.5、滑点0.1%，卖出印花税0.1%；最多4只、等权槽位、空仓保留现金。",
+        "rounds": len(configs), "outlierFilter": {"method":"逐日滚动60交易日累计涨跌幅过滤，仅使用当日收盘前已知数据","upperPct":80,"lowerPct":-40,"appliedTo":"候选买入池，不强制卖出已有持仓"}, "execution": "信号在收盘后生成，下一交易日开盘成交；遵守T+1，普通均线退出最短持有5个交易日，硬止损和风向切换例外；止损仅使用此前已知高点与当日开盘/最低价；可选588110连续两日跌破MA10后次日退出全部持仓；单边佣金万2.5、滑点0.1%，卖出印花税0.1%；最多4只、等权槽位、空仓保留现金。",
         "baseline": baseline, "bestTrainingCandidates": leaders[:10],
         "bestValidationAmongTop20": sorted(leaders, key=lambda x: x["validationObjective"], reverse=True)[:5],
         "bestOutOfSampleAll": best_oos_all[:10],
@@ -458,7 +462,7 @@ def main():
         "parameterComparison": parameter_comparison,
         "promotedStrategy": promoted,
         "status": "ROBUST_HOLDOUT_PASS" if promoted else "NO_ROBUST_HOLDOUT_PASS",
-        "conclusion": "将760根日线切分为8段80日窗口：前4段训练、第5-6段验证、最后2段最终留出。只按训练+验证选择一个候选，最终留出不参与选参；只有训练、验证和最终留出均满足收益与回撤门槛才允许晋级。若无策略达标，保持现行参数。"
+        "conclusion": "将760根日线切分为8段80日窗口：前4段训练、第5-6段验证、最后2段最终留出。只按训练+验证选择一个候选，最终留出不参与选参；只有训练、验证和最终留出均满足收益与回撤门槛才允许晋级；已增加60日滚动极端涨跌候选过滤。若无策略达标，保持现行参数。"
     }
     Path("stock-pool-optimization.json").write_text(json.dumps(payload, ensure_ascii=False, separators=(",", ":")) + "\n", encoding="utf-8")
     print(json.dumps({
