@@ -11,13 +11,13 @@ def get_json(url, referer=None):
     h=dict(HEAD)
     if referer: h["Referer"]=referer
     req=urllib.request.Request(url,headers=h)
-    with urllib.request.urlopen(req,timeout=22) as r: return json.loads(r.read().decode("utf-8","replace"))
+    with urllib.request.urlopen(req,timeout=10) as r: return json.loads(r.read().decode("utf-8","replace"))
 
 def eastmoney(code):
     market="1" if code.startswith(("5","6","9")) else "0"
     p={"secid":f"{market}.{code}","fields1":"f1,f2,f3,f4,f5,f6","fields2":"f51,f52,f53,f54,f55,f56,f57,f58,f59,f60,f61","klt":"101","fqt":"1","end":"20500101","lmt":"240","ut":"7eea3edcaed734bea9cbfc24409ed989"}
     errors=[]
-    for host in ("https://push2his.eastmoney.com","https://push2delay.eastmoney.com","https://push2.eastmoney.com"):
+    for host in ("https://push2his.eastmoney.com",):
         try:
             j=get_json(host+"/api/qt/stock/kline/get?"+urllib.parse.urlencode(p))
             rows=(j.get("data") or {}).get("klines") or []
@@ -118,7 +118,7 @@ def backtest(bars):
 
 def main():
     results=[];fails=[]
-    with concurrent.futures.ThreadPoolExecutor(max_workers=5) as ex:
+    with concurrent.futures.ThreadPoolExecutor(max_workers=16) as ex:
         fs={ex.submit(fetch,x):x for x in POOL}
         for f in concurrent.futures.as_completed(fs):
             item=fs[f]
