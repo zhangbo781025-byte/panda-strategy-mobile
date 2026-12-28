@@ -170,6 +170,8 @@ def eligible(feature, cfg):
 def rank_score(feature, mode):
     if mode == "fast":
         return 0.50 * feature["r5"] + 0.30 * feature["r10"] + 0.20 * feature["r20"]
+    if mode == "slow":
+        return 0.10 * feature["r5"] + 0.30 * feature["r10"] + 0.60 * feature["r20"]
     return 0.25 * feature["r5"] + 0.50 * feature["r10"] + 0.25 * feature["r20"]
 
 
@@ -340,14 +342,16 @@ def main():
     start0 = len(calendar) - folds * WINDOW
     fold_dates = [calendar[start0 + k*WINDOW:start0 + (k+1)*WINDOW] for k in range(folds)]
     configs = []
+    # Round 2: refine the stronger trend/momentum families and add slower ranking,
+    # three trend filters, tighter/wider stops, and market-regime-only entries.
     for entry in (8, 10, 12):
-        for trend in ("ma20up", "ma60"):
-            for exit_period in (5, 10, 20):
-                for stop in (0.08, 0.10):
+        for trend in ("ma20", "ma20up", "ma60"):
+            for exit_period in (10, 20):
+                for stop in (0.06, 0.08, 0.10, 0.12):
                     for max_hold in (5, 7, 10):
-                        for market_mode in ("none", "ma10", "ma10ma20"):
+                        for market_mode in ("ma10", "ma10ma20"):
                             for regime_exit in (False, True):
-                                for score_mode in ("fast", "balanced"):
+                                for score_mode in ("fast", "balanced", "slow"):
                                     configs.append({
                                         "entry": entry, "trend": trend, "exit": exit_period,
                                         "stop": stop, "max_hold": max_hold,
@@ -363,7 +367,8 @@ def main():
         all_stats = summarize(fold_results)
         # Training objective rewards returns but penalizes drawdown and inconsistency.
         objective = (train["meanReturnPct"] or -999) - 0.35 * (train["meanMaxDrawdownPct"] or 0) + 0.03 * train["positiveFoldsPct"]
-        evaluated.append({"config": cfg, "train": train, "outOfSample": oos, "allFolds": all_stats, "objective": objective})
+        fold_details = [{"start": fold_dates[i][0], "end": fold_dates[i][-1], "role": ("train" if i < split else "out_of_sample"), "returnPct": r["returnPct"], "maxDrawdownPct": r["maxDrawdownPct"], "trades": r["trades"], "winRatePct": r["winRatePct"]} for i, r in enumerate(fold_results)]
+        evaluated.append({"config": cfg, "train": train, "outOfSample": oos, "allFolds": all_stats, "foldDetails": fold_details, "objective": objective})
         if n % 100 == 0:
             print("Optimized", n, "of", len(configs), flush=True)
     evaluated.sort(key=lambda x: x["objective"], reverse=True)
@@ -380,6 +385,13 @@ def main():
     ]
     # No candidate is promoted unless it clears all four unseen out-of-sample windows.
     promoted = robust[0] if robust else None
+    def parameter_group(key, value):
+        group=[x for x in evaluated if x["config"][key] == value]
+        return {"configs":len(group),"meanOosReturnPct":mean([x["outOfSample"]["meanReturnPct"] for x in group]),"positiveOosConfigsPct":sum(1 for x in group if (x["outOfSample"]["meanReturnPct"] or 0)>0)/len(group)*100 if group else 0,"meanOosDrawdownPct":mean([x["outOfSample"]["meanMaxDrawdownPct"] for x in group])}
+    parameter_comparison={
+        key:{str(value):parameter_group(key,value) for value in sorted({x["config"][key] for x in evaluated},key=str)}
+        for key in ("trend","market","stop","max_hold","score","regime_exit")
+    }
     def regime_group(flag):
         group=[x for x in evaluated if x["config"]["regime_exit"] is flag]
         return {
@@ -410,11 +422,12 @@ def main():
         "negativeStocks":sum(1 for x in last100_returns if x<0)
     }
     payload = {
-        "version": "2026.12.28.50", "generatedAt": dt.datetime.now(dt.timezone.utc).isoformat(),
+        "version": "2026.12.28.51", "generatedAt": dt.datetime.now(dt.timezone.utc).isoformat(),
         "asOf": calendar[-1], "universeCount": len(items), "marketVaneBars": len(vane),
         "historyBarsMedian": sorted(len(x.get("history") or []) for x in items)[len(items)//2],
         "folds": [{"start": x[0], "end": x[-1], "days": len(x), "role": ("train" if i < max(1, len(fold_dates)//2) else "out_of_sample")} for i, x in enumerate(fold_dates)],
         "outOfSampleWindows": len(fold_dates) - max(1, len(fold_dates)//2),
+        "roundNumber": 2, "roundDesign": "MA20/MA20上行/MA60趋势；MA10/MA20双过滤；6/8/10/12%止损；5/7/10日持有；快速/均衡/慢速动量排序。",
         "rounds": len(configs), "execution": "信号在收盘后生成，下一交易日开盘成交；止损仅使用此前已知高点与当日开盘/最低价；可选588110连续两日跌破MA10后次日退出全部持仓；单边佣金万2.5、滑点0.1%，卖出印花税0.1%；最多4只、等权槽位、空仓保留现金。",
         "baseline": baseline, "bestTrainingCandidates": leaders[:10],
         "bestOutOfSampleAmongTop20": sorted(leaders, key=lambda x: x["outOfSample"]["meanReturnPct"] or -999, reverse=True)[:5],
@@ -423,6 +436,7 @@ def main():
         "cashBenchmark": {"returnPct": 0.0, "maxDrawdownPct": 0.0, "note": "样本外全程空仓，不承担股票下跌风险"},
         "riskContextLast100Days": risk_context,
         "regimeExitComparison": {"disabled": regime_group(False), "enabled": regime_group(True)},
+        "parameterComparison": parameter_comparison,
         "promotedStrategy": promoted,
         "status": "ROBUST_OOS_PASS" if promoted else "NO_ROBUST_POSITIVE_STRATEGY",
         "conclusion": "将760根日线切分为8段80日窗口，前4段用于训练、后4段用于独立样本外验证；只有样本外平均收益为正、至少75%窗口盈利且平均最大回撤不超过12%才允许晋级。若无策略达标，保持现行参数，不把最优亏损组合伪装成可用策略。"
