@@ -1,0 +1,351 @@
+#!/usr/bin/env python3
+"""Walk-forward Top4 portfolio optimizer for the 91-stock Panda Strategy universe.
+Uses next-session open execution, conservative costs, and no same-bar look-ahead.
+"""
+import datetime as dt
+import json
+import math
+import time
+import urllib.parse
+import urllib.request
+from pathlib import Path
+
+UA = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/131.0 Safari/537.36"
+HEAD = {"User-Agent": UA, "Accept": "application/json,text/plain,*/*", "Referer": "https://quote.eastmoney.com/"}
+BUY_FEE = 0.00125
+SELL_FEE = 0.00225  # commission 0.025% + slippage 0.1% + stamp duty 0.1%
+MAX_POSITIONS = 4
+WINDOW = 100
+
+
+def get_json(url):
+    req = urllib.request.Request(url, headers=HEAD)
+    with urllib.request.urlopen(req, timeout=15) as response:
+        return json.loads(response.read().decode("utf-8", "replace"))
+
+
+def fetch_vane():
+    params = {
+        "secid": "1.588110", "fields1": "f1,f2,f3,f4,f5,f6",
+        "fields2": "f51,f52,f53,f54,f55,f56,f57,f58,f59,f60,f61",
+        "klt": "101", "fqt": "1", "end": "20500101", "lmt": "760",
+        "ut": "7eea3edcaed734bea9cbfc24409ed989"
+    }
+    url = "https://push2his.eastmoney.com/api/qt/stock/kline/get?" + urllib.parse.urlencode(params)
+    data = (get_json(url).get("data") or {}).get("klines") or []
+    bars = []
+    for row in data:
+        a = row.split(",")
+        if len(a) < 7:
+            continue
+        close = float(a[2] or 0)
+        if close <= 0:
+            continue
+        bars.append({
+            "date": a[0], "open": float(a[1] or close), "close": close,
+            "high": float(a[3] or close), "low": float(a[4] or close)
+        })
+    if len(bars) < 180:
+        raise RuntimeError("588110历史日线不足180根，无法做可靠市场过滤")
+    return bars[-760:]
+
+
+def mean(values):
+    return sum(values) / len(values) if values else 0.0
+
+
+def make_features(items):
+    by_code = {}
+    for item in items:
+        bars = item.get("history") or []
+        closes = [float(x["close"]) for x in bars]
+        pref = {}
+        for i, bar in enumerate(bars):
+            def ma(period, end=i):
+                if end + 1 < period:
+                    return None
+                return mean(closes[end-period+1:end+1])
+            def ret(period):
+                if i < period or closes[i-period] <= 0:
+                    return None
+                return (closes[i] / closes[i-period] - 1) * 100
+            pref[bar["date"]] = {
+                "bar": bar, "i": i, "close": closes[i],
+                "ma5": ma(5), "ma8": ma(8), "ma10": ma(10), "ma12": ma(12),
+                "ma20": ma(20), "ma20_prev5": ma(20, i-5), "ma60": ma(60),
+                "r5": ret(5), "r10": ret(10), "r20": ret(20),
+                "prev": bars[i-1] if i else None,
+                "prev_close": closes[i-1] if i else None,
+                "prev_ma5": ma(5, i-1), "prev_ma8": ma(8, i-1),
+                "prev_ma10": ma(10, i-1), "prev_ma12": ma(12, i-1)
+            }
+        by_code[item["code"]] = pref
+    return by_code
+
+
+def make_market_features(bars):
+    closes = [float(x["close"]) for x in bars]
+    result = {}
+    for i, bar in enumerate(bars):
+        def ma(period, end=i):
+            if end + 1 < period:
+                return None
+            return mean(closes[end-period+1:end+1])
+        result[bar["date"]] = {
+            "close": closes[i], "ma10": ma(10), "ma20": ma(20),
+            "prev_close": closes[i-1] if i else None,
+            "prev_ma10": ma(10, i-1)
+        }
+    return result
+
+
+def eligible(feature, cfg):
+    if not feature or not feature["prev"]:
+        return False
+    period = cfg["entry"]
+    current_ma = feature.get("ma" + str(period))
+    previous_ma = feature.get("prev_ma" + str(period))
+    if current_ma is None or previous_ma is None:
+        return False
+    if not (feature["close"] > current_ma and feature["prev_close"] > previous_ma):
+        return False
+    ma20 = feature["ma20"]
+    if cfg["trend"] in ("ma20", "ma20up", "ma60") and (ma20 is None or feature["close"] <= ma20):
+        return False
+    if cfg["trend"] in ("ma20up", "ma60"):
+        if feature["ma20_prev5"] is None or ma20 <= feature["ma20_prev5"]:
+            return False
+    if cfg["trend"] == "ma60":
+        if feature["ma60"] is None or feature["close"] <= feature["ma60"]:
+            return False
+    if None in (feature["r5"], feature["r10"], feature["r20"]):
+        return False
+    return True
+
+
+def rank_score(feature, mode):
+    if mode == "fast":
+        return 0.50 * feature["r5"] + 0.30 * feature["r10"] + 0.20 * feature["r20"]
+    return 0.25 * feature["r5"] + 0.50 * feature["r10"] + 0.25 * feature["r20"]
+
+
+def market_ok(market, previous_market, mode):
+    if mode == "none":
+        return True
+    if not market or not previous_market or market["ma10"] is None or previous_market["ma10"] is None:
+        return False
+    above = market["close"] > market["ma10"] and previous_market["close"] > previous_market["ma10"]
+    if mode == "ma10":
+        return above
+    return above and market["ma20"] is not None and market["close"] > market["ma20"]
+
+
+def simulate_portfolio(dates, features, market, cfg):
+    cash = 1.0
+    positions = {}
+    pending_sells = set()
+    pending_buys = []
+    equity_peak = 1.0
+    max_dd = 0.0
+    equity_curve = []
+    completed_trades = []
+    for date_index, day in enumerate(dates):
+        today = {code: rows.get(day) for code, rows in features.items()}
+        # Execute close-generated sell instructions at the next session open.
+        for code in list(pending_sells):
+            pos = positions.get(code)
+            f = today.get(code)
+            if pos and f:
+                bar = f["bar"]
+                proceeds = pos["shares"] * float(bar["open"]) * (1 - SELL_FEE)
+                completed_trades.append(float(bar["open"]) / pos["entry"] * (1 - BUY_FEE) * (1 - SELL_FEE) - 1)
+                cash += proceeds
+                del positions[code]
+                pending_sells.discard(code)
+        # Stops use the peak close known before today's session; no same-day high/low look-ahead.
+        for code in list(positions):
+            pos = positions[code]
+            f = today.get(code)
+            if not f:
+                continue
+            bar = f["bar"]
+            stop = max(pos["entry"] * (1 - cfg["stop"]), pos["peak"] * (1 - cfg["stop"]))
+            open_price, low = float(bar["open"]), float(bar["low"])
+            fill = open_price if open_price <= stop else (stop if low <= stop else None)
+            if fill is not None:
+                cash += pos["shares"] * fill * (1 - SELL_FEE)
+                completed_trades.append(fill / pos["entry"] * (1 - BUY_FEE) * (1 - SELL_FEE) - 1)
+                del positions[code]
+                pending_sells.discard(code)
+        # Execute eligible buys at today's open, with no more than four equal-weight slots.
+        for code in pending_buys:
+            if code in positions or len(positions) >= MAX_POSITIONS:
+                continue
+            f = today.get(code)
+            if not f or cash <= 0:
+                continue
+            bar = f["bar"]
+            open_price = float(bar["open"])
+            equity_open = cash + sum(p["shares"] * p["last_close"] for p in positions.values())
+            budget = min(cash, equity_open / MAX_POSITIONS)
+            if open_price <= 0 or budget <= 0:
+                continue
+            shares = budget * (1 - BUY_FEE) / open_price
+            cash -= budget
+            positions[code] = {"shares": shares, "entry": open_price, "peak": open_price, "hold": 0, "last_close": open_price}
+        pending_buys = []
+        # Intraday stop checks, then update close/holding state.
+        for code in list(positions):
+            pos = positions[code]
+            f = today.get(code)
+            if not f:
+                continue
+            bar = f["bar"]
+            stop = max(pos["entry"] * (1 - cfg["stop"]), pos["peak"] * (1 - cfg["stop"]))
+            open_price, low = float(bar["open"]), float(bar["low"])
+            fill = open_price if open_price <= stop else (stop if low <= stop else None)
+            if fill is not None:
+                cash += pos["shares"] * fill * (1 - SELL_FEE)
+                completed_trades.append(fill / pos["entry"] * (1 - BUY_FEE) * (1 - SELL_FEE) - 1)
+                del positions[code]
+                continue
+            pos["hold"] += 1
+            pos["last_close"] = float(bar["close"])
+            pos["peak"] = max(pos["peak"], pos["last_close"])
+        equity = cash + sum(p["shares"] * p["last_close"] for p in positions.values())
+        equity_peak = max(equity_peak, equity)
+        max_dd = max(max_dd, (equity_peak - equity) / equity_peak if equity_peak else 0)
+        equity_curve.append(equity)
+        # Signals are computed at today's close and can only trade next session.
+        for code, pos in list(positions.items()):
+            f = today.get(code)
+            if not f or not f["prev"]:
+                continue
+            exit_period = cfg["exit"]
+            ma_now = f.get("ma" + str(exit_period))
+            ma_prev = None
+            prev = f["prev"]
+            idx = f["i"]
+            # Reconstruct prior exit MA from the preceding feature record.
+            prev_rows = features[code]
+            prev_feature = prev_rows.get(prev["date"])
+            if prev_feature:
+                ma_prev = prev_feature.get("ma" + str(exit_period))
+            below = ma_now is not None and ma_prev is not None and f["close"] < ma_now and f["prev_close"] < ma_prev
+            if below or pos["hold"] >= cfg["max_hold"]:
+                pending_sells.add(code)
+        m = market.get(day)
+        mi = dates.index(day) if False else date_index
+        prev_day = dates[mi-1] if mi > 0 else None
+        pm = market.get(prev_day) if prev_day else None
+        if len(positions) < MAX_POSITIONS and market_ok(m, pm, cfg["market"]):
+            candidates = []
+            for code, rows in features.items():
+                if code in positions:
+                    continue
+                f = rows.get(day)
+                if eligible(f, cfg):
+                    candidates.append((rank_score(f, cfg["score"]), code))
+            candidates.sort(reverse=True)
+            pending_buys = [code for _, code in candidates[:MAX_POSITIONS-len(positions)]]
+    # Liquidate open positions at the final close for comparable fold returns.
+    for pos in positions.values():
+        cash += pos["shares"] * pos["last_close"] * (1 - SELL_FEE)
+        completed_trades.append(pos["last_close"] / pos["entry"] * (1 - BUY_FEE) * (1 - SELL_FEE) - 1)
+    final_return = (cash - 1) * 100
+    wins = sum(1 for x in completed_trades if x > 0)
+    return {
+        "returnPct": final_return, "maxDrawdownPct": max_dd * 100,
+        "trades": len(completed_trades),
+        "winRatePct": wins / len(completed_trades) * 100 if completed_trades else None,
+        "equityEnd": cash
+    }
+
+
+def summarize(results):
+    if not results:
+        return {"folds": 0, "meanReturnPct": None, "medianReturnPct": None, "positiveFoldsPct": 0, "meanMaxDrawdownPct": None, "trades": 0, "winRatePct": None}
+    returns = [x["returnPct"] for x in results]
+    ordered = sorted(returns)
+    return {
+        "folds": len(results), "meanReturnPct": mean(returns),
+        "medianReturnPct": ordered[len(ordered)//2],
+        "positiveFoldsPct": sum(1 for x in returns if x > 0) / len(returns) * 100,
+        "meanMaxDrawdownPct": mean([x["maxDrawdownPct"] for x in results]),
+        "trades": sum(x["trades"] for x in results),
+        "winRatePct": mean([x["winRatePct"] for x in results if x["winRatePct"] is not None])
+    }
+
+
+def main():
+    source = json.loads(Path("stock-pool-data.json").read_text(encoding="utf-8"))
+    items = source.get("items") or []
+    if len(items) < 50:
+        raise RuntimeError("91只股票数据池不足50只，停止优化")
+    vane = fetch_vane()
+    market = make_market_features(vane)
+    features = make_features(items)
+    calendar = [x["date"] for x in vane]
+    folds = min(6, max(1, (len(calendar) - 120) // WINDOW))
+    start0 = len(calendar) - folds * WINDOW
+    fold_dates = [calendar[start0 + k*WINDOW:start0 + (k+1)*WINDOW] for k in range(folds)]
+    configs = []
+    for entry in (5, 10, 12):
+        for trend in ("none", "ma20up", "ma60"):
+            for exit_period in (5, 10, 20):
+                for stop in (0.06, 0.08, 0.10):
+                    for max_hold in (5, 7, 10):
+                        for market_mode in ("none", "ma10", "ma10ma20"):
+                            for score_mode in ("fast", "balanced"):
+                                configs.append({
+                                    "entry": entry, "trend": trend, "exit": exit_period,
+                                    "stop": stop, "max_hold": max_hold,
+                                    "market": market_mode, "score": score_mode
+                                })
+    evaluated = []
+    for n, cfg in enumerate(configs, 1):
+        fold_results = [simulate_portfolio(days, features, market, cfg) for days in fold_dates]
+        train = summarize(fold_results[:-1]) if len(fold_results) > 1 else summarize([])
+        oos = summarize(fold_results[-1:])
+        all_stats = summarize(fold_results)
+        # Training objective rewards returns but penalizes drawdown and inconsistency.
+        objective = (train["meanReturnPct"] or -999) - 0.35 * (train["meanMaxDrawdownPct"] or 0) + 0.03 * train["positiveFoldsPct"]
+        evaluated.append({"config": cfg, "train": train, "outOfSample": oos, "allFolds": all_stats, "objective": objective})
+        if n % 100 == 0:
+            print("Optimized", n, "of", len(configs), flush=True)
+    evaluated.sort(key=lambda x: x["objective"], reverse=True)
+    baseline_cfg = {"entry": 10, "trend": "ma20up", "exit": 10, "stop": 0.10, "max_hold": 7, "market": "none", "score": "balanced"}
+    baseline = next((x for x in evaluated if x["config"] == baseline_cfg), None)
+    leaders = evaluated[:20]
+    robust = [x for x in leaders if
+        (x["train"]["meanReturnPct"] or -999) > 0
+        and x["train"]["positiveFoldsPct"] >= 50
+        and (x["outOfSample"]["meanReturnPct"] or -999) > 0
+        and x["outOfSample"]["meanMaxDrawdownPct"] <= 12
+        and x["outOfSample"]["trades"] >= 10
+    ]
+    # No candidate is promoted unless it clears the unseen final fold.
+    promoted = robust[0] if robust else None
+    payload = {
+        "version": "2026.12.28.42", "generatedAt": dt.datetime.now(dt.timezone.utc).isoformat(),
+        "asOf": calendar[-1], "universeCount": len(items), "marketVaneBars": len(vane),
+        "historyBarsMedian": sorted(len(x.get("history") or []) for x in items)[len(items)//2],
+        "folds": [{"start": x[0], "end": x[-1], "days": len(x)} for x in fold_dates],
+        "rounds": len(configs), "execution": "信号在收盘后生成，下一交易日开盘成交；止损仅使用此前已知高点与当日开盘/最低价；单边佣金万2.5、滑点0.1%，卖出印花税0.1%；最多4只、等权槽位、空仓保留现金。",
+        "baseline": baseline, "bestTrainingCandidates": leaders[:10],
+        "bestOutOfSampleAmongTop20": sorted(leaders, key=lambda x: x["outOfSample"]["meanReturnPct"] or -999, reverse=True)[:5],
+        "promotedStrategy": promoted,
+        "status": "ROBUST_OOS_PASS" if promoted else "NO_ROBUST_POSITIVE_STRATEGY",
+        "conclusion": "只有训练期与最后一段未参与选参的样本外同时达标才允许晋级；若无策略达标，继续保持原策略不变且提示风险，不把最优亏损组合伪装成可用策略。"
+    }
+    Path("stock-pool-optimization.json").write_text(json.dumps(payload, ensure_ascii=False, separators=(",", ":")) + "\n", encoding="utf-8")
+    print(json.dumps({
+        "rounds": len(configs), "folds": len(fold_dates), "asOf": calendar[-1],
+        "baseline": baseline, "status": payload["status"],
+        "bestTraining": leaders[0] if leaders else None,
+        "bestOOSAmongTop20": payload["bestOutOfSampleAmongTop20"][:3]
+    }, ensure_ascii=False), flush=True)
+
+
+if __name__ == "__main__":
+    main()
