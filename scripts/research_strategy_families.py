@@ -142,22 +142,6 @@ def simulate(dates, features, market, cfg, sell_fee):
             if pos and f:
                 sell(code, pos, float(f["bar"]["open"]))
 
-        # Stop orders apply only to positions carried overnight (A-share T+1).
-        for code in list(positions):
-            pos, f = positions[code], today.get(code)
-            if not f or pos["entry_date"] == day:
-                continue
-            b = f["bar"]
-            if cfg["stop"] == "atr2.5":
-                stop = max(pos["entry"]-2.5*pos["atr_entry"], pos["peak"]-2.5*pos["atr_entry"])
-            else:
-                pct = float(cfg["stop"])
-                stop = max(pos["entry"]*(1-pct), pos["peak"]*(1-pct))
-            op, low = float(b["open"]), float(b["low"])
-            fill = op if op <= stop else (stop if low <= stop else None)
-            if fill is not None:
-                sell(code, pos, fill)
-
         # Buys from yesterday's close are filled at today's open.
         for code in pending_buys:
             if code in positions or len(positions) >= MAX_POSITIONS:
