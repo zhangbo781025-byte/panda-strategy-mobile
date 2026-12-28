@@ -77,11 +77,14 @@ def make_market_features(bars):
     return result
 
 
-def signal_score(f, family, m):
+def signal_score(f, family, m, outlier_upper, outlier_lower):
     required = ("ma20", "ma60", "ma60_prev10", "ma20_prev5", "ma5", "r5", "r20", "r60", "atr14", "rsi2")
     if not f or any(f.get(k) is None for k in required):
         return None
     c = f["close"]
+    # Point-in-time exclusion: only trailing 60-session return known at signal close.
+    if f["r60"] >= outlier_upper or f["r60"] <= outlier_lower:
+        return None
     if family == "trend":
         if not (c > f["ma20"] > f["ma60"] and f["ma20"] > f["ma20_prev5"] and f["r20"] > 0 and f["r60"] > 0):
             return None
@@ -218,7 +221,7 @@ def simulate(dates, features, market, cfg, sell_fee):
                 if code in positions:
                     continue
                 f = rows.get(day)
-                score = signal_score(f, cfg["family"], m)
+                score = signal_score(f, cfg["family"], m, cfg["outlierUpper60Pct"], cfg["outlierLower60Pct"])
                 if score is not None:
                     candidates.append((score, code))
             candidates.sort(reverse=True)
@@ -270,10 +273,11 @@ def optimize(label, items, market_bars, is_etf):
                 for market_mode in ("none", "ma20", "ma20ma60"):
                     for regime_exit in (False, True):
                         configs.append({
-                            "family": family, "max_hold": hold, "stop": stop,
+                            "family": family, "max_hold": hold, "stop": stop, "outlierUpper60Pct": outlier_upper, "outlierLower60Pct": outlier_lower,
                             "market": market_mode, "regime_exit": regime_exit
                         })
     sell_fee = SELL_FEE_ETF if is_etf else SELL_FEE_STOCK
+    outlier_upper, outlier_lower = (50, -30) if is_etf else (80, -40)
     evaluated = []
     train_n = max(1, n_windows//2)
     val_n = max(1, (n_windows-train_n)//2)
@@ -333,7 +337,7 @@ def optimize(label, items, market_bars, is_etf):
         "windows": [{"start": f[0], "end": f[-1], "days": len(f),
                      "role": "train" if i < train_n else ("validation" if i < train_n+val_n else "final_holdout")}
                     for i,f in enumerate(folds)],
-        "configsTested": len(configs), "marketBenchmark588110": market_benchmark, "familySummary": family_summary,
+        "configsTested": len(configs), "outlierFilter60Session": {"stocksUpperPct":80,"stocksLowerPct":-40,"etfsUpperPct":50,"etfsLowerPct":-30,"appliedTo":"new entry candidates only"}, "marketBenchmark588110": market_benchmark, "familySummary": family_summary,
         "selectedByTrainValidation": best, "top5ByTrainValidation": evaluated[:5],
         "promoted": best if robust else None,
         "status": "ROBUST_HOLDOUT_PASS" if robust else "NO_ROBUST_HOLDOUT_PASS",
