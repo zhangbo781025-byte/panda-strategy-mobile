@@ -35,8 +35,15 @@ jobs:
         run: |
           python3 -c 'import json; d=json.load(open("stock-pool-data.json",encoding="utf-8")); print("Pool:",d.get("poolCount"),"Valid:",d.get("valid"),"Unavailable:",len(d.get("unavailable",[])),"AsOf:",d.get("asOf")); print("Sources:",d.get("sourceSummary")); print("Backtest:",d.get("backtestSummary")); [print("MISSING",x.get("code"),x.get("name"),x.get("error")) for x in d.get("unavailable",[])]'
       - name: Walk-forward optimize Top4 strategy
-        if: steps.refresh.outcome == 'success'
+        if: always() && hashFiles('stock-pool-data.json') != ''
         run: |
+          python3 - <<'PY'
+          import json,sys
+          d=json.load(open("stock-pool-data.json",encoding="utf-8"))
+          print("Stock records:",len(d.get("items",[])),"market 588110 bars:",len(d.get("marketVane",[])),"cached:",d.get("cached",0))
+          if len(d.get("items",[])) < 80 or len(d.get("marketVane",[])) < 180:
+              sys.exit("Insufficient verified history for walk-forward optimization.")
+          PY
           python3 -m py_compile scripts/optimize_stock_pool.py
           python3 scripts/optimize_stock_pool.py
       - name: Commit stock pool data and backtest
