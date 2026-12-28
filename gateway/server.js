@@ -5,9 +5,9 @@ const HOSTS=["https://push2.eastmoney.com","https://push2delay.eastmoney.com"];
 const ALLOW=new Set(["/api/health","/api/quote","/api/quotes","/api/kline","/api/klines","/api/stock-list","/api/recommendations"]);
 const headers={"User-Agent":"Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) AppleWebKit/605.1.15 Version/18.0 Mobile/15E148 Safari/604.1","Referer":"https://quote.eastmoney.com/","Accept":"application/json, text/plain, */*"};
 async function upstream(urls){let last;for(const u of urls){try{const r=await fetch(u,{headers,signal:AbortSignal.timeout(9000)});if(!r.ok)throw new Error("upstream HTTP "+r.status);const j=await r.json();if(j?.data)return j;throw new Error("upstream empty data")}catch(e){last=e}}throw last||new Error("Eastmoney unavailable")}
-function secid(code){code=String(code||"").replace(/\D/g,"");if(!/^\d{6}$/.test(code))throw new Error("invalid code");return (/^(5|6|9)/.test(code)?"1.":"0.")+code}
+function secid(code){const raw=String(code||"").toUpperCase();if(raw==="SH000001")return "1.000001";if(raw==="SH000688")return "1.000688";code=raw.replace(/\D/g,"");if(!/^\d{6}$/.test(code))throw new Error("invalid code");return (/^(5|6|9)/.test(code)?"1.":"0.")+code}
 
-const STATIC_NAMES={"588110":"科创成长ETF","399006":"创业板指"};
+const STATIC_NAMES={"588110":"科创成长ETF","399006":"创业板指","SH000001":"上证指数","SH000688":"科创50指数"};
 function invalidName(value){const n=String(value??"").trim();return !n||n.length>24||/[�]|锟斤拷|Ã|Â|æ|å|ä|ç|è/.test(n)||!/[㐀-鿿]/.test(n)}
 function marketPrefix(code){return /^(5|6|9)/.test(String(code))?"sh":"sz"}
 function parseEastmoneyKlines(j){return (j?.data?.klines||[]).map(x=>{const a=String(x).split(",");return {date:a[0],open:+a[1],close:+a[2],high:+a[3],low:+a[4],volume:+a[5],amount:+a[6],turnover:+a[10]||null}}).filter(x=>x.date&&x.close>0&&x.high>0&&x.low>0)}
@@ -32,7 +32,7 @@ async function getKlines(code,{limit=120,end="20500101",fqt="0"}={}){
  throw new Error(errors.join("；"));
 }
 
-async function tencentQuote(code){const c=String(code),prefix=/^(5|6|9)/.test(c)?"sh":"sz";const r=await fetch("https://qt.gtimg.cn/q="+prefix+c,{headers:{"User-Agent":headers["User-Agent"]},signal:AbortSignal.timeout(7000)});if(!r.ok)throw new Error("Tencent HTTP "+r.status);const raw=await r.text(),m=raw.match(/="([^"]+)"/);if(!m)throw new Error("Tencent empty quote");const a=m[1].split("~"),price=Number(a[3]),preClose=Number(a[4]);if(!(price>0&&preClose>0))throw new Error("Tencent invalid price");return {code:c,name:a[1]||"",price,preClose,open:Number(a[5])||null,change:price-preClose,changePct:(price-preClose)/preClose*100,updateTime:a[30]||null,source:"腾讯财经备用行情"}}
+async function tencentQuote(code){const rawCode=String(code),c=rawCode.replace(/\D/g,""),prefix=(rawCode==="SH000001"||rawCode==="SH000688"||/^(5|6|9)/.test(c))?"sh":"sz";const r=await fetch("https://qt.gtimg.cn/q="+prefix+c,{headers:{"User-Agent":headers["User-Agent"]},signal:AbortSignal.timeout(7000)});if(!r.ok)throw new Error("Tencent HTTP "+r.status);const raw=await r.text(),m=raw.match(/="([^"]+)"/);if(!m)throw new Error("Tencent empty quote");const a=m[1].split("~"),price=Number(a[3]),preClose=Number(a[4]);if(!(price>0&&preClose>0))throw new Error("Tencent invalid price");return {code:rawCode,name:a[1]||"",price,preClose,open:Number(a[5])||null,change:price-preClose,changePct:(price-preClose)/preClose*100,updateTime:a[30]||null,source:"腾讯财经备用行情"}}
 
 const ETF_POOL=[{code:"510300",name:"沪深300ETF",type:"核心宽基"},{code:"510500",name:"中证500ETF",type:"中盘宽基"},{code:"512100",name:"中证1000ETF",type:"小盘宽基"},{code:"159915",name:"创业板ETF",type:"成长宽基"},{code:"588060",name:"科创50ETF",type:"科技宽基"},{code:"510050",name:"上证50ETF",type:"大盘蓝筹"},{code:"563360",name:"中证A500ETF",type:"核心宽基"},{code:"512480",name:"半导体ETF",type:"行业卫星"},{code:"518880",name:"黄金ETF",type:"商品分散"},{code:"511020",name:"国债ETF",type:"债券防御"}];
 let etfCache=null;
