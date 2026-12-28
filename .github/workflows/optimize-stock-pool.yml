@@ -30,7 +30,7 @@ jobs:
           if len(d.get("items",[])) < 80 or len(d.get("marketVane",[])) < 180:
               sys.exit("Insufficient history; do not publish an optimization report.")
           PY
-      - name: Run 1,296 walk-forward Top4 combinations
+      - name: Run 2,592 round-two walk-forward Top4 combinations
         run: |
           python3 -m py_compile scripts/optimize_stock_pool.py
           python3 scripts/optimize_stock_pool.py
