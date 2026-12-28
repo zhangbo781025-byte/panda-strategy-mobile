@@ -215,7 +215,9 @@ def simulate(dates, features, market, cfg, sell_fee):
         m = market.get(day)
         if cfg["regime_exit"] and m and m.get("below20x2"):
             pending_sells.update(positions.keys())
-        if len(positions) < MAX_POSITIONS and market_allowed(m, cfg["market"]):
+        planned_sells = sum(1 for code in pending_sells if code in positions)
+        available_slots = min(MAX_POSITIONS, MAX_POSITIONS-len(positions)+planned_sells)
+        if available_slots > 0 and market_allowed(m, cfg["market"]):
             candidates = []
             for code, rows in features.items():
                 if code in positions:
@@ -225,7 +227,7 @@ def simulate(dates, features, market, cfg, sell_fee):
                 if score is not None:
                     candidates.append((score, code))
             candidates.sort(reverse=True)
-            pending_buys = [code for _, code in candidates[:MAX_POSITIONS-len(positions)]]
+            pending_buys = [code for _, code in candidates[:available_slots]]
 
     # Liquidate at the last available close for comparable fold accounting.
     for code, pos in list(positions.items()):
