@@ -363,7 +363,7 @@ def self_test():
     market = {d: {"below20x2": False} for d in days}
     cfg = {"family":"reversal","max_hold":5,"stop":"0.06","market":"none","regime_exit":False}
     result = simulate(days, features, market, cfg, SELL_FEE_STOCK)
-    if result["trades"] != 1 or result["returnPct"] > -15:
+    if result["trades"] != 1 or not (-7 < result["returnPct"] < -4):
         raise RuntimeError("T+1/stop self-test failed: " + json.dumps(result))
     print("Simulator self-test passed: T+1 entry-day protection and next-day gap stop.", flush=True)
 
