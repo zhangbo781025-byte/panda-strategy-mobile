@@ -126,24 +126,29 @@ th,td{white-space:normal;overflow-wrap:anywhere;word-break:break-word;vertical-a
 .recommendation-hint{font-size:12px;color:#667085;margin:4px 0 8px}.etf-pick-table{min-width:850px;table-layout:auto}.etf-pick-table th,.etf-pick-table td{white-space:nowrap}
 @media(max-width:520px){.index-grid{gap:6px}.index-tile{padding:10px 7px}.index-tile .muted{font-size:10px}.recommendation-card{flex-basis:260px;width:260px;min-width:260px}}
 
-/* UI refinement 2026.12.28.20: persistent tabs, compact editor, index sentiment fills */
-.tabs{position:-webkit-sticky;position:sticky;top:0;z-index:1000;background:var(--bg);isolation:isolate;padding-top:7px;padding-bottom:10px;box-shadow:0 3px 9px rgba(16,24,40,.07)}
+/* UI refinement 2026.12.28.21: fixed six-tab navigation + compact one-line holding editor */
+.tabs{position:-webkit-sticky;position:sticky;top:0;z-index:1000;background:var(--bg);isolation:isolate;padding:7px 0 10px;box-shadow:0 3px 9px rgba(16,24,40,.09);width:100%;max-width:100%;overscroll-behavior-x:contain}
+.tabs button{flex:0 0 auto}
 #holdDialog::backdrop{background:transparent!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
-#holdDialog .batch-row{grid-template-columns:86px 82px 120px 90px 78px 96px minmax(100px,1fr) 54px;min-width:760px;width:100%;gap:6px;padding:7px}
-#holdDialog .batch-field input,#holdDialog .batch-field select{padding:7px 5px;min-height:36px;font-size:13px}
-#holdDialog .batch-delete{height:36px;padding:0 6px;font-size:12px}
-#holdDialog .batch-status{max-width:none;font-size:11px}
+#holdDialog .batch-rows{overflow-x:auto;overflow-y:visible;max-width:100%;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch;touch-action:pan-x pan-y}
+#holdDialog .batch-row{grid-template-columns:82px 76px 112px 82px 70px 88px minmax(90px,1fr) 52px;min-width:680px;width:100%;gap:6px;padding:7px;align-items:end}
+#holdDialog .batch-field{min-width:0}
+#holdDialog .batch-field label{font-size:11px;line-height:1.25;white-space:nowrap}
+#holdDialog .batch-field input,#holdDialog .batch-field select{width:100%;min-width:0;padding:6px 5px;min-height:36px;font-size:12px;margin:0}
+#holdDialog .batch-amount output{padding:8px 3px;min-height:36px;font-size:12px}
+#holdDialog .batch-delete{height:36px;min-width:0;padding:0 5px;font-size:11px}
+#holdDialog .batch-status{max-width:none;min-width:0;font-size:10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;align-self:center}
 #realtimeQuotesCard{display:none!important}
 .index-tile{background:#fff;transition:background-color .18s ease,border-color .18s ease}
 .index-tile.index-up{background:#fff0ef!important;border-color:#f1c7c4!important}
 .index-tile.index-down{background:#edf8f0!important;border-color:#c8e6d0!important}
 .index-tile.index-flat{background:#fff!important;border-color:#e5eaf0!important}
 @media(max-width:700px){
- #holdDialog .batch-rows{overflow-x:hidden;overflow-y:visible}
- #holdDialog .batch-row{grid-template-columns:repeat(2,minmax(0,1fr));min-width:0;width:100%;gap:7px;padding:9px}
- #holdDialog .batch-status{grid-column:1/-1}
- #holdDialog .batch-delete{justify-self:end;min-width:58px}
- #holdDialog .batch-field input,#holdDialog .batch-field select{width:100%;font-size:14px;min-height:40px;padding:8px}
+ #holdDialog .batch-rows{overflow-x:auto;overflow-y:visible}
+ #holdDialog .batch-row{grid-template-columns:82px 76px 112px 82px 70px 88px minmax(90px,110px) 52px;min-width:680px;width:max-content;gap:5px;padding:7px}
+ #holdDialog .batch-field label{font-size:10px}
+ #holdDialog .batch-field input,#holdDialog .batch-field select{font-size:12px;min-height:36px;padding:6px 4px}
+ #holdDialog .batch-status{max-width:110px}
 }
 </style></head><body><header class="top"><div class="sub">🐼 PANDA STRATEGY · 手册规则重建版</div><h1>熊猫策略桌面工具</h1><div class="row" style="margin-top:8px"><div class="sub">策略基线 configVersion r864 · 行情按交易时段自动刷新</div><button class="secondary" style="flex:0 0 auto;background:#fff;color:#a9151b;border:0;font-weight:700" onclick="manualRefresh()">↻ 更新/刷新</button></div></header><main class="wrap">
 <nav class="tabs"><button class="on" data-tab="home">看板</button><button data-tab="hold">持股</button><button data-tab="pick">推荐</button><button data-tab="sim">模拟盘</button><button data-tab="rules">策略</button><button data-tab="research">研究中心</button></nav>
@@ -687,7 +692,7 @@ function renderResearch(){const q=window.EM_QUOTES||{},rows=holdings.map(x=>({..
 function runResearchScreener(){if(!DATA?.stocks?.length){rxScreener.textContent="未导入真实股票池与历史K线，无法筛选。";return}const pool=rxPool.value,trend=rxTrend.value;const rows=DATA.stocks.filter(s=>s.type!=="etf"&&(pool==="all"||s.pool===pool)&&Array.isArray(s.closes)&&s.closes.length>=60).map(s=>{const c=s.closes.map(Number),last=Number(s.price||c.at(-1)),m10=c.slice(-10).reduce((a,b)=>a+b,0)/10,m20=c.slice(-20).reduce((a,b)=>a+b,0)/20,m60=c.slice(-60).reduce((a,b)=>a+b,0)/60;return {...s,last,m10,m20,m60,r20:(last/c.at(-21)-1)*100,r60:(last/c.at(-61)-1)*100,deviation:Math.abs((last-m10)/m10*100)}}).filter(s=>(trend!=="up"||s.last>s.m20)&&(trend!=="strong"||s.m10>s.m20&&s.m20>s.m60)).sort((a,b)=>(b.r20+b.r60*.5-a.r20-a.r60*.5));rxScreener.innerHTML=rows.length?"<div style='overflow-x:auto'><table><tr><th>代码</th><th>名称</th><th>20日</th><th>60日</th><th>MA10偏离</th><th>趋势</th></tr>"+rows.map(s=>"<tr><td>"+esc(s.code)+"</td><td>"+esc(resolveSecurityName(s.code,s.name))+"</td><td class='"+(s.r20>0?"up":s.r20<0?"down":"flat")+"'>"+s.r20.toFixed(2)+"%</td><td class='"+(s.r60>0?"up":s.r60<0?"down":"flat")+"'>"+s.r60.toFixed(2)+"%</td><td>"+s.deviation.toFixed(2)+"%</td><td>"+(s.m10>s.m20&&s.m20>s.m60?"多头排列":s.last>s.m20?"站上MA20":"弱势")+"</td></tr>").join("")+"</table></div>":"没有符合筛选条件且历史数据完整的标的。";}
 function importBacktestSeries(){const file=rxBacktestFile.files[0];if(!file){rxBacktest.textContent="请先选择CSV文件。";return}const reader=new FileReader();reader.onload=()=>{try{const lines=String(reader.result).trim().split(/\r?\n/),head=lines.shift().split(",").map(x=>x.trim().toLowerCase()),di=head.indexOf("date"),ni=head.indexOf("nav"),bi=head.indexOf("benchmark");if(di<0||ni<0)throw Error("CSV必须包含date,nav列");const data=lines.map(l=>l.split(",")).map(x=>({date:x[di],nav:Number(x[ni]),benchmark:bi>=0?Number(x[bi]):null})).filter(x=>x.date&&x.nav>0).sort((a,b)=>a.date.localeCompare(b.date));if(data.length<30)throw Error("至少需要30个交易日净值");const rets=data.slice(1).map((x,i)=>x.nav/data[i].nav-1),mean=rets.reduce((a,b)=>a+b,0)/rets.length,sd=Math.sqrt(rets.reduce((a,b)=>a+(b-mean)**2,0)/Math.max(1,rets.length-1)),years=rets.length/250,annual=(data.at(-1).nav/data[0].nav)**(1/years)-1;let peak=data[0].nav,mdd=0;data.forEach(x=>{peak=Math.max(peak,x.nav);mdd=Math.min(mdd,x.nav/peak-1)});const sharpe=sd?mean/sd*Math.sqrt(250):0,calmar=mdd?annual/Math.abs(mdd):0,win=rets.filter(x=>x>0).length/rets.length;rxBacktest.innerHTML="<p>样本："+data[0].date+" 至 "+data.at(-1).date+"，"+rets.length+"个收益区间</p><div class=grid><div>累计收益 <b>"+((data.at(-1).nav/data[0].nav-1)*100).toFixed(2)+"%</b></div><div>年化收益 <b>"+(annual*100).toFixed(2)+"%</b></div><div>最大回撤 <b>"+(mdd*100).toFixed(2)+"%</b></div><div>年化波动 <b>"+(sd*Math.sqrt(250)*100).toFixed(2)+"%</b></div><div>Sharpe(无风险利率0) <b>"+sharpe.toFixed(3)+"</b></div><div>Calmar <b>"+calmar.toFixed(3)+"</b></div><div>日胜率 <b>"+(win*100).toFixed(1)+"%</b></div></div><p class=muted>说明：净值数据必须是扣除费用后的真实策略净值；当前计算未计无风险利率、基准超额、资金流入调整和交易级滑点复核。</p>";}catch(e){rxBacktest.textContent="分析失败："+e.message}};reader.readAsText(file)}
 function runResearchAudit(){const q=window.EM_QUOTES||{},items=[["手册风控参数基线",BASE.configVersion==="r864"&&BASE.maxPositions===4&&BASE.riskBudgetPct===.6],["本地行情数据",!!q&&Object.keys(q).length>0],["行情时间戳",Object.values(q).some(x=>x.updateTime)],["历史K线与股票池",!!DATA&&DATA.stocks?.length>0],["回测净值",!!load("panda_backtest_last",null)],["持仓数据完整",holdings.every(x=>x.code&&x.qty>0&&x.cost>0)]];rxDataAudit.innerHTML=items.map(x=>"<p>"+(x[1]?"✓ ":"⚠ ")+x[0]+"</p>").join("")+"<p class=warn>审计不通过项不得用作实盘判断；行情可达不等于数据完整或历史回测有效。</p>";}
-const APP_BUILD="2026.12.28.20";
+const APP_BUILD="2026.12.28.21";
 let pandaHadController=!!(navigator.serviceWorker&&navigator.serviceWorker.controller);
 async function registerPandaServiceWorker(){
  if(!("serviceWorker" in navigator))return null;
