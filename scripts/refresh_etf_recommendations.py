@@ -341,7 +341,7 @@ def tencent_bars(code):
 def fetch_bars(item):
     code = item["code"]
     errors = []
-    for provider in (eastmoney_bars, sina_bars, tencent_bars):
+    for provider in (eastmoney_bars, tencent_bars, sina_bars):
         for attempt in range(2 if provider is eastmoney_bars else 1):
             try:
                 bars = provider(code)
