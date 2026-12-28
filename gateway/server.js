@@ -51,7 +51,7 @@ function backtestEtf(bars){
   const prev2Ma10=bars.slice(i-11,i-1).reduce((sum,x)=>sum+x.close,0)/10;
   const ma20=bars.slice(i-19,i+1).reduce((sum,x)=>sum+x.close,0)/20;
   const buy=prev>prevMa10&&close>ma10&&close>ma20;
-  const sell=prev<prevMa10&&bars[i-2].close<prev2Ma10;
+  const sell=prev<prevMa10&&close<ma10;
   if(inPosition){
    positionDays++;
    equity*=close/prev;
