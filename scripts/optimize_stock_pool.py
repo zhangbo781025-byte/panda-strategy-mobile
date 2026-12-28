@@ -376,14 +376,25 @@ def main():
     ]
     # No candidate is promoted unless it clears the unseen final fold.
     promoted = robust[0] if robust else None
+    def regime_group(flag):
+        group=[x for x in evaluated if x["config"]["regime_exit"] is flag]
+        return {
+            "configs":len(group),
+            "meanOosReturnPct":mean([x["outOfSample"]["meanReturnPct"] for x in group]),
+            "positiveOosConfigsPct":sum(1 for x in group if (x["outOfSample"]["meanReturnPct"] or 0)>0)/len(group)*100 if group else 0,
+            "meanOosDrawdownPct":mean([x["outOfSample"]["meanMaxDrawdownPct"] for x in group])
+        }
+    best_oos_all=sorted(evaluated,key=lambda x:x["outOfSample"]["meanReturnPct"] if x["outOfSample"]["meanReturnPct"] is not None else -999,reverse=True)
     payload = {
-        "version": "2026.12.28.46", "generatedAt": dt.datetime.now(dt.timezone.utc).isoformat(),
+        "version": "2026.12.28.48", "generatedAt": dt.datetime.now(dt.timezone.utc).isoformat(),
         "asOf": calendar[-1], "universeCount": len(items), "marketVaneBars": len(vane),
         "historyBarsMedian": sorted(len(x.get("history") or []) for x in items)[len(items)//2],
         "folds": [{"start": x[0], "end": x[-1], "days": len(x)} for x in fold_dates],
         "rounds": len(configs), "execution": "信号在收盘后生成，下一交易日开盘成交；止损仅使用此前已知高点与当日开盘/最低价；可选588110连续两日跌破MA10后次日退出全部持仓；单边佣金万2.5、滑点0.1%，卖出印花税0.1%；最多4只、等权槽位、空仓保留现金。",
         "baseline": baseline, "bestTrainingCandidates": leaders[:10],
         "bestOutOfSampleAmongTop20": sorted(leaders, key=lambda x: x["outOfSample"]["meanReturnPct"] or -999, reverse=True)[:5],
+        "bestOutOfSampleAll": best_oos_all[:10],
+        "regimeExitComparison": {"disabled": regime_group(False), "enabled": regime_group(True)},
         "promotedStrategy": promoted,
         "status": "ROBUST_OOS_PASS" if promoted else "NO_ROBUST_POSITIVE_STRATEGY",
         "conclusion": "只有训练期与最后一段未参与选参的样本外同时达标才允许晋级；若无策略达标，继续保持原策略不变且提示风险，不把最优亏损组合伪装成可用策略。"
