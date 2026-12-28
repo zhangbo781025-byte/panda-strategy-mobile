@@ -18,6 +18,20 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+      - name: Probe direct K-line providers from GitHub runner
+        run: |
+          UA="Mozilla/5.0"
+          for URL in \
+            "https://money.finance.sina.com.cn/quotes_service/api/json_v2.php/CN_MarketData.getKLineData?symbol=sz159865&scale=240&ma=no&datalen=120" \
+            "https://quotes.sina.cn/cn/api/json_v2.php/CN_MarketDataService.getKLineData?symbol=sz159865&scale=240&ma=no&datalen=120" \
+            "https://push2his.eastmoney.com/api/qt/stock/kline/get?secid=0.159865&fields1=f1,f2,f3,f4,f5,f6&fields2=f51,f52,f53,f54,f55,f56,f57,f58,f59,f60,f61&klt=101&fqt=1&end=20500101&lmt=120" \
+            "https://web.ifzq.gtimg.cn/appstock/app/fqkline/get?param=sz159865%2Cday%2C%2C%2C120%2Cqfq":
+          do
+            OUT="$(curl --silent --show-error --location --max-time 20 -A "$UA" -H "Referer: https://finance.sina.com.cn/" -w '\nHTTP_STATUS:%{http_code}' "$URL" 2>&1 || true)"
+            echo "PROVIDER_RESULT: $URL"
+            echo "$OUT" | head -c 700
+            echo
+          done
       - name: Fetch latest ETF ranking at China 14:50
         env:
           TZ: Asia/Shanghai
