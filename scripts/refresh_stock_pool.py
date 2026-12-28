@@ -140,6 +140,11 @@ def backtest(bars):
 
 def main():
     results=[];fails=[]
+    try:
+        previous_payload=json.loads(Path("stock-pool-data.json").read_text(encoding="utf-8"))
+        previous_by_code={x["code"]:x for x in previous_payload.get("items",[])}
+    except Exception:
+        previous_by_code={}
     with concurrent.futures.ThreadPoolExecutor(max_workers=16) as ex:
         fs={ex.submit(fetch,x):x for x in POOL}
         for f in concurrent.futures.as_completed(fs):
@@ -158,6 +163,16 @@ def main():
         print("[OK] 588110 market regime history",len(market_vane),flush=True)
     except Exception as e:
         print("[WARN] 588110 market history unavailable:",str(e),file=sys.stderr,flush=True)
+    cached_count=0
+    for failed in fails:
+        old=previous_by_code.get(failed["code"])
+        if old:
+            cached=dict(old)
+            cached["dataStatus"]="缓存历史（本次行情源失败）"
+            cached["refreshError"]=failed.get("error")
+            results.append(cached)
+            cached_count+=1
+    fresh_count=len(results)-cached_count
     results.sort(key=lambda x:x["score"],reverse=True)
     dates=[x["asOf"] for x in results]
     src={}
@@ -166,7 +181,7 @@ def main():
     summary={}
     if bt:
         summary={"tested":len(bt),"avgTotalReturn":avg([x["backtest"]["totalReturn"] for x in bt]),"medianTotalReturn":sorted(x["backtest"]["totalReturn"] for x in bt)[len(bt)//2],"avgAnnualizedReturn":avg([x["backtest"]["annualizedReturn"] for x in bt]),"avgMaxDrawdown":avg([x["backtest"]["maxDrawdown"] for x in bt]),"avgBuyHoldReturn":avg([x["backtest"]["buyHoldReturn"] for x in bt]),"avgExcessReturn":avg([x["backtest"]["excessReturn"] for x in bt]),"avgWinRate":avg([x["backtest"]["winRate"] for x in bt if x["backtest"]["winRate"] is not None]),"totalTrades":sum(x["backtest"]["trades"] for x in bt)}
-    payload={"ok":len(results)==len(POOL),"version":"2026.12.28.45","asOf":min(dates) if dates else None,"generatedAt":dt.datetime.now(dt.timezone.utc).isoformat(),"poolCount":len(POOL),"valid":len(results),"unavailable":fails,"sourceSummary":src,"backtestSummary":summary,"method":"用户指定91只个股候选池；每只最多760根前复权日线；按熊猫策略MA10双日确认+MA20过滤、5日最短持有、10%止损/移动止损做单股历史模拟；未复权/不足70根不纳入正式回测；回测为逐只独立模拟，不代表组合收益。","marketVane":market_vane,"items":results}
+    payload={"ok":len(results)==len(POOL) and len(fails)==0,"version":"2026.12.28.47","asOf":min(dates) if dates else None,"generatedAt":dt.datetime.now(dt.timezone.utc).isoformat(),"poolCount":len(POOL),"valid":len(results),"fresh":fresh_count,"cached":cached_count,"unavailable":fails,"sourceSummary":src,"backtestSummary":summary,"method":"用户指定91只个股候选池；每只最多760根前复权日线；按熊猫策略MA10双日确认+MA20过滤、5日最短持有、10%止损/移动止损做单股历史模拟；未复权/不足70根不纳入正式回测；回测为逐只独立模拟，不代表组合收益。","marketVane":market_vane,"items":results}
     Path("stock-pool-data.json").write_text(json.dumps(payload,ensure_ascii=False,separators=(",",":"))+"\n",encoding="utf-8")
     print(json.dumps({"pool":len(POOL),"valid":len(results),"unavailable":len(fails),"asOf":payload["asOf"],"sources":src,"backtest":summary},ensure_ascii=False),flush=True)
     return 0 if len(results)==len(POOL) else 1
