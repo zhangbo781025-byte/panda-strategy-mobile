@@ -32,18 +32,7 @@ jobs:
       - name: Report data coverage
         if: always()
         run: |
-          if [ -f stock-pool-data.json ]; then
-            python3 - <<'PY'
-            import json
-            d=json.load(open("stock-pool-data.json",encoding="utf-8"))
-            print("Pool:",d.get("poolCount"),"Valid:",d.get("valid"),"Unavailable:",len(d.get("unavailable",[])),"AsOf:",d.get("asOf"))
-            print("Sources:",d.get("sourceSummary"))
-            print("Backtest:",d.get("backtestSummary"))
-            for x in d.get("unavailable",[]): print("MISSING",x.get("code"),x.get("name"),x.get("error"))
-            PY
-          else
-            echo "No stock-pool-data.json was generated."
-          fi
+          python3 -c 'import json; d=json.load(open("stock-pool-data.json",encoding="utf-8")); print("Pool:",d.get("poolCount"),"Valid:",d.get("valid"),"Unavailable:",len(d.get("unavailable",[])),"AsOf:",d.get("asOf")); print("Sources:",d.get("sourceSummary")); print("Backtest:",d.get("backtestSummary")); [print("MISSING",x.get("code"),x.get("name"),x.get("error")) for x in d.get("unavailable",[])]'
       - name: Commit stock pool data and backtest
         if: always() && hashFiles('stock-pool-data.json') != ''
         run: |
