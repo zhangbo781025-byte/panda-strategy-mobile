@@ -355,7 +355,7 @@ def optimize(label, items, market_bars, is_etf):
         "windows": [{"start": f[0], "end": f[-1], "days": len(f),
                      "role": "train" if i < train_n else ("validation" if i < train_n+val_n else "final_holdout")}
                     for i,f in enumerate(folds)],
-        "configsTested": len(configs), "outlierFilter60Session": {"stocksUpperPct":80,"stocksLowerPct":-40,"etfsUpperPct":50,"etfsLowerPct":-30,"appliedTo":"new entry candidates only"}, "marketBenchmark588110": market_benchmark, "familySummary": family_summary,
+        "configsTested": len(configs), "outlierFilter60Session": {"testedStockPairs":[[50,-25],[80,-40],[120,-50]],"testedEtfPairs":[[30,-20],[50,-30],[80,-40]],"appliedTo":"new entry candidates only"}, "marketBenchmark588110": market_benchmark, "familySummary": family_summary,
         "outlierThresholdSensitivity": {"testedPairs": threshold_pairs, "selectionUsesTrainValidationOnly": True},
         "selectedByTrainValidation": best, "top5ByTrainValidation": evaluated[:5],
         "promoted": best if robust else None,
@@ -382,7 +382,7 @@ def self_test():
             "ma20_prev5": 89, "ma60_prev10": 79, "r5": r5, "r20": 5, "r60": 10,
             "atr14": 1, "rsi2": rsi, "prev_high20": 100, "prev_low10": 95
         }
-    features = {"X": {"d1": feat("d1",100,100,99), "d2": feat("d2",100,90,80), "d3": feat("d3",80,80,79,50,0)}}
+    features = {"X": {"d1": feat("d1",100,100,99), "d2": feat("d2",100,90,80), "d3": feat("d3",100,100,97,50,0)}}
     market = {d: {"below20x2": False} for d in days}
     # ATR stop must use the prior-close signal ATR, not fill-day ATR.
     features["X"]["d1"]["atr14"] = 1.0
@@ -404,7 +404,7 @@ def main():
     if len(stocks) < 50 or len(etfs) < 25 or len(market) < 700:
         raise RuntimeError("历史数据覆盖不足，停止策略家族研究")
     report = {
-        "version": "2026.12.29.family-research.1",
+        "version": "2026.12.29.family-research.2",
         "generatedAt": dt.datetime.now(dt.timezone.utc).isoformat(),
         "dataAsOf": stock.get("asOf"),
         "stock": optimize("个股", stocks, market, False),
