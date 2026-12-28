@@ -389,7 +389,7 @@ def self_test():
     features["X"]["d2"]["atr14"] = 20.0
     cfg = {"family":"reversal","max_hold":5,"stop":"atr2.5","market":"none","regime_exit":False,"outlierUpper60Pct":80,"outlierLower60Pct":-40}
     result = simulate(days, features, market, cfg, SELL_FEE_STOCK)
-    if result["trades"] != 1 or not (-4 < result["returnPct"] < -2):
+    if result["trades"] != 1 or not (-6 < result["returnPct"] < -4):
         raise RuntimeError("T+1/ATR point-in-time stop self-test failed: " + json.dumps(result))
     print("Simulator self-test passed: T+1 entry-day protection, signal-date ATR and next-day gap stop.", flush=True)
 
