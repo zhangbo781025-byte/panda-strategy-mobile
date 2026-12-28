@@ -133,7 +133,7 @@ def rank_score(feature, mode):
 def market_ok(market, previous_market, mode):
     if mode == "none":
         return True
-    if not market or not previous_market or market["ma10"] is None or previous_market["ma10"] is None:
+    if not market or market["ma10"] is None:
         return False
     above = bool(market.get("above10x2"))
     if mode == "ma10":
