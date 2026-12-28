@@ -328,7 +328,9 @@ def main():
     items = source.get("items") or []
     if len(items) < 50:
         raise RuntimeError("91只股票数据池不足50只，停止优化")
-    vane = fetch_vane()
+    vane = source.get("marketVane") or []
+    if len(vane) < 180:
+        vane = fetch_vane()
     market = make_market_features(vane)
     features = make_features(items)
     calendar = [x["date"] for x in vane]
@@ -375,7 +377,7 @@ def main():
     # No candidate is promoted unless it clears the unseen final fold.
     promoted = robust[0] if robust else None
     payload = {
-        "version": "2026.12.28.44", "generatedAt": dt.datetime.now(dt.timezone.utc).isoformat(),
+        "version": "2026.12.28.46", "generatedAt": dt.datetime.now(dt.timezone.utc).isoformat(),
         "asOf": calendar[-1], "universeCount": len(items), "marketVaneBars": len(vane),
         "historyBarsMedian": sorted(len(x.get("history") or []) for x in items)[len(items)//2],
         "folds": [{"start": x[0], "end": x[-1], "days": len(x)} for x in fold_dates],
