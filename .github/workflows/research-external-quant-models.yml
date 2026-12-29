@@ -1,0 +1,50 @@
+name: Research External Quant Models
+on:
+  push:
+    paths:
+      - "scripts/research_external_quant_models.py"
+      - "external-quant-tool-catalog.json"
+      - "stock-pool-data.json"
+      - ".github/workflows/research-external-quant-models.yml"
+  workflow_dispatch:
+  schedule:
+    - cron: '0 9 * * 5'
+permissions:
+  contents: write
+concurrency:
+  group: panda-external-model-research
+  cancel-in-progress: false
+jobs:
+  qlib-inspired-lightgbm:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install model dependencies
+        run: python -m pip install --upgrade pip numpy pandas lightgbm
+      - name: Run chronological external-model research
+        run: |
+          python -m py_compile scripts/research_external_quant_models.py
+          python scripts/research_external_quant_models.py
+      - name: Upload research report
+        uses: actions/upload-artifact@v4
+        with:
+          name: external-model-research
+          path: external-model-research.json
+          if-no-files-found: error
+          retention-days: 30
+      - name: Publish research report
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+users.noreply.github.com"
+          git add external-model-research.json
+          if git diff --cached --quiet; then
+            echo "External-model report unchanged."
+          else
+            git commit -m "Publish external quant model research"
+            git pull --rebase origin main
+            git push
+          fi
