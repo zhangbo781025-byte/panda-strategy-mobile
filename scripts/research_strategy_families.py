@@ -15,6 +15,7 @@ SELL_FEE_ETF = 0.00125
 MAX_POSITIONS = 4
 WINDOWS = 10
 WINDOW_DAYS = 70
+FAMILIES = ("trend", "breakout", "volume_breakout", "reversal", "residual", "dual_momentum", "pullback_trend", "volatility_adjusted", "low_vol_trend", "weekly_reversal", "residual_reversal", "momentum_skip5", "turnover_ordering", "ma_crossover", "donchian55", "high52_momentum", "volatility_breakout", "rsi2_mean_reversion", "relative_strength_trend")
 
 
 def avg(xs):
@@ -227,6 +228,8 @@ def make_features(items):
             rows[normalize_market_date(bar.get("date"))] = {
                 "bar": bar, "i": i, "close": c[i], "prev_close": c[i-1] if i else None,
                 "ma5": ma(5), "ma10": ma(10), "ma20": ma(20), "ma60": ma(60),
+                "ma200": ma(200),
+                "prev_high55": max(h[i-55:i]) if i >= 55 else None,
                 "ma20_prev5": ma(20, i-5), "ma60_prev10": ma(60, i-10),
                 "r3": ret(3), "r5": ret(5), "r10": ret(10), "r20": ret(20), "r60": ret(60),
                 "atr14": avg(trs) if len(trs) == 14 else None,
@@ -335,6 +338,39 @@ def signal_score(f, family, m, outlier_upper, outlier_lower):
         if accel is None or not (c > f["ma20"] > f["ma60"] and f["r20"] > 0 and f["r60"] > 0 and 1.15 <= accel <= 5.0 and f["r5"] <= 12):
             return None
         return 0.40*f["r20"] + 0.40*f["r60"] + 2.0*math.log(accel) - 0.15*max(f["r5"], 0)
+    if family == "ma_crossover":
+        if f.get("ma200") is None or not (c > f["ma20"] > f["ma60"] > f["ma200"] and f["r20"] > 0 and f["ma20"] > f["ma20_prev5"]):
+            return None
+        return 0.45*f["r20"] + 0.35*f["r60"] + 0.20*f["r5"]
+    if family == "donchian55":
+        if f.get("prev_high55") is None or not (c > f["prev_high55"] and c > f["ma60"] and f["ma60"] > f["ma60_prev10"]):
+            return None
+        return 100*(c/f["prev_high55"]-1) + 0.35*f["r20"] + 0.25*f["r60"]
+    if family == "high52_momentum":
+        if f.get("prev_high55") is None or not (c > f["ma60"] and c > f["ma20"] and f["r20"] > 0 and f["r60"] > 0):
+            return None
+        distance = c/f["prev_high55"]
+        if distance < 0.85:
+            return None
+        return 0.35*f["r20"] + 0.45*f["r60"] + 20*distance
+    if family == "volatility_breakout":
+        ratio, atrp = f.get("volume_ratio20"), f.get("atr_pct")
+        if f.get("prev_high20") is None or ratio is None or atrp is None:
+            return None
+        if not (c > f["prev_high20"] and ratio >= 1.2 and c > f["ma20"] > f["ma60"] and atrp <= 8):
+            return None
+        return 100*(c/f["prev_high20"]-1) + 0.30*f["r20"] + 0.20*f["r60"] + math.log(max(ratio,1))
+    if family == "rsi2_mean_reversion":
+        if not (c > f["ma60"] and f["rsi2"] <= 10 and f["r5"] < -2 and c < f["ma5"]):
+            return None
+        return (10-f["rsi2"])*0.15 - f["r5"]*0.7 + 0.15*max(f["r20"],0)
+    if family == "relative_strength_trend":
+        if not m or m.get("broad_r20") is None or m.get("broad_r60") is None:
+            return None
+        ex20, ex60 = f["r20"]-m["broad_r20"], f["r60"]-m["broad_r60"]
+        if not (c > f["ma20"] > f["ma60"] and f["ma20"] > f["ma20_prev5"] and ex20 > 0 and ex60 > 0):
+            return None
+        return 0.35*ex20 + 0.65*ex60
     return None
 
 
@@ -556,11 +592,11 @@ def optimize(label, items, market_bars, broad_bars, broad_code, is_etf):
     outlier_upper, outlier_lower = (50, -30) if is_etf else (80, -40)
     configs = []
     threshold_pairs = ([(50, -25), (80, -40), (120, -50)] if not is_etf else [(30, -20), (50, -30), (80, -40)])
-    for family in ("trend", "breakout", "volume_breakout", "reversal", "residual", "dual_momentum", "pullback_trend", "volatility_adjusted", "low_vol_trend", "weekly_reversal", "residual_reversal", "momentum_skip5", "turnover_ordering"):
+    for family in FAMILIES:
         for upper, lower in threshold_pairs:
-            for hold in (5, 7):
+            for hold in (5, 7, 10, 15):
                 for stop in ("0.06", "0.08", "0.10", "atr2.5"):
-                    for market_mode in ("none", "ma20", "ma20ma60", "broad_ma20", "broad_ma20ma60", "both"):
+                    for market_mode in ("none", "ma20", "broad_ma20ma60"):
                         for regime_exit in (False, True):
                             configs.append({
                                 "family": family, "max_hold": hold, "stop": stop, "outlierUpper60Pct": upper, "outlierLower60Pct": lower,
@@ -592,7 +628,7 @@ def optimize(label, items, market_bars, broad_bars, broad_code, is_etf):
     evaluated.sort(key=lambda x:x["objective"], reverse=True)
     best = evaluated[0]
     family_summary = {}
-    for family in ("trend", "breakout", "volume_breakout", "reversal", "residual", "dual_momentum", "pullback_trend", "volatility_adjusted", "low_vol_trend", "weekly_reversal", "residual_reversal", "momentum_skip5", "turnover_ordering"):
+    for family in FAMILIES:
         group = [x for x in evaluated if x["config"]["family"] == family]
         family_summary[family] = {
             "configCount": len(group),
@@ -950,7 +986,7 @@ def main():
     }
     print("Fetched broad market index", broad_code, "source", broad_source, "diagnostics", json.dumps(broad_diagnostics, ensure_ascii=False), flush=True)
     report = {
-        "version": "2026.12.29.family-research.23",
+        "version": "2026.12.29.family-research.24",
         "generatedAt": dt.datetime.now(dt.timezone.utc).isoformat(),
         "dataAsOf": stock.get("asOf"),
         "broadMarketIndex": broad_code,
@@ -958,7 +994,7 @@ def main():
         "broadMarketDiagnostics": broad_diagnostics,
         "stock": optimize("个股", stocks, market, broad_market, broad_code, False),
         "etf": optimize("ETF", etfs, market, broad_market, broad_code, True),
-        "researchNote": "第23轮：13类策略，持有期网格收窄至5/7个交易日，集中匹配用户实际持仓周期；每类减少长持有参数，降低无关搜索空间；训练/验证选择，最终210交易日连续留出验证；不因留出成绩调参。588110基准质量独立报告，异常日未擅自修补。 "
+        "researchNote": "第24轮：扩展至19类公开量化常见策略家族，新增长期均线多头排列、55日唐奇安突破、52周高点动量代理、波动率确认突破、RSI(2)均值回归、宽基相对强度趋势；持有期扩大到5/7/10/15日，市场过滤简化为无过滤/MA20/宽基双均线；仅训练+验证选择，最终210日连续留出只做封存检验。新增策略是经典方法的日线代理，不声称完整复刻特定论文或机构实现。 "
     }
     report["combinedPortfolio"] = run_combined_portfolio(
         stocks, etfs, market, broad_market, broad_code,
