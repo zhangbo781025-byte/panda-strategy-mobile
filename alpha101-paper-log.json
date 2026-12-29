@@ -1,0 +1,74 @@
+{
+  "version": "alpha101-paper-1.0",
+  "createdAt": "2026-12-29T10:36:54.449032+00:00",
+  "signals": [
+    {
+      "signalDate": "2026-12-29",
+      "method": "Alpha101 #101 = (close-open)/(high-low+0.001)",
+      "topK": 6,
+      "holdingSessions": 5,
+      "picks": [
+        {
+          "code": "002049",
+          "name": "紫光国微",
+          "score": 0.7733401170185702,
+          "close": 53.64,
+          "status": "pending"
+        },
+        {
+          "code": "002384",
+          "name": "东山精密",
+          "score": 0.7619667860631709,
+          "close": 67.09,
+          "status": "pending"
+        },
+        {
+          "code": "600066",
+          "name": "宇通客车",
+          "score": 0.7488299531981224,
+          "close": 34.26,
+          "status": "pending"
+        },
+        {
+          "code": "603019",
+          "name": "中科曙光",
+          "score": 0.7463102199944317,
+          "close": 79.68,
+          "status": "pending"
+        },
+        {
+          "code": "000651",
+          "name": "格力电器",
+          "score": 0.6839186691312479,
+          "close": 39.7,
+          "status": "pending"
+        },
+        {
+          "code": "601319",
+          "name": "中国人保",
+          "score": 0.663507109004738,
+          "close": 7.55,
+          "status": "pending"
+        }
+      ],
+      "status": "pending"
+    }
+  ],
+  "lastUpdated": "2026-12-29T10:36:54.449129+00:00",
+  "latestMarketDate": "2026-12-29",
+  "universeCount": 89,
+  "summary": {
+    "completedCohorts": 0,
+    "pendingCohorts": 1,
+    "completedTrades": 0,
+    "cumulativeNetReturnPct": 0.0,
+    "maxDrawdownPct": 0.0,
+    "positiveCohortsPct": null,
+    "meanCohortReturnPct": null
+  },
+  "guardrails": [
+    "Paper tracking only; no real orders.",
+    "Top6 and 5-session horizon were selected after examining historical holdout results; this forward log is the first untouched prospective test.",
+    "No strategy promotion before at least 30 completed non-overlapping cohorts and cost/liquidity review."
+  ]
+}
