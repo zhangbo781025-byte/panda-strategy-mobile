@@ -1,6 +1,6 @@
 {
   "version": "indicator-portfolio-research.1",
-  "generatedAt": "2026-12-29T23:14:20.332534+00:00",
+  "generatedAt": "2026-12-29T23:16:40.483153+00:00",
   "dataAsOf": "2026-12-29",
   "universeAudit": {
     "passed": true,
@@ -42,7 +42,7 @@
   },
   "marketIndex": {
     "code": "000001",
-    "source": "腾讯财经"
+    "source": "东方财富"
   },
   "method": {
     "signal": "daily close; next session open",
