@@ -1,0 +1,235 @@
+{
+  "version": "baostock-probe-1.0",
+  "checkedAt": "2026-12-29T11:38:52.409405+00:00",
+  "login": "success",
+  "historicalUniverseSnapshots": {
+    "2024-02-06": {
+      "rows": 6550,
+      "sample": [
+        {
+          "code": "sh.000001",
+          "tradeStatus": "1",
+          "code_name": "上证综合指数"
+        },
+        {
+          "code": "sh.000002",
+          "tradeStatus": "1",
+          "code_name": "上证A股指数"
+        },
+        {
+          "code": "sh.000003",
+          "tradeStatus": "1",
+          "code_name": "上证B股指数"
+        },
+        {
+          "code": "sh.000004",
+          "tradeStatus": "1",
+          "code_name": "上证工业类指数"
+        },
+        {
+          "code": "sh.000005",
+          "tradeStatus": "1",
+          "code_name": "上证商业类指数"
+        }
+      ],
+      "stockLikeRows": 5428,
+      "delistedOrInactiveRows": 5
+    },
+    "2026-12-28": {
+      "rows": 7494,
+      "sample": [
+        {
+          "code": "sh.000001",
+          "tradeStatus": "1",
+          "code_name": "上证综合指数"
+        },
+        {
+          "code": "sh.000002",
+          "tradeStatus": "1",
+          "code_name": "上证A股指数"
+        },
+        {
+          "code": "sh.000003",
+          "tradeStatus": "1",
+          "code_name": "上证B股指数"
+        },
+        {
+          "code": "sh.000004",
+          "tradeStatus": "1",
+          "code_name": "上证工业类指数"
+        },
+        {
+          "code": "sh.000005",
+          "tradeStatus": "1",
+          "code_name": "上证商业类指数"
+        }
+      ],
+      "stockLikeRows": 5511,
+      "delistedOrInactiveRows": 10
+    }
+  },
+  "dailyBarSamples": {
+    "sh.600000": {
+      "rows": 724,
+      "first": {
+        "date": "2024-01-02",
+        "code": "sh.600000",
+        "open": "5.9270608800",
+        "high": "5.9449404000",
+        "low": "5.9002416000",
+        "close": "5.9002416000",
+        "preclose": "5.9181211200",
+        "volume": "22066700",
+        "amount": "146066303.7200",
+        "adjustflag": "2",
+        "turn": "0.075200",
+        "tradestatus": "1",
+        "pctChg": "-0.302100",
+        "isST": "0"
+      },
+      "last": {
+        "date": "2026-12-28",
+        "code": "sh.600000",
+        "open": "10.9700000000",
+        "high": "11.1300000000",
+        "low": "10.8800000000",
+        "close": "11.1000000000",
+        "preclose": "10.9000000000",
+        "volume": "61560316",
+        "amount": "678154851.7700",
+        "adjustflag": "2",
+        "turn": "0.184800",
+        "tradestatus": "1",
+        "pctChg": "1.834900",
+        "isST": "0"
+      },
+      "hasSTField": true,
+      "tradestatusValues": [
+        "1"
+      ]
+    },
+    "sz.000001": {
+      "rows": 724,
+      "first": {
+        "date": "2024-01-02",
+        "code": "sz.000001",
+        "open": "7.7140164600",
+        "high": "7.7386618800",
+        "low": "7.5661439400",
+        "close": "7.5661439400",
+        "preclose": "7.7140164600",
+        "volume": "115836645",
+        "amount": "1075742252.4500",
+        "adjustflag": "2",
+        "turn": "0.596900",
+        "tradestatus": "1",
+        "pctChg": "-1.916900",
+        "isST": "0"
+      },
+      "last": {
+        "date": "2026-12-28",
+        "code": "sz.000001",
+        "open": "12.0400000000",
+        "high": "12.1000000000",
+        "low": "11.9700000000",
+        "close": "12.0800000000",
+        "preclose": "12.0600000000",
+        "volume": "87369625",
+        "amount": "1052725678.7800",
+        "adjustflag": "2",
+        "turn": "0.450200",
+        "tradestatus": "1",
+        "pctChg": "0.165800",
+        "isST": "0"
+      },
+      "hasSTField": true,
+      "tradestatusValues": [
+        "1"
+      ]
+    },
+    "sh.601318": {
+      "rows": 724,
+      "first": {
+        "date": "2024-01-02",
+        "code": "sh.601318",
+        "open": "34.7818822000",
+        "high": "34.7905129400",
+        "low": "34.0569000400",
+        "close": "34.0655307800",
+        "preclose": "34.7818822000",
+        "volume": "43759204",
+        "amount": "1740486365.3200",
+        "adjustflag": "2",
+        "turn": "0.406600",
+        "tradestatus": "1",
+        "pctChg": "-2.059600",
+        "isST": "0"
+      },
+      "last": {
+        "date": "2026-12-28",
+        "code": "sh.601318",
+        "open": "54.8000000000",
+        "high": "55.3900000000",
+        "low": "54.7000000000",
+        "close": "55.1000000000",
+        "preclose": "54.9300000000",
+        "volume": "35880157",
+        "amount": "1973885981.3600",
+        "adjustflag": "2",
+        "turn": "0.336600",
+        "tradestatus": "1",
+        "pctChg": "0.309500",
+        "isST": "0"
+      },
+      "hasSTField": true,
+      "tradestatusValues": [
+        "1"
+      ]
+    },
+    "sz.300750": {
+      "rows": 724,
+      "first": {
+        "date": "2024-01-02",
+        "code": "sz.300750",
+        "open": "151.0149779400",
+        "high": "151.3035653100",
+        "low": "145.8017867400",
+        "close": "145.9972814100",
+        "preclose": "151.9831420200",
+        "volume": "21403268",
+        "amount": "3390080350.2100",
+        "adjustflag": "2",
+        "turn": "0.549500",
+        "tradestatus": "1",
+        "pctChg": "-3.938500",
+        "isST": "0"
+      },
+      "last": {
+        "date": "2026-12-28",
+        "code": "sz.300750",
+        "open": "206.4000000000",
+        "high": "211.0800000000",
+        "low": "205.5300000000",
+        "close": "208.8800000000",
+        "preclose": "206.4000000000",
+        "volume": "34322094",
+        "amount": "7142422631.1100",
+        "adjustflag": "2",
+        "turn": "0.805600",
+        "tradestatus": "1",
+        "pctChg": "1.201600",
+        "isST": "0"
+      },
+      "hasSTField": true,
+      "tradestatusValues": [
+        "1"
+      ]
+    }
+  },
+  "assessment": {
+    "historicalStockListApi": true,
+    "dailyHistoryApi": true,
+    "hasHistoricalSTFlag": true,
+    "note": "This is an API connectivity/coverage probe only. It does not yet prove complete survivorship-free coverage, corporate-action correctness, price-limit fills, or suitability for strategy promotion."
+  }
+}
