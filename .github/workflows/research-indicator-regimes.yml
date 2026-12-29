@@ -4,7 +4,7 @@ on:
     branches: [main]
     paths:
       - '.github/workflows/research-indicator-regimes.yml'
-      - 'scripts/research_indicator_regimes.py'
+      - 'scripts/research_indicator_regimes.py'\n      - 'scripts/research_indicator_portfolios.py'
       - 'scripts/research_strategy_families.py'
       - 'stock-pool-data.json'
   workflow_dispatch:
