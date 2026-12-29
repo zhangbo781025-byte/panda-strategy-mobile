@@ -112,10 +112,14 @@ def main():
     sell_events.setdefault(nxt["date"],[]).append(code)
  dates=sorted(d for d in all_dates if d in regimes)
  if len(dates)<500:raise RuntimeError("Insufficient aligned sessions: "+str(len(dates)))
- # Chronological, non-overlapping periods. All indicator history before a
- # period remains available for warm-up, but portfolios start flat at boundary.
- n=len(dates);cuts=[int(n*.60),int(n*.80)]
- periods={"train":dates[:cuts[0]],"validation":dates[cuts[0]:cuts[1]],"test":dates[cuts[1]:]}
+ # Fixed calendar-year, non-overlapping periods. All prior bars remain
+ # available for indicator warm-up; each portfolio starts flat at its boundary.
+ n=len(dates)
+ periods={"train":[d for d in dates if d<="2024-12-31"],
+          "validation":[d for d in dates if "2025-01-01"<=d<="2025-12-31"],
+          "test":[d for d in dates if "2026-01-01"<=d<="2026-12-31"]}
+ if min(len(v) for v in periods.values())<60:
+  raise RuntimeError("Insufficient calendar-year split coverage: "+str({k:len(v) for k,v in periods.items()}))
  def run(name,period,cost_mult=1):
   ds=period;allowed=set(ds);cash=1.;positions={};eq=[];trades=[]
   fee_b=BUY_FEE*cost_mult;fee_s=SELL_FEE*cost_mult;sl=SLIP*cost_mult
@@ -169,6 +173,7 @@ def main():
   for period,ds in periods.items():
    results[name][period]=run(name,ds,1)
    results[name][period+"_cost2x"]=run(name,ds,2)
+   results[name][period+"_cost3x"]=run(name,ds,3)
  ranked=sorted([{"filter":k,**v["train"]} for k,v in results.items()],
    key=lambda x:(x.get("sharpe") if x.get("sharpe") is not None else -999),reverse=True)
  report={"version":"ma10-walkforward-research.1","generatedAt":dt.datetime.now(dt.timezone.utc).isoformat(),
@@ -178,8 +183,8 @@ def main():
   "method":{"trigger":"Two consecutive closes above MA10 after prior close at/below MA10 for entry; two consecutive closes below MA10 for exit. Indicators never trigger either side.",
   "execution":"Signal confirmed at close; next stock-session open execution. No same-close fill.",
   "selection":"At most four concurrent names; candidates sorted by close/MA10 breakout strength then code. Idle cash retained.",
-  "costs":"1x: buy fee 0.125%, sell fee 0.175%, slippage 0.1% each side. 2x doubles all three.",
-  "split":"Chronological 60% train / 20% validation / 20% test. Each period starts flat; prior bars are retained only for indicator warm-up.",
+  "costs":"1x: buy fee 0.125%, sell fee 0.175%, slippage 0.1% each side; 2x and 3x multiply all three costs.",
+  "split":"Fixed calendar periods: train through 2024-12-31, validation calendar 2025, untouched test calendar 2026. Each period starts flat; prior bars are retained only for indicator warm-up.",
   "regime":"Broad-market index close/MA20/MA60 and MA20 slope, point-in-time."},
   "filters":list(FILTERS.keys()),"results":results,"trainRankingBySharpe":ranked,
   "regimeFilterPolicy":"Regime is measured on signal date using broad index point-in-time state; only filters entries, never triggers exits. Non-bear means bull or sideways; unknown is excluded for gated variants.",
