@@ -24,6 +24,61 @@ def main():
         raise RuntimeError("Insufficient stock universe or market history")
     broad_code,broad,broad_source=engine.fetch_broad_market_index([x.get("date") for x in market])
     result=engine.optimize("个股（10类候选，5-7日持有）",items,market,broad,broad_code,False)
+
+    # The 0.6% risk-budget mode was specified before this holdout; choose its
+    # best parameters from train+validation, then use the holdout only as a gate.
+    modes=result.get("positionSizingSensitivity",{}).get("bestByMode",{})
+    risk_candidate=modes.get("risk006_cap15")
+    if not risk_candidate:
+        raise RuntimeError("Risk-budget candidate missing from sizing sensitivity")
+    market_features=engine.make_market_features(market)
+    broad_features=engine.make_market_features(broad)
+    for day,m in market_features.items():
+        b=broad_features.get(day)
+        if b:
+            m["broad_close"]=b["close"]
+            m["broad_ma20"]=b["ma20"]
+            m["broad_ma60"]=b["ma60"]
+            m["broad_ma20_rising"]=b["ma20_rising"]
+            m["broad_above20x2"]=b["above20x2"]
+            m["broad_below20x2"]=b["below20x2"]
+            m["broad_r5"]=b["r5"]
+            m["broad_r20"]=b["r20"]
+            m["broad_r60"]=b["r60"]
+    features=engine.make_features(items)
+    calendar=[engine.normalize_market_date(x.get("date")) for x in market]
+    n_windows=min(engine.WINDOWS,len(calendar)//engine.WINDOW_DAYS)
+    start=len(calendar)-n_windows*engine.WINDOW_DAYS
+    folds=[calendar[start+i*engine.WINDOW_DAYS:start+(i+1)*engine.WINDOW_DAYS] for i in range(n_windows)]
+    train_n=max(1,n_windows//2)
+    val_n=max(1,(n_windows-train_n)//2)
+    holdout_dates=[day for fold in folds[train_n+val_n:] for day in fold]
+    base_buy_fee=engine.BUY_FEE
+    stress={}
+    try:
+        for multiplier in (1.0,1.5,2.0):
+            engine.BUY_FEE=base_buy_fee*multiplier
+            run=engine.simulate(holdout_dates,features,market_features,risk_candidate["config"],engine.SELL_FEE_STOCK*multiplier)
+            stress[str(multiplier)+"x"]=engine.summarize_continuous(run,holdout_dates)
+    finally:
+        engine.BUY_FEE=base_buy_fee
+    stress_2x=stress["2.0x"]
+    double_cost_pass=bool(
+        stress_2x.get("returnPct",-999)>0
+        and (stress_2x.get("sharpe252") or 0)>=0.5
+        and (stress_2x.get("maxDrawdownPct") or 999)<=15
+        and stress_2x.get("trades",0)>=20
+    )
+    risk_candidate["baseCostPromoted"]=bool(risk_candidate.get("promoted"))
+    risk_candidate["doubleCostStress"]=stress
+    risk_candidate["doubleCostPass"]=double_cost_pass
+    risk_candidate["promoted"]=bool(risk_candidate["baseCostPromoted"] and double_cost_pass)
+    result["selectedByTrainValidation"]=risk_candidate
+    result["promoted"]=risk_candidate if risk_candidate["promoted"] else None
+    result["riskBudgetCostStress"]=stress
+    result["sizingSelectionRule"]="风险预算0.6%为事前固定风控约束；在risk006_cap15模式内仅按训练+验证选择参数；最终留出期只做淘汰，不参与调参。"
+    result["universeBiasGatePassed"]=False
+    result["status"]="PRELIMINARY_CANDIDATE_PASS_LIMITED_UNIVERSE" if risk_candidate["promoted"] else "NO_ROBUST_HOLDOUT_PASS"
     payload={
       "version":"focused-stock-5-7d-1.0",
       "generatedAt":dt.datetime.now(dt.timezone.utc).isoformat(),
