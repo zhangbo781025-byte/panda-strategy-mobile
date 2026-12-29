@@ -558,7 +558,7 @@ def optimize(label, items, market_bars, broad_bars, broad_code, is_etf):
     threshold_pairs = ([(50, -25), (80, -40), (120, -50)] if not is_etf else [(30, -20), (50, -30), (80, -40)])
     for family in ("trend", "breakout", "volume_breakout", "reversal", "residual", "dual_momentum", "pullback_trend", "volatility_adjusted", "low_vol_trend", "weekly_reversal", "residual_reversal", "momentum_skip5", "turnover_ordering"):
         for upper, lower in threshold_pairs:
-            for hold in (5, 7, 10):
+            for hold in (5, 7):
                 for stop in ("0.06", "0.08", "0.10", "atr2.5"):
                     for market_mode in ("none", "ma20", "ma20ma60", "broad_ma20", "broad_ma20ma60", "both"):
                         for regime_exit in (False, True):
@@ -950,7 +950,7 @@ def main():
     }
     print("Fetched broad market index", broad_code, "source", broad_source, "diagnostics", json.dumps(broad_diagnostics, ensure_ascii=False), flush=True)
     report = {
-        "version": "2026.12.29.family-research.22",
+        "version": "2026.12.29.family-research.23",
         "generatedAt": dt.datetime.now(dt.timezone.utc).isoformat(),
         "dataAsOf": stock.get("asOf"),
         "broadMarketIndex": broad_code,
@@ -958,7 +958,7 @@ def main():
         "broadMarketDiagnostics": broad_diagnostics,
         "stock": optimize("个股", stocks, market, broad_market, broad_code, False),
         "etf": optimize("ETF", etfs, market, broad_market, broad_code, True),
-        "researchNote": "十三类量化策略；新增趋势回踩、波动率调整动量、低波趋势、周线反转、相对指数残差反转、跳过最近5日的动量、三个月换手率加速代理；基于公开趋势、动量、反转、统计套利与中国A股换手率研究构建；训练/验证选择，最终210交易日留出期连续验证。"
+        "researchNote": "第23轮：13类策略，持有期网格收窄至5/7个交易日，集中匹配用户实际持仓周期；每类减少长持有参数，降低无关搜索空间；训练/验证选择，最终210交易日连续留出验证；不因留出成绩调参。588110基准质量独立报告，异常日未擅自修补。 "
     }
     report["combinedPortfolio"] = run_combined_portfolio(
         stocks, etfs, market, broad_market, broad_code,
