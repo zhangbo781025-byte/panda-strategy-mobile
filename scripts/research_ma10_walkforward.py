@@ -24,6 +24,20 @@ FILTERS={
  "RSI>=50": lambda r: r is not None and r>=50,
  "RSI>=55": lambda r: r is not None and r>=55,
  "RSI35-70": lambda r: r is not None and 35<=r<=70,
+ "MA10非熊市": lambda r: True,
+ "RSI45-70非熊市": lambda r: r is not None and 45<=r<=70,
+ "RSI50-65非熊市": lambda r: r is not None and 50<=r<=65,
+ "MA10仅牛市": lambda r: True,
+ "RSI45-70仅牛市": lambda r: r is not None and 45<=r<=70,
+ "MA10牛市震荡": lambda r: True,
+}
+REGIME_FILTERS={
+ "MA10非熊市": lambda g:g in ("bull","sideways"),
+ "RSI45-70非熊市": lambda g:g in ("bull","sideways"),
+ "RSI50-65非熊市": lambda g:g in ("bull","sideways"),
+ "MA10仅牛市": lambda g:g=="bull",
+ "RSI45-70仅牛市": lambda g:g=="bull",
+ "MA10牛市震荡": lambda g:g in ("bull","sideways"),
 }
 def stats(eq,trades,dates,regimes):
  if not eq:return {"trades":0}
@@ -98,7 +112,9 @@ def main():
     trades.append({"code":code,"entryDate":prev["entryDate"],"exitDate":day,
       "returnPct":(proceeds/prev["capital"]-1)*100})
     del positions[code]
-   candidates=[x for x in buy_events.get(day,[]) if x["code"] not in positions and FILTERS[name](x["rsi"])]
+   candidates=[x for x in buy_events.get(day,[]) if x["code"] not in positions
+    and FILTERS[name](x["rsi"])
+    and REGIME_FILTERS.get(name,lambda g:True)(regimes.get(x["signalDate"],"unknown"))]
    candidates.sort(key=lambda x:(-x["strength"],x["code"]))
    for ev in candidates:
     if len(positions)>=SLOTS or cash<=1e-9:break
@@ -145,6 +161,7 @@ def main():
   "split":"Chronological 60% train / 20% validation / 20% test. Each period starts flat; prior bars are retained only for indicator warm-up.",
   "regime":"Broad-market index close/MA20/MA60 and MA20 slope, point-in-time."},
   "filters":list(FILTERS.keys()),"results":results,"trainRankingBySharpe":ranked,
+  "regimeFilterPolicy":"Regime is measured on signal date using broad index point-in-time state; only filters entries, never triggers exits. Non-bear means bull or sideways; unknown is excluded for gated variants.",
   "limitations":["Current surviving-stock universe only; historical delisted/ST constituents are not reconstructed.",
   "Historical daily data does not validate same-day pre-close execution; next session open is used.",
   "Limit-up/down block is approximate; exact historical ST limits, suspensions, corporate actions and queue fills need further audit.",
