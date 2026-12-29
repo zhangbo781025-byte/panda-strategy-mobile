@@ -222,6 +222,32 @@
   ],
   "strategyModules": [
     {
+      "id": "worldquant-alpha101-ohclv-subset",
+      "source": "worldquant-brain",
+      "name": "101 Formulaic Alphas OHLCV subset (#2,#3,#6,#9,#10,#12,#101)",
+      "asset": "stocks",
+      "horizon": "5-session Top4 cross-sectional ranking",
+      "requiredData": [
+        "前复权OHLCV",
+        "足够长历史序列"
+      ],
+      "status": "已实现并启动独立A股样本外回测；待报告",
+      "priority": 1
+    },
+    {
+      "id": "qc-public-strategy-families",
+      "source": "quantconnect-lean",
+      "name": "12-1 Momentum / 21-day Short-Term Reversal / 252-day Low Volatility / Momentum+Volume",
+      "asset": "stocks",
+      "horizon": "5–15 sessions",
+      "requiredData": [
+        "前复权OHLCV",
+        "足够长历史序列"
+      ],
+      "status": "已并入主策略家族引擎；首轮因波动率特征语法错误修复后重跑",
+      "priority": 2
+    },
+    {
       "id": "qlib-alpha158-lightgbm",
       "source": "microsoft-qlib",
       "name": "Alpha158因子 + LightGBM",
@@ -334,5 +360,50 @@
     "status": "enabled",
     "schedule": "每周五 09:00 UTC（北京时间17:00）",
     "note": "首次执行由下一次匹配路径的提交触发；此字段更新用于触发首次研究运行。"
+  },
+  "lastResearchUpdate": {
+    "date": "2026-12-29",
+    "qlibInspiredLightGBM": {
+      "runId": 52501370542,
+      "status": "completed_success",
+      "validation": {
+        "returnPct": 96.09,
+        "maxDrawdownPct": -9.58,
+        "sharpe": 3.7,
+        "rankIC": 0.0605,
+        "trades": 100
+      },
+      "finalHoldout": {
+        "returnPct": -39.45,
+        "maxDrawdownPct": -50.07,
+        "sharpe": -1.05,
+        "rankIC": -0.0616,
+        "trades": 108
+      },
+      "decision": "淘汰；RESEARCH_ONLY_NOT_PROMOTED",
+      "reason": "验证期与最终留出期显著反转，明显缺乏跨阶段稳健性"
+    },
+    "externalStrategyFamilies": {
+      "added": [
+        "qc_momentum_12m_skip21",
+        "qc_short_term_reversal_21d",
+        "qc_low_vol_252d",
+        "qc_momentum_volume"
+      ],
+      "note": "QuantConnect公开策略的A股日线多头适配，不等同原始美股/做空/日内策略。"
+    },
+    "worldquantAlpha101": {
+      "formulas": [
+        "alpha002",
+        "alpha003",
+        "alpha006",
+        "alpha009",
+        "alpha010",
+        "alpha012",
+        "alpha101"
+      ],
+      "runStatus": "running",
+      "decision": "待最终留出期结果；不预先晋级"
+    }
   }
 }
