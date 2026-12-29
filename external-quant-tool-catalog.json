@@ -1,0 +1,332 @@
+{
+  "version": "1.0.0",
+  "updatedAt": "2026-12-29",
+  "purpose": "外部成熟量化工具与公开策略的来源登记、可复现性筛选及熊猫策略接入清单；平台宣传收益不视为A股回测结果。",
+  "screeningRules": [
+    "优先官方维护、开源许可清楚、方法可复现的工具与策略。",
+    "优先支持A股日线、横截面选股、ETF轮动、真实交易成本和滚动样本外检验。",
+    "区分研究平台/回测引擎/因子库/公开策略库；框架本身不等于有效策略。",
+    "每个候选必须记录原始来源、公式/代码、数据要求、适配改动、回测状态和淘汰原因。",
+    "同一股票池、数据、信号时点、下一交易日成交、成本及留出区间下统一比较。"
+  ],
+  "tools": [
+    {
+      "id": "microsoft-qlib",
+      "name": "Microsoft Qlib",
+      "type": "AI量化研究框架",
+      "priority": 1,
+      "license": "MIT",
+      "marketFit": "高；官方有中国市场数据集与Alpha158/Alpha360研究流程，但需要把熊猫日线转换成Qlib数据格式",
+      "strengths": [
+        "Alpha158/Alpha360因子集",
+        "LightGBM、DoubleEnsemble及多种机器学习模型",
+        "信号IC/RankIC、组合收益、回撤评价",
+        "训练/回测工作流"
+      ],
+      "integrate": [
+        "Alpha158价格量能因子",
+        "LightGBM横截面5日收益排序",
+        "DoubleEnsemble模型复现",
+        "滚动训练与严格留出"
+      ],
+      "limitations": [
+        "官方基准不可当作熊猫实测",
+        "当前股票池存在幸存者偏差",
+        "需确认历史复权、停牌及点时股票池"
+      ],
+      "status": "优先接入；待本地数据适配与实测",
+      "sources": [
+        "https://github.com/microsoft/qlib",
+        "https://github.com/microsoft/qlib/tree/main/examples/benchmarks"
+      ]
+    },
+    {
+      "id": "quantconnect-lean",
+      "name": "QuantConnect LEAN / Strategy Library",
+      "type": "开源事件驱动回测引擎+公开策略库",
+      "priority": 2,
+      "license": "Apache-2.0",
+      "marketFit": "中；策略思路可移植，LEAN完整引擎接入成本较高，原生数据/交易市场并非A股",
+      "strengths": [
+        "策略教程和社区公开算法",
+        "动量、短期反转、突破、双动量、因子策略",
+        "交易与风险管理模块化"
+      ],
+      "integrate": [
+        "Dual Thrust/动态突破",
+        "短期反转与动量结合",
+        "行业/ETF动量轮动",
+        "Fama-French/基本面因子方法"
+      ],
+      "limitations": [
+        "社区策略排行榜不是可靠样本外保证",
+        "美股市场规则需重写为A股T+1、涨跌停和费用"
+      ],
+      "status": "策略级移植；不直接接入美股回测收益",
+      "sources": [
+        "https://www.quantconnect.com/docs/v2/writing-algorithms/strategy-library",
+        "https://www.quantconnect.com/docs/v2/cloud-platform/community/strategies",
+        "https://github.com/QuantConnect/Lean"
+      ]
+    },
+    {
+      "id": "worldquant-brain",
+      "name": "WorldQuant BRAIN / 101 Formulaic Alphas",
+      "type": "Alpha因子研究平台与公开公式",
+      "priority": 3,
+      "license": "公式论文公开；平台数据/Alpha访问受账户权限约束",
+      "marketFit": "高；OHLCV类公式可用熊猫日线重算",
+      "strengths": [
+        "大量可组合的量价Alpha表达式",
+        "横截面排序与相关性/冗余控制",
+        "因子组合研究思路"
+      ],
+      "integrate": [
+        "筛选仅依赖价格/成交量的公开101 Alpha公式",
+        "逐因子IC/RankIC与分层收益",
+        "去相关后组合成Top4打分"
+      ],
+      "limitations": [
+        "不把平台内部Alpha库当作公开可下载资源",
+        "公式在A股需处理停牌、涨跌停、复权与交易成本"
+      ],
+      "status": "公开公式清单化后逐项实现；未实测前不晋级",
+      "sources": [
+        "https://www.worldquant.com/brain/",
+        "https://arxiv.org/abs/1601.00991"
+      ]
+    },
+    {
+      "id": "ricequant-rqalpha",
+      "name": "RiceQuant RQAlpha / 因子系统",
+      "type": "A股回测框架与研究平台",
+      "priority": 4,
+      "license": "RQAlpha开源版本非商业使用限制；逐项核实",
+      "marketFit": "高；中国股票、基金、财务及风格因子生态较强",
+      "strengths": [
+        "A股交易规则和合约信息",
+        "因子IC、行业/风格分析",
+        "回测、模拟交易及Mod扩展"
+      ],
+      "integrate": [
+        "公开策略示例与因子方法",
+        "股票行业/风格中性化思路",
+        "交易成本和市场制度交叉校验"
+      ],
+      "limitations": [
+        "RQAlpha是框架，不是自动有效策略",
+        "RQData部分数据服务可能付费或有许可限制"
+      ],
+      "status": "方法/策略移植；数据服务许可另行核实",
+      "sources": [
+        "https://github.com/ricequant/rqalpha",
+        "https://www.ricequant.com/doc/quant/factor-system"
+      ]
+    },
+    {
+      "id": "joinquant",
+      "name": "聚宽 JoinQuant",
+      "type": "A股在线研究、策略回测和模拟平台",
+      "priority": 5,
+      "license": "平台服务条款与数据授权需核实",
+      "marketFit": "高；A股策略案例和交易规则参考价值高",
+      "strengths": [
+        "A股研究文章与策略案例",
+        "财务、行业、资金流等因子研究",
+        "模拟交易"
+      ],
+      "integrate": [
+        "公开研究文章中可复现策略",
+        "行业轮动、多因子、ETF轮动",
+        "财务因子仅在有点时数据时接入"
+      ],
+      "limitations": [
+        "不假设可以批量抓取私有策略代码",
+        "平台回测结果需按熊猫统一数据重跑"
+      ],
+      "status": "公开可复现策略待系统采集",
+      "sources": [
+        "https://www.joinquant.com/"
+      ]
+    },
+    {
+      "id": "quantaxis",
+      "name": "QUANTAXIS",
+      "type": "中国市场开源量化工具箱",
+      "priority": 6,
+      "license": "开源许可需逐模块核实",
+      "marketFit": "高；面向中国股票、期货、期权的数据与回测工作流",
+      "strengths": [
+        "数据采集、回测、模拟与可视化一体化",
+        "A股市场适配生态"
+      ],
+      "integrate": [
+        "用作交易规则/回测机制交叉验证",
+        "可复现的公开策略案例"
+      ],
+      "limitations": [
+        "全栈较重；策略效果仍需单独证明"
+      ],
+      "status": "次优先工具评估",
+      "sources": [
+        "https://github.com/QUANTAXIS/QUANTAXIS"
+      ]
+    },
+    {
+      "id": "backtrader",
+      "name": "Backtrader",
+      "type": "开源回测引擎",
+      "priority": 7,
+      "license": "GPL-3.0",
+      "marketFit": "中高；适合快速移植日线策略，但A股规则需自定义",
+      "strengths": [
+        "事件驱动回测",
+        "丰富指标和策略示例",
+        "易于构建独立对照"
+      ],
+      "integrate": [
+        "验证QuantConnect策略级规则的第二套引擎实现"
+      ],
+      "limitations": [
+        "默认成交模型不等于真实A股成交",
+        "许可需遵守GPL"
+      ],
+      "status": "辅助回测引擎候选",
+      "sources": [
+        "https://github.com/mementum/backtrader"
+      ]
+    },
+    {
+      "id": "vectorbt",
+      "name": "vectorbt",
+      "type": "向量化研究/回测工具",
+      "priority": 8,
+      "license": "社区版与Pro版许可不同，需核实具体版本",
+      "marketFit": "中高；适合批量因子与参数敏感性筛选",
+      "strengths": [
+        "大规模参数扫描",
+        "向量化组合分析",
+        "与NumPy/Pandas生态整合"
+      ],
+      "integrate": [
+        "批量Alpha/参数初筛；通过事件驱动执行模型复核"
+      ],
+      "limitations": [
+        "向量化简化成交可能低估交易约束"
+      ],
+      "status": "批量初筛候选，非最终实盘引擎",
+      "sources": [
+        "https://github.com/polakowo/vectorbt"
+      ]
+    }
+  ],
+  "strategyModules": [
+    {
+      "id": "qlib-alpha158-lightgbm",
+      "source": "microsoft-qlib",
+      "name": "Alpha158因子 + LightGBM",
+      "asset": "stocks",
+      "horizon": "5日预测/Top4",
+      "requiredData": [
+        "前复权OHLCV",
+        "可靠历史股票池"
+      ],
+      "status": "待接入",
+      "priority": 1
+    },
+    {
+      "id": "qlib-double-ensemble",
+      "source": "microsoft-qlib",
+      "name": "DoubleEnsemble",
+      "asset": "stocks",
+      "horizon": "5日/多周期",
+      "requiredData": [
+        "Alpha158或Alpha360特征",
+        "足够长的无泄漏面板数据"
+      ],
+      "status": "待接入",
+      "priority": 2
+    },
+    {
+      "id": "brain-101-price-volume",
+      "source": "worldquant-brain",
+      "name": "101 Formulaic Alphas（价格量能子集）",
+      "asset": "stocks",
+      "horizon": "逐公式测试",
+      "requiredData": [
+        "OHLCV"
+      ],
+      "status": "待整理公式并逐项实测",
+      "priority": 3
+    },
+    {
+      "id": "qc-dual-thrust",
+      "source": "quantconnect-lean",
+      "name": "Dual Thrust / Dynamic Breakout",
+      "asset": "stocks-etfs",
+      "horizon": "日线/日内需分开",
+      "requiredData": [
+        "OHLCV"
+      ],
+      "status": "策略家族已部分覆盖；需按官方实现逐项核对",
+      "priority": 4
+    },
+    {
+      "id": "qc-short-term-reversal",
+      "source": "quantconnect-lean",
+      "name": "Short-Term Reversal",
+      "asset": "stocks",
+      "horizon": "5日/20日",
+      "requiredData": [
+        "OHLCV"
+      ],
+      "status": "现有反转类候选；需统一执行模型重测",
+      "priority": 5
+    },
+    {
+      "id": "qc-sector-momentum",
+      "source": "quantconnect-lean",
+      "name": "Sector / Asset-Class Momentum",
+      "asset": "etfs",
+      "horizon": "20/60/120日",
+      "requiredData": [
+        "ETF复权OHLCV",
+        "历史ETF成分/上市状态"
+      ],
+      "status": "待独立ETF池重测",
+      "priority": 6
+    },
+    {
+      "id": "rq-multifactor",
+      "source": "ricequant-rqalpha",
+      "name": "多因子IC加权/行业中性化",
+      "asset": "stocks",
+      "horizon": "周/月调仓",
+      "requiredData": [
+        "OHLCV",
+        "点时行业分类",
+        "点时财务数据（若使用）"
+      ],
+      "status": "待数据许可与PIT数据验证",
+      "priority": 7
+    },
+    {
+      "id": "qc-pairs-residual",
+      "source": "quantconnect-lean",
+      "name": "Pairs / Residual Mean Reversion",
+      "asset": "stocks-etfs",
+      "horizon": "5–20日",
+      "requiredData": [
+        "同步历史价格",
+        "行业/相关性/协整估计"
+      ],
+      "status": "待评估；不能只用当前相关性",
+      "priority": 8
+    }
+  ],
+  "governance": {
+    "promotion": "训练期选模，验证期固定方案，最终连续留出期封存；同时做walk-forward、成本压力、参数邻域、市场分层和数据质量检查。",
+    "reject": "仅平台展示收益高、无原始规则、数据不可复现、样本外不稳定、成本后失效、依赖未来信息或幸存者偏差严重者。",
+    "statusMeaning": "待接入/待实测不是已验证策略；任何晋级必须附熊猫本地回测报告。"
+  }
+}
