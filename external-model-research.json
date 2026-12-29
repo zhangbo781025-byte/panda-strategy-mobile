@@ -1,6 +1,6 @@
 {
   "version": "external-model-1.0.0",
-  "generatedAt": "2026-12-29T10:31:00.901157+00:00",
+  "generatedAt": "2026-12-29T10:35:09.253361+00:00",
   "dataAsOf": "2026-12-28",
   "dataVersion": "2026.12.28.47",
   "sourceTool": "Microsoft Qlib research workflow (method inspiration) + LightGBM estimator",
