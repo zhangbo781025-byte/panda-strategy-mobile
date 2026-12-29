@@ -469,6 +469,7 @@ def summarize_continuous(run, trading_days):
 
 
 def optimize(label, items, market_bars, broad_bars, broad_code, is_etf):
+    global BUY_FEE
     market = make_market_features(market_bars)
     broad = make_market_features(broad_bars)
     for day, m in market.items():
