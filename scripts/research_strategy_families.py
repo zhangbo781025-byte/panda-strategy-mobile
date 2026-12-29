@@ -686,15 +686,18 @@ def benchmark_continuous(bars, dates):
         daily.append(curve[i]/curve[i-1]-1 if curve[i-1] else 0.0)
         peak = max(peak, curve[i])
         max_dd = max(max_dd, (peak-curve[i])/peak if peak else 0.0)
-        prev_close = float(selected[i-1]["close"])
-        today_open = float(selected[i]["open"])
-        gap = (today_open/prev_close-1)*100 if prev_close else 0.0
         close_jump = daily[-1]*100
-        gaps.append(gap)
-        max_gap = max(max_gap, abs(gap))
         max_close_jump = max(max_close_jump, abs(close_jump))
-        if i % WINDOW_DAYS == 0:
-            boundary_gaps.append({"date":selected[i]["date"],"overnightGapPct":gap})
+        # i=1 is the first day's open-to-close return; overnight gaps start on day 2.
+        if i > 1:
+            day_index = i-1
+            prev_close = float(selected[day_index-1]["close"])
+            today_open = float(selected[day_index]["open"])
+            gap = (today_open/prev_close-1)*100 if prev_close else 0.0
+            gaps.append(gap)
+            max_gap = max(max_gap, abs(gap))
+            if day_index % WINDOW_DAYS == 0:
+                boundary_gaps.append({"date":selected[day_index]["date"],"overnightGapPct":gap})
     ret = (curve[-1]-1)*100
     sd = statistics.pstdev(daily) if len(daily)>1 else 0.0
     quality = bool(coverage >= 99 and max_close_jump <= 12 and max_gap <= 10)
@@ -854,7 +857,7 @@ def main():
     broad_code, broad_market, broad_source = fetch_broad_market_index()
     print("Fetched broad market index", broad_code, "source", broad_source, "bars", len(broad_market), flush=True)
     report = {
-        "version": "2026.12.29.family-research.12",
+        "version": "2026.12.29.family-research.13",
         "generatedAt": dt.datetime.now(dt.timezone.utc).isoformat(),
         "dataAsOf": stock.get("asOf"),
         "broadMarketIndex": broad_code,
