@@ -622,6 +622,17 @@ def optimize(label, items, market_bars, broad_bars, broad_code, is_etf):
                 "holdoutPass": bool(fold_holdout_pass and continuous_pass),
                 "promoted": bool(train_pass and validation_pass and fold_holdout_pass and continuous_pass)
             }
+    # Cost sensitivity on the selected cap15 candidate; never used to rank or retune it.
+    cost_stress = {}
+    stress_candidate = best_by_sizing_mode.get("cap15")
+    if stress_candidate:
+        holdout_dates = [day for fold in folds[train_n+val_n:] for day in fold]
+        base_buy_fee = BUY_FEE
+        for multiplier in (1.0, 1.5, 2.0):
+            BUY_FEE = base_buy_fee * multiplier
+            stressed_run = simulate(holdout_dates, features, market, stress_candidate["config"], sell_fee*multiplier)
+            cost_stress[str(multiplier)+"x"] = summarize_continuous(stressed_run, holdout_dates)
+        BUY_FEE = base_buy_fee
     # Promotion uses only training/validation to choose the cap15 candidate;
     # the continuous final holdout is a sealed pass/fail check, never a ranking input.
     selected = best_by_sizing_mode.get("cap15")
@@ -641,6 +652,7 @@ def optimize(label, items, market_bars, broad_bars, broad_code, is_etf):
         "bestOverallByTrainValidation": best,
         "prequalifiedCount": len(prequalified),
         "sizingPrequalifiedCount": len(sizing_prequalified),
+        "costStressSensitivity": cost_stress,
         "positionSizingSensitivity": {
             "testedModes": ["equal25", "cap15", "risk006_cap15"],
             "baseConfigsTested": len(sizing_bases),
@@ -857,7 +869,7 @@ def main():
     broad_code, broad_market, broad_source = fetch_broad_market_index()
     print("Fetched broad market index", broad_code, "source", broad_source, "bars", len(broad_market), flush=True)
     report = {
-        "version": "2026.12.29.family-research.13",
+        "version": "2026.12.29.family-research.15",
         "generatedAt": dt.datetime.now(dt.timezone.utc).isoformat(),
         "dataAsOf": stock.get("asOf"),
         "broadMarketIndex": broad_code,
