@@ -212,7 +212,12 @@ def main():
     broad_code,broad,broad_source=engine.fetch_broad_market_index([x.get("date") for x in market])
     regimes=market_regimes(broad)
     families=("volume_surge","turnover_surge","rsi14","kdj","macd","volume_rsi","volume_macd","turnover_rsi","kdj_macd","volume_turnover_macd")
-    report={"version":"indicator-regime-research.1","generatedAt":dt.datetime.now(dt.timezone.utc).isoformat(),
+    raw_bars=[bar for item in items for bar in (item.get("history") or [])]
+    valid_turnover=sum(1 for bar in raw_bars if bar.get("turnover") not in (None, "", 0, "0") and float(bar.get("turnover")) > 0)
+    turnover_pct=valid_turnover/len(raw_bars)*100 if raw_bars else 0
+    if turnover_pct < 95:
+        raise RuntimeError("Turnover history coverage below 95%: "+str(valid_turnover)+"/"+str(len(raw_bars))+" ("+str(round(turnover_pct,2))+"%). Refusing to publish turnover-indicator results.")
+    report={"version":"indicator-regime-research.2","generatedAt":dt.datetime.now(dt.timezone.utc).isoformat(),
         "dataAsOf":audit.get("targetDate"),"universeAudit":audit,"marketIndex":{"code":broad_code,"source":broad_source},
         "regimeCounts":{k:list(regimes.values()).count(k) for k in ("bull","bear","sideways","unknown")},
         "method":{"signal":"daily close signal; next session open entry","exit":"opposite indicator signal, 2.5x signal-date ATR stop, or final available close","cost":"stock buy 0.125%, sell 0.175%","marketRegime":"broad index: close/MA20/MA60 and MA20 slope; point-in-time only"},
@@ -226,7 +231,7 @@ def main():
     # Research gate: minimum trade count and positive mean across every major regime;
     # promotion is intentionally impossible until a later untouched forward validation.
     report["limitations"]=["Current surviving-stock universe only; historical delisted/ST constituents are not reconstructed.",
-        "Turnover-rate history may be missing; no turnover signal is evaluated where source data is absent.",
+        "Turnover-rate history passed a 95% minimum coverage gate; report includes only rows with valid positive turnover values.",
         "Per-trade event study is not a portfolio equity curve and cannot be interpreted as deployable strategy performance.",
         "All indicator thresholds are exploratory and require untouched walk-forward confirmation."]
     OUT.write_text(json.dumps(report,ensure_ascii=False,indent=2),encoding="utf-8")
