@@ -106,8 +106,8 @@ def main():
    if a["close"]<=a["ma10"] and b["close"]>b["ma10"] and c["close"]>c["ma10"]:
     buy_events.setdefault(nxt["date"],[]).append({"code":code,"row":nxt,"rsi":c["rsi"],
       "strength":c["close"]/c["ma10"]-1 if c["ma10"] else 0,"signalDate":c["date"],
-      "volume_ratio":c.get("volume_ratio20"),"turnover_ratio":c.get("turnover_ratio20"),
-      "macd_hist":c.get("hist"),"k":c.get("k"),"d":c.get("d")})
+      "volume_ratio":c.get("volume_ratio"),"turnover_ratio":c.get("turnover_ratio"),
+      "macd_hist":c.get("macd_hist"),"k":c.get("k"),"d":c.get("d")})
    if b["close"]<b["ma10"] and c["close"]<c["ma10"]:
     sell_events.setdefault(nxt["date"],[]).append(code)
  dates=sorted(d for d in all_dates if d in regimes)
