@@ -1,0 +1,280 @@
+{
+  "version": "worldquant-alpha101-subset-1.0",
+  "generatedAt": "2026-12-29T10:34:34.881128+00:00",
+  "dataAsOf": "2026-12-28",
+  "universeCount": 91,
+  "calendarDays": 770,
+  "split": {
+    "trainEnd": "2025-11-20",
+    "validationEnd": "2026-06-09",
+    "finalHoldoutStart": "2026-06-09"
+  },
+  "source": {
+    "paper": "Kakushadze (2016), 101 Formulaic Alphas",
+    "paperUrl": "https://arxiv.org/abs/1601.00991",
+    "publicImplementations": [
+      "https://github.com/yli188/WorldQuant_alpha101_code",
+      "https://github.com/lvlh2/alpha101"
+    ],
+    "implementation": "Independent OHLCV-only implementation of Alpha 2,3,6,9,10,12,101 plus equal-rank ensemble."
+  },
+  "execution": {
+    "signal": "after close",
+    "entry": "next session open",
+    "exit": "5th session close",
+    "topK": 4,
+    "buyCost": 0.00125,
+    "sellCost": 0.00175,
+    "nonOverlappingCohorts": true
+  },
+  "results": [
+    {
+      "factor": "alpha002",
+      "validation": {
+        "period": "validation",
+        "start": "2025-11-20",
+        "end": "2026-06-09",
+        "periods": 26,
+        "trades": 104,
+        "returnPct": 17.773830797619205,
+        "annualizedPct": 37.317335875464266,
+        "maxDrawdownPct": -12.539478097281743,
+        "sharpe": 1.451692242143878,
+        "winRatePct": 48.07692307692308,
+        "meanPortfolio5dReturnPct": 0.6840430291488483
+      },
+      "finalHoldout": {
+        "period": "final_holdout",
+        "start": "2026-06-09",
+        "end": "2026-12-29",
+        "periods": 27,
+        "trades": 108,
+        "returnPct": -16.017406719694062,
+        "annualizedPct": -27.808401568928243,
+        "maxDrawdownPct": -22.100234169495693,
+        "sharpe": -1.0242707668369369,
+        "winRatePct": 50.92592592592593,
+        "meanPortfolio5dReturnPct": -0.5680721899626672
+      },
+      "holdoutPass": false
+    },
+    {
+      "factor": "alpha003",
+      "validation": {
+        "period": "validation",
+        "start": "2025-11-20",
+        "end": "2026-06-09",
+        "periods": 26,
+        "trades": 104,
+        "returnPct": 21.664381375638687,
+        "annualizedPct": 46.246700478547154,
+        "maxDrawdownPct": -8.414801556396,
+        "sharpe": 1.3670038143004277,
+        "winRatePct": 51.92307692307693,
+        "meanPortfolio5dReturnPct": 0.8477017715522925
+      },
+      "finalHoldout": {
+        "period": "final_holdout",
+        "start": "2026-06-09",
+        "end": "2026-12-29",
+        "periods": 27,
+        "trades": 108,
+        "returnPct": -8.804456123199412,
+        "annualizedPct": -15.805429376317726,
+        "maxDrawdownPct": -26.256118012300867,
+        "sharpe": -0.6104550328118061,
+        "winRatePct": 50.0,
+        "meanPortfolio5dReturnPct": -0.28746094686019996
+      },
+      "holdoutPass": false
+    },
+    {
+      "factor": "alpha006",
+      "validation": {
+        "period": "validation",
+        "start": "2025-11-20",
+        "end": "2026-06-09",
+        "periods": 26,
+        "trades": 104,
+        "returnPct": 24.41700684875221,
+        "annualizedPct": 52.728731416527694,
+        "maxDrawdownPct": -12.486153832230995,
+        "sharpe": 1.2923702664148422,
+        "winRatePct": 42.30769230769231,
+        "meanPortfolio5dReturnPct": 0.9692881553122472
+      },
+      "finalHoldout": {
+        "period": "final_holdout",
+        "start": "2026-06-09",
+        "end": "2026-12-29",
+        "periods": 27,
+        "trades": 108,
+        "returnPct": -2.704502055469671,
+        "annualizedPct": -4.989167355659707,
+        "maxDrawdownPct": -12.528195709886504,
+        "sharpe": -0.024918283267858467,
+        "winRatePct": 44.44444444444444,
+        "meanPortfolio5dReturnPct": -0.015008032116310636
+      },
+      "holdoutPass": false
+    },
+    {
+      "factor": "alpha009",
+      "validation": {
+        "period": "validation",
+        "start": "2025-11-20",
+        "end": "2026-06-09",
+        "periods": 26,
+        "trades": 104,
+        "returnPct": 123.15303806662942,
+        "annualizedPct": 373.97248130864836,
+        "maxDrawdownPct": -13.069449694787828,
+        "sharpe": 3.6755121099825594,
+        "winRatePct": 60.57692307692307,
+        "meanPortfolio5dReturnPct": 3.323925048537127
+      },
+      "finalHoldout": {
+        "period": "final_holdout",
+        "start": "2026-06-09",
+        "end": "2026-12-29",
+        "periods": 27,
+        "trades": 108,
+        "returnPct": -52.25816209545786,
+        "annualizedPct": -74.84573009209294,
+        "maxDrawdownPct": -62.141460597225496,
+        "sharpe": -1.803355252086794,
+        "winRatePct": 36.11111111111111,
+        "meanPortfolio5dReturnPct": -2.3039825567559276
+      },
+      "holdoutPass": false
+    },
+    {
+      "factor": "alpha010",
+      "validation": {
+        "period": "validation",
+        "start": "2025-11-20",
+        "end": "2026-06-09",
+        "periods": 26,
+        "trades": 104,
+        "returnPct": 123.15303806662942,
+        "annualizedPct": 373.97248130864836,
+        "maxDrawdownPct": -13.069449694787828,
+        "sharpe": 3.6755121099825594,
+        "winRatePct": 60.57692307692307,
+        "meanPortfolio5dReturnPct": 3.323925048537127
+      },
+      "finalHoldout": {
+        "period": "final_holdout",
+        "start": "2026-06-09",
+        "end": "2026-12-29",
+        "periods": 27,
+        "trades": 108,
+        "returnPct": -52.25816209545786,
+        "annualizedPct": -74.84573009209294,
+        "maxDrawdownPct": -62.141460597225496,
+        "sharpe": -1.803355252086794,
+        "winRatePct": 36.11111111111111,
+        "meanPortfolio5dReturnPct": -2.3039825567559276
+      },
+      "holdoutPass": false
+    },
+    {
+      "factor": "alpha012",
+      "validation": {
+        "period": "validation",
+        "start": "2025-11-20",
+        "end": "2026-06-09",
+        "periods": 26,
+        "trades": 104,
+        "returnPct": 117.59215778062995,
+        "annualizedPct": 351.3447887168465,
+        "maxDrawdownPct": -13.670715746228634,
+        "sharpe": 3.236271893130041,
+        "winRatePct": 52.88461538461539,
+        "meanPortfolio5dReturnPct": 3.273352269229994
+      },
+      "finalHoldout": {
+        "period": "final_holdout",
+        "start": "2026-06-09",
+        "end": "2026-12-29",
+        "periods": 27,
+        "trades": 108,
+        "returnPct": -45.97786470943592,
+        "annualizedPct": -68.31887515401614,
+        "maxDrawdownPct": -51.54266212380285,
+        "sharpe": -1.8614981314915875,
+        "winRatePct": 39.81481481481482,
+        "meanPortfolio5dReturnPct": -1.9785562417668865
+      },
+      "holdoutPass": false
+    },
+    {
+      "factor": "alpha101",
+      "validation": {
+        "period": "validation",
+        "start": "2025-11-20",
+        "end": "2026-06-09",
+        "periods": 26,
+        "trades": 104,
+        "returnPct": 68.63596192261252,
+        "annualizedPct": 175.38115853696553,
+        "maxDrawdownPct": -11.6222968878669,
+        "sharpe": 2.392416693000541,
+        "winRatePct": 46.15384615384615,
+        "meanPortfolio5dReturnPct": 2.2281430037699614
+      },
+      "finalHoldout": {
+        "period": "final_holdout",
+        "start": "2026-06-09",
+        "end": "2026-12-29",
+        "periods": 27,
+        "trades": 108,
+        "returnPct": 34.174675894735664,
+        "annualizedPct": 73.10849041636051,
+        "maxDrawdownPct": -15.690824904033452,
+        "sharpe": 1.606723832125895,
+        "winRatePct": 50.0,
+        "meanPortfolio5dReturnPct": 1.2328765156415344
+      },
+      "holdoutPass": false
+    },
+    {
+      "factor": "alpha101_ensemble",
+      "validation": {
+        "period": "validation",
+        "start": "2025-11-20",
+        "end": "2026-06-09",
+        "periods": 26,
+        "trades": 104,
+        "returnPct": 59.55546031695997,
+        "annualizedPct": 147.3639859558475,
+        "maxDrawdownPct": -4.36085936822328,
+        "sharpe": 3.7340897308450276,
+        "winRatePct": 50.96153846153846,
+        "meanPortfolio5dReturnPct": 1.8723905581905402
+      },
+      "finalHoldout": {
+        "period": "final_holdout",
+        "start": "2026-06-09",
+        "end": "2026-12-29",
+        "periods": 27,
+        "trades": 108,
+        "returnPct": -36.31111760967539,
+        "annualizedPct": -56.922339863644766,
+        "maxDrawdownPct": -41.39255046676974,
+        "sharpe": -2.869297297367816,
+        "winRatePct": 40.74074074074074,
+        "meanPortfolio5dReturnPct": -1.583080310225823
+      },
+      "holdoutPass": false
+    }
+  ],
+  "dataLimitations": [
+    "Current surviving-stock universe only; historical delisted/ST constituents not reconstructed.",
+    "No point-in-time universe, historical ST/suspension/limit-up fill simulation or market impact.",
+    "VWAP, industry neutralization and market-cap-dependent formulas are omitted; only formulas supported by available OHLCV are tested.",
+    "No factor weights were trained or tuned; equal-rank ensemble is a transparent baseline.",
+    "Results are research-only and cannot be promoted without repeated walk-forward and cost-stress validation."
+  ],
+  "status": "RESEARCH_ONLY_NOT_PROMOTED"
+}
