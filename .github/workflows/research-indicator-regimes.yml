@@ -1,0 +1,41 @@
+name: Panda Indicator and Market Regime Research
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/research-indicator-regimes.yml'
+      - 'scripts/research_indicator_regimes.py'
+      - 'scripts/research_strategy_families.py'
+      - 'stock-pool-data.json'
+  workflow_dispatch:
+  schedule:
+    - cron: '40 8 * * 1-5'
+permissions:
+  contents: write
+concurrency:
+  group: panda-indicator-regime-research
+  cancel-in-progress: true
+jobs:
+  research:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Validate and run indicator regime event studies
+        run: |
+          python3 -m py_compile scripts/research_strategy_families.py scripts/research_indicator_regimes.py
+          python3 scripts/research_indicator_regimes.py
+      - name: Publish indicator research report
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+users.noreply.github.com"
+          git add indicator-regime-research.json
+          if git diff --cached --quiet; then
+            echo "Indicator research report unchanged."
+          else
+            git commit -m "Publish indicator and market regime research"
+            git pull --rebase origin main
+            git push
+          fi
