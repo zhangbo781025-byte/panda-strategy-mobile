@@ -18,9 +18,8 @@ def main():
     engine.FAMILIES=SHORTLIST
     engine.HOLD_PERIODS=(5,7)
     stock=json.loads((ROOT/"stock-pool-data.json").read_text(encoding="utf-8"))
-    items=stock.get("items") or []
+    items,data_audit=engine.prepare_stock_research_universe(stock)
     market=stock.get("marketVane") or []
-    data_audit=engine.audit_stock_research_input(stock)
     if not data_audit["passed"] or len(market)<700:
         raise RuntimeError("Focused stock research blocked by input data quality gate: "+json.dumps({
             "stockAudit":data_audit,"marketBars":len(market)
