@@ -136,6 +136,7 @@ def simulate(series,dates,name):
     for day in dates:
         idx=date_index[day]
         prior=dates[idx-2] if idx>=2 else None
+        prior2=dates[idx-3] if idx>=3 else None
         # Both signal closes are known before the current session open.
         for code,p in list(pos.items()):
             row=bydate[code].get(day)
@@ -156,10 +157,10 @@ def simulate(series,dates,name):
         if previous:
             for code,rows in bydate.items():
                 if code in pos: continue
-                x=rows.get(prior); y=rows.get(previous)
+                z=rows.get(prior2); x=rows.get(prior); y=rows.get(previous)
                 todayrow=rows.get(day)
-                if not x or not y or not todayrow or x["ma10"] is None or y["ma10"] is None: continue
-                if x["close"]>x["ma10"] and y["close"]>y["ma10"]:
+                if not z or not x or not y or not todayrow or z["ma10"] is None or x["ma10"] is None or y["ma10"] is None: continue
+                if z["close"]<=z["ma10"] and x["close"]>x["ma10"] and y["close"]>y["ma10"]:
                     if entry_filter(name,y):
                         candidates.append((code,todayrow))
         candidates.sort(key=lambda z:z[0])
