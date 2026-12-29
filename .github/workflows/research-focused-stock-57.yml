@@ -1,4 +1,4 @@
-name: Focused Panda Stock Strategy 5-7 Day Research
+name: Archived legacy research (disabled)
 on:
   push:
     paths:
@@ -7,8 +7,6 @@ on:
       - "stock-pool-data.json"
       - ".github/workflows/research-focused-stock-57.yml"
   workflow_dispatch:
-  schedule:
-    - cron: '50 8 * * 1-5'
 permissions:
   contents: write
 concurrency:
@@ -16,6 +14,7 @@ concurrency:
   cancel-in-progress: true
 jobs:
   research:
+    if: false
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
