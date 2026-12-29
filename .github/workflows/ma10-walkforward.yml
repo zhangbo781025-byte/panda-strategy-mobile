@@ -1,0 +1,35 @@
+name: MA10 Walk-Forward Research
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'scripts/research_ma10_walkforward.py'
+      - '.github/workflows/ma10-walkforward.yml'
+      - 'stock-pool-data.json'
+  workflow_dispatch:
+  schedule:
+    - cron: '30 16 * * 1-5'
+permissions:
+  contents: write
+concurrency:
+  group: ma10-walkforward
+  cancel-in-progress: false
+jobs:
+  research:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Run walk-forward and cost stress research
+        run: python3 scripts/research_ma10_walkforward.py
+      - name: Publish report
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add ma10-walkforward-research.json
+          if ! git diff --cached --quiet; then
+            git commit -m "Publish MA10 walk-forward research"
+            git push
+          fi
