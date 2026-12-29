@@ -23,7 +23,7 @@ def avg(xs):
 
 def normalize_market_date(value):
     raw = str(value or "").strip()
-    match = re.match(r"^(\\d{4})[-/]?(\\d{2})[-/]?(\\d{2})", raw)
+    match = re.match(r"^(\d{4})[-/]?(\d{2})[-/]?(\d{2})", raw)
     if match:
         return "-".join(match.groups())
     return raw[:10].replace("/", "-")
