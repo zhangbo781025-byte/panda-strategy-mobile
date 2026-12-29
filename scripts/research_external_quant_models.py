@@ -59,7 +59,7 @@ def make_features(bars, i):
         f[f"VMA{n}"] = float(np.mean(v[-n:]) / (np.mean(v[-min(60,len(v)):]) + 1e-12))
         f[f"AMOUNT{n}"] = float(np.mean(a[-n:]) / (np.mean(a[-min(60,len(a)):]) + 1e-12))
     day_range = np.maximum(h[-14:] - l[-14:], 1e-12)
-    prev = np.r_[c[-15:-1], c[-14:-1]]
+    prev = c[-15:-1]
     tr = np.maximum(day_range, np.maximum(np.abs(h[-14:] - prev), np.abs(l[-14:] - prev)))
     f["ATR14"] = float(np.mean(tr) / c[-1])
     delta = np.diff(c[-15:])
