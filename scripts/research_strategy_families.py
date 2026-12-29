@@ -20,6 +20,8 @@ WINDOWS = 10
 WINDOW_DAYS = 70
 FAMILIES = ("trend", "breakout", "volume_breakout", "reversal", "residual", "dual_momentum", "pullback_trend", "volatility_adjusted", "low_vol_trend", "weekly_reversal", "residual_reversal", "momentum_skip5", "turnover_ordering", "ma_crossover", "donchian55", "high52_momentum", "volatility_breakout", "rsi2_mean_reversion", "relative_strength_trend", "qc_momentum_12m_skip21", "qc_short_term_reversal_21d", "qc_low_vol_252d", "qc_momentum_volume")
 HOLD_PERIODS = (5, 7, 10, 15)
+# Regime filters must use the broad-market index, never the corrupted 588110 series.
+MARKET_MODES = ("none", "broad_ma20ma60")
 
 
 def avg(xs):
@@ -530,7 +532,7 @@ def simulate(dates, features, market, cfg, sell_fee):
                 pending_sells.add(code)
 
         m = market.get(day)
-        if cfg["regime_exit"] and m and m.get("below20x2"):
+        if cfg["regime_exit"] and m and m.get("broad_below20x2"):
             pending_sells.update(positions.keys())
         planned_sells = sum(1 for code in pending_sells if code in positions)
         available_slots = min(MAX_POSITIONS, MAX_POSITIONS-len(positions)+planned_sells)
@@ -628,7 +630,7 @@ def optimize(label, items, market_bars, broad_bars, broad_code, is_etf):
         for upper, lower in threshold_pairs:
             for hold in HOLD_PERIODS:
                 for stop in ("0.06", "0.08", "0.10", "atr2.5"):
-                    for market_mode in ("none", "ma20", "broad_ma20ma60"):
+                    for market_mode in MARKET_MODES:
                         for regime_exit in (False, True):
                             configs.append({
                                 "family": family, "max_hold": hold, "stop": stop, "outlierUpper60Pct": upper, "outlierLower60Pct": lower,
