@@ -29,7 +29,7 @@ jobs:
       - name: Prepare mobile PWA for GitHub Pages subpath
         run: |
           mkdir -p _site
-          cp index.html manifest.json panda-icon.svg sw.js version.json recommendations.json stock-pool-data.json _site/
+          cp index.html manifest.json panda-icon.svg sw.js version.json recommendations.json stock-pool-data.json external-quant-tool-catalog.json external-model-research.json worldquant-alpha101-research.json alpha101-paper-log.json _site/
           if [ -f stock-pool-optimization.json ]; then cp stock-pool-optimization.json _site/; fi
           python3 - <<'PY'
           import json
