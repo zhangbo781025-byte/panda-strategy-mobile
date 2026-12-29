@@ -8,6 +8,7 @@ on:
       - 'scripts/research_indicator_portfolios.py'
       - 'scripts/research_strategy_families.py'
       - 'scripts/research_rsi_volume_turnover.py'
+      - 'scripts/research_ma10_filters.py'
       - 'stock-pool-data.json'
   workflow_dispatch:
   schedule:
@@ -31,15 +32,16 @@ jobs:
           git reset --hard origin/main
       - name: Validate and run event and portfolio research
         run: |
-          python3 -m py_compile scripts/research_strategy_families.py scripts/research_indicator_regimes.py scripts/research_indicator_portfolios.py scripts/research_rsi_volume_turnover.py
+          python3 -m py_compile scripts/research_strategy_families.py scripts/research_indicator_regimes.py scripts/research_indicator_portfolios.py scripts/research_rsi_volume_turnover.py scripts/research_ma10_filters.py
           python3 scripts/research_indicator_regimes.py
           python3 scripts/research_indicator_portfolios.py
           python3 scripts/research_rsi_volume_turnover.py
+          python3 scripts/research_ma10_filters.py
       - name: Publish indicator research reports
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+users.noreply.github.com"
-          git add indicator-regime-research.json indicator-portfolio-research.json rsi_volume_turnover-buy-research.json
+          git add indicator-regime-research.json indicator-portfolio-research.json rsi_volume_turnover-buy-research.json ma10-filter-research.json
           if git diff --cached --quiet; then
             echo "Indicator research reports unchanged."
           else
