@@ -1,6 +1,6 @@
 {
   "version": "external-model-1.1.0",
-  "generatedAt": "2026-12-29T11:09:53.697978+00:00",
+  "generatedAt": "2026-12-29T11:36:55.946100+00:00",
   "dataAsOf": "2026-12-28",
   "dataVersion": "2026.12.28.47",
   "sourceTool": "Qlib model-zoo methodology; local LightGBM, XGBoost and CatBoost estimators",
