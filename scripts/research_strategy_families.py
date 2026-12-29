@@ -545,6 +545,7 @@ def optimize(label, items, market_bars, broad_bars, broad_code, is_etf):
             m["broad_ma20_rising"] = b["ma20_rising"]
             m["broad_above20x2"] = b["above20x2"]
             m["broad_below20x2"] = b["below20x2"]
+            m["broad_r5"] = b["r5"]
             m["broad_r20"] = b["r20"]
             m["broad_r60"] = b["r60"]
     features = make_features(items)
@@ -591,7 +592,7 @@ def optimize(label, items, market_bars, broad_bars, broad_code, is_etf):
     evaluated.sort(key=lambda x:x["objective"], reverse=True)
     best = evaluated[0]
     family_summary = {}
-    for family in ("trend", "breakout", "volume_breakout", "reversal", "residual", "dual_momentum", "pullback_trend", "volatility_adjusted", "low_vol_trend"):
+    for family in ("trend", "breakout", "volume_breakout", "reversal", "residual", "dual_momentum", "pullback_trend", "volatility_adjusted", "low_vol_trend", "weekly_reversal", "residual_reversal", "momentum_skip5", "turnover_ordering"):
         group = [x for x in evaluated if x["config"]["family"] == family]
         family_summary[family] = {
             "configCount": len(group),
