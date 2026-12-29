@@ -15,21 +15,36 @@ OUT=ROOT/"ma10-walkforward-research.json"
 BUY_FEE,SELL_FEE,SLIP=0.00125,0.00175,0.001
 SLOTS=4
 FILTERS={
- "MA10基准": lambda r: True,
- "RSI45-70": lambda r: r is not None and 45<=r<=70,
- "RSI50-70": lambda r: r is not None and 50<=r<=70,
- "RSI45-65": lambda r: r is not None and 45<=r<=65,
- "RSI50-65": lambda r: r is not None and 50<=r<=65,
- "RSI40-70": lambda r: r is not None and 40<=r<=70,
- "RSI>=50": lambda r: r is not None and r>=50,
- "RSI>=55": lambda r: r is not None and r>=55,
- "RSI35-70": lambda r: r is not None and 35<=r<=70,
- "MA10非熊市": lambda r: True,
- "RSI45-70非熊市": lambda r: r is not None and 45<=r<=70,
- "RSI50-65非熊市": lambda r: r is not None and 50<=r<=65,
- "MA10仅牛市": lambda r: True,
- "RSI45-70仅牛市": lambda r: r is not None and 45<=r<=70,
- "MA10牛市震荡": lambda r: True,
+ "MA10基准": lambda x: True,
+ "RSI45-70": lambda x: x["rsi"] is not None and 45<=x["rsi"]<=70,
+ "RSI50-70": lambda x: x["rsi"] is not None and 50<=x["rsi"]<=70,
+ "RSI45-65": lambda x: x["rsi"] is not None and 45<=x["rsi"]<=65,
+ "RSI50-65": lambda x: x["rsi"] is not None and 50<=x["rsi"]<=65,
+ "RSI40-70": lambda x: x["rsi"] is not None and 40<=x["rsi"]<=70,
+ "RSI>=50": lambda x: x["rsi"] is not None and x["rsi"]>=50,
+ "RSI>=55": lambda x: x["rsi"] is not None and x["rsi"]>=55,
+ "RSI35-70": lambda x: x["rsi"] is not None and 35<=x["rsi"]<=70,
+ "MA10非熊市": lambda x: True,
+ "RSI45-70非熊市": lambda x: x["rsi"] is not None and 45<=x["rsi"]<=70,
+ "RSI50-65非熊市": lambda x: x["rsi"] is not None and 50<=x["rsi"]<=65,
+ "MA10仅牛市": lambda x: True,
+ "RSI45-70仅牛市": lambda x: x["rsi"] is not None and 45<=x["rsi"]<=70,
+ "MA10牛市震荡": lambda x: True,
+ "RSI40-60": lambda x: x["rsi"] is not None and 40<=x["rsi"]<=60,
+ "RSI45-60": lambda x: x["rsi"] is not None and 45<=x["rsi"]<=60,
+ "RSI50-60": lambda x: x["rsi"] is not None and 50<=x["rsi"]<=60,
+ "RSI40-65": lambda x: x["rsi"] is not None and 40<=x["rsi"]<=65,
+ "RSI35-60": lambda x: x["rsi"] is not None and 35<=x["rsi"]<=60,
+ "RSI45-60非熊市": lambda x: x["rsi"] is not None and 45<=x["rsi"]<=60,
+ "RSI50-60非熊市": lambda x: x["rsi"] is not None and 50<=x["rsi"]<=60,
+ "RSI40-65非熊市": lambda x: x["rsi"] is not None and 40<=x["rsi"]<=65,
+ "RSI45-65非熊市": lambda x: x["rsi"] is not None and 45<=x["rsi"]<=65,
+ "RSI45-70+量比1.2-3": lambda x: x["rsi"] is not None and 45<=x["rsi"]<=70 and x["volume_ratio"] is not None and 1.2<=x["volume_ratio"]<=3,
+ "RSI45-70+换手1.2-3": lambda x: x["rsi"] is not None and 45<=x["rsi"]<=70 and x["turnover_ratio"] is not None and 1.2<=x["turnover_ratio"]<=3,
+ "RSI50-65+量比1.2-3": lambda x: x["rsi"] is not None and 50<=x["rsi"]<=65 and x["volume_ratio"] is not None and 1.2<=x["volume_ratio"]<=3,
+ "RSI50-65+换手1.2-3": lambda x: x["rsi"] is not None and 50<=x["rsi"]<=65 and x["turnover_ratio"] is not None and 1.2<=x["turnover_ratio"]<=3,
+ "RSI45-70+MACD正": lambda x: x["rsi"] is not None and 45<=x["rsi"]<=70 and x["macd_hist"] is not None and x["macd_hist"]>0,
+ "RSI45-70+KDJ多头": lambda x: x["rsi"] is not None and 45<=x["rsi"]<=70 and x["k"] is not None and x["d"] is not None and x["k"]>x["d"],
 }
 REGIME_FILTERS={
  "MA10非熊市": lambda g:g in ("bull","sideways"),
@@ -38,6 +53,10 @@ REGIME_FILTERS={
  "MA10仅牛市": lambda g:g=="bull",
  "RSI45-70仅牛市": lambda g:g=="bull",
  "MA10牛市震荡": lambda g:g in ("bull","sideways"),
+ "RSI45-60非熊市": lambda g:g in ("bull","sideways"),
+ "RSI50-60非熊市": lambda g:g in ("bull","sideways"),
+ "RSI40-65非熊市": lambda g:g in ("bull","sideways"),
+ "RSI45-65非熊市": lambda g:g in ("bull","sideways"),
 }
 def stats(eq,trades,dates,regimes):
  if not eq:return {"trades":0}
@@ -86,7 +105,9 @@ def main():
    if None in (a["ma10"],b["ma10"],c["ma10"]):continue
    if a["close"]<=a["ma10"] and b["close"]>b["ma10"] and c["close"]>c["ma10"]:
     buy_events.setdefault(nxt["date"],[]).append({"code":code,"row":nxt,"rsi":c["rsi"],
-      "strength":c["close"]/c["ma10"]-1 if c["ma10"] else 0,"signalDate":c["date"]})
+      "strength":c["close"]/c["ma10"]-1 if c["ma10"] else 0,"signalDate":c["date"],
+      "volume_ratio":c.get("volume_ratio20"),"turnover_ratio":c.get("turnover_ratio20"),
+      "macd_hist":c.get("hist"),"k":c.get("k"),"d":c.get("d")})
    if b["close"]<b["ma10"] and c["close"]<c["ma10"]:
     sell_events.setdefault(nxt["date"],[]).append(code)
  dates=sorted(d for d in all_dates if d in regimes)
@@ -113,7 +134,7 @@ def main():
       "returnPct":(proceeds/prev["capital"]-1)*100})
     del positions[code]
    candidates=[x for x in buy_events.get(day,[]) if x["code"] not in positions
-    and FILTERS[name](x["rsi"])
+    and FILTERS[name](x)
     and REGIME_FILTERS.get(name,lambda g:True)(regimes.get(x["signalDate"],"unknown"))]
    candidates.sort(key=lambda x:(-x["strength"],x["code"]))
    for ev in candidates:
