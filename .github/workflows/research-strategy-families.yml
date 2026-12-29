@@ -20,9 +20,6 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - name: Install validated index data client
-        run: |
-          python3 -m pip install --disable-pip-version-check --no-cache-dir "akshare==1.20.89"
       - name: Validate and run independent strategy-family backtests
         run: |
           python3 -m py_compile scripts/research_strategy_families.py
