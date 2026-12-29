@@ -20,6 +20,13 @@ def avg(xs):
     return sum(xs) / len(xs) if xs else None
 
 
+def normalize_market_date(value):
+    raw = str(value or "").strip()[:10].replace("/", "-")
+    if len(raw) == 8 and raw.isdigit():
+        return raw[:4] + "-" + raw[4:6] + "-" + raw[6:8]
+    return raw
+
+
 def fetch_broad_market_index():
     """Fetch CSI All Share (000985), falling back to Shanghai Composite (000001)."""
     errors = []
@@ -51,7 +58,7 @@ def fetch_broad_market_index():
                     if close <= 0:
                         continue
                     bars.append({
-                        "date": a[0], "open": float(a[1] or close),
+                        "date": normalize_market_date(a[0]), "open": float(a[1] or close),
                         "close": close, "high": float(a[3] or close),
                         "low": float(a[4] or close)
                     })
@@ -89,7 +96,7 @@ def fetch_broad_market_index():
                     date, op, close, high, low = row[:5]
                     op, close, high, low = float(op or close), float(close or 0), float(high or close), float(low or close)
                 if close > 0:
-                    bars.append({"date": str(date)[:10], "open": op, "close": close, "high": high, "low": low})
+                    bars.append({"date": normalize_market_date(date), "open": op, "close": close, "high": high, "low": low})
             if len(bars) >= 700:
                 bars.sort(key=lambda x:x["date"])
                 valid, quality = validate_index_series(bars)
@@ -114,7 +121,7 @@ def fetch_broad_market_index():
                 close = float(row.get("close") or 0)
                 if close > 0:
                     bars.append({
-                        "date": str(row.get("day") or row.get("date"))[:10],
+                        "date": normalize_market_date(row.get("day") or row.get("date")),
                         "open": float(row.get("open") or close), "close": close,
                         "high": float(row.get("high") or close), "low": float(row.get("low") or close)
                     })
@@ -643,6 +650,9 @@ def optimize(label, items, market_bars, broad_bars, broad_code, is_etf):
     return {
         "universe": label, "asOf": calendar[-1], "start": folds[0][0], "end": folds[-1][-1],
         "universeCount": len(items), "marketBars": len(market_bars),
+        "marketDateRange": [market_bars[0]["date"], market_bars[-1]["date"]],
+        "broadDateRange": [broad_bars[0]["date"], broad_bars[-1]["date"]],
+        "broadCalendarCoveragePct": sum(1 for bar in market_bars if bar["date"] in {b["date"] for b in broad_bars})/len(market_bars)*100,
         "historyBarsMin": min(len(x.get("history") or []) for x in items),
         "historyBarsMedian": sorted(len(x.get("history") or []) for x in items)[len(items)//2],
         "windows": [{"start": f[0], "end": f[-1], "days": len(f),
@@ -870,7 +880,7 @@ def main():
     broad_code, broad_market, broad_source = fetch_broad_market_index()
     print("Fetched broad market index", broad_code, "source", broad_source, "bars", len(broad_market), flush=True)
     report = {
-        "version": "2026.12.29.family-research.15",
+        "version": "2026.12.29.family-research.16",
         "generatedAt": dt.datetime.now(dt.timezone.utc).isoformat(),
         "dataAsOf": stock.get("asOf"),
         "broadMarketIndex": broad_code,
