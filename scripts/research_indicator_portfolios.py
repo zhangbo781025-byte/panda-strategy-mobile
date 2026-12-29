@@ -15,35 +15,37 @@ MAX_POSITIONS=4
 START=1.0
 
 def stats(equity, dates, trades, regimes_by_date, open_positions):
-    vals=[x for x in equity if x is not None]
-    rets=[vals[i]/vals[i-1]-1 for i in range(1,len(vals)) if vals[i-1]>0]
-    total=(vals[-1]/START-1)*100 if vals else None
+    # Equity contains end-of-session liquidation NAV. Each daily return is
+    # attributed only to that session's regime; no spanning across regimes.
+    rets=[]
+    prev=START
+    daily=[]
+    for value in equity:
+        r=value/prev-1 if prev>0 else 0.0
+        rets.append(r); daily.append(r); prev=value
+    total=(equity[-1]/START-1)*100 if equity else None
     years=max(len(rets)/252,1/252)
-    cagr=((vals[-1]/START)**(1/years)-1)*100 if vals and vals[-1]>0 else -100
+    cagr=((equity[-1]/START)**(1/years)-1)*100 if equity and equity[-1]>0 else -100
     peak=START; mdd=0; ddlen=0; maxddlen=0
-    for v in vals:
+    for v in equity:
         peak=max(peak,v)
         dd=v/peak-1 if peak else 0
-        if dd<mdd: mdd=dd
+        mdd=min(mdd,dd)
         if dd<0: ddlen+=1; maxddlen=max(maxddlen,ddlen)
         else: ddlen=0
     vol=statistics.pstdev(rets)*math.sqrt(252) if len(rets)>1 else 0
-    sharpe=(statistics.mean(rets)*252)/(vol) if vol>0 else None
+    sharpe=(statistics.mean(rets)*252)/vol if vol>0 else None
     wins=[t["returnPct"] for t in trades if t["returnPct"]>0]
     losses=[t["returnPct"] for t in trades if t["returnPct"]<0]
     gp=sum(wins); gl=abs(sum(losses))
     byreg={}
     for rg in ("bull","bear","sideways","unknown"):
-        ids=[i for i,d in enumerate(dates) if regimes_by_date.get(d)==rg]
-        if len(ids)>1:
-            a,b=ids[0],ids[-1]
-            byreg[rg]=round((equity[b]/equity[a]-1)*100,2) if equity[a] else None
+        group=[daily[i] for i,d in enumerate(dates) if i<len(daily) and regimes_by_date.get(d)==rg]
+        byreg[rg]=round(((math.prod(1+x for x in group)-1)*100),2) if group else None
     yearly={}
     for y in sorted({d[:4] for d in dates}):
-        ids=[i for i,d in enumerate(dates) if d.startswith(y)]
-        if ids:
-            a,b=ids[0],ids[-1]
-            yearly[y]=round((equity[b]/equity[a]-1)*100,2) if equity[a] else None
+        group=[daily[i] for i,d in enumerate(dates) if i<len(daily) and d.startswith(y)]
+        yearly[y]=round((math.prod(1+x for x in group)-1)*100,2) if group else None
     return {"totalReturnPct":round(total,3),"annualizedReturnPct":round(cagr,3),
       "maxDrawdownPct":round(mdd*100,3),"sharpe":round(sharpe,3) if sharpe is not None else None,
       "calmar":round(cagr/abs(mdd*100),3) if mdd<0 else None,
@@ -83,11 +85,10 @@ def run_portfolio(name, components, regime_filter, dates, by_code, regimes):
                 if prevclose and op<=prevclose*0.905 and float(bar.get("close") or 0)<=prevclose*0.905:
                     pos["prev_close"]=float(bar.get("close") or prevclose)
                     continue
-                gross=exit_px/pos["entry"]
-                net_factor=(1-BUY_FEE)*gross*(1-SELL_FEE-SLIPPAGE)
-                cash+=pos["shares"]*exit_px*(1-SELL_FEE-SLIPPAGE)
+                proceeds=pos["shares"]*exit_px*(1-SELL_FEE-SLIPPAGE)
+                cash+=proceeds
                 trades.append({"code":code,"entryDate":pos["entryDate"],"exitDate":day,
-                    "returnPct":(pos["shares"]*exit_px*(1-SELL_FEE-SLIPPAGE)/pos["capital"]-1)*100,"reason":reason})
+                    "returnPct":(proceeds/pos["capital"]-1)*100,"reason":reason})
                 del positions[code]
             else:
                 pos["prev_close"]=float(bar.get("close") or row["close"])
@@ -120,7 +121,7 @@ def run_portfolio(name, components, regime_filter, dates, by_code, regimes):
             cash-=capital
             atr=signalrow.get("atr14")
             stop=fill-2.5*atr if atr and atr>0 else None
-            positions[code]={"entry":fill,"entryDate":day,"capital":capital,
+            positions[code]={"entry":fill,"entryDate":day,"capital":capital,"shares":shares,
                 "stop":stop,"prev_close":float(bar.get("close") or today["close"]),
                 "states":signalrow["states"]}
         nav=cash
@@ -137,9 +138,9 @@ def run_portfolio(name, components, regime_filter, dates, by_code, regimes):
         for code,pos in list(positions.items()):
             row=by_code.get(code,{}).get(last)
             px=float(row["close"]) if row else pos["entry"]
-            factor=(1-BUY_FEE)*(px/pos["entry"])*(1-SELL_FEE-SLIPPAGE)
+            proceeds=pos["shares"]*px*(1-SELL_FEE-SLIPPAGE)
             trades.append({"code":code,"entryDate":pos["entryDate"],"exitDate":last,
-                "returnPct":(factor-1)*100,"reason":"end_mark"})
+                "returnPct":(proceeds/pos["capital"]-1)*100,"reason":"end_mark"})
         positions.clear()
     return stats(equity,dates,trades,regimes,0),equity,trades
 
@@ -187,7 +188,7 @@ def main():
     report={"version":"indicator-portfolio-research.1","generatedAt":dt.datetime.now(dt.timezone.utc).isoformat(),
       "dataAsOf":audit.get("targetDate"),"universeAudit":audit,"marketIndex":{"code":broad_code,"source":source},
       "method":{"signal":"daily close; next session open","portfolio":"equal capital slots, maximum four concurrent positions; idle cash retained",
-      "execution":"buy/sell fee plus 0.1% slippage each side; conservative 9.5% limit-up/down execution block approximation",
+      "execution":"buy fee 0.125% is deducted from invested capital; shares are calculated after fee and buy slippage; sell proceeds deduct 0.175% fee and 0.1% slippage; conservative 9.5% limit-up/down execution block approximation",
       "exit":"opposite component signal or 2.5x ATR stop; remaining positions marked to final close",
       "regime":"broad index close/MA20/MA60 and MA20 slope; point-in-time"},
       "results":output,"annualizedReturnRanking":[{"rank":i+1,"strategy":x[1],"annualizedReturnPct":x[0],
