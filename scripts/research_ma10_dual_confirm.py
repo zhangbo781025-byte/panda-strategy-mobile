@@ -124,7 +124,7 @@ def run_portfolio(by_code, dates, regimes, filter_name, cost_mult=1.0):
         for code,pos in positions.items():
             row=by_code.get(code,{}).get(day)
             if row:
-                nav+=pos["shares"]*float(row["close"])
+                nav+=pos["shares"]*float(row["close"])*(1-sell_cost)
             else:
                 nav+=pos["capital"]
         equity.append(nav)
