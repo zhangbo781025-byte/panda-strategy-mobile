@@ -1,4 +1,4 @@
-name: Research Panda Strategy Families
+name: Archived legacy research (disabled)
 on:
   push:
     branches: [main]
@@ -9,8 +9,6 @@ on:
       - 'recommendations.json'
   # Full 23-family exhaustive search runs on weekdays; each run is a bounded research cycle.
   workflow_dispatch:
-  schedule:
-    - cron: '20 8 * * 1-5'
 permissions:
   contents: write
 concurrency:
@@ -18,6 +16,7 @@ concurrency:
   cancel-in-progress: true
 jobs:
   research:
+    if: false
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
