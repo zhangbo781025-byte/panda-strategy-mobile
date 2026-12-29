@@ -29,10 +29,16 @@ jobs:
         id: refresh
         continue-on-error: true
         run: python3 scripts/refresh_stock_pool.py
+      - name: Enrich turnover-rate history from Eastmoney
+        if: always() && hashFiles('stock-pool-data.json') != ''
+        continue-on-error: true
+        run: |
+          python3 -m py_compile scripts/enrich_stock_turnover.py
+          python3 scripts/enrich_stock_turnover.py
       - name: Report data coverage
         if: always()
         run: |
-          python3 -c 'import json; d=json.load(open("stock-pool-data.json",encoding="utf-8")); print("Pool:",d.get("poolCount"),"Valid:",d.get("valid"),"Unavailable:",len(d.get("unavailable",[])),"AsOf:",d.get("asOf")); print("Sources:",d.get("sourceSummary")); print("Backtest:",d.get("backtestSummary")); [print("MISSING",x.get("code"),x.get("name"),x.get("error")) for x in d.get("unavailable",[])]'
+          python3 -c 'import json; d=json.load(open("stock-pool-data.json",encoding="utf-8")); print("Pool:",d.get("poolCount"),"Valid:",d.get("valid"),"Unavailable:",len(d.get("unavailable",[])),"AsOf:",d.get("asOf")); print("Sources:",d.get("sourceSummary")); print("Turnover audit:",d.get("turnoverDataAudit")); print("Backtest:",d.get("backtestSummary")); [print("MISSING",x.get("code"),x.get("name"),x.get("error")) for x in d.get("unavailable",[])]'
       - name: Commit stock pool data and backtest
         if: always() && hashFiles('stock-pool-data.json') != ''
         run: |
