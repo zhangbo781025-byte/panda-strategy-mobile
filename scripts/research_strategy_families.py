@@ -227,6 +227,9 @@ def make_features(items):
                 "prev_high20": max(h[i-20:i]) if i >= 20 else None,
                 "prev_low10": min(l[i-10:i]) if i >= 10 else None,
                 "volume_ratio20": (v[i] / avg(v[i-20:i])) if i >= 20 and avg(v[i-20:i]) else None,
+                "vol20": (math.sqrt(avg([(x-avg([(c[k]/c[k-1]-1)*100 for k in range(max(1, i-19), i+1)]))**2 for x in [(c[k]/c[k-1]-1)*100 for k in range(max(1, i-19), i+1)]])) if i >= 20 else None,
+                "ma20_distance_pct": (c[i]/ma(20)-1)*100 if ma(20) else None,
+                "atr_pct": (avg(trs)/c[i]*100) if len(trs)==14 and c[i] else None,
                 "prev": bars[i-1] if i else None
             }
         out[item["code"]] = rows
@@ -288,6 +291,21 @@ def signal_score(f, family, m, outlier_upper, outlier_lower):
         if not (c > f["ma60"] and f["r20"] > 0 and f["r60"] > 0):
             return None
         return 0.35*f["r20"] + 0.65*f["r60"]
+    if family == "pullback_trend":
+        d = f.get("ma20_distance_pct")
+        if d is None or not (c > f["ma60"] and f["ma20"] > f["ma60"] and f["ma20"] > f["ma20_prev5"] and f["r60"] > 0 and -6 <= f["r5"] <= 2.5 and -3.5 <= d <= 2.0 and f["rsi2"] <= 60):
+            return None
+        return 0.50*f["r60"] + 0.30*f["r20"] + 0.20*max(-f["r5"], 0) - 0.35*abs(d)
+    if family == "volatility_adjusted":
+        vol = f.get("vol20")
+        if not vol or not (c > f["ma20"] > f["ma60"] and f["ma20"] > f["ma20_prev5"] and f["r20"] > 1 and f["r60"] > 0):
+            return None
+        return (0.40*f["r20"] + 0.60*f["r60"]) / max(vol, 0.5)
+    if family == "low_vol_trend":
+        vol = f.get("vol20")
+        if vol is None or not (c > f["ma20"] > f["ma60"] and f["ma20"] > f["ma20_prev5"] and f["r20"] > 0 and f["r60"] > 0 and vol <= 4.5):
+            return None
+        return 0.35*f["r20"] + 0.65*f["r60"] - 0.50*vol
     return None
 
 
@@ -508,7 +526,7 @@ def optimize(label, items, market_bars, broad_bars, broad_code, is_etf):
     outlier_upper, outlier_lower = (50, -30) if is_etf else (80, -40)
     configs = []
     threshold_pairs = ([(50, -25), (80, -40), (120, -50)] if not is_etf else [(30, -20), (50, -30), (80, -40)])
-    for family in ("trend", "breakout", "volume_breakout", "reversal", "residual", "dual_momentum"):
+    for family in ("trend", "breakout", "volume_breakout", "reversal", "residual", "dual_momentum", "pullback_trend", "volatility_adjusted", "low_vol_trend"):
         for upper, lower in threshold_pairs:
             for hold in (5, 7, 10):
                 for stop in ("0.06", "0.08", "0.10", "atr2.5"):
@@ -544,7 +562,7 @@ def optimize(label, items, market_bars, broad_bars, broad_code, is_etf):
     evaluated.sort(key=lambda x:x["objective"], reverse=True)
     best = evaluated[0]
     family_summary = {}
-    for family in ("trend", "breakout", "volume_breakout", "reversal", "residual", "dual_momentum"):
+    for family in ("trend", "breakout", "volume_breakout", "reversal", "residual", "dual_momentum", "pullback_trend", "volatility_adjusted", "low_vol_trend"):
         group = [x for x in evaluated if x["config"]["family"] == family]
         family_summary[family] = {
             "configCount": len(group),
@@ -746,7 +764,7 @@ def benchmark_continuous(bars, dates):
     }
 
 
-def run_combined_portfolio(stocks, etfs, market_bars, broad_bars, stock_cfg, etf_cfg):
+def run_combined_portfolio(stocks, etfs, market_bars, broad_bars, broad_code, stock_cfg, etf_cfg):
     market = make_market_features(market_bars)
     broad = make_market_features(broad_bars)
     for day, m in market.items():
@@ -848,7 +866,7 @@ def run_combined_portfolio(stocks, etfs, market_bars, broad_bars, stock_cfg, etf
     } for x in allocation_results]
     selected["benchmarks"] = {
         "588110": benchmark_continuous(market_bars, holdout_dates),
-        "000985": benchmark_continuous(broad_bars, holdout_dates)
+        broad_code: benchmark_continuous(broad_bars, holdout_dates)
     }
     selected["status"] = "ROBUST_HOLDOUT_PASS" if selected["promoted"] else "NO_ROBUST_HOLDOUT_PASS"
     selected["note"] = "股票与ETF仓位比例仅由训练+验证期决定；最终210交易日连续留出期不重置资金。单只持仓不超过总资金15%，总持仓上限60%，至少保留40%现金。"
@@ -902,7 +920,7 @@ def main():
     }
     print("Fetched broad market index", broad_code, "source", broad_source, "diagnostics", json.dumps(broad_diagnostics, ensure_ascii=False), flush=True)
     report = {
-        "version": "2026.12.29.family-research.20",
+        "version": "2026.12.29.family-research.21",
         "generatedAt": dt.datetime.now(dt.timezone.utc).isoformat(),
         "dataAsOf": stock.get("asOf"),
         "broadMarketIndex": broad_code,
@@ -910,10 +928,10 @@ def main():
         "broadMarketDiagnostics": broad_diagnostics,
         "stock": optimize("个股", stocks, market, broad_market, broad_code, False),
         "etf": optimize("ETF", etfs, market, broad_market, broad_code, True),
-        "researchNote": "六类量化策略、极端涨跌过滤、市场过滤、仓位和股票/ETF比例敏感性比较；训练/验证用于选择，最终210交易日留出期连续验证；基准指数日线需通过价格跳变与日期连续性检查。"
+        "researchNote": "九类量化策略（新增趋势回踩、波动率调整动量、低波趋势）、极端涨跌过滤、市场过滤、仓位和股票/ETF比例敏感性比较；训练/验证用于选择，最终210交易日留出期连续验证；宽基指数代码与基准标签一致，日线需通过价格跳变与日期连续性检查。"
     }
     report["combinedPortfolio"] = run_combined_portfolio(
-        stocks, etfs, market, broad_market,
+        stocks, etfs, market, broad_market, broad_code,
         (report["stock"]["selectedByTrainValidation"] or report["stock"]["positionSizingSensitivity"]["bestByMode"]["cap15"])["config"],
         (report["etf"]["selectedByTrainValidation"] or report["etf"]["positionSizingSensitivity"]["bestByMode"]["cap15"])["config"]
     )
