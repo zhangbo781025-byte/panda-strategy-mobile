@@ -1,6 +1,6 @@
 {
   "version": "indicator-regime-research.3",
-  "generatedAt": "2026-12-29T14:46:54.877831+00:00",
+  "generatedAt": "2026-12-29T21:15:28.548779+00:00",
   "dataAsOf": "2026-12-29",
   "universeAudit": {
     "passed": true,
@@ -42,7 +42,7 @@
   },
   "marketIndex": {
     "code": "000001",
-    "source": "东方财富"
+    "source": "腾讯财经"
   },
   "regimeCounts": {
     "bull": 331,
