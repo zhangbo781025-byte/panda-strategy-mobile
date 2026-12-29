@@ -1,0 +1,380 @@
+{
+  "version": "ma10-filter-research.1",
+  "generatedAt": "2026-12-29T22:41:38.307057+00:00",
+  "dataAsOf": "2026-12-29",
+  "universe": {
+    "stocks": 88,
+    "historyBarsMin": 260,
+    "source": {
+      "东方财富日K": 91
+    },
+    "turnoverAudit": {
+      "source": "东方财富日K字段f61",
+      "matchedBars": 33035,
+      "totalBars": 66941,
+      "matchedCoveragePct": 49.35,
+      "updatedBars": 101,
+      "lowCoverageCount": 0,
+      "lowCoverage": []
+    }
+  },
+  "method": {
+    "trigger": "Only two consecutive completed daily closes above/below MA10; indicators never trigger exits or entries independently.",
+    "execution": "Signal confirmed at close; next session open execution. A final-close signal cannot be filled before that same close without intraday point-in-time data.",
+    "portfolio": "Four equal capital slots; daily mark-to-market; 9.5% limit-up/down approximation; buy fee 0.125%, sell fee 0.175%, slippage 0.1% each side.",
+    "chip": "Estimated from rolling 120 daily OHLCV bars; volume spread uniformly over each bar low-high range, exponential recency decay 60 sessions, 60 price bins. Not exchange-disclosed real holder cost distribution.",
+    "limitations": [
+      "Survivorship bias: source is current surviving stock pool; delisted/ST history not reconstructed.",
+      "Daily OHLCV cannot validate pre-close fills; next-open execution is used to avoid look-ahead bias.",
+      "Limit-up/down block is approximate; historical ST-specific limits, suspensions, corporate actions and exact fills require further validation.",
+      "Chip distribution is a proxy estimate, not true investor holdings."
+    ]
+  },
+  "results": {
+    "MA10基准": {
+      "totalReturnPct": 102.926,
+      "annualizedReturnPct": 26.062,
+      "maxDrawdownPct": -20.111,
+      "sharpe": 1.036,
+      "trades": 303,
+      "winRatePct": 33.99,
+      "profitFactor": 1.528
+    },
+    "RSI温和强势(45-70)": {
+      "totalReturnPct": 141.474,
+      "annualizedReturnPct": 33.445,
+      "maxDrawdownPct": -14.448,
+      "sharpe": 1.536,
+      "trades": 283,
+      "winRatePct": 37.81,
+      "profitFactor": 1.841
+    },
+    "RSI低位反转(30-50)": {
+      "totalReturnPct": 60.989,
+      "annualizedReturnPct": 16.863,
+      "maxDrawdownPct": -19.768,
+      "sharpe": 0.817,
+      "trades": 283,
+      "winRatePct": 34.63,
+      "profitFactor": 1.444
+    },
+    "KDJ多头(K>D)": {
+      "totalReturnPct": 100.291,
+      "annualizedReturnPct": 25.524,
+      "maxDrawdownPct": -26.216,
+      "sharpe": 0.991,
+      "trades": 296,
+      "winRatePct": 35.14,
+      "profitFactor": 1.512
+    },
+    "KDJ金叉": {
+      "totalReturnPct": -0.821,
+      "annualizedReturnPct": -0.269,
+      "maxDrawdownPct": -32.338,
+      "sharpe": 0.098,
+      "trades": 247,
+      "winRatePct": 34.01,
+      "profitFactor": 0.993
+    },
+    "MACD柱为正": {
+      "totalReturnPct": 87.61,
+      "annualizedReturnPct": 22.865,
+      "maxDrawdownPct": -19.1,
+      "sharpe": 0.944,
+      "trades": 304,
+      "winRatePct": 35.86,
+      "profitFactor": 1.48
+    },
+    "MACD柱改善": {
+      "totalReturnPct": 92.163,
+      "annualizedReturnPct": 23.833,
+      "maxDrawdownPct": -30.377,
+      "sharpe": 0.926,
+      "trades": 304,
+      "winRatePct": 32.89,
+      "profitFactor": 1.427
+    },
+    "成交量温和放大(1.2-3倍)": {
+      "totalReturnPct": 129.054,
+      "annualizedReturnPct": 31.159,
+      "maxDrawdownPct": -21.438,
+      "sharpe": 1.287,
+      "trades": 253,
+      "winRatePct": 39.53,
+      "profitFactor": 1.802
+    },
+    "换手率温和放大(1.2-3倍)": {
+      "totalReturnPct": 132.37,
+      "annualizedReturnPct": 31.777,
+      "maxDrawdownPct": -24.294,
+      "sharpe": 1.256,
+      "trades": 251,
+      "winRatePct": 41.43,
+      "profitFactor": 1.837
+    },
+    "量价齐升": {
+      "totalReturnPct": 97.198,
+      "annualizedReturnPct": 24.886,
+      "maxDrawdownPct": -22.563,
+      "sharpe": 0.989,
+      "trades": 205,
+      "winRatePct": 41.95,
+      "profitFactor": 1.679
+    },
+    "筹码获利盘适中(30-75%)": {
+      "totalReturnPct": 12.756,
+      "annualizedReturnPct": 4.007,
+      "maxDrawdownPct": -27.087,
+      "sharpe": 0.281,
+      "trades": 285,
+      "winRatePct": 34.39,
+      "profitFactor": 1.077
+    },
+    "筹码集中且套牢盘低": {
+      "totalReturnPct": 82.185,
+      "annualizedReturnPct": 21.691,
+      "maxDrawdownPct": -19.76,
+      "sharpe": 0.906,
+      "trades": 271,
+      "winRatePct": 34.69,
+      "profitFactor": 1.457
+    },
+    "RSI+成交量": {
+      "totalReturnPct": 84.012,
+      "annualizedReturnPct": 22.089,
+      "maxDrawdownPct": -17.122,
+      "sharpe": 0.95,
+      "trades": 253,
+      "winRatePct": 37.94,
+      "profitFactor": 1.527
+    },
+    "KDJ+MACD": {
+      "totalReturnPct": 134.28,
+      "annualizedReturnPct": 32.131,
+      "maxDrawdownPct": -17.24,
+      "sharpe": 1.266,
+      "trades": 274,
+      "winRatePct": 37.96,
+      "profitFactor": 1.728
+    },
+    "RSI+KDJ+MACD": {
+      "totalReturnPct": 101.776,
+      "annualizedReturnPct": 25.828,
+      "maxDrawdownPct": -23.682,
+      "sharpe": 1.062,
+      "trades": 270,
+      "winRatePct": 38.89,
+      "profitFactor": 1.613
+    },
+    "量能+换手率": {
+      "totalReturnPct": 105.682,
+      "annualizedReturnPct": 26.619,
+      "maxDrawdownPct": -23.898,
+      "sharpe": 1.058,
+      "trades": 261,
+      "winRatePct": 37.93,
+      "profitFactor": 1.623
+    },
+    "筹码+MACD": {
+      "totalReturnPct": 2.137,
+      "annualizedReturnPct": 0.694,
+      "maxDrawdownPct": -27.301,
+      "sharpe": 0.154,
+      "trades": 263,
+      "winRatePct": 32.7,
+      "profitFactor": 1.003
+    },
+    "RSI+量能+筹码": {
+      "totalReturnPct": 87.07,
+      "annualizedReturnPct": 22.749,
+      "maxDrawdownPct": -25.907,
+      "sharpe": 0.983,
+      "trades": 199,
+      "winRatePct": 40.2,
+      "profitFactor": 1.645
+    }
+  },
+  "ranking": [
+    {
+      "strategy": "RSI温和强势(45-70)",
+      "totalReturnPct": 141.474,
+      "annualizedReturnPct": 33.445,
+      "maxDrawdownPct": -14.448,
+      "sharpe": 1.536,
+      "trades": 283,
+      "winRatePct": 37.81,
+      "profitFactor": 1.841
+    },
+    {
+      "strategy": "KDJ+MACD",
+      "totalReturnPct": 134.28,
+      "annualizedReturnPct": 32.131,
+      "maxDrawdownPct": -17.24,
+      "sharpe": 1.266,
+      "trades": 274,
+      "winRatePct": 37.96,
+      "profitFactor": 1.728
+    },
+    {
+      "strategy": "换手率温和放大(1.2-3倍)",
+      "totalReturnPct": 132.37,
+      "annualizedReturnPct": 31.777,
+      "maxDrawdownPct": -24.294,
+      "sharpe": 1.256,
+      "trades": 251,
+      "winRatePct": 41.43,
+      "profitFactor": 1.837
+    },
+    {
+      "strategy": "成交量温和放大(1.2-3倍)",
+      "totalReturnPct": 129.054,
+      "annualizedReturnPct": 31.159,
+      "maxDrawdownPct": -21.438,
+      "sharpe": 1.287,
+      "trades": 253,
+      "winRatePct": 39.53,
+      "profitFactor": 1.802
+    },
+    {
+      "strategy": "量能+换手率",
+      "totalReturnPct": 105.682,
+      "annualizedReturnPct": 26.619,
+      "maxDrawdownPct": -23.898,
+      "sharpe": 1.058,
+      "trades": 261,
+      "winRatePct": 37.93,
+      "profitFactor": 1.623
+    },
+    {
+      "strategy": "MA10基准",
+      "totalReturnPct": 102.926,
+      "annualizedReturnPct": 26.062,
+      "maxDrawdownPct": -20.111,
+      "sharpe": 1.036,
+      "trades": 303,
+      "winRatePct": 33.99,
+      "profitFactor": 1.528
+    },
+    {
+      "strategy": "RSI+KDJ+MACD",
+      "totalReturnPct": 101.776,
+      "annualizedReturnPct": 25.828,
+      "maxDrawdownPct": -23.682,
+      "sharpe": 1.062,
+      "trades": 270,
+      "winRatePct": 38.89,
+      "profitFactor": 1.613
+    },
+    {
+      "strategy": "KDJ多头(K>D)",
+      "totalReturnPct": 100.291,
+      "annualizedReturnPct": 25.524,
+      "maxDrawdownPct": -26.216,
+      "sharpe": 0.991,
+      "trades": 296,
+      "winRatePct": 35.14,
+      "profitFactor": 1.512
+    },
+    {
+      "strategy": "量价齐升",
+      "totalReturnPct": 97.198,
+      "annualizedReturnPct": 24.886,
+      "maxDrawdownPct": -22.563,
+      "sharpe": 0.989,
+      "trades": 205,
+      "winRatePct": 41.95,
+      "profitFactor": 1.679
+    },
+    {
+      "strategy": "MACD柱改善",
+      "totalReturnPct": 92.163,
+      "annualizedReturnPct": 23.833,
+      "maxDrawdownPct": -30.377,
+      "sharpe": 0.926,
+      "trades": 304,
+      "winRatePct": 32.89,
+      "profitFactor": 1.427
+    },
+    {
+      "strategy": "MACD柱为正",
+      "totalReturnPct": 87.61,
+      "annualizedReturnPct": 22.865,
+      "maxDrawdownPct": -19.1,
+      "sharpe": 0.944,
+      "trades": 304,
+      "winRatePct": 35.86,
+      "profitFactor": 1.48
+    },
+    {
+      "strategy": "RSI+量能+筹码",
+      "totalReturnPct": 87.07,
+      "annualizedReturnPct": 22.749,
+      "maxDrawdownPct": -25.907,
+      "sharpe": 0.983,
+      "trades": 199,
+      "winRatePct": 40.2,
+      "profitFactor": 1.645
+    },
+    {
+      "strategy": "RSI+成交量",
+      "totalReturnPct": 84.012,
+      "annualizedReturnPct": 22.089,
+      "maxDrawdownPct": -17.122,
+      "sharpe": 0.95,
+      "trades": 253,
+      "winRatePct": 37.94,
+      "profitFactor": 1.527
+    },
+    {
+      "strategy": "筹码集中且套牢盘低",
+      "totalReturnPct": 82.185,
+      "annualizedReturnPct": 21.691,
+      "maxDrawdownPct": -19.76,
+      "sharpe": 0.906,
+      "trades": 271,
+      "winRatePct": 34.69,
+      "profitFactor": 1.457
+    },
+    {
+      "strategy": "RSI低位反转(30-50)",
+      "totalReturnPct": 60.989,
+      "annualizedReturnPct": 16.863,
+      "maxDrawdownPct": -19.768,
+      "sharpe": 0.817,
+      "trades": 283,
+      "winRatePct": 34.63,
+      "profitFactor": 1.444
+    },
+    {
+      "strategy": "筹码获利盘适中(30-75%)",
+      "totalReturnPct": 12.756,
+      "annualizedReturnPct": 4.007,
+      "maxDrawdownPct": -27.087,
+      "sharpe": 0.281,
+      "trades": 285,
+      "winRatePct": 34.39,
+      "profitFactor": 1.077
+    },
+    {
+      "strategy": "筹码+MACD",
+      "totalReturnPct": 2.137,
+      "annualizedReturnPct": 0.694,
+      "maxDrawdownPct": -27.301,
+      "sharpe": 0.154,
+      "trades": 263,
+      "winRatePct": 32.7,
+      "profitFactor": 1.003
+    },
+    {
+      "strategy": "KDJ金叉",
+      "totalReturnPct": -0.821,
+      "annualizedReturnPct": -0.269,
+      "maxDrawdownPct": -32.338,
+      "sharpe": 0.098,
+      "trades": 247,
+      "winRatePct": 34.01,
+      "profitFactor": 0.993
+    }
+  ],
+  "status": "RESEARCH_ONLY"
+}
