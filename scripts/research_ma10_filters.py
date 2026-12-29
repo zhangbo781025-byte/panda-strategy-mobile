@@ -132,12 +132,17 @@ def stats(equity,trades):
 def simulate(series,dates,name):
     cash=1.; pos={}; equity=[]; trades=[]; previous=None
     bydate={code:{x["date"]:x for x in rows} for code,rows in series.items()}
+    date_index={d:i for i,d in enumerate(dates)}
     for day in dates:
-        # Exit only on two consecutive completed closes below MA10.
+        idx=date_index[day]
+        prior=dates[idx-2] if idx>=2 else None
+        # Both signal closes are known before the current session open.
         for code,p in list(pos.items()):
             row=bydate[code].get(day)
+            sig1=bydate[code].get(prior) if prior else None
+            sig2=bydate[code].get(previous) if previous else None
             if not row: continue
-            if previous and p["prev_below"] and row["ma10"] is not None and row["close"]<row["ma10"]:
+            if sig1 and sig2 and sig1["ma10"] is not None and sig2["ma10"] is not None and sig1["close"]<sig1["ma10"] and sig2["close"]<sig2["ma10"]:
                 px=row["open"]*(1-SLIPPAGE)
                 proceeds=p["shares"]*px*(1-SELL_FEE)
                 cash+=proceeds
@@ -151,11 +156,12 @@ def simulate(series,dates,name):
         if previous:
             for code,rows in bydate.items():
                 if code in pos: continue
-                x=rows.get(previous); y=rows.get(day)
-                if not x or not y or x["ma10"] is None or y["ma10"] is None: continue
+                x=rows.get(prior); y=rows.get(previous)
+                todayrow=rows.get(day)
+                if not x or not y or not todayrow or x["ma10"] is None or y["ma10"] is None: continue
                 if x["close"]>x["ma10"] and y["close"]>y["ma10"]:
                     if entry_filter(name,y):
-                        candidates.append((code,y))
+                        candidates.append((code,todayrow))
         candidates.sort(key=lambda z:z[0])
         for code,row in candidates:
             if len(pos)>=MAX_POSITIONS or cash<=0: break
@@ -166,8 +172,7 @@ def simulate(series,dates,name):
             fill=row["open"]*(1+SLIPPAGE)
             shares=capital*(1-BUY_FEE)/fill
             cash-=capital
-            pos[code]={"shares":shares,"capital":capital,"entryDate":day,
-              "prev_below":bool(row["close"]<row["ma10"])}
+            pos[code]={"shares":shares,"capital":capital,"entryDate":day}
         nav=cash
         for code,p in pos.items():
             row=bydate[code].get(day)
