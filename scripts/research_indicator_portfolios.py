@@ -84,7 +84,7 @@ def run_portfolio(name, components, regime_filter, dates, by_code, regimes):
                     pos["prev_close"]=float(bar.get("close") or prevclose)
                     continue
                 gross=exit_px/pos["entry"]
-                net_factor=gross*(1-BUY_FEE-SLIPPAGE)*(1-SELL_FEE-SLIPPAGE)
+                net_factor=(1-BUY_FEE)*gross*(1-SELL_FEE-SLIPPAGE)
                 cash+=pos["capital"]*net_factor
                 trades.append({"code":code,"entryDate":pos["entryDate"],"exitDate":day,
                     "returnPct":(net_factor-1)*100,"reason":reason})
@@ -127,7 +127,7 @@ def run_portfolio(name, components, regime_filter, dates, by_code, regimes):
         for code,pos in positions.items():
             row=by_code.get(code,{}).get(day)
             if row:
-                nav+=pos["capital"]*(float(row["close"])/pos["entry"])*(1-BUY_FEE-SLIPPAGE)
+                nav+=pos["capital"]*(1-BUY_FEE)*(float(row["close"])/pos["entry"])*(1-SELL_FEE-SLIPPAGE)
             else: nav+=pos["capital"]
         equity.append(nav)
         previous_date=day
@@ -137,7 +137,7 @@ def run_portfolio(name, components, regime_filter, dates, by_code, regimes):
         for code,pos in list(positions.items()):
             row=by_code.get(code,{}).get(last)
             px=float(row["close"]) if row else pos["entry"]
-            factor=(px/pos["entry"])*(1-SELL_FEE-SLIPPAGE)
+            factor=(1-BUY_FEE)*(px/pos["entry"])*(1-SELL_FEE-SLIPPAGE)
             trades.append({"code":code,"entryDate":pos["entryDate"],"exitDate":last,
                 "returnPct":(factor-1)*100,"reason":"end_mark"})
         positions.clear()
