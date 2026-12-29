@@ -217,6 +217,9 @@ def make_features(items):
                 losses.append(max(-delta, 0))
             gain, loss = sum(gains), sum(losses)
             rsi2 = 100 * gain / (gain + loss) if gain + loss else 50
+            returns20 = [(c[k]/c[k-1]-1)*100 for k in range(max(1, i-19), i+1)]
+            returns20_mean = avg(returns20)
+            vol20 = math.sqrt(avg([(x-returns20_mean)**2 for x in returns20])) if len(returns20) == 20 else None
             rows[normalize_market_date(bar.get("date"))] = {
                 "bar": bar, "i": i, "close": c[i], "prev_close": c[i-1] if i else None,
                 "ma5": ma(5), "ma10": ma(10), "ma20": ma(20), "ma60": ma(60),
@@ -227,7 +230,7 @@ def make_features(items):
                 "prev_high20": max(h[i-20:i]) if i >= 20 else None,
                 "prev_low10": min(l[i-10:i]) if i >= 10 else None,
                 "volume_ratio20": (v[i] / avg(v[i-20:i])) if i >= 20 and avg(v[i-20:i]) else None,
-                "vol20": (math.sqrt(avg([(x-avg([(c[k]/c[k-1]-1)*100 for k in range(max(1, i-19), i+1)]))**2 for x in [(c[k]/c[k-1]-1)*100 for k in range(max(1, i-19), i+1)]])) if i >= 20 else None,
+                "vol20": vol20,
                 "ma20_distance_pct": (c[i]/ma(20)-1)*100 if ma(20) else None,
                 "atr_pct": (avg(trs)/c[i]*100) if len(trs)==14 and c[i] else None,
                 "prev": bars[i-1] if i else None
