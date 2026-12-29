@@ -1000,6 +1000,81 @@ def self_test():
     print("Simulator self-test passed: T+1 entry-day protection, signal-date ATR and next-day gap stop.", flush=True)
 
 
+def audit_stock_research_input(stock):
+    """Fail closed on incomplete, stale, malformed or mixed-date stock histories."""
+    issues = []
+    items = stock.get("items") or []
+    unavailable = stock.get("unavailable") or []
+    if stock.get("ok") is not True:
+        issues.append("stock-pool-data.json ok is not true")
+    if unavailable:
+        issues.append("unavailable instruments: " + ",".join(str(x.get("code")) for x in unavailable))
+    if stock.get("cached", 0) != 0:
+        issues.append("cached instruments present: " + str(stock.get("cached")))
+    if stock.get("fresh") != len(items) or stock.get("valid") != len(items):
+        issues.append("fresh/valid counts do not equal item count")
+    if len(items) < 50:
+        issues.append("stock universe below 50")
+    latest_dates = {}
+    short_history = []
+    bad_adjustment = []
+    malformed = []
+    for item in items:
+        code = str(item.get("code") or "UNKNOWN")
+        bars = item.get("history") or []
+        if len(bars) < 180:
+            short_history.append({"code": code, "bars": len(bars)})
+        if item.get("adjustment") != "前复权":
+            bad_adjustment.append(code)
+        dates = [normalize_market_date(x.get("date")) for x in bars]
+        if len(set(dates)) != len(dates) or dates != sorted(dates):
+            malformed.append({"code": code, "reason": "duplicate_or_unsorted_dates"})
+        for bar in bars:
+            try:
+                op, high, low, close = (float(bar[k]) for k in ("open", "high", "low", "close"))
+                if min(op, high, low, close) <= 0 or high < max(op, close, low) or low > min(op, close, high):
+                    raise ValueError("invalid_ohlc")
+            except Exception:
+                malformed.append({"code": code, "reason": "invalid_ohlc"})
+                break
+        if dates:
+            latest_dates[code] = dates[-1]
+        if item.get("asOf") and dates and normalize_market_date(item["asOf"]) != dates[-1]:
+            malformed.append({"code": code, "reason": "item_asOf_mismatch"})
+    if short_history:
+        issues.append("stock histories shorter than 180 bars: " + json.dumps(short_history, ensure_ascii=False))
+    if bad_adjustment:
+        issues.append("non-forward-adjusted instruments: " + ",".join(bad_adjustment))
+    if malformed:
+        issues.append("malformed histories: " + json.dumps(malformed[:20], ensure_ascii=False))
+    date_counts = {}
+    for day in latest_dates.values():
+        date_counts[day] = date_counts.get(day, 0) + 1
+    if len(date_counts) > 1:
+        issues.append("mixed latest trading dates: " + json.dumps(date_counts, ensure_ascii=False))
+    audit = {
+        "passed": not issues, "itemCount": len(items), "fresh": stock.get("fresh"),
+        "cached": stock.get("cached"), "unavailable": len(unavailable),
+        "latestDateCounts": date_counts, "shortHistoryCount": len(short_history),
+        "badAdjustmentCount": len(bad_adjustment), "malformedCount": len(malformed),
+        "issues": issues
+    }
+    return audit
+
+
+def audit_etf_research_input(etfs):
+    issues = []
+    short = [str(x.get("code")) for x in etfs if len(x.get("history") or []) < 180]
+    bad = [str(x.get("code")) for x in etfs if x.get("adjustment") != "前复权"]
+    if len(etfs) < 25:
+        issues.append("ETF universe below 25")
+    if short:
+        issues.append("ETF histories shorter than 180 bars: " + ",".join(short))
+    if bad:
+        issues.append("ETF histories are not forward-adjusted: " + ",".join(bad))
+    return {"passed": not issues, "itemCount": len(etfs), "issues": issues}
+
+
 def main():
     self_test()
     stock = json.loads(Path("stock-pool-data.json").read_text(encoding="utf-8"))
@@ -1007,8 +1082,12 @@ def main():
     market = stock.get("marketVane") or []
     stocks = stock.get("items") or []
     etfs = [x for x in (etf.get("items") or []) if x.get("adjustment") == "前复权" and len(x.get("history") or []) >= 180]
-    if len(stocks) < 50 or len(etfs) < 25 or len(market) < 700:
-        raise RuntimeError("历史数据覆盖不足，停止策略家族研究")
+    stock_audit = audit_stock_research_input(stock)
+    etf_audit = audit_etf_research_input(etfs)
+    if not stock_audit["passed"] or not etf_audit["passed"] or len(market) < 700:
+        raise RuntimeError("研究输入数据质量门禁未通过，禁止生成策略报告：" + json.dumps({
+            "stockAudit": stock_audit, "etfAudit": etf_audit, "marketBars": len(market)
+        }, ensure_ascii=False))
     broad_code, broad_market, broad_source = fetch_broad_market_index([x.get("date") for x in market])
     expected_dates = {normalize_market_date(x.get("date")) for x in market}
     broad_dates = {normalize_market_date(x.get("date")) for x in broad_market}
@@ -1027,6 +1106,7 @@ def main():
         "version": "2026.12.29.family-research.27",
         "generatedAt": dt.datetime.now(dt.timezone.utc).isoformat(),
         "dataAsOf": stock.get("asOf"),
+        "inputQualityAudit": {"stock": stock_audit, "etf": etf_audit},
         "broadMarketIndex": broad_code,
         "broadMarketSource": broad_source,
         "broadMarketDiagnostics": broad_diagnostics,
