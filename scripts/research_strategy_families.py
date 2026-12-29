@@ -56,8 +56,13 @@ def fetch_broad_market_index():
                         "low": float(a[4] or close)
                     })
                 if len(bars) >= 700:
-                    return code, bars[-760:], "东方财富"
-                errors.append(code + " " + host + " bars=" + str(len(bars)))
+                    bars.sort(key=lambda x:x["date"])
+                    valid, quality = validate_index_series(bars)
+                    if valid:
+                        return code, bars[-760:], "东方财富"
+                    errors.append(code + " " + host + " quality=" + json.dumps(quality, ensure_ascii=False))
+                else:
+                    errors.append(code + " " + host + " bars=" + str(len(bars)))
             except Exception as exc:
                 errors.append(code + " " + host + " " + str(exc))
         # Independent Tencent daily-bar fallback.
@@ -86,8 +91,13 @@ def fetch_broad_market_index():
                 if close > 0:
                     bars.append({"date": str(date)[:10], "open": op, "close": close, "high": high, "low": low})
             if len(bars) >= 700:
-                return code, bars[-760:], "腾讯财经"
-            errors.append(code + " Tencent bars=" + str(len(bars)))
+                bars.sort(key=lambda x:x["date"])
+                valid, quality = validate_index_series(bars)
+                if valid:
+                    return code, bars[-760:], "腾讯财经"
+                errors.append(code + " Tencent quality=" + json.dumps(quality, ensure_ascii=False))
+            else:
+                errors.append(code + " Tencent bars=" + str(len(bars)))
         except Exception as exc:
             errors.append(code + " Tencent " + str(exc))
         # Sina is a second independent fallback.
@@ -109,11 +119,39 @@ def fetch_broad_market_index():
                         "high": float(row.get("high") or close), "low": float(row.get("low") or close)
                     })
             if len(bars) >= 700:
-                return code, bars[-760:], "新浪财经"
-            errors.append(code + " Sina bars=" + str(len(bars)))
+                bars.sort(key=lambda x:x["date"])
+                valid, quality = validate_index_series(bars)
+                if valid:
+                    return code, bars[-760:], "新浪财经"
+                errors.append(code + " Sina quality=" + json.dumps(quality, ensure_ascii=False))
+            else:
+                errors.append(code + " Sina bars=" + str(len(bars)))
         except Exception as exc:
             errors.append(code + " Sina " + str(exc))
     raise RuntimeError("无法取得中证全指/上证指数有效历史日线：" + "；".join(errors[-12:]))
+
+
+def validate_index_series(bars):
+    ordered = sorted(bars, key=lambda x:x["date"])
+    dates = [x["date"] for x in ordered]
+    if len(ordered) < 700 or len(set(dates)) != len(dates):
+        return False, {"bars":len(ordered),"uniqueDates":len(set(dates)),"reason":"short_or_duplicate_dates"}
+    max_close_jump = 0.0
+    max_overnight_gap = 0.0
+    for i in range(1, len(ordered)):
+        prev = float(ordered[i-1]["close"])
+        cur = float(ordered[i]["close"])
+        op = float(ordered[i]["open"])
+        if prev <= 0 or cur <= 0 or op <= 0:
+            return False, {"bars":len(ordered),"reason":"non_positive_price"}
+        max_close_jump = max(max_close_jump, abs(cur/prev-1))
+        max_overnight_gap = max(max_overnight_gap, abs(op/prev-1))
+    quality = {
+        "bars":len(ordered), "uniqueDates":len(set(dates)),
+        "maxAbsDailyCloseChangePct":max_close_jump*100,
+        "maxAbsOvernightGapPct":max_overnight_gap*100
+    }
+    return max_close_jump <= 0.12 and max_overnight_gap <= 0.10, quality
 
 
 def benchmark_summary(bars, folds):
@@ -628,23 +666,39 @@ def optimize(label, items, market_bars, broad_bars, broad_code, is_etf):
 def benchmark_continuous(bars, dates):
     by_date = {x["date"]: x for x in bars}
     selected = [by_date[d] for d in dates if d in by_date]
+    selected.sort(key=lambda x:x["date"])
     if len(selected) != len(dates) or not selected or float(selected[0]["open"]) <= 0:
-        return {"returnPct": None, "annualizedReturnPct": None, "maxDrawdownPct": None, "tradingDays": len(selected)}
+        return {"returnPct": None, "annualizedReturnPct": None, "maxDrawdownPct": None, "tradingDays": len(selected), "dataQualityPass": False}
     base = float(selected[0]["open"])
     curve = [1.0] + [float(x["close"])/base for x in selected]
     peak, max_dd = 1.0, 0.0
-    daily = []
+    daily, gaps, boundary_gaps = [], [], []
+    max_close_jump, max_gap = 0.0, 0.0
     for i in range(1, len(curve)):
         daily.append(curve[i]/curve[i-1]-1 if curve[i-1] else 0.0)
         peak = max(peak, curve[i])
         max_dd = max(max_dd, (peak-curve[i])/peak if peak else 0.0)
+        prev_close = float(selected[i-1]["close"])
+        today_open = float(selected[i]["open"])
+        gap = (today_open/prev_close-1)*100 if prev_close else 0.0
+        close_jump = daily[-1]*100
+        gaps.append(gap)
+        max_gap = max(max_gap, abs(gap))
+        max_close_jump = max(max_close_jump, abs(close_jump))
+        if i % WINDOW_DAYS == 0:
+            boundary_gaps.append({"date":selected[i]["date"],"overnightGapPct":gap})
     ret = (curve[-1]-1)*100
     sd = statistics.pstdev(daily) if len(daily)>1 else 0.0
+    quality = bool(max_close_jump <= 12 and max_gap <= 10)
     return {
-        "tradingDays": len(dates), "returnPct": ret,
+        "tradingDays": len(dates), "firstDate":selected[0]["date"], "lastDate":selected[-1]["date"],
+        "firstOpen":float(selected[0]["open"]), "lastClose":float(selected[-1]["close"]),
+        "returnPct": ret, "closeToCloseReturnPct":(float(selected[-1]["close"])/float(selected[0]["close"])-1)*100 if float(selected[0]["close"]) else None,
         "annualizedReturnPct": ((1+ret/100)**(252/len(dates))-1)*100 if ret>-100 else None,
         "maxDrawdownPct": max_dd*100,
-        "sharpe252": avg(daily)/sd*math.sqrt(252) if sd>0 else None
+        "sharpe252": avg(daily)/sd*math.sqrt(252) if sd>0 else None,
+        "maxAbsDailyCloseChangePct":max_close_jump,"maxAbsOvernightGapPct":max_gap,
+        "boundaryGaps":boundary_gaps,"dataQualityPass":quality
     }
 
 
@@ -792,14 +846,14 @@ def main():
     broad_code, broad_market, broad_source = fetch_broad_market_index()
     print("Fetched broad market index", broad_code, "source", broad_source, "bars", len(broad_market), flush=True)
     report = {
-        "version": "2026.12.29.family-research.10",
+        "version": "2026.12.29.family-research.11",
         "generatedAt": dt.datetime.now(dt.timezone.utc).isoformat(),
         "dataAsOf": stock.get("asOf"),
         "broadMarketIndex": broad_code,
         "broadMarketSource": broad_source,
         "stock": optimize("个股", stocks, market, broad_market, broad_code, False),
         "etf": optimize("ETF", etfs, market, broad_market, broad_code, True),
-        "researchNote": "六类量化策略、极端涨跌过滤、市场过滤、仓位和股票/ETF比例敏感性比较；训练/验证用于选择，最终210交易日留出期采用连续持仓、不重置资金进行独立验证。"
+        "researchNote": "六类量化策略、极端涨跌过滤、市场过滤、仓位和股票/ETF比例敏感性比较；训练/验证用于选择，最终210交易日留出期连续验证；基准指数日线需通过价格跳变与日期连续性检查。"
     }
     report["combinedPortfolio"] = run_combined_portfolio(
         stocks, etfs, market, broad_market,
