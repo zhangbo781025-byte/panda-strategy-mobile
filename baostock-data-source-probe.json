@@ -33,7 +33,7 @@
         }
       ],
       "stockLikeRows": 5428,
-      "delistedOrInactiveRows": 5
+      "nonTradingRows": 5
     },
     "2026-12-28": {
       "rows": 7494,
@@ -65,7 +65,7 @@
         }
       ],
       "stockLikeRows": 5511,
-      "delistedOrInactiveRows": 10
+      "nonTradingRows": 10
     }
   },
   "dailyBarSamples": {
