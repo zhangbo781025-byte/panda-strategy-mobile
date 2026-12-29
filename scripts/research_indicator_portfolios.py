@@ -85,9 +85,9 @@ def run_portfolio(name, components, regime_filter, dates, by_code, regimes):
                     continue
                 gross=exit_px/pos["entry"]
                 net_factor=(1-BUY_FEE)*gross*(1-SELL_FEE-SLIPPAGE)
-                cash+=pos["capital"]*net_factor
+                cash+=pos["shares"]*exit_px*(1-SELL_FEE-SLIPPAGE)
                 trades.append({"code":code,"entryDate":pos["entryDate"],"exitDate":day,
-                    "returnPct":(net_factor-1)*100,"reason":reason})
+                    "returnPct":(pos["shares"]*exit_px*(1-SELL_FEE-SLIPPAGE)/pos["capital"]-1)*100,"reason":reason})
                 del positions[code]
             else:
                 pos["prev_close"]=float(bar.get("close") or row["close"])
@@ -100,7 +100,7 @@ def run_portfolio(name, components, regime_filter, dates, by_code, regimes):
                 today=series.get(day)
                 if not row or not today: continue
                 if regime_filter and regimes.get(previous_date)!=regime_filter: continue
-                ups=row["states"].get("up",{})
+                ups=row["states"].get(previous_date,{}).get("up",{})
                 if all(ups.get(x,False) for x in components):
                     candidates.append((rank_score(row),code,today,row))
         candidates.sort(key=lambda x:(-x[0],x[1]))
@@ -127,7 +127,7 @@ def run_portfolio(name, components, regime_filter, dates, by_code, regimes):
         for code,pos in positions.items():
             row=by_code.get(code,{}).get(day)
             if row:
-                nav+=pos["capital"]*(1-BUY_FEE)*(float(row["close"])/pos["entry"])*(1-SELL_FEE-SLIPPAGE)
+                nav+=pos["shares"]*float(row["close"])*(1-SELL_FEE-SLIPPAGE)
             else: nav+=pos["capital"]
         equity.append(nav)
         previous_date=day
