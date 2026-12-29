@@ -1,0 +1,45 @@
+name: Panda Dual-Confirm MA10 Research
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/research-ma10-dual-confirm.yml'
+      - 'scripts/research_ma10_dual_confirm.py'
+      - 'scripts/research_indicator_regimes.py'
+      - 'scripts/research_strategy_families.py'
+      - 'stock-pool-data.json'
+  workflow_dispatch:
+  schedule:
+    - cron: '45 8 * * 1-5'
+permissions:
+  contents: write
+concurrency:
+  group: panda-ma10-dual-confirm-research
+  cancel-in-progress: false
+jobs:
+  research:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Sync latest main before research
+        run: |
+          git fetch origin main
+          git reset --hard origin/main
+      - name: Validate and run dual-confirm MA10 portfolio research
+        run: |
+          python3 -m py_compile scripts/research_strategy_families.py scripts/research_indicator_regimes.py scripts/research_ma10_dual_confirm.py
+          python3 scripts/research_ma10_dual_confirm.py
+      - name: Publish MA10 research report
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+users.noreply.github.com"
+          git add ma10-dual-confirm-research.json
+          if git diff --cached --quiet; then
+            echo "MA10 research report unchanged."
+          else
+            git commit -m "Publish dual-confirm MA10 research"
+            git push
+          fi
