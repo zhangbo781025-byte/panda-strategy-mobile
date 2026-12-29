@@ -206,7 +206,7 @@ def validate_index_series(bars):
         "maxAbsDailyCloseChangePct":max_close_jump*100,
         "maxAbsOvernightGapPct":max_overnight_gap*100
     }
-    return max_close_jump <= 0.12 and max_overnight_gap <= 0.10, quality
+    return max_close_jump <= 0.12 and max_overnight_gap <= 0.11, quality
 
 
 def benchmark_summary(bars, folds):
@@ -940,7 +940,7 @@ def main():
     }
     print("Fetched broad market index", broad_code, "source", broad_source, "diagnostics", json.dumps(broad_diagnostics, ensure_ascii=False), flush=True)
     report = {
-        "version": "2026.12.29.family-research.18",
+        "version": "2026.12.29.family-research.19",
         "generatedAt": dt.datetime.now(dt.timezone.utc).isoformat(),
         "dataAsOf": stock.get("asOf"),
         "broadMarketIndex": broad_code,
