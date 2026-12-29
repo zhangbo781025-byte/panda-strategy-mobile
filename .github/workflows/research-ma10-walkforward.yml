@@ -1,0 +1,49 @@
+name: Panda MA10 Walk-Forward Validation
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/research-ma10-walkforward.yml'
+      - 'scripts/research_ma10_walkforward.py'
+      - 'scripts/research_indicator_regimes.py'
+      - 'scripts/research_strategy_families.py'
+      - 'stock-pool-data.json'
+  workflow_dispatch:
+  schedule:
+    - cron: '50 8 * * 1-5'
+permissions:
+  contents: write
+concurrency:
+  group: panda-indicator-regime-research
+  cancel-in-progress: false
+jobs:
+  walkforward:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Sync latest main
+        run: |
+          git fetch origin main
+          git reset --hard origin/main
+      - name: Run walk-forward and cost stress tests
+        run: |
+          python3 -m py_compile scripts/research_ma10_walkforward.py scripts/research_indicator_regimes.py scripts/research_strategy_families.py
+          python3 scripts/research_ma10_walkforward.py
+      - name: Publish report
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+users.noreply.github.com"
+          cp ma10-walkforward-research.json /tmp/ma10-walkforward-research.json
+          git fetch origin main
+          git reset --hard origin/main
+          cp /tmp/ma10-walkforward-research.json ma10-walkforward-research.json
+          git add ma10-walkforward-research.json
+          if git diff --cached --quiet; then
+            echo "Walk-forward report unchanged."
+          else
+            git commit -m "Publish MA10 walk-forward validation"
+            git push
+          fi
