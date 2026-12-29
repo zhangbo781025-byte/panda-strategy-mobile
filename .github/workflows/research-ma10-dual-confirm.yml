@@ -14,7 +14,7 @@ on:
 permissions:
   contents: write
 concurrency:
-  group: panda-ma10-dual-confirm-research
+  group: panda-indicator-regime-research
   cancel-in-progress: false
 jobs:
   research:
