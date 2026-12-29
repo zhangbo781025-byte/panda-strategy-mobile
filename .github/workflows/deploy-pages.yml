@@ -1,4 +1,5 @@
-name: Deploy Panda Strategy to GitHub Pages\n# Publish newly generated research JSON reports with each main-branch update.
+name: Deploy Panda Strategy to GitHub Pages
+# Publish newly generated research JSON reports with each main-branch update.
 
 on:
   push:
