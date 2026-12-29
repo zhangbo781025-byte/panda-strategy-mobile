@@ -7,10 +7,10 @@ on:
       - 'scripts/research_strategy_families.py'
       - 'stock-pool-data.json'
       - 'recommendations.json'
-  # Full 23-family exhaustive search is expensive; run weekly or on demand.
+  # Full 23-family exhaustive search runs on weekdays; each run is a bounded research cycle.
   workflow_dispatch:
   schedule:
-    - cron: '20 8 * * 5'
+    - cron: '20 8 * * 1-5'
 permissions:
   contents: write
 concurrency:
