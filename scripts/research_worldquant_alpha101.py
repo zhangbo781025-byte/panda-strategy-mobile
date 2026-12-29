@@ -146,7 +146,34 @@ def main():
                     "validation":metrics(df,"alpha101",train_end,validation_end,"validation",top_k,horizon,cost_mult),
                     "finalHoldout":metrics(df,"alpha101",validation_end,dates[-1],"final_holdout",top_k,horizon,cost_mult)})
     reverse_alpha101=metrics(df,"alpha101",validation_end,dates[-1],"final_holdout_reverse",4,5,1.0,False)
-    result={"version":"worldquant-alpha101-subset-1.1","generatedAt":pd.Timestamp.utcnow().isoformat(),
+    # Five chronological folds across the full history. Formula definitions are fixed
+    # from the public paper; these folds are diagnostic, not a substitute for prospective paper trading.
+    walk_forward=[]
+    fold_count=5
+    fold_edges=[round(i*len(dates)/fold_count) for i in range(fold_count+1)]
+    for top_k in (2,4,6):
+        for cost_mult in (1.0,2.0):
+            fold_rows=[]
+            for fi in range(fold_count):
+                lo=max(0,fold_edges[fi])
+                hi=min(len(dates)-1,fold_edges[fi+1]-1)
+                if hi<=lo:
+                    continue
+                fold_start,fold_end=dates[lo],dates[hi]
+                m=metrics(df,"alpha101",fold_start,fold_end,f"wf_fold_{fi+1}",top_k,5,cost_mult)
+                fold_rows.append(m)
+            valid_folds=[x for x in fold_rows if x.get("periods",0)>=15]
+            walk_forward.append({
+                "factor":"alpha101","topK":top_k,"horizonSessions":5,
+                "costMultiplier":cost_mult,"folds":fold_rows,
+                "eligibleFolds":len(valid_folds),
+                "positiveFolds":sum(x.get("returnPct",0)>0 for x in valid_folds),
+                "positiveFoldPct":(sum(x.get("returnPct",0)>0 for x in valid_folds)/len(valid_folds)*100) if valid_folds else None,
+                "medianFoldReturnPct":float(np.median([x["returnPct"] for x in valid_folds])) if valid_folds else None,
+                "worstFoldReturnPct":min([x["returnPct"] for x in valid_folds]) if valid_folds else None,
+                "maxFoldDrawdownPct":min([x.get("maxDrawdownPct",0) for x in valid_folds]) if valid_folds else None
+            })
+    result={"version":"worldquant-alpha101-subset-1.2","generatedAt":pd.Timestamp.utcnow().isoformat(),
       "dataAsOf":payload.get("asOf"),"universeCount":int(df.code.nunique()),"calendarDays":len(dates),
       "split":{"trainEnd":train_end,"validationEnd":validation_end,"finalHoldoutStart":validation_end},
       "source":{"paper":"Kakushadze (2016), 101 Formulaic Alphas","paperUrl":"https://arxiv.org/abs/1601.00991",
@@ -154,7 +181,7 @@ def main():
                 "implementation":"Independent OHLCV-only implementation of Alpha 2,3,6,9,10,12,101 plus equal-rank ensemble."},
       "execution":{"signal":"after close","entry":"next session open","exit":"5th session close","topK":TOP_K,
                    "buyCost":BUY_COST,"sellCost":SELL_COST,"nonOverlappingCohorts":True},
-      "results":rows,"alpha101RobustnessGrid":robustness,"alpha101ReverseSignalControl":reverse_alpha101,
+      "results":rows,"alpha101RobustnessGrid":robustness,"alpha101WalkForward":walk_forward,"alpha101ReverseSignalControl":reverse_alpha101,
       "dataLimitations":["Current surviving-stock universe only; historical delisted/ST constituents not reconstructed.",
        "No point-in-time universe, historical ST/suspension/limit-up fill simulation or market impact.",
        "VWAP, industry neutralization and market-cap-dependent formulas are omitted; only formulas supported by available OHLCV are tested.",
