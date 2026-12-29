@@ -9,6 +9,7 @@ on:
       - 'scripts/research_strategy_families.py'
       - 'scripts/research_rsi_volume_turnover.py'
       - 'scripts/research_ma10_filters.py'
+      - 'scripts/research_ma10_walkforward.py'
       - 'stock-pool-data.json'
   workflow_dispatch:
   schedule:
@@ -32,11 +33,12 @@ jobs:
           git reset --hard origin/main
       - name: Validate and run event and portfolio research
         run: |
-          python3 -m py_compile scripts/research_strategy_families.py scripts/research_indicator_regimes.py scripts/research_indicator_portfolios.py scripts/research_rsi_volume_turnover.py scripts/research_ma10_filters.py
+          python3 -m py_compile scripts/research_strategy_families.py scripts/research_indicator_regimes.py scripts/research_indicator_portfolios.py scripts/research_rsi_volume_turnover.py scripts/research_ma10_filters.py scripts/research_ma10_walkforward.py
           python3 scripts/research_indicator_regimes.py
           python3 scripts/research_indicator_portfolios.py
           python3 scripts/research_rsi_volume_turnover.py
           python3 scripts/research_ma10_filters.py
+          python3 scripts/research_ma10_walkforward.py
       - name: Publish indicator research reports
         run: |
           git config user.name "github-actions[bot]"
@@ -45,13 +47,15 @@ jobs:
           cp indicator-portfolio-research.json /tmp/indicator-portfolio-research.json
           cp rsi_volume_turnover-buy-research.json /tmp/rsi_volume_turnover-buy-research.json
           cp ma10-filter-research.json /tmp/ma10-filter-research.json
+          cp ma10-walkforward-research.json /tmp/ma10-walkforward-research.json
           git fetch origin main
           git reset --hard origin/main
           cp /tmp/indicator-regime-research.json indicator-regime-research.json
           cp /tmp/indicator-portfolio-research.json indicator-portfolio-research.json
           cp /tmp/rsi_volume_turnover-buy-research.json rsi_volume_turnover-buy-research.json
           cp /tmp/ma10-filter-research.json ma10-filter-research.json
-          git add indicator-regime-research.json indicator-portfolio-research.json rsi_volume_turnover-buy-research.json ma10-filter-research.json
+          cp /tmp/ma10-walkforward-research.json ma10-walkforward-research.json
+          git add indicator-regime-research.json indicator-portfolio-research.json rsi_volume_turnover-buy-research.json ma10-filter-research.json ma10-walkforward-research.json
           if git diff --cached --quiet; then
             echo "Indicator research reports unchanged."
           else
