@@ -1,0 +1,3691 @@
+{
+  "version": "indicator-portfolio-research.1",
+  "generatedAt": "2026-12-29T14:47:42.000564+00:00",
+  "dataAsOf": "2026-12-29",
+  "universeAudit": {
+    "passed": true,
+    "rawItemCount": 91,
+    "eligibleItemCount": 88,
+    "excludedItemCount": 3,
+    "targetDate": "2026-12-29",
+    "excluded": [
+      {
+        "code": "688820",
+        "name": "盛合晶微",
+        "reasons": [
+          "history_below_260_sessions"
+        ],
+        "bars": 171,
+        "latestDate": "2026-12-29"
+      },
+      {
+        "code": "688808",
+        "name": "联讯仪器",
+        "reasons": [
+          "history_below_260_sessions"
+        ],
+        "bars": 168,
+        "latestDate": "2026-12-29"
+      },
+      {
+        "code": "001399",
+        "name": "惠科股份",
+        "reasons": [
+          "history_below_260_sessions"
+        ],
+        "bars": 127,
+        "latestDate": "2026-12-29"
+      }
+    ],
+    "issues": [],
+    "policy": "Only fresh forward-adjusted histories with >=260 sessions, valid OHLC, and a common latest session enter strategy-family research. Excluded items remain visible and are not silently backfilled."
+  },
+  "marketIndex": {
+    "code": "000001",
+    "source": "腾讯财经"
+  },
+  "method": {
+    "signal": "daily close; next session open",
+    "portfolio": "equal capital slots, maximum four concurrent positions; idle cash retained",
+    "execution": "buy/sell fee plus 0.1% slippage each side; conservative 9.5% limit-up/down execution block approximation",
+    "exit": "opposite component signal or 2.5x ATR stop; remaining positions marked to final close",
+    "regime": "broad index close/MA20/MA60 and MA20 slope; point-in-time"
+  },
+  "results": {
+    "volume_surge": {
+      "all": {
+        "totalReturnPct": 0.0,
+        "annualizedReturnPct": 0.0,
+        "maxDrawdownPct": 0,
+        "sharpe": null,
+        "calmar": null,
+        "trades": 0,
+        "winRatePct": 0,
+        "profitFactor": null,
+        "maxDrawdownDurationSessions": 0,
+        "openPositionsAtEnd": 0,
+        "marketRegimeReturnsPct": {
+          "bull": 0.0,
+          "bear": 0.0,
+          "sideways": 0.0,
+          "unknown": 0.0
+        },
+        "calendarYearReturnsPct": {
+          "2023": 0.0,
+          "2024": 0.0,
+          "2025": 0.0,
+          "2026": 0.0
+        }
+      },
+      "bull": {
+        "totalReturnPct": 0.0,
+        "annualizedReturnPct": 0.0,
+        "maxDrawdownPct": 0,
+        "sharpe": null,
+        "calmar": null,
+        "trades": 0,
+        "winRatePct": 0,
+        "profitFactor": null,
+        "maxDrawdownDurationSessions": 0,
+        "openPositionsAtEnd": 0,
+        "marketRegimeReturnsPct": {
+          "bull": 0.0,
+          "bear": 0.0,
+          "sideways": 0.0,
+          "unknown": 0.0
+        },
+        "calendarYearReturnsPct": {
+          "2023": 0.0,
+          "2024": 0.0,
+          "2025": 0.0,
+          "2026": 0.0
+        }
+      },
+      "bear": {
+        "totalReturnPct": 0.0,
+        "annualizedReturnPct": 0.0,
+        "maxDrawdownPct": 0,
+        "sharpe": null,
+        "calmar": null,
+        "trades": 0,
+        "winRatePct": 0,
+        "profitFactor": null,
+        "maxDrawdownDurationSessions": 0,
+        "openPositionsAtEnd": 0,
+        "marketRegimeReturnsPct": {
+          "bull": 0.0,
+          "bear": 0.0,
+          "sideways": 0.0,
+          "unknown": 0.0
+        },
+        "calendarYearReturnsPct": {
+          "2023": 0.0,
+          "2024": 0.0,
+          "2025": 0.0,
+          "2026": 0.0
+        }
+      },
+      "sideways": {
+        "totalReturnPct": 0.0,
+        "annualizedReturnPct": 0.0,
+        "maxDrawdownPct": 0,
+        "sharpe": null,
+        "calmar": null,
+        "trades": 0,
+        "winRatePct": 0,
+        "profitFactor": null,
+        "maxDrawdownDurationSessions": 0,
+        "openPositionsAtEnd": 0,
+        "marketRegimeReturnsPct": {
+          "bull": 0.0,
+          "bear": 0.0,
+          "sideways": 0.0,
+          "unknown": 0.0
+        },
+        "calendarYearReturnsPct": {
+          "2023": 0.0,
+          "2024": 0.0,
+          "2025": 0.0,
+          "2026": 0.0
+        }
+      }
+    },
+    "turnover_surge": {
+      "all": {
+        "totalReturnPct": 0.0,
+        "annualizedReturnPct": 0.0,
+        "maxDrawdownPct": 0,
+        "sharpe": null,
+        "calmar": null,
+        "trades": 0,
+        "winRatePct": 0,
+        "profitFactor": null,
+        "maxDrawdownDurationSessions": 0,
+        "openPositionsAtEnd": 0,
+        "marketRegimeReturnsPct": {
+          "bull": 0.0,
+          "bear": 0.0,
+          "sideways": 0.0,
+          "unknown": 0.0
+        },
+        "calendarYearReturnsPct": {
+          "2023": 0.0,
+          "2024": 0.0,
+          "2025": 0.0,
+          "2026": 0.0
+        }
+      },
+      "bull": {
+        "totalReturnPct": 0.0,
+        "annualizedReturnPct": 0.0,
+        "maxDrawdownPct": 0,
+        "sharpe": null,
+        "calmar": null,
+        "trades": 0,
+        "winRatePct": 0,
+        "profitFactor": null,
+        "maxDrawdownDurationSessions": 0,
+        "openPositionsAtEnd": 0,
+        "marketRegimeReturnsPct": {
+          "bull": 0.0,
+          "bear": 0.0,
+          "sideways": 0.0,
+          "unknown": 0.0
+        },
+        "calendarYearReturnsPct": {
+          "2023": 0.0,
+          "2024": 0.0,
+          "2025": 0.0,
+          "2026": 0.0
+        }
+      },
+      "bear": {
+        "totalReturnPct": 0.0,
+        "annualizedReturnPct": 0.0,
+        "maxDrawdownPct": 0,
+        "sharpe": null,
+        "calmar": null,
+        "trades": 0,
+        "winRatePct": 0,
+        "profitFactor": null,
+        "maxDrawdownDurationSessions": 0,
+        "openPositionsAtEnd": 0,
+        "marketRegimeReturnsPct": {
+          "bull": 0.0,
+          "bear": 0.0,
+          "sideways": 0.0,
+          "unknown": 0.0
+        },
+        "calendarYearReturnsPct": {
+          "2023": 0.0,
+          "2024": 0.0,
+          "2025": 0.0,
+          "2026": 0.0
+        }
+      },
+      "sideways": {
+        "totalReturnPct": 0.0,
+        "annualizedReturnPct": 0.0,
+        "maxDrawdownPct": 0,
+        "sharpe": null,
+        "calmar": null,
+        "trades": 0,
+        "winRatePct": 0,
+        "profitFactor": null,
+        "maxDrawdownDurationSessions": 0,
+        "openPositionsAtEnd": 0,
+        "marketRegimeReturnsPct": {
+          "bull": 0.0,
+          "bear": 0.0,
+          "sideways": 0.0,
+          "unknown": 0.0
+        },
+        "calendarYearReturnsPct": {
+          "2023": 0.0,
+          "2024": 0.0,
+          "2025": 0.0,
+          "2026": 0.0
+        }
+      }
+    },
+    "rsi14": {
+      "all": {
+        "totalReturnPct": 0.0,
+        "annualizedReturnPct": 0.0,
+        "maxDrawdownPct": 0,
+        "sharpe": null,
+        "calmar": null,
+        "trades": 0,
+        "winRatePct": 0,
+        "profitFactor": null,
+        "maxDrawdownDurationSessions": 0,
+        "openPositionsAtEnd": 0,
+        "marketRegimeReturnsPct": {
+          "bull": 0.0,
+          "bear": 0.0,
+          "sideways": 0.0,
+          "unknown": 0.0
+        },
+        "calendarYearReturnsPct": {
+          "2023": 0.0,
+          "2024": 0.0,
+          "2025": 0.0,
+          "2026": 0.0
+        }
+      },
+      "bull": {
+        "totalReturnPct": 0.0,
+        "annualizedReturnPct": 0.0,
+        "maxDrawdownPct": 0,
+        "sharpe": null,
+        "calmar": null,
+        "trades": 0,
+        "winRatePct": 0,
+        "profitFactor": null,
+        "maxDrawdownDurationSessions": 0,
+        "openPositionsAtEnd": 0,
+        "marketRegimeReturnsPct": {
+          "bull": 0.0,
+          "bear": 0.0,
+          "sideways": 0.0,
+          "unknown": 0.0
+        },
+        "calendarYearReturnsPct": {
+          "2023": 0.0,
+          "2024": 0.0,
+          "2025": 0.0,
+          "2026": 0.0
+        }
+      },
+      "bear": {
+        "totalReturnPct": 0.0,
+        "annualizedReturnPct": 0.0,
+        "maxDrawdownPct": 0,
+        "sharpe": null,
+        "calmar": null,
+        "trades": 0,
+        "winRatePct": 0,
+        "profitFactor": null,
+        "maxDrawdownDurationSessions": 0,
+        "openPositionsAtEnd": 0,
+        "marketRegimeReturnsPct": {
+          "bull": 0.0,
+          "bear": 0.0,
+          "sideways": 0.0,
+          "unknown": 0.0
+        },
+        "calendarYearReturnsPct": {
+          "2023": 0.0,
+          "2024": 0.0,
+          "2025": 0.0,
+          "2026": 0.0
+        }
+      },
+      "sideways": {
+        "totalReturnPct": 0.0,
+        "annualizedReturnPct": 0.0,
+        "maxDrawdownPct": 0,
+        "sharpe": null,
+        "calmar": null,
+        "trades": 0,
+        "winRatePct": 0,
+        "profitFactor": null,
+        "maxDrawdownDurationSessions": 0,
+        "openPositionsAtEnd": 0,
+        "marketRegimeReturnsPct": {
+          "bull": 0.0,
+          "bear": 0.0,
+          "sideways": 0.0,
+          "unknown": 0.0
+        },
+        "calendarYearReturnsPct": {
+          "2023": 0.0,
+          "2024": 0.0,
+          "2025": 0.0,
+          "2026": 0.0
+        }
+      }
+    },
+    "kdj": {
+      "all": {
+        "totalReturnPct": 0.0,
+        "annualizedReturnPct": 0.0,
+        "maxDrawdownPct": 0,
+        "sharpe": null,
+        "calmar": null,
+        "trades": 0,
+        "winRatePct": 0,
+        "profitFactor": null,
+        "maxDrawdownDurationSessions": 0,
+        "openPositionsAtEnd": 0,
+        "marketRegimeReturnsPct": {
+          "bull": 0.0,
+          "bear": 0.0,
+          "sideways": 0.0,
+          "unknown": 0.0
+        },
+        "calendarYearReturnsPct": {
+          "2023": 0.0,
+          "2024": 0.0,
+          "2025": 0.0,
+          "2026": 0.0
+        }
+      },
+      "bull": {
+        "totalReturnPct": 0.0,
+        "annualizedReturnPct": 0.0,
+        "maxDrawdownPct": 0,
+        "sharpe": null,
+        "calmar": null,
+        "trades": 0,
+        "winRatePct": 0,
+        "profitFactor": null,
+        "maxDrawdownDurationSessions": 0,
+        "openPositionsAtEnd": 0,
+        "marketRegimeReturnsPct": {
+          "bull": 0.0,
+          "bear": 0.0,
+          "sideways": 0.0,
+          "unknown": 0.0
+        },
+        "calendarYearReturnsPct": {
+          "2023": 0.0,
+          "2024": 0.0,
+          "2025": 0.0,
+          "2026": 0.0
+        }
+      },
+      "bear": {
+        "totalReturnPct": 0.0,
+        "annualizedReturnPct": 0.0,
+        "maxDrawdownPct": 0,
+        "sharpe": null,
+        "calmar": null,
+        "trades": 0,
+        "winRatePct": 0,
+        "profitFactor": null,
+        "maxDrawdownDurationSessions": 0,
+        "openPositionsAtEnd": 0,
+        "marketRegimeReturnsPct": {
+          "bull": 0.0,
+          "bear": 0.0,
+          "sideways": 0.0,
+          "unknown": 0.0
+        },
+        "calendarYearReturnsPct": {
+          "2023": 0.0,
+          "2024": 0.0,
+          "2025": 0.0,
+          "2026": 0.0
+        }
+      },
+      "sideways": {
+        "totalReturnPct": 0.0,
+        "annualizedReturnPct": 0.0,
+        "maxDrawdownPct": 0,
+        "sharpe": null,
+        "calmar": null,
+        "trades": 0,
+        "winRatePct": 0,
+        "profitFactor": null,
+        "maxDrawdownDurationSessions": 0,
+        "openPositionsAtEnd": 0,
+        "marketRegimeReturnsPct": {
+          "bull": 0.0,
+          "bear": 0.0,
+          "sideways": 0.0,
+          "unknown": 0.0
+        },
+        "calendarYearReturnsPct": {
+          "2023": 0.0,
+          "2024": 0.0,
+          "2025": 0.0,
+          "2026": 0.0
+        }
+      }
+    },
+    "macd": {
+      "all": {
+        "totalReturnPct": 0.0,
+        "annualizedReturnPct": 0.0,
+        "maxDrawdownPct": 0,
+        "sharpe": null,
+        "calmar": null,
+        "trades": 0,
+        "winRatePct": 0,
+        "profitFactor": null,
+        "maxDrawdownDurationSessions": 0,
+        "openPositionsAtEnd": 0,
+        "marketRegimeReturnsPct": {
+          "bull": 0.0,
+          "bear": 0.0,
+          "sideways": 0.0,
+          "unknown": 0.0
+        },
+        "calendarYearReturnsPct": {
+          "2023": 0.0,
+          "2024": 0.0,
+          "2025": 0.0,
+          "2026": 0.0
+        }
+      },
+      "bull": {
+        "totalReturnPct": 0.0,
+        "annualizedReturnPct": 0.0,
+        "maxDrawdownPct": 0,
+        "sharpe": null,
+        "calmar": null,
+        "trades": 0,
+        "winRatePct": 0,
+        "profitFactor": null,
+        "maxDrawdownDurationSessions": 0,
+        "openPositionsAtEnd": 0,
+        "marketRegimeReturnsPct": {
+          "bull": 0.0,
+          "bear": 0.0,
+          "sideways": 0.0,
+          "unknown": 0.0
+        },
+        "calendarYearReturnsPct": {
+          "2023": 0.0,
+          "2024": 0.0,
+          "2025": 0.0,
+          "2026": 0.0
+        }
+      },
+      "bear": {
+        "totalReturnPct": 0.0,
+        "annualizedReturnPct": 0.0,
+        "maxDrawdownPct": 0,
+        "sharpe": null,
+        "calmar": null,
+        "trades": 0,
+        "winRatePct": 0,
+        "profitFactor": null,
+        "maxDrawdownDurationSessions": 0,
+        "openPositionsAtEnd": 0,
+        "marketRegimeReturnsPct": {
+          "bull": 0.0,
+          "bear": 0.0,
+          "sideways": 0.0,
+          "unknown": 0.0
+        },
+        "calendarYearReturnsPct": {
+          "2023": 0.0,
+          "2024": 0.0,
+          "2025": 0.0,
+          "2026": 0.0
+        }
+      },
+      "sideways": {
+        "totalReturnPct": 0.0,
+        "annualizedReturnPct": 0.0,
+        "maxDrawdownPct": 0,
+        "sharpe": null,
+        "calmar": null,
+        "trades": 0,
+        "winRatePct": 0,
+        "profitFactor": null,
+        "maxDrawdownDurationSessions": 0,
+        "openPositionsAtEnd": 0,
+        "marketRegimeReturnsPct": {
+          "bull": 0.0,
+          "bear": 0.0,
+          "sideways": 0.0,
+          "unknown": 0.0
+        },
+        "calendarYearReturnsPct": {
+          "2023": 0.0,
+          "2024": 0.0,
+          "2025": 0.0,
+          "2026": 0.0
+        }
+      }
+    },
+    "volume_rsi": {
+      "all": {
+        "totalReturnPct": 0.0,
+        "annualizedReturnPct": 0.0,
+        "maxDrawdownPct": 0,
+        "sharpe": null,
+        "calmar": null,
+        "trades": 0,
+        "winRatePct": 0,
+        "profitFactor": null,
+        "maxDrawdownDurationSessions": 0,
+        "openPositionsAtEnd": 0,
+        "marketRegimeReturnsPct": {
+          "bull": 0.0,
+          "bear": 0.0,
+          "sideways": 0.0,
+          "unknown": 0.0
+        },
+        "calendarYearReturnsPct": {
+          "2023": 0.0,
+          "2024": 0.0,
+          "2025": 0.0,
+          "2026": 0.0
+        }
+      },
+      "bull": {
+        "totalReturnPct": 0.0,
+        "annualizedReturnPct": 0.0,
+        "maxDrawdownPct": 0,
+        "sharpe": null,
+        "calmar": null,
+        "trades": 0,
+        "winRatePct": 0,
+        "profitFactor": null,
+        "maxDrawdownDurationSessions": 0,
+        "openPositionsAtEnd": 0,
+        "marketRegimeReturnsPct": {
+          "bull": 0.0,
+          "bear": 0.0,
+          "sideways": 0.0,
+          "unknown": 0.0
+        },
+        "calendarYearReturnsPct": {
+          "2023": 0.0,
+          "2024": 0.0,
+          "2025": 0.0,
+          "2026": 0.0
+        }
+      },
+      "bear": {
+        "totalReturnPct": 0.0,
+        "annualizedReturnPct": 0.0,
+        "maxDrawdownPct": 0,
+        "sharpe": null,
+        "calmar": null,
+        "trades": 0,
+        "winRatePct": 0,
+        "profitFactor": null,
+        "maxDrawdownDurationSessions": 0,
+        "openPositionsAtEnd": 0,
+        "marketRegimeReturnsPct": {
+          "bull": 0.0,
+          "bear": 0.0,
+          "sideways": 0.0,
+          "unknown": 0.0
+        },
+        "calendarYearReturnsPct": {
+          "2023": 0.0,
+          "2024": 0.0,
+          "2025": 0.0,
+          "2026": 0.0
+        }
+      },
+      "sideways": {
+        "totalReturnPct": 0.0,
+        "annualizedReturnPct": 0.0,
+        "maxDrawdownPct": 0,
+        "sharpe": null,
+        "calmar": null,
+        "trades": 0,
+        "winRatePct": 0,
+        "profitFactor": null,
+        "maxDrawdownDurationSessions": 0,
+        "openPositionsAtEnd": 0,
+        "marketRegimeReturnsPct": {
+          "bull": 0.0,
+          "bear": 0.0,
+          "sideways": 0.0,
+          "unknown": 0.0
+        },
+        "calendarYearReturnsPct": {
+          "2023": 0.0,
+          "2024": 0.0,
+          "2025": 0.0,
+          "2026": 0.0
+        }
+      }
+    },
+    "volume_macd": {
+      "all": {
+        "totalReturnPct": 0.0,
+        "annualizedReturnPct": 0.0,
+        "maxDrawdownPct": 0,
+        "sharpe": null,
+        "calmar": null,
+        "trades": 0,
+        "winRatePct": 0,
+        "profitFactor": null,
+        "maxDrawdownDurationSessions": 0,
+        "openPositionsAtEnd": 0,
+        "marketRegimeReturnsPct": {
+          "bull": 0.0,
+          "bear": 0.0,
+          "sideways": 0.0,
+          "unknown": 0.0
+        },
+        "calendarYearReturnsPct": {
+          "2023": 0.0,
+          "2024": 0.0,
+          "2025": 0.0,
+          "2026": 0.0
+        }
+      },
+      "bull": {
+        "totalReturnPct": 0.0,
+        "annualizedReturnPct": 0.0,
+        "maxDrawdownPct": 0,
+        "sharpe": null,
+        "calmar": null,
+        "trades": 0,
+        "winRatePct": 0,
+        "profitFactor": null,
+        "maxDrawdownDurationSessions": 0,
+        "openPositionsAtEnd": 0,
+        "marketRegimeReturnsPct": {
+          "bull": 0.0,
+          "bear": 0.0,
+          "sideways": 0.0,
+          "unknown": 0.0
+        },
+        "calendarYearReturnsPct": {
+          "2023": 0.0,
+          "2024": 0.0,
+          "2025": 0.0,
+          "2026": 0.0
+        }
+      },
+      "bear": {
+        "totalReturnPct": 0.0,
+        "annualizedReturnPct": 0.0,
+        "maxDrawdownPct": 0,
+        "sharpe": null,
+        "calmar": null,
+        "trades": 0,
+        "winRatePct": 0,
+        "profitFactor": null,
+        "maxDrawdownDurationSessions": 0,
+        "openPositionsAtEnd": 0,
+        "marketRegimeReturnsPct": {
+          "bull": 0.0,
+          "bear": 0.0,
+          "sideways": 0.0,
+          "unknown": 0.0
+        },
+        "calendarYearReturnsPct": {
+          "2023": 0.0,
+          "2024": 0.0,
+          "2025": 0.0,
+          "2026": 0.0
+        }
+      },
+      "sideways": {
+        "totalReturnPct": 0.0,
+        "annualizedReturnPct": 0.0,
+        "maxDrawdownPct": 0,
+        "sharpe": null,
+        "calmar": null,
+        "trades": 0,
+        "winRatePct": 0,
+        "profitFactor": null,
+        "maxDrawdownDurationSessions": 0,
+        "openPositionsAtEnd": 0,
+        "marketRegimeReturnsPct": {
+          "bull": 0.0,
+          "bear": 0.0,
+          "sideways": 0.0,
+          "unknown": 0.0
+        },
+        "calendarYearReturnsPct": {
+          "2023": 0.0,
+          "2024": 0.0,
+          "2025": 0.0,
+          "2026": 0.0
+        }
+      }
+    },
+    "turnover_rsi": {
+      "all": {
+        "totalReturnPct": 0.0,
+        "annualizedReturnPct": 0.0,
+        "maxDrawdownPct": 0,
+        "sharpe": null,
+        "calmar": null,
+        "trades": 0,
+        "winRatePct": 0,
+        "profitFactor": null,
+        "maxDrawdownDurationSessions": 0,
+        "openPositionsAtEnd": 0,
+        "marketRegimeReturnsPct": {
+          "bull": 0.0,
+          "bear": 0.0,
+          "sideways": 0.0,
+          "unknown": 0.0
+        },
+        "calendarYearReturnsPct": {
+          "2023": 0.0,
+          "2024": 0.0,
+          "2025": 0.0,
+          "2026": 0.0
+        }
+      },
+      "bull": {
+        "totalReturnPct": 0.0,
+        "annualizedReturnPct": 0.0,
+        "maxDrawdownPct": 0,
+        "sharpe": null,
+        "calmar": null,
+        "trades": 0,
+        "winRatePct": 0,
+        "profitFactor": null,
+        "maxDrawdownDurationSessions": 0,
+        "openPositionsAtEnd": 0,
+        "marketRegimeReturnsPct": {
+          "bull": 0.0,
+          "bear": 0.0,
+          "sideways": 0.0,
+          "unknown": 0.0
+        },
+        "calendarYearReturnsPct": {
+          "2023": 0.0,
+          "2024": 0.0,
+          "2025": 0.0,
+          "2026": 0.0
+        }
+      },
+      "bear": {
+        "totalReturnPct": 0.0,
+        "annualizedReturnPct": 0.0,
+        "maxDrawdownPct": 0,
+        "sharpe": null,
+        "calmar": null,
+        "trades": 0,
+        "winRatePct": 0,
+        "profitFactor": null,
+        "maxDrawdownDurationSessions": 0,
+        "openPositionsAtEnd": 0,
+        "marketRegimeReturnsPct": {
+          "bull": 0.0,
+          "bear": 0.0,
+          "sideways": 0.0,
+          "unknown": 0.0
+        },
+        "calendarYearReturnsPct": {
+          "2023": 0.0,
+          "2024": 0.0,
+          "2025": 0.0,
+          "2026": 0.0
+        }
+      },
+      "sideways": {
+        "totalReturnPct": 0.0,
+        "annualizedReturnPct": 0.0,
+        "maxDrawdownPct": 0,
+        "sharpe": null,
+        "calmar": null,
+        "trades": 0,
+        "winRatePct": 0,
+        "profitFactor": null,
+        "maxDrawdownDurationSessions": 0,
+        "openPositionsAtEnd": 0,
+        "marketRegimeReturnsPct": {
+          "bull": 0.0,
+          "bear": 0.0,
+          "sideways": 0.0,
+          "unknown": 0.0
+        },
+        "calendarYearReturnsPct": {
+          "2023": 0.0,
+          "2024": 0.0,
+          "2025": 0.0,
+          "2026": 0.0
+        }
+      }
+    },
+    "kdj_macd": {
+      "all": {
+        "totalReturnPct": 0.0,
+        "annualizedReturnPct": 0.0,
+        "maxDrawdownPct": 0,
+        "sharpe": null,
+        "calmar": null,
+        "trades": 0,
+        "winRatePct": 0,
+        "profitFactor": null,
+        "maxDrawdownDurationSessions": 0,
+        "openPositionsAtEnd": 0,
+        "marketRegimeReturnsPct": {
+          "bull": 0.0,
+          "bear": 0.0,
+          "sideways": 0.0,
+          "unknown": 0.0
+        },
+        "calendarYearReturnsPct": {
+          "2023": 0.0,
+          "2024": 0.0,
+          "2025": 0.0,
+          "2026": 0.0
+        }
+      },
+      "bull": {
+        "totalReturnPct": 0.0,
+        "annualizedReturnPct": 0.0,
+        "maxDrawdownPct": 0,
+        "sharpe": null,
+        "calmar": null,
+        "trades": 0,
+        "winRatePct": 0,
+        "profitFactor": null,
+        "maxDrawdownDurationSessions": 0,
+        "openPositionsAtEnd": 0,
+        "marketRegimeReturnsPct": {
+          "bull": 0.0,
+          "bear": 0.0,
+          "sideways": 0.0,
+          "unknown": 0.0
+        },
+        "calendarYearReturnsPct": {
+          "2023": 0.0,
+          "2024": 0.0,
+          "2025": 0.0,
+          "2026": 0.0
+        }
+      },
+      "bear": {
+        "totalReturnPct": 0.0,
+        "annualizedReturnPct": 0.0,
+        "maxDrawdownPct": 0,
+        "sharpe": null,
+        "calmar": null,
+        "trades": 0,
+        "winRatePct": 0,
+        "profitFactor": null,
+        "maxDrawdownDurationSessions": 0,
+        "openPositionsAtEnd": 0,
+        "marketRegimeReturnsPct": {
+          "bull": 0.0,
+          "bear": 0.0,
+          "sideways": 0.0,
+          "unknown": 0.0
+        },
+        "calendarYearReturnsPct": {
+          "2023": 0.0,
+          "2024": 0.0,
+          "2025": 0.0,
+          "2026": 0.0
+        }
+      },
+      "sideways": {
+        "totalReturnPct": 0.0,
+        "annualizedReturnPct": 0.0,
+        "maxDrawdownPct": 0,
+        "sharpe": null,
+        "calmar": null,
+        "trades": 0,
+        "winRatePct": 0,
+        "profitFactor": null,
+        "maxDrawdownDurationSessions": 0,
+        "openPositionsAtEnd": 0,
+        "marketRegimeReturnsPct": {
+          "bull": 0.0,
+          "bear": 0.0,
+          "sideways": 0.0,
+          "unknown": 0.0
+        },
+        "calendarYearReturnsPct": {
+          "2023": 0.0,
+          "2024": 0.0,
+          "2025": 0.0,
+          "2026": 0.0
+        }
+      }
+    },
+    "volume_turnover_macd": {
+      "all": {
+        "totalReturnPct": 0.0,
+        "annualizedReturnPct": 0.0,
+        "maxDrawdownPct": 0,
+        "sharpe": null,
+        "calmar": null,
+        "trades": 0,
+        "winRatePct": 0,
+        "profitFactor": null,
+        "maxDrawdownDurationSessions": 0,
+        "openPositionsAtEnd": 0,
+        "marketRegimeReturnsPct": {
+          "bull": 0.0,
+          "bear": 0.0,
+          "sideways": 0.0,
+          "unknown": 0.0
+        },
+        "calendarYearReturnsPct": {
+          "2023": 0.0,
+          "2024": 0.0,
+          "2025": 0.0,
+          "2026": 0.0
+        }
+      },
+      "bull": {
+        "totalReturnPct": 0.0,
+        "annualizedReturnPct": 0.0,
+        "maxDrawdownPct": 0,
+        "sharpe": null,
+        "calmar": null,
+        "trades": 0,
+        "winRatePct": 0,
+        "profitFactor": null,
+        "maxDrawdownDurationSessions": 0,
+        "openPositionsAtEnd": 0,
+        "marketRegimeReturnsPct": {
+          "bull": 0.0,
+          "bear": 0.0,
+          "sideways": 0.0,
+          "unknown": 0.0
+        },
+        "calendarYearReturnsPct": {
+          "2023": 0.0,
+          "2024": 0.0,
+          "2025": 0.0,
+          "2026": 0.0
+        }
+      },
+      "bear": {
+        "totalReturnPct": 0.0,
+        "annualizedReturnPct": 0.0,
+        "maxDrawdownPct": 0,
+        "sharpe": null,
+        "calmar": null,
+        "trades": 0,
+        "winRatePct": 0,
+        "profitFactor": null,
+        "maxDrawdownDurationSessions": 0,
+        "openPositionsAtEnd": 0,
+        "marketRegimeReturnsPct": {
+          "bull": 0.0,
+          "bear": 0.0,
+          "sideways": 0.0,
+          "unknown": 0.0
+        },
+        "calendarYearReturnsPct": {
+          "2023": 0.0,
+          "2024": 0.0,
+          "2025": 0.0,
+          "2026": 0.0
+        }
+      },
+      "sideways": {
+        "totalReturnPct": 0.0,
+        "annualizedReturnPct": 0.0,
+        "maxDrawdownPct": 0,
+        "sharpe": null,
+        "calmar": null,
+        "trades": 0,
+        "winRatePct": 0,
+        "profitFactor": null,
+        "maxDrawdownDurationSessions": 0,
+        "openPositionsAtEnd": 0,
+        "marketRegimeReturnsPct": {
+          "bull": 0.0,
+          "bear": 0.0,
+          "sideways": 0.0,
+          "unknown": 0.0
+        },
+        "calendarYearReturnsPct": {
+          "2023": 0.0,
+          "2024": 0.0,
+          "2025": 0.0,
+          "2026": 0.0
+        }
+      }
+    },
+    "volume_surge_1_2": {
+      "all": {
+        "totalReturnPct": 0.0,
+        "annualizedReturnPct": 0.0,
+        "maxDrawdownPct": 0,
+        "sharpe": null,
+        "calmar": null,
+        "trades": 0,
+        "winRatePct": 0,
+        "profitFactor": null,
+        "maxDrawdownDurationSessions": 0,
+        "openPositionsAtEnd": 0,
+        "marketRegimeReturnsPct": {
+          "bull": 0.0,
+          "bear": 0.0,
+          "sideways": 0.0,
+          "unknown": 0.0
+        },
+        "calendarYearReturnsPct": {
+          "2023": 0.0,
+          "2024": 0.0,
+          "2025": 0.0,
+          "2026": 0.0
+        }
+      },
+      "bull": {
+        "totalReturnPct": 0.0,
+        "annualizedReturnPct": 0.0,
+        "maxDrawdownPct": 0,
+        "sharpe": null,
+        "calmar": null,
+        "trades": 0,
+        "winRatePct": 0,
+        "profitFactor": null,
+        "maxDrawdownDurationSessions": 0,
+        "openPositionsAtEnd": 0,
+        "marketRegimeReturnsPct": {
+          "bull": 0.0,
+          "bear": 0.0,
+          "sideways": 0.0,
+          "unknown": 0.0
+        },
+        "calendarYearReturnsPct": {
+          "2023": 0.0,
+          "2024": 0.0,
+          "2025": 0.0,
+          "2026": 0.0
+        }
+      },
+      "bear": {
+        "totalReturnPct": 0.0,
+        "annualizedReturnPct": 0.0,
+        "maxDrawdownPct": 0,
+        "sharpe": null,
+        "calmar": null,
+        "trades": 0,
+        "winRatePct": 0,
+        "profitFactor": null,
+        "maxDrawdownDurationSessions": 0,
+        "openPositionsAtEnd": 0,
+        "marketRegimeReturnsPct": {
+          "bull": 0.0,
+          "bear": 0.0,
+          "sideways": 0.0,
+          "unknown": 0.0
+        },
+        "calendarYearReturnsPct": {
+          "2023": 0.0,
+          "2024": 0.0,
+          "2025": 0.0,
+          "2026": 0.0
+        }
+      },
+      "sideways": {
+        "totalReturnPct": 0.0,
+        "annualizedReturnPct": 0.0,
+        "maxDrawdownPct": 0,
+        "sharpe": null,
+        "calmar": null,
+        "trades": 0,
+        "winRatePct": 0,
+        "profitFactor": null,
+        "maxDrawdownDurationSessions": 0,
+        "openPositionsAtEnd": 0,
+        "marketRegimeReturnsPct": {
+          "bull": 0.0,
+          "bear": 0.0,
+          "sideways": 0.0,
+          "unknown": 0.0
+        },
+        "calendarYearReturnsPct": {
+          "2023": 0.0,
+          "2024": 0.0,
+          "2025": 0.0,
+          "2026": 0.0
+        }
+      }
+    },
+    "volume_surge_2_0": {
+      "all": {
+        "totalReturnPct": 0.0,
+        "annualizedReturnPct": 0.0,
+        "maxDrawdownPct": 0,
+        "sharpe": null,
+        "calmar": null,
+        "trades": 0,
+        "winRatePct": 0,
+        "profitFactor": null,
+        "maxDrawdownDurationSessions": 0,
+        "openPositionsAtEnd": 0,
+        "marketRegimeReturnsPct": {
+          "bull": 0.0,
+          "bear": 0.0,
+          "sideways": 0.0,
+          "unknown": 0.0
+        },
+        "calendarYearReturnsPct": {
+          "2023": 0.0,
+          "2024": 0.0,
+          "2025": 0.0,
+          "2026": 0.0
+        }
+      },
+      "bull": {
+        "totalReturnPct": 0.0,
+        "annualizedReturnPct": 0.0,
+        "maxDrawdownPct": 0,
+        "sharpe": null,
+        "calmar": null,
+        "trades": 0,
+        "winRatePct": 0,
+        "profitFactor": null,
+        "maxDrawdownDurationSessions": 0,
+        "openPositionsAtEnd": 0,
+        "marketRegimeReturnsPct": {
+          "bull": 0.0,
+          "bear": 0.0,
+          "sideways": 0.0,
+          "unknown": 0.0
+        },
+        "calendarYearReturnsPct": {
+          "2023": 0.0,
+          "2024": 0.0,
+          "2025": 0.0,
+          "2026": 0.0
+        }
+      },
+      "bear": {
+        "totalReturnPct": 0.0,
+        "annualizedReturnPct": 0.0,
+        "maxDrawdownPct": 0,
+        "sharpe": null,
+        "calmar": null,
+        "trades": 0,
+        "winRatePct": 0,
+        "profitFactor": null,
+        "maxDrawdownDurationSessions": 0,
+        "openPositionsAtEnd": 0,
+        "marketRegimeReturnsPct": {
+          "bull": 0.0,
+          "bear": 0.0,
+          "sideways": 0.0,
+          "unknown": 0.0
+        },
+        "calendarYearReturnsPct": {
+          "2023": 0.0,
+          "2024": 0.0,
+          "2025": 0.0,
+          "2026": 0.0
+        }
+      },
+      "sideways": {
+        "totalReturnPct": 0.0,
+        "annualizedReturnPct": 0.0,
+        "maxDrawdownPct": 0,
+        "sharpe": null,
+        "calmar": null,
+        "trades": 0,
+        "winRatePct": 0,
+        "profitFactor": null,
+        "maxDrawdownDurationSessions": 0,
+        "openPositionsAtEnd": 0,
+        "marketRegimeReturnsPct": {
+          "bull": 0.0,
+          "bear": 0.0,
+          "sideways": 0.0,
+          "unknown": 0.0
+        },
+        "calendarYearReturnsPct": {
+          "2023": 0.0,
+          "2024": 0.0,
+          "2025": 0.0,
+          "2026": 0.0
+        }
+      }
+    },
+    "volume_surge_2_5": {
+      "all": {
+        "totalReturnPct": 0.0,
+        "annualizedReturnPct": 0.0,
+        "maxDrawdownPct": 0,
+        "sharpe": null,
+        "calmar": null,
+        "trades": 0,
+        "winRatePct": 0,
+        "profitFactor": null,
+        "maxDrawdownDurationSessions": 0,
+        "openPositionsAtEnd": 0,
+        "marketRegimeReturnsPct": {
+          "bull": 0.0,
+          "bear": 0.0,
+          "sideways": 0.0,
+          "unknown": 0.0
+        },
+        "calendarYearReturnsPct": {
+          "2023": 0.0,
+          "2024": 0.0,
+          "2025": 0.0,
+          "2026": 0.0
+        }
+      },
+      "bull": {
+        "totalReturnPct": 0.0,
+        "annualizedReturnPct": 0.0,
+        "maxDrawdownPct": 0,
+        "sharpe": null,
+        "calmar": null,
+        "trades": 0,
+        "winRatePct": 0,
+        "profitFactor": null,
+        "maxDrawdownDurationSessions": 0,
+        "openPositionsAtEnd": 0,
+        "marketRegimeReturnsPct": {
+          "bull": 0.0,
+          "bear": 0.0,
+          "sideways": 0.0,
+          "unknown": 0.0
+        },
+        "calendarYearReturnsPct": {
+          "2023": 0.0,
+          "2024": 0.0,
+          "2025": 0.0,
+          "2026": 0.0
+        }
+      },
+      "bear": {
+        "totalReturnPct": 0.0,
+        "annualizedReturnPct": 0.0,
+        "maxDrawdownPct": 0,
+        "sharpe": null,
+        "calmar": null,
+        "trades": 0,
+        "winRatePct": 0,
+        "profitFactor": null,
+        "maxDrawdownDurationSessions": 0,
+        "openPositionsAtEnd": 0,
+        "marketRegimeReturnsPct": {
+          "bull": 0.0,
+          "bear": 0.0,
+          "sideways": 0.0,
+          "unknown": 0.0
+        },
+        "calendarYearReturnsPct": {
+          "2023": 0.0,
+          "2024": 0.0,
+          "2025": 0.0,
+          "2026": 0.0
+        }
+      },
+      "sideways": {
+        "totalReturnPct": 0.0,
+        "annualizedReturnPct": 0.0,
+        "maxDrawdownPct": 0,
+        "sharpe": null,
+        "calmar": null,
+        "trades": 0,
+        "winRatePct": 0,
+        "profitFactor": null,
+        "maxDrawdownDurationSessions": 0,
+        "openPositionsAtEnd": 0,
+        "marketRegimeReturnsPct": {
+          "bull": 0.0,
+          "bear": 0.0,
+          "sideways": 0.0,
+          "unknown": 0.0
+        },
+        "calendarYearReturnsPct": {
+          "2023": 0.0,
+          "2024": 0.0,
+          "2025": 0.0,
+          "2026": 0.0
+        }
+      }
+    },
+    "turnover_surge_1_2": {
+      "all": {
+        "totalReturnPct": 0.0,
+        "annualizedReturnPct": 0.0,
+        "maxDrawdownPct": 0,
+        "sharpe": null,
+        "calmar": null,
+        "trades": 0,
+        "winRatePct": 0,
+        "profitFactor": null,
+        "maxDrawdownDurationSessions": 0,
+        "openPositionsAtEnd": 0,
+        "marketRegimeReturnsPct": {
+          "bull": 0.0,
+          "bear": 0.0,
+          "sideways": 0.0,
+          "unknown": 0.0
+        },
+        "calendarYearReturnsPct": {
+          "2023": 0.0,
+          "2024": 0.0,
+          "2025": 0.0,
+          "2026": 0.0
+        }
+      },
+      "bull": {
+        "totalReturnPct": 0.0,
+        "annualizedReturnPct": 0.0,
+        "maxDrawdownPct": 0,
+        "sharpe": null,
+        "calmar": null,
+        "trades": 0,
+        "winRatePct": 0,
+        "profitFactor": null,
+        "maxDrawdownDurationSessions": 0,
+        "openPositionsAtEnd": 0,
+        "marketRegimeReturnsPct": {
+          "bull": 0.0,
+          "bear": 0.0,
+          "sideways": 0.0,
+          "unknown": 0.0
+        },
+        "calendarYearReturnsPct": {
+          "2023": 0.0,
+          "2024": 0.0,
+          "2025": 0.0,
+          "2026": 0.0
+        }
+      },
+      "bear": {
+        "totalReturnPct": 0.0,
+        "annualizedReturnPct": 0.0,
+        "maxDrawdownPct": 0,
+        "sharpe": null,
+        "calmar": null,
+        "trades": 0,
+        "winRatePct": 0,
+        "profitFactor": null,
+        "maxDrawdownDurationSessions": 0,
+        "openPositionsAtEnd": 0,
+        "marketRegimeReturnsPct": {
+          "bull": 0.0,
+          "bear": 0.0,
+          "sideways": 0.0,
+          "unknown": 0.0
+        },
+        "calendarYearReturnsPct": {
+          "2023": 0.0,
+          "2024": 0.0,
+          "2025": 0.0,
+          "2026": 0.0
+        }
+      },
+      "sideways": {
+        "totalReturnPct": 0.0,
+        "annualizedReturnPct": 0.0,
+        "maxDrawdownPct": 0,
+        "sharpe": null,
+        "calmar": null,
+        "trades": 0,
+        "winRatePct": 0,
+        "profitFactor": null,
+        "maxDrawdownDurationSessions": 0,
+        "openPositionsAtEnd": 0,
+        "marketRegimeReturnsPct": {
+          "bull": 0.0,
+          "bear": 0.0,
+          "sideways": 0.0,
+          "unknown": 0.0
+        },
+        "calendarYearReturnsPct": {
+          "2023": 0.0,
+          "2024": 0.0,
+          "2025": 0.0,
+          "2026": 0.0
+        }
+      }
+    },
+    "turnover_surge_2_0": {
+      "all": {
+        "totalReturnPct": 0.0,
+        "annualizedReturnPct": 0.0,
+        "maxDrawdownPct": 0,
+        "sharpe": null,
+        "calmar": null,
+        "trades": 0,
+        "winRatePct": 0,
+        "profitFactor": null,
+        "maxDrawdownDurationSessions": 0,
+        "openPositionsAtEnd": 0,
+        "marketRegimeReturnsPct": {
+          "bull": 0.0,
+          "bear": 0.0,
+          "sideways": 0.0,
+          "unknown": 0.0
+        },
+        "calendarYearReturnsPct": {
+          "2023": 0.0,
+          "2024": 0.0,
+          "2025": 0.0,
+          "2026": 0.0
+        }
+      },
+      "bull": {
+        "totalReturnPct": 0.0,
+        "annualizedReturnPct": 0.0,
+        "maxDrawdownPct": 0,
+        "sharpe": null,
+        "calmar": null,
+        "trades": 0,
+        "winRatePct": 0,
+        "profitFactor": null,
+        "maxDrawdownDurationSessions": 0,
+        "openPositionsAtEnd": 0,
+        "marketRegimeReturnsPct": {
+          "bull": 0.0,
+          "bear": 0.0,
+          "sideways": 0.0,
+          "unknown": 0.0
+        },
+        "calendarYearReturnsPct": {
+          "2023": 0.0,
+          "2024": 0.0,
+          "2025": 0.0,
+          "2026": 0.0
+        }
+      },
+      "bear": {
+        "totalReturnPct": 0.0,
+        "annualizedReturnPct": 0.0,
+        "maxDrawdownPct": 0,
+        "sharpe": null,
+        "calmar": null,
+        "trades": 0,
+        "winRatePct": 0,
+        "profitFactor": null,
+        "maxDrawdownDurationSessions": 0,
+        "openPositionsAtEnd": 0,
+        "marketRegimeReturnsPct": {
+          "bull": 0.0,
+          "bear": 0.0,
+          "sideways": 0.0,
+          "unknown": 0.0
+        },
+        "calendarYearReturnsPct": {
+          "2023": 0.0,
+          "2024": 0.0,
+          "2025": 0.0,
+          "2026": 0.0
+        }
+      },
+      "sideways": {
+        "totalReturnPct": 0.0,
+        "annualizedReturnPct": 0.0,
+        "maxDrawdownPct": 0,
+        "sharpe": null,
+        "calmar": null,
+        "trades": 0,
+        "winRatePct": 0,
+        "profitFactor": null,
+        "maxDrawdownDurationSessions": 0,
+        "openPositionsAtEnd": 0,
+        "marketRegimeReturnsPct": {
+          "bull": 0.0,
+          "bear": 0.0,
+          "sideways": 0.0,
+          "unknown": 0.0
+        },
+        "calendarYearReturnsPct": {
+          "2023": 0.0,
+          "2024": 0.0,
+          "2025": 0.0,
+          "2026": 0.0
+        }
+      }
+    },
+    "turnover_surge_2_5": {
+      "all": {
+        "totalReturnPct": 0.0,
+        "annualizedReturnPct": 0.0,
+        "maxDrawdownPct": 0,
+        "sharpe": null,
+        "calmar": null,
+        "trades": 0,
+        "winRatePct": 0,
+        "profitFactor": null,
+        "maxDrawdownDurationSessions": 0,
+        "openPositionsAtEnd": 0,
+        "marketRegimeReturnsPct": {
+          "bull": 0.0,
+          "bear": 0.0,
+          "sideways": 0.0,
+          "unknown": 0.0
+        },
+        "calendarYearReturnsPct": {
+          "2023": 0.0,
+          "2024": 0.0,
+          "2025": 0.0,
+          "2026": 0.0
+        }
+      },
+      "bull": {
+        "totalReturnPct": 0.0,
+        "annualizedReturnPct": 0.0,
+        "maxDrawdownPct": 0,
+        "sharpe": null,
+        "calmar": null,
+        "trades": 0,
+        "winRatePct": 0,
+        "profitFactor": null,
+        "maxDrawdownDurationSessions": 0,
+        "openPositionsAtEnd": 0,
+        "marketRegimeReturnsPct": {
+          "bull": 0.0,
+          "bear": 0.0,
+          "sideways": 0.0,
+          "unknown": 0.0
+        },
+        "calendarYearReturnsPct": {
+          "2023": 0.0,
+          "2024": 0.0,
+          "2025": 0.0,
+          "2026": 0.0
+        }
+      },
+      "bear": {
+        "totalReturnPct": 0.0,
+        "annualizedReturnPct": 0.0,
+        "maxDrawdownPct": 0,
+        "sharpe": null,
+        "calmar": null,
+        "trades": 0,
+        "winRatePct": 0,
+        "profitFactor": null,
+        "maxDrawdownDurationSessions": 0,
+        "openPositionsAtEnd": 0,
+        "marketRegimeReturnsPct": {
+          "bull": 0.0,
+          "bear": 0.0,
+          "sideways": 0.0,
+          "unknown": 0.0
+        },
+        "calendarYearReturnsPct": {
+          "2023": 0.0,
+          "2024": 0.0,
+          "2025": 0.0,
+          "2026": 0.0
+        }
+      },
+      "sideways": {
+        "totalReturnPct": 0.0,
+        "annualizedReturnPct": 0.0,
+        "maxDrawdownPct": 0,
+        "sharpe": null,
+        "calmar": null,
+        "trades": 0,
+        "winRatePct": 0,
+        "profitFactor": null,
+        "maxDrawdownDurationSessions": 0,
+        "openPositionsAtEnd": 0,
+        "marketRegimeReturnsPct": {
+          "bull": 0.0,
+          "bear": 0.0,
+          "sideways": 0.0,
+          "unknown": 0.0
+        },
+        "calendarYearReturnsPct": {
+          "2023": 0.0,
+          "2024": 0.0,
+          "2025": 0.0,
+          "2026": 0.0
+        }
+      }
+    },
+    "volume_rsi_1_2": {
+      "all": {
+        "totalReturnPct": 0.0,
+        "annualizedReturnPct": 0.0,
+        "maxDrawdownPct": 0,
+        "sharpe": null,
+        "calmar": null,
+        "trades": 0,
+        "winRatePct": 0,
+        "profitFactor": null,
+        "maxDrawdownDurationSessions": 0,
+        "openPositionsAtEnd": 0,
+        "marketRegimeReturnsPct": {
+          "bull": 0.0,
+          "bear": 0.0,
+          "sideways": 0.0,
+          "unknown": 0.0
+        },
+        "calendarYearReturnsPct": {
+          "2023": 0.0,
+          "2024": 0.0,
+          "2025": 0.0,
+          "2026": 0.0
+        }
+      },
+      "bull": {
+        "totalReturnPct": 0.0,
+        "annualizedReturnPct": 0.0,
+        "maxDrawdownPct": 0,
+        "sharpe": null,
+        "calmar": null,
+        "trades": 0,
+        "winRatePct": 0,
+        "profitFactor": null,
+        "maxDrawdownDurationSessions": 0,
+        "openPositionsAtEnd": 0,
+        "marketRegimeReturnsPct": {
+          "bull": 0.0,
+          "bear": 0.0,
+          "sideways": 0.0,
+          "unknown": 0.0
+        },
+        "calendarYearReturnsPct": {
+          "2023": 0.0,
+          "2024": 0.0,
+          "2025": 0.0,
+          "2026": 0.0
+        }
+      },
+      "bear": {
+        "totalReturnPct": 0.0,
+        "annualizedReturnPct": 0.0,
+        "maxDrawdownPct": 0,
+        "sharpe": null,
+        "calmar": null,
+        "trades": 0,
+        "winRatePct": 0,
+        "profitFactor": null,
+        "maxDrawdownDurationSessions": 0,
+        "openPositionsAtEnd": 0,
+        "marketRegimeReturnsPct": {
+          "bull": 0.0,
+          "bear": 0.0,
+          "sideways": 0.0,
+          "unknown": 0.0
+        },
+        "calendarYearReturnsPct": {
+          "2023": 0.0,
+          "2024": 0.0,
+          "2025": 0.0,
+          "2026": 0.0
+        }
+      },
+      "sideways": {
+        "totalReturnPct": 0.0,
+        "annualizedReturnPct": 0.0,
+        "maxDrawdownPct": 0,
+        "sharpe": null,
+        "calmar": null,
+        "trades": 0,
+        "winRatePct": 0,
+        "profitFactor": null,
+        "maxDrawdownDurationSessions": 0,
+        "openPositionsAtEnd": 0,
+        "marketRegimeReturnsPct": {
+          "bull": 0.0,
+          "bear": 0.0,
+          "sideways": 0.0,
+          "unknown": 0.0
+        },
+        "calendarYearReturnsPct": {
+          "2023": 0.0,
+          "2024": 0.0,
+          "2025": 0.0,
+          "2026": 0.0
+        }
+      }
+    },
+    "volume_rsi_2_0": {
+      "all": {
+        "totalReturnPct": 0.0,
+        "annualizedReturnPct": 0.0,
+        "maxDrawdownPct": 0,
+        "sharpe": null,
+        "calmar": null,
+        "trades": 0,
+        "winRatePct": 0,
+        "profitFactor": null,
+        "maxDrawdownDurationSessions": 0,
+        "openPositionsAtEnd": 0,
+        "marketRegimeReturnsPct": {
+          "bull": 0.0,
+          "bear": 0.0,
+          "sideways": 0.0,
+          "unknown": 0.0
+        },
+        "calendarYearReturnsPct": {
+          "2023": 0.0,
+          "2024": 0.0,
+          "2025": 0.0,
+          "2026": 0.0
+        }
+      },
+      "bull": {
+        "totalReturnPct": 0.0,
+        "annualizedReturnPct": 0.0,
+        "maxDrawdownPct": 0,
+        "sharpe": null,
+        "calmar": null,
+        "trades": 0,
+        "winRatePct": 0,
+        "profitFactor": null,
+        "maxDrawdownDurationSessions": 0,
+        "openPositionsAtEnd": 0,
+        "marketRegimeReturnsPct": {
+          "bull": 0.0,
+          "bear": 0.0,
+          "sideways": 0.0,
+          "unknown": 0.0
+        },
+        "calendarYearReturnsPct": {
+          "2023": 0.0,
+          "2024": 0.0,
+          "2025": 0.0,
+          "2026": 0.0
+        }
+      },
+      "bear": {
+        "totalReturnPct": 0.0,
+        "annualizedReturnPct": 0.0,
+        "maxDrawdownPct": 0,
+        "sharpe": null,
+        "calmar": null,
+        "trades": 0,
+        "winRatePct": 0,
+        "profitFactor": null,
+        "maxDrawdownDurationSessions": 0,
+        "openPositionsAtEnd": 0,
+        "marketRegimeReturnsPct": {
+          "bull": 0.0,
+          "bear": 0.0,
+          "sideways": 0.0,
+          "unknown": 0.0
+        },
+        "calendarYearReturnsPct": {
+          "2023": 0.0,
+          "2024": 0.0,
+          "2025": 0.0,
+          "2026": 0.0
+        }
+      },
+      "sideways": {
+        "totalReturnPct": 0.0,
+        "annualizedReturnPct": 0.0,
+        "maxDrawdownPct": 0,
+        "sharpe": null,
+        "calmar": null,
+        "trades": 0,
+        "winRatePct": 0,
+        "profitFactor": null,
+        "maxDrawdownDurationSessions": 0,
+        "openPositionsAtEnd": 0,
+        "marketRegimeReturnsPct": {
+          "bull": 0.0,
+          "bear": 0.0,
+          "sideways": 0.0,
+          "unknown": 0.0
+        },
+        "calendarYearReturnsPct": {
+          "2023": 0.0,
+          "2024": 0.0,
+          "2025": 0.0,
+          "2026": 0.0
+        }
+      }
+    },
+    "volume_rsi_2_5": {
+      "all": {
+        "totalReturnPct": 0.0,
+        "annualizedReturnPct": 0.0,
+        "maxDrawdownPct": 0,
+        "sharpe": null,
+        "calmar": null,
+        "trades": 0,
+        "winRatePct": 0,
+        "profitFactor": null,
+        "maxDrawdownDurationSessions": 0,
+        "openPositionsAtEnd": 0,
+        "marketRegimeReturnsPct": {
+          "bull": 0.0,
+          "bear": 0.0,
+          "sideways": 0.0,
+          "unknown": 0.0
+        },
+        "calendarYearReturnsPct": {
+          "2023": 0.0,
+          "2024": 0.0,
+          "2025": 0.0,
+          "2026": 0.0
+        }
+      },
+      "bull": {
+        "totalReturnPct": 0.0,
+        "annualizedReturnPct": 0.0,
+        "maxDrawdownPct": 0,
+        "sharpe": null,
+        "calmar": null,
+        "trades": 0,
+        "winRatePct": 0,
+        "profitFactor": null,
+        "maxDrawdownDurationSessions": 0,
+        "openPositionsAtEnd": 0,
+        "marketRegimeReturnsPct": {
+          "bull": 0.0,
+          "bear": 0.0,
+          "sideways": 0.0,
+          "unknown": 0.0
+        },
+        "calendarYearReturnsPct": {
+          "2023": 0.0,
+          "2024": 0.0,
+          "2025": 0.0,
+          "2026": 0.0
+        }
+      },
+      "bear": {
+        "totalReturnPct": 0.0,
+        "annualizedReturnPct": 0.0,
+        "maxDrawdownPct": 0,
+        "sharpe": null,
+        "calmar": null,
+        "trades": 0,
+        "winRatePct": 0,
+        "profitFactor": null,
+        "maxDrawdownDurationSessions": 0,
+        "openPositionsAtEnd": 0,
+        "marketRegimeReturnsPct": {
+          "bull": 0.0,
+          "bear": 0.0,
+          "sideways": 0.0,
+          "unknown": 0.0
+        },
+        "calendarYearReturnsPct": {
+          "2023": 0.0,
+          "2024": 0.0,
+          "2025": 0.0,
+          "2026": 0.0
+        }
+      },
+      "sideways": {
+        "totalReturnPct": 0.0,
+        "annualizedReturnPct": 0.0,
+        "maxDrawdownPct": 0,
+        "sharpe": null,
+        "calmar": null,
+        "trades": 0,
+        "winRatePct": 0,
+        "profitFactor": null,
+        "maxDrawdownDurationSessions": 0,
+        "openPositionsAtEnd": 0,
+        "marketRegimeReturnsPct": {
+          "bull": 0.0,
+          "bear": 0.0,
+          "sideways": 0.0,
+          "unknown": 0.0
+        },
+        "calendarYearReturnsPct": {
+          "2023": 0.0,
+          "2024": 0.0,
+          "2025": 0.0,
+          "2026": 0.0
+        }
+      }
+    },
+    "turnover_rsi_1_2": {
+      "all": {
+        "totalReturnPct": 0.0,
+        "annualizedReturnPct": 0.0,
+        "maxDrawdownPct": 0,
+        "sharpe": null,
+        "calmar": null,
+        "trades": 0,
+        "winRatePct": 0,
+        "profitFactor": null,
+        "maxDrawdownDurationSessions": 0,
+        "openPositionsAtEnd": 0,
+        "marketRegimeReturnsPct": {
+          "bull": 0.0,
+          "bear": 0.0,
+          "sideways": 0.0,
+          "unknown": 0.0
+        },
+        "calendarYearReturnsPct": {
+          "2023": 0.0,
+          "2024": 0.0,
+          "2025": 0.0,
+          "2026": 0.0
+        }
+      },
+      "bull": {
+        "totalReturnPct": 0.0,
+        "annualizedReturnPct": 0.0,
+        "maxDrawdownPct": 0,
+        "sharpe": null,
+        "calmar": null,
+        "trades": 0,
+        "winRatePct": 0,
+        "profitFactor": null,
+        "maxDrawdownDurationSessions": 0,
+        "openPositionsAtEnd": 0,
+        "marketRegimeReturnsPct": {
+          "bull": 0.0,
+          "bear": 0.0,
+          "sideways": 0.0,
+          "unknown": 0.0
+        },
+        "calendarYearReturnsPct": {
+          "2023": 0.0,
+          "2024": 0.0,
+          "2025": 0.0,
+          "2026": 0.0
+        }
+      },
+      "bear": {
+        "totalReturnPct": 0.0,
+        "annualizedReturnPct": 0.0,
+        "maxDrawdownPct": 0,
+        "sharpe": null,
+        "calmar": null,
+        "trades": 0,
+        "winRatePct": 0,
+        "profitFactor": null,
+        "maxDrawdownDurationSessions": 0,
+        "openPositionsAtEnd": 0,
+        "marketRegimeReturnsPct": {
+          "bull": 0.0,
+          "bear": 0.0,
+          "sideways": 0.0,
+          "unknown": 0.0
+        },
+        "calendarYearReturnsPct": {
+          "2023": 0.0,
+          "2024": 0.0,
+          "2025": 0.0,
+          "2026": 0.0
+        }
+      },
+      "sideways": {
+        "totalReturnPct": 0.0,
+        "annualizedReturnPct": 0.0,
+        "maxDrawdownPct": 0,
+        "sharpe": null,
+        "calmar": null,
+        "trades": 0,
+        "winRatePct": 0,
+        "profitFactor": null,
+        "maxDrawdownDurationSessions": 0,
+        "openPositionsAtEnd": 0,
+        "marketRegimeReturnsPct": {
+          "bull": 0.0,
+          "bear": 0.0,
+          "sideways": 0.0,
+          "unknown": 0.0
+        },
+        "calendarYearReturnsPct": {
+          "2023": 0.0,
+          "2024": 0.0,
+          "2025": 0.0,
+          "2026": 0.0
+        }
+      }
+    },
+    "turnover_rsi_2_0": {
+      "all": {
+        "totalReturnPct": 0.0,
+        "annualizedReturnPct": 0.0,
+        "maxDrawdownPct": 0,
+        "sharpe": null,
+        "calmar": null,
+        "trades": 0,
+        "winRatePct": 0,
+        "profitFactor": null,
+        "maxDrawdownDurationSessions": 0,
+        "openPositionsAtEnd": 0,
+        "marketRegimeReturnsPct": {
+          "bull": 0.0,
+          "bear": 0.0,
+          "sideways": 0.0,
+          "unknown": 0.0
+        },
+        "calendarYearReturnsPct": {
+          "2023": 0.0,
+          "2024": 0.0,
+          "2025": 0.0,
+          "2026": 0.0
+        }
+      },
+      "bull": {
+        "totalReturnPct": 0.0,
+        "annualizedReturnPct": 0.0,
+        "maxDrawdownPct": 0,
+        "sharpe": null,
+        "calmar": null,
+        "trades": 0,
+        "winRatePct": 0,
+        "profitFactor": null,
+        "maxDrawdownDurationSessions": 0,
+        "openPositionsAtEnd": 0,
+        "marketRegimeReturnsPct": {
+          "bull": 0.0,
+          "bear": 0.0,
+          "sideways": 0.0,
+          "unknown": 0.0
+        },
+        "calendarYearReturnsPct": {
+          "2023": 0.0,
+          "2024": 0.0,
+          "2025": 0.0,
+          "2026": 0.0
+        }
+      },
+      "bear": {
+        "totalReturnPct": 0.0,
+        "annualizedReturnPct": 0.0,
+        "maxDrawdownPct": 0,
+        "sharpe": null,
+        "calmar": null,
+        "trades": 0,
+        "winRatePct": 0,
+        "profitFactor": null,
+        "maxDrawdownDurationSessions": 0,
+        "openPositionsAtEnd": 0,
+        "marketRegimeReturnsPct": {
+          "bull": 0.0,
+          "bear": 0.0,
+          "sideways": 0.0,
+          "unknown": 0.0
+        },
+        "calendarYearReturnsPct": {
+          "2023": 0.0,
+          "2024": 0.0,
+          "2025": 0.0,
+          "2026": 0.0
+        }
+      },
+      "sideways": {
+        "totalReturnPct": 0.0,
+        "annualizedReturnPct": 0.0,
+        "maxDrawdownPct": 0,
+        "sharpe": null,
+        "calmar": null,
+        "trades": 0,
+        "winRatePct": 0,
+        "profitFactor": null,
+        "maxDrawdownDurationSessions": 0,
+        "openPositionsAtEnd": 0,
+        "marketRegimeReturnsPct": {
+          "bull": 0.0,
+          "bear": 0.0,
+          "sideways": 0.0,
+          "unknown": 0.0
+        },
+        "calendarYearReturnsPct": {
+          "2023": 0.0,
+          "2024": 0.0,
+          "2025": 0.0,
+          "2026": 0.0
+        }
+      }
+    },
+    "turnover_rsi_2_5": {
+      "all": {
+        "totalReturnPct": 0.0,
+        "annualizedReturnPct": 0.0,
+        "maxDrawdownPct": 0,
+        "sharpe": null,
+        "calmar": null,
+        "trades": 0,
+        "winRatePct": 0,
+        "profitFactor": null,
+        "maxDrawdownDurationSessions": 0,
+        "openPositionsAtEnd": 0,
+        "marketRegimeReturnsPct": {
+          "bull": 0.0,
+          "bear": 0.0,
+          "sideways": 0.0,
+          "unknown": 0.0
+        },
+        "calendarYearReturnsPct": {
+          "2023": 0.0,
+          "2024": 0.0,
+          "2025": 0.0,
+          "2026": 0.0
+        }
+      },
+      "bull": {
+        "totalReturnPct": 0.0,
+        "annualizedReturnPct": 0.0,
+        "maxDrawdownPct": 0,
+        "sharpe": null,
+        "calmar": null,
+        "trades": 0,
+        "winRatePct": 0,
+        "profitFactor": null,
+        "maxDrawdownDurationSessions": 0,
+        "openPositionsAtEnd": 0,
+        "marketRegimeReturnsPct": {
+          "bull": 0.0,
+          "bear": 0.0,
+          "sideways": 0.0,
+          "unknown": 0.0
+        },
+        "calendarYearReturnsPct": {
+          "2023": 0.0,
+          "2024": 0.0,
+          "2025": 0.0,
+          "2026": 0.0
+        }
+      },
+      "bear": {
+        "totalReturnPct": 0.0,
+        "annualizedReturnPct": 0.0,
+        "maxDrawdownPct": 0,
+        "sharpe": null,
+        "calmar": null,
+        "trades": 0,
+        "winRatePct": 0,
+        "profitFactor": null,
+        "maxDrawdownDurationSessions": 0,
+        "openPositionsAtEnd": 0,
+        "marketRegimeReturnsPct": {
+          "bull": 0.0,
+          "bear": 0.0,
+          "sideways": 0.0,
+          "unknown": 0.0
+        },
+        "calendarYearReturnsPct": {
+          "2023": 0.0,
+          "2024": 0.0,
+          "2025": 0.0,
+          "2026": 0.0
+        }
+      },
+      "sideways": {
+        "totalReturnPct": 0.0,
+        "annualizedReturnPct": 0.0,
+        "maxDrawdownPct": 0,
+        "sharpe": null,
+        "calmar": null,
+        "trades": 0,
+        "winRatePct": 0,
+        "profitFactor": null,
+        "maxDrawdownDurationSessions": 0,
+        "openPositionsAtEnd": 0,
+        "marketRegimeReturnsPct": {
+          "bull": 0.0,
+          "bear": 0.0,
+          "sideways": 0.0,
+          "unknown": 0.0
+        },
+        "calendarYearReturnsPct": {
+          "2023": 0.0,
+          "2024": 0.0,
+          "2025": 0.0,
+          "2026": 0.0
+        }
+      }
+    },
+    "rsi_cross_45": {
+      "all": {
+        "totalReturnPct": 0.0,
+        "annualizedReturnPct": 0.0,
+        "maxDrawdownPct": 0,
+        "sharpe": null,
+        "calmar": null,
+        "trades": 0,
+        "winRatePct": 0,
+        "profitFactor": null,
+        "maxDrawdownDurationSessions": 0,
+        "openPositionsAtEnd": 0,
+        "marketRegimeReturnsPct": {
+          "bull": 0.0,
+          "bear": 0.0,
+          "sideways": 0.0,
+          "unknown": 0.0
+        },
+        "calendarYearReturnsPct": {
+          "2023": 0.0,
+          "2024": 0.0,
+          "2025": 0.0,
+          "2026": 0.0
+        }
+      },
+      "bull": {
+        "totalReturnPct": 0.0,
+        "annualizedReturnPct": 0.0,
+        "maxDrawdownPct": 0,
+        "sharpe": null,
+        "calmar": null,
+        "trades": 0,
+        "winRatePct": 0,
+        "profitFactor": null,
+        "maxDrawdownDurationSessions": 0,
+        "openPositionsAtEnd": 0,
+        "marketRegimeReturnsPct": {
+          "bull": 0.0,
+          "bear": 0.0,
+          "sideways": 0.0,
+          "unknown": 0.0
+        },
+        "calendarYearReturnsPct": {
+          "2023": 0.0,
+          "2024": 0.0,
+          "2025": 0.0,
+          "2026": 0.0
+        }
+      },
+      "bear": {
+        "totalReturnPct": 0.0,
+        "annualizedReturnPct": 0.0,
+        "maxDrawdownPct": 0,
+        "sharpe": null,
+        "calmar": null,
+        "trades": 0,
+        "winRatePct": 0,
+        "profitFactor": null,
+        "maxDrawdownDurationSessions": 0,
+        "openPositionsAtEnd": 0,
+        "marketRegimeReturnsPct": {
+          "bull": 0.0,
+          "bear": 0.0,
+          "sideways": 0.0,
+          "unknown": 0.0
+        },
+        "calendarYearReturnsPct": {
+          "2023": 0.0,
+          "2024": 0.0,
+          "2025": 0.0,
+          "2026": 0.0
+        }
+      },
+      "sideways": {
+        "totalReturnPct": 0.0,
+        "annualizedReturnPct": 0.0,
+        "maxDrawdownPct": 0,
+        "sharpe": null,
+        "calmar": null,
+        "trades": 0,
+        "winRatePct": 0,
+        "profitFactor": null,
+        "maxDrawdownDurationSessions": 0,
+        "openPositionsAtEnd": 0,
+        "marketRegimeReturnsPct": {
+          "bull": 0.0,
+          "bear": 0.0,
+          "sideways": 0.0,
+          "unknown": 0.0
+        },
+        "calendarYearReturnsPct": {
+          "2023": 0.0,
+          "2024": 0.0,
+          "2025": 0.0,
+          "2026": 0.0
+        }
+      }
+    },
+    "rsi_cross_55": {
+      "all": {
+        "totalReturnPct": 0.0,
+        "annualizedReturnPct": 0.0,
+        "maxDrawdownPct": 0,
+        "sharpe": null,
+        "calmar": null,
+        "trades": 0,
+        "winRatePct": 0,
+        "profitFactor": null,
+        "maxDrawdownDurationSessions": 0,
+        "openPositionsAtEnd": 0,
+        "marketRegimeReturnsPct": {
+          "bull": 0.0,
+          "bear": 0.0,
+          "sideways": 0.0,
+          "unknown": 0.0
+        },
+        "calendarYearReturnsPct": {
+          "2023": 0.0,
+          "2024": 0.0,
+          "2025": 0.0,
+          "2026": 0.0
+        }
+      },
+      "bull": {
+        "totalReturnPct": 0.0,
+        "annualizedReturnPct": 0.0,
+        "maxDrawdownPct": 0,
+        "sharpe": null,
+        "calmar": null,
+        "trades": 0,
+        "winRatePct": 0,
+        "profitFactor": null,
+        "maxDrawdownDurationSessions": 0,
+        "openPositionsAtEnd": 0,
+        "marketRegimeReturnsPct": {
+          "bull": 0.0,
+          "bear": 0.0,
+          "sideways": 0.0,
+          "unknown": 0.0
+        },
+        "calendarYearReturnsPct": {
+          "2023": 0.0,
+          "2024": 0.0,
+          "2025": 0.0,
+          "2026": 0.0
+        }
+      },
+      "bear": {
+        "totalReturnPct": 0.0,
+        "annualizedReturnPct": 0.0,
+        "maxDrawdownPct": 0,
+        "sharpe": null,
+        "calmar": null,
+        "trades": 0,
+        "winRatePct": 0,
+        "profitFactor": null,
+        "maxDrawdownDurationSessions": 0,
+        "openPositionsAtEnd": 0,
+        "marketRegimeReturnsPct": {
+          "bull": 0.0,
+          "bear": 0.0,
+          "sideways": 0.0,
+          "unknown": 0.0
+        },
+        "calendarYearReturnsPct": {
+          "2023": 0.0,
+          "2024": 0.0,
+          "2025": 0.0,
+          "2026": 0.0
+        }
+      },
+      "sideways": {
+        "totalReturnPct": 0.0,
+        "annualizedReturnPct": 0.0,
+        "maxDrawdownPct": 0,
+        "sharpe": null,
+        "calmar": null,
+        "trades": 0,
+        "winRatePct": 0,
+        "profitFactor": null,
+        "maxDrawdownDurationSessions": 0,
+        "openPositionsAtEnd": 0,
+        "marketRegimeReturnsPct": {
+          "bull": 0.0,
+          "bear": 0.0,
+          "sideways": 0.0,
+          "unknown": 0.0
+        },
+        "calendarYearReturnsPct": {
+          "2023": 0.0,
+          "2024": 0.0,
+          "2025": 0.0,
+          "2026": 0.0
+        }
+      }
+    },
+    "rsi_cross_60": {
+      "all": {
+        "totalReturnPct": 0.0,
+        "annualizedReturnPct": 0.0,
+        "maxDrawdownPct": 0,
+        "sharpe": null,
+        "calmar": null,
+        "trades": 0,
+        "winRatePct": 0,
+        "profitFactor": null,
+        "maxDrawdownDurationSessions": 0,
+        "openPositionsAtEnd": 0,
+        "marketRegimeReturnsPct": {
+          "bull": 0.0,
+          "bear": 0.0,
+          "sideways": 0.0,
+          "unknown": 0.0
+        },
+        "calendarYearReturnsPct": {
+          "2023": 0.0,
+          "2024": 0.0,
+          "2025": 0.0,
+          "2026": 0.0
+        }
+      },
+      "bull": {
+        "totalReturnPct": 0.0,
+        "annualizedReturnPct": 0.0,
+        "maxDrawdownPct": 0,
+        "sharpe": null,
+        "calmar": null,
+        "trades": 0,
+        "winRatePct": 0,
+        "profitFactor": null,
+        "maxDrawdownDurationSessions": 0,
+        "openPositionsAtEnd": 0,
+        "marketRegimeReturnsPct": {
+          "bull": 0.0,
+          "bear": 0.0,
+          "sideways": 0.0,
+          "unknown": 0.0
+        },
+        "calendarYearReturnsPct": {
+          "2023": 0.0,
+          "2024": 0.0,
+          "2025": 0.0,
+          "2026": 0.0
+        }
+      },
+      "bear": {
+        "totalReturnPct": 0.0,
+        "annualizedReturnPct": 0.0,
+        "maxDrawdownPct": 0,
+        "sharpe": null,
+        "calmar": null,
+        "trades": 0,
+        "winRatePct": 0,
+        "profitFactor": null,
+        "maxDrawdownDurationSessions": 0,
+        "openPositionsAtEnd": 0,
+        "marketRegimeReturnsPct": {
+          "bull": 0.0,
+          "bear": 0.0,
+          "sideways": 0.0,
+          "unknown": 0.0
+        },
+        "calendarYearReturnsPct": {
+          "2023": 0.0,
+          "2024": 0.0,
+          "2025": 0.0,
+          "2026": 0.0
+        }
+      },
+      "sideways": {
+        "totalReturnPct": 0.0,
+        "annualizedReturnPct": 0.0,
+        "maxDrawdownPct": 0,
+        "sharpe": null,
+        "calmar": null,
+        "trades": 0,
+        "winRatePct": 0,
+        "profitFactor": null,
+        "maxDrawdownDurationSessions": 0,
+        "openPositionsAtEnd": 0,
+        "marketRegimeReturnsPct": {
+          "bull": 0.0,
+          "bear": 0.0,
+          "sideways": 0.0,
+          "unknown": 0.0
+        },
+        "calendarYearReturnsPct": {
+          "2023": 0.0,
+          "2024": 0.0,
+          "2025": 0.0,
+          "2026": 0.0
+        }
+      }
+    },
+    "rsi30_rebound": {
+      "all": {
+        "totalReturnPct": 0.0,
+        "annualizedReturnPct": 0.0,
+        "maxDrawdownPct": 0,
+        "sharpe": null,
+        "calmar": null,
+        "trades": 0,
+        "winRatePct": 0,
+        "profitFactor": null,
+        "maxDrawdownDurationSessions": 0,
+        "openPositionsAtEnd": 0,
+        "marketRegimeReturnsPct": {
+          "bull": 0.0,
+          "bear": 0.0,
+          "sideways": 0.0,
+          "unknown": 0.0
+        },
+        "calendarYearReturnsPct": {
+          "2023": 0.0,
+          "2024": 0.0,
+          "2025": 0.0,
+          "2026": 0.0
+        }
+      },
+      "bull": {
+        "totalReturnPct": 0.0,
+        "annualizedReturnPct": 0.0,
+        "maxDrawdownPct": 0,
+        "sharpe": null,
+        "calmar": null,
+        "trades": 0,
+        "winRatePct": 0,
+        "profitFactor": null,
+        "maxDrawdownDurationSessions": 0,
+        "openPositionsAtEnd": 0,
+        "marketRegimeReturnsPct": {
+          "bull": 0.0,
+          "bear": 0.0,
+          "sideways": 0.0,
+          "unknown": 0.0
+        },
+        "calendarYearReturnsPct": {
+          "2023": 0.0,
+          "2024": 0.0,
+          "2025": 0.0,
+          "2026": 0.0
+        }
+      },
+      "bear": {
+        "totalReturnPct": 0.0,
+        "annualizedReturnPct": 0.0,
+        "maxDrawdownPct": 0,
+        "sharpe": null,
+        "calmar": null,
+        "trades": 0,
+        "winRatePct": 0,
+        "profitFactor": null,
+        "maxDrawdownDurationSessions": 0,
+        "openPositionsAtEnd": 0,
+        "marketRegimeReturnsPct": {
+          "bull": 0.0,
+          "bear": 0.0,
+          "sideways": 0.0,
+          "unknown": 0.0
+        },
+        "calendarYearReturnsPct": {
+          "2023": 0.0,
+          "2024": 0.0,
+          "2025": 0.0,
+          "2026": 0.0
+        }
+      },
+      "sideways": {
+        "totalReturnPct": 0.0,
+        "annualizedReturnPct": 0.0,
+        "maxDrawdownPct": 0,
+        "sharpe": null,
+        "calmar": null,
+        "trades": 0,
+        "winRatePct": 0,
+        "profitFactor": null,
+        "maxDrawdownDurationSessions": 0,
+        "openPositionsAtEnd": 0,
+        "marketRegimeReturnsPct": {
+          "bull": 0.0,
+          "bear": 0.0,
+          "sideways": 0.0,
+          "unknown": 0.0
+        },
+        "calendarYearReturnsPct": {
+          "2023": 0.0,
+          "2024": 0.0,
+          "2025": 0.0,
+          "2026": 0.0
+        }
+      }
+    },
+    "kdj_low_cross": {
+      "all": {
+        "totalReturnPct": 0.0,
+        "annualizedReturnPct": 0.0,
+        "maxDrawdownPct": 0,
+        "sharpe": null,
+        "calmar": null,
+        "trades": 0,
+        "winRatePct": 0,
+        "profitFactor": null,
+        "maxDrawdownDurationSessions": 0,
+        "openPositionsAtEnd": 0,
+        "marketRegimeReturnsPct": {
+          "bull": 0.0,
+          "bear": 0.0,
+          "sideways": 0.0,
+          "unknown": 0.0
+        },
+        "calendarYearReturnsPct": {
+          "2023": 0.0,
+          "2024": 0.0,
+          "2025": 0.0,
+          "2026": 0.0
+        }
+      },
+      "bull": {
+        "totalReturnPct": 0.0,
+        "annualizedReturnPct": 0.0,
+        "maxDrawdownPct": 0,
+        "sharpe": null,
+        "calmar": null,
+        "trades": 0,
+        "winRatePct": 0,
+        "profitFactor": null,
+        "maxDrawdownDurationSessions": 0,
+        "openPositionsAtEnd": 0,
+        "marketRegimeReturnsPct": {
+          "bull": 0.0,
+          "bear": 0.0,
+          "sideways": 0.0,
+          "unknown": 0.0
+        },
+        "calendarYearReturnsPct": {
+          "2023": 0.0,
+          "2024": 0.0,
+          "2025": 0.0,
+          "2026": 0.0
+        }
+      },
+      "bear": {
+        "totalReturnPct": 0.0,
+        "annualizedReturnPct": 0.0,
+        "maxDrawdownPct": 0,
+        "sharpe": null,
+        "calmar": null,
+        "trades": 0,
+        "winRatePct": 0,
+        "profitFactor": null,
+        "maxDrawdownDurationSessions": 0,
+        "openPositionsAtEnd": 0,
+        "marketRegimeReturnsPct": {
+          "bull": 0.0,
+          "bear": 0.0,
+          "sideways": 0.0,
+          "unknown": 0.0
+        },
+        "calendarYearReturnsPct": {
+          "2023": 0.0,
+          "2024": 0.0,
+          "2025": 0.0,
+          "2026": 0.0
+        }
+      },
+      "sideways": {
+        "totalReturnPct": 0.0,
+        "annualizedReturnPct": 0.0,
+        "maxDrawdownPct": 0,
+        "sharpe": null,
+        "calmar": null,
+        "trades": 0,
+        "winRatePct": 0,
+        "profitFactor": null,
+        "maxDrawdownDurationSessions": 0,
+        "openPositionsAtEnd": 0,
+        "marketRegimeReturnsPct": {
+          "bull": 0.0,
+          "bear": 0.0,
+          "sideways": 0.0,
+          "unknown": 0.0
+        },
+        "calendarYearReturnsPct": {
+          "2023": 0.0,
+          "2024": 0.0,
+          "2025": 0.0,
+          "2026": 0.0
+        }
+      }
+    },
+    "kdj_high_cross": {
+      "all": {
+        "totalReturnPct": 0.0,
+        "annualizedReturnPct": 0.0,
+        "maxDrawdownPct": 0,
+        "sharpe": null,
+        "calmar": null,
+        "trades": 0,
+        "winRatePct": 0,
+        "profitFactor": null,
+        "maxDrawdownDurationSessions": 0,
+        "openPositionsAtEnd": 0,
+        "marketRegimeReturnsPct": {
+          "bull": 0.0,
+          "bear": 0.0,
+          "sideways": 0.0,
+          "unknown": 0.0
+        },
+        "calendarYearReturnsPct": {
+          "2023": 0.0,
+          "2024": 0.0,
+          "2025": 0.0,
+          "2026": 0.0
+        }
+      },
+      "bull": {
+        "totalReturnPct": 0.0,
+        "annualizedReturnPct": 0.0,
+        "maxDrawdownPct": 0,
+        "sharpe": null,
+        "calmar": null,
+        "trades": 0,
+        "winRatePct": 0,
+        "profitFactor": null,
+        "maxDrawdownDurationSessions": 0,
+        "openPositionsAtEnd": 0,
+        "marketRegimeReturnsPct": {
+          "bull": 0.0,
+          "bear": 0.0,
+          "sideways": 0.0,
+          "unknown": 0.0
+        },
+        "calendarYearReturnsPct": {
+          "2023": 0.0,
+          "2024": 0.0,
+          "2025": 0.0,
+          "2026": 0.0
+        }
+      },
+      "bear": {
+        "totalReturnPct": 0.0,
+        "annualizedReturnPct": 0.0,
+        "maxDrawdownPct": 0,
+        "sharpe": null,
+        "calmar": null,
+        "trades": 0,
+        "winRatePct": 0,
+        "profitFactor": null,
+        "maxDrawdownDurationSessions": 0,
+        "openPositionsAtEnd": 0,
+        "marketRegimeReturnsPct": {
+          "bull": 0.0,
+          "bear": 0.0,
+          "sideways": 0.0,
+          "unknown": 0.0
+        },
+        "calendarYearReturnsPct": {
+          "2023": 0.0,
+          "2024": 0.0,
+          "2025": 0.0,
+          "2026": 0.0
+        }
+      },
+      "sideways": {
+        "totalReturnPct": 0.0,
+        "annualizedReturnPct": 0.0,
+        "maxDrawdownPct": 0,
+        "sharpe": null,
+        "calmar": null,
+        "trades": 0,
+        "winRatePct": 0,
+        "profitFactor": null,
+        "maxDrawdownDurationSessions": 0,
+        "openPositionsAtEnd": 0,
+        "marketRegimeReturnsPct": {
+          "bull": 0.0,
+          "bear": 0.0,
+          "sideways": 0.0,
+          "unknown": 0.0
+        },
+        "calendarYearReturnsPct": {
+          "2023": 0.0,
+          "2024": 0.0,
+          "2025": 0.0,
+          "2026": 0.0
+        }
+      }
+    },
+    "macd_zero_cross": {
+      "all": {
+        "totalReturnPct": 0.0,
+        "annualizedReturnPct": 0.0,
+        "maxDrawdownPct": 0,
+        "sharpe": null,
+        "calmar": null,
+        "trades": 0,
+        "winRatePct": 0,
+        "profitFactor": null,
+        "maxDrawdownDurationSessions": 0,
+        "openPositionsAtEnd": 0,
+        "marketRegimeReturnsPct": {
+          "bull": 0.0,
+          "bear": 0.0,
+          "sideways": 0.0,
+          "unknown": 0.0
+        },
+        "calendarYearReturnsPct": {
+          "2023": 0.0,
+          "2024": 0.0,
+          "2025": 0.0,
+          "2026": 0.0
+        }
+      },
+      "bull": {
+        "totalReturnPct": 0.0,
+        "annualizedReturnPct": 0.0,
+        "maxDrawdownPct": 0,
+        "sharpe": null,
+        "calmar": null,
+        "trades": 0,
+        "winRatePct": 0,
+        "profitFactor": null,
+        "maxDrawdownDurationSessions": 0,
+        "openPositionsAtEnd": 0,
+        "marketRegimeReturnsPct": {
+          "bull": 0.0,
+          "bear": 0.0,
+          "sideways": 0.0,
+          "unknown": 0.0
+        },
+        "calendarYearReturnsPct": {
+          "2023": 0.0,
+          "2024": 0.0,
+          "2025": 0.0,
+          "2026": 0.0
+        }
+      },
+      "bear": {
+        "totalReturnPct": 0.0,
+        "annualizedReturnPct": 0.0,
+        "maxDrawdownPct": 0,
+        "sharpe": null,
+        "calmar": null,
+        "trades": 0,
+        "winRatePct": 0,
+        "profitFactor": null,
+        "maxDrawdownDurationSessions": 0,
+        "openPositionsAtEnd": 0,
+        "marketRegimeReturnsPct": {
+          "bull": 0.0,
+          "bear": 0.0,
+          "sideways": 0.0,
+          "unknown": 0.0
+        },
+        "calendarYearReturnsPct": {
+          "2023": 0.0,
+          "2024": 0.0,
+          "2025": 0.0,
+          "2026": 0.0
+        }
+      },
+      "sideways": {
+        "totalReturnPct": 0.0,
+        "annualizedReturnPct": 0.0,
+        "maxDrawdownPct": 0,
+        "sharpe": null,
+        "calmar": null,
+        "trades": 0,
+        "winRatePct": 0,
+        "profitFactor": null,
+        "maxDrawdownDurationSessions": 0,
+        "openPositionsAtEnd": 0,
+        "marketRegimeReturnsPct": {
+          "bull": 0.0,
+          "bear": 0.0,
+          "sideways": 0.0,
+          "unknown": 0.0
+        },
+        "calendarYearReturnsPct": {
+          "2023": 0.0,
+          "2024": 0.0,
+          "2025": 0.0,
+          "2026": 0.0
+        }
+      }
+    },
+    "macd_hist_rising": {
+      "all": {
+        "totalReturnPct": 0.0,
+        "annualizedReturnPct": 0.0,
+        "maxDrawdownPct": 0,
+        "sharpe": null,
+        "calmar": null,
+        "trades": 0,
+        "winRatePct": 0,
+        "profitFactor": null,
+        "maxDrawdownDurationSessions": 0,
+        "openPositionsAtEnd": 0,
+        "marketRegimeReturnsPct": {
+          "bull": 0.0,
+          "bear": 0.0,
+          "sideways": 0.0,
+          "unknown": 0.0
+        },
+        "calendarYearReturnsPct": {
+          "2023": 0.0,
+          "2024": 0.0,
+          "2025": 0.0,
+          "2026": 0.0
+        }
+      },
+      "bull": {
+        "totalReturnPct": 0.0,
+        "annualizedReturnPct": 0.0,
+        "maxDrawdownPct": 0,
+        "sharpe": null,
+        "calmar": null,
+        "trades": 0,
+        "winRatePct": 0,
+        "profitFactor": null,
+        "maxDrawdownDurationSessions": 0,
+        "openPositionsAtEnd": 0,
+        "marketRegimeReturnsPct": {
+          "bull": 0.0,
+          "bear": 0.0,
+          "sideways": 0.0,
+          "unknown": 0.0
+        },
+        "calendarYearReturnsPct": {
+          "2023": 0.0,
+          "2024": 0.0,
+          "2025": 0.0,
+          "2026": 0.0
+        }
+      },
+      "bear": {
+        "totalReturnPct": 0.0,
+        "annualizedReturnPct": 0.0,
+        "maxDrawdownPct": 0,
+        "sharpe": null,
+        "calmar": null,
+        "trades": 0,
+        "winRatePct": 0,
+        "profitFactor": null,
+        "maxDrawdownDurationSessions": 0,
+        "openPositionsAtEnd": 0,
+        "marketRegimeReturnsPct": {
+          "bull": 0.0,
+          "bear": 0.0,
+          "sideways": 0.0,
+          "unknown": 0.0
+        },
+        "calendarYearReturnsPct": {
+          "2023": 0.0,
+          "2024": 0.0,
+          "2025": 0.0,
+          "2026": 0.0
+        }
+      },
+      "sideways": {
+        "totalReturnPct": 0.0,
+        "annualizedReturnPct": 0.0,
+        "maxDrawdownPct": 0,
+        "sharpe": null,
+        "calmar": null,
+        "trades": 0,
+        "winRatePct": 0,
+        "profitFactor": null,
+        "maxDrawdownDurationSessions": 0,
+        "openPositionsAtEnd": 0,
+        "marketRegimeReturnsPct": {
+          "bull": 0.0,
+          "bear": 0.0,
+          "sideways": 0.0,
+          "unknown": 0.0
+        },
+        "calendarYearReturnsPct": {
+          "2023": 0.0,
+          "2024": 0.0,
+          "2025": 0.0,
+          "2026": 0.0
+        }
+      }
+    },
+    "volume+MACD": {
+      "all": {
+        "totalReturnPct": 0.0,
+        "annualizedReturnPct": 0.0,
+        "maxDrawdownPct": 0,
+        "sharpe": null,
+        "calmar": null,
+        "trades": 0,
+        "winRatePct": 0,
+        "profitFactor": null,
+        "maxDrawdownDurationSessions": 0,
+        "openPositionsAtEnd": 0,
+        "marketRegimeReturnsPct": {
+          "bull": 0.0,
+          "bear": 0.0,
+          "sideways": 0.0,
+          "unknown": 0.0
+        },
+        "calendarYearReturnsPct": {
+          "2023": 0.0,
+          "2024": 0.0,
+          "2025": 0.0,
+          "2026": 0.0
+        }
+      },
+      "bull": {
+        "totalReturnPct": 0.0,
+        "annualizedReturnPct": 0.0,
+        "maxDrawdownPct": 0,
+        "sharpe": null,
+        "calmar": null,
+        "trades": 0,
+        "winRatePct": 0,
+        "profitFactor": null,
+        "maxDrawdownDurationSessions": 0,
+        "openPositionsAtEnd": 0,
+        "marketRegimeReturnsPct": {
+          "bull": 0.0,
+          "bear": 0.0,
+          "sideways": 0.0,
+          "unknown": 0.0
+        },
+        "calendarYearReturnsPct": {
+          "2023": 0.0,
+          "2024": 0.0,
+          "2025": 0.0,
+          "2026": 0.0
+        }
+      },
+      "bear": {
+        "totalReturnPct": 0.0,
+        "annualizedReturnPct": 0.0,
+        "maxDrawdownPct": 0,
+        "sharpe": null,
+        "calmar": null,
+        "trades": 0,
+        "winRatePct": 0,
+        "profitFactor": null,
+        "maxDrawdownDurationSessions": 0,
+        "openPositionsAtEnd": 0,
+        "marketRegimeReturnsPct": {
+          "bull": 0.0,
+          "bear": 0.0,
+          "sideways": 0.0,
+          "unknown": 0.0
+        },
+        "calendarYearReturnsPct": {
+          "2023": 0.0,
+          "2024": 0.0,
+          "2025": 0.0,
+          "2026": 0.0
+        }
+      },
+      "sideways": {
+        "totalReturnPct": 0.0,
+        "annualizedReturnPct": 0.0,
+        "maxDrawdownPct": 0,
+        "sharpe": null,
+        "calmar": null,
+        "trades": 0,
+        "winRatePct": 0,
+        "profitFactor": null,
+        "maxDrawdownDurationSessions": 0,
+        "openPositionsAtEnd": 0,
+        "marketRegimeReturnsPct": {
+          "bull": 0.0,
+          "bear": 0.0,
+          "sideways": 0.0,
+          "unknown": 0.0
+        },
+        "calendarYearReturnsPct": {
+          "2023": 0.0,
+          "2024": 0.0,
+          "2025": 0.0,
+          "2026": 0.0
+        }
+      }
+    },
+    "volume+RSI": {
+      "all": {
+        "totalReturnPct": 0.0,
+        "annualizedReturnPct": 0.0,
+        "maxDrawdownPct": 0,
+        "sharpe": null,
+        "calmar": null,
+        "trades": 0,
+        "winRatePct": 0,
+        "profitFactor": null,
+        "maxDrawdownDurationSessions": 0,
+        "openPositionsAtEnd": 0,
+        "marketRegimeReturnsPct": {
+          "bull": 0.0,
+          "bear": 0.0,
+          "sideways": 0.0,
+          "unknown": 0.0
+        },
+        "calendarYearReturnsPct": {
+          "2023": 0.0,
+          "2024": 0.0,
+          "2025": 0.0,
+          "2026": 0.0
+        }
+      },
+      "bull": {
+        "totalReturnPct": 0.0,
+        "annualizedReturnPct": 0.0,
+        "maxDrawdownPct": 0,
+        "sharpe": null,
+        "calmar": null,
+        "trades": 0,
+        "winRatePct": 0,
+        "profitFactor": null,
+        "maxDrawdownDurationSessions": 0,
+        "openPositionsAtEnd": 0,
+        "marketRegimeReturnsPct": {
+          "bull": 0.0,
+          "bear": 0.0,
+          "sideways": 0.0,
+          "unknown": 0.0
+        },
+        "calendarYearReturnsPct": {
+          "2023": 0.0,
+          "2024": 0.0,
+          "2025": 0.0,
+          "2026": 0.0
+        }
+      },
+      "bear": {
+        "totalReturnPct": 0.0,
+        "annualizedReturnPct": 0.0,
+        "maxDrawdownPct": 0,
+        "sharpe": null,
+        "calmar": null,
+        "trades": 0,
+        "winRatePct": 0,
+        "profitFactor": null,
+        "maxDrawdownDurationSessions": 0,
+        "openPositionsAtEnd": 0,
+        "marketRegimeReturnsPct": {
+          "bull": 0.0,
+          "bear": 0.0,
+          "sideways": 0.0,
+          "unknown": 0.0
+        },
+        "calendarYearReturnsPct": {
+          "2023": 0.0,
+          "2024": 0.0,
+          "2025": 0.0,
+          "2026": 0.0
+        }
+      },
+      "sideways": {
+        "totalReturnPct": 0.0,
+        "annualizedReturnPct": 0.0,
+        "maxDrawdownPct": 0,
+        "sharpe": null,
+        "calmar": null,
+        "trades": 0,
+        "winRatePct": 0,
+        "profitFactor": null,
+        "maxDrawdownDurationSessions": 0,
+        "openPositionsAtEnd": 0,
+        "marketRegimeReturnsPct": {
+          "bull": 0.0,
+          "bear": 0.0,
+          "sideways": 0.0,
+          "unknown": 0.0
+        },
+        "calendarYearReturnsPct": {
+          "2023": 0.0,
+          "2024": 0.0,
+          "2025": 0.0,
+          "2026": 0.0
+        }
+      }
+    },
+    "turnover+RSI": {
+      "all": {
+        "totalReturnPct": 0.0,
+        "annualizedReturnPct": 0.0,
+        "maxDrawdownPct": 0,
+        "sharpe": null,
+        "calmar": null,
+        "trades": 0,
+        "winRatePct": 0,
+        "profitFactor": null,
+        "maxDrawdownDurationSessions": 0,
+        "openPositionsAtEnd": 0,
+        "marketRegimeReturnsPct": {
+          "bull": 0.0,
+          "bear": 0.0,
+          "sideways": 0.0,
+          "unknown": 0.0
+        },
+        "calendarYearReturnsPct": {
+          "2023": 0.0,
+          "2024": 0.0,
+          "2025": 0.0,
+          "2026": 0.0
+        }
+      },
+      "bull": {
+        "totalReturnPct": 0.0,
+        "annualizedReturnPct": 0.0,
+        "maxDrawdownPct": 0,
+        "sharpe": null,
+        "calmar": null,
+        "trades": 0,
+        "winRatePct": 0,
+        "profitFactor": null,
+        "maxDrawdownDurationSessions": 0,
+        "openPositionsAtEnd": 0,
+        "marketRegimeReturnsPct": {
+          "bull": 0.0,
+          "bear": 0.0,
+          "sideways": 0.0,
+          "unknown": 0.0
+        },
+        "calendarYearReturnsPct": {
+          "2023": 0.0,
+          "2024": 0.0,
+          "2025": 0.0,
+          "2026": 0.0
+        }
+      },
+      "bear": {
+        "totalReturnPct": 0.0,
+        "annualizedReturnPct": 0.0,
+        "maxDrawdownPct": 0,
+        "sharpe": null,
+        "calmar": null,
+        "trades": 0,
+        "winRatePct": 0,
+        "profitFactor": null,
+        "maxDrawdownDurationSessions": 0,
+        "openPositionsAtEnd": 0,
+        "marketRegimeReturnsPct": {
+          "bull": 0.0,
+          "bear": 0.0,
+          "sideways": 0.0,
+          "unknown": 0.0
+        },
+        "calendarYearReturnsPct": {
+          "2023": 0.0,
+          "2024": 0.0,
+          "2025": 0.0,
+          "2026": 0.0
+        }
+      },
+      "sideways": {
+        "totalReturnPct": 0.0,
+        "annualizedReturnPct": 0.0,
+        "maxDrawdownPct": 0,
+        "sharpe": null,
+        "calmar": null,
+        "trades": 0,
+        "winRatePct": 0,
+        "profitFactor": null,
+        "maxDrawdownDurationSessions": 0,
+        "openPositionsAtEnd": 0,
+        "marketRegimeReturnsPct": {
+          "bull": 0.0,
+          "bear": 0.0,
+          "sideways": 0.0,
+          "unknown": 0.0
+        },
+        "calendarYearReturnsPct": {
+          "2023": 0.0,
+          "2024": 0.0,
+          "2025": 0.0,
+          "2026": 0.0
+        }
+      }
+    },
+    "KDJ+MACD": {
+      "all": {
+        "totalReturnPct": 0.0,
+        "annualizedReturnPct": 0.0,
+        "maxDrawdownPct": 0,
+        "sharpe": null,
+        "calmar": null,
+        "trades": 0,
+        "winRatePct": 0,
+        "profitFactor": null,
+        "maxDrawdownDurationSessions": 0,
+        "openPositionsAtEnd": 0,
+        "marketRegimeReturnsPct": {
+          "bull": 0.0,
+          "bear": 0.0,
+          "sideways": 0.0,
+          "unknown": 0.0
+        },
+        "calendarYearReturnsPct": {
+          "2023": 0.0,
+          "2024": 0.0,
+          "2025": 0.0,
+          "2026": 0.0
+        }
+      },
+      "bull": {
+        "totalReturnPct": 0.0,
+        "annualizedReturnPct": 0.0,
+        "maxDrawdownPct": 0,
+        "sharpe": null,
+        "calmar": null,
+        "trades": 0,
+        "winRatePct": 0,
+        "profitFactor": null,
+        "maxDrawdownDurationSessions": 0,
+        "openPositionsAtEnd": 0,
+        "marketRegimeReturnsPct": {
+          "bull": 0.0,
+          "bear": 0.0,
+          "sideways": 0.0,
+          "unknown": 0.0
+        },
+        "calendarYearReturnsPct": {
+          "2023": 0.0,
+          "2024": 0.0,
+          "2025": 0.0,
+          "2026": 0.0
+        }
+      },
+      "bear": {
+        "totalReturnPct": 0.0,
+        "annualizedReturnPct": 0.0,
+        "maxDrawdownPct": 0,
+        "sharpe": null,
+        "calmar": null,
+        "trades": 0,
+        "winRatePct": 0,
+        "profitFactor": null,
+        "maxDrawdownDurationSessions": 0,
+        "openPositionsAtEnd": 0,
+        "marketRegimeReturnsPct": {
+          "bull": 0.0,
+          "bear": 0.0,
+          "sideways": 0.0,
+          "unknown": 0.0
+        },
+        "calendarYearReturnsPct": {
+          "2023": 0.0,
+          "2024": 0.0,
+          "2025": 0.0,
+          "2026": 0.0
+        }
+      },
+      "sideways": {
+        "totalReturnPct": 0.0,
+        "annualizedReturnPct": 0.0,
+        "maxDrawdownPct": 0,
+        "sharpe": null,
+        "calmar": null,
+        "trades": 0,
+        "winRatePct": 0,
+        "profitFactor": null,
+        "maxDrawdownDurationSessions": 0,
+        "openPositionsAtEnd": 0,
+        "marketRegimeReturnsPct": {
+          "bull": 0.0,
+          "bear": 0.0,
+          "sideways": 0.0,
+          "unknown": 0.0
+        },
+        "calendarYearReturnsPct": {
+          "2023": 0.0,
+          "2024": 0.0,
+          "2025": 0.0,
+          "2026": 0.0
+        }
+      }
+    },
+    "volume+turnover+MACD": {
+      "all": {
+        "totalReturnPct": 0.0,
+        "annualizedReturnPct": 0.0,
+        "maxDrawdownPct": 0,
+        "sharpe": null,
+        "calmar": null,
+        "trades": 0,
+        "winRatePct": 0,
+        "profitFactor": null,
+        "maxDrawdownDurationSessions": 0,
+        "openPositionsAtEnd": 0,
+        "marketRegimeReturnsPct": {
+          "bull": 0.0,
+          "bear": 0.0,
+          "sideways": 0.0,
+          "unknown": 0.0
+        },
+        "calendarYearReturnsPct": {
+          "2023": 0.0,
+          "2024": 0.0,
+          "2025": 0.0,
+          "2026": 0.0
+        }
+      },
+      "bull": {
+        "totalReturnPct": 0.0,
+        "annualizedReturnPct": 0.0,
+        "maxDrawdownPct": 0,
+        "sharpe": null,
+        "calmar": null,
+        "trades": 0,
+        "winRatePct": 0,
+        "profitFactor": null,
+        "maxDrawdownDurationSessions": 0,
+        "openPositionsAtEnd": 0,
+        "marketRegimeReturnsPct": {
+          "bull": 0.0,
+          "bear": 0.0,
+          "sideways": 0.0,
+          "unknown": 0.0
+        },
+        "calendarYearReturnsPct": {
+          "2023": 0.0,
+          "2024": 0.0,
+          "2025": 0.0,
+          "2026": 0.0
+        }
+      },
+      "bear": {
+        "totalReturnPct": 0.0,
+        "annualizedReturnPct": 0.0,
+        "maxDrawdownPct": 0,
+        "sharpe": null,
+        "calmar": null,
+        "trades": 0,
+        "winRatePct": 0,
+        "profitFactor": null,
+        "maxDrawdownDurationSessions": 0,
+        "openPositionsAtEnd": 0,
+        "marketRegimeReturnsPct": {
+          "bull": 0.0,
+          "bear": 0.0,
+          "sideways": 0.0,
+          "unknown": 0.0
+        },
+        "calendarYearReturnsPct": {
+          "2023": 0.0,
+          "2024": 0.0,
+          "2025": 0.0,
+          "2026": 0.0
+        }
+      },
+      "sideways": {
+        "totalReturnPct": 0.0,
+        "annualizedReturnPct": 0.0,
+        "maxDrawdownPct": 0,
+        "sharpe": null,
+        "calmar": null,
+        "trades": 0,
+        "winRatePct": 0,
+        "profitFactor": null,
+        "maxDrawdownDurationSessions": 0,
+        "openPositionsAtEnd": 0,
+        "marketRegimeReturnsPct": {
+          "bull": 0.0,
+          "bear": 0.0,
+          "sideways": 0.0,
+          "unknown": 0.0
+        },
+        "calendarYearReturnsPct": {
+          "2023": 0.0,
+          "2024": 0.0,
+          "2025": 0.0,
+          "2026": 0.0
+        }
+      }
+    },
+    "volume+RSI+MACD": {
+      "all": {
+        "totalReturnPct": 0.0,
+        "annualizedReturnPct": 0.0,
+        "maxDrawdownPct": 0,
+        "sharpe": null,
+        "calmar": null,
+        "trades": 0,
+        "winRatePct": 0,
+        "profitFactor": null,
+        "maxDrawdownDurationSessions": 0,
+        "openPositionsAtEnd": 0,
+        "marketRegimeReturnsPct": {
+          "bull": 0.0,
+          "bear": 0.0,
+          "sideways": 0.0,
+          "unknown": 0.0
+        },
+        "calendarYearReturnsPct": {
+          "2023": 0.0,
+          "2024": 0.0,
+          "2025": 0.0,
+          "2026": 0.0
+        }
+      },
+      "bull": {
+        "totalReturnPct": 0.0,
+        "annualizedReturnPct": 0.0,
+        "maxDrawdownPct": 0,
+        "sharpe": null,
+        "calmar": null,
+        "trades": 0,
+        "winRatePct": 0,
+        "profitFactor": null,
+        "maxDrawdownDurationSessions": 0,
+        "openPositionsAtEnd": 0,
+        "marketRegimeReturnsPct": {
+          "bull": 0.0,
+          "bear": 0.0,
+          "sideways": 0.0,
+          "unknown": 0.0
+        },
+        "calendarYearReturnsPct": {
+          "2023": 0.0,
+          "2024": 0.0,
+          "2025": 0.0,
+          "2026": 0.0
+        }
+      },
+      "bear": {
+        "totalReturnPct": 0.0,
+        "annualizedReturnPct": 0.0,
+        "maxDrawdownPct": 0,
+        "sharpe": null,
+        "calmar": null,
+        "trades": 0,
+        "winRatePct": 0,
+        "profitFactor": null,
+        "maxDrawdownDurationSessions": 0,
+        "openPositionsAtEnd": 0,
+        "marketRegimeReturnsPct": {
+          "bull": 0.0,
+          "bear": 0.0,
+          "sideways": 0.0,
+          "unknown": 0.0
+        },
+        "calendarYearReturnsPct": {
+          "2023": 0.0,
+          "2024": 0.0,
+          "2025": 0.0,
+          "2026": 0.0
+        }
+      },
+      "sideways": {
+        "totalReturnPct": 0.0,
+        "annualizedReturnPct": 0.0,
+        "maxDrawdownPct": 0,
+        "sharpe": null,
+        "calmar": null,
+        "trades": 0,
+        "winRatePct": 0,
+        "profitFactor": null,
+        "maxDrawdownDurationSessions": 0,
+        "openPositionsAtEnd": 0,
+        "marketRegimeReturnsPct": {
+          "bull": 0.0,
+          "bear": 0.0,
+          "sideways": 0.0,
+          "unknown": 0.0
+        },
+        "calendarYearReturnsPct": {
+          "2023": 0.0,
+          "2024": 0.0,
+          "2025": 0.0,
+          "2026": 0.0
+        }
+      }
+    },
+    "turnover+RSI+MACD": {
+      "all": {
+        "totalReturnPct": 0.0,
+        "annualizedReturnPct": 0.0,
+        "maxDrawdownPct": 0,
+        "sharpe": null,
+        "calmar": null,
+        "trades": 0,
+        "winRatePct": 0,
+        "profitFactor": null,
+        "maxDrawdownDurationSessions": 0,
+        "openPositionsAtEnd": 0,
+        "marketRegimeReturnsPct": {
+          "bull": 0.0,
+          "bear": 0.0,
+          "sideways": 0.0,
+          "unknown": 0.0
+        },
+        "calendarYearReturnsPct": {
+          "2023": 0.0,
+          "2024": 0.0,
+          "2025": 0.0,
+          "2026": 0.0
+        }
+      },
+      "bull": {
+        "totalReturnPct": 0.0,
+        "annualizedReturnPct": 0.0,
+        "maxDrawdownPct": 0,
+        "sharpe": null,
+        "calmar": null,
+        "trades": 0,
+        "winRatePct": 0,
+        "profitFactor": null,
+        "maxDrawdownDurationSessions": 0,
+        "openPositionsAtEnd": 0,
+        "marketRegimeReturnsPct": {
+          "bull": 0.0,
+          "bear": 0.0,
+          "sideways": 0.0,
+          "unknown": 0.0
+        },
+        "calendarYearReturnsPct": {
+          "2023": 0.0,
+          "2024": 0.0,
+          "2025": 0.0,
+          "2026": 0.0
+        }
+      },
+      "bear": {
+        "totalReturnPct": 0.0,
+        "annualizedReturnPct": 0.0,
+        "maxDrawdownPct": 0,
+        "sharpe": null,
+        "calmar": null,
+        "trades": 0,
+        "winRatePct": 0,
+        "profitFactor": null,
+        "maxDrawdownDurationSessions": 0,
+        "openPositionsAtEnd": 0,
+        "marketRegimeReturnsPct": {
+          "bull": 0.0,
+          "bear": 0.0,
+          "sideways": 0.0,
+          "unknown": 0.0
+        },
+        "calendarYearReturnsPct": {
+          "2023": 0.0,
+          "2024": 0.0,
+          "2025": 0.0,
+          "2026": 0.0
+        }
+      },
+      "sideways": {
+        "totalReturnPct": 0.0,
+        "annualizedReturnPct": 0.0,
+        "maxDrawdownPct": 0,
+        "sharpe": null,
+        "calmar": null,
+        "trades": 0,
+        "winRatePct": 0,
+        "profitFactor": null,
+        "maxDrawdownDurationSessions": 0,
+        "openPositionsAtEnd": 0,
+        "marketRegimeReturnsPct": {
+          "bull": 0.0,
+          "bear": 0.0,
+          "sideways": 0.0,
+          "unknown": 0.0
+        },
+        "calendarYearReturnsPct": {
+          "2023": 0.0,
+          "2024": 0.0,
+          "2025": 0.0,
+          "2026": 0.0
+        }
+      }
+    }
+  },
+  "annualizedReturnRanking": [],
+  "limitations": [
+    "Surviving-stock universe only; historical delisted/ST constituents are not reconstructed.",
+    "Limit-up/down block is an approximate conservative rule; exchange-specific price-limit/ST histories are unavailable.",
+    "Daily volume/turnover ratios are historical daily ratios, not intraday real-time volume ratio.",
+    "Historical periods were used in earlier exploration and are not an untouched final out-of-sample set.",
+    "Portfolio simulation is research-grade; corporate actions, suspensions, and exact executable limit prices require further audit."
+  ],
+  "status": "RESEARCH_ONLY"
+}
