@@ -66,7 +66,11 @@ def build_panel(payload):
         df.loc[ix,"alpha012"]=np.sign(x["volume"].diff())*(-d)
         df.loc[ix,"alpha101"]=(x["close"]-x["open"])/((x["high"]-x["low"])+0.001)
     # Alpha#10 is cross-sectional rank of the same directional expression.
-    df["alpha010"]=df.groupby("date")["alpha009"].rank(pct=True)
+    # Alpha#10 uses a 4-session delta window; Alpha#9 uses 5 sessions.
+    dmin4=df.groupby("code")["dclose"].rolling(4,min_periods=4).min().reset_index(level=0,drop=True)
+    dmax4=df.groupby("code")["dclose"].rolling(4,min_periods=4).max().reset_index(level=0,drop=True)
+    alpha10_raw=np.where((dmin4>0)|(dmax4<0),df["dclose"],-df["dclose"])
+    df["alpha010"]=pd.Series(alpha10_raw,index=df.index).groupby(df["date"]).rank(pct=True)
     # Normalize every factor cross-sectionally; each rank is oriented so high is long.
     factors=["alpha002","alpha003","alpha006","alpha009","alpha010","alpha012","alpha101"]
     for col in factors:
@@ -78,24 +82,29 @@ def build_panel(payload):
     df["entry_open"]=g["open"].shift(-1)
     df["exit_close"]=g["close"].shift(-HORIZON)
     df["exit_date"]=g["date"].shift(-HORIZON)
+    for horizon in (5,7):
+        df[f"exit_close_{horizon}"]=g["close"].shift(-horizon)
+        df[f"exit_date_{horizon}"]=g["date"].shift(-horizon)
     return df, factors
 
-def metrics(frame, score_col, start, end, label):
+def metrics(frame, score_col, start, end, label, top_k=TOP_K, horizon=HORIZON, cost_mult=1.0, descending=True):
     part=frame[(frame.date>=start)&(frame.date<=end)].copy()
-    part=part[(part.exit_date<=end)&part.entry_open.notna()&part.exit_close.notna()]
+    exit_col=f"exit_close_{horizon}"
+    exit_date_col=f"exit_date_{horizon}"
+    part=part[(part[exit_date_col]<=end)&part.entry_open.notna()&part[exit_col].notna()]
     if score_col=="alpha101_ensemble":
         part=part[part.ensemble_factor_count>=4]
     dates=sorted(part.date.unique())
     selected=[]; trade_rows=[]
-    for offset in range(0,len(dates),HORIZON):
+    for offset in range(0,len(dates),horizon):
         day=dates[offset]
-        grp=part[part.date==day].sort_values(score_col,ascending=False).head(TOP_K)
-        if len(grp)<TOP_K:
+        grp=part[part.date==day].sort_values(score_col,ascending=not descending).head(top_k)
+        if len(grp)<top_k:
             continue
         rr=[]
         for _,r in grp.iterrows():
-            gross=float(r.exit_close)/float(r.entry_open)-1
-            net=(1-BUY_COST)*(1-SELL_COST)*(1+gross)-1
+            gross=float(r[exit_col])/float(r.entry_open)-1
+            net=(1-BUY_COST*cost_mult)*(1-SELL_COST*cost_mult)*(1+gross)-1
             rr.append(net)
             trade_rows.append(net)
         selected.append(float(np.mean(rr)))
@@ -105,9 +114,9 @@ def metrics(frame, score_col, start, end, label):
     peak=np.maximum.accumulate(np.r_[1.0,eq])[1:]
     dd=float(np.min(eq/peak-1))*100
     total=float(eq[-1]-1)*100
-    ann=((float(eq[-1])**(252/(HORIZON*len(selected))))-1)*100 if eq[-1]>0 else None
+    ann=((float(eq[-1])**(252/(horizon*len(selected))))-1)*100 if eq[-1]>0 else None
     sd=float(np.std(selected,ddof=1)) if len(selected)>1 else 0
-    sharpe=float(np.mean(selected)/sd*math.sqrt(252/HORIZON)) if sd>0 else None
+    sharpe=float(np.mean(selected)/sd*math.sqrt(252/horizon)) if sd>0 else None
     return {"period":label,"start":start,"end":end,"periods":len(selected),"trades":len(trade_rows),
             "returnPct":total,"annualizedPct":ann,"maxDrawdownPct":dd,"sharpe":sharpe,
             "winRatePct":float(np.mean(np.array(trade_rows)>0)*100),
@@ -129,7 +138,15 @@ def main():
         hold=metrics(df,factor,validation_end,dates[-1],"final_holdout")
         rows.append({"factor":factor,"validation":val,"finalHoldout":hold,
                      "holdoutPass":bool(hold.get("returnPct", -999)>0 and hold.get("sharpe",-999)>0.5 and hold.get("maxDrawdownPct",-999)>-15 and hold.get("trades",0)>=30)})
-    result={"version":"worldquant-alpha101-subset-1.0","generatedAt":pd.Timestamp.utcnow().isoformat(),
+    robustness=[]
+    for top_k in (2,4,6):
+        for horizon in (5,7):
+            for cost_mult in (1.0,2.0):
+                robustness.append({"factor":"alpha101","topK":top_k,"horizonSessions":horizon,"costMultiplier":cost_mult,
+                    "validation":metrics(df,"alpha101",train_end,validation_end,"validation",top_k,horizon,cost_mult),
+                    "finalHoldout":metrics(df,"alpha101",validation_end,dates[-1],"final_holdout",top_k,horizon,cost_mult)})
+    reverse_alpha101=metrics(df,"alpha101",validation_end,dates[-1],"final_holdout_reverse",4,5,1.0,False)
+    result={"version":"worldquant-alpha101-subset-1.1","generatedAt":pd.Timestamp.utcnow().isoformat(),
       "dataAsOf":payload.get("asOf"),"universeCount":int(df.code.nunique()),"calendarDays":len(dates),
       "split":{"trainEnd":train_end,"validationEnd":validation_end,"finalHoldoutStart":validation_end},
       "source":{"paper":"Kakushadze (2016), 101 Formulaic Alphas","paperUrl":"https://arxiv.org/abs/1601.00991",
@@ -137,7 +154,7 @@ def main():
                 "implementation":"Independent OHLCV-only implementation of Alpha 2,3,6,9,10,12,101 plus equal-rank ensemble."},
       "execution":{"signal":"after close","entry":"next session open","exit":"5th session close","topK":TOP_K,
                    "buyCost":BUY_COST,"sellCost":SELL_COST,"nonOverlappingCohorts":True},
-      "results":rows,
+      "results":rows,"alpha101RobustnessGrid":robustness,"alpha101ReverseSignalControl":reverse_alpha101,
       "dataLimitations":["Current surviving-stock universe only; historical delisted/ST constituents not reconstructed.",
        "No point-in-time universe, historical ST/suspension/limit-up fill simulation or market impact.",
        "VWAP, industry neutralization and market-cap-dependent formulas are omitted; only formulas supported by available OHLCV are tested.",
