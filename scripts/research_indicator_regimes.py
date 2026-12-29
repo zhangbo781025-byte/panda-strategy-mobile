@@ -149,6 +149,30 @@ def signal_states(rows):
         down["kdj_macd"] = down["kdj"] and (dif is not None and dea is not None and dif<dea)
         up["volume_turnover_macd"] = up["volume_surge"] and up["turnover_surge"] and up["macd"]
         down["volume_turnover_macd"] = down["volume_surge"] and down["turnover_surge"] and down["macd"]
+        # Threshold grid: volume/turnover expansion and momentum confirmation.
+        for threshold in (1.2, 2.0, 2.5):
+            tag = str(threshold).replace(".", "_")
+            up["volume_surge_"+tag] = vol is not None and vol >= threshold and x["close"] > float(x["bar"].get("open",x["close"]))
+            down["volume_surge_"+tag] = vol is not None and vol >= threshold and x["close"] < float(x["bar"].get("open",x["close"]))
+            up["turnover_surge_"+tag] = tr is not None and tr >= threshold and x["close"] > float(x["bar"].get("open",x["close"]))
+            down["turnover_surge_"+tag] = tr is not None and tr >= threshold and x["close"] < float(x["bar"].get("open",x["close"]))
+            up["volume_rsi_"+tag] = up["volume_surge_"+tag] and r is not None and r > 50
+            down["volume_rsi_"+tag] = down["volume_surge_"+tag] and r is not None and r < 50
+            up["turnover_rsi_"+tag] = up["turnover_surge_"+tag] and r is not None and r > 50
+            down["turnover_rsi_"+tag] = down["turnover_surge_"+tag] and r is not None and r < 50
+        # RSI threshold crossings and KDJ/MACD confirmation variants.
+        for threshold in (45, 55, 60):
+            tag = str(threshold)
+            up["rsi_cross_"+tag] = r is not None and pr is not None and r >= threshold and pr < threshold
+            down["rsi_cross_"+tag] = r is not None and pr is not None and r < threshold and pr >= threshold
+        up["rsi30_rebound"] = r is not None and pr is not None and r > 30 and pr <= 30
+        down["rsi30_rebound"] = r is not None and pr is not None and r < 70 and pr >= 70
+        up["kdj_low_cross"] = cross_up(k,d,pk,pd) and x["j"] is not None and x["j"] < 50
+        down["kdj_high_cross"] = cross_down(k,d,pk,pd) and x["j"] is not None and x["j"] > 50
+        up["macd_zero_cross"] = cross_up(dif,dea,pdif,pdea) and dif is not None and dif > 0
+        down["macd_zero_cross"] = cross_down(dif,dea,pdif,pdea) and dif is not None and dif < 0
+        up["macd_hist_rising"] = x["hist"] is not None and p.get("hist") is not None and x["hist"] > p["hist"] and x["hist"] > 0
+        down["macd_hist_rising"] = x["hist"] is not None and p.get("hist") is not None and x["hist"] < p["hist"] and x["hist"] < 0
         out[x["date"]]={"up":up,"down":down}
     return out
 
@@ -197,7 +221,16 @@ def summarize(trades):
     wins=[x for x in xs if x>0]
     losses=[x for x in xs if x<0]
     gp=sum(wins); gl=abs(sum(losses))
+    ordered=sorted(xs)
+    if ordered:
+        lo=ordered[int((len(ordered)-1)*0.05)]
+        hi=ordered[int((len(ordered)-1)*0.95)]
+        clipped=[min(hi,max(lo,x)) for x in xs]
+        clipped_mean=mean(clipped)
+    else:
+        lo=hi=clipped_mean=None
     return {"trades":len(xs),"meanReturnPct":mean(xs),"medianReturnPct":statistics.median(xs) if xs else None,
+        "winsorizedMean5to95Pct":clipped_mean,"p05ReturnPct":lo,"p95ReturnPct":hi,
         "winRatePct":len(wins)/len(xs)*100 if xs else None,
         "profitFactor":gp/gl if gl else (None if not gp else 99.0),
         "bestTradePct":max(xs) if xs else None,"worstTradePct":min(xs) if xs else None}
@@ -211,13 +244,19 @@ def main():
         raise RuntimeError("Indicator research blocked by stock/market data quality gate: "+json.dumps(audit,ensure_ascii=False))
     broad_code,broad,broad_source=engine.fetch_broad_market_index([x.get("date") for x in market])
     regimes=market_regimes(broad)
-    families=("volume_surge","turnover_surge","rsi14","kdj","macd","volume_rsi","volume_macd","turnover_rsi","kdj_macd","volume_turnover_macd")
+    families=("volume_surge","turnover_surge","rsi14","kdj","macd","volume_rsi","volume_macd","turnover_rsi","kdj_macd","volume_turnover_macd",
+        "volume_surge_1_2","volume_surge_2_0","volume_surge_2_5",
+        "turnover_surge_1_2","turnover_surge_2_0","turnover_surge_2_5",
+        "volume_rsi_1_2","volume_rsi_2_0","volume_rsi_2_5",
+        "turnover_rsi_1_2","turnover_rsi_2_0","turnover_rsi_2_5",
+        "rsi_cross_45","rsi_cross_55","rsi_cross_60","rsi30_rebound",
+        "kdj_low_cross","kdj_high_cross","macd_zero_cross","macd_hist_rising")
     raw_bars=[bar for item in items for bar in (item.get("history") or [])]
     valid_turnover=sum(1 for bar in raw_bars if bar.get("turnover") not in (None, "", 0, "0") and float(bar.get("turnover")) > 0)
     turnover_pct=valid_turnover/len(raw_bars)*100 if raw_bars else 0
     if turnover_pct < 95:
         raise RuntimeError("Turnover history coverage below 95%: "+str(valid_turnover)+"/"+str(len(raw_bars))+" ("+str(round(turnover_pct,2))+"%). Refusing to publish turnover-indicator results.")
-    report={"version":"indicator-regime-research.2","generatedAt":dt.datetime.now(dt.timezone.utc).isoformat(),
+    report={"version":"indicator-regime-research.3","generatedAt":dt.datetime.now(dt.timezone.utc).isoformat(),
         "dataAsOf":audit.get("targetDate"),"universeAudit":audit,"marketIndex":{"code":broad_code,"source":broad_source},
         "regimeCounts":{k:list(regimes.values()).count(k) for k in ("bull","bear","sideways","unknown")},
         "method":{"signal":"daily close signal; next session open entry","exit":"opposite indicator signal, 2.5x signal-date ATR stop, or final available close","cost":"stock buy 0.125%, sell 0.175%","marketRegime":"broad index: close/MA20/MA60 and MA20 slope; point-in-time only"},
@@ -233,7 +272,7 @@ def main():
     report["limitations"]=["Current surviving-stock universe only; historical delisted/ST constituents are not reconstructed.",
         "Turnover-rate history passed a 95% minimum coverage gate; report includes only rows with valid positive turnover values.",
         "Per-trade event study is not a portfolio equity curve and cannot be interpreted as deployable strategy performance.",
-        "All indicator thresholds are exploratory and require untouched walk-forward confirmation."]
+        "Expanded threshold grid is exploratory; winsorized mean is a sensitivity statistic, not a tradable return. All candidates require portfolio-level walk-forward confirmation."]
     OUT.write_text(json.dumps(report,ensure_ascii=False,indent=2),encoding="utf-8")
     print(json.dumps({"version":report["version"],"dataAsOf":report["dataAsOf"],"eligibleStocks":len(items),
         "regimeCounts":report["regimeCounts"],"turnoverCoverage":report["turnoverCoverage"],
