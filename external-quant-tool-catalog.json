@@ -460,7 +460,7 @@
         "https://www.baostock.com/mainContent?file=stockKData.md",
         "https://baostock.com/mainContent?file=pythonAPI.md"
       ],
-      "status": "已在GitHub Actions实测连通：2015/2024/2026历史股票列表接口可用性初步确认；2024/2026分别返回5,428/5,511条股票代码样本，4只代表股票各取得724根日线且包含isST字段。尚未完成退市股票历史行情覆盖、全市场批量下载、复权一致性及涨跌停成交校验。",
+      "status": "已在GitHub Actions实测连通：2024/2026历史股票列表接口可用；两期分别返回5,428/5,511条股票代码样本，4只代表股票各取得724根日线且包含isST字段。尚未完成退市股票历史行情覆盖、全市场批量下载、复权一致性及涨跌停成交校验。",
       "use": "若a-stock-quark下载流程无法自动化，作为全市场历史日线采集的备用方案；须与独立数据交叉校验。"
     }
   ]
