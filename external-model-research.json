@@ -1,0 +1,1769 @@
+{
+  "version": "external-model-1.0.0",
+  "generatedAt": "2026-12-29T10:31:00.901157+00:00",
+  "dataAsOf": "2026-12-28",
+  "dataVersion": "2026.12.28.47",
+  "sourceTool": "Microsoft Qlib research workflow (method inspiration) + LightGBM estimator",
+  "model": "Qlib-inspired Alpha158-style OHLCV feature subset + LightGBM cross-sectional 5-session return ranker",
+  "importantQualification": "This is not the official Qlib Alpha158 feature implementation or official Qlib benchmark. It is a reproducible local adapter using the available daily OHLCV panel.",
+  "universeCount": 88,
+  "calendarDays": 770,
+  "split": {
+    "trainEnd": "2025-11-20",
+    "validationEnd": "2026-06-09",
+    "trainRows": 26568,
+    "validationRows": 10874,
+    "finalHoldoutRows": 11703,
+    "horizonSessions": 5
+  },
+  "execution": {
+    "signal": "after close",
+    "entry": "next session open",
+    "exit": "5th session close",
+    "topK": 4,
+    "buyCost": 0.00125,
+    "sellCost": 0.00175,
+    "position": "equal weight; non-overlapping 5-session cohorts"
+  },
+  "validation": {
+    "period": "validation",
+    "start": "2025-11-21",
+    "end": "2026-06-01",
+    "samples": 10874,
+    "rebalancePeriods": 25,
+    "trades": 100,
+    "returnPct": 96.09392581190548,
+    "annualizedPct": 288.6938853474897,
+    "maxDrawdownPct": -9.583270926771714,
+    "sharpe": 3.695503057535006,
+    "meanDailyCrossSectionalRankIC": 0.060548715110896066,
+    "winRatePct": 60.0,
+    "topPicks": [
+      {
+        "signalDate": "2025-11-21",
+        "code": "601869",
+        "name": "长飞光纤",
+        "prediction": 0.07310330575643889,
+        "grossReturnPct": 17.681378268927173,
+        "netReturnPct": 17.328591562135355,
+        "entryDate": "2025-11-24",
+        "exitDate": "2025-11-28"
+      },
+      {
+        "signalDate": "2025-11-21",
+        "code": "688005",
+        "name": "容百科技",
+        "prediction": 0.06016353147107875,
+        "grossReturnPct": -2.0793346129238666,
+        "netReturnPct": -2.372882407629562,
+        "entryDate": "2025-11-24",
+        "exitDate": "2025-11-28"
+      },
+      {
+        "signalDate": "2025-11-21",
+        "code": "000993",
+        "name": "闽东电力",
+        "prediction": 0.057624145767287596,
+        "grossReturnPct": 3.2928942807625816,
+        "netReturnPct": 2.9832415511265253,
+        "entryDate": "2025-11-24",
+        "exitDate": "2025-11-28"
+      },
+      {
+        "signalDate": "2025-11-21",
+        "code": "300502",
+        "name": "新易盛",
+        "prediction": 0.04962150034383244,
+        "grossReturnPct": 14.243943383956935,
+        "netReturnPct": 13.90146146243123,
+        "entryDate": "2025-11-24",
+        "exitDate": "2025-11-28"
+      },
+      {
+        "signalDate": "2025-11-28",
+        "code": "000993",
+        "name": "闽东电力",
+        "prediction": 0.04907223759903665,
+        "grossReturnPct": 17.11409395973156,
+        "netReturnPct": 16.7630078649329,
+        "entryDate": "2025-12-01",
+        "exitDate": "2025-12-05"
+      },
+      {
+        "signalDate": "2025-11-28",
+        "code": "688036",
+        "name": "传音控股",
+        "prediction": 0.03839081675942095,
+        "grossReturnPct": 5.119180931051015,
+        "netReturnPct": 4.804053336466141,
+        "entryDate": "2025-12-01",
+        "exitDate": "2025-12-05"
+      },
+      {
+        "signalDate": "2025-11-28",
+        "code": "601138",
+        "name": "工业富联",
+        "prediction": 0.036729826880771706,
+        "grossReturnPct": 1.845893310753599,
+        "netReturnPct": 1.5405784187129568,
+        "entryDate": "2025-12-01",
+        "exitDate": "2025-12-05"
+      },
+      {
+        "signalDate": "2025-11-28",
+        "code": "300394",
+        "name": "天孚通信",
+        "prediction": 0.02736018057879505,
+        "grossReturnPct": 26.00471967963387,
+        "netReturnPct": 25.62698115591926,
+        "entryDate": "2025-12-01",
+        "exitDate": "2025-12-05"
+      },
+      {
+        "signalDate": "2025-12-05",
+        "code": "300408",
+        "name": "三环集团",
+        "prediction": 0.03636661300397366,
+        "grossReturnPct": 4.851764596113917,
+        "netReturnPct": 4.5374386655606225,
+        "entryDate": "2025-12-08",
+        "exitDate": "2025-12-12"
+      },
+      {
+        "signalDate": "2025-12-05",
+        "code": "000725",
+        "name": "京东方A",
+        "prediction": 0.030614871553434175,
+        "grossReturnPct": -2.854424357754526,
+        "netReturnPct": -3.145648578734539,
+        "entryDate": "2025-12-08",
+        "exitDate": "2025-12-12"
+      },
+      {
+        "signalDate": "2025-12-05",
+        "code": "600498",
+        "name": "烽火通信",
+        "prediction": 0.025652832464585034,
+        "grossReturnPct": 13.754149959039363,
+        "netReturnPct": 13.413136346365274,
+        "entryDate": "2025-12-08",
+        "exitDate": "2025-12-12"
+      },
+      {
+        "signalDate": "2025-12-05",
+        "code": "688017",
+        "name": "绿的谐波",
+        "prediction": 0.024984493320673058,
+        "grossReturnPct": -2.431417478200004,
+        "netReturnPct": -2.7239097944911306,
+        "entryDate": "2025-12-08",
+        "exitDate": "2025-12-12"
+      },
+      {
+        "signalDate": "2025-12-12",
+        "code": "300394",
+        "name": "天孚通信",
+        "prediction": 0.033124555485992316,
+        "grossReturnPct": 2.933920704845794,
+        "netReturnPct": 2.6253441106828035,
+        "entryDate": "2025-12-15",
+        "exitDate": "2025-12-19"
+      },
+      {
+        "signalDate": "2025-12-12",
+        "code": "600039",
+        "name": "四川路桥",
+        "prediction": 0.03255122562777317,
+        "grossReturnPct": -1.573316551290127,
+        "netReturnPct": -1.868381293266208,
+        "entryDate": "2025-12-15",
+        "exitDate": "2025-12-19"
+      },
+      {
+        "signalDate": "2025-12-12",
+        "code": "300115",
+        "name": "长盈精密",
+        "prediction": 0.024120181494288854,
+        "grossReturnPct": -5.10257759074173,
+        "netReturnPct": -5.387062269857978,
+        "entryDate": "2025-12-15",
+        "exitDate": "2025-12-19"
+      },
+      {
+        "signalDate": "2025-12-12",
+        "code": "688005",
+        "name": "容百科技",
+        "prediction": 0.023911641682141604,
+        "grossReturnPct": 3.2246506628448524,
+        "netReturnPct": 2.9152025147796357,
+        "entryDate": "2025-12-15",
+        "exitDate": "2025-12-19"
+      },
+      {
+        "signalDate": "2025-12-19",
+        "code": "603019",
+        "name": "中科曙光",
+        "prediction": 0.027306659613950443,
+        "grossReturnPct": -1.363531314998856,
+        "netReturnPct": -1.6592249537786041,
+        "entryDate": "2025-12-22",
+        "exitDate": "2025-12-26"
+      },
+      {
+        "signalDate": "2025-12-19",
+        "code": "300115",
+        "name": "长盈精密",
+        "prediction": 0.02348998485451443,
+        "grossReturnPct": 11.313465783664455,
+        "netReturnPct": 10.979768884519858,
+        "entryDate": "2025-12-22",
+        "exitDate": "2025-12-26"
+      },
+      {
+        "signalDate": "2025-12-19",
+        "code": "688005",
+        "name": "容百科技",
+        "prediction": 0.023300780173464784,
+        "grossReturnPct": 18.848167539267013,
+        "netReturnPct": 18.4918830170157,
+        "entryDate": "2025-12-22",
+        "exitDate": "2025-12-26"
+      },
+      {
+        "signalDate": "2025-12-19",
+        "code": "601699",
+        "name": "潞安环能",
+        "prediction": 0.022572378633624428,
+        "grossReturnPct": -2.0810788312661255,
+        "netReturnPct": -2.3746213971322705,
+        "entryDate": "2025-12-22",
+        "exitDate": "2025-12-26"
+      },
+      {
+        "signalDate": "2025-12-26",
+        "code": "002049",
+        "name": "紫光国微",
+        "prediction": 0.024178450693331403,
+        "grossReturnPct": 2.8304022945127905,
+        "netReturnPct": 2.52213602913427,
+        "entryDate": "2025-12-29",
+        "exitDate": "2026-01-20"
+      },
+      {
+        "signalDate": "2025-12-26",
+        "code": "601138",
+        "name": "工业富联",
+        "prediction": 0.024177093838892282,
+        "grossReturnPct": 0.4939451880178414,
+        "netReturnPct": 0.19268318295888598,
+        "entryDate": "2025-12-29",
+        "exitDate": "2026-01-06"
+      },
+      {
+        "signalDate": "2025-12-26",
+        "code": "601869",
+        "name": "长飞光纤",
+        "prediction": 0.023929153565023783,
+        "grossReturnPct": -5.116533906520004,
+        "netReturnPct": -5.400976747218367,
+        "entryDate": "2025-12-29",
+        "exitDate": "2026-01-06"
+      },
+      {
+        "signalDate": "2025-12-26",
+        "code": "688002",
+        "name": "睿创微纳",
+        "prediction": 0.019305670106034692,
+        "grossReturnPct": 6.026689625484272,
+        "netReturnPct": 5.708841489991379,
+        "entryDate": "2025-12-29",
+        "exitDate": "2026-01-06"
+      },
+      {
+        "signalDate": "2026-01-06",
+        "code": "300604",
+        "name": "长川科技",
+        "prediction": 0.03361539293420152,
+        "grossReturnPct": 6.8031358885017434,
+        "netReturnPct": 6.482960112696001,
+        "entryDate": "2026-01-07",
+        "exitDate": "2026-01-13"
+      },
+      {
+        "signalDate": "2026-01-06",
+        "code": "603019",
+        "name": "中科曙光",
+        "prediction": 0.02948030836458453,
+        "grossReturnPct": 2.245929253228529,
+        "netReturnPct": 1.9394151284390926,
+        "entryDate": "2026-01-07",
+        "exitDate": "2026-01-13"
+      },
+      {
+        "signalDate": "2026-01-06",
+        "code": "688036",
+        "name": "传音控股",
+        "prediction": 0.0267775898003427,
+        "grossReturnPct": -1.3864042933810272,
+        "netReturnPct": -1.6820293632602734,
+        "entryDate": "2026-01-07",
+        "exitDate": "2026-01-13"
+      },
+      {
+        "signalDate": "2026-01-06",
+        "code": "300164",
+        "name": "通源石油",
+        "prediction": 0.023882097991504623,
+        "grossReturnPct": 22.735042735042743,
+        "netReturnPct": 22.367106089743594,
+        "entryDate": "2026-01-07",
+        "exitDate": "2026-01-13"
+      },
+      {
+        "signalDate": "2026-01-13",
+        "code": "300604",
+        "name": "长川科技",
+        "prediction": 0.07339076581793177,
+        "grossReturnPct": 10.2483216047885,
+        "netReturnPct": 9.917817808177642,
+        "entryDate": "2026-01-14",
+        "exitDate": "2026-01-20"
+      },
+      {
+        "signalDate": "2026-01-13",
+        "code": "688012",
+        "name": "中微公司",
+        "prediction": 0.0426713418734049,
+        "grossReturnPct": 4.700204449892631,
+        "netReturnPct": 4.386332868240195,
+        "entryDate": "2026-01-14",
+        "exitDate": "2026-01-20"
+      },
+      {
+        "signalDate": "2026-01-13",
+        "code": "300164",
+        "name": "通源石油",
+        "prediction": 0.03152723545345476,
+        "grossReturnPct": -1.276595744680853,
+        "netReturnPct": -1.5725499999999948,
+        "entryDate": "2026-01-14",
+        "exitDate": "2026-01-20"
+      },
+      {
+        "signalDate": "2026-01-13",
+        "code": "688005",
+        "name": "容百科技",
+        "prediction": 0.02915783615571302,
+        "grossReturnPct": 20.080321285140567,
+        "netReturnPct": 19.72034299698795,
+        "entryDate": "2026-01-19",
+        "exitDate": "2026-01-23"
+      },
+      {
+        "signalDate": "2026-01-20",
+        "code": "600498",
+        "name": "烽火通信",
+        "prediction": 0.05877379166847184,
+        "grossReturnPct": 7.483857023208063,
+        "netReturnPct": 7.161640573075689,
+        "entryDate": "2026-01-21",
+        "exitDate": "2026-01-27"
+      },
+      {
+        "signalDate": "2026-01-20",
+        "code": "300164",
+        "name": "通源石油",
+        "prediction": 0.046455073692362625,
+        "grossReturnPct": 31.850789096126242,
+        "netReturnPct": 31.455525152439012,
+        "entryDate": "2026-01-21",
+        "exitDate": "2026-01-27"
+      },
+      {
+        "signalDate": "2026-01-20",
+        "code": "300433",
+        "name": "蓝思科技",
+        "prediction": 0.04190781708113189,
+        "grossReturnPct": 2.0587134377840544,
+        "netReturnPct": 1.7527605509063404,
+        "entryDate": "2026-01-21",
+        "exitDate": "2026-01-27"
+      },
+      {
+        "signalDate": "2026-01-20",
+        "code": "300604",
+        "name": "长川科技",
+        "prediction": 0.03675625879148836,
+        "grossReturnPct": -4.1465201465201496,
+        "netReturnPct": -4.433870906593407,
+        "entryDate": "2026-01-21",
+        "exitDate": "2026-01-27"
+      },
+      {
+        "signalDate": "2026-01-27",
+        "code": "600498",
+        "name": "烽火通信",
+        "prediction": 0.06538293830813091,
+        "grossReturnPct": 1.6344975121986405,
+        "netReturnPct": 1.3298163451253453,
+        "entryDate": "2026-01-28",
+        "exitDate": "2026-02-03"
+      },
+      {
+        "signalDate": "2026-01-27",
+        "code": "688005",
+        "name": "容百科技",
+        "prediction": 0.0379989581824736,
+        "grossReturnPct": -6.654286598576298,
+        "netReturnPct": -6.934119545032502,
+        "entryDate": "2026-01-28",
+        "exitDate": "2026-02-03"
+      },
+      {
+        "signalDate": "2026-01-27",
+        "code": "300604",
+        "name": "长川科技",
+        "prediction": 0.03322843910694486,
+        "grossReturnPct": -1.8570667478499114,
+        "netReturnPct": -2.1512808599398747,
+        "entryDate": "2026-01-28",
+        "exitDate": "2026-02-03"
+      },
+      {
+        "signalDate": "2026-01-27",
+        "code": "688002",
+        "name": "睿创微纳",
+        "prediction": 0.03115249469811029,
+        "grossReturnPct": -6.511207816733721,
+        "netReturnPct": -6.791469686550622,
+        "entryDate": "2026-01-28",
+        "exitDate": "2026-02-03"
+      },
+      {
+        "signalDate": "2026-02-03",
+        "code": "688036",
+        "name": "传音控股",
+        "prediction": 0.045140792814020565,
+        "grossReturnPct": 4.764434998228828,
+        "netReturnPct": 4.450370865435693,
+        "entryDate": "2026-02-04",
+        "exitDate": "2026-02-10"
+      },
+      {
+        "signalDate": "2026-02-03",
+        "code": "688256",
+        "name": "寒武纪",
+        "prediction": 0.04060513762759706,
+        "grossReturnPct": 0.08192629888448266,
+        "netReturnPct": -0.21810055079839463,
+        "entryDate": "2026-02-04",
+        "exitDate": "2026-02-10"
+      },
+      {
+        "signalDate": "2026-02-03",
+        "code": "001376",
+        "name": "百通能源",
+        "prediction": 0.032843755334416073,
+        "grossReturnPct": -8.955938697318,
+        "netReturnPct": -9.228871722341946,
+        "entryDate": "2026-02-04",
+        "exitDate": "2026-02-10"
+      },
+      {
+        "signalDate": "2026-02-03",
+        "code": "601869",
+        "name": "长飞光纤",
+        "prediction": 0.03266887392839715,
+        "grossReturnPct": 29.839033583588215,
+        "netReturnPct": 29.44980050572341,
+        "entryDate": "2026-02-04",
+        "exitDate": "2026-02-10"
+      },
+      {
+        "signalDate": "2026-02-10",
+        "code": "300164",
+        "name": "通源石油",
+        "prediction": 0.075306391189926,
+        "grossReturnPct": 27.98605056669572,
+        "netReturnPct": 27.602372384481242,
+        "entryDate": "2026-02-11",
+        "exitDate": "2026-02-25"
+      },
+      {
+        "signalDate": "2026-02-10",
+        "code": "688256",
+        "name": "寒武纪",
+        "prediction": 0.05701556422359795,
+        "grossReturnPct": -0.5729084593407596,
+        "netReturnPct": -0.8709722371999851,
+        "entryDate": "2026-02-11",
+        "exitDate": "2026-02-25"
+      },
+      {
+        "signalDate": "2026-02-10",
+        "code": "001376",
+        "name": "百通能源",
+        "prediction": 0.05386470652272068,
+        "grossReturnPct": 7.432788613600416,
+        "netReturnPct": 7.110725256984707,
+        "entryDate": "2026-02-11",
+        "exitDate": "2026-02-25"
+      },
+      {
+        "signalDate": "2026-02-10",
+        "code": "300476",
+        "name": "胜宏科技",
+        "prediction": 0.03796031507799995,
+        "grossReturnPct": 9.884815803604518,
+        "netReturnPct": 9.555401729228286,
+        "entryDate": "2026-02-11",
+        "exitDate": "2026-02-25"
+      },
+      {
+        "signalDate": "2026-02-25",
+        "code": "601869",
+        "name": "长飞光纤",
+        "prediction": 0.058057874394999626,
+        "grossReturnPct": -2.0419175894148434,
+        "netReturnPct": -2.335577553341328,
+        "entryDate": "2026-02-26",
+        "exitDate": "2026-03-04"
+      },
+      {
+        "signalDate": "2026-02-25",
+        "code": "300408",
+        "name": "三环集团",
+        "prediction": 0.053376298252100385,
+        "grossReturnPct": -8.235349376086177,
+        "netReturnPct": -8.510442592784672,
+        "entryDate": "2026-02-26",
+        "exitDate": "2026-03-04"
+      },
+      {
+        "signalDate": "2026-02-25",
+        "code": "688256",
+        "name": "寒武纪",
+        "prediction": 0.03942992537011886,
+        "grossReturnPct": 2.0051962348414776,
+        "netReturnPct": 1.6994037825037278,
+        "entryDate": "2026-02-26",
+        "exitDate": "2026-03-04"
+      },
+      {
+        "signalDate": "2026-02-25",
+        "code": "300476",
+        "name": "胜宏科技",
+        "prediction": 0.02595322386727602,
+        "grossReturnPct": -2.192394658529373,
+        "netReturnPct": -2.485603520417101,
+        "entryDate": "2026-02-26",
+        "exitDate": "2026-03-04"
+      },
+      {
+        "signalDate": "2026-03-04",
+        "code": "601869",
+        "name": "长飞光纤",
+        "prediction": 0.059904589582508265,
+        "grossReturnPct": 7.343132810982311,
+        "netReturnPct": 7.021338225652385,
+        "entryDate": "2026-03-05",
+        "exitDate": "2026-03-11"
+      },
+      {
+        "signalDate": "2026-03-04",
+        "code": "300394",
+        "name": "天孚通信",
+        "prediction": 0.055566626729934766,
+        "grossReturnPct": -3.2295323199855286,
+        "netReturnPct": -3.519632037627518,
+        "entryDate": "2026-03-05",
+        "exitDate": "2026-03-11"
+      },
+      {
+        "signalDate": "2026-03-04",
+        "code": "688256",
+        "name": "寒武纪",
+        "prediction": 0.03734323898653527,
+        "grossReturnPct": -4.330709684123024,
+        "netReturnPct": -4.617508278498084,
+        "entryDate": "2026-03-05",
+        "exitDate": "2026-03-11"
+      },
+      {
+        "signalDate": "2026-03-04",
+        "code": "688036",
+        "name": "传音控股",
+        "prediction": 0.032726084393257596,
+        "grossReturnPct": 4.684512428298282,
+        "netReturnPct": 4.370687888384328,
+        "entryDate": "2026-03-05",
+        "exitDate": "2026-03-11"
+      },
+      {
+        "signalDate": "2026-03-11",
+        "code": "600498",
+        "name": "烽火通信",
+        "prediction": 0.08211594546339107,
+        "grossReturnPct": -16.460833055179812,
+        "netReturnPct": -16.711267814086582,
+        "entryDate": "2026-03-12",
+        "exitDate": "2026-03-18"
+      },
+      {
+        "signalDate": "2026-03-11",
+        "code": "300394",
+        "name": "天孚通信",
+        "prediction": 0.06107037417240733,
+        "grossReturnPct": -8.404232273849022,
+        "netReturnPct": -8.678819211285571,
+        "entryDate": "2026-03-12",
+        "exitDate": "2026-03-18"
+      },
+      {
+        "signalDate": "2026-03-11",
+        "code": "300164",
+        "name": "通源石油",
+        "prediction": 0.04383856228428527,
+        "grossReturnPct": -9.130434782608699,
+        "netReturnPct": -9.402844701086954,
+        "entryDate": "2026-03-12",
+        "exitDate": "2026-03-18"
+      },
+      {
+        "signalDate": "2026-03-11",
+        "code": "002938",
+        "name": "鹏鼎控股",
+        "prediction": 0.03487604583203952,
+        "grossReturnPct": 4.599262565495832,
+        "netReturnPct": 4.285693588686201,
+        "entryDate": "2026-03-12",
+        "exitDate": "2026-03-18"
+      },
+      {
+        "signalDate": "2026-03-18",
+        "code": "001376",
+        "name": "百通能源",
+        "prediction": 0.06109534376746068,
+        "grossReturnPct": -0.6741573033707926,
+        "netReturnPct": -0.9719175561797799,
+        "entryDate": "2026-03-19",
+        "exitDate": "2026-03-25"
+      },
+      {
+        "signalDate": "2026-03-18",
+        "code": "300502",
+        "name": "新易盛",
+        "prediction": 0.05111091818314806,
+        "grossReturnPct": 11.54676578166438,
+        "netReturnPct": 11.212369492869545,
+        "entryDate": "2026-03-19",
+        "exitDate": "2026-03-25"
+      },
+      {
+        "signalDate": "2026-03-18",
+        "code": "688001",
+        "name": "华兴源创",
+        "prediction": 0.03284436078225891,
+        "grossReturnPct": -4.382011996146318,
+        "netReturnPct": -4.668656795809123,
+        "entryDate": "2026-03-19",
+        "exitDate": "2026-03-25"
+      },
+      {
+        "signalDate": "2026-03-18",
+        "code": "300394",
+        "name": "天孚通信",
+        "prediction": 0.03219662690629226,
+        "grossReturnPct": 4.119412327859195,
+        "netReturnPct": 3.807281852090094,
+        "entryDate": "2026-03-19",
+        "exitDate": "2026-03-25"
+      },
+      {
+        "signalDate": "2026-03-25",
+        "code": "002241",
+        "name": "歌尔股份",
+        "prediction": 0.07580827318418405,
+        "grossReturnPct": -1.8360655737704956,
+        "netReturnPct": -2.1303426434426287,
+        "entryDate": "2026-03-26",
+        "exitDate": "2026-04-01"
+      },
+      {
+        "signalDate": "2026-03-25",
+        "code": "002475",
+        "name": "立讯精密",
+        "prediction": 0.06757921338917,
+        "grossReturnPct": -2.5485389673553627,
+        "netReturnPct": -2.840680175382282,
+        "entryDate": "2026-03-26",
+        "exitDate": "2026-04-01"
+      },
+      {
+        "signalDate": "2026-03-25",
+        "code": "603501",
+        "name": "豪威集团",
+        "prediction": 0.06478912799547507,
+        "grossReturnPct": -5.635326514555472,
+        "netReturnPct": -5.918214112288556,
+        "entryDate": "2026-03-26",
+        "exitDate": "2026-04-01"
+      },
+      {
+        "signalDate": "2026-03-25",
+        "code": "601138",
+        "name": "工业富联",
+        "prediction": 0.06464629452264557,
+        "grossReturnPct": 6.727456940222898,
+        "netReturnPct": 6.407508035714282,
+        "entryDate": "2026-03-26",
+        "exitDate": "2026-04-01"
+      },
+      {
+        "signalDate": "2026-04-01",
+        "code": "601138",
+        "name": "工业富联",
+        "prediction": 0.07703032600438087,
+        "grossReturnPct": 4.5375889252066814,
+        "netReturnPct": 4.224204834406842,
+        "entryDate": "2026-04-02",
+        "exitDate": "2026-04-09"
+      },
+      {
+        "signalDate": "2026-04-01",
+        "code": "603296",
+        "name": "华勤技术",
+        "prediction": 0.06825398225525865,
+        "grossReturnPct": 11.332685599604986,
+        "netReturnPct": 10.998931083055918,
+        "entryDate": "2026-04-02",
+        "exitDate": "2026-04-09"
+      },
+      {
+        "signalDate": "2026-04-01",
+        "code": "001376",
+        "name": "百通能源",
+        "prediction": 0.06133332671831679,
+        "grossReturnPct": 0.6414368184733732,
+        "netReturnPct": 0.3397326611609852,
+        "entryDate": "2026-04-02",
+        "exitDate": "2026-04-09"
+      },
+      {
+        "signalDate": "2026-04-01",
+        "code": "688256",
+        "name": "寒武纪",
+        "prediction": 0.05719393096384652,
+        "grossReturnPct": 14.661122708619502,
+        "netReturnPct": 14.317390161699572,
+        "entryDate": "2026-04-02",
+        "exitDate": "2026-04-09"
+      },
+      {
+        "signalDate": "2026-04-09",
+        "code": "002241",
+        "name": "歌尔股份",
+        "prediction": 0.10466631024662779,
+        "grossReturnPct": 1.0582010582010692,
+        "netReturnPct": 0.7552475198412845,
+        "entryDate": "2026-04-10",
+        "exitDate": "2026-04-16"
+      },
+      {
+        "signalDate": "2026-04-09",
+        "code": "688981",
+        "name": "中芯国际",
+        "prediction": 0.09226871848072112,
+        "grossReturnPct": 3.1485148514851513,
+        "netReturnPct": 2.839294944306947,
+        "entryDate": "2026-04-10",
+        "exitDate": "2026-04-16"
+      },
+      {
+        "signalDate": "2026-04-09",
+        "code": "001376",
+        "name": "百通能源",
+        "prediction": 0.07385614633251145,
+        "grossReturnPct": 2.347715736040601,
+        "netReturnPct": 2.040896474460663,
+        "entryDate": "2026-04-10",
+        "exitDate": "2026-04-16"
+      },
+      {
+        "signalDate": "2026-04-09",
+        "code": "300115",
+        "name": "长盈精密",
+        "prediction": 0.05928864995854722,
+        "grossReturnPct": 0.7800780078007996,
+        "netReturnPct": 0.47795823019805006,
+        "entryDate": "2026-04-10",
+        "exitDate": "2026-04-16"
+      },
+      {
+        "signalDate": "2026-04-16",
+        "code": "002384",
+        "name": "东山精密",
+        "prediction": 0.06844940018823847,
+        "grossReturnPct": 20.425806451612893,
+        "netReturnPct": 20.06479246370967,
+        "entryDate": "2026-04-17",
+        "exitDate": "2026-04-23"
+      },
+      {
+        "signalDate": "2026-04-16",
+        "code": "300433",
+        "name": "蓝思科技",
+        "prediction": 0.059864781122120576,
+        "grossReturnPct": 4.5761078998073135,
+        "netReturnPct": 4.2626083363439315,
+        "entryDate": "2026-04-17",
+        "exitDate": "2026-04-23"
+      },
+      {
+        "signalDate": "2026-04-16",
+        "code": "688036",
+        "name": "传音控股",
+        "prediction": 0.0597513444718328,
+        "grossReturnPct": 1.6570327552986486,
+        "netReturnPct": 1.352284031791906,
+        "entryDate": "2026-04-17",
+        "exitDate": "2026-04-23"
+      },
+      {
+        "signalDate": "2026-04-16",
+        "code": "601869",
+        "name": "长飞光纤",
+        "prediction": 0.04713726656329188,
+        "grossReturnPct": 4.802163431989848,
+        "netReturnPct": 4.487986196426386,
+        "entryDate": "2026-04-17",
+        "exitDate": "2026-04-23"
+      }
+    ]
+  },
+  "finalHoldout": {
+    "period": "final_holdout",
+    "start": "2026-06-10",
+    "end": "2026-12-22",
+    "samples": 11703,
+    "rebalancePeriods": 27,
+    "trades": 108,
+    "returnPct": -39.44685132855093,
+    "annualizedPct": -60.79676577416038,
+    "maxDrawdownPct": -50.07228455025411,
+    "sharpe": -1.0503028992114574,
+    "meanDailyCrossSectionalRankIC": -0.061599448087613876,
+    "winRatePct": 41.66666666666667,
+    "topPicks": [
+      {
+        "signalDate": "2026-06-10",
+        "code": "300408",
+        "name": "三环集团",
+        "prediction": 0.11303688481263544,
+        "grossReturnPct": 17.284043757072798,
+        "netReturnPct": 16.9324481846473,
+        "entryDate": "2026-06-11",
+        "exitDate": "2026-06-17"
+      },
+      {
+        "signalDate": "2026-06-10",
+        "code": "601628",
+        "name": "中国人寿",
+        "prediction": 0.08001671861021163,
+        "grossReturnPct": 3.752904032882598,
+        "netReturnPct": 3.4418722802615154,
+        "entryDate": "2026-06-11",
+        "exitDate": "2026-06-17"
+      },
+      {
+        "signalDate": "2026-06-10",
+        "code": "300164",
+        "name": "通源石油",
+        "prediction": 0.07579302775797397,
+        "grossReturnPct": -5.894736842105264,
+        "netReturnPct": -6.1768467763157915,
+        "entryDate": "2026-06-11",
+        "exitDate": "2026-06-17"
+      },
+      {
+        "signalDate": "2026-06-10",
+        "code": "001376",
+        "name": "百通能源",
+        "prediction": 0.06606559411418896,
+        "grossReturnPct": 1.6464471403812908,
+        "netReturnPct": 1.3417301505632695,
+        "entryDate": "2026-06-11",
+        "exitDate": "2026-06-17"
+      },
+      {
+        "signalDate": "2026-06-17",
+        "code": "002938",
+        "name": "鹏鼎控股",
+        "prediction": 0.091215977870682,
+        "grossReturnPct": -4.092093101420058,
+        "netReturnPct": -4.379607023569454,
+        "entryDate": "2026-06-18",
+        "exitDate": "2026-06-25"
+      },
+      {
+        "signalDate": "2026-06-17",
+        "code": "000725",
+        "name": "京东方A",
+        "prediction": 0.07015574788175791,
+        "grossReturnPct": 9.620991253644306,
+        "netReturnPct": 9.292368075801738,
+        "entryDate": "2026-06-18",
+        "exitDate": "2026-06-25"
+      },
+      {
+        "signalDate": "2026-06-17",
+        "code": "000100",
+        "name": "TCL科技",
+        "prediction": 0.05499697532241254,
+        "grossReturnPct": 2.49520153550864,
+        "netReturnPct": 2.1879401391554865,
+        "entryDate": "2026-06-18",
+        "exitDate": "2026-06-25"
+      },
+      {
+        "signalDate": "2026-06-17",
+        "code": "603501",
+        "name": "豪威集团",
+        "prediction": 0.05074127424940836,
+        "grossReturnPct": -0.18914107699155025,
+        "netReturnPct": -0.4883553175066835,
+        "entryDate": "2026-06-18",
+        "exitDate": "2026-06-25"
+      },
+      {
+        "signalDate": "2026-06-25",
+        "code": "002384",
+        "name": "东山精密",
+        "prediction": 0.08973963584141098,
+        "grossReturnPct": -17.28358208955224,
+        "netReturnPct": -17.5315504011194,
+        "entryDate": "2026-06-26",
+        "exitDate": "2026-07-02"
+      },
+      {
+        "signalDate": "2026-06-25",
+        "code": "300408",
+        "name": "三环集团",
+        "prediction": 0.0795403291122735,
+        "grossReturnPct": -5.671185793393175,
+        "netReturnPct": -5.953965891731916,
+        "entryDate": "2026-06-26",
+        "exitDate": "2026-07-02"
+      },
+      {
+        "signalDate": "2026-06-25",
+        "code": "002938",
+        "name": "鹏鼎控股",
+        "prediction": 0.07212311407357894,
+        "grossReturnPct": -17.392857142857142,
+        "netReturnPct": -17.640497868303573,
+        "entryDate": "2026-06-26",
+        "exitDate": "2026-07-02"
+      },
+      {
+        "signalDate": "2026-06-25",
+        "code": "300604",
+        "name": "长川科技",
+        "prediction": 0.07128143773949132,
+        "grossReturnPct": -3.0685107751688534,
+        "netReturnPct": -3.3590932052106615,
+        "entryDate": "2026-06-26",
+        "exitDate": "2026-07-02"
+      },
+      {
+        "signalDate": "2026-07-02",
+        "code": "301308",
+        "name": "江波龙",
+        "prediction": 0.0820835699392669,
+        "grossReturnPct": 5.282602175750473,
+        "netReturnPct": 4.966984674915476,
+        "entryDate": "2026-07-03",
+        "exitDate": "2026-07-09"
+      },
+      {
+        "signalDate": "2026-07-02",
+        "code": "002384",
+        "name": "东山精密",
+        "prediction": 0.08122709917875423,
+        "grossReturnPct": 23.848341232227476,
+        "netReturnPct": 23.47706712677724,
+        "entryDate": "2026-07-03",
+        "exitDate": "2026-07-09"
+      },
+      {
+        "signalDate": "2026-07-02",
+        "code": "002938",
+        "name": "鹏鼎控股",
+        "prediction": 0.08072988285872237,
+        "grossReturnPct": 3.0912235192390725,
+        "netReturnPct": 2.782175360732797,
+        "entryDate": "2026-07-03",
+        "exitDate": "2026-07-09"
+      },
+      {
+        "signalDate": "2026-07-02",
+        "code": "300115",
+        "name": "长盈精密",
+        "prediction": 0.07973362136540404,
+        "grossReturnPct": -4.84625668449199,
+        "netReturnPct": -5.131509765625008,
+        "entryDate": "2026-07-03",
+        "exitDate": "2026-07-09"
+      },
+      {
+        "signalDate": "2026-07-09",
+        "code": "001376",
+        "name": "百通能源",
+        "prediction": 0.06791223673828548,
+        "grossReturnPct": -0.8154943934760461,
+        "netReturnPct": -1.1128309441896023,
+        "entryDate": "2026-07-10",
+        "exitDate": "2026-07-16"
+      },
+      {
+        "signalDate": "2026-07-09",
+        "code": "002371",
+        "name": "北方华创",
+        "prediction": 0.06637848018244596,
+        "grossReturnPct": -20.722875256638773,
+        "netReturnPct": -20.960533212158484,
+        "entryDate": "2026-07-10",
+        "exitDate": "2026-07-16"
+      },
+      {
+        "signalDate": "2026-07-09",
+        "code": "688012",
+        "name": "中微公司",
+        "prediction": 0.061777610924887254,
+        "grossReturnPct": -23.36139443160372,
+        "netReturnPct": -23.591142601359227,
+        "entryDate": "2026-07-10",
+        "exitDate": "2026-07-16"
+      },
+      {
+        "signalDate": "2026-07-09",
+        "code": "601869",
+        "name": "长飞光纤",
+        "prediction": 0.0565911350592592,
+        "grossReturnPct": -8.983757856809993,
+        "netReturnPct": -9.256607485209878,
+        "entryDate": "2026-07-10",
+        "exitDate": "2026-07-16"
+      },
+      {
+        "signalDate": "2026-07-16",
+        "code": "000568",
+        "name": "泸州老窖",
+        "prediction": 0.11623591383440146,
+        "grossReturnPct": 1.2164077097676307,
+        "netReturnPct": 0.9129798975301862,
+        "entryDate": "2026-07-17",
+        "exitDate": "2026-07-23"
+      },
+      {
+        "signalDate": "2026-07-16",
+        "code": "600522",
+        "name": "中天科技",
+        "prediction": 0.10375160817963415,
+        "grossReturnPct": -11.150013466199837,
+        "netReturnPct": -11.41636906645569,
+        "entryDate": "2026-07-17",
+        "exitDate": "2026-07-23"
+      },
+      {
+        "signalDate": "2026-07-16",
+        "code": "000858",
+        "name": "五粮液",
+        "prediction": 0.10374935000166442,
+        "grossReturnPct": 0.32171581769437907,
+        "netReturnPct": 0.020970123994645817,
+        "entryDate": "2026-07-17",
+        "exitDate": "2026-07-23"
+      },
+      {
+        "signalDate": "2026-07-16",
+        "code": "301308",
+        "name": "江波龙",
+        "prediction": 0.09585207829350524,
+        "grossReturnPct": -17.38767100271481,
+        "netReturnPct": -17.63532727523698,
+        "entryDate": "2026-07-17",
+        "exitDate": "2026-07-23"
+      },
+      {
+        "signalDate": "2026-07-23",
+        "code": "001376",
+        "name": "百通能源",
+        "prediction": 0.11932779829391411,
+        "grossReturnPct": 8.974358974358964,
+        "netReturnPct": 8.64767427884614,
+        "entryDate": "2026-07-24",
+        "exitDate": "2026-07-30"
+      },
+      {
+        "signalDate": "2026-07-23",
+        "code": "000723",
+        "name": "美锦能源",
+        "prediction": 0.08407869015569214,
+        "grossReturnPct": -1.377410468319551,
+        "netReturnPct": -1.6730624999999888,
+        "entryDate": "2026-07-24",
+        "exitDate": "2026-07-30"
+      },
+      {
+        "signalDate": "2026-07-23",
+        "code": "601869",
+        "name": "长飞光纤",
+        "prediction": 0.07697458303724435,
+        "grossReturnPct": -24.181404053446297,
+        "netReturnPct": -24.408693988107323,
+        "entryDate": "2026-07-24",
+        "exitDate": "2026-07-30"
+      },
+      {
+        "signalDate": "2026-07-23",
+        "code": "688001",
+        "name": "华兴源创",
+        "prediction": 0.076852507114563,
+        "grossReturnPct": -15.243594661713345,
+        "netReturnPct": -15.497678473091526,
+        "entryDate": "2026-07-24",
+        "exitDate": "2026-07-30"
+      },
+      {
+        "signalDate": "2026-07-30",
+        "code": "601869",
+        "name": "长飞光纤",
+        "prediction": 0.10043553639371923,
+        "grossReturnPct": 15.247933155881466,
+        "netReturnPct": 14.902441461267601,
+        "entryDate": "2026-07-31",
+        "exitDate": "2026-08-06"
+      },
+      {
+        "signalDate": "2026-07-30",
+        "code": "300502",
+        "name": "新易盛",
+        "prediction": 0.09948707789071679,
+        "grossReturnPct": 0.9234228846199954,
+        "netReturnPct": 0.6208733859536908,
+        "entryDate": "2026-07-31",
+        "exitDate": "2026-08-06"
+      },
+      {
+        "signalDate": "2026-07-30",
+        "code": "002384",
+        "name": "东山精密",
+        "prediction": 0.0985791932263806,
+        "grossReturnPct": 6.0338983050847395,
+        "netReturnPct": 5.716028559322028,
+        "entryDate": "2026-07-31",
+        "exitDate": "2026-08-06"
+      },
+      {
+        "signalDate": "2026-07-30",
+        "code": "300476",
+        "name": "胜宏科技",
+        "prediction": 0.0967040844912119,
+        "grossReturnPct": 23.494273301737767,
+        "netReturnPct": 23.12406062555541,
+        "entryDate": "2026-07-31",
+        "exitDate": "2026-08-06"
+      },
+      {
+        "signalDate": "2026-08-06",
+        "code": "301308",
+        "name": "江波龙",
+        "prediction": 0.08078626992526527,
+        "grossReturnPct": 9.120254703840459,
+        "netReturnPct": 8.793132640286094,
+        "entryDate": "2026-08-07",
+        "exitDate": "2026-08-13"
+      },
+      {
+        "signalDate": "2026-08-06",
+        "code": "300433",
+        "name": "蓝思科技",
+        "prediction": 0.07523134442951722,
+        "grossReturnPct": -1.28571428571429,
+        "netReturnPct": -1.5816412053571427,
+        "entryDate": "2026-08-07",
+        "exitDate": "2026-08-13"
+      },
+      {
+        "signalDate": "2026-08-06",
+        "code": "300164",
+        "name": "通源石油",
+        "prediction": 0.06238802109974621,
+        "grossReturnPct": -1.0919017288444133,
+        "netReturnPct": -1.3884096621929132,
+        "entryDate": "2026-08-07",
+        "exitDate": "2026-08-13"
+      },
+      {
+        "signalDate": "2026-08-06",
+        "code": "600522",
+        "name": "中天科技",
+        "prediction": 0.06105836931278428,
+        "grossReturnPct": 2.1739130434782483,
+        "netReturnPct": 1.8676148097825918,
+        "entryDate": "2026-08-07",
+        "exitDate": "2026-08-13"
+      },
+      {
+        "signalDate": "2026-08-13",
+        "code": "601869",
+        "name": "长飞光纤",
+        "prediction": 0.07904130756039086,
+        "grossReturnPct": 4.390522325806034,
+        "netReturnPct": 4.077579113096208,
+        "entryDate": "2026-08-14",
+        "exitDate": "2026-08-20"
+      },
+      {
+        "signalDate": "2026-08-13",
+        "code": "688001",
+        "name": "华兴源创",
+        "prediction": 0.07772788558104998,
+        "grossReturnPct": 7.24360651119742,
+        "netReturnPct": 6.922110287053074,
+        "entryDate": "2026-08-14",
+        "exitDate": "2026-08-20"
+      },
+      {
+        "signalDate": "2026-08-13",
+        "code": "300502",
+        "name": "新易盛",
+        "prediction": 0.0691844422304291,
+        "grossReturnPct": -4.934444674060301,
+        "netReturnPct": -5.219433384135841,
+        "entryDate": "2026-08-14",
+        "exitDate": "2026-08-20"
+      },
+      {
+        "signalDate": "2026-08-13",
+        "code": "002384",
+        "name": "东山精密",
+        "prediction": 0.06723927587483709,
+        "grossReturnPct": -2.7406022436528343,
+        "netReturnPct": -3.032167681989284,
+        "entryDate": "2026-08-14",
+        "exitDate": "2026-08-20"
+      },
+      {
+        "signalDate": "2026-08-20",
+        "code": "688017",
+        "name": "绿的谐波",
+        "prediction": 0.09042575705823447,
+        "grossReturnPct": -1.2211221122112148,
+        "netReturnPct": -1.5172426670791994,
+        "entryDate": "2026-08-21",
+        "exitDate": "2026-08-27"
+      },
+      {
+        "signalDate": "2026-08-20",
+        "code": "688256",
+        "name": "寒武纪",
+        "prediction": 0.0677190320400351,
+        "grossReturnPct": 4.802096041920834,
+        "netReturnPct": 4.48791900838017,
+        "entryDate": "2026-08-21",
+        "exitDate": "2026-08-27"
+      },
+      {
+        "signalDate": "2026-08-20",
+        "code": "688041",
+        "name": "海光信息",
+        "prediction": 0.04924768334299704,
+        "grossReturnPct": 0.39591836734693686,
+        "netReturnPct": 0.09495022831633726,
+        "entryDate": "2026-08-21",
+        "exitDate": "2026-08-27"
+      },
+      {
+        "signalDate": "2026-08-20",
+        "code": "300476",
+        "name": "胜宏科技",
+        "prediction": 0.040479142012956944,
+        "grossReturnPct": 4.796621648539912,
+        "netReturnPct": 4.482461026204154,
+        "entryDate": "2026-08-21",
+        "exitDate": "2026-08-27"
+      },
+      {
+        "signalDate": "2026-08-27",
+        "code": "600498",
+        "name": "烽火通信",
+        "prediction": 0.0863441114221241,
+        "grossReturnPct": -6.928351856230785,
+        "netReturnPct": -7.207363206431772,
+        "entryDate": "2026-08-28",
+        "exitDate": "2026-09-03"
+      },
+      {
+        "signalDate": "2026-08-27",
+        "code": "600522",
+        "name": "中天科技",
+        "prediction": 0.05934729761250402,
+        "grossReturnPct": -7.815126050420185,
+        "netReturnPct": -8.09147901785716,
+        "entryDate": "2026-08-28",
+        "exitDate": "2026-09-03"
+      },
+      {
+        "signalDate": "2026-08-27",
+        "code": "301308",
+        "name": "江波龙",
+        "prediction": 0.044653337580849294,
+        "grossReturnPct": -5.391285015562475,
+        "netReturnPct": -5.674904203951758,
+        "entryDate": "2026-08-28",
+        "exitDate": "2026-09-03"
+      },
+      {
+        "signalDate": "2026-08-27",
+        "code": "300115",
+        "name": "长盈精密",
+        "prediction": 0.04361963820623184,
+        "grossReturnPct": 2.4267782426778295,
+        "netReturnPct": 2.1197219665272105,
+        "entryDate": "2026-08-28",
+        "exitDate": "2026-09-03"
+      },
+      {
+        "signalDate": "2026-09-03",
+        "code": "000993",
+        "name": "闽东电力",
+        "prediction": 0.06594949030397908,
+        "grossReturnPct": 20.30505243088654,
+        "netReturnPct": 19.94440044089607,
+        "entryDate": "2026-09-04",
+        "exitDate": "2026-09-10"
+      },
+      {
+        "signalDate": "2026-09-03",
+        "code": "300476",
+        "name": "胜宏科技",
+        "prediction": 0.06429874575503393,
+        "grossReturnPct": 1.8333997608608987,
+        "netReturnPct": 1.5281223221403017,
+        "entryDate": "2026-09-04",
+        "exitDate": "2026-09-10"
+      },
+      {
+        "signalDate": "2026-09-03",
+        "code": "300502",
+        "name": "新易盛",
+        "prediction": 0.0468214353542308,
+        "grossReturnPct": 4.701235826219907,
+        "netReturnPct": 4.387361152694624,
+        "entryDate": "2026-09-04",
+        "exitDate": "2026-09-10"
+      },
+      {
+        "signalDate": "2026-09-03",
+        "code": "001376",
+        "name": "百通能源",
+        "prediction": 0.046007433294482716,
+        "grossReturnPct": 1.049868766404205,
+        "netReturnPct": 0.7469402066929254,
+        "entryDate": "2026-09-04",
+        "exitDate": "2026-09-10"
+      },
+      {
+        "signalDate": "2026-09-10",
+        "code": "300476",
+        "name": "胜宏科技",
+        "prediction": 0.07303849210534208,
+        "grossReturnPct": -1.7715494447382296,
+        "netReturnPct": -2.066019921668427,
+        "entryDate": "2026-09-11",
+        "exitDate": "2026-09-17"
+      },
+      {
+        "signalDate": "2026-09-10",
+        "code": "301308",
+        "name": "江波龙",
+        "prediction": 0.049929978118804424,
+        "grossReturnPct": -1.4533851144947652,
+        "netReturnPct": -1.7488093884312161,
+        "entryDate": "2026-09-11",
+        "exitDate": "2026-09-17"
+      },
+      {
+        "signalDate": "2026-09-10",
+        "code": "600498",
+        "name": "烽火通信",
+        "prediction": 0.04929665762318215,
+        "grossReturnPct": 10.483460559796454,
+        "netReturnPct": 10.152251860687045,
+        "entryDate": "2026-09-11",
+        "exitDate": "2026-09-17"
+      },
+      {
+        "signalDate": "2026-09-10",
+        "code": "688017",
+        "name": "绿的谐波",
+        "prediction": 0.048132378609620635,
+        "grossReturnPct": 3.7964285714285673,
+        "netReturnPct": 3.4852663404017825,
+        "entryDate": "2026-09-11",
+        "exitDate": "2026-09-17"
+      },
+      {
+        "signalDate": "2026-09-17",
+        "code": "300115",
+        "name": "长盈精密",
+        "prediction": 0.08027569128242851,
+        "grossReturnPct": -6.509584664536739,
+        "netReturnPct": -6.789851400259583,
+        "entryDate": "2026-09-18",
+        "exitDate": "2026-09-24"
+      },
+      {
+        "signalDate": "2026-09-17",
+        "code": "688041",
+        "name": "海光信息",
+        "prediction": 0.07285425107702896,
+        "grossReturnPct": 4.816581535733899,
+        "netReturnPct": 4.502361077398809,
+        "entryDate": "2026-09-18",
+        "exitDate": "2026-09-24"
+      },
+      {
+        "signalDate": "2026-09-17",
+        "code": "688008",
+        "name": "澜起科技",
+        "prediction": 0.044206530538894236,
+        "grossReturnPct": 7.273364369024371,
+        "netReturnPct": 6.9517789364018645,
+        "entryDate": "2026-09-18",
+        "exitDate": "2026-09-24"
+      },
+      {
+        "signalDate": "2026-09-17",
+        "code": "300502",
+        "name": "新易盛",
+        "prediction": 0.04306981984837422,
+        "grossReturnPct": -0.002298797728783608,
+        "netReturnPct": -0.30207315636421317,
+        "entryDate": "2026-09-18",
+        "exitDate": "2026-09-24"
+      },
+      {
+        "signalDate": "2026-09-24",
+        "code": "301308",
+        "name": "江波龙",
+        "prediction": 0.04936799059797927,
+        "grossReturnPct": -14.063033614675325,
+        "netReturnPct": -14.320656526717324,
+        "entryDate": "2026-09-28",
+        "exitDate": "2026-10-09"
+      },
+      {
+        "signalDate": "2026-09-24",
+        "code": "001376",
+        "name": "百通能源",
+        "prediction": 0.04709374798868705,
+        "grossReturnPct": -6.283941039565555,
+        "netReturnPct": -6.564884212567879,
+        "entryDate": "2026-09-28",
+        "exitDate": "2026-10-09"
+      },
+      {
+        "signalDate": "2026-09-24",
+        "code": "300164",
+        "name": "通源石油",
+        "prediction": 0.04383309383808743,
+        "grossReturnPct": 2.2727272727272707,
+        "netReturnPct": 1.9661328124999988,
+        "entryDate": "2026-09-28",
+        "exitDate": "2026-10-09"
+      },
+      {
+        "signalDate": "2026-09-24",
+        "code": "300433",
+        "name": "蓝思科技",
+        "prediction": 0.043048629457681,
+        "grossReturnPct": -14.367816091954033,
+        "netReturnPct": -14.624525323275872,
+        "entryDate": "2026-09-28",
+        "exitDate": "2026-10-09"
+      },
+      {
+        "signalDate": "2026-10-09",
+        "code": "002384",
+        "name": "东山精密",
+        "prediction": 0.08283175790115994,
+        "grossReturnPct": -15.306545153272577,
+        "netReturnPct": -15.56044025088028,
+        "entryDate": "2026-10-12",
+        "exitDate": "2026-10-16"
+      },
+      {
+        "signalDate": "2026-10-09",
+        "code": "300433",
+        "name": "蓝思科技",
+        "prediction": 0.06580180548852378,
+        "grossReturnPct": -10.239029611130935,
+        "netReturnPct": -10.508116170174809,
+        "entryDate": "2026-10-12",
+        "exitDate": "2026-10-16"
+      },
+      {
+        "signalDate": "2026-10-09",
+        "code": "688005",
+        "name": "容百科技",
+        "prediction": 0.06346951302676057,
+        "grossReturnPct": -12.603305785123975,
+        "netReturnPct": -12.8653046875,
+        "entryDate": "2026-10-12",
+        "exitDate": "2026-10-16"
+      },
+      {
+        "signalDate": "2026-10-09",
+        "code": "600498",
+        "name": "烽火通信",
+        "prediction": 0.060896750856514775,
+        "grossReturnPct": -12.029850746268655,
+        "netReturnPct": -12.293568759328355,
+        "entryDate": "2026-10-12",
+        "exitDate": "2026-10-16"
+      },
+      {
+        "signalDate": "2026-10-16",
+        "code": "300394",
+        "name": "天孚通信",
+        "prediction": 0.07375618550190864,
+        "grossReturnPct": -4.775227617602429,
+        "netReturnPct": -5.060693630560031,
+        "entryDate": "2026-10-19",
+        "exitDate": "2026-10-23"
+      },
+      {
+        "signalDate": "2026-10-16",
+        "code": "301308",
+        "name": "江波龙",
+        "prediction": 0.06382585383265427,
+        "grossReturnPct": 1.6131600338554097,
+        "netReturnPct": 1.3085428325414261,
+        "entryDate": "2026-10-19",
+        "exitDate": "2026-10-23"
+      },
+      {
+        "signalDate": "2026-10-16",
+        "code": "002384",
+        "name": "东山精密",
+        "prediction": 0.06180112826522372,
+        "grossReturnPct": -6.568507157464209,
+        "netReturnPct": -6.848597254601218,
+        "entryDate": "2026-10-19",
+        "exitDate": "2026-10-23"
+      },
+      {
+        "signalDate": "2026-10-16",
+        "code": "603019",
+        "name": "中科曙光",
+        "prediction": 0.05418430576064317,
+        "grossReturnPct": 10.983233873259458,
+        "netReturnPct": 10.650526947463778,
+        "entryDate": "2026-10-19",
+        "exitDate": "2026-10-23"
+      },
+      {
+        "signalDate": "2026-10-23",
+        "code": "000993",
+        "name": "闽东电力",
+        "prediction": 0.09859801953351702,
+        "grossReturnPct": -12.83676703645007,
+        "netReturnPct": -13.09806606576861,
+        "entryDate": "2026-10-26",
+        "exitDate": "2026-10-30"
+      },
+      {
+        "signalDate": "2026-10-23",
+        "code": "002475",
+        "name": "立讯精密",
+        "prediction": 0.08643510193012609,
+        "grossReturnPct": -8.259468170829976,
+        "netReturnPct": -8.534489083904106,
+        "entryDate": "2026-10-26",
+        "exitDate": "2026-10-30"
+      },
+      {
+        "signalDate": "2026-10-23",
+        "code": "002241",
+        "name": "歌尔股份",
+        "prediction": 0.07958904709818564,
+        "grossReturnPct": -3.7666433076383954,
+        "netReturnPct": -4.055132867247712,
+        "entryDate": "2026-10-26",
+        "exitDate": "2026-10-30"
+      },
+      {
+        "signalDate": "2026-10-23",
+        "code": "688981",
+        "name": "中芯国际",
+        "prediction": 0.07917452723562447,
+        "grossReturnPct": -6.147580723358859,
+        "netReturnPct": -6.4289326790216155,
+        "entryDate": "2026-10-26",
+        "exitDate": "2026-10-30"
+      },
+      {
+        "signalDate": "2026-10-30",
+        "code": "002938",
+        "name": "鹏鼎控股",
+        "prediction": 0.10516680471631168,
+        "grossReturnPct": -16.14873360876594,
+        "netReturnPct": -16.40010398329441,
+        "entryDate": "2026-11-02",
+        "exitDate": "2026-11-06"
+      },
+      {
+        "signalDate": "2026-10-30",
+        "code": "600522",
+        "name": "中天科技",
+        "prediction": 0.10381928973072721,
+        "grossReturnPct": -2.5263157894736876,
+        "netReturnPct": -2.818523618421054,
+        "entryDate": "2026-11-02",
+        "exitDate": "2026-11-06"
+      },
+      {
+        "signalDate": "2026-10-30",
+        "code": "688001",
+        "name": "华兴源创",
+        "prediction": 0.10050040418100512,
+        "grossReturnPct": -0.16330974414807686,
+        "netReturnPct": -0.4626014221556951,
+        "entryDate": "2026-11-02",
+        "exitDate": "2026-11-06"
+      },
+      {
+        "signalDate": "2026-10-30",
+        "code": "601869",
+        "name": "长飞光纤",
+        "prediction": 0.09191679155509362,
+        "grossReturnPct": -8.801526717557252,
+        "netReturnPct": -9.074922640744276,
+        "entryDate": "2026-11-02",
+        "exitDate": "2026-11-06"
+      }
+    ]
+  },
+  "topFeatureImportance": [
+    {
+      "feature": "ROC120",
+      "gain": 41.64065044000745
+    },
+    {
+      "feature": "STD60",
+      "gain": 27.40094558801502
+    },
+    {
+      "feature": "STD20",
+      "gain": 18.939214639365673
+    },
+    {
+      "feature": "AMOUNT20",
+      "gain": 17.34599007666111
+    },
+    {
+      "feature": "MAX20",
+      "gain": 16.13017552252859
+    },
+    {
+      "feature": "SUM20",
+      "gain": 15.79470150358975
+    },
+    {
+      "feature": "VMA10",
+      "gain": 15.289608607068658
+    },
+    {
+      "feature": "MAX60",
+      "gain": 14.994362944737077
+    },
+    {
+      "feature": "MIN60",
+      "gain": 14.692600151523948
+    },
+    {
+      "feature": "STD10",
+      "gain": 14.293246598914266
+    },
+    {
+      "feature": "ROC2",
+      "gain": 13.9549023155123
+    },
+    {
+      "feature": "VMA5",
+      "gain": 13.866187326610088
+    },
+    {
+      "feature": "VMA20",
+      "gain": 13.30492470599711
+    },
+    {
+      "feature": "STD5",
+      "gain": 12.672713056206703
+    },
+    {
+      "feature": "ROC40",
+      "gain": 12.443857809528708
+    },
+    {
+      "feature": "MA120",
+      "gain": 12.380356254056096
+    },
+    {
+      "feature": "MIN5",
+      "gain": 11.90789469331503
+    },
+    {
+      "feature": "ROC5",
+      "gain": 11.73596540093422
+    },
+    {
+      "feature": "ROC60",
+      "gain": 11.253194220364094
+    },
+    {
+      "feature": "ATR14",
+      "gain": 10.627502627670765
+    },
+    {
+      "feature": "MA10",
+      "gain": 10.518953185528517
+    },
+    {
+      "feature": "MA5",
+      "gain": 10.337431406602263
+    },
+    {
+      "feature": "K_UPPER",
+      "gain": 10.066951844841242
+    },
+    {
+      "feature": "RANGE60_POS",
+      "gain": 8.926801504567266
+    },
+    {
+      "feature": "AMOUNT10",
+      "gain": 8.509964706376195
+    }
+  ],
+  "dataLimitations": [
+    "Current surviving-stock universe only; historical delisted/ST constituents are not reconstructed.",
+    "No complete point-in-time universe, historical ST flags, suspensions, limit-up/down fill simulation or market-impact model.",
+    "Feature set is an Alpha158-inspired subset, not a full official Alpha158 implementation.",
+    "No final promotion decision is permitted from this single model run; require repeated walk-forward folds, cost stress and regime tests."
+  ],
+  "status": "RESEARCH_ONLY_NOT_PROMOTED"
+}
