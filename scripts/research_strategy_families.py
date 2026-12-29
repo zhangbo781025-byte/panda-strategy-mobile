@@ -156,14 +156,21 @@ def validate_index_series(bars):
 
 def benchmark_summary(bars, folds):
     by_date = {x["date"]: x for x in bars}
-    returns = []
+    returns, coverage = [], []
     for fold in folds:
-        first, last = by_date[fold[0]], by_date[fold[-1]]
-        returns.append((float(last["close"]) / float(first["open"]) - 1) * 100 if float(first["open"]) else 0.0)
-    compounded = (math.prod(1 + x / 100 for x in returns) - 1) * 100 if returns else None
-    annualized = ((1 + compounded / 100) ** (252 / (WINDOW_DAYS * len(returns))) - 1) * 100 if returns and compounded is not None and compounded > -100 else None
+        available = [by_date[d] for d in fold if d in by_date]
+        coverage.append(len(available)/len(fold)*100 if fold else 0.0)
+        if not available or float(available[0]["open"]) <= 0:
+            returns.append(None)
+            continue
+        first, last = available[0], available[-1]
+        returns.append((float(last["close"]) / float(first["open"]) - 1) * 100)
+    valid = [x for x in returns if x is not None]
+    compounded = (math.prod(1 + x / 100 for x in valid) - 1) * 100 if valid else None
+    annualized = ((1 + compounded / 100) ** (252 / (WINDOW_DAYS * len(valid))) - 1) * 100 if valid and compounded is not None and compounded > -100 else None
     return {
-        "foldReturnsPct": returns, "meanReturnPct": avg(returns),
+        "foldReturnsPct": returns, "foldCoveragePct": coverage,
+        "coveragePct": avg(coverage), "meanReturnPct": avg(valid),
         "compoundedReturnPct": compounded, "annualizedReturnPct": annualized
     }
 
@@ -667,8 +674,9 @@ def benchmark_continuous(bars, dates):
     by_date = {x["date"]: x for x in bars}
     selected = [by_date[d] for d in dates if d in by_date]
     selected.sort(key=lambda x:x["date"])
-    if len(selected) != len(dates) or not selected or float(selected[0]["open"]) <= 0:
-        return {"returnPct": None, "annualizedReturnPct": None, "maxDrawdownPct": None, "tradingDays": len(selected), "dataQualityPass": False}
+    coverage = len(selected)/len(dates)*100 if dates else 0.0
+    if coverage < 95 or not selected or float(selected[0]["open"]) <= 0:
+        return {"returnPct": None, "annualizedReturnPct": None, "maxDrawdownPct": None, "tradingDays": len(selected), "coveragePct":coverage, "dataQualityPass": False}
     base = float(selected[0]["open"])
     curve = [1.0] + [float(x["close"])/base for x in selected]
     peak, max_dd = 1.0, 0.0
@@ -689,9 +697,9 @@ def benchmark_continuous(bars, dates):
             boundary_gaps.append({"date":selected[i]["date"],"overnightGapPct":gap})
     ret = (curve[-1]-1)*100
     sd = statistics.pstdev(daily) if len(daily)>1 else 0.0
-    quality = bool(max_close_jump <= 12 and max_gap <= 10)
+    quality = bool(coverage >= 99 and max_close_jump <= 12 and max_gap <= 10)
     return {
-        "tradingDays": len(dates), "firstDate":selected[0]["date"], "lastDate":selected[-1]["date"],
+        "tradingDays": len(selected), "coveragePct":coverage, "firstDate":selected[0]["date"], "lastDate":selected[-1]["date"],
         "firstOpen":float(selected[0]["open"]), "lastClose":float(selected[-1]["close"]),
         "returnPct": ret, "closeToCloseReturnPct":(float(selected[-1]["close"])/float(selected[0]["close"])-1)*100 if float(selected[0]["close"]) else None,
         "annualizedReturnPct": ((1+ret/100)**(252/len(dates))-1)*100 if ret>-100 else None,
@@ -846,7 +854,7 @@ def main():
     broad_code, broad_market, broad_source = fetch_broad_market_index()
     print("Fetched broad market index", broad_code, "source", broad_source, "bars", len(broad_market), flush=True)
     report = {
-        "version": "2026.12.29.family-research.11",
+        "version": "2026.12.29.family-research.12",
         "generatedAt": dt.datetime.now(dt.timezone.utc).isoformat(),
         "dataAsOf": stock.get("asOf"),
         "broadMarketIndex": broad_code,
