@@ -34,7 +34,7 @@
         "当前股票池存在幸存者偏差",
         "需确认历史复权、停牌及点时股票池"
       ],
-      "status": "优先接入；待本地数据适配与实测",
+      "status": "已接入LightGBM/XGBoost/CatBoost同口径比较；三者最终留出均失败，未晋级。完整官方Qlib/DoubleEnsemble尚未复现。",
       "sources": [
         "https://github.com/microsoft/qlib",
         "https://github.com/microsoft/qlib/tree/main/examples/benchmarks"
@@ -62,7 +62,7 @@
         "社区策略排行榜不是可靠样本外保证",
         "美股市场规则需重写为A股T+1、涨跌停和费用"
       ],
-      "status": "策略级移植；不直接接入美股回测收益",
+      "status": "已整理官方策略库候选；残差动量/反转/突破等本地方法部分已有测试，QuantConnect原版逐项移植待做。",
       "sources": [
         "https://www.quantconnect.com/docs/v2/writing-algorithms/strategy-library",
         "https://www.quantconnect.com/docs/v2/cloud-platform/community/strategies",
@@ -90,7 +90,7 @@
         "不把平台内部Alpha库当作公开可下载资源",
         "公式在A股需处理停牌、涨跌停、复权与交易成本"
       ],
-      "status": "公开公式清单化后逐项实现；未实测前不晋级",
+      "status": "已实现公开101公式中7个OHLCV因子并完成多折/成本压力测试；Alpha101#101进入前向纸面跟踪，未晋级。",
       "sources": [
         "https://www.worldquant.com/brain/",
         "https://arxiv.org/abs/1601.00991"
@@ -117,7 +117,7 @@
         "RQAlpha是框架，不是自动有效策略",
         "RQData部分数据服务可能付费或有许可限制"
       ],
-      "status": "方法/策略移植；数据服务许可另行核实",
+      "status": "已登记A股框架与因子研究入口；具体公开策略待移植验证。",
       "sources": [
         "https://github.com/ricequant/rqalpha",
         "https://www.ricequant.com/doc/quant/factor-system"
@@ -144,7 +144,7 @@
         "不假设可以批量抓取私有策略代码",
         "平台回测结果需按熊猫统一数据重跑"
       ],
-      "status": "公开可复现策略待系统采集",
+      "status": "已登记；公开可复现策略样本仍待采集，未声称已接入。",
       "sources": [
         "https://www.joinquant.com/"
       ]
@@ -257,7 +257,7 @@
         "前复权OHLCV",
         "可靠历史股票池"
       ],
-      "status": "待接入",
+      "status": "Alpha158风格量价子集+LightGBM/XGBoost/CatBoost已测；最终留出均失败",
       "priority": 1
     },
     {
@@ -270,7 +270,7 @@
         "Alpha158或Alpha360特征",
         "足够长的无泄漏面板数据"
       ],
-      "status": "待接入",
+      "status": "未完整复现官方DoubleEnsemble；列为下一批",
       "priority": 2
     },
     {
@@ -282,7 +282,7 @@
       "requiredData": [
         "OHLCV"
       ],
-      "status": "待整理公式并逐项实测",
+      "status": "已实现Alpha2/3/6/9/10/12/101；需扩展更多公式及点时数据",
       "priority": 3
     },
     {
@@ -294,7 +294,7 @@
       "requiredData": [
         "OHLCV"
       ],
-      "status": "策略家族已部分覆盖；需按官方实现逐项核对",
+      "status": "已登记官方策略定义；A股日线适配回测待执行",
       "priority": 4
     },
     {
@@ -363,77 +363,59 @@
   },
   "lastResearchUpdate": {
     "date": "2026-12-29",
-    "qlibInspiredLightGBM": {
-      "runId": 52501370542,
-      "status": "completed_success",
-      "validation": {
-        "returnPct": 96.09,
-        "maxDrawdownPct": -9.58,
-        "sharpe": 3.7,
-        "rankIC": 0.0605,
-        "trades": 100
-      },
-      "finalHoldout": {
-        "returnPct": -39.45,
-        "maxDrawdownPct": -50.07,
-        "sharpe": -1.05,
-        "rankIC": -0.0616,
-        "trades": 108
-      },
-      "decision": "淘汰；RESEARCH_ONLY_NOT_PROMOTED",
-      "reason": "验证期与最终留出期显著反转，明显缺乏跨阶段稳健性"
-    },
-    "externalStrategyFamilies": {
-      "added": [
-        "qc_momentum_12m_skip21",
-        "qc_short_term_reversal_21d",
-        "qc_low_vol_252d",
-        "qc_momentum_volume"
+    "qlibStyleModelComparison": {
+      "dataAsOf": "2026-12-28",
+      "universe": 91,
+      "results": [
+        {
+          "model": "LightGBM",
+          "validationReturnPct": 96.09,
+          "holdoutReturnPct": -39.45,
+          "holdoutMaxDrawdownPct": -50.07,
+          "holdoutSharpe": -1.05
+        },
+        {
+          "model": "XGBoost",
+          "validationReturnPct": 49.66,
+          "holdoutReturnPct": -43.05,
+          "holdoutMaxDrawdownPct": -56.33,
+          "holdoutSharpe": -1.04
+        },
+        {
+          "model": "CatBoost",
+          "validationReturnPct": 71.77,
+          "holdoutReturnPct": -51.37,
+          "holdoutMaxDrawdownPct": -59.93,
+          "holdoutSharpe": -1.49
+        }
       ],
-      "note": "已新增4类QuantConnect公开策略A股适配，首次运行曾因vol252表达式语法错误失败，现已修正并重新运行；等待完整多折回测报告。"
+      "decision": "三种模型全部淘汰；验证期与最终留出期显著反转。"
     },
     "worldquantAlpha101": {
-      "version": "worldquant-alpha101-subset-1.1",
-      "runId": 52502173734,
-      "status": "completed_success",
-      "formulas": [
-        "alpha002",
-        "alpha003",
-        "alpha006",
-        "alpha009",
-        "alpha010",
-        "alpha012",
-        "alpha101"
+      "formulasImplemented": [
+        "Alpha2",
+        "Alpha3",
+        "Alpha6",
+        "Alpha9",
+        "Alpha10",
+        "Alpha12",
+        "Alpha101"
       ],
-      "defaultTop4Hold5": {
+      "alpha101Top4FiveSessionBaseCost": {
         "validationReturnPct": 68.64,
         "holdoutReturnPct": 34.17,
         "holdoutMaxDrawdownPct": -15.69,
-        "holdoutSharpe": 1.607,
-        "holdoutTrades": 108,
-        "holdoutPass": false
+        "holdoutSharpe": 1.61
       },
-      "robustnessBestObserved": {
-        "topK": 6,
-        "holdSessions": 5,
-        "costMultiplier": 1,
-        "holdoutReturnPct": 34.87,
-        "holdoutMaxDrawdownPct": -14.87,
-        "holdoutSharpe": 1.741,
-        "holdoutTrades": 162
+      "walkForwardTop4FiveSessionDoubleCost": {
+        "positiveFolds": 3,
+        "totalFolds": 5,
+        "medianFoldReturnPct": 8.04,
+        "worstFoldReturnPct": -8.12,
+        "maxFoldDrawdownPct": -24.81
       },
-      "doubleCostAtTop6Hold5": {
-        "holdoutReturnPct": 24.35,
-        "holdoutMaxDrawdownPct": -16.9,
-        "holdoutSharpe": 1.315,
-        "holdoutTrades": 162
-      },
-      "reverseSignalControl": {
-        "holdoutReturnPct": -41.36,
-        "holdoutSharpe": -2.772
-      },
-      "decision": "promising_candidate_not_promoted",
-      "caveat": "Top6 was identified by inspecting the same final holdout grid, so its apparent threshold pass is not independent confirmation. Treat this holdout as consumed; next test must use nested walk-forward or a future untouched paper-trading period."
-    }
+      "decision": "研究候选但不晋级；高回撤且双倍成本下仅3/5折正收益。已建立前向纸面记录。"
+    },
+    "next": "移植QuantConnect官方Residual Momentum、Short-Term Reversal、Sector Momentum、Asset-Class Momentum、Dynamic Breakout；继续补全WorldQuant可复现公式。"
   }
 }
