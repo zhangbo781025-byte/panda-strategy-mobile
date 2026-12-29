@@ -1,0 +1,159 @@
+#!/usr/bin/env python3
+"""Walk-forward validation for the dual-confirmed MA10 trigger.
+
+MA10 is the only entry/exit trigger. RSI bands are entry filters only.
+Signals are confirmed on completed daily bars and filled at the next stock
+session open. No same-close fills or future data are used.
+"""
+import datetime as dt, json, math, statistics
+from pathlib import Path
+import research_indicator_regimes as ind
+import research_strategy_families as engine
+
+ROOT=Path(__file__).resolve().parents[1]
+OUT=ROOT/"ma10-walkforward-research.json"
+BUY_FEE,SELL_FEE,SLIP=0.00125,0.00175,0.001
+SLOTS=4
+FILTERS={
+ "MA10基准": lambda r: True,
+ "RSI45-70": lambda r: r is not None and 45<=r<=70,
+ "RSI50-70": lambda r: r is not None and 50<=r<=70,
+ "RSI45-65": lambda r: r is not None and 45<=r<=65,
+ "RSI50-65": lambda r: r is not None and 50<=r<=65,
+ "RSI40-70": lambda r: r is not None and 40<=r<=70,
+ "RSI>=50": lambda r: r is not None and r>=50,
+ "RSI>=55": lambda r: r is not None and r>=55,
+ "RSI35-70": lambda r: r is not None and 35<=r<=70,
+}
+def stats(eq,trades,dates,regimes):
+ if not eq:return {"trades":0}
+ rets=[];p=1.
+ for x in eq: rets.append(x/p-1 if p else 0);p=x
+ n=len(rets); years=max(n/252,1/252)
+ cagr=((eq[-1]**(1/years))-1)*100 if eq[-1]>0 else -100
+ peak=1.;dd=0.
+ for x in eq: peak=max(peak,x);dd=min(dd,x/peak-1)
+ vol=statistics.pstdev(rets)*math.sqrt(252) if n>1 else 0
+ sh=statistics.mean(rets)*252/vol if vol else None
+ wins=[x["returnPct"] for x in trades if x["returnPct"]>0]
+ losses=[x["returnPct"] for x in trades if x["returnPct"]<0]
+ byreg={}
+ for rg in ("bull","bear","sideways","unknown"):
+  rr=[rets[i] for i,d in enumerate(dates) if i<len(rets) and regimes.get(d)==rg]
+  byreg[rg]=round((math.prod(1+x for x in rr)-1)*100,2) if rr else None
+ yearly={}
+ for y in sorted({d[:4] for d in dates}):
+  rr=[rets[i] for i,d in enumerate(dates) if i<len(rets) and d.startswith(y)]
+  yearly[y]=round((math.prod(1+x for x in rr)-1)*100,2) if rr else None
+ return {"totalReturnPct":round((eq[-1]-1)*100,2),"annualizedReturnPct":round(cagr,2),
+  "maxDrawdownPct":round(dd*100,2),"sharpe":round(sh,3) if sh is not None else None,
+  "trades":len(trades),"winRatePct":round(len(wins)/len(trades)*100,2) if trades else 0,
+  "profitFactor":round(sum(wins)/abs(sum(losses)),3) if losses and wins else None,
+  "marketRegimeReturnsPct":byreg,"calendarYearReturnsPct":yearly}
+def main():
+ raw=json.loads((ROOT/"stock-pool-data.json").read_text(encoding="utf-8"))
+ items,audit=engine.prepare_stock_research_universe(raw)
+ if not audit.get("passed") or len(items)<50: raise RuntimeError("Universe gate failed: "+json.dumps(audit))
+ broad_code,broad,source=engine.fetch_broad_market_index([x.get("date") for x in raw.get("marketVane",[])])
+ regimes=ind.market_regimes(broad)
+ bycode={};all_dates=set();buy_events={};sell_events={}
+ for item in items:
+  bars=sorted(item.get("history") or [],key=lambda x:engine.normalize_market_date(x.get("date")))
+  feat,_,_=ind.build_features(bars)
+  closes=[float(b["close"]) for b in bars]
+  mas=[sum(closes[i-9:i+1])/10 if i>=9 else None for i in range(len(bars))]
+  rows=[]
+  for i,f in enumerate(feat):
+   d=f["date"];all_dates.add(d)
+   rows.append({"date":d,"bar":bars[i],"close":closes[i],"ma10":mas[i],"rsi":f["rsi14"]})
+  code=str(item["code"]);bycode[code]={x["date"]:x for x in rows}
+  for i in range(2,len(rows)-1):
+   a,b,c,nxt=rows[i-2],rows[i-1],rows[i],rows[i+1]
+   if None in (a["ma10"],b["ma10"],c["ma10"]):continue
+   if a["close"]<=a["ma10"] and b["close"]>b["ma10"] and c["close"]>c["ma10"]:
+    buy_events.setdefault(nxt["date"],[]).append({"code":code,"row":nxt,"rsi":c["rsi"],
+      "strength":c["close"]/c["ma10"]-1 if c["ma10"] else 0,"signalDate":c["date"]})
+   if b["close"]<b["ma10"] and c["close"]<c["ma10"]:
+    sell_events.setdefault(nxt["date"],[]).append(code)
+ dates=sorted(d for d in all_dates if d in regimes)
+ if len(dates)<500:raise RuntimeError("Insufficient aligned sessions: "+str(len(dates)))
+ # Chronological, non-overlapping periods. All indicator history before a
+ # period remains available for warm-up, but portfolios start flat at boundary.
+ n=len(dates);cuts=[int(n*.60),int(n*.80)]
+ periods={"train":dates[:cuts[0]],"validation":dates[cuts[0]:cuts[1]],"test":dates[cuts[1]:]}
+ def run(name,period,cost_mult=1):
+  ds=period;allowed=set(ds);cash=1.;positions={};eq=[];trades=[]
+  fee_b=BUY_FEE*cost_mult;fee_s=SELL_FEE*cost_mult;sl=SLIP*cost_mult
+  for day in ds:
+   # Exit first; only the confirmed MA10 breakdown can close positions.
+   for code in sell_events.get(day,[]):
+    if code not in positions:continue
+    row=bycode[code].get(day)
+    if not row:continue
+    op=float(row["bar"].get("open") or row["close"])
+    prev=positions[code]
+    if prev.get("prev_close") and op<=prev["prev_close"]*.905 and row["close"]<=prev["prev_close"]*.905:
+     continue
+    proceeds=prev["shares"]*op*(1-sl)*(1-fee_s);cash+=proceeds
+    trades.append({"code":code,"entryDate":prev["entryDate"],"exitDate":day,
+      "returnPct":(proceeds/prev["capital"]-1)*100})
+    del positions[code]
+   candidates=[x for x in buy_events.get(day,[]) if x["code"] not in positions and FILTERS[name](x["rsi"])]
+   candidates.sort(key=lambda x:(-x["strength"],x["code"]))
+   for ev in candidates:
+    if len(positions)>=SLOTS or cash<=1e-9:break
+    code=ev["code"];row=ev["row"];op=float(row["bar"].get("open") or row["close"])
+    prevrow=bycode[code].get(ev["signalDate"])
+    prevclose=float(prevrow["close"]) if prevrow else 0
+    if prevclose and op>=prevclose*1.095:continue
+    capital=min(cash,1/SLOTS)
+    fill=op*(1+sl);shares=capital*(1-fee_b)/fill
+    cash-=capital
+    positions[code]={"shares":shares,"capital":capital,"entryDate":day,"prev_close":row["close"]}
+   nav=cash
+   for code,p in positions.items():
+    row=bycode[code].get(day)
+    if row:
+     p["prev_close"]=row["close"]
+     nav+=p["shares"]*row["close"]*(1-sl)*(1-fee_s)
+    else:nav+=p["capital"]
+   eq.append(nav)
+  if ds:
+   last=ds[-1]
+   for code,p in positions.items():
+    row=bycode[code].get(last);px=row["close"] if row else 0
+    proceeds=p["shares"]*px*(1-sl)*(1-fee_s)
+    trades.append({"code":code,"entryDate":p["entryDate"],"exitDate":last,
+      "returnPct":(proceeds/p["capital"]-1)*100,"reason":"period_end_mark"})
+  return stats(eq,trades,ds,regimes)
+ results={}
+ for name in FILTERS:
+  results[name]={}
+  for period,ds in periods.items():
+   results[name][period]=run(name,ds,1)
+   results[name][period+"_cost2x"]=run(name,ds,2)
+ ranked=sorted([{"filter":k,**v["train"]} for k,v in results.items()],
+   key=lambda x:(x.get("sharpe") if x.get("sharpe") is not None else -999),reverse=True)
+ report={"version":"ma10-walkforward-research.1","generatedAt":dt.datetime.now(dt.timezone.utc).isoformat(),
+  "dataAsOf":raw.get("asOf"),"universe":{"stocks":len(bycode),"rawItems":len(raw.get("items") or []),
+  "eligibleAudit":audit,"sessions":n,"periods":{k:{"start":v[0],"end":v[-1],"sessions":len(v)} for k,v in periods.items()}},
+  "marketIndex":{"code":broad_code,"source":source},
+  "method":{"trigger":"Two consecutive closes above MA10 after prior close at/below MA10 for entry; two consecutive closes below MA10 for exit. Indicators never trigger either side.",
+  "execution":"Signal confirmed at close; next stock-session open execution. No same-close fill.",
+  "selection":"At most four concurrent names; candidates sorted by close/MA10 breakout strength then code. Idle cash retained.",
+  "costs":"1x: buy fee 0.125%, sell fee 0.175%, slippage 0.1% each side. 2x doubles all three.",
+  "split":"Chronological 60% train / 20% validation / 20% test. Each period starts flat; prior bars are retained only for indicator warm-up.",
+  "regime":"Broad-market index close/MA20/MA60 and MA20 slope, point-in-time."},
+  "filters":list(FILTERS.keys()),"results":results,"trainRankingBySharpe":ranked,
+  "limitations":["Current surviving-stock universe only; historical delisted/ST constituents are not reconstructed.",
+  "Historical daily data does not validate same-day pre-close execution; next session open is used.",
+  "Limit-up/down block is approximate; exact historical ST limits, suspensions, corporate actions and queue fills need further audit.",
+  "Periods are non-overlapping, but current-stock survivorship bias remains.",
+  "This is research-only; parameters must not be promoted without consistent validation and test results."],
+  "status":"RESEARCH_ONLY"}
+ OUT.write_text(json.dumps(report,ensure_ascii=False,indent=2),encoding="utf-8")
+ print(json.dumps({"dataAsOf":report["dataAsOf"],"stocks":len(bycode),"sessions":n,
+  "periods":report["universe"]["periods"],"trainRanking":ranked[:5],
+  "validation":{k:results[k]["validation"] for k in FILTERS},
+  "test":{k:results[k]["test"] for k in FILTERS}},ensure_ascii=False),flush=True)
+if __name__=="__main__":main()
