@@ -10,6 +10,8 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 from lightgbm import LGBMRegressor
+from xgboost import XGBRegressor
+from catboost import CatBoostRegressor
 
 ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / "stock-pool-data.json"
@@ -180,26 +182,48 @@ def main():
     holdout = holdout.replace([np.inf, -np.inf], np.nan).dropna(subset=feature_cols + ["target"])
     if len(train) < 5000 or len(valid) < 500 or len(holdout) < 500:
         raise SystemExit(f"insufficient split rows train={len(train)} valid={len(valid)} holdout={len(holdout)}")
-    model = LGBMRegressor(
-        objective="regression", n_estimators=350, learning_rate=0.025,
-        num_leaves=15, max_depth=5, min_child_samples=100,
-        subsample=0.8, colsample_bytree=0.8, reg_lambda=8.0,
-        random_state=42, n_jobs=2, verbosity=-1
-    )
-    model.fit(train[feature_cols], train.target)
-    valid_result = evaluate_period(valid, model, feature_cols, valid.date.min(), valid.date.max(), "validation")
-    holdout_result = evaluate_period(holdout, model, feature_cols, holdout.date.min(), holdout.date.max(), "final_holdout")
-    importance = sorted(
-        [{"feature": name, "gain": float(value)} for name, value in zip(feature_cols, model.booster_.feature_importance(importance_type="gain"))],
-        key=lambda x: x["gain"], reverse=True
-    )
+    model_specs = {
+        "Qlib-style LightGBM": LGBMRegressor(
+            objective="regression", n_estimators=350, learning_rate=0.025,
+            num_leaves=15, max_depth=5, min_child_samples=100,
+            subsample=0.8, colsample_bytree=0.8, reg_lambda=8.0,
+            random_state=42, n_jobs=2, verbosity=-1
+        ),
+        "Qlib model-zoo XGBoost": XGBRegressor(
+            objective="reg:squarederror", n_estimators=350, learning_rate=0.025,
+            max_depth=4, min_child_weight=80, subsample=0.8,
+            colsample_bytree=0.8, reg_lambda=8.0, random_state=42,
+            n_jobs=2, tree_method="hist", verbosity=0
+        ),
+        "Qlib model-zoo CatBoost": CatBoostRegressor(
+            loss_function="RMSE", iterations=350, learning_rate=0.025,
+            depth=5, l2_leaf_reg=8.0, random_seed=42,
+            thread_count=2, verbose=False, allow_writing_files=False
+        )
+    }
+    model_results = []
+    importance = []
+    for model_name, model in model_specs.items():
+        model.fit(train[feature_cols], train.target)
+        valid_result = evaluate_period(valid, model, feature_cols, valid.date.min(), valid.date.max(), "validation")
+        holdout_result = evaluate_period(holdout, model, feature_cols, holdout.date.min(), holdout.date.max(), "final_holdout")
+        item = {"model": model_name, "validation": valid_result, "finalHoldout": holdout_result,
+                "status": "RESEARCH_ONLY_NOT_PROMOTED"}
+        model_results.append(item)
+        if model_name == "Qlib-style LightGBM":
+            gains = model.booster_.feature_importance(importance_type="gain")
+            importance = sorted(
+                [{"feature": name, "gain": float(value)} for name, value in zip(feature_cols, gains)],
+                key=lambda x: x["gain"], reverse=True
+            )
     result = {
-        "version": "external-model-1.0.0",
+        "version": "external-model-1.1.0",
         "generatedAt": pd.Timestamp.utcnow().isoformat(),
         "dataAsOf": data.get("asOf"),
         "dataVersion": data.get("version"),
-        "sourceTool": "Microsoft Qlib research workflow (method inspiration) + LightGBM estimator",
-        "model": "Qlib-inspired Alpha158-style OHLCV feature subset + LightGBM cross-sectional 5-session return ranker",
+        "sourceTool": "Qlib model-zoo methodology; local LightGBM, XGBoost and CatBoost estimators",
+        "models": ["Qlib-style LightGBM", "Qlib model-zoo XGBoost", "Qlib model-zoo CatBoost"],
+        "model": "Alpha158-inspired OHLCV feature subset; same chronological split and portfolio simulator for all three models",
         "importantQualification": "This is not the official Qlib Alpha158 feature implementation or official Qlib benchmark. It is a reproducible local adapter using the available daily OHLCV panel.",
         "universeCount": int(panel.code.nunique()),
         "calendarDays": n,
@@ -210,8 +234,7 @@ def main():
                       "exit": "5th session close", "topK": TOP_K,
                       "buyCost": BUY_COST, "sellCost": SELL_COST,
                       "position": "equal weight; non-overlapping 5-session cohorts"},
-        "validation": valid_result,
-        "finalHoldout": holdout_result,
+        "modelComparisons": model_results,
         "topFeatureImportance": importance[:25],
         "dataLimitations": [
             "Current surviving-stock universe only; historical delisted/ST constituents are not reconstructed.",
@@ -222,7 +245,7 @@ def main():
         "status": "RESEARCH_ONLY_NOT_PROMOTED"
     }
     OUT.write_text(json.dumps(result, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-    print(json.dumps({k: result[k] for k in ("version","dataAsOf","universeCount","split","validation","finalHoldout","status")}, ensure_ascii=False, indent=2))
+    print(json.dumps({k: result[k] for k in ("version","dataAsOf","universeCount","split","modelComparisons","status")}, ensure_ascii=False, indent=2))
 
 
 if __name__ == "__main__":
