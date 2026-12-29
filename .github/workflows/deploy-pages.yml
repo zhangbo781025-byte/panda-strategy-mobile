@@ -34,7 +34,7 @@ jobs:
           from pathlib import Path
           html = Path("index.html").read_text(encoding="utf-8")
           scripts = re.findall(r"<script[^>]*>(.*?)</script>", html, flags=re.S)
-          Path("/tmp/panda-dashboard.js").write_text("\\n".join(scripts), encoding="utf-8")
+          Path("/tmp/panda-dashboard.js").write_text("\n".join(scripts), encoding="utf-8")
           print("Inline script blocks:", len(scripts))
           PY
           node --check /tmp/panda-dashboard.js
