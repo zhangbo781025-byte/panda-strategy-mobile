@@ -416,6 +416,52 @@
       },
       "decision": "研究候选但不晋级；高回撤且双倍成本下仅3/5折正收益。已建立前向纸面记录。"
     },
-    "next": "移植QuantConnect官方Residual Momentum、Short-Term Reversal、Sector Momentum、Asset-Class Momentum、Dynamic Breakout；继续补全WorldQuant可复现公式。"
-  }
+    "next": "移植QuantConnect官方Residual Momentum、Short-Term Reversal、Sector Momentum、Asset-Class Momentum、Dynamic Breakout；继续补全WorldQuant可复现公式。",
+    "alpha101RegimeFilter": {
+      "date": "2026-12-29",
+      "report": "alpha101-regime-filter-research.json",
+      "result": "原始Alpha101#101五日Top4在双倍成本最终留出收益+23.71%、最大回撤-18.43%、Sharpe 1.21；个股MA10、588110 MA20及两者组合过滤均未改善最终留出结果，均未晋级。"
+    }
+  },
+  "dataSources": [
+    {
+      "id": "a-stock-quark",
+      "name": "a-stock-quark A股全市场历史数据集",
+      "type": "全市场行情与点时参考数据",
+      "priority": 1,
+      "coverage": "2011-01-04至2026-12-29；沪深北全市场含退市；日线14,438,909行、约254.6MB；全量归档约42.1GB",
+      "strengths": [
+        "历史退市股票保留",
+        "证券上市/退市主表、ST历史、停牌、每日涨跌停价",
+        "原始日线+复权因子",
+        "交易日历、行业分类、每日市值与公告日对齐财务数据",
+        "逐文件SHA256清单"
+      ],
+      "sources": [
+        "https://github.com/insogao/a-stock-quark",
+        "https://insogao.github.io/a-stock-quark/datasets/stock-1d.html",
+        "https://insogao.github.io/a-stock-quark/quality.html"
+      ],
+      "status": "已完成来源与字段审查，尚未下载并导入熊猫回测。公开数据通过夸克分享提供；下载自动化和数据许可边界需进一步核实。发布者报告抽样110只股票日线OHLC/成交额与独立逐笔聚合一致，熊猫仍须独立抽样验证。",
+      "use": "优先用于消除当前91只现存股票池的幸存者偏差，并重建历史ST、停牌、涨跌停和点时股票池。"
+    },
+    {
+      "id": "baostock",
+      "name": "Baostock历史行情API",
+      "type": "免费A股日线与历史证券列表API",
+      "priority": 2,
+      "coverage": "官方文档说明历史日线可追溯至1990-12-19；支持指定日期查询全市场证券列表",
+      "strengths": [
+        "query_history_k_data_plus历史日线",
+        "query_all_stock(day)可按历史日期获取证券列表",
+        "支持前复权/后复权/不复权"
+      ],
+      "sources": [
+        "https://www.baostock.com/mainContent?file=stockKData.md",
+        "https://baostock.com/mainContent?file=pythonAPI.md"
+      ],
+      "status": "候选自动化备份数据源；尚未在熊猫全市场批量下载中验证并发、限流、复权和历史成分覆盖。",
+      "use": "若a-stock-quark下载流程无法自动化，作为全市场历史日线采集的备用方案；须与独立数据交叉校验。"
+    }
+  ]
 }
