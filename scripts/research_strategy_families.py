@@ -15,7 +15,7 @@ SELL_FEE_ETF = 0.00125
 MAX_POSITIONS = 4
 WINDOWS = 10
 WINDOW_DAYS = 70
-FAMILIES = ("trend", "breakout", "volume_breakout", "reversal", "residual", "dual_momentum", "pullback_trend", "volatility_adjusted", "low_vol_trend", "weekly_reversal", "residual_reversal", "momentum_skip5", "turnover_ordering", "ma_crossover", "donchian55", "high52_momentum", "volatility_breakout", "rsi2_mean_reversion", "relative_strength_trend")
+FAMILIES = ("trend", "breakout", "volume_breakout", "reversal", "residual", "dual_momentum", "pullback_trend", "volatility_adjusted", "low_vol_trend", "weekly_reversal", "residual_reversal", "momentum_skip5", "turnover_ordering", "ma_crossover", "donchian55", "high52_momentum", "volatility_breakout", "rsi2_mean_reversion", "relative_strength_trend", "qc_momentum_12m_skip21", "qc_short_term_reversal_21d", "qc_low_vol_252d", "qc_momentum_volume")
 
 
 def avg(xs):
@@ -231,14 +231,14 @@ def make_features(items):
                 "ma200": ma(200),
                 "prev_high55": max(h[i-55:i]) if i >= 55 else None,
                 "ma20_prev5": ma(20, i-5), "ma60_prev10": ma(60, i-10),
-                "r3": ret(3), "r5": ret(5), "r10": ret(10), "r20": ret(20), "r60": ret(60),
+                "r3": ret(3), "r5": ret(5), "r10": ret(10), "r20": ret(20), "r60": ret(60), "r252": ret(252), "r21": ret(21),
                 "atr14": avg(trs) if len(trs) == 14 else None,
                 "rsi2": rsi2,
                 "prev_high20": max(h[i-20:i]) if i >= 20 else None,
                 "prev_low10": min(l[i-10:i]) if i >= 10 else None,
                 "volume_ratio20": (v[i] / avg(v[i-20:i])) if i >= 20 and avg(v[i-20:i]) else None,
                 "turnover20": turnover20, "turnoverAccel3m": turnover_accel,
-                "vol20": vol20,
+                "vol20": vol20, "vol252": (math.sqrt(avg([(x-avg([(c[j]/c[j-1]-1)*100 for j in range(max(1,i-251),i+1)]))**2 for x in [(c[j]/c[j-1]-1)*100 for j in range(max(1,i-251),i+1)]])) if i >= 252 else None,
                 "ma20_distance_pct": (c[i]/ma(20)-1)*100 if ma(20) else None,
                 "atr_pct": (avg(trs)/c[i]*100) if len(trs)==14 and c[i] else None,
                 "prev": bars[i-1] if i else None
@@ -371,6 +371,30 @@ def signal_score(f, family, m, outlier_upper, outlier_lower):
         if not (c > f["ma20"] > f["ma60"] and f["ma20"] > f["ma20_prev5"] and ex20 > 0 and ex60 > 0):
             return None
         return 0.35*ex20 + 0.65*ex60
+    # External strategy-library adaptations from QuantConnect public library.
+    # Long-only daily-bar adaptations; not exact reproductions of original
+    # short-selling or intraday implementations.
+    if family == "qc_momentum_12m_skip21":
+        if f.get("r252") is None or f.get("r21") is None:
+            return None
+        momentum_12_1 = f["r252"] - f["r21"]
+        if not (c > f["ma200"] and momentum_12_1 > 0):
+            return None
+        return momentum_12_1
+    if family == "qc_short_term_reversal_21d":
+        if f.get("r21") is None or not (c > f["ma60"] and f["r21"] < 0):
+            return None
+        return -f["r21"]
+    if family == "qc_low_vol_252d":
+        vol = f.get("vol252")
+        if vol is None or not (c > f["ma60"]):
+            return None
+        return -vol
+    if family == "qc_momentum_volume":
+        ratio = f.get("volume_ratio20")
+        if ratio is None or not (c > f["ma20"] and f["r20"] > 0 and ratio >= 1.0):
+            return None
+        return f["r20"] * math.log(max(ratio, 1.0))
     return None
 
 
