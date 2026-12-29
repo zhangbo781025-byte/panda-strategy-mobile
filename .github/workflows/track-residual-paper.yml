@@ -1,0 +1,39 @@
+name: Track Residual Momentum Paper Strategy
+on:
+  push:
+    paths:
+      - "scripts/track_residual_paper.py"
+      - "stock-pool-data.json"
+      - ".github/workflows/track-residual-paper.yml"
+  workflow_dispatch:
+  schedule:
+    - cron: '15 8 * * 1-5'
+permissions:
+  contents: write
+concurrency:
+  group: panda-residual-paper
+  cancel-in-progress: true
+jobs:
+  track:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Validate and update residual-momentum paper log
+        run: |
+          python3 -m py_compile scripts/research_strategy_families.py scripts/track_residual_paper.py
+          python3 scripts/track_residual_paper.py
+      - name: Publish paper log
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+users.noreply.github.com"
+          git add residual-paper-log.json
+          if git diff --cached --quiet; then
+            echo "Residual paper log unchanged."
+          else
+            git commit -m "Update residual momentum paper tracking"
+            git pull --rebase origin main
+            git push
+          fi
