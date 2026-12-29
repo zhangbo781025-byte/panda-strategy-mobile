@@ -1,6 +1,6 @@
 {
   "version": "ma10-walkforward-research.1",
-  "generatedAt": "2026-12-29T23:10:48.897515+00:00",
+  "generatedAt": "2026-12-29T23:13:02.083860+00:00",
   "dataAsOf": "2026-12-29",
   "universe": {
     "stocks": 88,
@@ -3473,117 +3473,117 @@
     },
     "RSI45-70+KDJ多头": {
       "train": {
-        "totalReturnPct": 0.0,
-        "annualizedReturnPct": 0.0,
-        "maxDrawdownPct": 0.0,
-        "sharpe": null,
-        "trades": 0,
-        "winRatePct": 0,
-        "profitFactor": null,
+        "totalReturnPct": 40.74,
+        "annualizedReturnPct": 20.79,
+        "maxDrawdownPct": -27.61,
+        "sharpe": 0.769,
+        "trades": 169,
+        "winRatePct": 35.5,
+        "profitFactor": 1.358,
         "marketRegimeReturnsPct": {
-          "bull": 0.0,
-          "bear": 0.0,
-          "sideways": 0.0,
-          "unknown": 0.0
+          "bull": 16.31,
+          "bear": 5.64,
+          "sideways": 29.73,
+          "unknown": -11.71
         },
         "calendarYearReturnsPct": {
-          "2023": 0.0,
-          "2024": 0.0,
-          "2025": 0.0
+          "2023": 0.33,
+          "2024": 17.58,
+          "2025": 19.3
         }
       },
       "train_cost2x": {
-        "totalReturnPct": 0.0,
-        "annualizedReturnPct": 0.0,
-        "maxDrawdownPct": 0.0,
-        "sharpe": null,
-        "trades": 0,
-        "winRatePct": 0,
-        "profitFactor": null,
+        "totalReturnPct": 21.26,
+        "annualizedReturnPct": 11.24,
+        "maxDrawdownPct": -32.69,
+        "sharpe": 0.491,
+        "trades": 169,
+        "winRatePct": 31.36,
+        "profitFactor": 1.18,
         "marketRegimeReturnsPct": {
-          "bull": 0.0,
-          "bear": 0.0,
-          "sideways": 0.0,
-          "unknown": 0.0
+          "bull": 8.82,
+          "bear": 1.57,
+          "sideways": 27.55,
+          "unknown": -13.99
         },
         "calendarYearReturnsPct": {
-          "2023": 0.0,
-          "2024": 0.0,
-          "2025": 0.0
+          "2023": -1.25,
+          "2024": 5.19,
+          "2025": 16.74
         }
       },
       "validation": {
-        "totalReturnPct": 0.0,
-        "annualizedReturnPct": 0.0,
-        "maxDrawdownPct": 0.0,
-        "sharpe": null,
-        "trades": 0,
-        "winRatePct": 0,
-        "profitFactor": null,
+        "totalReturnPct": 24.49,
+        "annualizedReturnPct": 43.79,
+        "maxDrawdownPct": -16.96,
+        "sharpe": 1.29,
+        "trades": 63,
+        "winRatePct": 41.27,
+        "profitFactor": 1.746,
         "marketRegimeReturnsPct": {
-          "bull": 0.0,
+          "bull": -3.97,
           "bear": null,
-          "sideways": 0.0,
+          "sideways": 29.64,
           "unknown": null
         },
         "calendarYearReturnsPct": {
-          "2025": 0.0,
-          "2026": 0.0
+          "2025": -9.18,
+          "2026": 37.08
         }
       },
       "validation_cost2x": {
-        "totalReturnPct": 0.0,
-        "annualizedReturnPct": 0.0,
-        "maxDrawdownPct": 0.0,
-        "sharpe": null,
-        "trades": 0,
-        "winRatePct": 0,
-        "profitFactor": null,
+        "totalReturnPct": 16.56,
+        "annualizedReturnPct": 28.93,
+        "maxDrawdownPct": -18.53,
+        "sharpe": 0.931,
+        "trades": 63,
+        "winRatePct": 34.92,
+        "profitFactor": 1.48,
         "marketRegimeReturnsPct": {
-          "bull": 0.0,
+          "bull": -8.29,
           "bear": null,
-          "sideways": 0.0,
+          "sideways": 27.1,
           "unknown": null
         },
         "calendarYearReturnsPct": {
-          "2025": 0.0,
-          "2026": 0.0
+          "2025": -12.68,
+          "2026": 33.48
         }
       },
       "test": {
-        "totalReturnPct": 0.0,
-        "annualizedReturnPct": 0.0,
-        "maxDrawdownPct": 0.0,
-        "sharpe": null,
-        "trades": 0,
-        "winRatePct": 0,
-        "profitFactor": null,
+        "totalReturnPct": -28.27,
+        "annualizedReturnPct": -42.35,
+        "maxDrawdownPct": -32.36,
+        "sharpe": -1.492,
+        "trades": 66,
+        "winRatePct": 30.3,
+        "profitFactor": 0.445,
         "marketRegimeReturnsPct": {
-          "bull": 0.0,
-          "bear": 0.0,
-          "sideways": 0.0,
+          "bull": -6.8,
+          "bear": -12.39,
+          "sideways": -12.16,
           "unknown": null
         },
         "calendarYearReturnsPct": {
-          "2026": 0.0
+          "2026": -28.27
         }
       },
       "test_cost2x": {
-        "totalReturnPct": 0.0,
-        "annualizedReturnPct": 0.0,
-        "maxDrawdownPct": 0.0,
-        "sharpe": null,
-        "trades": 0,
-        "winRatePct": 0,
-        "profitFactor": null,
+        "totalReturnPct": -32.91,
+        "annualizedReturnPct": -48.4,
+        "maxDrawdownPct": -36.56,
+        "sharpe": -1.789,
+        "trades": 66,
+        "winRatePct": 27.27,
+        "profitFactor": 0.374,
         "marketRegimeReturnsPct": {
-          "bull": 0.0,
-          "bear": 0.0,
-          "sideways": 0.0,
+          "bull": -7.82,
+          "bear": -15.3,
+          "sideways": -14.07,
           "unknown": null
         },
         "calendarYearReturnsPct": {
-          "2026": 0.0
+          "2026": -32.91
         }
       }
     }
@@ -4010,6 +4010,27 @@
       }
     },
     {
+      "filter": "RSI45-70+KDJ多头",
+      "totalReturnPct": 40.74,
+      "annualizedReturnPct": 20.79,
+      "maxDrawdownPct": -27.61,
+      "sharpe": 0.769,
+      "trades": 169,
+      "winRatePct": 35.5,
+      "profitFactor": 1.358,
+      "marketRegimeReturnsPct": {
+        "bull": 16.31,
+        "bear": 5.64,
+        "sideways": 29.73,
+        "unknown": -11.71
+      },
+      "calendarYearReturnsPct": {
+        "2023": 0.33,
+        "2024": 17.58,
+        "2025": 19.3
+      }
+    },
+    {
       "filter": "RSI>=50",
       "totalReturnPct": 40.48,
       "annualizedReturnPct": 20.66,
@@ -4179,27 +4200,6 @@
     },
     {
       "filter": "RSI45-70+MACD正",
-      "totalReturnPct": 0.0,
-      "annualizedReturnPct": 0.0,
-      "maxDrawdownPct": 0.0,
-      "sharpe": null,
-      "trades": 0,
-      "winRatePct": 0,
-      "profitFactor": null,
-      "marketRegimeReturnsPct": {
-        "bull": 0.0,
-        "bear": 0.0,
-        "sideways": 0.0,
-        "unknown": 0.0
-      },
-      "calendarYearReturnsPct": {
-        "2023": 0.0,
-        "2024": 0.0,
-        "2025": 0.0
-      }
-    },
-    {
-      "filter": "RSI45-70+KDJ多头",
       "totalReturnPct": 0.0,
       "annualizedReturnPct": 0.0,
       "maxDrawdownPct": 0.0,
