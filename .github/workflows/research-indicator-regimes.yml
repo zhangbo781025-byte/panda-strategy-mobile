@@ -41,6 +41,16 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+users.noreply.github.com"
+          cp indicator-regime-research.json /tmp/indicator-regime-research.json
+          cp indicator-portfolio-research.json /tmp/indicator-portfolio-research.json
+          cp rsi_volume_turnover-buy-research.json /tmp/rsi_volume_turnover-buy-research.json
+          cp ma10-filter-research.json /tmp/ma10-filter-research.json
+          git fetch origin main
+          git reset --hard origin/main
+          cp /tmp/indicator-regime-research.json indicator-regime-research.json
+          cp /tmp/indicator-portfolio-research.json indicator-portfolio-research.json
+          cp /tmp/rsi_volume_turnover-buy-research.json rsi_volume_turnover-buy-research.json
+          cp /tmp/ma10-filter-research.json ma10-filter-research.json
           git add indicator-regime-research.json indicator-portfolio-research.json rsi_volume_turnover-buy-research.json ma10-filter-research.json
           if git diff --cached --quiet; then
             echo "Indicator research reports unchanged."
