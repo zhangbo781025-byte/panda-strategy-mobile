@@ -743,8 +743,8 @@ def optimize(label, items, market_bars, broad_bars, broad_code, is_etf):
             )
             continuous_pass = bool(
                 continuous["returnPct"] > 0
-                and (continuous["annualizedReturnPct"] or 0) >= 5
-                and (continuous["sharpe252"] or 0) >= 0.5
+                and (continuous["annualizedReturnPct"] or 0) >= 20
+                and (continuous["sharpe252"] or 0) >= 1.5
                 and continuous["maxDrawdownPct"] <= 12
                 and continuous["trades"] >= 10
             )
@@ -916,8 +916,9 @@ def run_combined_portfolio(stocks, etfs, market_bars, broad_bars, broad_code, st
         }
 
     allocation_results = []
-    for stock_weight in (0.30, 0.50, 0.70):
-      for position_cap_pct in (15, 25, None):
+    # Expand stock/ETF allocation and per-position-cap sensitivity.
+    for stock_weight in (0.20, 0.30, 0.40, 0.50, 0.60, 0.70, 0.80):
+      for position_cap_pct in (10, 15, 20, 25, 30, None):
         etf_weight = 1-stock_weight
         rows = [run_allocation(days, stock_weight, etf_weight, position_cap_pct) for days in folds]
         train = summarize(rows[:train_n])
@@ -934,7 +935,7 @@ def run_combined_portfolio(stocks, etfs, market_bars, broad_bars, broad_code, st
             and validation["meanMaxDrawdownPct"] <= 15 and validation["maxFoldDrawdownPct"] <= 20
         )
         fold_pass = bool(
-            fold_holdout["meanReturnPct"] > 0 and fold_holdout["positiveFoldsPct"] >= 66.0
+            fold_holdout["meanReturnPct"] > 0 and fold_holdout["positiveFoldsPct"] >= 75.0
             and fold_holdout["meanMaxDrawdownPct"] <= 10 and fold_holdout["maxFoldDrawdownPct"] <= 12
             and fold_holdout["trades"] >= 20
         )
@@ -1023,7 +1024,7 @@ def main():
     }
     print("Fetched broad market index", broad_code, "source", broad_source, "diagnostics", json.dumps(broad_diagnostics, ensure_ascii=False), flush=True)
     report = {
-        "version": "2026.12.29.family-research.25",
+        "version": "2026.12.29.family-research.26",
         "generatedAt": dt.datetime.now(dt.timezone.utc).isoformat(),
         "dataAsOf": stock.get("asOf"),
         "broadMarketIndex": broad_code,
@@ -1031,7 +1032,7 @@ def main():
         "broadMarketDiagnostics": broad_diagnostics,
         "stock": optimize("个股", stocks, market, broad_market, broad_code, False),
         "etf": optimize("ETF", etfs, market, broad_market, broad_code, True),
-        "researchNote": "第25轮：在19类策略家族研究基础上，新增风险预算0.6%且不设单只15%仓位上限的对照模式；个股/ETF比较等权25%、固定15%上限、风险预算+15%上限、风险预算无15%上限。组合层面比较单只占总资金15%、25%及不设固定单只上限；训练+验证选参，最终连续留出封存检验。取消单只上限不取消最多4只个股/ETF持仓数量、风险预算和现金余额约束。 "
+        "researchNote": "第26轮：在19类策略家族研究基础上，新增风险预算0.6%且不设单只15%仓位上限的对照模式；个股/ETF比较等权25%、固定15%上限、风险预算+15%上限、风险预算无15%上限。组合层面扩展为个股20%-80%仓位、单只总资金上限10/15/20/25/30%及不设固定上限；正式晋级要求连续留出年化>=20%、夏普>=1.5、最大回撤<=10%，滚动留出正收益窗口>=75%；训练+验证选参，最终连续留出封存检验。取消单只上限不取消最多4只个股/ETF持仓数量、风险预算和现金余额约束。 "
     }
     report["combinedPortfolio"] = run_combined_portfolio(
         stocks, etfs, market, broad_market, broad_code,
