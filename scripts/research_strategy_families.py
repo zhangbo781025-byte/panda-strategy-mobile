@@ -1,5 +1,8 @@
 #!/usr/bin/env python3
-"""Research independent strategy families with point-in-time signals and next-open fills."""
+"""Research independent strategy families with point-in-time signals and next-open fills.
+
+Research runner: triggered on main-branch updates to this script and its input data.
+"""
 import datetime as dt
 import json
 import math
