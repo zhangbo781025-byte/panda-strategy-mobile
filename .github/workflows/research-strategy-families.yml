@@ -7,6 +7,8 @@ on:
       - "recommendations.json"
       - ".github/workflows/research-strategy-families.yml"
   workflow_dispatch:
+  schedule:
+    - cron: '20 8 * * 1-5'
 permissions:
   contents: write
 concurrency:
