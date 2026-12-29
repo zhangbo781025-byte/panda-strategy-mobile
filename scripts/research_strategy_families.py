@@ -16,6 +16,7 @@ MAX_POSITIONS = 4
 WINDOWS = 10
 WINDOW_DAYS = 70
 FAMILIES = ("trend", "breakout", "volume_breakout", "reversal", "residual", "dual_momentum", "pullback_trend", "volatility_adjusted", "low_vol_trend", "weekly_reversal", "residual_reversal", "momentum_skip5", "turnover_ordering", "ma_crossover", "donchian55", "high52_momentum", "volatility_breakout", "rsi2_mean_reversion", "relative_strength_trend", "qc_momentum_12m_skip21", "qc_short_term_reversal_21d", "qc_low_vol_252d", "qc_momentum_volume")
+HOLD_PERIODS = (5, 7, 10, 15)
 
 
 def avg(xs):
@@ -622,7 +623,7 @@ def optimize(label, items, market_bars, broad_bars, broad_code, is_etf):
     threshold_pairs = ([(50, -25), (80, -40), (120, -50)] if not is_etf else [(30, -20), (50, -30), (80, -40)])
     for family in FAMILIES:
         for upper, lower in threshold_pairs:
-            for hold in (5, 7, 10, 15):
+            for hold in HOLD_PERIODS:
                 for stop in ("0.06", "0.08", "0.10", "atr2.5"):
                     for market_mode in ("none", "ma20", "broad_ma20ma60"):
                         for regime_exit in (False, True):
