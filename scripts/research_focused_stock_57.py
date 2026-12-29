@@ -20,8 +20,11 @@ def main():
     stock=json.loads((ROOT/"stock-pool-data.json").read_text(encoding="utf-8"))
     items=stock.get("items") or []
     market=stock.get("marketVane") or []
-    if len(items)<50 or len(market)<700:
-        raise RuntimeError("Insufficient stock universe or market history")
+    data_audit=engine.audit_stock_research_input(stock)
+    if not data_audit["passed"] or len(market)<700:
+        raise RuntimeError("Focused stock research blocked by input data quality gate: "+json.dumps({
+            "stockAudit":data_audit,"marketBars":len(market)
+        },ensure_ascii=False))
     broad_code,broad,broad_source=engine.fetch_broad_market_index([x.get("date") for x in market])
     result=engine.optimize("个股（10类候选，5-7日持有）",items,market,broad,broad_code,False)
 
@@ -83,6 +86,7 @@ def main():
       "version":"focused-stock-5-7d-1.0",
       "generatedAt":dt.datetime.now(dt.timezone.utc).isoformat(),
       "dataAsOf":stock.get("asOf"),
+      "inputQualityAudit":data_audit,
       "universeCount":len(items),
       "families":list(SHORTLIST),
       "holdPeriods":list(engine.HOLD_PERIODS),
