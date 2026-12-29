@@ -29,7 +29,7 @@ def normalize_market_date(value):
     return raw[:10].replace("/", "-")
 
 
-def fetch_broad_market_index():
+def fetch_broad_market_index_legacy():
     """Fetch CSI All Share (000985), falling back to Shanghai Composite (000001)."""
     errors = []
     headers = {
@@ -138,6 +138,52 @@ def fetch_broad_market_index():
         except Exception as exc:
             errors.append(code + " Sina " + str(exc))
     raise RuntimeError("无法取得中证全指/上证指数有效历史日线：" + "；".join(errors[-12:]))
+
+
+def fetch_broad_market_index(expected_dates=None):
+    """Fetch a genuinely current CSI All Share daily series and require date overlap."""
+    expected = {normalize_market_date(x) for x in (expected_dates or [])}
+    errors = []
+    try:
+        import akshare as ak
+        for code, symbol in (("000985", "sh000985"), ("000001", "sh000001")):
+            try:
+                frame = ak.index_zh_daily_sina(symbol=symbol)
+                bars = []
+                for row in frame.to_dict("records"):
+                    close = float(row.get("close") or 0)
+                    if close <= 0:
+                        continue
+                    bars.append({
+                        "date": normalize_market_date(row.get("date")),
+                        "open": float(row.get("open") or close),
+                        "close": close,
+                        "high": float(row.get("high") or close),
+                        "low": float(row.get("low") or close)
+                    })
+                bars = sorted(bars, key=lambda x: x["date"])
+                if len(bars) < 700:
+                    errors.append(f"AKShare {code}:bars={len(bars)}")
+                    continue
+                overlap = len(expected & {x["date"] for x in bars})/len(expected)*100 if expected else 100
+                valid, quality = validate_index_series(bars[-760:])
+                if valid and overlap >= 95:
+                    return code, bars[-760:], "AKShare/Sina index daily"
+                errors.append(f"AKShare {code}:overlap={overlap:.1f}%,quality={json.dumps(quality,ensure_ascii=False)}")
+            except Exception as exc:
+                errors.append(f"AKShare {code}:{exc}")
+    except Exception as exc:
+        errors.append("AKShare import/fetch:" + str(exc))
+    # Retain existing direct-source fallback, but never accept stale/non-overlapping dates.
+    try:
+        code, bars, source = fetch_broad_market_index_legacy()
+        overlap = len(expected & {normalize_market_date(x.get("date")) for x in bars})/len(expected)*100 if expected else 100
+        if overlap >= 95:
+            return code, bars, source
+        errors.append(f"legacy {code}/{source}: date overlap={overlap:.1f}%")
+    except Exception as exc:
+        errors.append("legacy providers:" + str(exc))
+    raise RuntimeError("宽基指数日线未能与回测交易日历匹配，拒绝运行宽基过滤回测：" + "；".join(errors[-8:]))
 
 
 def validate_index_series(bars):
@@ -879,7 +925,7 @@ def main():
     etfs = [x for x in (etf.get("items") or []) if x.get("adjustment") == "前复权" and len(x.get("history") or []) >= 180]
     if len(stocks) < 50 or len(etfs) < 25 or len(market) < 700:
         raise RuntimeError("历史数据覆盖不足，停止策略家族研究")
-    broad_code, broad_market, broad_source = fetch_broad_market_index()
+    broad_code, broad_market, broad_source = fetch_broad_market_index([x.get("date") for x in market])
     expected_dates = {normalize_market_date(x.get("date")) for x in market}
     broad_dates = {normalize_market_date(x.get("date")) for x in broad_market}
     broad_overlap = sorted(expected_dates & broad_dates)
@@ -894,7 +940,7 @@ def main():
     }
     print("Fetched broad market index", broad_code, "source", broad_source, "diagnostics", json.dumps(broad_diagnostics, ensure_ascii=False), flush=True)
     report = {
-        "version": "2026.12.29.family-research.17",
+        "version": "2026.12.29.family-research.18",
         "generatedAt": dt.datetime.now(dt.timezone.utc).isoformat(),
         "dataAsOf": stock.get("asOf"),
         "broadMarketIndex": broad_code,
