@@ -2,7 +2,7 @@
   "version": "residual-paper-1.0",
   "createdAt": "2026-12-29T11:43:20.640099+00:00",
   "signals": [],
-  "lastUpdated": "2026-12-29T11:43:20.640125+00:00",
+  "lastUpdated": "2026-12-29T11:44:07.277479+00:00",
   "latestMarketDate": "2026-12-29",
   "universeCount": 91,
   "summary": {
@@ -18,5 +18,35 @@
     "Signal after close, next available trading-day open entry; T+1 stop/exit; next-open execution for MA10/max-hold exits.",
     "0.6% risk budget, 6% trailing stop, approximately 10% capital allocation per position, maximum four positions.",
     "No strategy promotion before at least 30 completed non-overlapping cohorts and full-market point-in-time data audit."
-  ]
+  ],
+  "lastScan": {
+    "date": "2026-12-29",
+    "marketClose": 0.37,
+    "marketMA20": 0.40279999999999994,
+    "marketAboveMA20TwoDays": false,
+    "marketGatePassed": false,
+    "eligibleCandidateCount": 25,
+    "topCandidates": [
+      {
+        "code": "000568",
+        "name": "泸州老窖",
+        "score": 27.063801658982513
+      },
+      {
+        "code": "600066",
+        "name": "宇通客车",
+        "score": 23.652340757827222
+      },
+      {
+        "code": "688017",
+        "name": "绿的谐波",
+        "score": 19.727023629406084
+      },
+      {
+        "code": "600887",
+        "name": "伊利股份",
+        "score": 19.560695723731456
+      }
+    ]
+  }
 }
