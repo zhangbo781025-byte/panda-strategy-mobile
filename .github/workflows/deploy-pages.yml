@@ -27,6 +27,18 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
+      - name: Validate inline dashboard JavaScript
+        run: |
+          python3 - <<'PY'
+          import re
+          from pathlib import Path
+          html = Path("index.html").read_text(encoding="utf-8")
+          scripts = re.findall(r"<script[^>]*>(.*?)</script>", html, flags=re.S)
+          Path("/tmp/panda-dashboard.js").write_text("\\n".join(scripts), encoding="utf-8")
+          print("Inline script blocks:", len(scripts))
+          PY
+          node --check /tmp/panda-dashboard.js
+
       - name: Prepare mobile PWA for GitHub Pages subpath
         run: |
           mkdir -p _site
