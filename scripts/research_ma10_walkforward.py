@@ -98,7 +98,7 @@ def main():
   rows=[]
   for i,f in enumerate(feat):
    d=f["date"];all_dates.add(d)
-   rows.append({"date":d,"bar":bars[i],"close":closes[i],"ma10":mas[i],"rsi":f["rsi14"]})
+   rows.append({"date":d,"bar":bars[i],"close":closes[i],"ma10":mas[i],"rsi":f["rsi14"],"volume_ratio":f["volume_ratio20"],"turnover_ratio":f["turnover_ratio20"],"macd_hist":f["hist"],"k":f["k"],"d":f["d"]})
   code=str(item["code"]);bycode[code]={x["date"]:x for x in rows}
   for i in range(2,len(rows)-1):
    a,b,c,nxt=rows[i-2],rows[i-1],rows[i],rows[i+1]
