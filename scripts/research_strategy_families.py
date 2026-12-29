@@ -200,6 +200,7 @@ def make_features(items):
         h = [float(x.get("high", x["close"])) for x in bars]
         l = [float(x.get("low", x["close"])) for x in bars]
         v = [float(x.get("volume", 0) or 0) for x in bars]
+        turnover = [float(x.get("turnover", 0) or 0) for x in bars]
         rows = {}
         for i, bar in enumerate(bars):
             def ma(n, end=i):
@@ -217,6 +218,9 @@ def make_features(items):
                 losses.append(max(-delta, 0))
             gain, loss = sum(gains), sum(losses)
             rsi2 = 100 * gain / (gain + loss) if gain + loss else 50
+            turnover20 = avg(turnover[i-19:i+1]) if i >= 19 else None
+            turnover_prev40 = avg(turnover[i-59:i-19]) if i >= 59 else None
+            turnover_accel = turnover20/turnover_prev40 if turnover_prev40 and turnover_prev40 > 0 else None
             returns20 = [(c[k]/c[k-1]-1)*100 for k in range(max(1, i-19), i+1)]
             returns20_mean = avg(returns20)
             vol20 = math.sqrt(avg([(x-returns20_mean)**2 for x in returns20])) if len(returns20) == 20 else None
@@ -230,6 +234,7 @@ def make_features(items):
                 "prev_high20": max(h[i-20:i]) if i >= 20 else None,
                 "prev_low10": min(l[i-10:i]) if i >= 10 else None,
                 "volume_ratio20": (v[i] / avg(v[i-20:i])) if i >= 20 and avg(v[i-20:i]) else None,
+                "turnover20": turnover20, "turnoverAccel3m": turnover_accel,
                 "vol20": vol20,
                 "ma20_distance_pct": (c[i]/ma(20)-1)*100 if ma(20) else None,
                 "atr_pct": (avg(trs)/c[i]*100) if len(trs)==14 and c[i] else None,
@@ -248,6 +253,7 @@ def make_market_features(bars):
         ma20_prev = avg(c[i-20:i]) if i >= 20 else None
         result[normalize_market_date(bar.get("date"))] = {
             "close": c[i], "ma20": ma20, "ma60": ma60,
+            "r5": (c[i]/c[i-5]-1)*100 if i >= 5 else None,
             "r20": (c[i]/c[i-20]-1)*100 if i >= 20 else None,
             "r60": (c[i]/c[i-60]-1)*100 if i >= 60 else None,
             "above20x2": bool(ma20 and i >= 20 and c[i] > ma20 and c[i-1] > avg(c[i-20:i])),
@@ -309,6 +315,26 @@ def signal_score(f, family, m, outlier_upper, outlier_lower):
         if vol is None or not (c > f["ma20"] > f["ma60"] and f["ma20"] > f["ma20_prev5"] and f["r20"] > 0 and f["r60"] > 0 and vol <= 4.5):
             return None
         return 0.35*f["r20"] + 0.65*f["r60"] - 0.50*vol
+    if family == "weekly_reversal":
+        if not (c > f["ma60"] and f["r20"] > 0 and -9 <= f["r5"] <= -2 and f["rsi2"] <= 25 and c < f["ma5"]):
+            return None
+        return -f["r5"] + 0.12*(25-f["rsi2"]) + 0.15*f["r20"]
+    if family == "residual_reversal":
+        if not m or m.get("broad_r5") is None or not (c > f["ma60"] and f["r60"] > 0):
+            return None
+        residual5 = f["r5"] - m["broad_r5"]
+        if not (-8 <= residual5 <= -1.5 and f["rsi2"] <= 45):
+            return None
+        return -residual5 + 0.10*(45-f["rsi2"]) + 0.10*f["r60"]
+    if family == "momentum_skip5":
+        if not (c > f["ma60"] and f["r20"] > 0 and f["r60"] > 0 and f["r20"] > f["r5"] and f["ma20"] > f["ma20_prev5"]):
+            return None
+        return 0.55*f["r60"] + 0.45*f["r20"] - 0.15*max(f["r5"], 0)
+    if family == "turnover_ordering":
+        accel = f.get("turnoverAccel3m")
+        if accel is None or not (c > f["ma20"] > f["ma60"] and f["r20"] > 0 and f["r60"] > 0 and 1.15 <= accel <= 5.0 and f["r5"] <= 12):
+            return None
+        return 0.40*f["r20"] + 0.40*f["r60"] + 2.0*math.log(accel) - 0.15*max(f["r5"], 0)
     return None
 
 
@@ -425,7 +451,7 @@ def simulate(dates, features, market, cfg, sell_fee):
             if not f or not f["prev"]:
                 continue
             exit_now = pos["hold"] >= cfg["max_hold"]
-            if cfg["family"] == "reversal":
+            if cfg["family"] in ("reversal", "weekly_reversal", "residual_reversal"):
                 exit_now = exit_now or (f["close"] > f["ma5"] or f["rsi2"] >= 60)
             elif cfg["family"] == "breakout":
                 exit_now = exit_now or (f["prev_low10"] is not None and f["close"] < f["prev_low10"]) or (f["close"] < f["ma20"])
@@ -529,7 +555,7 @@ def optimize(label, items, market_bars, broad_bars, broad_code, is_etf):
     outlier_upper, outlier_lower = (50, -30) if is_etf else (80, -40)
     configs = []
     threshold_pairs = ([(50, -25), (80, -40), (120, -50)] if not is_etf else [(30, -20), (50, -30), (80, -40)])
-    for family in ("trend", "breakout", "volume_breakout", "reversal", "residual", "dual_momentum", "pullback_trend", "volatility_adjusted", "low_vol_trend"):
+    for family in ("trend", "breakout", "volume_breakout", "reversal", "residual", "dual_momentum", "pullback_trend", "volatility_adjusted", "low_vol_trend", "weekly_reversal", "residual_reversal", "momentum_skip5", "turnover_ordering"):
         for upper, lower in threshold_pairs:
             for hold in (5, 7, 10):
                 for stop in ("0.06", "0.08", "0.10", "atr2.5"):
@@ -923,7 +949,7 @@ def main():
     }
     print("Fetched broad market index", broad_code, "source", broad_source, "diagnostics", json.dumps(broad_diagnostics, ensure_ascii=False), flush=True)
     report = {
-        "version": "2026.12.29.family-research.21",
+        "version": "2026.12.29.family-research.22",
         "generatedAt": dt.datetime.now(dt.timezone.utc).isoformat(),
         "dataAsOf": stock.get("asOf"),
         "broadMarketIndex": broad_code,
@@ -931,7 +957,7 @@ def main():
         "broadMarketDiagnostics": broad_diagnostics,
         "stock": optimize("个股", stocks, market, broad_market, broad_code, False),
         "etf": optimize("ETF", etfs, market, broad_market, broad_code, True),
-        "researchNote": "九类量化策略（新增趋势回踩、波动率调整动量、低波趋势）、极端涨跌过滤、市场过滤、仓位和股票/ETF比例敏感性比较；训练/验证用于选择，最终210交易日留出期连续验证；宽基指数代码与基准标签一致，日线需通过价格跳变与日期连续性检查。"
+        "researchNote": "十三类量化策略；新增趋势回踩、波动率调整动量、低波趋势、周线反转、相对指数残差反转、跳过最近5日的动量、三个月换手率加速代理；基于公开趋势、动量、反转、统计套利与中国A股换手率研究构建；训练/验证选择，最终210交易日留出期连续验证。"
     }
     report["combinedPortfolio"] = run_combined_portfolio(
         stocks, etfs, market, broad_market, broad_code,
