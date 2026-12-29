@@ -87,7 +87,7 @@ def main():
       'execution':'signal after close; next session open entry; fifth session close exit; non-overlapping 5-session cohorts; 4 equal-weight stocks; buy cost 0.125%, sell cost 0.175%, both multiplied for stress test',
       'results':rows,'limitations':['91-stock current candidate universe; historical delisted/ST membership not reconstructed','No point-in-time sector classification or historical suspension/limit-up execution simulation','Market filter uses 588110, a growth-style ETF proxy, not a broad-market index','This is a filter study, not a live-trading recommendation']}
     result['status']='RESEARCH_ONLY_NOT_PROMOTED' if not any(r['promoted'] for r in rows) else 'CANDIDATE_REQUIRES_FURTHER_AUDIT'
-    OUT.write_text(json.dumps(result,ensure_ascii=False,indent=2)+'\\n',encoding='utf-8')
+    OUT.write_text(json.dumps(result,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
     print(json.dumps({'version':result['version'],'dataAsOf':result['dataAsOf'],'results':rows,'status':result['status']},ensure_ascii=False,indent=2))
 
 if __name__=='__main__': main()
