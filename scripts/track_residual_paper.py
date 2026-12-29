@@ -110,18 +110,24 @@ def main():
     if last_signal is None: gap_ok=True
     elif last_signal in calendar and current in calendar:
         gap_ok=(calendar.index(current)-calendar.index(last_signal))>=HOLD_SESSIONS+1
-    if current not in existing and no_active and gap_ok and engine.market_allowed(m,"ma20"):
-        candidates=[]
-        for code,rows in features.items():
-            f=rows.get(current)
-            score=engine.signal_score(f,"residual",m,80,-40)
-            if score is None: continue
-            bar=(f or {}).get("bar") or {}
-            if float(bar.get("open") or 0)<=0 or float(bar.get("close") or 0)<=0:
-                continue
-            candidates.append({"code":code,"name":names.get(code,""),"score":float(score),
-              "signalClose":float(f["close"]),"signalDate":current,"status":"pending_entry"})
-        candidates.sort(key=lambda x:x["score"],reverse=True)
+    candidates=[]
+    for code,rows in features.items():
+        f=rows.get(current)
+        score=engine.signal_score(f,"residual",m,80,-40)
+        if score is None: continue
+        bar=(f or {}).get("bar") or {}
+        if float(bar.get("open") or 0)<=0 or float(bar.get("close") or 0)<=0:
+            continue
+        candidates.append({"code":code,"name":names.get(code,""),"score":float(score),
+          "signalClose":float(f["close"]),"signalDate":current,"status":"pending_entry"})
+    candidates.sort(key=lambda x:x["score"],reverse=True)
+    market_gate=engine.market_allowed(m,"ma20")
+    log["lastScan"]={"date":current,"marketClose":m.get("close"),"marketMA20":m.get("ma20"),
+      "marketAboveMA20TwoDays":bool(m.get("above20x2")),"marketGatePassed":market_gate,
+      "eligibleCandidateCount":len(candidates),
+      "topCandidates":[{"code":x["code"],"name":x["name"],"score":x["score"]} for x in candidates[:TOP_K]]}
+    signal_added=False
+    if current not in existing and no_active and gap_ok and market_gate:
         picks=candidates[:TOP_K]
         if picks:
             log["signals"].append({"signalDate":current,"method":"residual momentum: 55% excess20 + 45% excess60",
@@ -129,6 +135,7 @@ def main():
               "topK":TOP_K,"holdingSessions":HOLD_SESSIONS,"stopPct":STOP_PCT*100,
               "riskBudgetPct":RISK_BUDGET*100,"positionWeightPct":POSITION_WEIGHT*100,
               "picks":picks,"status":"pending"})
+            signal_added=True
     completed=[x for x in log["signals"] if x.get("status")=="completed"]
     cohort_returns=[float(x["portfolioNetReturnPct"])/100 for x in completed]
     equity=1.0; peak=1.0; maxdd=0.0
@@ -143,7 +150,7 @@ def main():
       "0.6% risk budget, 6% trailing stop, approximately 10% capital allocation per position, maximum four positions.",
       "No strategy promotion before at least 30 completed non-overlapping cohorts and full-market point-in-time data audit."]
     LOG.write_text(json.dumps(log,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
-    print(json.dumps({"latestMarketDate":current,"newSignal":current in {x["signalDate"] for x in log["signals"]},
+    print(json.dumps({"latestMarketDate":current,"signalAdded":signal_added,"lastScan":log.get("lastScan"),
       "signalCount":len(log["signals"]),"summary":log["summary"]},ensure_ascii=False,indent=2))
 
 if __name__=="__main__": main()
