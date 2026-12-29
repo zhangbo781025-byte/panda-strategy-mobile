@@ -1,34 +1,22 @@
 {
-  "version": "indicator-regime-research.1",
-  "generatedAt": "2026-12-29T14:11:44.402868+00:00",
+  "version": "indicator-regime-research.2",
+  "generatedAt": "2026-12-29T14:16:46.997051+00:00",
   "dataAsOf": "2026-12-29",
   "universeAudit": {
     "passed": true,
     "rawItemCount": 91,
-    "eligibleItemCount": 87,
-    "excludedItemCount": 4,
+    "eligibleItemCount": 88,
+    "excludedItemCount": 3,
     "targetDate": "2026-12-29",
     "excluded": [
-      {
-        "code": "688981",
-        "name": "中芯国际",
-        "reasons": [
-          "cached_or_degraded_data",
-          "not_current_common_session"
-        ],
-        "bars": 760,
-        "latestDate": "2026-12-28"
-      },
       {
         "code": "688820",
         "name": "盛合晶微",
         "reasons": [
-          "cached_or_degraded_data",
-          "history_below_260_sessions",
-          "not_current_common_session"
+          "history_below_260_sessions"
         ],
-        "bars": 170,
-        "latestDate": "2026-12-28"
+        "bars": 171,
+        "latestDate": "2026-12-29"
       },
       {
         "code": "688808",
@@ -69,171 +57,171 @@
     "marketRegime": "broad index: close/MA20/MA60 and MA20 slope; point-in-time only"
   },
   "turnoverCoverage": {
-    "validBars": 0,
-    "totalBars": 65715,
-    "coveragePct": 0.0
+    "validBars": 66475,
+    "totalBars": 66475,
+    "coveragePct": 100.0
   },
   "results": {
     "volume_surge": {
       "all": {
-        "trades": 2004,
-        "meanReturnPct": 1.4383329736344554,
-        "medianReturnPct": -1.6568848969629124,
-        "winRatePct": 40.818363273453095,
-        "profitFactor": 1.3934104269279775,
-        "bestTradePct": 320.16497020781253,
-        "worstTradePct": -27.933879252799045
+        "trades": 2032,
+        "meanReturnPct": 1.3980502431547943,
+        "medianReturnPct": -1.6645797580386923,
+        "winRatePct": 40.69881889763779,
+        "profitFactor": 1.3807159079176266,
+        "bestTradePct": 320.16995521875,
+        "worstTradePct": -27.933513635350405
       },
       "byRegime": {
         "bull": {
-          "trades": 909,
-          "meanReturnPct": 1.1715530698174221,
-          "medianReturnPct": -1.9403480742683499,
-          "winRatePct": 38.613861386138616,
-          "profitFactor": 1.3264220035865228,
-          "bestTradePct": 320.16497020781253,
-          "worstTradePct": -23.220208126550858
+          "trades": 923,
+          "meanReturnPct": 1.1119560974182383,
+          "medianReturnPct": -1.9043985045600897,
+          "winRatePct": 38.569880823401945,
+          "profitFactor": 1.308962252596859,
+          "bestTradePct": 320.16995521875,
+          "worstTradePct": -23.218774405103204
         },
         "bear": {
-          "trades": 339,
-          "meanReturnPct": 1.8575684121591145,
-          "medianReturnPct": -1.2209817928326316,
-          "winRatePct": 41.88790560471977,
-          "profitFactor": 1.5025557706364951,
-          "bestTradePct": 68.641859375,
+          "trades": 343,
+          "meanReturnPct": 1.7955234066840313,
+          "medianReturnPct": -1.2282216824856862,
+          "winRatePct": 41.690962099125365,
+          "profitFactor": 1.4848110203789588,
+          "bestTradePct": 68.63153103932585,
           "worstTradePct": -24.068506523910404
         },
         "sideways": {
-          "trades": 608,
-          "meanReturnPct": 1.8135863299855888,
-          "medianReturnPct": -1.5656922817922136,
-          "winRatePct": 42.76315789473684,
-          "profitFactor": 1.4711916335414192,
+          "trades": 617,
+          "meanReturnPct": 1.8179418984413327,
+          "medianReturnPct": -1.5824741228070316,
+          "winRatePct": 42.62560777957861,
+          "profitFactor": 1.469228302365468,
           "bestTradePct": 143.2500707465278,
-          "worstTradePct": -27.933879252799045
+          "worstTradePct": -27.933513635350405
         },
         "unknown": {
-          "trades": 148,
-          "meanReturnPct": 0.5750091780150973,
-          "medianReturnPct": -0.9525514756225151,
-          "winRatePct": 43.91891891891892,
-          "profitFactor": 1.1806439722470288,
+          "trades": 149,
+          "meanReturnPct": 0.5165633311582758,
+          "medianReturnPct": -0.9620944835030953,
+          "winRatePct": 43.624161073825505,
+          "profitFactor": 1.1606255650682795,
           "bestTradePct": 66.19396269752838,
-          "worstTradePct": -13.217408501742355
+          "worstTradePct": -13.211121235759094
         }
       },
       "exitReasons": {
-        "opposite_indicator": 1429,
-        "gap_stop": 47,
-        "atr_stop": 491,
-        "end_of_data": 37
+        "opposite_indicator": 1447,
+        "gap_stop": 48,
+        "atr_stop": 499,
+        "end_of_data": 38
       }
     },
     "turnover_surge": {
       "all": {
-        "trades": 0,
-        "meanReturnPct": null,
-        "medianReturnPct": null,
-        "winRatePct": null,
-        "profitFactor": null,
-        "bestTradePct": null,
-        "worstTradePct": null
+        "trades": 2008,
+        "meanReturnPct": 1.3998606453422682,
+        "medianReturnPct": -1.6281534722879742,
+        "winRatePct": 40.786852589641434,
+        "profitFactor": 1.381640491728821,
+        "bestTradePct": 205.21310732619534,
+        "worstTradePct": -27.933513635350405
       },
       "byRegime": {
         "bull": {
-          "trades": 0,
-          "meanReturnPct": null,
-          "medianReturnPct": null,
-          "winRatePct": null,
-          "profitFactor": null,
-          "bestTradePct": null,
-          "worstTradePct": null
+          "trades": 903,
+          "meanReturnPct": 0.7983770073376338,
+          "medianReturnPct": -1.8763972768414572,
+          "winRatePct": 38.53820598006645,
+          "profitFactor": 1.2215967795982343,
+          "bestTradePct": 155.50663629855572,
+          "worstTradePct": -23.218774405103204
         },
         "bear": {
-          "trades": 0,
-          "meanReturnPct": null,
-          "medianReturnPct": null,
-          "winRatePct": null,
-          "profitFactor": null,
-          "bestTradePct": null,
-          "worstTradePct": null
+          "trades": 344,
+          "meanReturnPct": 2.194718817313995,
+          "medianReturnPct": -1.345744097110596,
+          "winRatePct": 40.98837209302326,
+          "profitFactor": 1.580283538461008,
+          "bestTradePct": 205.21310732619534,
+          "worstTradePct": -24.953911430027176
         },
         "sideways": {
-          "trades": 0,
-          "meanReturnPct": null,
-          "medianReturnPct": null,
-          "winRatePct": null,
-          "profitFactor": null,
-          "bestTradePct": null,
-          "worstTradePct": null
+          "trades": 613,
+          "meanReturnPct": 1.9975043454301815,
+          "medianReturnPct": -1.5107150809716585,
+          "winRatePct": 43.066884176182704,
+          "profitFactor": 1.5221789889143138,
+          "bestTradePct": 143.2500707465278,
+          "worstTradePct": -27.933513635350405
         },
         "unknown": {
-          "trades": 0,
-          "meanReturnPct": null,
-          "medianReturnPct": null,
-          "winRatePct": null,
-          "profitFactor": null,
-          "bestTradePct": null,
-          "worstTradePct": null
+          "trades": 148,
+          "meanReturnPct": 0.7468398737613199,
+          "medianReturnPct": -0.9525514756225151,
+          "winRatePct": 44.5945945945946,
+          "profitFactor": 1.2371854046743866,
+          "bestTradePct": 66.19396269752838,
+          "worstTradePct": -13.211121235759094
         }
       },
       "exitReasons": {
-        "opposite_indicator": 0,
-        "gap_stop": 0,
-        "atr_stop": 0,
-        "end_of_data": 0
+        "opposite_indicator": 1430,
+        "gap_stop": 49,
+        "atr_stop": 491,
+        "end_of_data": 38
       }
     },
     "rsi14": {
       "all": {
-        "trades": 3654,
-        "meanReturnPct": 1.1841284516437487,
-        "medianReturnPct": -1.3493677312605978,
-        "winRatePct": 26.053639846743295,
-        "profitFactor": 1.6054185514865598,
-        "bestTradePct": 401.88154298086874,
-        "worstTradePct": -22.676830080839515
+        "trades": 3687,
+        "meanReturnPct": 1.2031286384250857,
+        "medianReturnPct": -1.3492572368421052,
+        "winRatePct": 26.118795768917817,
+        "profitFactor": 1.6146236553587678,
+        "bestTradePct": 401.8792749793729,
+        "worstTradePct": -22.67484512677409
       },
       "byRegime": {
         "bull": {
-          "trades": 1664,
-          "meanReturnPct": 0.7206918975485315,
-          "medianReturnPct": -1.3449463959578911,
-          "winRatePct": 23.858173076923077,
-          "profitFactor": 1.383386881212319,
+          "trades": 1675,
+          "meanReturnPct": 0.7327648194996345,
+          "medianReturnPct": -1.339408139989573,
+          "winRatePct": 23.940298507462686,
+          "profitFactor": 1.3893843570637738,
           "bestTradePct": 229.75173701435813,
-          "worstTradePct": -22.676830080839515
+          "worstTradePct": -22.67484512677409
         },
         "bear": {
-          "trades": 707,
-          "meanReturnPct": 1.3787305238901841,
-          "medianReturnPct": -1.2939429754273535,
-          "winRatePct": 27.722772277227726,
-          "profitFactor": 1.6802113217461094,
-          "bestTradePct": 401.88154298086874,
+          "trades": 710,
+          "meanReturnPct": 1.3712629071459679,
+          "medianReturnPct": -1.2908037452403487,
+          "winRatePct": 27.74647887323944,
+          "profitFactor": 1.677267370642146,
+          "bestTradePct": 401.8792749793729,
           "worstTradePct": -14.182090189873408
         },
         "sideways": {
-          "trades": 1108,
-          "meanReturnPct": 1.581091002215105,
-          "medianReturnPct": -1.410692386028628,
-          "winRatePct": 27.527075812274372,
-          "profitFactor": 1.7752537211074157,
+          "trades": 1125,
+          "meanReturnPct": 1.6344629624850706,
+          "medianReturnPct": -1.41064719707521,
+          "winRatePct": 27.644444444444442,
+          "profitFactor": 1.8005506892028764,
           "bestTradePct": 200.60367462311558,
-          "worstTradePct": -17.445892721913335
+          "worstTradePct": -17.445531162851502
         },
         "unknown": {
-          "trades": 175,
-          "meanReturnPct": 2.2912156225188838,
-          "medianReturnPct": -1.2425729166666732,
-          "winRatePct": 30.857142857142854,
-          "profitFactor": 2.229689368279554,
+          "trades": 177,
+          "meanReturnPct": 2.238343052780008,
+          "medianReturnPct": -1.2658686409883768,
+          "winRatePct": 30.508474576271187,
+          "profitFactor": 2.1976855232398353,
           "bestTradePct": 161.21198686770427,
           "worstTradePct": -15.025269683970455
         }
       },
       "exitReasons": {
-        "opposite_indicator": 3564,
+        "opposite_indicator": 3597,
         "gap_stop": 12,
         "atr_stop": 40,
         "end_of_data": 38
@@ -241,158 +229,268 @@
     },
     "kdj": {
       "all": {
-        "trades": 4409,
-        "meanReturnPct": 0.36953606729025046,
-        "medianReturnPct": -1.1180811745624686,
-        "winRatePct": 37.65026083012021,
-        "profitFactor": 1.1625791806876753,
-        "bestTradePct": 85.75819868135765,
-        "worstTradePct": -27.22999985093092
+        "trades": 4454,
+        "meanReturnPct": 0.3769069068778478,
+        "medianReturnPct": -1.1189546599427613,
+        "winRatePct": 37.674000898069146,
+        "profitFactor": 1.165491706533119,
+        "bestTradePct": 85.75466156750923,
+        "worstTradePct": -27.229654458874997
       },
       "byRegime": {
         "bull": {
-          "trades": 1997,
-          "meanReturnPct": 0.11435756582212626,
-          "medianReturnPct": -1.203954938784757,
-          "winRatePct": 35.95393089634452,
-          "profitFactor": 1.0522816495640717,
-          "bestTradePct": 85.75819868135765,
+          "trades": 2017,
+          "meanReturnPct": 0.11810143032028453,
+          "medianReturnPct": -1.2024995284205198,
+          "winRatePct": 36.0932077342588,
+          "profitFactor": 1.0539259712615585,
+          "bestTradePct": 85.75466156750923,
           "worstTradePct": -19.603670591993204
         },
         "bear": {
-          "trades": 870,
-          "meanReturnPct": 1.7163509535269283,
-          "medianReturnPct": -0.5749306744637583,
-          "winRatePct": 43.5632183908046,
-          "profitFactor": 1.771170921719236,
+          "trades": 880,
+          "meanReturnPct": 1.7604833112746663,
+          "medianReturnPct": -0.5849832411885469,
+          "winRatePct": 43.52272727272727,
+          "profitFactor": 1.7925659883949303,
           "bestTradePct": 62.54849417979942,
           "worstTradePct": -27.06640910753474
         },
         "sideways": {
-          "trades": 1233,
-          "meanReturnPct": 0.19593896743106481,
-          "medianReturnPct": -1.1248865086206816,
-          "winRatePct": 38.118410381184106,
-          "profitFactor": 1.0848378107926464,
-          "bestTradePct": 64.45291780665545,
-          "worstTradePct": -27.22999985093092
+          "trades": 1245,
+          "meanReturnPct": 0.1879855632980725,
+          "medianReturnPct": -1.1329307103064123,
+          "winRatePct": 38.0722891566265,
+          "profitFactor": 1.080878271012195,
+          "bestTradePct": 64.44345795288532,
+          "worstTradePct": -27.229654458874997
         },
         "unknown": {
-          "trades": 309,
-          "meanReturnPct": -1.0806006947411089,
-          "medianReturnPct": -1.7181107217573266,
-          "winRatePct": 30.097087378640776,
-          "profitFactor": 0.6159185409481235,
+          "trades": 312,
+          "meanReturnPct": -1.0985082113778417,
+          "medianReturnPct": -1.723793610825941,
+          "winRatePct": 29.807692307692307,
+          "profitFactor": 0.6097117985909356,
           "bestTradePct": 34.093448573825505,
-          "worstTradePct": -17.19691119943897
+          "worstTradePct": -17.196911199438958
         }
       },
       "exitReasons": {
-        "opposite_indicator": 4014,
-        "gap_stop": 39,
-        "atr_stop": 318,
-        "end_of_data": 38
+        "opposite_indicator": 4052,
+        "gap_stop": 40,
+        "atr_stop": 323,
+        "end_of_data": 39
       }
     },
     "macd": {
       "all": {
-        "trades": 2538,
-        "meanReturnPct": 1.4696125297171276,
-        "medianReturnPct": -1.8466877974682938,
-        "winRatePct": 35.77620173364854,
-        "profitFactor": 1.512048870301208,
-        "bestTradePct": 129.6270090061424,
+        "trades": 2567,
+        "meanReturnPct": 1.4936718497805104,
+        "medianReturnPct": -1.8358814655172417,
+        "winRatePct": 35.76158940397351,
+        "profitFactor": 1.5204076178188595,
+        "bestTradePct": 129.6309990497394,
         "worstTradePct": -28.192383624999994
       },
       "byRegime": {
         "bull": {
-          "trades": 1079,
-          "meanReturnPct": 0.5602118456270642,
-          "medianReturnPct": -1.880546266385763,
-          "winRatePct": 33.734939759036145,
-          "profitFactor": 1.2060576536789969,
-          "bestTradePct": 120.4038847545276,
-          "worstTradePct": -21.173956749179446
+          "trades": 1089,
+          "meanReturnPct": 0.5890389099571822,
+          "medianReturnPct": -1.854946318420303,
+          "winRatePct": 33.608815426997246,
+          "profitFactor": 1.2178725876257053,
+          "bestTradePct": 120.40107692307691,
+          "worstTradePct": -21.183873222100658
         },
         "bear": {
-          "trades": 579,
-          "meanReturnPct": 1.659384064320008,
-          "medianReturnPct": -1.8478545193551854,
-          "winRatePct": 37.65112262521589,
-          "profitFactor": 1.5223217405776983,
+          "trades": 586,
+          "meanReturnPct": 1.6198660677201961,
+          "medianReturnPct": -1.8556576122135071,
+          "winRatePct": 37.37201365187713,
+          "profitFactor": 1.5067309685396055,
           "bestTradePct": 120.21561852696885,
           "worstTradePct": -28.192383624999994
         },
         "sideways": {
-          "trades": 751,
-          "meanReturnPct": 2.874953589848804,
-          "medianReturnPct": -1.640115111168583,
-          "winRatePct": 37.81624500665779,
-          "profitFactor": 2.078617405678808,
-          "bestTradePct": 129.6270090061424,
+          "trades": 761,
+          "meanReturnPct": 2.959960734788053,
+          "medianReturnPct": -1.6129838678379915,
+          "winRatePct": 38.23915900131406,
+          "profitFactor": 2.111638864668398,
+          "bestTradePct": 129.6309990497394,
           "worstTradePct": -17.894678634238293
         },
         "unknown": {
-          "trades": 129,
-          "meanReturnPct": 0.042903099013420654,
-          "medianReturnPct": -3.6616031063112287,
-          "winRatePct": 32.55813953488372,
-          "profitFactor": 1.010861332099562,
+          "trades": 131,
+          "meanReturnPct": -0.06854480469118215,
+          "medianReturnPct": -3.679449682203384,
+          "winRatePct": 32.06106870229007,
+          "profitFactor": 0.9828637939097155,
           "bestTradePct": 94.00429163981958,
           "worstTradePct": -19.217258653846148
         }
       },
       "exitReasons": {
-        "opposite_indicator": 2243,
+        "opposite_indicator": 2271,
         "gap_stop": 22,
-        "atr_stop": 241,
+        "atr_stop": 242,
         "end_of_data": 32
       }
     },
     "volume_rsi": {
       "all": {
-        "trades": 838,
-        "meanReturnPct": 7.626379080313172,
-        "medianReturnPct": -3.161750022069998,
-        "winRatePct": 36.87350835322196,
-        "profitFactor": 2.828589812797221,
-        "bestTradePct": 1669.6868268721828,
+        "trades": 848,
+        "meanReturnPct": 7.620372664058937,
+        "medianReturnPct": -3.1662307996813355,
+        "winRatePct": 37.028301886792455,
+        "profitFactor": 2.830680617703809,
+        "bestTradePct": 1669.9512877817624,
         "worstTradePct": -24.636343328811506
       },
       "byRegime": {
         "bull": {
-          "trades": 338,
-          "meanReturnPct": 5.948643667489184,
-          "medianReturnPct": -3.332340500915798,
-          "winRatePct": 33.43195266272189,
-          "profitFactor": 2.5400926808031428,
+          "trades": 342,
+          "meanReturnPct": 5.9458944210550815,
+          "medianReturnPct": -3.250826356510561,
+          "winRatePct": 33.91812865497076,
+          "profitFactor": 2.5509770388840365,
           "bestTradePct": 470.04127358490564,
-          "worstTradePct": -21.173956749179446
+          "worstTradePct": -21.183873222100658
         },
         "bear": {
-          "trades": 157,
-          "meanReturnPct": 20.365456678530986,
-          "medianReturnPct": -1.5676329344851747,
-          "winRatePct": 40.12738853503185,
-          "profitFactor": 5.416924918643477,
-          "bestTradePct": 1669.6868268721828,
-          "worstTradePct": -24.562091771158855
+          "trades": 158,
+          "meanReturnPct": 20.240411631152252,
+          "medianReturnPct": -1.5647211349641088,
+          "winRatePct": 40.50632911392405,
+          "profitFactor": 5.417793828610348,
+          "bestTradePct": 1669.9512877817624,
+          "worstTradePct": -24.560848824923166
         },
         "sideways": {
-          "trades": 250,
-          "meanReturnPct": 2.792841083457349,
-          "medianReturnPct": -3.3739058630191,
-          "winRatePct": 37.2,
-          "profitFactor": 1.6372562074058759,
+          "trades": 255,
+          "meanReturnPct": 2.924167790439004,
+          "medianReturnPct": -3.4375546319797,
+          "winRatePct": 36.86274509803922,
+          "profitFactor": 1.6628288526140242,
           "bestTradePct": 207.77024048913043,
           "worstTradePct": -24.636343328811506
         },
         "unknown": {
           "trades": 93,
-          "meanReturnPct": 5.211582153735404,
-          "medianReturnPct": -3.340084152417788,
+          "meanReturnPct": 5.2143258369584755,
+          "medianReturnPct": -3.3407465277777715,
           "winRatePct": 43.01075268817204,
-          "profitFactor": 2.3102365539425294,
+          "profitFactor": 2.310938935469666,
+          "bestTradePct": 171.68632891536964,
+          "worstTradePct": -15.025269683970455
+        }
+      },
+      "exitReasons": {
+        "opposite_indicator": 474,
+        "gap_stop": 41,
+        "atr_stop": 290,
+        "end_of_data": 43
+      }
+    },
+    "volume_macd": {
+      "all": {
+        "trades": 330,
+        "meanReturnPct": 10.658525107157292,
+        "medianReturnPct": -5.372542704112859,
+        "winRatePct": 31.818181818181817,
+        "profitFactor": 2.91863521816806,
+        "bestTradePct": 755.7602109375001,
+        "worstTradePct": -29.032250957444884
+      },
+      "byRegime": {
+        "bull": {
+          "trades": 154,
+          "meanReturnPct": 12.918412241332122,
+          "medianReturnPct": -5.499784158750614,
+          "winRatePct": 27.27272727272727,
+          "profitFactor": 3.2196983634120557,
+          "bestTradePct": 755.7602109375001,
+          "worstTradePct": -29.032250957444884
+        },
+        "bear": {
+          "trades": 71,
+          "meanReturnPct": 17.07052598082091,
+          "medianReturnPct": 1.9503607888631036,
+          "winRatePct": 50.70422535211267,
+          "profitFactor": 4.921993214661591,
+          "bestTradePct": 282.11937792449487,
+          "worstTradePct": -28.192383624999994
+        },
+        "sideways": {
+          "trades": 62,
+          "meanReturnPct": 1.533502577175847,
+          "medianReturnPct": -5.524224880878076,
+          "winRatePct": 22.58064516129032,
+          "profitFactor": 1.2552353688951927,
+          "bestTradePct": 161.80204074618945,
+          "worstTradePct": -17.954234402341886
+        },
+        "unknown": {
+          "trades": 43,
+          "meanReturnPct": 5.134727808687728,
+          "medianReturnPct": -6.41948777173914,
+          "winRatePct": 30.23255813953488,
+          "profitFactor": 1.8643746508197312,
+          "bestTradePct": 200.12849355670102,
+          "worstTradePct": -19.217258653846148
+        }
+      },
+      "exitReasons": {
+        "opposite_indicator": 91,
+        "gap_stop": 20,
+        "atr_stop": 183,
+        "end_of_data": 36
+      }
+    },
+    "turnover_rsi": {
+      "all": {
+        "trades": 838,
+        "meanReturnPct": 7.685363474935881,
+        "medianReturnPct": -3.138551854995847,
+        "winRatePct": 36.87350835322196,
+        "profitFactor": 2.847790750984779,
+        "bestTradePct": 1669.9512877817624,
+        "worstTradePct": -24.636343328811506
+      },
+      "byRegime": {
+        "bull": {
+          "trades": 335,
+          "meanReturnPct": 5.637849006141937,
+          "medianReturnPct": -3.4019255022321504,
+          "winRatePct": 33.43283582089553,
+          "profitFactor": 2.4518930275589774,
+          "bestTradePct": 470.04127358490564,
+          "worstTradePct": -21.183873222100658
+        },
+        "bear": {
+          "trades": 159,
+          "meanReturnPct": 19.82890244045374,
+          "medianReturnPct": -1.6174052863436095,
+          "winRatePct": 38.9937106918239,
+          "profitFactor": 5.293928330637795,
+          "bestTradePct": 1669.9512877817624,
+          "worstTradePct": -24.560848824923166
+        },
+        "sideways": {
+          "trades": 252,
+          "meanReturnPct": 3.3477381425851958,
+          "medianReturnPct": -2.9466032239961635,
+          "winRatePct": 37.698412698412696,
+          "profitFactor": 1.7719771387446461,
+          "bestTradePct": 207.77024048913043,
+          "worstTradePct": -24.636343328811506
+        },
+        "unknown": {
+          "trades": 92,
+          "meanReturnPct": 6.035105162772879,
+          "medianReturnPct": -3.1543725601519466,
+          "winRatePct": 43.47826086956522,
+          "profitFactor": 2.552991870778867,
           "bestTradePct": 171.68632891536964,
           "worstTradePct": -15.025269683970455
         }
@@ -400,235 +498,125 @@
       "exitReasons": {
         "opposite_indicator": 468,
         "gap_stop": 41,
-        "atr_stop": 287,
-        "end_of_data": 42
+        "atr_stop": 285,
+        "end_of_data": 44
       }
     },
-    "volume_macd": {
+    "kdj_macd": {
       "all": {
-        "trades": 329,
-        "meanReturnPct": 10.30774678450619,
-        "medianReturnPct": -5.436946391696806,
-        "winRatePct": 31.30699088145897,
-        "profitFactor": 2.8434316440087493,
-        "bestTradePct": 755.7602109375001,
+        "trades": 875,
+        "meanReturnPct": 3.5302371222699134,
+        "medianReturnPct": -3.1021657770270217,
+        "winRatePct": 37.028571428571425,
+        "profitFactor": 1.845250551797298,
+        "bestTradePct": 431.06005936788165,
+        "worstTradePct": -26.018499508766624
+      },
+      "byRegime": {
+        "bull": {
+          "trades": 336,
+          "meanReturnPct": 2.1296765431667684,
+          "medianReturnPct": -3.0644688348226703,
+          "winRatePct": 34.226190476190474,
+          "profitFactor": 1.5481846871385059,
+          "bestTradePct": 173.65439266488642,
+          "worstTradePct": -20.070875668246924
+        },
+        "bear": {
+          "trades": 208,
+          "meanReturnPct": 1.3777144817799385,
+          "medianReturnPct": -3.480815648387364,
+          "winRatePct": 35.09615384615385,
+          "profitFactor": 1.2705286501745752,
+          "bestTradePct": 252.665557429387,
+          "worstTradePct": -23.26050424665178
+        },
+        "sideways": {
+          "trades": 276,
+          "meanReturnPct": 6.554064417251724,
+          "medianReturnPct": -2.956423970523947,
+          "winRatePct": 40.94202898550724,
+          "profitFactor": 2.656385083379477,
+          "bestTradePct": 431.06005936788165,
+          "worstTradePct": -26.018499508766624
+        },
+        "unknown": {
+          "trades": 55,
+          "meanReturnPct": 5.052723129280677,
+          "medianReturnPct": -1.8180586928934095,
+          "winRatePct": 41.81818181818181,
+          "profitFactor": 2.405139950540712,
+          "bestTradePct": 61.45611026095361,
+          "worstTradePct": -11.471168569468325
+        }
+      },
+      "exitReasons": {
+        "opposite_indicator": 502,
+        "gap_stop": 34,
+        "atr_stop": 296,
+        "end_of_data": 43
+      }
+    },
+    "volume_turnover_macd": {
+      "all": {
+        "trades": 326,
+        "meanReturnPct": 8.063313647983065,
+        "medianReturnPct": -5.372542704112859,
+        "winRatePct": 31.901840490797547,
+        "profitFactor": 2.4527609700844186,
+        "bestTradePct": 432.148127842269,
         "worstTradePct": -29.032250957444884
       },
       "byRegime": {
         "bull": {
           "trades": 153,
-          "meanReturnPct": 12.178878030365787,
-          "medianReturnPct": -5.55479682194826,
-          "winRatePct": 26.143790849673206,
-          "profitFactor": 3.064547777556637,
-          "bestTradePct": 755.7602109375001,
+          "meanReturnPct": 8.200093437929452,
+          "medianReturnPct": -5.537316193714825,
+          "winRatePct": 26.797385620915033,
+          "profitFactor": 2.4074286768362283,
+          "bestTradePct": 432.148127842269,
           "worstTradePct": -29.032250957444884
         },
         "bear": {
           "trades": 71,
-          "meanReturnPct": 17.071341317953408,
-          "medianReturnPct": 1.9503607888631036,
-          "winRatePct": 50.70422535211267,
-          "profitFactor": 4.921803424655508,
-          "bestTradePct": 282.16001883397735,
+          "meanReturnPct": 14.465910427929773,
+          "medianReturnPct": -1.2102855308219196,
+          "winRatePct": 49.29577464788733,
+          "profitFactor": 4.214468237729808,
+          "bestTradePct": 282.11937792449487,
           "worstTradePct": -28.192383624999994
         },
         "sideways": {
-          "trades": 62,
-          "meanReturnPct": 1.5325211471633857,
-          "medianReturnPct": -5.527839744480707,
-          "winRatePct": 22.58064516129032,
-          "profitFactor": 1.255009688467322,
-          "bestTradePct": 161.80709201171157,
-          "worstTradePct": -17.953877139255102
+          "trades": 59,
+          "meanReturnPct": 2.1381867302150304,
+          "medianReturnPct": -5.30535562818879,
+          "winRatePct": 25.423728813559322,
+          "profitFactor": 1.3677584890438828,
+          "bestTradePct": 161.80204074618945,
+          "worstTradePct": -17.650765053274963
         },
         "unknown": {
           "trades": 43,
-          "meanReturnPct": 5.134856017622082,
+          "meanReturnPct": 5.134727808687728,
           "medianReturnPct": -6.41948777173914,
           "winRatePct": 30.23255813953488,
-          "profitFactor": 1.8644308307156068,
+          "profitFactor": 1.8643746508197312,
           "bestTradePct": 200.12849355670102,
           "worstTradePct": -19.217258653846148
         }
       },
       "exitReasons": {
-        "opposite_indicator": 89,
-        "gap_stop": 20,
-        "atr_stop": 184,
-        "end_of_data": 36
-      }
-    },
-    "turnover_rsi": {
-      "all": {
-        "trades": 0,
-        "meanReturnPct": null,
-        "medianReturnPct": null,
-        "winRatePct": null,
-        "profitFactor": null,
-        "bestTradePct": null,
-        "worstTradePct": null
-      },
-      "byRegime": {
-        "bull": {
-          "trades": 0,
-          "meanReturnPct": null,
-          "medianReturnPct": null,
-          "winRatePct": null,
-          "profitFactor": null,
-          "bestTradePct": null,
-          "worstTradePct": null
-        },
-        "bear": {
-          "trades": 0,
-          "meanReturnPct": null,
-          "medianReturnPct": null,
-          "winRatePct": null,
-          "profitFactor": null,
-          "bestTradePct": null,
-          "worstTradePct": null
-        },
-        "sideways": {
-          "trades": 0,
-          "meanReturnPct": null,
-          "medianReturnPct": null,
-          "winRatePct": null,
-          "profitFactor": null,
-          "bestTradePct": null,
-          "worstTradePct": null
-        },
-        "unknown": {
-          "trades": 0,
-          "meanReturnPct": null,
-          "medianReturnPct": null,
-          "winRatePct": null,
-          "profitFactor": null,
-          "bestTradePct": null,
-          "worstTradePct": null
-        }
-      },
-      "exitReasons": {
-        "opposite_indicator": 0,
-        "gap_stop": 0,
-        "atr_stop": 0,
-        "end_of_data": 0
-      }
-    },
-    "kdj_macd": {
-      "all": {
-        "trades": 867,
-        "meanReturnPct": 3.529907541567651,
-        "medianReturnPct": -3.1033781432511343,
-        "winRatePct": 36.90888119953864,
-        "profitFactor": 1.8452685250268357,
-        "bestTradePct": 431.0531914293036,
-        "worstTradePct": -26.01435366879584
-      },
-      "byRegime": {
-        "bull": {
-          "trades": 334,
-          "meanReturnPct": 2.0477708904564245,
-          "medianReturnPct": -3.0865279724388515,
-          "winRatePct": 34.13173652694611,
-          "profitFactor": 1.5292154427746785,
-          "bestTradePct": 173.6524264366996,
-          "worstTradePct": -20.06243178029997
-        },
-        "bear": {
-          "trades": 204,
-          "meanReturnPct": 1.4200232640784216,
-          "medianReturnPct": -3.480815648387364,
-          "winRatePct": 34.80392156862745,
-          "profitFactor": 1.277550176682278,
-          "bestTradePct": 252.665557429387,
-          "worstTradePct": -23.26050424665178
-        },
-        "sideways": {
-          "trades": 274,
-          "meanReturnPct": 6.60153908231676,
-          "medianReturnPct": -2.956529228741911,
-          "winRatePct": 40.87591240875913,
-          "profitFactor": 2.6643611141738863,
-          "bestTradePct": 431.0531914293036,
-          "worstTradePct": -26.01435366879584
-        },
-        "unknown": {
-          "trades": 55,
-          "meanReturnPct": 5.053961939998499,
-          "medianReturnPct": -1.8149821428571355,
-          "winRatePct": 41.81818181818181,
-          "profitFactor": 2.405667172233692,
-          "bestTradePct": 61.45611026095361,
-          "worstTradePct": -11.472751143107585
-        }
-      },
-      "exitReasons": {
-        "opposite_indicator": 498,
-        "gap_stop": 33,
-        "atr_stop": 294,
-        "end_of_data": 42
-      }
-    },
-    "volume_turnover_macd": {
-      "all": {
-        "trades": 0,
-        "meanReturnPct": null,
-        "medianReturnPct": null,
-        "winRatePct": null,
-        "profitFactor": null,
-        "bestTradePct": null,
-        "worstTradePct": null
-      },
-      "byRegime": {
-        "bull": {
-          "trades": 0,
-          "meanReturnPct": null,
-          "medianReturnPct": null,
-          "winRatePct": null,
-          "profitFactor": null,
-          "bestTradePct": null,
-          "worstTradePct": null
-        },
-        "bear": {
-          "trades": 0,
-          "meanReturnPct": null,
-          "medianReturnPct": null,
-          "winRatePct": null,
-          "profitFactor": null,
-          "bestTradePct": null,
-          "worstTradePct": null
-        },
-        "sideways": {
-          "trades": 0,
-          "meanReturnPct": null,
-          "medianReturnPct": null,
-          "winRatePct": null,
-          "profitFactor": null,
-          "bestTradePct": null,
-          "worstTradePct": null
-        },
-        "unknown": {
-          "trades": 0,
-          "meanReturnPct": null,
-          "medianReturnPct": null,
-          "winRatePct": null,
-          "profitFactor": null,
-          "bestTradePct": null,
-          "worstTradePct": null
-        }
-      },
-      "exitReasons": {
-        "opposite_indicator": 0,
-        "gap_stop": 0,
-        "atr_stop": 0,
-        "end_of_data": 0
+        "opposite_indicator": 87,
+        "gap_stop": 21,
+        "atr_stop": 181,
+        "end_of_data": 37
       }
     }
   },
   "status": "RESEARCH_ONLY",
   "limitations": [
     "Current surviving-stock universe only; historical delisted/ST constituents are not reconstructed.",
-    "Turnover-rate history may be missing; no turnover signal is evaluated where source data is absent.",
+    "Turnover-rate history passed a 95% minimum coverage gate; report includes only rows with valid positive turnover values.",
     "Per-trade event study is not a portfolio equity curve and cannot be interpreted as deployable strategy performance.",
     "All indicator thresholds are exploratory and require untouched walk-forward confirmation."
   ]
