@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Two-consecutive-close MA10 entry/exit portfolio research.
+"""Two-consecutive-close MA10 entry/exit portfolio research (research iteration 1).
 
 MA10 is the only entry/exit trigger. Optional indicators are entry filters only;
 they never replace, delay, or override the dual-day MA10 exit.
