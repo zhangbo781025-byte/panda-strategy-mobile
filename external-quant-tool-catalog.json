@@ -328,5 +328,11 @@
     "promotion": "训练期选模，验证期固定方案，最终连续留出期封存；同时做walk-forward、成本压力、参数邻域、市场分层和数据质量检查。",
     "reject": "仅平台展示收益高、无原始规则、数据不可复现、样本外不稳定、成本后失效、依赖未来信息或幸存者偏差严重者。",
     "statusMeaning": "待接入/待实测不是已验证策略；任何晋级必须附熊猫本地回测报告。"
+  },
+  "integrationWorkflow": {
+    "path": ".github/workflows/research-external-quant-models.yml",
+    "status": "enabled",
+    "schedule": "每周五 09:00 UTC（北京时间17:00）",
+    "note": "首次执行由下一次匹配路径的提交触发；此字段更新用于触发首次研究运行。"
   }
 }
