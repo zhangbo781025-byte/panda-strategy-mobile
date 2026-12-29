@@ -390,9 +390,12 @@
         "qc_low_vol_252d",
         "qc_momentum_volume"
       ],
-      "note": "QuantConnect公开策略的A股日线多头适配，不等同原始美股/做空/日内策略。"
+      "note": "已新增4类QuantConnect公开策略A股适配，首次运行曾因vol252表达式语法错误失败，现已修正并重新运行；等待完整多折回测报告。"
     },
     "worldquantAlpha101": {
+      "version": "worldquant-alpha101-subset-1.1",
+      "runId": 52502173734,
+      "status": "completed_success",
       "formulas": [
         "alpha002",
         "alpha003",
@@ -402,8 +405,35 @@
         "alpha012",
         "alpha101"
       ],
-      "runStatus": "running",
-      "decision": "待最终留出期结果；不预先晋级"
+      "defaultTop4Hold5": {
+        "validationReturnPct": 68.64,
+        "holdoutReturnPct": 34.17,
+        "holdoutMaxDrawdownPct": -15.69,
+        "holdoutSharpe": 1.607,
+        "holdoutTrades": 108,
+        "holdoutPass": false
+      },
+      "robustnessBestObserved": {
+        "topK": 6,
+        "holdSessions": 5,
+        "costMultiplier": 1,
+        "holdoutReturnPct": 34.87,
+        "holdoutMaxDrawdownPct": -14.87,
+        "holdoutSharpe": 1.741,
+        "holdoutTrades": 162
+      },
+      "doubleCostAtTop6Hold5": {
+        "holdoutReturnPct": 24.35,
+        "holdoutMaxDrawdownPct": -16.9,
+        "holdoutSharpe": 1.315,
+        "holdoutTrades": 162
+      },
+      "reverseSignalControl": {
+        "holdoutReturnPct": -41.36,
+        "holdoutSharpe": -2.772
+      },
+      "decision": "promising_candidate_not_promoted",
+      "caveat": "Top6 was identified by inspecting the same final holdout grid, so its apparent threshold pass is not independent confirmation. Treat this holdout as consumed; next test must use nested walk-forward or a future untouched paper-trading period."
     }
   }
 }
