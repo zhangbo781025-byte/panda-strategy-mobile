@@ -26,7 +26,7 @@ def main():
             rs=bs.query_all_stock(day=day)
             items=rows_of(rs)
             stocks=[x for x in items if (x.get("code","").startswith(("sh.6","sz.0","sz.3","sh.688","bj.")))]
-            universe[day]={"rows":len(items),"sample":items[:5],"stockLikeRows":len(stocks),"delistedOrInactiveRows":sum(x.get("tradeStatus")=="0" for x in items)}
+            universe[day]={"rows":len(items),"sample":items[:5],"stockLikeRows":len(stocks),"nonTradingRows":sum(x.get("tradeStatus")=="0" for x in items)}
         result["historicalUniverseSnapshots"]=universe
         fields="date,code,open,high,low,close,preclose,volume,amount,adjustflag,turn,tradestatus,pctChg,isST"
         bars={}
