@@ -3,6 +3,7 @@
 import datetime as dt
 import json
 import math
+import re
 import statistics
 import urllib.parse
 import urllib.request
@@ -21,10 +22,11 @@ def avg(xs):
 
 
 def normalize_market_date(value):
-    raw = str(value or "").strip()[:10].replace("/", "-")
-    if len(raw) == 8 and raw.isdigit():
-        return raw[:4] + "-" + raw[4:6] + "-" + raw[6:8]
-    return raw
+    raw = str(value or "").strip()
+    match = re.match(r"^(\\d{4})[-/]?(\\d{2})[-/]?(\\d{2})", raw)
+    if match:
+        return "-".join(match.groups())
+    return raw[:10].replace("/", "-")
 
 
 def fetch_broad_market_index():
@@ -162,10 +164,10 @@ def validate_index_series(bars):
 
 
 def benchmark_summary(bars, folds):
-    by_date = {x["date"]: x for x in bars}
+    by_date = {normalize_market_date(x.get("date")): x for x in bars}
     returns, coverage = [], []
     for fold in folds:
-        available = [by_date[d] for d in fold if d in by_date]
+        available = [by_date[normalize_market_date(d)] for d in fold if normalize_market_date(d) in by_date]
         coverage.append(len(available)/len(fold)*100 if fold else 0.0)
         if not available or float(available[0]["open"]) <= 0:
             returns.append(None)
@@ -185,7 +187,7 @@ def benchmark_summary(bars, folds):
 def make_features(items):
     out = {}
     for item in items:
-        bars = sorted(item.get("history") or [], key=lambda x: x["date"])
+        bars = sorted(item.get("history") or [], key=lambda x: normalize_market_date(x.get("date")))
         c = [float(x["close"]) for x in bars]
         h = [float(x.get("high", x["close"])) for x in bars]
         l = [float(x.get("low", x["close"])) for x in bars]
@@ -207,7 +209,7 @@ def make_features(items):
                 losses.append(max(-delta, 0))
             gain, loss = sum(gains), sum(losses)
             rsi2 = 100 * gain / (gain + loss) if gain + loss else 50
-            rows[bar["date"]] = {
+            rows[normalize_market_date(bar.get("date"))] = {
                 "bar": bar, "i": i, "close": c[i], "prev_close": c[i-1] if i else None,
                 "ma5": ma(5), "ma10": ma(10), "ma20": ma(20), "ma60": ma(60),
                 "ma20_prev5": ma(20, i-5), "ma60_prev10": ma(60, i-10),
@@ -230,7 +232,7 @@ def make_market_features(bars):
         ma20 = avg(c[i-19:i+1]) if i >= 19 else None
         ma60 = avg(c[i-59:i+1]) if i >= 59 else None
         ma20_prev = avg(c[i-20:i]) if i >= 20 else None
-        result[bar["date"]] = {
+        result[normalize_market_date(bar.get("date"))] = {
             "close": c[i], "ma20": ma20, "ma60": ma60,
             "r20": (c[i]/c[i-20]-1)*100 if i >= 20 else None,
             "r60": (c[i]/c[i-60]-1)*100 if i >= 60 else None,
@@ -491,7 +493,7 @@ def optimize(label, items, market_bars, broad_bars, broad_code, is_etf):
             m["broad_r20"] = b["r20"]
             m["broad_r60"] = b["r60"]
     features = make_features(items)
-    calendar = [x["date"] for x in market_bars]
+    calendar = [normalize_market_date(x.get("date")) for x in market_bars]
     n_windows = min(WINDOWS, len(calendar)//WINDOW_DAYS)
     start = len(calendar)-n_windows*WINDOW_DAYS
     folds = [calendar[start+i*WINDOW_DAYS:start+(i+1)*WINDOW_DAYS] for i in range(n_windows)]
@@ -694,8 +696,8 @@ def optimize(label, items, market_bars, broad_bars, broad_code, is_etf):
 
 
 def benchmark_continuous(bars, dates):
-    by_date = {x["date"]: x for x in bars}
-    selected = [by_date[d] for d in dates if d in by_date]
+    by_date = {normalize_market_date(x.get("date")): x for x in bars}
+    selected = [by_date[normalize_market_date(d)] for d in dates if normalize_market_date(d) in by_date]
     selected.sort(key=lambda x:x["date"])
     coverage = len(selected)/len(dates)*100 if dates else 0.0
     if coverage < 95 or not selected or float(selected[0]["open"]) <= 0:
@@ -878,13 +880,26 @@ def main():
     if len(stocks) < 50 or len(etfs) < 25 or len(market) < 700:
         raise RuntimeError("历史数据覆盖不足，停止策略家族研究")
     broad_code, broad_market, broad_source = fetch_broad_market_index()
-    print("Fetched broad market index", broad_code, "source", broad_source, "bars", len(broad_market), flush=True)
+    expected_dates = {normalize_market_date(x.get("date")) for x in market}
+    broad_dates = {normalize_market_date(x.get("date")) for x in broad_market}
+    broad_overlap = sorted(expected_dates & broad_dates)
+    broad_diagnostics = {
+        "broadBars": len(broad_market), "marketBars": len(market),
+        "broadDateRange": [min(broad_dates), max(broad_dates)] if broad_dates else None,
+        "marketDateRange": [min(expected_dates), max(expected_dates)] if expected_dates else None,
+        "overlapBars": len(broad_overlap),
+        "overlapPct": len(broad_overlap)/len(expected_dates)*100 if expected_dates else 0,
+        "broadSample": sorted(broad_dates)[:3] + sorted(broad_dates)[-3:],
+        "marketSample": sorted(expected_dates)[:3] + sorted(expected_dates)[-3:]
+    }
+    print("Fetched broad market index", broad_code, "source", broad_source, "diagnostics", json.dumps(broad_diagnostics, ensure_ascii=False), flush=True)
     report = {
-        "version": "2026.12.29.family-research.16",
+        "version": "2026.12.29.family-research.17",
         "generatedAt": dt.datetime.now(dt.timezone.utc).isoformat(),
         "dataAsOf": stock.get("asOf"),
         "broadMarketIndex": broad_code,
         "broadMarketSource": broad_source,
+        "broadMarketDiagnostics": broad_diagnostics,
         "stock": optimize("个股", stocks, market, broad_market, broad_code, False),
         "etf": optimize("ETF", etfs, market, broad_market, broad_code, True),
         "researchNote": "六类量化策略、极端涨跌过滤、市场过滤、仓位和股票/ETF比例敏感性比较；训练/验证用于选择，最终210交易日留出期连续验证；基准指数日线需通过价格跳变与日期连续性检查。"
