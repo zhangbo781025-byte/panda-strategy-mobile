@@ -1,14 +1,9 @@
 name: Research Panda Strategy Families
 on:
-  push:
-    paths:
-      - "scripts/research_strategy_families.py"
-      - "stock-pool-data.json"
-      - "recommendations.json"
-      - ".github/workflows/research-strategy-families.yml"
+  # Full 23-family exhaustive search is expensive; run weekly or on demand.
   workflow_dispatch:
   schedule:
-    - cron: '20 8 * * 1-5'
+    - cron: '20 8 * * 5'
 permissions:
   contents: write
 concurrency:
