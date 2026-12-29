@@ -66,6 +66,7 @@ def run_portfolio(by_code, dates, regimes, filter_name, cost_mult=1.0):
             if not row: continue
             sig=by_code[code].get(prev_day) if prev_day else None
             if sig and sig["ma10_sell"]:
+                sell_signals+=1
                 bar=row["bar"]
                 op=float(bar.get("open") or row["close"])
                 prevclose=float(sig["close"])
