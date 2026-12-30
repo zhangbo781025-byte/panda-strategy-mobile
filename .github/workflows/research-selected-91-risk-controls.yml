@@ -1,0 +1,37 @@
+name: Selected 91 stock risk control research
+on:
+  push:
+    paths:
+      - "scripts/research_selected_91_risk_controls.py"
+      - ".github/workflows/research-selected-91-risk-controls.yml"
+      - "stock-pool-data.json"
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: panda-selected-91-risk-controls
+  cancel-in-progress: true
+jobs:
+  research:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Compile and run stock risk-control research
+        run: |
+          python3 -m py_compile scripts/research_strategy_families.py scripts/research_indicator_regimes.py scripts/research_selected_41_ma10.py scripts/research_selected_91_stoploss.py scripts/research_selected_91_stop_modes.py scripts/research_selected_91_risk_controls.py
+          python3 scripts/research_selected_91_risk_controls.py
+      - name: Publish stock risk-control report
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+users.noreply.github.com"
+          git add selected-91-risk-controls.json
+          if git diff --cached --quiet; then
+            echo "Stock risk-control report unchanged."
+          else
+            git commit -m "Publish selected 91 stock risk-control research"
+            git pull --rebase origin main
+            git push
+          fi
