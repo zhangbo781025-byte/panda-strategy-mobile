@@ -963,12 +963,7 @@ function renderEtfRecommendations(data,stale=false){
  box.innerHTML="<div class=card><b>ETF独立策略：固定止损2.3%</b><p class=muted>回测统计：44只有效ETF、700个交易日线；累计收益86.94%，年化25.04%，最大回撤-21.83%，Sharpe 1.126；124笔交易，胜率38.71%，盈利交易48笔，固定止损执行46次。止损收盘确认、次日开盘执行。</p></div><div class=muted>"+esc(data.method)+"</div><div class=recommendation-scroll><table class=etf-pick-table><tr><th>排名</th><th>ETF</th><th>收盘</th><th>策略分</th><th>5日</th><th>10日</th><th>20日</th><th>20日均额</th><th>成交额比</th><th>量比</th><th>年化波动</th><th>CLV</th><th>筛选</th><th>信号</th><th>止损</th></tr>"+items.map((x,i)=>"<tr class='sd-click' data-security-code='"+esc(x.code)+"' data-security-type='etf'><td>"+(i+1)+"</td><td><b>"+esc(x.code)+"</b><br>"+esc(resolveSecurityName(x.code,x.name))+"</td><td>"+Number(x.close).toFixed(3)+"</td><td>"+Number(x.score).toFixed(2)+"</td><td>"+Number(x.r5).toFixed(2)+"%</td><td>"+Number(x.r10).toFixed(2)+"%</td><td>"+Number(x.r20).toFixed(2)+"%</td><td>"+Number(x.amount20).toFixed(2)+"亿</td><td>"+(x.amountRatio==null?"—":x.amountRatio.toFixed(2))+"</td><td>"+(x.volumeRatio==null?"—":x.volumeRatio.toFixed(2))+"</td><td>"+(x.volatility==null?"—":x.volatility.toFixed(1)+"%")+"</td><td>"+Number(x.clv).toFixed(2)+"</td><td>"+(x.strategyEligible?"通过":"未通过")+"</td><td>"+(x.buySignal?"买点":x.sellSignal?"卖点":"观察")+"</td><td>固定2.3%</td></tr>").join("")+"</table></div><p class=muted>未复权备用日线不发正式信号；588110未通过准入时暂停ETF买点。止损收盘确认，次日开盘执行；跳空可能扩大实际亏损。</p>";
  renderDailyTop4();renderHold();holdingSignalAnalysis();collectStrategyAlerts();runAutoSimEngine("etf");renderAutoSim();
 }
-function notifyEtfSignals(data){
- const actionable=(data.items||[]).filter(x=>x.buySignal||x.sellSignal),key="panda_etf_notified_signals_v1",seen=load(key,[]),fresh=actionable.filter(x=>!seen.includes(x.code+":"+x.signal+":"+x.asOf));
- if(!fresh.length)return;
- save(key,seen.concat(fresh.map(x=>x.code+":"+x.signal+":"+x.asOf)).slice(-500));
- if("Notification"in window&&Notification.permission==="granted")fresh.forEach(x=>{try{new Notification("熊猫策略ETF"+x.signal,{body:x.code+" "+x.name+" · "+x.asOf+" · "+x.signalReason,tag:"etf-"+x.code+"-"+x.asOf})}catch(e){console.warn("ETF系统通知失败",e)}});
-}
+function notifyEtfSignals(data){collectStrategyAlerts()}
 async function enableEtfNotifications(){
  if(!("Notification"in window)){alert("当前浏览器不支持网页系统通知。页面内仍会显示买卖信号。");return}
  try{const p=await Notification.requestPermission();alert(p==="granted"?"ETF买卖提醒已授权。请保持熊猫策略桌面工具运行。":"未获得通知权限；买卖信号仍会显示在ETF选股池页面。")}catch(e){alert("通知权限申请失败："+e.message)}
