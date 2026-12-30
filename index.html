@@ -415,28 +415,25 @@ function detailParseBars(lines){return (lines||[]).map(line=>{const a=typeof lin
 function detailRSI(c,n=6){if(c.length<=n)return null;let up=0,down=0;for(let i=c.length-n;i<c.length;i++){const v=c[i]-c[i-1];if(v>0)up+=v;else down-=v}return up+down===0?50:100*up/(up+down)}
 function makeSecurityDetail(code,name,type,bars,quote){
  if(!Array.isArray(bars)||bars.length<60)throw Error("有效日K不足60根，无法完整计算技术指标");
- const c=bars.map(x=>Number(x.close)),last=c.at(-1),prev=c.at(-2),avg=(a,n)=>a.slice(-n).reduce((p,v)=>p+v,0)/n;
- const ma5=avg(c,5),ma10=avg(c,10),ma20=avg(c,20),ma60=avg(c,60),prior10=avg(c.slice(0,-1),10);
- const ret=n=>(last/c.at(-n-1)-1)*100,vol=bars.map(x=>Number(x.volume)||0),v20=vol.slice(-21,-1).reduce((a,b)=>a+b,0)/20,vr=v20>0?vol.at(-1)/v20:null;
- const amounts=bars.slice(-20).map(x=>Number(x.amount)||0).filter(x=>x>0),amount20=amounts.length?amounts.reduce((a,b)=>a+b,0)/amounts.length:null;
- const turnover=Number(quote?.turnover)>0?Number(quote.turnover):(Number(bars.at(-1).turnover)>0?Number(bars.at(-1).turnover):null);
- const rsi=detailRSI(c,6),kdj=calcKDJ(bars),dr=c.slice(-21).slice(1).map((v,i)=>v/c.slice(-21)[i]-1),volatility=dr.length>1?Math.sqrt(dr.reduce((a,b)=>a+b*b,0)/dr.length)*Math.sqrt(250)*100:null;
- const above=last>ma10,abovePrev=prev>prior10;
- const buyReasons=[
-  above?"最新收盘价高于MA10（"+detailFmt(last,3)+" > "+detailFmt(ma10,3)+"）":"最新收盘价未站上MA10",
-  abovePrev?"前一交易日也站在当日MA10上方，满足双日确认":"前一交易日未站稳MA10，双日确认不足",
-  ma10>ma20?"MA10高于MA20，短中期趋势向上":"MA10未高于MA20，趋势排列不合格",
-  ret(5)>0?"5日涨幅为正（"+detailFmt(ret(5))+"%）":"5日涨幅不为正（"+detailFmt(ret(5))+"%）",
-  ret(20)>0?"20日涨幅为正（"+detailFmt(ret(20))+"%）":"20日涨幅不为正（"+detailFmt(ret(20))+"%）"
- ];
- const buy=above&&abovePrev&&ma10>ma20&&ret(5)>0&&ret(20)>0,sellReasons=[];
- if(last<ma10&&prev<prior10)sellReasons.push("连续两日收盘低于各自MA10，触发趋势卖出观察");
- if(last<ma20&&ma10<ma20)sellReasons.push("收盘价低于MA20且MA10低于MA20，短中期趋势转弱");
- if(last<prev&&vr!==null&&vr>=1.8)sellReasons.push("下跌日量比达到"+detailFmt(vr)+"倍，出现放量下跌");
- const holding=(holdings||[]).find(x=>String(x.code)===String(code)),costLoss=holding&&Number(holding.cost)>0?(last/Number(holding.cost)-1)*100:null;
- if(costLoss!==null&&costLoss<=-10)sellReasons.push("当前持仓相对成本回撤"+detailFmt(costLoss)+"%，触及10%止损线");
- return {code,name,type,bars,quote,last,prev,ma5,ma10,ma20,ma60,r3:ret(3),r5:ret(5),r7:ret(7),r20:ret(20),r60:ret(60),volumeRatio:vr,amount20,turnover,rsi,kdj,volatility,asOf:bars.at(-1).date,buy,sell:sellReasons.length>0,buyReasons,sellReasons,costLoss};
+ const c=bars.map(x=>Number(x.close)),last=c.at(-1),prev=c.at(-2),avg=(a,n)=>a.slice(-n).reduce((p,v)=>p+v,0)/n,ma5=avg(c,5),ma10=avg(c,10),ma20=avg(c,20),ma60=avg(c,60),ret=n=>(last/c.at(-n-1)-1)*100;
+ const vols=bars.map(x=>Number(x.volume)||0),v20=avg(vols.slice(-21,-1),20),vr=v20>0?vols.at(-1)/v20:null,amounts=bars.slice(-20).map(x=>Number(x.amount)||0),amount20=avg(amounts,20),turnover=Number(quote?.turnover)>0?Number(quote.turnover):(Number(bars.at(-1).turnover)>0?Number(bars.at(-1).turnover):null),rsi=rsi14Wilder(c),kdj=calcKDJ(bars),dr=c.slice(-21).slice(1).map((v,i)=>v/c.slice(-21)[i]-1),volatility=dr.length>1?Math.sqrt(dr.reduce((a,b)=>a+b*b,0)/dr.length)*Math.sqrt(250)*100:null;
+ const holding=holdings.find(x=>String(x.code)===String(code)),status=holding?strategyPositionStatus(holding,bars):null,isEtf=type==="etf"||isEtfSecurity(code);
+ let buy=false,sellReasons=[],buyReasons=[],strategyScore=null,metrics=null;
+ if(isEtf){
+  metrics=etfStrategyMetrics({code,history:bars,adjustment:bars.at(-1)?.adjustment},window.PANDA_MARKET_SNAPSHOT);strategyScore=metrics?.score??null;buy=!!metrics?.buySignal;
+  buyReasons=["ETF自身MA10双日站上","收盘高于MA20","20日均成交额≥2500万元、成交额比≥0.9","年化波动≤43%、量比≥1.1、CLV≥0.55","评分=5日10%+10日25%+20日65%","588110连续两日站上MA10且高于MA20"];
+  if(metrics?.sellSignal)sellReasons.push("连续两日收盘低于各自MA10，次日开盘退出");
+  if(status?.triggered)sellReasons.push("ETF收盘价触发成本价下方2.3%固定止损，次日开盘执行");
+ }else{
+  metrics=stockStrategyMetrics(bars);strategyScore=metrics?.strategyScore??null;buy=!!(metrics?.entryTrigger&&metrics?.strategyPass);
+  buyReasons=["MA10突破双日确认：前一根收盘不高于前一根MA10，随后连续两根收盘高于各自MA10","V20四因子加权评分≥0.40","RSI14 46–66（权重20%）","量比1.15–1.75（权重25%）","CLV≥0.60（权重45%）","MA10偏离0–5%（权重10%）"];
+  if(metrics?.exitTrigger)sellReasons.push("连续两日收盘低于各自MA10，次日开盘退出");
+  if(status?.triggered)sellReasons.push("个股止损触发：成本初始3.5%或最高收盘价移动6.5%，次日开盘执行");
+ }
+ const costLoss=holding&&Number(holding.cost)>0?(last/Number(holding.cost)-1)*100:null;
+ return {code,name,type,bars,quote,last,prev,ma5,ma10,ma20,ma60,r3:ret(3),r5:ret(5),r7:ret(7),r20:ret(20),r60:ret(60),volumeRatio:vr,amount20,turnover,rsi,kdj,volatility,asOf:bars.at(-1).date,buy,sell:sellReasons.length>0,buyReasons,sellReasons,costLoss,strategyScore,stopStatus:status,strategyMetrics:metrics,isEtf};
 }
+async function openSecurityDetail
 async function openSecurityDetail(code,type="stock"){
  const dialog=document.getElementById("stockDetailDialog"),body=document.getElementById("sdBody");
  document.getElementById("sdTitle").textContent="正在读取 "+code+"…";document.getElementById("sdMeta").textContent="正在读取历史日K和最新报价";body.innerHTML="<p class=muted>正在加载数据…</p>";if(!dialog.open)dialog.showModal();
@@ -450,13 +447,13 @@ async function openSecurityDetail(code,type="stock"){
   const chart=bars.slice(-60),lo=Math.min(...chart.map(x=>x.close)),hi=Math.max(...chart.map(x=>x.close)),range=hi-lo||1,points=chart.map((b,i)=>(i/Math.max(1,chart.length-1)*360).toFixed(1)+","+(104-(b.close-lo)/range*88).toFixed(1)).join(" "),y=104-(d.last-lo)/range*88;
   const marker=d.buy?"<circle cx='360' cy='"+y+"' r='5' fill='#c91f2c'/><text x='350' y='"+Math.max(12,y-9)+"' text-anchor='end' fill='#b42318' font-size='10'>买</text>":d.sell?"<circle cx='360' cy='"+y+"' r='5' fill='#16834a'/><text x='350' y='"+Math.max(12,y-9)+"' text-anchor='end' fill='#187443' font-size='10'>卖</text>":"";
   const rows=[["最新价",detailFmt(quote.price??d.last,3)],["最新收盘",detailFmt(d.last,3)],["前收盘",detailFmt(d.prev,3)],["开盘/最高/最低",[detailFmt(bars.at(-1).open,3),detailFmt(bars.at(-1).high,3),detailFmt(bars.at(-1).low,3)].join(" / ")],["成交量",detailFmt(bars.at(-1).volume,0)],["成交额",detailFmt(Number(bars.at(-1).amount)/1e8)+"亿元"],["换手率",detailFmt(d.turnover)+"%"],["MA5 / MA10",detailFmt(d.ma5,3)+" / "+detailFmt(d.ma10,3)],["MA20 / MA60",detailFmt(d.ma20,3)+" / "+detailFmt(d.ma60,3)],["3/5/7日涨幅",detailFmt(d.r3)+"% / "+detailFmt(d.r5)+"% / "+detailFmt(d.r7)+"%"],["20/60日涨幅",detailFmt(d.r20)+"% / "+detailFmt(d.r60)+"%"],["量比",detailFmt(d.volumeRatio)+"倍"],["20日均成交额",d.amount20===null?"暂无":detailFmt(d.amount20/1e8)+"亿元"],["RSI6",detailFmt(d.rsi)],["KDJ K/D/J",d.kdj?[detailFmt(d.kdj.K,1),detailFmt(d.kdj.D,1),detailFmt(d.kdj.J,1)].join(" / "):"暂无"],["20日年化波动率",detailFmt(d.volatility)+"%"],["PE / PB",detailFmt(quote.pe??cached?.pe)+" / "+detailFmt(quote.pb??cached?.pb)],["数据日期",d.asOf]];
-  body.innerHTML="<div><span class='sd-signal "+(d.buy?"sd-buy":"sd-neutral")+"'>"+(d.buy?"● 买点条件触发":"○ 买点未触发")+"</span><span class='sd-signal "+(d.sell?"sd-sell":"sd-neutral")+"'>"+(d.sell?"● 卖点触发":"○ 卖点未触发")+"</span></div><div class=sd-factor><b>近60个交易日走势与当前信号</b><svg class=sd-chart viewBox='0 0 380 120' preserveAspectRatio='none'><polyline points='"+points+"' fill='none' stroke='#c91f2c' stroke-width='2.4'/>"+marker+"</svg><p class=muted>红点为当前买点条件满足，绿点为当前卖点条件触发；不代表历史成交点。</p></div><div class=sd-factor><b>买卖点具体因素</b><p><button class='sd-signal-btn buy' onclick='showSignalExplanation(\"buy\")'>"+(d.buy?"买入观察点触发":"买入条件未全部满足")+" · 查看原因</button><button class='sd-signal-btn sell' onclick='showSignalExplanation(\"sell\")'>"+(d.sell?"卖出观察点触发":"未触发卖出条件")+" · 查看原因</button></p><p class=muted>买点规则：双日站上MA10、MA10高于MA20、5日和20日涨幅为正。卖点规则：连续两日跌破MA10、趋势转弱、放量下跌或持仓成本触及10%止损线。</p></div><div class=sd-factor><b>全部可用指标</b><table class=sd-data-table><tbody>"+rows.map(x=>"<tr><td class=muted>"+x[0]+"</td><td><b>"+x[1]+"</b></td></tr>").join("")+"</tbody></table></div><div class=sd-factor><b>最近20个交易日日K明细</b><div style='overflow-x:auto'><table class=sd-data-table><tr><th>日期</th><th>开</th><th>高</th><th>低</th><th>收</th><th>量</th><th>额</th></tr>"+bars.slice(-20).reverse().map(b=>"<tr><td>"+esc(b.date)+"</td><td>"+detailFmt(b.open,3)+"</td><td>"+detailFmt(b.high,3)+"</td><td>"+detailFmt(b.low,3)+"</td><td>"+detailFmt(b.close,3)+"</td><td>"+detailFmt(b.volume,0)+"</td><td>"+detailFmt(Number(b.amount)/1e8)+"亿</td></tr>").join("")+"</table></div></div>";
+  body.innerHTML="<div><span class='sd-signal "+(d.buy?"sd-buy":"sd-neutral")+"'>"+(d.buy?"● 买点条件触发":"○ 买点未触发")+"</span><span class='sd-signal "+(d.sell?"sd-sell":"sd-neutral")+"'>"+(d.sell?"● 卖点触发":"○ 卖点未触发")+"</span></div><div class=sd-factor><b>近60个交易日走势与当前信号</b><svg class=sd-chart viewBox='0 0 380 120' preserveAspectRatio='none'><polyline points='"+points+"' fill='none' stroke='#c91f2c' stroke-width='2.4'/>"+marker+"</svg><p class=muted>红点为当前买点条件满足，绿点为当前卖点条件触发；不代表历史成交点。</p></div><div class=sd-factor><b>买卖点具体因素</b><p><button class='sd-signal-btn buy' onclick='showSignalExplanation(\"buy\")'>"+(d.buy?"买入观察点触发":"买入条件未全部满足")+" · 查看原因</button><button class='sd-signal-btn sell' onclick='showSignalExplanation(\"sell\")'>"+(d.sell?"卖出观察点触发":"未触发卖出条件")+" · 查看原因</button></p><p class=muted>买点规则："+"(d.isEtf?"ETF：MA10双日站上+MA20+588110准入+量价过滤，评分5/10/20日=10/25/65":"个股：MA10突破双日确认+V20四因子加权评分≥40分")+". 卖点规则：连续两日收盘跌破MA10，或触发ETF固定2.3%/个股初始3.5%+移动6.5%止损；收盘确认后次日开盘执行。</p></div><div class=sd-factor><b>全部可用指标</b><table class=sd-data-table><tbody>"+rows.map(x=>"<tr><td class=muted>"+x[0]+"</td><td><b>"+x[1]+"</b></td></tr>").join("")+"</tbody></table></div><div class=sd-factor><b>最近20个交易日日K明细</b><div style='overflow-x:auto'><table class=sd-data-table><tr><th>日期</th><th>开</th><th>高</th><th>低</th><th>收</th><th>量</th><th>额</th></tr>"+bars.slice(-20).reverse().map(b=>"<tr><td>"+esc(b.date)+"</td><td>"+detailFmt(b.open,3)+"</td><td>"+detailFmt(b.high,3)+"</td><td>"+detailFmt(b.low,3)+"</td><td>"+detailFmt(b.close,3)+"</td><td>"+detailFmt(b.volume,0)+"</td><td>"+detailFmt(Number(b.amount)/1e8)+"亿</td></tr>").join("")+"</table></div></div>";
  }catch(e){body.innerHTML="<p class=warn>读取详情失败："+esc(e.message)+"。未用演示数据补位。</p>";document.getElementById("sdTitle").textContent=code+" · 数据暂不可用";document.getElementById("sdMeta").textContent="详情读取失败"}
 }
 function showSignalExplanation(which){
  const d=SECURITY_DETAIL_CACHE;if(!d)return;const buy=which==="buy",items=buy?d.buyReasons:(d.sellReasons.length?d.sellReasons:["当前未触发卖出条件：未观察到趋势破位、放量下跌或成本止损条件"]);
  const dlg=document.getElementById("signalExplainDialog");document.getElementById("signalExplainTitle").textContent=(buy?"买入观察点":"卖出观察点")+" · "+d.name+"（"+d.code+"）";document.getElementById("signalExplainMeta").textContent="信号日期："+d.asOf;
- document.getElementById("signalExplainBody").innerHTML="<div class=sd-factor><b>逐项触发说明</b>"+items.map((x,i)=>"<p>"+(i+1)+". "+esc(x)+"</p>").join("")+"</div><div class=sd-factor><b>对应指标数值</b><p>收盘 "+detailFmt(d.last,3)+"；MA10 "+detailFmt(d.ma10,3)+"；MA20 "+detailFmt(d.ma20,3)+"；5日涨幅 "+detailFmt(d.r5)+"%；20日涨幅 "+detailFmt(d.r20)+"%；量比 "+detailFmt(d.volumeRatio)+"倍；持仓成本回撤 "+(d.costLoss===null?"暂无":detailFmt(d.costLoss)+"%")+"</p></div><p class=muted>这是根据当前日K计算的规则解释，不是预测或实际成交记录。正式执行仍须服从588110市场准入、T+1、仓位上限和策略风控。</p>";
+ document.getElementById("signalExplainBody").innerHTML="<div class=sd-factor><b>逐项触发说明</b>"+items.map((x,i)=>"<p>"+(i+1)+". "+esc(x)+"</p>").join("")+"</div><div class=sd-factor><b>对应指标数值</b><p>收盘 "+detailFmt(d.last,3)+"；MA10 "+detailFmt(d.ma10,3)+"；MA20 "+detailFmt(d.ma20,3)+"；5日涨幅 "+detailFmt(d.r5)+"%；20日涨幅 "+detailFmt(d.r20)+"%；量比 "+detailFmt(d.volumeRatio)+"倍；持仓成本回撤 "+(d.costLoss===null?"暂无":detailFmt(d.costLoss)+"%")+"</p></div><p class=muted>这是根据当前日K计算的规则解释，不是预测或实际成交记录。ETF买点须通过588110市场准入；个股按V20条件独立运行；两套止损均收盘确认后次日开盘执行。网页只提示信号，不会自动下单。</p>";
  if(!dlg.open)dlg.showModal();
 }
 
