@@ -96,6 +96,19 @@ FILTERS={
  "RSI47-66+收盘位置>=0.70+换手比1.3-1.8": lambda x: x["rsi"] is not None and 47<=x["rsi"]<=66 and x["clv"] is not None and x["clv"]>=0.70 and x["tr"] is not None and 1.3<=x["tr"]<=1.8,
  "RSI47-66+阳线实体>=0.5ATR+量比1.2-1.8": lambda x: x["rsi"] is not None and 47<=x["rsi"]<=66 and x["body_atr"] is not None and x["body_atr"]>=0.5 and x["vr"] is not None and 1.2<=x["vr"]<=1.8,
  "RSI47-66+个股趋势+收盘位置>=0.70": lambda x: x["rsi"] is not None and 47<=x["rsi"]<=66 and x["trend_bull"] and x["clv"] is not None and x["clv"]>=0.70,
+
+ "RSI47-66+RSI三日连续改善": lambda x: x["rsi"] is not None and 47<=x["rsi"]<=66 and x["rsi_rising3"],
+ "RSI47-66+RSI三日改善幅度>=3": lambda x: x["rsi"] is not None and 47<=x["rsi"]<=66 and x["rsi_delta3"] is not None and x["rsi_delta3"]>=3,
+ "RSI47-66+量比1.0-1.5": lambda x: x["rsi"] is not None and 47<=x["rsi"]<=66 and x["vr"] is not None and 1.0<=x["vr"]<=1.5,
+ "RSI47-66+量比1.1-1.6": lambda x: x["rsi"] is not None and 47<=x["rsi"]<=66 and x["vr"] is not None and 1.1<=x["vr"]<=1.6,
+ "RSI47-66+量比1.3-2.0": lambda x: x["rsi"] is not None and 47<=x["rsi"]<=66 and x["vr"] is not None and 1.3<=x["vr"]<=2.0,
+ "RSI47-66+换手比1.1-1.6": lambda x: x["rsi"] is not None and 47<=x["rsi"]<=66 and x["tr"] is not None and 1.1<=x["tr"]<=1.6,
+ "RSI47-66+换手比1.2-2.0": lambda x: x["rsi"] is not None and 47<=x["rsi"]<=66 and x["tr"] is not None and 1.2<=x["tr"]<=2.0,
+ "RSI47-66+换手比1.3-2.0": lambda x: x["rsi"] is not None and 47<=x["rsi"]<=66 and x["tr"] is not None and 1.3<=x["tr"]<=2.0,
+ "仅量比1.0-1.5": lambda x: x["vr"] is not None and 1.0<=x["vr"]<=1.5,
+ "仅量比1.3-2.0": lambda x: x["vr"] is not None and 1.3<=x["vr"]<=2.0,
+ "仅换手比1.1-1.6": lambda x: x["tr"] is not None and 1.1<=x["tr"]<=1.6,
+ "仅换手比1.3-2.0": lambda x: x["tr"] is not None and 1.3<=x["tr"]<=2.0,
  # Broad-market index tests use validated CSI All Share (000985), falling back to Shanghai Composite (000001).
  "仅中证全指/上证牛市环境+MA10": lambda x: x["broad_market_bull"],
  "V9+中证全指/上证牛市环境": lambda x: x["rsi"] is not None and 48<=x["rsi"]<=67 and x["vr"] is not None and 1.2<=x["vr"]<=1.8 and x["tr"] is not None and 1.2<=x["tr"]<=1.8 and x["broad_market_bull"],
@@ -114,6 +127,22 @@ for rlo,rhi in [(47,66),(47,67),(48,66),(48,67),(49,66),(49,67)]:
                     x["tr"] is not None and tlo<=x["tr"]<=thi)
             GRID_FILTERS[base]=base_filter
             GRID_FILTERS[base+"+MACD柱改善"]=lambda x,fn=base_filter: fn(x) and x["macd_rising"]
+
+
+# Additional one-factor grids isolate volume and turnover from each other.
+for rlo,rhi in [(45,70),(47,66),(47,67),(48,67),(49,67),(50,70)]:
+    for vlo,vhi in [(1.00,1.50),(1.10,1.60),(1.20,1.80),(1.30,2.00),(1.00,2.00),(1.50,2.50)]:
+        base=f"RSI{rlo}-{rhi}+单独量比{vlo:g}-{vhi:g}"
+        def fn(x,rlo=rlo,rhi=rhi,vlo=vlo,vhi=vhi):
+            return x["rsi"] is not None and rlo<=x["rsi"]<=rhi and x["vr"] is not None and vlo<=x["vr"]<=vhi
+        GRID_FILTERS[base]=fn
+        GRID_FILTERS[base+"+MACD柱改善"]=lambda x,fn=fn: fn(x) and x["macd_rising"]
+    for tlo,thi in [(1.00,1.50),(1.10,1.60),(1.20,1.80),(1.30,2.00),(1.00,2.00),(1.50,2.50)]:
+        base=f"RSI{rlo}-{rhi}+单独换手比{tlo:g}-{thi:g}"
+        def fn(x,rlo=rlo,rhi=rhi,tlo=tlo,thi=thi):
+            return x["rsi"] is not None and rlo<=x["rsi"]<=rhi and x["tr"] is not None and tlo<=x["tr"]<=thi
+        GRID_FILTERS[base]=fn
+        GRID_FILTERS[base+"+MACD柱改善"]=lambda x,fn=fn: fn(x) and x["macd_rising"]
 
 def calc_stats(eq,trades,n):
     if not eq: return {"trades":0,"totalReturnPct":None}
@@ -136,7 +165,6 @@ def calc_stats(eq,trades,n):
     }
 
 def run_one(rows, filt, code):
-    bars=[x["bar"] for x in rows]
     buy_exec={}; sell_exec={}
     for i in range(2,len(rows)-1):
         a,b,c,nxt=rows[i-2],rows[i-1],rows[i],rows[i+1]
@@ -146,24 +174,45 @@ def run_one(rows, filt, code):
         if b["close"]<b["ma10"] and c["close"]<c["ma10"]:
             sell_exec[nxt["date"]]=True
     cash=1.0; shares=0.0; active=None; eq=[]; trades=[]; skipped=0
-    for row in rows:
+    missing_open=0; blocked_limit_up=0; blocked_limit_down=0; pending_exit=False
+    for i,row in enumerate(rows):
         day=row["date"]; sold=False
-        if active and sell_exec.get(day):
-            op=float(row["bar"]["open"])
-            proceeds=shares*op*(1-SELL_COST)
-            trades.append((proceeds/active["entryCapital"]-1)*100)
-            cash+=proceeds; shares=0.0; active=None; sold=True
+        try: op=float(row["bar"].get("open"))
+        except (TypeError,ValueError): op=0.0
+        prev_close=rows[i-1]["close"] if i else None
+        limit_pct=0.195 if str(code).startswith(("300","688")) else 0.095
+        if active and (sell_exec.get(day) or pending_exit):
+            if op<=0 or prev_close is None:
+                missing_open+=1; pending_exit=True
+            else:
+                lower=prev_close*(1-limit_pct)
+                high=float(row["bar"].get("high") or row["close"])
+                low=float(row["bar"].get("low") or row["close"])
+                locked_down=(op<=lower*1.001 and high<=lower*1.001 and low>=lower*0.999)
+                if locked_down:
+                    blocked_limit_down+=1; pending_exit=True
+                else:
+                    proceeds=shares*op*(1-SELL_COST)
+                    trades.append((proceeds/active["entryCapital"]-1)*100)
+                    cash+=proceeds; shares=0.0; active=None; sold=True; pending_exit=False
         if not active and not sold:
             candidates=buy_exec.get(day,[])
             if candidates:
                 sig=candidates[0]
                 if filt(sig):
-                    op=float(row["bar"].get("open") or row["close"])
-                    limit_pct=0.195 if str(code).startswith(("300","688")) else 0.095
-                    if op>0 and op < sig["close"]*(1+limit_pct):
-                        shares=cash/(op*(1+BUY_COST))
-                        active={"entryCapital":cash,"entryDate":day,"entryPrice":op}
-                        cash=0.0
+                    if op<=0 or prev_close is None:
+                        missing_open+=1
+                    else:
+                        upper=prev_close*(1+limit_pct)
+                        high=float(row["bar"].get("high") or row["close"])
+                        low=float(row["bar"].get("low") or row["close"])
+                        locked_up=(op>=upper*0.999 and low>=upper*0.999 and high<=upper*1.001)
+                        if locked_up:
+                            blocked_limit_up+=1
+                        else:
+                            shares=cash/(op*(1+BUY_COST))
+                            active={"entryCapital":cash,"entryDate":day,"entryPrice":op}
+                            cash=0.0
                 else: skipped+=1
         nav=cash+(shares*row["close"]*(1-SELL_COST) if active else 0.0)
         eq.append(nav)
@@ -173,6 +222,9 @@ def run_one(rows, filt, code):
         trades.append((proceeds/active["entryCapital"]-1)*100)
     out=calc_stats(eq,trades,len(rows))
     out["filteredSignalsSkipped"]=skipped
+    out["missingOpenExecutions"]=missing_open
+    out["blockedLimitUpBuys"]=blocked_limit_up
+    out["blockedLimitDownSells"]=blocked_limit_down
     return out
 
 def audit_ma10_entry_events(rows):
@@ -276,6 +328,8 @@ def main():
                     "macd_bull":dif is not None and dea is not None and dif>dea,
                     "macd_hist_positive":hist is not None and hist>0,
                     "rsi_rising":f.get("rsi14") is not None and prev.get("rsi14") is not None and f["rsi14"]>prev["rsi14"],
+                    "rsi_delta3":f.get("rsi14")-rows0[i-3].get("rsi14") if i>=3 and f.get("rsi14") is not None and rows0[i-3].get("rsi14") is not None else None,
+                    "rsi_rising3":i>=3 and all(rows0[j].get("rsi14") is not None and rows0[j-1].get("rsi14") is not None and rows0[j].get("rsi14")>rows0[j-1].get("rsi14") for j in range(i-2,i+1)),
                     "kdj_bull":k is not None and d is not None and k>d,
                     "trend_bull":ma20 is not None and ma60 is not None and f["close"]>ma20 and ma20>ma60,
                     "bullish_volume":vr is not None and vr>=1.2 and f["close"]>op,
@@ -380,18 +434,18 @@ def main():
         return out
     entry_event_summary=combine_event_audits(entry_event_audits)
     report={
-      "version":"selected-41-ma10.9.0","generatedAt":dt.datetime.now(dt.timezone.utc).isoformat(),
+      "version":"selected-41-ma10.10.0","generatedAt":dt.datetime.now(dt.timezone.utc).isoformat(),
       "dataAsOf":raw.get("asOf"),"requestedCount":len(WATCHLIST),"testedCount":len(result),
       "missing":missing,"dataQualityAudit":audit,
       "method":{"core":"MA10 only: prior close at/below MA10, then two consecutive closes above MA10; buy next session open. Sell after two consecutive closes below MA10; sell next session open.",
         "filters":"Auxiliary indicators only filter confirmed MA10 buy signals; no auxiliary indicator independently triggers an entry or exit.",
         "candidate":"RSI 48-67 + volume ratio 1.2-1.8 + turnover ratio 1.2-1.8; based on broad-universe V9 candidate, not yet promoted as final.",
         "costs":{"buy":BUY_COST,"sell":SELL_COST,"commissionEachSide":0.00025,"transferEachSide":0.00001,"stampDutySell":0.0005,"slippageEachSide":0.001},
-        "execution":"Next-session open only; missing or invalid OHLC rows fail the quality gate rather than silently substituting close for open. Opening-gap filter uses 19.5% for ChiNext/STAR and 9.5% for main-board stocks; per-stock independent 100%-capital normalized simulation, idle cash otherwise. Each stock is a separate standalone backtest, not a combined portfolio.",
+        "execution":"Next-session open only; missing open prices are not replaced with close. The simulator checks locked limit-up buys and carries a sell signal forward when the next session is locked at limit-down, using approximate 19.5% ChiNext/STAR and 9.5% main-board thresholds. ST/new-listing special limits and corporate-action-adjusted price-limit boundaries are not fully modeled. Each stock is a separate standalone backtest, not a combined portfolio.",
         "data":"Forward-adjusted daily OHLCV and turnover from repository stock-pool-data.json; actual turnover ratio requires adequate valid daily turnover observations. 588110 marketVane tests are kept separate from broad-market tests. Broad-market reference is validated CSI All Share (000985), falling back to Shanghai Composite (000001), aligned to stock dates; bull regime requires close>MA60, MA20>MA60, and MA20 above its 5-session-prior MA20.",
         "limitations":["The 41 names are a user-selected current watchlist, not a point-in-time historical universe; survivorship bias remains.","No historical delisted/ST constituents are added.","Limit-up/down queues, suspensions, market impact and minimum RMB 5 commission are not fully modeled.","Short histories are retained and flagged; they are not silently treated as full-length comparisons.","Returns are historical simulations, not forecasts or guarantees."]},
       "broadMarketReference":{"code":broad_code,"source":broad_source,"bars":len(broad_bars),"firstDate":broad_bars[0].get("date") if broad_bars else None,"lastDate":broad_bars[-1].get("date") if broad_bars else None},
-      "filters":list(FILTERS),"independentFactorTests":[k for k in FILTERS if k.startswith(("仅量比","仅换手比","仅RSI","RSI47-66+","量比1.2-1.8+","换手比1.3-1.8+"))],"summaryByFilter":summaries,"summaryByFilterFullHistoryOnly":full_summaries,"fullHistoryStockCount":len(full_history),"sectorSummariesFullHistoryOnly":sector_summaries,"ma10EntryEventAuditByStock":entry_event_audits,"ma10EntryEventAuditSummary":entry_event_summary,"fineGrid":{"filtersTested":len(GRID_FILTERS),"summaryByFilter":grid_summaries,"rankingByMedianReturnFullHistory":grid_return[:20],"rankingByMedianSharpeFullHistory":grid_sharpe[:20]},"stocks":result,
+      "filters":list(FILTERS),"gridDesign":{"combinedFilters":588,"additionalSingleFactorGridFilters":144,"totalGridFilters":len(GRID_FILTERS),"purpose":"separate volume-only and turnover-only grids under unchanged MA10-confirmed signals"},"independentFactorTests":[k for k in FILTERS if k.startswith(("仅量比","仅换手比","仅RSI","RSI47-66+","量比1.2-1.8+","换手比1.3-1.8+"))],"summaryByFilter":summaries,"summaryByFilterFullHistoryOnly":full_summaries,"fullHistoryStockCount":len(full_history),"sectorSummariesFullHistoryOnly":sector_summaries,"ma10EntryEventAuditByStock":entry_event_audits,"ma10EntryEventAuditSummary":entry_event_summary,"fineGrid":{"filtersTested":len(GRID_FILTERS),"summaryByFilter":grid_summaries,"rankingByMedianReturnFullHistory":grid_return[:20],"rankingByMedianSharpeFullHistory":grid_sharpe[:20]},"stocks":result,
       "status":"RESEARCH_ONLY"
     }
     OUT.write_text(json.dumps(report,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
