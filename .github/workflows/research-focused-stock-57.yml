@@ -1,11 +1,5 @@
 name: Archived legacy research (disabled)
 on:
-  push:
-    paths:
-      - "scripts/research_strategy_families.py"
-      - "scripts/research_focused_stock_57.py"
-      - "stock-pool-data.json"
-      - ".github/workflows/research-focused-stock-57.yml"
   workflow_dispatch:
 permissions:
   contents: write
