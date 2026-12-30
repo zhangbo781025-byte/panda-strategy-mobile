@@ -29,7 +29,10 @@ jobs:
         id: refresh
         continue-on-error: true
         run: python3 scripts/refresh_stock_pool.py
-      - name: Enrich turnover-rate history from Eastmoney
+      - name: Install Baostock turnover data client
+        if: always()
+        run: pip install baostock
+      - name: Enrich turnover-rate history from Baostock and Eastmoney
         if: always() && hashFiles('stock-pool-data.json') != ''
         continue-on-error: true
         run: |
