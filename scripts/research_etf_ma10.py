@@ -156,7 +156,7 @@ def rank_score(f, mode):
     return .25 * f["r5"] + .50 * f["r10"] + .25 * f["r20"]
 
 
-def simulate(dates, features, market, cfg, stop_pct=None):
+def simulate(dates, features, market, cfg, stop_pct=None, trailing_pct=None):
     cash = 1.0
     positions = {}
     pending_sells = set()
@@ -201,7 +201,7 @@ def simulate(dates, features, market, cfg, stop_pct=None):
             budget = min(cash, equity_open / MAX_POSITIONS)
             shares = budget * (1 - BUY_COST) / op
             cash -= budget
-            positions[code] = {"shares": shares, "entry": op, "last_close": op}
+            positions[code] = {"shares": shares, "entry": op, "last_close": op, "peak_close": op}
         pending_buys = []
 
         # Mark to close and queue only two-day MA10 sell signals.
@@ -212,9 +212,12 @@ def simulate(dates, features, market, cfg, stop_pct=None):
             pos["last_close"] = f["close"]
             if f["below10x2"]:
                 pending_sells.add(code)
-            if stop_pct is not None and f["close"] <= pos["entry"] * (1 - stop_pct):
+            fixed_hit = stop_pct is not None and f["close"] <= pos["entry"] * (1 - stop_pct)
+            trailing_hit = trailing_pct is not None and f["close"] <= pos["peak_close"] * (1 - trailing_pct)
+            if fixed_hit or trailing_hit:
                 pending_sells.add(code)
                 pending_stops.add(code)
+            pos["peak_close"] = max(pos["peak_close"], f["close"])
 
         equity = cash + sum(p["shares"] * p["last_close"] for p in positions.values())
         peak = max(peak, equity)
