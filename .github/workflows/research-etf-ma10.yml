@@ -24,9 +24,13 @@ jobs:
         run: |
           python3 - <<'PY'
           import json,sys
-          d=json.load(open("recommendations.json",encoding="utf-8"))
+          raw=open("recommendations.json",encoding="utf-8").read()
+          if raw.endswith("\\n"): raw=raw[:-2]
+          d=json.loads(raw)
           etfs=[x for x in d.get("items",[]) if x.get("adjustment")=="前复权" and len(x.get("history") or [])>=180]
-          m=json.load(open("stock-pool-data.json",encoding="utf-8"))
+          raw=open("stock-pool-data.json",encoding="utf-8").read()
+          if raw.endswith("\\n"): raw=raw[:-2]
+          m=json.loads(raw)
           vane=m.get("marketVane") or []
           print("Adjusted ETF histories:",len(etfs),"588110 bars:",len(vane),"asOf:",d.get("asOf"))
           if len(etfs)<30 or len(vane)<180: sys.exit("Insufficient ETF/market history")
