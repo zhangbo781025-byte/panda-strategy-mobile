@@ -157,6 +157,7 @@ def main():
             cached["buySignal"]=False
             cached["sellSignal"]=False
             cached["v20Pass"]=False
+            cached["v20Eligible"]=False
             cached["dataStatus"]="缓存历史（本次行情源失败）"
             cached["refreshError"]=failed.get("error")
             results.append(cached)
