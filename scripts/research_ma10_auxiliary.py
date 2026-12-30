@@ -120,6 +120,31 @@ for rlo,rhi in [(47,67),(48,65),(48,66),(48,67)]:
     for vlo,vhi in [(1.1,1.7),(1.15,1.8),(1.2,1.8),(1.25,1.85),(1.3,1.8)]:
       FILTERS[f"{p}+量比{vlo:g}-{vhi:g}+换手比{tlo:g}-{thi:g}"]=lambda x,rlo=rlo,rhi=rhi,vlo=vlo,vhi=vhi,tlo=tlo,thi=thi: x["rsi"] is not None and rlo<=x["rsi"]<=rhi and x["volume_ratio"] is not None and vlo<=x["volume_ratio"]<=vhi and x["turnover_ratio"] is not None and tlo<=x["turnover_ratio"]<=thi
 
+
+# V9 dense local search around the best RSI48-67 / participation 1.2-1.8 region.
+# Volume ratio and turnover ratio bounds are varied independently to measure incremental value.
+FINE_GRID_FILTERS=[]
+_FINE_RSI=[(47,66),(47,67),(48,66),(48,67),(49,66),(49,67)]
+_FINE_VOL=[(1.10,1.70),(1.15,1.75),(1.20,1.75),(1.20,1.80),(1.25,1.75),(1.25,1.80),(1.30,1.80)]
+_FINE_TURN=[(1.10,1.70),(1.15,1.75),(1.20,1.75),(1.20,1.80),(1.25,1.75),(1.25,1.80),(1.30,1.80)]
+for rlo,rhi in _FINE_RSI:
+    p=f"RSI{rlo}-{rhi}"
+    for vlo,vhi in _FINE_VOL:
+        for tlo,thi in _FINE_TURN:
+            name=f"{p}+量比{vlo:g}-{vhi:g}+换手比{tlo:g}-{thi:g}"
+            FILTERS[name]=lambda x,rlo=rlo,rhi=rhi,vlo=vlo,vhi=vhi,tlo=tlo,thi=thi: (
+                x["rsi"] is not None and rlo<=x["rsi"]<=rhi and
+                x["volume_ratio"] is not None and vlo<=x["volume_ratio"]<=vhi and
+                x["turnover_ratio"] is not None and tlo<=x["turnover_ratio"]<=thi)
+            FINE_GRID_FILTERS.append(name)
+            macd_name=name+"+MACD柱改善"
+            FILTERS[macd_name]=lambda x,rlo=rlo,rhi=rhi,vlo=vlo,vhi=vhi,tlo=tlo,thi=thi: (
+                x["macd_rising"] and x["rsi"] is not None and rlo<=x["rsi"]<=rhi and
+                x["volume_ratio"] is not None and vlo<=x["volume_ratio"]<=vhi and
+                x["turnover_ratio"] is not None and tlo<=x["turnover_ratio"]<=thi)
+            FINE_GRID_FILTERS.append(macd_name)
+
+
 def rank_values(values):
  pairs=sorted((v,i) for i,v in enumerate(values))
  ranks=[0.0]*len(values); k=0
@@ -264,7 +289,7 @@ def main():
  results={k:run(v) for k,v in FILTERS.items()}
  correlation=corr_report(bycode)
  ranked=sorted([{"filter":k,**v} for k,v in results.items()],key=lambda x:x.get("sharpe") if x.get("sharpe") is not None else -999,reverse=True)
- report={"version":"ma10-auxiliary-factor-research.8","generatedAt":dt.datetime.now(dt.timezone.utc).isoformat(),
+ report={"version":"ma10-auxiliary-factor-research.9","generatedAt":dt.datetime.now(dt.timezone.utc).isoformat(),
  "dataAsOf":raw.get("asOf"),"universe":{"stocks":len(bycode),"sessions":len(dates),"start":dates[0],"end":dates[-1],"eligibleAudit":audit},
  "method":{"entry":"Only prior close <= MA10 then two consecutive closes > MA10; fill next session open.",
  "exit":"Only two consecutive closes < MA10; fill next session open. No indicator can trigger exits.",
@@ -291,6 +316,18 @@ def main():
  "Sixth refinement independently varies volume-ratio and turnover-ratio bounds to test their incremental contribution.",
  "Chip distribution is a closing-price volume proxy, not actual shareholder cost distribution.",
  "PE factor excluded because point-in-time historical PE is absent from the available dataset."],
+ "fineGridSummary":{
+ "filtersTested":len(FINE_GRID_FILTERS),
+ "rankingByReturn":sorted([{"filter":k,**results[k]} for k in FINE_GRID_FILTERS],key=lambda x:x.get("totalReturnPct",-999),reverse=True)[:20],
+ "rankingBySharpe":sorted([{"filter":k,**results[k]} for k in FINE_GRID_FILTERS],key=lambda x:x.get("sharpe",-999),reverse=True)[:20]
+ },
+ "desktopToolCoreComparison":{
+ "desktopCoreRule":"MA10 double-close confirmation for entries and exits; this is the core timing rule only, not the full multi-factor Top4 ranker.",
+ "baseline":results["MA10基准"],
+ "bestFineGridByReturn":sorted([{"filter":k,**results[k]} for k in FINE_GRID_FILTERS],key=lambda x:x.get("totalReturnPct",-999),reverse=True)[0],
+ "bestFineGridBySharpe":sorted([{"filter":k,**results[k]} for k in FINE_GRID_FILTERS],key=lambda x:x.get("sharpe",-999),reverse=True)[0],
+ "scopeWarning":"The available historical daily dataset does not reconstruct point-in-time financial-quality/valuation/growth inputs or the complete production Top4 score. This is a same-engine comparison against the desktop tool's MA10 core trigger, not a full end-to-end reproduction of its live Top4 ranking."
+ },
  "status":"RESEARCH_ONLY"}
  OUT.write_text(json.dumps(report,ensure_ascii=False,indent=2),encoding="utf-8")
  print(json.dumps({"asOf":report["dataAsOf"],"stocks":len(bycode),"sessions":len(dates),"top":ranked[:12]},ensure_ascii=False),flush=True)
