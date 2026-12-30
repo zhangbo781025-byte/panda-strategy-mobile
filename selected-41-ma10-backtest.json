@@ -1,6 +1,6 @@
 {
-  "version": "selected-41-ma10.28.0",
-  "generatedAt": "2026-12-30T06:54:08.572644+00:00",
+  "version": "selected-41-ma10.29.0",
+  "generatedAt": "2026-12-30T07:07:47.962088+00:00",
   "dataAsOf": "2026-12-30",
   "requestedCount": 41,
   "testedCount": 3,
@@ -398,7 +398,7 @@
   },
   "broadMarketReference": {
     "code": "000001",
-    "source": "东方财富",
+    "source": "腾讯财经",
     "bars": 760,
     "firstDate": "2023-11-14",
     "lastDate": "2026-12-30"
@@ -478,8 +478,8 @@
     "V9+中证全指/上证牛市环境",
     "RSI47-66+量比1.2-1.8+中证全指/上证牛市"
   ],
-  "comparisonVersion": "r864-r1-four-way.2",
-  "comparisonMethod": "All variants use the same MA10 dual-confirmation and next-open simulator with identical normal costs. r864 scoring is reconstructed from the committed desktop index.html and is not the unavailable original full source. Fixed comparison feature mapping: MA20 and MA60 are now explicitly passed into r864_core; previous version omitted MA20, making r864_core impossible to pass. Historical market guard remains approximated by 588110 two-day bullish regime plus <=3% distance from its MA10. The app's personal-holdings stop condition cannot be reproduced in this stock-universe test; exit simulation is common MA10 dual-confirmation for all four variants.",
+  "comparisonVersion": "r864-r1-four-way.3",
+  "comparisonMethod": "All variants use the same MA10 dual-confirmation and next-open simulator with identical normal costs. r864 scoring is reconstructed from the committed desktop index.html and is not the unavailable original full source. Fixed comparison feature mapping: MA20 and MA60 are explicitly passed into r864_core. Defensive optional access is used for MA10-gap features to prevent one incomplete feature record from aborting a stock run. Historical market guard remains approximated by 588110 two-day bullish regime plus <=3% distance from its MA10. The app's personal-holdings stop condition cannot be reproduced in this stock-universe test; exit simulation is common MA10 dual-confirmation for all four variants.",
   "comparisonSummary": {
     "A_r864原版桌面策略": {
       "stocksTested": 1,
