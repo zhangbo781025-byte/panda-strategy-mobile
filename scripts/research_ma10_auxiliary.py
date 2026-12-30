@@ -96,6 +96,17 @@ for rlo,rhi in [(42,65),(44,65),(45,62),(45,65),(45,68),(46,66),(47,65),(48,66),
     FILTERS[f"{base}+换手比{vlo:g}-{vhi:g}"]=lambda x,rlo=rlo,rhi=rhi,vlo=vlo,vhi=vhi: x["rsi"] is not None and rlo<=x["rsi"]<=rhi and x["turnover_ratio"] is not None and vlo<=x["turnover_ratio"]<=vhi
     FILTERS[f"{base}+量比及换手比{vlo:g}-{vhi:g}"]=lambda x,rlo=rlo,rhi=rhi,vlo=vlo,vhi=vhi: x["rsi"] is not None and rlo<=x["rsi"]<=rhi and x["volume_ratio"] is not None and vlo<=x["volume_ratio"]<=vhi and x["turnover_ratio"] is not None and vlo<=x["turnover_ratio"]<=vhi
 
+
+# Fifth refinement around the best cost-adjusted RSI48-66 candidate.
+for rlo,rhi in [(46,66),(47,66),(48,64),(48,65),(48,66),(48,67),(49,66),(50,66),(50,68),(47,67)]:
+  for vlo,vhi in [(1.1,1.8),(1.15,1.8),(1.15,1.85),(1.2,1.75),(1.2,1.8),(1.2,1.85),(1.25,1.8),(1.3,1.8)]:
+    p=f"RSI{rlo}-{rhi}"
+    for suffix,field in [("量比","volume_ratio"),("换手比","turnover_ratio")]:
+      FILTERS[f"{p}+{suffix}{vlo:g}-{vhi:g}"]=lambda x,rlo=rlo,rhi=rhi,vlo=vlo,vhi=vhi,field=field: x["rsi"] is not None and rlo<=x["rsi"]<=rhi and x[field] is not None and vlo<=x[field]<=vhi
+    FILTERS[f"{p}+量比及换手比{vlo:g}-{vhi:g}"]=lambda x,rlo=rlo,rhi=rhi,vlo=vlo,vhi=vhi: x["rsi"] is not None and rlo<=x["rsi"]<=rhi and x["volume_ratio"] is not None and vlo<=x["volume_ratio"]<=vhi and x["turnover_ratio"] is not None and vlo<=x["turnover_ratio"]<=vhi
+    FILTERS[f"{p}+量比{vlo:g}-{vhi:g}+MACD柱改善"]=lambda x,rlo=rlo,rhi=rhi,vlo=vlo,vhi=vhi: x["macd_rising"] and x["rsi"] is not None and rlo<=x["rsi"]<=rhi and x["volume_ratio"] is not None and vlo<=x["volume_ratio"]<=vhi
+    FILTERS[f"{p}+量比及换手比{vlo:g}-{vhi:g}+MACD柱改善"]=lambda x,rlo=rlo,rhi=rhi,vlo=vlo,vhi=vhi: x["macd_rising"] and x["rsi"] is not None and rlo<=x["rsi"]<=rhi and x["volume_ratio"] is not None and vlo<=x["volume_ratio"]<=vhi and x["turnover_ratio"] is not None and vlo<=x["turnover_ratio"]<=vhi
+
 def rank_values(values):
  pairs=sorted((v,i) for i,v in enumerate(values))
  ranks=[0.0]*len(values); k=0
@@ -240,7 +251,7 @@ def main():
  results={k:run(v) for k,v in FILTERS.items()}
  correlation=corr_report(bycode)
  ranked=sorted([{"filter":k,**v} for k,v in results.items()],key=lambda x:x.get("sharpe") if x.get("sharpe") is not None else -999,reverse=True)
- report={"version":"ma10-auxiliary-factor-research.6","generatedAt":dt.datetime.now(dt.timezone.utc).isoformat(),
+ report={"version":"ma10-auxiliary-factor-research.7","generatedAt":dt.datetime.now(dt.timezone.utc).isoformat(),
  "dataAsOf":raw.get("asOf"),"universe":{"stocks":len(bycode),"sessions":len(dates),"start":dates[0],"end":dates[-1],"eligibleAudit":audit},
  "method":{"entry":"Only prior close <= MA10 then two consecutive closes > MA10; fill next session open.",
  "exit":"Only two consecutive closes < MA10; fill next session open. No indicator can trigger exits.",
@@ -263,6 +274,7 @@ def main():
  "Second refinement adds narrower RSI/participation bands and MACD-cross conjunctions with volume and turnover ratios.",
  "Third refinement locally searches RSI and volume/turnover ratio thresholds around the strongest previous bands.",
  "Fourth refinement uses denser RSI/volume/turnover grids and reports Pearson/Spearman correlations and signal overlap for the two participation proxies.",
+ "Fifth refinement narrows RSI bands and participation thresholds around the best net-of-cost candidate, including MACD histogram-improvement intersections.",
  "Chip distribution is a closing-price volume proxy, not actual shareholder cost distribution.",
  "PE factor excluded because point-in-time historical PE is absent from the available dataset."],
  "status":"RESEARCH_ONLY"}
