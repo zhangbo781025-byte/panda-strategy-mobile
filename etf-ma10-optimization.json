@@ -1,6 +1,6 @@
 {
-  "version": "etf-ma10.2.0",
-  "generatedAt": "2026-12-30T14:05:11.849316+00:00",
+  "version": "etf-ma10.3.0",
+  "generatedAt": "2026-12-30T14:13:11.625476+00:00",
   "dataAsOf": "2026-12-30",
   "universe": {
     "requested": 44,
@@ -308,30 +308,1230 @@
     "positiveTrades": 100,
     "equityEnd": 0.962958
   },
-  "configurationsTested": 2376,
+  "configurationsTested": 3876,
+  "precisionConfigurationsTested": 1500,
+  "precisionTop20ByObjective": [
+    {
+      "config": {
+        "min_amount20": 20000000,
+        "min_amount_ratio": 1.0,
+        "max_volatility": 40,
+        "rsi_band": null,
+        "market": "ma10x2",
+        "score": "slow"
+      },
+      "totalReturnPct": 55.79,
+      "annualizedReturnPct": 17.16,
+      "maxDrawdownPct": -30.17,
+      "sharpe": 0.76,
+      "trades": 149,
+      "winRatePct": 40.27,
+      "positiveTrades": 60,
+      "equityEnd": 1.557882,
+      "objective": 45.3065
+    },
+    {
+      "config": {
+        "min_amount20": 20000000,
+        "min_amount_ratio": 1.0,
+        "max_volatility": 42,
+        "rsi_band": null,
+        "market": "ma10x2",
+        "score": "slow"
+      },
+      "totalReturnPct": 55.6,
+      "annualizedReturnPct": 17.11,
+      "maxDrawdownPct": -31.68,
+      "sharpe": 0.751,
+      "trades": 147,
+      "winRatePct": 42.18,
+      "positiveTrades": 62,
+      "equityEnd": 1.556037,
+      "objective": 44.5871
+    },
+    {
+      "config": {
+        "min_amount20": 10000000,
+        "min_amount_ratio": 1.0,
+        "max_volatility": 40,
+        "rsi_band": null,
+        "market": "ma10x2",
+        "score": "slow"
+      },
+      "totalReturnPct": 53.44,
+      "annualizedReturnPct": 16.52,
+      "maxDrawdownPct": -30.17,
+      "sharpe": 0.738,
+      "trades": 150,
+      "winRatePct": 40.0,
+      "positiveTrades": 60,
+      "equityEnd": 1.534449,
+      "objective": 42.9543
+    },
+    {
+      "config": {
+        "min_amount20": 20000000,
+        "min_amount_ratio": 0.5,
+        "max_volatility": 40,
+        "rsi_band": null,
+        "market": "ma10x2",
+        "score": "slow"
+      },
+      "totalReturnPct": 53.8,
+      "annualizedReturnPct": 16.62,
+      "maxDrawdownPct": -32.26,
+      "sharpe": 0.719,
+      "trades": 174,
+      "winRatePct": 37.93,
+      "positiveTrades": 66,
+      "equityEnd": 1.537969,
+      "objective": 42.5809
+    },
+    {
+      "config": {
+        "min_amount20": 10000000,
+        "min_amount_ratio": 0.5,
+        "max_volatility": 40,
+        "rsi_band": null,
+        "market": "ma10x2",
+        "score": "slow"
+      },
+      "totalReturnPct": 53.55,
+      "annualizedReturnPct": 16.55,
+      "maxDrawdownPct": -32.26,
+      "sharpe": 0.716,
+      "trades": 174,
+      "winRatePct": 37.93,
+      "positiveTrades": 66,
+      "equityEnd": 1.535485,
+      "objective": 42.3306
+    },
+    {
+      "config": {
+        "min_amount20": 10000000,
+        "min_amount_ratio": 1.0,
+        "max_volatility": 42,
+        "rsi_band": null,
+        "market": "ma10x2",
+        "score": "slow"
+      },
+      "totalReturnPct": 53.26,
+      "annualizedReturnPct": 16.47,
+      "maxDrawdownPct": -31.68,
+      "sharpe": 0.729,
+      "trades": 148,
+      "winRatePct": 41.89,
+      "positiveTrades": 62,
+      "equityEnd": 1.532632,
+      "objective": 42.2449
+    },
+    {
+      "config": {
+        "min_amount20": 20000000,
+        "min_amount_ratio": 0.4,
+        "max_volatility": 40,
+        "rsi_band": null,
+        "market": "ma10x2",
+        "score": "slow"
+      },
+      "totalReturnPct": 52.8,
+      "annualizedReturnPct": 16.35,
+      "maxDrawdownPct": -32.27,
+      "sharpe": 0.709,
+      "trades": 174,
+      "winRatePct": 37.36,
+      "positiveTrades": 65,
+      "equityEnd": 1.528001,
+      "objective": 41.5764
+    },
+    {
+      "config": {
+        "min_amount20": 20000000,
+        "min_amount_ratio": 0.9,
+        "max_volatility": 40,
+        "rsi_band": null,
+        "market": "ma10x2",
+        "score": "slow"
+      },
+      "totalReturnPct": 51.7,
+      "annualizedReturnPct": 16.05,
+      "maxDrawdownPct": -29.52,
+      "sharpe": 0.717,
+      "trades": 159,
+      "winRatePct": 41.51,
+      "positiveTrades": 66,
+      "equityEnd": 1.517035,
+      "objective": 41.4397
+    },
+    {
+      "config": {
+        "min_amount20": 10000000,
+        "min_amount_ratio": 0.4,
+        "max_volatility": 40,
+        "rsi_band": null,
+        "market": "ma10x2",
+        "score": "slow"
+      },
+      "totalReturnPct": 52.55,
+      "annualizedReturnPct": 16.28,
+      "maxDrawdownPct": -32.27,
+      "sharpe": 0.707,
+      "trades": 174,
+      "winRatePct": 37.36,
+      "positiveTrades": 65,
+      "equityEnd": 1.525534,
+      "objective": 41.3262
+    },
+    {
+      "config": {
+        "min_amount20": 10000000,
+        "min_amount_ratio": 0.9,
+        "max_volatility": 40,
+        "rsi_band": null,
+        "market": "ma10x2",
+        "score": "slow"
+      },
+      "totalReturnPct": 50.26,
+      "annualizedReturnPct": 15.65,
+      "maxDrawdownPct": -29.52,
+      "sharpe": 0.703,
+      "trades": 159,
+      "winRatePct": 41.51,
+      "positiveTrades": 66,
+      "equityEnd": 1.502591,
+      "objective": 39.9983
+    },
+    {
+      "config": {
+        "min_amount20": 20000000,
+        "min_amount_ratio": 0.5,
+        "max_volatility": 42,
+        "rsi_band": null,
+        "market": "ma10x2",
+        "score": "slow"
+      },
+      "totalReturnPct": 50.81,
+      "annualizedReturnPct": 15.81,
+      "maxDrawdownPct": -32.65,
+      "sharpe": 0.69,
+      "trades": 173,
+      "winRatePct": 36.99,
+      "positiveTrades": 64,
+      "equityEnd": 1.508137,
+      "objective": 39.4515
+    },
+    {
+      "config": {
+        "min_amount20": 10000000,
+        "min_amount_ratio": 0.5,
+        "max_volatility": 42,
+        "rsi_band": null,
+        "market": "ma10x2",
+        "score": "slow"
+      },
+      "totalReturnPct": 50.57,
+      "annualizedReturnPct": 15.74,
+      "maxDrawdownPct": -32.65,
+      "sharpe": 0.687,
+      "trades": 173,
+      "winRatePct": 36.99,
+      "positiveTrades": 64,
+      "equityEnd": 1.505702,
+      "objective": 39.2112
+    },
+    {
+      "config": {
+        "min_amount20": 20000000,
+        "min_amount_ratio": 0.4,
+        "max_volatility": 42,
+        "rsi_band": null,
+        "market": "ma10x2",
+        "score": "slow"
+      },
+      "totalReturnPct": 50.01,
+      "annualizedReturnPct": 15.58,
+      "maxDrawdownPct": -32.66,
+      "sharpe": 0.683,
+      "trades": 172,
+      "winRatePct": 36.05,
+      "positiveTrades": 62,
+      "equityEnd": 1.500054,
+      "objective": 38.6473
+    },
+    {
+      "config": {
+        "min_amount20": 10000000,
+        "min_amount_ratio": 0.4,
+        "max_volatility": 42,
+        "rsi_band": null,
+        "market": "ma10x2",
+        "score": "slow"
+      },
+      "totalReturnPct": 49.76,
+      "annualizedReturnPct": 15.52,
+      "maxDrawdownPct": -32.66,
+      "sharpe": 0.681,
+      "trades": 172,
+      "winRatePct": 36.05,
+      "positiveTrades": 62,
+      "equityEnd": 1.497631,
+      "objective": 38.3971
+    },
+    {
+      "config": {
+        "min_amount20": 20000000,
+        "min_amount_ratio": 1.0,
+        "max_volatility": 40,
+        "rsi_band": null,
+        "market": "ma10x2",
+        "score": "balanced"
+      },
+      "totalReturnPct": 47.92,
+      "annualizedReturnPct": 15.01,
+      "maxDrawdownPct": -30.33,
+      "sharpe": 0.686,
+      "trades": 151,
+      "winRatePct": 39.07,
+      "positiveTrades": 59,
+      "equityEnd": 1.479236,
+      "objective": 37.3731
+    },
+    {
+      "config": {
+        "min_amount20": 10000000,
+        "min_amount_ratio": 1.0,
+        "max_volatility": 40,
+        "rsi_band": null,
+        "market": "ma10x2",
+        "score": "balanced"
+      },
+      "totalReturnPct": 46.73,
+      "annualizedReturnPct": 14.68,
+      "maxDrawdownPct": -30.33,
+      "sharpe": 0.679,
+      "trades": 152,
+      "winRatePct": 38.82,
+      "positiveTrades": 59,
+      "equityEnd": 1.467344,
+      "objective": 36.1824
+    },
+    {
+      "config": {
+        "min_amount20": 20000000,
+        "min_amount_ratio": 0.4,
+        "max_volatility": 40,
+        "rsi_band": null,
+        "market": "ma10x2",
+        "score": "balanced"
+      },
+      "totalReturnPct": 46.16,
+      "annualizedReturnPct": 14.52,
+      "maxDrawdownPct": -30.6,
+      "sharpe": 0.652,
+      "trades": 172,
+      "winRatePct": 41.28,
+      "positiveTrades": 71,
+      "equityEnd": 1.461587,
+      "objective": 35.5152
+    },
+    {
+      "config": {
+        "min_amount20": 10000000,
+        "min_amount_ratio": 0.4,
+        "max_volatility": 40,
+        "rsi_band": null,
+        "market": "ma10x2",
+        "score": "balanced"
+      },
+      "totalReturnPct": 45.36,
+      "annualizedReturnPct": 14.29,
+      "maxDrawdownPct": -30.6,
+      "sharpe": 0.648,
+      "trades": 172,
+      "winRatePct": 41.28,
+      "positiveTrades": 71,
+      "equityEnd": 1.45358,
+      "objective": 34.7148
+    },
+    {
+      "config": {
+        "min_amount20": 20000000,
+        "min_amount_ratio": 0.5,
+        "max_volatility": 40,
+        "rsi_band": null,
+        "market": "ma10x2",
+        "score": "balanced"
+      },
+      "totalReturnPct": 45.05,
+      "annualizedReturnPct": 14.21,
+      "maxDrawdownPct": -30.6,
+      "sharpe": 0.642,
+      "trades": 172,
+      "winRatePct": 41.28,
+      "positiveTrades": 71,
+      "equityEnd": 1.450526,
+      "objective": 34.4042
+    },
+    {
+      "config": {
+        "min_amount20": 10000000,
+        "min_amount_ratio": 0.5,
+        "max_volatility": 40,
+        "rsi_band": null,
+        "market": "ma10x2",
+        "score": "balanced"
+      },
+      "totalReturnPct": 44.26,
+      "annualizedReturnPct": 13.98,
+      "maxDrawdownPct": -30.6,
+      "sharpe": 0.638,
+      "trades": 172,
+      "winRatePct": 41.28,
+      "positiveTrades": 71,
+      "equityEnd": 1.44258,
+      "objective": 33.6138
+    }
+  ],
+  "precisionTop20ByReturn": [
+    {
+      "config": {
+        "min_amount20": 20000000,
+        "min_amount_ratio": 1.0,
+        "max_volatility": 40,
+        "rsi_band": null,
+        "market": "ma10x2",
+        "score": "slow"
+      },
+      "totalReturnPct": 55.79,
+      "annualizedReturnPct": 17.16,
+      "maxDrawdownPct": -30.17,
+      "sharpe": 0.76,
+      "trades": 149,
+      "winRatePct": 40.27,
+      "positiveTrades": 60,
+      "equityEnd": 1.557882,
+      "objective": 45.3065
+    },
+    {
+      "config": {
+        "min_amount20": 20000000,
+        "min_amount_ratio": 1.0,
+        "max_volatility": 42,
+        "rsi_band": null,
+        "market": "ma10x2",
+        "score": "slow"
+      },
+      "totalReturnPct": 55.6,
+      "annualizedReturnPct": 17.11,
+      "maxDrawdownPct": -31.68,
+      "sharpe": 0.751,
+      "trades": 147,
+      "winRatePct": 42.18,
+      "positiveTrades": 62,
+      "equityEnd": 1.556037,
+      "objective": 44.5871
+    },
+    {
+      "config": {
+        "min_amount20": 20000000,
+        "min_amount_ratio": 0.5,
+        "max_volatility": 40,
+        "rsi_band": null,
+        "market": "ma10x2",
+        "score": "slow"
+      },
+      "totalReturnPct": 53.8,
+      "annualizedReturnPct": 16.62,
+      "maxDrawdownPct": -32.26,
+      "sharpe": 0.719,
+      "trades": 174,
+      "winRatePct": 37.93,
+      "positiveTrades": 66,
+      "equityEnd": 1.537969,
+      "objective": 42.5809
+    },
+    {
+      "config": {
+        "min_amount20": 10000000,
+        "min_amount_ratio": 0.5,
+        "max_volatility": 40,
+        "rsi_band": null,
+        "market": "ma10x2",
+        "score": "slow"
+      },
+      "totalReturnPct": 53.55,
+      "annualizedReturnPct": 16.55,
+      "maxDrawdownPct": -32.26,
+      "sharpe": 0.716,
+      "trades": 174,
+      "winRatePct": 37.93,
+      "positiveTrades": 66,
+      "equityEnd": 1.535485,
+      "objective": 42.3306
+    },
+    {
+      "config": {
+        "min_amount20": 10000000,
+        "min_amount_ratio": 1.0,
+        "max_volatility": 40,
+        "rsi_band": null,
+        "market": "ma10x2",
+        "score": "slow"
+      },
+      "totalReturnPct": 53.44,
+      "annualizedReturnPct": 16.52,
+      "maxDrawdownPct": -30.17,
+      "sharpe": 0.738,
+      "trades": 150,
+      "winRatePct": 40.0,
+      "positiveTrades": 60,
+      "equityEnd": 1.534449,
+      "objective": 42.9543
+    },
+    {
+      "config": {
+        "min_amount20": 10000000,
+        "min_amount_ratio": 1.0,
+        "max_volatility": 42,
+        "rsi_band": null,
+        "market": "ma10x2",
+        "score": "slow"
+      },
+      "totalReturnPct": 53.26,
+      "annualizedReturnPct": 16.47,
+      "maxDrawdownPct": -31.68,
+      "sharpe": 0.729,
+      "trades": 148,
+      "winRatePct": 41.89,
+      "positiveTrades": 62,
+      "equityEnd": 1.532632,
+      "objective": 42.2449
+    },
+    {
+      "config": {
+        "min_amount20": 20000000,
+        "min_amount_ratio": 0.4,
+        "max_volatility": 40,
+        "rsi_band": null,
+        "market": "ma10x2",
+        "score": "slow"
+      },
+      "totalReturnPct": 52.8,
+      "annualizedReturnPct": 16.35,
+      "maxDrawdownPct": -32.27,
+      "sharpe": 0.709,
+      "trades": 174,
+      "winRatePct": 37.36,
+      "positiveTrades": 65,
+      "equityEnd": 1.528001,
+      "objective": 41.5764
+    },
+    {
+      "config": {
+        "min_amount20": 10000000,
+        "min_amount_ratio": 0.4,
+        "max_volatility": 40,
+        "rsi_band": null,
+        "market": "ma10x2",
+        "score": "slow"
+      },
+      "totalReturnPct": 52.55,
+      "annualizedReturnPct": 16.28,
+      "maxDrawdownPct": -32.27,
+      "sharpe": 0.707,
+      "trades": 174,
+      "winRatePct": 37.36,
+      "positiveTrades": 65,
+      "equityEnd": 1.525534,
+      "objective": 41.3262
+    },
+    {
+      "config": {
+        "min_amount20": 20000000,
+        "min_amount_ratio": 0.9,
+        "max_volatility": 40,
+        "rsi_band": null,
+        "market": "ma10x2",
+        "score": "slow"
+      },
+      "totalReturnPct": 51.7,
+      "annualizedReturnPct": 16.05,
+      "maxDrawdownPct": -29.52,
+      "sharpe": 0.717,
+      "trades": 159,
+      "winRatePct": 41.51,
+      "positiveTrades": 66,
+      "equityEnd": 1.517035,
+      "objective": 41.4397
+    },
+    {
+      "config": {
+        "min_amount20": 20000000,
+        "min_amount_ratio": 0.5,
+        "max_volatility": 42,
+        "rsi_band": null,
+        "market": "ma10x2",
+        "score": "slow"
+      },
+      "totalReturnPct": 50.81,
+      "annualizedReturnPct": 15.81,
+      "maxDrawdownPct": -32.65,
+      "sharpe": 0.69,
+      "trades": 173,
+      "winRatePct": 36.99,
+      "positiveTrades": 64,
+      "equityEnd": 1.508137,
+      "objective": 39.4515
+    },
+    {
+      "config": {
+        "min_amount20": 10000000,
+        "min_amount_ratio": 0.5,
+        "max_volatility": 42,
+        "rsi_band": null,
+        "market": "ma10x2",
+        "score": "slow"
+      },
+      "totalReturnPct": 50.57,
+      "annualizedReturnPct": 15.74,
+      "maxDrawdownPct": -32.65,
+      "sharpe": 0.687,
+      "trades": 173,
+      "winRatePct": 36.99,
+      "positiveTrades": 64,
+      "equityEnd": 1.505702,
+      "objective": 39.2112
+    },
+    {
+      "config": {
+        "min_amount20": 10000000,
+        "min_amount_ratio": 0.9,
+        "max_volatility": 40,
+        "rsi_band": null,
+        "market": "ma10x2",
+        "score": "slow"
+      },
+      "totalReturnPct": 50.26,
+      "annualizedReturnPct": 15.65,
+      "maxDrawdownPct": -29.52,
+      "sharpe": 0.703,
+      "trades": 159,
+      "winRatePct": 41.51,
+      "positiveTrades": 66,
+      "equityEnd": 1.502591,
+      "objective": 39.9983
+    },
+    {
+      "config": {
+        "min_amount20": 20000000,
+        "min_amount_ratio": 0.4,
+        "max_volatility": 42,
+        "rsi_band": null,
+        "market": "ma10x2",
+        "score": "slow"
+      },
+      "totalReturnPct": 50.01,
+      "annualizedReturnPct": 15.58,
+      "maxDrawdownPct": -32.66,
+      "sharpe": 0.683,
+      "trades": 172,
+      "winRatePct": 36.05,
+      "positiveTrades": 62,
+      "equityEnd": 1.500054,
+      "objective": 38.6473
+    },
+    {
+      "config": {
+        "min_amount20": 10000000,
+        "min_amount_ratio": 0.4,
+        "max_volatility": 42,
+        "rsi_band": null,
+        "market": "ma10x2",
+        "score": "slow"
+      },
+      "totalReturnPct": 49.76,
+      "annualizedReturnPct": 15.52,
+      "maxDrawdownPct": -32.66,
+      "sharpe": 0.681,
+      "trades": 172,
+      "winRatePct": 36.05,
+      "positiveTrades": 62,
+      "equityEnd": 1.497631,
+      "objective": 38.3971
+    },
+    {
+      "config": {
+        "min_amount20": 20000000,
+        "min_amount_ratio": 1.0,
+        "max_volatility": 40,
+        "rsi_band": null,
+        "market": "ma10x2",
+        "score": "balanced"
+      },
+      "totalReturnPct": 47.92,
+      "annualizedReturnPct": 15.01,
+      "maxDrawdownPct": -30.33,
+      "sharpe": 0.686,
+      "trades": 151,
+      "winRatePct": 39.07,
+      "positiveTrades": 59,
+      "equityEnd": 1.479236,
+      "objective": 37.3731
+    },
+    {
+      "config": {
+        "min_amount20": 10000000,
+        "min_amount_ratio": 1.0,
+        "max_volatility": 40,
+        "rsi_band": null,
+        "market": "ma10x2",
+        "score": "balanced"
+      },
+      "totalReturnPct": 46.73,
+      "annualizedReturnPct": 14.68,
+      "maxDrawdownPct": -30.33,
+      "sharpe": 0.679,
+      "trades": 152,
+      "winRatePct": 38.82,
+      "positiveTrades": 59,
+      "equityEnd": 1.467344,
+      "objective": 36.1824
+    },
+    {
+      "config": {
+        "min_amount20": 20000000,
+        "min_amount_ratio": 0.4,
+        "max_volatility": 40,
+        "rsi_band": null,
+        "market": "ma10x2",
+        "score": "balanced"
+      },
+      "totalReturnPct": 46.16,
+      "annualizedReturnPct": 14.52,
+      "maxDrawdownPct": -30.6,
+      "sharpe": 0.652,
+      "trades": 172,
+      "winRatePct": 41.28,
+      "positiveTrades": 71,
+      "equityEnd": 1.461587,
+      "objective": 35.5152
+    },
+    {
+      "config": {
+        "min_amount20": 10000000,
+        "min_amount_ratio": 0.4,
+        "max_volatility": 40,
+        "rsi_band": null,
+        "market": "ma10x2",
+        "score": "balanced"
+      },
+      "totalReturnPct": 45.36,
+      "annualizedReturnPct": 14.29,
+      "maxDrawdownPct": -30.6,
+      "sharpe": 0.648,
+      "trades": 172,
+      "winRatePct": 41.28,
+      "positiveTrades": 71,
+      "equityEnd": 1.45358,
+      "objective": 34.7148
+    },
+    {
+      "config": {
+        "min_amount20": 20000000,
+        "min_amount_ratio": 0.5,
+        "max_volatility": 40,
+        "rsi_band": null,
+        "market": "ma10x2",
+        "score": "balanced"
+      },
+      "totalReturnPct": 45.05,
+      "annualizedReturnPct": 14.21,
+      "maxDrawdownPct": -30.6,
+      "sharpe": 0.642,
+      "trades": 172,
+      "winRatePct": 41.28,
+      "positiveTrades": 71,
+      "equityEnd": 1.450526,
+      "objective": 34.4042
+    },
+    {
+      "config": {
+        "min_amount20": 10000000,
+        "min_amount_ratio": 0.5,
+        "max_volatility": 40,
+        "rsi_band": null,
+        "market": "ma10x2",
+        "score": "balanced"
+      },
+      "totalReturnPct": 44.26,
+      "annualizedReturnPct": 13.98,
+      "maxDrawdownPct": -30.6,
+      "sharpe": 0.638,
+      "trades": 172,
+      "winRatePct": 41.28,
+      "positiveTrades": 71,
+      "equityEnd": 1.44258,
+      "objective": 33.6138
+    }
+  ],
+  "riskControlledMaxDrawdown25Pct": [
+    {
+      "config": {
+        "min_amount20": 500000000,
+        "min_amount_ratio": 1.0,
+        "max_volatility": 45,
+        "rsi_band": null,
+        "market": "ma10x2",
+        "score": "balanced"
+      },
+      "totalReturnPct": 38.32,
+      "annualizedReturnPct": 12.28,
+      "maxDrawdownPct": -22.46,
+      "sharpe": 0.676,
+      "trades": 105,
+      "winRatePct": 39.05,
+      "positiveTrades": 41,
+      "equityEnd": 1.383166,
+      "objective": 30.5266
+    },
+    {
+      "config": {
+        "min_amount20": 500000000,
+        "min_amount_ratio": 0.5,
+        "max_volatility": 45,
+        "rsi_band": null,
+        "market": "none",
+        "score": "slow"
+      },
+      "totalReturnPct": 38.22,
+      "annualizedReturnPct": 12.25,
+      "maxDrawdownPct": -24.51,
+      "sharpe": 0.632,
+      "trades": 190,
+      "winRatePct": 38.42,
+      "positiveTrades": 73,
+      "equityEnd": 1.382152,
+      "objective": 29.7047
+    },
+    {
+      "config": {
+        "min_amount20": 500000000,
+        "min_amount_ratio": 1.0,
+        "max_volatility": 45,
+        "rsi_band": null,
+        "market": "ma10x2",
+        "score": "fast"
+      },
+      "totalReturnPct": 37.66,
+      "annualizedReturnPct": 12.09,
+      "maxDrawdownPct": -22.46,
+      "sharpe": 0.668,
+      "trades": 105,
+      "winRatePct": 39.05,
+      "positiveTrades": 41,
+      "equityEnd": 1.376649,
+      "objective": 29.8658
+    },
+    {
+      "config": {
+        "min_amount20": 300000000,
+        "min_amount_ratio": 0.5,
+        "max_volatility": 60,
+        "rsi_band": [
+          45,
+          75
+        ],
+        "market": "ma10x2",
+        "score": "fast"
+      },
+      "totalReturnPct": 37.51,
+      "annualizedReturnPct": 12.05,
+      "maxDrawdownPct": -22.27,
+      "sharpe": 0.58,
+      "trades": 156,
+      "winRatePct": 38.46,
+      "positiveTrades": 60,
+      "equityEnd": 1.375091,
+      "objective": 29.7735
+    },
+    {
+      "config": {
+        "min_amount20": 300000000,
+        "min_amount_ratio": 1.0,
+        "max_volatility": 45,
+        "rsi_band": [
+          45,
+          75
+        ],
+        "market": "ma10x2_ma20",
+        "score": "balanced"
+      },
+      "totalReturnPct": 36.99,
+      "annualizedReturnPct": 11.9,
+      "maxDrawdownPct": -22.55,
+      "sharpe": 0.598,
+      "trades": 115,
+      "winRatePct": 37.39,
+      "positiveTrades": 43,
+      "equityEnd": 1.369909,
+      "objective": 29.1573
+    },
+    {
+      "config": {
+        "min_amount20": 500000000,
+        "min_amount_ratio": 0.5,
+        "max_volatility": 45,
+        "rsi_band": null,
+        "market": "ma10x2",
+        "score": "fast"
+      },
+      "totalReturnPct": 36.76,
+      "annualizedReturnPct": 11.83,
+      "maxDrawdownPct": -20.06,
+      "sharpe": 0.644,
+      "trades": 130,
+      "winRatePct": 38.46,
+      "positiveTrades": 50,
+      "equityEnd": 1.367594,
+      "objective": 29.8034
+    },
+    {
+      "config": {
+        "min_amount20": 500000000,
+        "min_amount_ratio": 0.5,
+        "max_volatility": 45,
+        "rsi_band": null,
+        "market": "ma10x2",
+        "score": "fast"
+      },
+      "totalReturnPct": 36.76,
+      "annualizedReturnPct": 11.83,
+      "maxDrawdownPct": -20.06,
+      "sharpe": 0.644,
+      "trades": 130,
+      "winRatePct": 38.46,
+      "positiveTrades": 50,
+      "equityEnd": 1.367594,
+      "objective": 29.8034
+    },
+    {
+      "config": {
+        "min_amount20": 500000000,
+        "min_amount_ratio": 0.5,
+        "max_volatility": 45,
+        "rsi_band": null,
+        "market": "ma10x2",
+        "score": "slow"
+      },
+      "totalReturnPct": 36.65,
+      "annualizedReturnPct": 11.8,
+      "maxDrawdownPct": -21.26,
+      "sharpe": 0.642,
+      "trades": 132,
+      "winRatePct": 37.88,
+      "positiveTrades": 50,
+      "equityEnd": 1.366453,
+      "objective": 29.2732
+    },
+    {
+      "config": {
+        "min_amount20": 500000000,
+        "min_amount_ratio": 0.5,
+        "max_volatility": 45,
+        "rsi_band": null,
+        "market": "ma10x2",
+        "score": "slow"
+      },
+      "totalReturnPct": 36.65,
+      "annualizedReturnPct": 11.8,
+      "maxDrawdownPct": -21.26,
+      "sharpe": 0.642,
+      "trades": 132,
+      "winRatePct": 37.88,
+      "positiveTrades": 50,
+      "equityEnd": 1.366453,
+      "objective": 29.2732
+    },
+    {
+      "config": {
+        "min_amount20": 300000000,
+        "min_amount_ratio": 1.0,
+        "max_volatility": 45,
+        "rsi_band": [
+          45,
+          75
+        ],
+        "market": "ma10x2_ma20",
+        "score": "slow"
+      },
+      "totalReturnPct": 36.46,
+      "annualizedReturnPct": 11.74,
+      "maxDrawdownPct": -22.9,
+      "sharpe": 0.591,
+      "trades": 115,
+      "winRatePct": 37.39,
+      "positiveTrades": 43,
+      "equityEnd": 1.364574,
+      "objective": 28.5041
+    },
+    {
+      "config": {
+        "min_amount20": 300000000,
+        "min_amount_ratio": 1.0,
+        "max_volatility": 45,
+        "rsi_band": [
+          45,
+          75
+        ],
+        "market": "ma10x2",
+        "score": "balanced"
+      },
+      "totalReturnPct": 35.63,
+      "annualizedReturnPct": 11.5,
+      "maxDrawdownPct": -22.16,
+      "sharpe": 0.586,
+      "trades": 123,
+      "winRatePct": 38.21,
+      "positiveTrades": 47,
+      "equityEnd": 1.356346,
+      "objective": 27.9326
+    },
+    {
+      "config": {
+        "min_amount20": 300000000,
+        "min_amount_ratio": 0.5,
+        "max_volatility": 42,
+        "rsi_band": [
+          45,
+          75
+        ],
+        "market": "ma10x2",
+        "score": "fast"
+      },
+      "totalReturnPct": 34.86,
+      "annualizedReturnPct": 11.27,
+      "maxDrawdownPct": -20.67,
+      "sharpe": 0.573,
+      "trades": 153,
+      "winRatePct": 41.83,
+      "positiveTrades": 64,
+      "equityEnd": 1.348623,
+      "objective": 27.6828
+    },
+    {
+      "config": {
+        "min_amount20": 500000000,
+        "min_amount_ratio": 0.4,
+        "max_volatility": 42,
+        "rsi_band": null,
+        "market": "ma10x2",
+        "score": "fast"
+      },
+      "totalReturnPct": 34.78,
+      "annualizedReturnPct": 11.25,
+      "maxDrawdownPct": -18.94,
+      "sharpe": 0.622,
+      "trades": 128,
+      "winRatePct": 37.5,
+      "positiveTrades": 48,
+      "equityEnd": 1.347796,
+      "objective": 28.2132
+    },
+    {
+      "config": {
+        "min_amount20": 10000000,
+        "min_amount_ratio": 0.4,
+        "max_volatility": 35,
+        "rsi_band": null,
+        "market": "ma10x2",
+        "score": "slow"
+      },
+      "totalReturnPct": 34.59,
+      "annualizedReturnPct": 11.19,
+      "maxDrawdownPct": -22.39,
+      "sharpe": 0.58,
+      "trades": 181,
+      "winRatePct": 38.67,
+      "positiveTrades": 70,
+      "equityEnd": 1.345884,
+      "objective": 26.8115
+    },
+    {
+      "config": {
+        "min_amount20": 10000000,
+        "min_amount_ratio": 0.4,
+        "max_volatility": 35,
+        "rsi_band": null,
+        "market": "ma10x2",
+        "score": "slow"
+      },
+      "totalReturnPct": 34.59,
+      "annualizedReturnPct": 11.19,
+      "maxDrawdownPct": -22.39,
+      "sharpe": 0.58,
+      "trades": 181,
+      "winRatePct": 38.67,
+      "positiveTrades": 70,
+      "equityEnd": 1.345884,
+      "objective": 26.8115
+    },
+    {
+      "config": {
+        "min_amount20": 500000000,
+        "min_amount_ratio": 0.7,
+        "max_volatility": 45,
+        "rsi_band": null,
+        "market": "ma10x2",
+        "score": "fast"
+      },
+      "totalReturnPct": 34.32,
+      "annualizedReturnPct": 11.11,
+      "maxDrawdownPct": -20.07,
+      "sharpe": 0.61,
+      "trades": 127,
+      "winRatePct": 37.01,
+      "positiveTrades": 47,
+      "equityEnd": 1.343227,
+      "objective": 27.3565
+    },
+    {
+      "config": {
+        "min_amount20": 500000000,
+        "min_amount_ratio": 0.7,
+        "max_volatility": 45,
+        "rsi_band": null,
+        "market": "ma10x2",
+        "score": "fast"
+      },
+      "totalReturnPct": 34.32,
+      "annualizedReturnPct": 11.11,
+      "maxDrawdownPct": -20.07,
+      "sharpe": 0.61,
+      "trades": 127,
+      "winRatePct": 37.01,
+      "positiveTrades": 47,
+      "equityEnd": 1.343227,
+      "objective": 27.3565
+    },
+    {
+      "config": {
+        "min_amount20": 20000000,
+        "min_amount_ratio": 0.4,
+        "max_volatility": 35,
+        "rsi_band": null,
+        "market": "ma10x2",
+        "score": "slow"
+      },
+      "totalReturnPct": 34.3,
+      "annualizedReturnPct": 11.11,
+      "maxDrawdownPct": -22.39,
+      "sharpe": 0.576,
+      "trades": 181,
+      "winRatePct": 38.67,
+      "positiveTrades": 70,
+      "equityEnd": 1.343008,
+      "objective": 26.5211
+    },
+    {
+      "config": {
+        "min_amount20": 500000000,
+        "min_amount_ratio": 0.4,
+        "max_volatility": 45,
+        "rsi_band": null,
+        "market": "ma10x2",
+        "score": "fast"
+      },
+      "totalReturnPct": 33.93,
+      "annualizedReturnPct": 11.0,
+      "maxDrawdownPct": -20.0,
+      "sharpe": 0.609,
+      "trades": 131,
+      "winRatePct": 37.4,
+      "positiveTrades": 49,
+      "equityEnd": 1.339331,
+      "objective": 26.9909
+    },
+    {
+      "config": {
+        "min_amount20": 500000000,
+        "min_amount_ratio": 0.4,
+        "max_volatility": 45,
+        "rsi_band": null,
+        "market": "ma10x2",
+        "score": "fast"
+      },
+      "totalReturnPct": 33.93,
+      "annualizedReturnPct": 11.0,
+      "maxDrawdownPct": -20.0,
+      "sharpe": 0.609,
+      "trades": 131,
+      "winRatePct": 37.4,
+      "positiveTrades": 49,
+      "equityEnd": 1.339331,
+      "objective": 26.9909
+    }
+  ],
   "broadConfigurationsTested": 2160,
   "fineConfigurationsTested": 216,
   "rankingObjective": "full-period return - 0.35 * absolute max drawdown + 0.10 * Sharpe; research ranking only, not a validation claim",
   "bestBalancedObjective": {
     "config": {
-      "min_amount20": 10000000,
+      "min_amount20": 20000000,
       "min_amount_ratio": 1.0,
       "max_volatility": 40,
       "rsi_band": null,
       "market": "ma10x2",
       "score": "slow"
     },
-    "totalReturnPct": 53.44,
-    "annualizedReturnPct": 16.52,
+    "totalReturnPct": 55.79,
+    "annualizedReturnPct": 17.16,
     "maxDrawdownPct": -30.17,
-    "sharpe": 0.738,
-    "trades": 150,
-    "winRatePct": 40.0,
+    "sharpe": 0.76,
+    "trades": 149,
+    "winRatePct": 40.27,
     "positiveTrades": 60,
-    "equityEnd": 1.534449,
-    "objective": 42.9543
+    "equityEnd": 1.557882,
+    "objective": 45.3065
   },
   "top20ByObjective": [
+    {
+      "config": {
+        "min_amount20": 20000000,
+        "min_amount_ratio": 1.0,
+        "max_volatility": 40,
+        "rsi_band": null,
+        "market": "ma10x2",
+        "score": "slow"
+      },
+      "totalReturnPct": 55.79,
+      "annualizedReturnPct": 17.16,
+      "maxDrawdownPct": -30.17,
+      "sharpe": 0.76,
+      "trades": 149,
+      "winRatePct": 40.27,
+      "positiveTrades": 60,
+      "equityEnd": 1.557882,
+      "objective": 45.3065
+    },
+    {
+      "config": {
+        "min_amount20": 20000000,
+        "min_amount_ratio": 1.0,
+        "max_volatility": 42,
+        "rsi_band": null,
+        "market": "ma10x2",
+        "score": "slow"
+      },
+      "totalReturnPct": 55.6,
+      "annualizedReturnPct": 17.11,
+      "maxDrawdownPct": -31.68,
+      "sharpe": 0.751,
+      "trades": 147,
+      "winRatePct": 42.18,
+      "positiveTrades": 62,
+      "equityEnd": 1.556037,
+      "objective": 44.5871
+    },
     {
       "config": {
         "min_amount20": 10000000,
@@ -350,6 +1550,44 @@
       "positiveTrades": 60,
       "equityEnd": 1.534449,
       "objective": 42.9543
+    },
+    {
+      "config": {
+        "min_amount20": 10000000,
+        "min_amount_ratio": 1.0,
+        "max_volatility": 40,
+        "rsi_band": null,
+        "market": "ma10x2",
+        "score": "slow"
+      },
+      "totalReturnPct": 53.44,
+      "annualizedReturnPct": 16.52,
+      "maxDrawdownPct": -30.17,
+      "sharpe": 0.738,
+      "trades": 150,
+      "winRatePct": 40.0,
+      "positiveTrades": 60,
+      "equityEnd": 1.534449,
+      "objective": 42.9543
+    },
+    {
+      "config": {
+        "min_amount20": 20000000,
+        "min_amount_ratio": 0.5,
+        "max_volatility": 40,
+        "rsi_band": null,
+        "market": "ma10x2",
+        "score": "slow"
+      },
+      "totalReturnPct": 53.8,
+      "annualizedReturnPct": 16.62,
+      "maxDrawdownPct": -32.26,
+      "sharpe": 0.719,
+      "trades": 174,
+      "winRatePct": 37.93,
+      "positiveTrades": 66,
+      "equityEnd": 1.537969,
+      "objective": 42.5809
     },
     {
       "config": {
@@ -373,358 +1611,349 @@
     {
       "config": {
         "min_amount20": 10000000,
-        "min_amount_ratio": 0.4,
-        "max_volatility": 55,
+        "min_amount_ratio": 0.5,
+        "max_volatility": 40,
         "rsi_band": null,
         "market": "ma10x2",
         "score": "slow"
       },
-      "totalReturnPct": 41.7,
-      "annualizedReturnPct": 13.26,
-      "maxDrawdownPct": -30.77,
-      "sharpe": 0.597,
-      "trades": 167,
-      "winRatePct": 37.13,
+      "totalReturnPct": 53.55,
+      "annualizedReturnPct": 16.55,
+      "maxDrawdownPct": -32.26,
+      "sharpe": 0.716,
+      "trades": 174,
+      "winRatePct": 37.93,
+      "positiveTrades": 66,
+      "equityEnd": 1.535485,
+      "objective": 42.3306
+    },
+    {
+      "config": {
+        "min_amount20": 10000000,
+        "min_amount_ratio": 1.0,
+        "max_volatility": 42,
+        "rsi_band": null,
+        "market": "ma10x2",
+        "score": "slow"
+      },
+      "totalReturnPct": 53.26,
+      "annualizedReturnPct": 16.47,
+      "maxDrawdownPct": -31.68,
+      "sharpe": 0.729,
+      "trades": 148,
+      "winRatePct": 41.89,
       "positiveTrades": 62,
-      "equityEnd": 1.416982,
-      "objective": 30.9902
+      "equityEnd": 1.532632,
+      "objective": 42.2449
+    },
+    {
+      "config": {
+        "min_amount20": 20000000,
+        "min_amount_ratio": 0.4,
+        "max_volatility": 40,
+        "rsi_band": null,
+        "market": "ma10x2",
+        "score": "slow"
+      },
+      "totalReturnPct": 52.8,
+      "annualizedReturnPct": 16.35,
+      "maxDrawdownPct": -32.27,
+      "sharpe": 0.709,
+      "trades": 174,
+      "winRatePct": 37.36,
+      "positiveTrades": 65,
+      "equityEnd": 1.528001,
+      "objective": 41.5764
+    },
+    {
+      "config": {
+        "min_amount20": 20000000,
+        "min_amount_ratio": 0.9,
+        "max_volatility": 40,
+        "rsi_band": null,
+        "market": "ma10x2",
+        "score": "slow"
+      },
+      "totalReturnPct": 51.7,
+      "annualizedReturnPct": 16.05,
+      "maxDrawdownPct": -29.52,
+      "sharpe": 0.717,
+      "trades": 159,
+      "winRatePct": 41.51,
+      "positiveTrades": 66,
+      "equityEnd": 1.517035,
+      "objective": 41.4397
     },
     {
       "config": {
         "min_amount20": 10000000,
         "min_amount_ratio": 0.4,
-        "max_volatility": 55,
+        "max_volatility": 40,
         "rsi_band": null,
         "market": "ma10x2",
-        "score": "balanced"
+        "score": "slow"
       },
-      "totalReturnPct": 40.78,
-      "annualizedReturnPct": 12.99,
-      "maxDrawdownPct": -28.67,
-      "sharpe": 0.595,
-      "trades": 166,
-      "winRatePct": 41.57,
-      "positiveTrades": 69,
-      "equityEnd": 1.40778,
-      "objective": 30.805
+      "totalReturnPct": 52.55,
+      "annualizedReturnPct": 16.28,
+      "maxDrawdownPct": -32.27,
+      "sharpe": 0.707,
+      "trades": 174,
+      "winRatePct": 37.36,
+      "positiveTrades": 65,
+      "equityEnd": 1.525534,
+      "objective": 41.3262
+    },
+    {
+      "config": {
+        "min_amount20": 10000000,
+        "min_amount_ratio": 0.9,
+        "max_volatility": 40,
+        "rsi_band": null,
+        "market": "ma10x2",
+        "score": "slow"
+      },
+      "totalReturnPct": 50.26,
+      "annualizedReturnPct": 15.65,
+      "maxDrawdownPct": -29.52,
+      "sharpe": 0.703,
+      "trades": 159,
+      "winRatePct": 41.51,
+      "positiveTrades": 66,
+      "equityEnd": 1.502591,
+      "objective": 39.9983
+    },
+    {
+      "config": {
+        "min_amount20": 20000000,
+        "min_amount_ratio": 0.5,
+        "max_volatility": 42,
+        "rsi_band": null,
+        "market": "ma10x2",
+        "score": "slow"
+      },
+      "totalReturnPct": 50.81,
+      "annualizedReturnPct": 15.81,
+      "maxDrawdownPct": -32.65,
+      "sharpe": 0.69,
+      "trades": 173,
+      "winRatePct": 36.99,
+      "positiveTrades": 64,
+      "equityEnd": 1.508137,
+      "objective": 39.4515
     },
     {
       "config": {
         "min_amount20": 10000000,
         "min_amount_ratio": 0.5,
-        "max_volatility": 55,
+        "max_volatility": 42,
         "rsi_band": null,
         "market": "ma10x2",
         "score": "slow"
       },
-      "totalReturnPct": 41.37,
-      "annualizedReturnPct": 13.16,
-      "maxDrawdownPct": -30.77,
-      "sharpe": 0.594,
-      "trades": 167,
-      "winRatePct": 37.13,
+      "totalReturnPct": 50.57,
+      "annualizedReturnPct": 15.74,
+      "maxDrawdownPct": -32.65,
+      "sharpe": 0.687,
+      "trades": 173,
+      "winRatePct": 36.99,
+      "positiveTrades": 64,
+      "equityEnd": 1.505702,
+      "objective": 39.2112
+    },
+    {
+      "config": {
+        "min_amount20": 20000000,
+        "min_amount_ratio": 0.4,
+        "max_volatility": 42,
+        "rsi_band": null,
+        "market": "ma10x2",
+        "score": "slow"
+      },
+      "totalReturnPct": 50.01,
+      "annualizedReturnPct": 15.58,
+      "maxDrawdownPct": -32.66,
+      "sharpe": 0.683,
+      "trades": 172,
+      "winRatePct": 36.05,
       "positiveTrades": 62,
-      "equityEnd": 1.413746,
-      "objective": 30.6599
+      "equityEnd": 1.500054,
+      "objective": 38.6473
     },
     {
       "config": {
         "min_amount20": 10000000,
-        "min_amount_ratio": 0.5,
-        "max_volatility": 55,
+        "min_amount_ratio": 0.4,
+        "max_volatility": 42,
+        "rsi_band": null,
+        "market": "ma10x2",
+        "score": "slow"
+      },
+      "totalReturnPct": 49.76,
+      "annualizedReturnPct": 15.52,
+      "maxDrawdownPct": -32.66,
+      "sharpe": 0.681,
+      "trades": 172,
+      "winRatePct": 36.05,
+      "positiveTrades": 62,
+      "equityEnd": 1.497631,
+      "objective": 38.3971
+    },
+    {
+      "config": {
+        "min_amount20": 20000000,
+        "min_amount_ratio": 1.0,
+        "max_volatility": 40,
         "rsi_band": null,
         "market": "ma10x2",
         "score": "balanced"
       },
-      "totalReturnPct": 40.46,
-      "annualizedReturnPct": 12.9,
-      "maxDrawdownPct": -28.67,
-      "sharpe": 0.592,
-      "trades": 166,
-      "winRatePct": 41.57,
-      "positiveTrades": 69,
-      "equityEnd": 1.404566,
-      "objective": 30.4847
-    },
-    {
-      "config": {
-        "min_amount20": 500000000,
-        "min_amount_ratio": 0.5,
-        "max_volatility": 45,
-        "rsi_band": null,
-        "market": "ma10x2",
-        "score": "fast"
-      },
-      "totalReturnPct": 36.76,
-      "annualizedReturnPct": 11.83,
-      "maxDrawdownPct": -20.06,
-      "sharpe": 0.644,
-      "trades": 130,
-      "winRatePct": 38.46,
-      "positiveTrades": 50,
-      "equityEnd": 1.367594,
-      "objective": 29.8034
-    },
-    {
-      "config": {
-        "min_amount20": 300000000,
-        "min_amount_ratio": 0.5,
-        "max_volatility": 60,
-        "rsi_band": [
-          45,
-          75
-        ],
-        "market": "ma10x2",
-        "score": "fast"
-      },
-      "totalReturnPct": 37.51,
-      "annualizedReturnPct": 12.05,
-      "maxDrawdownPct": -22.27,
-      "sharpe": 0.58,
-      "trades": 156,
-      "winRatePct": 38.46,
-      "positiveTrades": 60,
-      "equityEnd": 1.375091,
-      "objective": 29.7735
-    },
-    {
-      "config": {
-        "min_amount20": 500000000,
-        "min_amount_ratio": 0.5,
-        "max_volatility": 45,
-        "rsi_band": null,
-        "market": "none",
-        "score": "slow"
-      },
-      "totalReturnPct": 38.22,
-      "annualizedReturnPct": 12.25,
-      "maxDrawdownPct": -24.51,
-      "sharpe": 0.632,
-      "trades": 190,
-      "winRatePct": 38.42,
-      "positiveTrades": 73,
-      "equityEnd": 1.382152,
-      "objective": 29.7047
-    },
-    {
-      "config": {
-        "min_amount20": 500000000,
-        "min_amount_ratio": 0.5,
-        "max_volatility": 45,
-        "rsi_band": null,
-        "market": "ma10x2",
-        "score": "slow"
-      },
-      "totalReturnPct": 36.65,
-      "annualizedReturnPct": 11.8,
-      "maxDrawdownPct": -21.26,
-      "sharpe": 0.642,
-      "trades": 132,
-      "winRatePct": 37.88,
-      "positiveTrades": 50,
-      "equityEnd": 1.366453,
-      "objective": 29.2732
+      "totalReturnPct": 47.92,
+      "annualizedReturnPct": 15.01,
+      "maxDrawdownPct": -30.33,
+      "sharpe": 0.686,
+      "trades": 151,
+      "winRatePct": 39.07,
+      "positiveTrades": 59,
+      "equityEnd": 1.479236,
+      "objective": 37.3731
     },
     {
       "config": {
         "min_amount20": 10000000,
-        "min_amount_ratio": 0.5,
-        "max_volatility": 60,
-        "rsi_band": null,
-        "market": "ma10x2",
-        "score": "slow"
-      },
-      "totalReturnPct": 39.45,
-      "annualizedReturnPct": 12.61,
-      "maxDrawdownPct": -33.99,
-      "sharpe": 0.571,
-      "trades": 166,
-      "winRatePct": 37.95,
-      "positiveTrades": 63,
-      "equityEnd": 1.394499,
-      "objective": 27.6106
-    },
-    {
-      "config": {
-        "min_amount20": 500000000,
-        "min_amount_ratio": 0.7,
-        "max_volatility": 45,
-        "rsi_band": null,
-        "market": "ma10x2",
-        "score": "fast"
-      },
-      "totalReturnPct": 34.32,
-      "annualizedReturnPct": 11.11,
-      "maxDrawdownPct": -20.07,
-      "sharpe": 0.61,
-      "trades": 127,
-      "winRatePct": 37.01,
-      "positiveTrades": 47,
-      "equityEnd": 1.343227,
-      "objective": 27.3565
-    },
-    {
-      "config": {
-        "min_amount20": 500000000,
-        "min_amount_ratio": 0.4,
-        "max_volatility": 45,
-        "rsi_band": null,
-        "market": "ma10x2",
-        "score": "fast"
-      },
-      "totalReturnPct": 33.93,
-      "annualizedReturnPct": 11.0,
-      "maxDrawdownPct": -20.0,
-      "sharpe": 0.609,
-      "trades": 131,
-      "winRatePct": 37.4,
-      "positiveTrades": 49,
-      "equityEnd": 1.339331,
-      "objective": 26.9909
-    },
-    {
-      "config": {
-        "min_amount20": 10000000,
-        "min_amount_ratio": 0.4,
-        "max_volatility": 35,
-        "rsi_band": null,
-        "market": "ma10x2",
-        "score": "slow"
-      },
-      "totalReturnPct": 34.59,
-      "annualizedReturnPct": 11.19,
-      "maxDrawdownPct": -22.39,
-      "sharpe": 0.58,
-      "trades": 181,
-      "winRatePct": 38.67,
-      "positiveTrades": 70,
-      "equityEnd": 1.345884,
-      "objective": 26.8115
-    },
-    {
-      "config": {
-        "min_amount20": 500000000,
-        "min_amount_ratio": 0.4,
-        "max_volatility": 45,
-        "rsi_band": null,
-        "market": "ma10x2",
-        "score": "slow"
-      },
-      "totalReturnPct": 33.82,
-      "annualizedReturnPct": 10.96,
-      "maxDrawdownPct": -21.2,
-      "sharpe": 0.607,
-      "trades": 133,
-      "winRatePct": 36.84,
-      "positiveTrades": 49,
-      "equityEnd": 1.338167,
-      "objective": 26.4607
-    },
-    {
-      "config": {
-        "min_amount20": 500000000,
-        "min_amount_ratio": 0.4,
-        "max_volatility": 45,
-        "rsi_band": null,
-        "market": "none",
-        "score": "slow"
-      },
-      "totalReturnPct": 34.9,
-      "annualizedReturnPct": 11.28,
-      "maxDrawdownPct": -25.15,
-      "sharpe": 0.593,
-      "trades": 192,
-      "winRatePct": 38.02,
-      "positiveTrades": 73,
-      "equityEnd": 1.349023,
-      "objective": 26.1568
-    },
-    {
-      "config": {
-        "min_amount20": 500000000,
-        "min_amount_ratio": 0.9,
-        "max_volatility": 45,
-        "rsi_band": null,
-        "market": "ma10x2",
-        "score": "fast"
-      },
-      "totalReturnPct": 33.46,
-      "annualizedReturnPct": 10.86,
-      "maxDrawdownPct": -21.34,
-      "sharpe": 0.608,
-      "trades": 117,
-      "winRatePct": 38.46,
-      "positiveTrades": 45,
-      "equityEnd": 1.33462,
-      "objective": 26.0518
-    },
-    {
-      "config": {
-        "min_amount20": 300000000,
-        "min_amount_ratio": 0.9,
-        "max_volatility": 45,
-        "rsi_band": [
-          45,
-          75
-        ],
-        "market": "ma10x2_ma20",
-        "score": "balanced"
-      },
-      "totalReturnPct": 33.92,
-      "annualizedReturnPct": 10.99,
-      "maxDrawdownPct": -24.75,
-      "sharpe": 0.558,
-      "trades": 130,
-      "winRatePct": 36.15,
-      "positiveTrades": 47,
-      "equityEnd": 1.339193,
-      "objective": 25.3133
-    },
-    {
-      "config": {
-        "min_amount20": 300000000,
-        "min_amount_ratio": 0.9,
-        "max_volatility": 45,
-        "rsi_band": [
-          45,
-          75
-        ],
-        "market": "ma10x2_ma20",
-        "score": "fast"
-      },
-      "totalReturnPct": 33.65,
-      "annualizedReturnPct": 10.91,
-      "maxDrawdownPct": -24.76,
-      "sharpe": 0.559,
-      "trades": 129,
-      "winRatePct": 37.21,
-      "positiveTrades": 48,
-      "equityEnd": 1.336503,
-      "objective": 25.0399
-    },
-    {
-      "config": {
-        "min_amount20": 10000000,
-        "min_amount_ratio": 0.7,
-        "max_volatility": 55,
+        "min_amount_ratio": 1.0,
+        "max_volatility": 40,
         "rsi_band": null,
         "market": "ma10x2",
         "score": "balanced"
       },
-      "totalReturnPct": 35.17,
-      "annualizedReturnPct": 11.36,
-      "maxDrawdownPct": -29.39,
-      "sharpe": 0.544,
-      "trades": 164,
-      "winRatePct": 40.85,
-      "positiveTrades": 67,
-      "equityEnd": 1.351663,
-      "objective": 24.9379
+      "totalReturnPct": 46.73,
+      "annualizedReturnPct": 14.68,
+      "maxDrawdownPct": -30.33,
+      "sharpe": 0.679,
+      "trades": 152,
+      "winRatePct": 38.82,
+      "positiveTrades": 59,
+      "equityEnd": 1.467344,
+      "objective": 36.1824
+    },
+    {
+      "config": {
+        "min_amount20": 20000000,
+        "min_amount_ratio": 0.4,
+        "max_volatility": 40,
+        "rsi_band": null,
+        "market": "ma10x2",
+        "score": "balanced"
+      },
+      "totalReturnPct": 46.16,
+      "annualizedReturnPct": 14.52,
+      "maxDrawdownPct": -30.6,
+      "sharpe": 0.652,
+      "trades": 172,
+      "winRatePct": 41.28,
+      "positiveTrades": 71,
+      "equityEnd": 1.461587,
+      "objective": 35.5152
+    },
+    {
+      "config": {
+        "min_amount20": 10000000,
+        "min_amount_ratio": 0.4,
+        "max_volatility": 40,
+        "rsi_band": null,
+        "market": "ma10x2",
+        "score": "balanced"
+      },
+      "totalReturnPct": 45.36,
+      "annualizedReturnPct": 14.29,
+      "maxDrawdownPct": -30.6,
+      "sharpe": 0.648,
+      "trades": 172,
+      "winRatePct": 41.28,
+      "positiveTrades": 71,
+      "equityEnd": 1.45358,
+      "objective": 34.7148
     }
   ],
   "top20ByReturn": [
     {
       "config": {
+        "min_amount20": 20000000,
+        "min_amount_ratio": 1.0,
+        "max_volatility": 40,
+        "rsi_band": null,
+        "market": "ma10x2",
+        "score": "slow"
+      },
+      "totalReturnPct": 55.79,
+      "annualizedReturnPct": 17.16,
+      "maxDrawdownPct": -30.17,
+      "sharpe": 0.76,
+      "trades": 149,
+      "winRatePct": 40.27,
+      "positiveTrades": 60,
+      "equityEnd": 1.557882,
+      "objective": 45.3065
+    },
+    {
+      "config": {
+        "min_amount20": 20000000,
+        "min_amount_ratio": 1.0,
+        "max_volatility": 42,
+        "rsi_band": null,
+        "market": "ma10x2",
+        "score": "slow"
+      },
+      "totalReturnPct": 55.6,
+      "annualizedReturnPct": 17.11,
+      "maxDrawdownPct": -31.68,
+      "sharpe": 0.751,
+      "trades": 147,
+      "winRatePct": 42.18,
+      "positiveTrades": 62,
+      "equityEnd": 1.556037,
+      "objective": 44.5871
+    },
+    {
+      "config": {
+        "min_amount20": 20000000,
+        "min_amount_ratio": 0.5,
+        "max_volatility": 40,
+        "rsi_band": null,
+        "market": "ma10x2",
+        "score": "slow"
+      },
+      "totalReturnPct": 53.8,
+      "annualizedReturnPct": 16.62,
+      "maxDrawdownPct": -32.26,
+      "sharpe": 0.719,
+      "trades": 174,
+      "winRatePct": 37.93,
+      "positiveTrades": 66,
+      "equityEnd": 1.537969,
+      "objective": 42.5809
+    },
+    {
+      "config": {
+        "min_amount20": 10000000,
+        "min_amount_ratio": 0.5,
+        "max_volatility": 40,
+        "rsi_band": null,
+        "market": "ma10x2",
+        "score": "slow"
+      },
+      "totalReturnPct": 53.55,
+      "annualizedReturnPct": 16.55,
+      "maxDrawdownPct": -32.26,
+      "sharpe": 0.716,
+      "trades": 174,
+      "winRatePct": 37.93,
+      "positiveTrades": 66,
+      "equityEnd": 1.535485,
+      "objective": 42.3306
+    },
+    {
+      "config": {
         "min_amount20": 10000000,
         "min_amount_ratio": 0.5,
         "max_volatility": 40,
@@ -764,355 +1993,311 @@
     {
       "config": {
         "min_amount20": 10000000,
-        "min_amount_ratio": 0.4,
-        "max_volatility": 55,
+        "min_amount_ratio": 1.0,
+        "max_volatility": 40,
         "rsi_band": null,
         "market": "ma10x2",
         "score": "slow"
       },
-      "totalReturnPct": 41.7,
-      "annualizedReturnPct": 13.26,
-      "maxDrawdownPct": -30.77,
-      "sharpe": 0.597,
-      "trades": 167,
-      "winRatePct": 37.13,
-      "positiveTrades": 62,
-      "equityEnd": 1.416982,
-      "objective": 30.9902
-    },
-    {
-      "config": {
-        "min_amount20": 10000000,
-        "min_amount_ratio": 0.5,
-        "max_volatility": 55,
-        "rsi_band": null,
-        "market": "ma10x2",
-        "score": "slow"
-      },
-      "totalReturnPct": 41.37,
-      "annualizedReturnPct": 13.16,
-      "maxDrawdownPct": -30.77,
-      "sharpe": 0.594,
-      "trades": 167,
-      "winRatePct": 37.13,
-      "positiveTrades": 62,
-      "equityEnd": 1.413746,
-      "objective": 30.6599
-    },
-    {
-      "config": {
-        "min_amount20": 10000000,
-        "min_amount_ratio": 0.4,
-        "max_volatility": 55,
-        "rsi_band": null,
-        "market": "ma10x2",
-        "score": "balanced"
-      },
-      "totalReturnPct": 40.78,
-      "annualizedReturnPct": 12.99,
-      "maxDrawdownPct": -28.67,
-      "sharpe": 0.595,
-      "trades": 166,
-      "winRatePct": 41.57,
-      "positiveTrades": 69,
-      "equityEnd": 1.40778,
-      "objective": 30.805
-    },
-    {
-      "config": {
-        "min_amount20": 10000000,
-        "min_amount_ratio": 0.5,
-        "max_volatility": 55,
-        "rsi_band": null,
-        "market": "ma10x2",
-        "score": "balanced"
-      },
-      "totalReturnPct": 40.46,
-      "annualizedReturnPct": 12.9,
-      "maxDrawdownPct": -28.67,
-      "sharpe": 0.592,
-      "trades": 166,
-      "winRatePct": 41.57,
-      "positiveTrades": 69,
-      "equityEnd": 1.404566,
-      "objective": 30.4847
-    },
-    {
-      "config": {
-        "min_amount20": 10000000,
-        "min_amount_ratio": 0.5,
-        "max_volatility": 60,
-        "rsi_band": null,
-        "market": "ma10x2",
-        "score": "slow"
-      },
-      "totalReturnPct": 39.45,
-      "annualizedReturnPct": 12.61,
-      "maxDrawdownPct": -33.99,
-      "sharpe": 0.571,
-      "trades": 166,
-      "winRatePct": 37.95,
-      "positiveTrades": 63,
-      "equityEnd": 1.394499,
-      "objective": 27.6106
-    },
-    {
-      "config": {
-        "min_amount20": 500000000,
-        "min_amount_ratio": 0.5,
-        "max_volatility": 45,
-        "rsi_band": null,
-        "market": "none",
-        "score": "slow"
-      },
-      "totalReturnPct": 38.22,
-      "annualizedReturnPct": 12.25,
-      "maxDrawdownPct": -24.51,
-      "sharpe": 0.632,
-      "trades": 190,
-      "winRatePct": 38.42,
-      "positiveTrades": 73,
-      "equityEnd": 1.382152,
-      "objective": 29.7047
-    },
-    {
-      "config": {
-        "min_amount20": 300000000,
-        "min_amount_ratio": 0.5,
-        "max_volatility": 60,
-        "rsi_band": [
-          45,
-          75
-        ],
-        "market": "ma10x2",
-        "score": "fast"
-      },
-      "totalReturnPct": 37.51,
-      "annualizedReturnPct": 12.05,
-      "maxDrawdownPct": -22.27,
-      "sharpe": 0.58,
-      "trades": 156,
-      "winRatePct": 38.46,
+      "totalReturnPct": 53.44,
+      "annualizedReturnPct": 16.52,
+      "maxDrawdownPct": -30.17,
+      "sharpe": 0.738,
+      "trades": 150,
+      "winRatePct": 40.0,
       "positiveTrades": 60,
-      "equityEnd": 1.375091,
-      "objective": 29.7735
-    },
-    {
-      "config": {
-        "min_amount20": 500000000,
-        "min_amount_ratio": 0.5,
-        "max_volatility": 45,
-        "rsi_band": null,
-        "market": "ma10x2",
-        "score": "fast"
-      },
-      "totalReturnPct": 36.76,
-      "annualizedReturnPct": 11.83,
-      "maxDrawdownPct": -20.06,
-      "sharpe": 0.644,
-      "trades": 130,
-      "winRatePct": 38.46,
-      "positiveTrades": 50,
-      "equityEnd": 1.367594,
-      "objective": 29.8034
-    },
-    {
-      "config": {
-        "min_amount20": 500000000,
-        "min_amount_ratio": 0.5,
-        "max_volatility": 45,
-        "rsi_band": null,
-        "market": "ma10x2",
-        "score": "slow"
-      },
-      "totalReturnPct": 36.65,
-      "annualizedReturnPct": 11.8,
-      "maxDrawdownPct": -21.26,
-      "sharpe": 0.642,
-      "trades": 132,
-      "winRatePct": 37.88,
-      "positiveTrades": 50,
-      "equityEnd": 1.366453,
-      "objective": 29.2732
+      "equityEnd": 1.534449,
+      "objective": 42.9543
     },
     {
       "config": {
         "min_amount20": 10000000,
-        "min_amount_ratio": 0.5,
-        "max_volatility": 50,
+        "min_amount_ratio": 1.0,
+        "max_volatility": 42,
         "rsi_band": null,
         "market": "ma10x2",
         "score": "slow"
       },
-      "totalReturnPct": 35.24,
-      "annualizedReturnPct": 11.39,
-      "maxDrawdownPct": -36.0,
-      "sharpe": 0.536,
-      "trades": 172,
-      "winRatePct": 36.63,
-      "positiveTrades": 63,
-      "equityEnd": 1.35243,
-      "objective": 22.6936
+      "totalReturnPct": 53.26,
+      "annualizedReturnPct": 16.47,
+      "maxDrawdownPct": -31.68,
+      "sharpe": 0.729,
+      "trades": 148,
+      "winRatePct": 41.89,
+      "positiveTrades": 62,
+      "equityEnd": 1.532632,
+      "objective": 42.2449
     },
     {
       "config": {
-        "min_amount20": 10000000,
-        "min_amount_ratio": 0.7,
-        "max_volatility": 55,
-        "rsi_band": null,
-        "market": "ma10x2",
-        "score": "balanced"
-      },
-      "totalReturnPct": 35.17,
-      "annualizedReturnPct": 11.36,
-      "maxDrawdownPct": -29.39,
-      "sharpe": 0.544,
-      "trades": 164,
-      "winRatePct": 40.85,
-      "positiveTrades": 67,
-      "equityEnd": 1.351663,
-      "objective": 24.9379
-    },
-    {
-      "config": {
-        "min_amount20": 500000000,
+        "min_amount20": 20000000,
         "min_amount_ratio": 0.4,
-        "max_volatility": 45,
+        "max_volatility": 40,
         "rsi_band": null,
-        "market": "none",
+        "market": "ma10x2",
         "score": "slow"
       },
-      "totalReturnPct": 34.9,
-      "annualizedReturnPct": 11.28,
-      "maxDrawdownPct": -25.15,
-      "sharpe": 0.593,
-      "trades": 192,
-      "winRatePct": 38.02,
-      "positiveTrades": 73,
-      "equityEnd": 1.349023,
-      "objective": 26.1568
+      "totalReturnPct": 52.8,
+      "annualizedReturnPct": 16.35,
+      "maxDrawdownPct": -32.27,
+      "sharpe": 0.709,
+      "trades": 174,
+      "winRatePct": 37.36,
+      "positiveTrades": 65,
+      "equityEnd": 1.528001,
+      "objective": 41.5764
     },
     {
       "config": {
         "min_amount20": 10000000,
         "min_amount_ratio": 0.4,
-        "max_volatility": 35,
+        "max_volatility": 40,
         "rsi_band": null,
         "market": "ma10x2",
         "score": "slow"
       },
-      "totalReturnPct": 34.59,
-      "annualizedReturnPct": 11.19,
-      "maxDrawdownPct": -22.39,
-      "sharpe": 0.58,
-      "trades": 181,
-      "winRatePct": 38.67,
-      "positiveTrades": 70,
-      "equityEnd": 1.345884,
-      "objective": 26.8115
+      "totalReturnPct": 52.55,
+      "annualizedReturnPct": 16.28,
+      "maxDrawdownPct": -32.27,
+      "sharpe": 0.707,
+      "trades": 174,
+      "winRatePct": 37.36,
+      "positiveTrades": 65,
+      "equityEnd": 1.525534,
+      "objective": 41.3262
     },
     {
       "config": {
-        "min_amount20": 500000000,
-        "min_amount_ratio": 0.7,
-        "max_volatility": 45,
-        "rsi_band": null,
-        "market": "ma10x2",
-        "score": "fast"
-      },
-      "totalReturnPct": 34.32,
-      "annualizedReturnPct": 11.11,
-      "maxDrawdownPct": -20.07,
-      "sharpe": 0.61,
-      "trades": 127,
-      "winRatePct": 37.01,
-      "positiveTrades": 47,
-      "equityEnd": 1.343227,
-      "objective": 27.3565
-    },
-    {
-      "config": {
-        "min_amount20": 300000000,
-        "min_amount_ratio": 0.4,
-        "max_volatility": 55,
-        "rsi_band": [
-          45,
-          75
-        ],
-        "market": "ma10x2",
-        "score": "fast"
-      },
-      "totalReturnPct": 34.09,
-      "annualizedReturnPct": 11.05,
-      "maxDrawdownPct": -26.49,
-      "sharpe": 0.547,
-      "trades": 157,
-      "winRatePct": 37.58,
-      "positiveTrades": 59,
-      "equityEnd": 1.340946,
-      "objective": 24.8732
-    },
-    {
-      "config": {
-        "min_amount20": 10000000,
-        "min_amount_ratio": 0.7,
-        "max_volatility": 55,
+        "min_amount20": 20000000,
+        "min_amount_ratio": 0.9,
+        "max_volatility": 40,
         "rsi_band": null,
         "market": "ma10x2",
         "score": "slow"
       },
-      "totalReturnPct": 34.06,
-      "annualizedReturnPct": 11.04,
-      "maxDrawdownPct": -31.44,
-      "sharpe": 0.528,
-      "trades": 167,
-      "winRatePct": 38.32,
+      "totalReturnPct": 51.7,
+      "annualizedReturnPct": 16.05,
+      "maxDrawdownPct": -29.52,
+      "sharpe": 0.717,
+      "trades": 159,
+      "winRatePct": 41.51,
+      "positiveTrades": 66,
+      "equityEnd": 1.517035,
+      "objective": 41.4397
+    },
+    {
+      "config": {
+        "min_amount20": 20000000,
+        "min_amount_ratio": 0.5,
+        "max_volatility": 42,
+        "rsi_band": null,
+        "market": "ma10x2",
+        "score": "slow"
+      },
+      "totalReturnPct": 50.81,
+      "annualizedReturnPct": 15.81,
+      "maxDrawdownPct": -32.65,
+      "sharpe": 0.69,
+      "trades": 173,
+      "winRatePct": 36.99,
       "positiveTrades": 64,
-      "equityEnd": 1.340567,
-      "objective": 23.1088
+      "equityEnd": 1.508137,
+      "objective": 39.4515
+    },
+    {
+      "config": {
+        "min_amount20": 10000000,
+        "min_amount_ratio": 0.5,
+        "max_volatility": 42,
+        "rsi_band": null,
+        "market": "ma10x2",
+        "score": "slow"
+      },
+      "totalReturnPct": 50.57,
+      "annualizedReturnPct": 15.74,
+      "maxDrawdownPct": -32.65,
+      "sharpe": 0.687,
+      "trades": 173,
+      "winRatePct": 36.99,
+      "positiveTrades": 64,
+      "equityEnd": 1.505702,
+      "objective": 39.2112
     },
     {
       "config": {
         "min_amount20": 10000000,
         "min_amount_ratio": 0.9,
-        "max_volatility": 55,
+        "max_volatility": 40,
         "rsi_band": null,
-        "market": "ma10x2_ma20",
+        "market": "ma10x2",
         "score": "slow"
       },
-      "totalReturnPct": 33.99,
-      "annualizedReturnPct": 11.02,
-      "maxDrawdownPct": -27.37,
-      "sharpe": 0.549,
-      "trades": 140,
-      "winRatePct": 40.71,
-      "positiveTrades": 57,
-      "equityEnd": 1.339903,
-      "objective": 24.4654
+      "totalReturnPct": 50.26,
+      "annualizedReturnPct": 15.65,
+      "maxDrawdownPct": -29.52,
+      "sharpe": 0.703,
+      "trades": 159,
+      "winRatePct": 41.51,
+      "positiveTrades": 66,
+      "equityEnd": 1.502591,
+      "objective": 39.9983
     },
     {
       "config": {
-        "min_amount20": 500000000,
+        "min_amount20": 20000000,
         "min_amount_ratio": 0.4,
-        "max_volatility": 45,
+        "max_volatility": 42,
         "rsi_band": null,
         "market": "ma10x2",
-        "score": "fast"
+        "score": "slow"
       },
-      "totalReturnPct": 33.93,
-      "annualizedReturnPct": 11.0,
-      "maxDrawdownPct": -20.0,
-      "sharpe": 0.609,
-      "trades": 131,
-      "winRatePct": 37.4,
-      "positiveTrades": 49,
-      "equityEnd": 1.339331,
-      "objective": 26.9909
+      "totalReturnPct": 50.01,
+      "annualizedReturnPct": 15.58,
+      "maxDrawdownPct": -32.66,
+      "sharpe": 0.683,
+      "trades": 172,
+      "winRatePct": 36.05,
+      "positiveTrades": 62,
+      "equityEnd": 1.500054,
+      "objective": 38.6473
+    },
+    {
+      "config": {
+        "min_amount20": 10000000,
+        "min_amount_ratio": 0.4,
+        "max_volatility": 42,
+        "rsi_band": null,
+        "market": "ma10x2",
+        "score": "slow"
+      },
+      "totalReturnPct": 49.76,
+      "annualizedReturnPct": 15.52,
+      "maxDrawdownPct": -32.66,
+      "sharpe": 0.681,
+      "trades": 172,
+      "winRatePct": 36.05,
+      "positiveTrades": 62,
+      "equityEnd": 1.497631,
+      "objective": 38.3971
+    },
+    {
+      "config": {
+        "min_amount20": 20000000,
+        "min_amount_ratio": 1.0,
+        "max_volatility": 40,
+        "rsi_band": null,
+        "market": "ma10x2",
+        "score": "balanced"
+      },
+      "totalReturnPct": 47.92,
+      "annualizedReturnPct": 15.01,
+      "maxDrawdownPct": -30.33,
+      "sharpe": 0.686,
+      "trades": 151,
+      "winRatePct": 39.07,
+      "positiveTrades": 59,
+      "equityEnd": 1.479236,
+      "objective": 37.3731
+    },
+    {
+      "config": {
+        "min_amount20": 10000000,
+        "min_amount_ratio": 1.0,
+        "max_volatility": 40,
+        "rsi_band": null,
+        "market": "ma10x2",
+        "score": "balanced"
+      },
+      "totalReturnPct": 46.73,
+      "annualizedReturnPct": 14.68,
+      "maxDrawdownPct": -30.33,
+      "sharpe": 0.679,
+      "trades": 152,
+      "winRatePct": 38.82,
+      "positiveTrades": 59,
+      "equityEnd": 1.467344,
+      "objective": 36.1824
+    },
+    {
+      "config": {
+        "min_amount20": 20000000,
+        "min_amount_ratio": 0.4,
+        "max_volatility": 40,
+        "rsi_band": null,
+        "market": "ma10x2",
+        "score": "balanced"
+      },
+      "totalReturnPct": 46.16,
+      "annualizedReturnPct": 14.52,
+      "maxDrawdownPct": -30.6,
+      "sharpe": 0.652,
+      "trades": 172,
+      "winRatePct": 41.28,
+      "positiveTrades": 71,
+      "equityEnd": 1.461587,
+      "objective": 35.5152
+    },
+    {
+      "config": {
+        "min_amount20": 10000000,
+        "min_amount_ratio": 0.4,
+        "max_volatility": 40,
+        "rsi_band": null,
+        "market": "ma10x2",
+        "score": "balanced"
+      },
+      "totalReturnPct": 45.36,
+      "annualizedReturnPct": 14.29,
+      "maxDrawdownPct": -30.6,
+      "sharpe": 0.648,
+      "trades": 172,
+      "winRatePct": 41.28,
+      "positiveTrades": 71,
+      "equityEnd": 1.45358,
+      "objective": 34.7148
     }
   ],
   "top20BySharpe": [
     {
       "config": {
+        "min_amount20": 20000000,
+        "min_amount_ratio": 1.0,
+        "max_volatility": 40,
+        "rsi_band": null,
+        "market": "ma10x2",
+        "score": "slow"
+      },
+      "totalReturnPct": 55.79,
+      "annualizedReturnPct": 17.16,
+      "maxDrawdownPct": -30.17,
+      "sharpe": 0.76,
+      "trades": 149,
+      "winRatePct": 40.27,
+      "positiveTrades": 60,
+      "equityEnd": 1.557882,
+      "objective": 45.3065
+    },
+    {
+      "config": {
+        "min_amount20": 20000000,
+        "min_amount_ratio": 1.0,
+        "max_volatility": 42,
+        "rsi_band": null,
+        "market": "ma10x2",
+        "score": "slow"
+      },
+      "totalReturnPct": 55.6,
+      "annualizedReturnPct": 17.11,
+      "maxDrawdownPct": -31.68,
+      "sharpe": 0.751,
+      "trades": 147,
+      "winRatePct": 42.18,
+      "positiveTrades": 62,
+      "equityEnd": 1.556037,
+      "objective": 44.5871
+    },
+    {
+      "config": {
         "min_amount20": 10000000,
         "min_amount_ratio": 1.0,
         "max_volatility": 40,
@@ -1129,6 +2314,82 @@
       "positiveTrades": 60,
       "equityEnd": 1.534449,
       "objective": 42.9543
+    },
+    {
+      "config": {
+        "min_amount20": 10000000,
+        "min_amount_ratio": 1.0,
+        "max_volatility": 40,
+        "rsi_band": null,
+        "market": "ma10x2",
+        "score": "slow"
+      },
+      "totalReturnPct": 53.44,
+      "annualizedReturnPct": 16.52,
+      "maxDrawdownPct": -30.17,
+      "sharpe": 0.738,
+      "trades": 150,
+      "winRatePct": 40.0,
+      "positiveTrades": 60,
+      "equityEnd": 1.534449,
+      "objective": 42.9543
+    },
+    {
+      "config": {
+        "min_amount20": 10000000,
+        "min_amount_ratio": 1.0,
+        "max_volatility": 42,
+        "rsi_band": null,
+        "market": "ma10x2",
+        "score": "slow"
+      },
+      "totalReturnPct": 53.26,
+      "annualizedReturnPct": 16.47,
+      "maxDrawdownPct": -31.68,
+      "sharpe": 0.729,
+      "trades": 148,
+      "winRatePct": 41.89,
+      "positiveTrades": 62,
+      "equityEnd": 1.532632,
+      "objective": 42.2449
+    },
+    {
+      "config": {
+        "min_amount20": 20000000,
+        "min_amount_ratio": 0.5,
+        "max_volatility": 40,
+        "rsi_band": null,
+        "market": "ma10x2",
+        "score": "slow"
+      },
+      "totalReturnPct": 53.8,
+      "annualizedReturnPct": 16.62,
+      "maxDrawdownPct": -32.26,
+      "sharpe": 0.719,
+      "trades": 174,
+      "winRatePct": 37.93,
+      "positiveTrades": 66,
+      "equityEnd": 1.537969,
+      "objective": 42.5809
+    },
+    {
+      "config": {
+        "min_amount20": 20000000,
+        "min_amount_ratio": 0.9,
+        "max_volatility": 40,
+        "rsi_band": null,
+        "market": "ma10x2",
+        "score": "slow"
+      },
+      "totalReturnPct": 51.7,
+      "annualizedReturnPct": 16.05,
+      "maxDrawdownPct": -29.52,
+      "sharpe": 0.717,
+      "trades": 159,
+      "winRatePct": 41.51,
+      "positiveTrades": 66,
+      "equityEnd": 1.517035,
+      "objective": 41.4397
     },
     {
       "config": {
@@ -1151,354 +2412,231 @@
     },
     {
       "config": {
-        "min_amount20": 500000000,
+        "min_amount20": 10000000,
         "min_amount_ratio": 0.5,
-        "max_volatility": 45,
-        "rsi_band": null,
-        "market": "ma10x2",
-        "score": "fast"
-      },
-      "totalReturnPct": 36.76,
-      "annualizedReturnPct": 11.83,
-      "maxDrawdownPct": -20.06,
-      "sharpe": 0.644,
-      "trades": 130,
-      "winRatePct": 38.46,
-      "positiveTrades": 50,
-      "equityEnd": 1.367594,
-      "objective": 29.8034
-    },
-    {
-      "config": {
-        "min_amount20": 500000000,
-        "min_amount_ratio": 0.5,
-        "max_volatility": 45,
+        "max_volatility": 40,
         "rsi_band": null,
         "market": "ma10x2",
         "score": "slow"
       },
-      "totalReturnPct": 36.65,
-      "annualizedReturnPct": 11.8,
-      "maxDrawdownPct": -21.26,
-      "sharpe": 0.642,
-      "trades": 132,
-      "winRatePct": 37.88,
-      "positiveTrades": 50,
-      "equityEnd": 1.366453,
-      "objective": 29.2732
+      "totalReturnPct": 53.55,
+      "annualizedReturnPct": 16.55,
+      "maxDrawdownPct": -32.26,
+      "sharpe": 0.716,
+      "trades": 174,
+      "winRatePct": 37.93,
+      "positiveTrades": 66,
+      "equityEnd": 1.535485,
+      "objective": 42.3306
     },
     {
       "config": {
-        "min_amount20": 500000000,
-        "min_amount_ratio": 0.5,
-        "max_volatility": 45,
-        "rsi_band": null,
-        "market": "none",
-        "score": "slow"
-      },
-      "totalReturnPct": 38.22,
-      "annualizedReturnPct": 12.25,
-      "maxDrawdownPct": -24.51,
-      "sharpe": 0.632,
-      "trades": 190,
-      "winRatePct": 38.42,
-      "positiveTrades": 73,
-      "equityEnd": 1.382152,
-      "objective": 29.7047
-    },
-    {
-      "config": {
-        "min_amount20": 500000000,
-        "min_amount_ratio": 0.7,
-        "max_volatility": 45,
-        "rsi_band": null,
-        "market": "ma10x2",
-        "score": "fast"
-      },
-      "totalReturnPct": 34.32,
-      "annualizedReturnPct": 11.11,
-      "maxDrawdownPct": -20.07,
-      "sharpe": 0.61,
-      "trades": 127,
-      "winRatePct": 37.01,
-      "positiveTrades": 47,
-      "equityEnd": 1.343227,
-      "objective": 27.3565
-    },
-    {
-      "config": {
-        "min_amount20": 500000000,
+        "min_amount20": 20000000,
         "min_amount_ratio": 0.4,
-        "max_volatility": 45,
-        "rsi_band": null,
-        "market": "ma10x2",
-        "score": "fast"
-      },
-      "totalReturnPct": 33.93,
-      "annualizedReturnPct": 11.0,
-      "maxDrawdownPct": -20.0,
-      "sharpe": 0.609,
-      "trades": 131,
-      "winRatePct": 37.4,
-      "positiveTrades": 49,
-      "equityEnd": 1.339331,
-      "objective": 26.9909
-    },
-    {
-      "config": {
-        "min_amount20": 500000000,
-        "min_amount_ratio": 0.9,
-        "max_volatility": 45,
-        "rsi_band": null,
-        "market": "ma10x2",
-        "score": "fast"
-      },
-      "totalReturnPct": 33.46,
-      "annualizedReturnPct": 10.86,
-      "maxDrawdownPct": -21.34,
-      "sharpe": 0.608,
-      "trades": 117,
-      "winRatePct": 38.46,
-      "positiveTrades": 45,
-      "equityEnd": 1.33462,
-      "objective": 26.0518
-    },
-    {
-      "config": {
-        "min_amount20": 500000000,
-        "min_amount_ratio": 0.4,
-        "max_volatility": 45,
+        "max_volatility": 40,
         "rsi_band": null,
         "market": "ma10x2",
         "score": "slow"
       },
-      "totalReturnPct": 33.82,
-      "annualizedReturnPct": 10.96,
-      "maxDrawdownPct": -21.2,
-      "sharpe": 0.607,
-      "trades": 133,
-      "winRatePct": 36.84,
-      "positiveTrades": 49,
-      "equityEnd": 1.338167,
-      "objective": 26.4607
+      "totalReturnPct": 52.8,
+      "annualizedReturnPct": 16.35,
+      "maxDrawdownPct": -32.27,
+      "sharpe": 0.709,
+      "trades": 174,
+      "winRatePct": 37.36,
+      "positiveTrades": 65,
+      "equityEnd": 1.528001,
+      "objective": 41.5764
     },
     {
       "config": {
         "min_amount20": 10000000,
         "min_amount_ratio": 0.4,
-        "max_volatility": 55,
+        "max_volatility": 40,
         "rsi_band": null,
         "market": "ma10x2",
         "score": "slow"
       },
-      "totalReturnPct": 41.7,
-      "annualizedReturnPct": 13.26,
-      "maxDrawdownPct": -30.77,
-      "sharpe": 0.597,
-      "trades": 167,
-      "winRatePct": 37.13,
+      "totalReturnPct": 52.55,
+      "annualizedReturnPct": 16.28,
+      "maxDrawdownPct": -32.27,
+      "sharpe": 0.707,
+      "trades": 174,
+      "winRatePct": 37.36,
+      "positiveTrades": 65,
+      "equityEnd": 1.525534,
+      "objective": 41.3262
+    },
+    {
+      "config": {
+        "min_amount20": 10000000,
+        "min_amount_ratio": 0.9,
+        "max_volatility": 40,
+        "rsi_band": null,
+        "market": "ma10x2",
+        "score": "slow"
+      },
+      "totalReturnPct": 50.26,
+      "annualizedReturnPct": 15.65,
+      "maxDrawdownPct": -29.52,
+      "sharpe": 0.703,
+      "trades": 159,
+      "winRatePct": 41.51,
+      "positiveTrades": 66,
+      "equityEnd": 1.502591,
+      "objective": 39.9983
+    },
+    {
+      "config": {
+        "min_amount20": 20000000,
+        "min_amount_ratio": 0.5,
+        "max_volatility": 42,
+        "rsi_band": null,
+        "market": "ma10x2",
+        "score": "slow"
+      },
+      "totalReturnPct": 50.81,
+      "annualizedReturnPct": 15.81,
+      "maxDrawdownPct": -32.65,
+      "sharpe": 0.69,
+      "trades": 173,
+      "winRatePct": 36.99,
+      "positiveTrades": 64,
+      "equityEnd": 1.508137,
+      "objective": 39.4515
+    },
+    {
+      "config": {
+        "min_amount20": 10000000,
+        "min_amount_ratio": 0.5,
+        "max_volatility": 42,
+        "rsi_band": null,
+        "market": "ma10x2",
+        "score": "slow"
+      },
+      "totalReturnPct": 50.57,
+      "annualizedReturnPct": 15.74,
+      "maxDrawdownPct": -32.65,
+      "sharpe": 0.687,
+      "trades": 173,
+      "winRatePct": 36.99,
+      "positiveTrades": 64,
+      "equityEnd": 1.505702,
+      "objective": 39.2112
+    },
+    {
+      "config": {
+        "min_amount20": 20000000,
+        "min_amount_ratio": 1.0,
+        "max_volatility": 40,
+        "rsi_band": null,
+        "market": "ma10x2",
+        "score": "balanced"
+      },
+      "totalReturnPct": 47.92,
+      "annualizedReturnPct": 15.01,
+      "maxDrawdownPct": -30.33,
+      "sharpe": 0.686,
+      "trades": 151,
+      "winRatePct": 39.07,
+      "positiveTrades": 59,
+      "equityEnd": 1.479236,
+      "objective": 37.3731
+    },
+    {
+      "config": {
+        "min_amount20": 20000000,
+        "min_amount_ratio": 0.4,
+        "max_volatility": 42,
+        "rsi_band": null,
+        "market": "ma10x2",
+        "score": "slow"
+      },
+      "totalReturnPct": 50.01,
+      "annualizedReturnPct": 15.58,
+      "maxDrawdownPct": -32.66,
+      "sharpe": 0.683,
+      "trades": 172,
+      "winRatePct": 36.05,
       "positiveTrades": 62,
-      "equityEnd": 1.416982,
-      "objective": 30.9902
+      "equityEnd": 1.500054,
+      "objective": 38.6473
     },
     {
       "config": {
         "min_amount20": 10000000,
         "min_amount_ratio": 0.4,
-        "max_volatility": 55,
-        "rsi_band": null,
-        "market": "ma10x2",
-        "score": "balanced"
-      },
-      "totalReturnPct": 40.78,
-      "annualizedReturnPct": 12.99,
-      "maxDrawdownPct": -28.67,
-      "sharpe": 0.595,
-      "trades": 166,
-      "winRatePct": 41.57,
-      "positiveTrades": 69,
-      "equityEnd": 1.40778,
-      "objective": 30.805
-    },
-    {
-      "config": {
-        "min_amount20": 10000000,
-        "min_amount_ratio": 0.5,
-        "max_volatility": 55,
+        "max_volatility": 42,
         "rsi_band": null,
         "market": "ma10x2",
         "score": "slow"
       },
-      "totalReturnPct": 41.37,
-      "annualizedReturnPct": 13.16,
-      "maxDrawdownPct": -30.77,
-      "sharpe": 0.594,
-      "trades": 167,
-      "winRatePct": 37.13,
+      "totalReturnPct": 49.76,
+      "annualizedReturnPct": 15.52,
+      "maxDrawdownPct": -32.66,
+      "sharpe": 0.681,
+      "trades": 172,
+      "winRatePct": 36.05,
       "positiveTrades": 62,
-      "equityEnd": 1.413746,
-      "objective": 30.6599
+      "equityEnd": 1.497631,
+      "objective": 38.3971
+    },
+    {
+      "config": {
+        "min_amount20": 10000000,
+        "min_amount_ratio": 1.0,
+        "max_volatility": 40,
+        "rsi_band": null,
+        "market": "ma10x2",
+        "score": "balanced"
+      },
+      "totalReturnPct": 46.73,
+      "annualizedReturnPct": 14.68,
+      "maxDrawdownPct": -30.33,
+      "sharpe": 0.679,
+      "trades": 152,
+      "winRatePct": 38.82,
+      "positiveTrades": 59,
+      "equityEnd": 1.467344,
+      "objective": 36.1824
     },
     {
       "config": {
         "min_amount20": 500000000,
-        "min_amount_ratio": 0.4,
+        "min_amount_ratio": 1.0,
         "max_volatility": 45,
-        "rsi_band": null,
-        "market": "none",
-        "score": "slow"
-      },
-      "totalReturnPct": 34.9,
-      "annualizedReturnPct": 11.28,
-      "maxDrawdownPct": -25.15,
-      "sharpe": 0.593,
-      "trades": 192,
-      "winRatePct": 38.02,
-      "positiveTrades": 73,
-      "equityEnd": 1.349023,
-      "objective": 26.1568
-    },
-    {
-      "config": {
-        "min_amount20": 10000000,
-        "min_amount_ratio": 0.5,
-        "max_volatility": 55,
         "rsi_band": null,
         "market": "ma10x2",
         "score": "balanced"
       },
-      "totalReturnPct": 40.46,
-      "annualizedReturnPct": 12.9,
-      "maxDrawdownPct": -28.67,
-      "sharpe": 0.592,
-      "trades": 166,
-      "winRatePct": 41.57,
-      "positiveTrades": 69,
-      "equityEnd": 1.404566,
-      "objective": 30.4847
+      "totalReturnPct": 38.32,
+      "annualizedReturnPct": 12.28,
+      "maxDrawdownPct": -22.46,
+      "sharpe": 0.676,
+      "trades": 105,
+      "winRatePct": 39.05,
+      "positiveTrades": 41,
+      "equityEnd": 1.383166,
+      "objective": 30.5266
     },
     {
       "config": {
-        "min_amount20": 300000000,
-        "min_amount_ratio": 0.5,
-        "max_volatility": 60,
-        "rsi_band": [
-          45,
-          75
-        ],
-        "market": "ma10x2",
-        "score": "fast"
-      },
-      "totalReturnPct": 37.51,
-      "annualizedReturnPct": 12.05,
-      "maxDrawdownPct": -22.27,
-      "sharpe": 0.58,
-      "trades": 156,
-      "winRatePct": 38.46,
-      "positiveTrades": 60,
-      "equityEnd": 1.375091,
-      "objective": 29.7735
-    },
-    {
-      "config": {
-        "min_amount20": 10000000,
-        "min_amount_ratio": 0.4,
-        "max_volatility": 35,
-        "rsi_band": null,
-        "market": "ma10x2",
-        "score": "slow"
-      },
-      "totalReturnPct": 34.59,
-      "annualizedReturnPct": 11.19,
-      "maxDrawdownPct": -22.39,
-      "sharpe": 0.58,
-      "trades": 181,
-      "winRatePct": 38.67,
-      "positiveTrades": 70,
-      "equityEnd": 1.345884,
-      "objective": 26.8115
-    },
-    {
-      "config": {
-        "min_amount20": 10000000,
-        "min_amount_ratio": 0.5,
-        "max_volatility": 60,
-        "rsi_band": null,
-        "market": "ma10x2",
-        "score": "slow"
-      },
-      "totalReturnPct": 39.45,
-      "annualizedReturnPct": 12.61,
-      "maxDrawdownPct": -33.99,
-      "sharpe": 0.571,
-      "trades": 166,
-      "winRatePct": 37.95,
-      "positiveTrades": 63,
-      "equityEnd": 1.394499,
-      "objective": 27.6106
-    },
-    {
-      "config": {
-        "min_amount20": 300000000,
-        "min_amount_ratio": 0.9,
+        "min_amount20": 500000000,
+        "min_amount_ratio": 1.0,
         "max_volatility": 45,
-        "rsi_band": [
-          45,
-          75
-        ],
-        "market": "ma10x2_ma20",
-        "score": "fast"
-      },
-      "totalReturnPct": 33.65,
-      "annualizedReturnPct": 10.91,
-      "maxDrawdownPct": -24.76,
-      "sharpe": 0.559,
-      "trades": 129,
-      "winRatePct": 37.21,
-      "positiveTrades": 48,
-      "equityEnd": 1.336503,
-      "objective": 25.0399
-    },
-    {
-      "config": {
-        "min_amount20": 300000000,
-        "min_amount_ratio": 0.9,
-        "max_volatility": 45,
-        "rsi_band": [
-          45,
-          75
-        ],
-        "market": "ma10x2_ma20",
-        "score": "balanced"
-      },
-      "totalReturnPct": 33.92,
-      "annualizedReturnPct": 10.99,
-      "maxDrawdownPct": -24.75,
-      "sharpe": 0.558,
-      "trades": 130,
-      "winRatePct": 36.15,
-      "positiveTrades": 47,
-      "equityEnd": 1.339193,
-      "objective": 25.3133
-    },
-    {
-      "config": {
-        "min_amount20": 10000000,
-        "min_amount_ratio": 0.5,
-        "max_volatility": 35,
         "rsi_band": null,
         "market": "ma10x2",
         "score": "fast"
       },
-      "totalReturnPct": 32.43,
-      "annualizedReturnPct": 10.55,
-      "maxDrawdownPct": -22.19,
-      "sharpe": 0.555,
-      "trades": 176,
-      "winRatePct": 40.34,
-      "positiveTrades": 71,
-      "equityEnd": 1.32426,
-      "objective": 24.719
+      "totalReturnPct": 37.66,
+      "annualizedReturnPct": 12.09,
+      "maxDrawdownPct": -22.46,
+      "sharpe": 0.668,
+      "trades": 105,
+      "winRatePct": 39.05,
+      "positiveTrades": 41,
+      "equityEnd": 1.376649,
+      "objective": 29.8658
     }
   ],
   "fineTop20ByObjective": [
@@ -1896,10 +3034,10 @@
     "min_amount20": [
       {
         "value": "10000000",
-        "configs": 504,
-        "meanReturnPct": -2.01,
-        "meanDrawdownPct": -31.68,
-        "meanSharpe": 0.052
+        "configs": 804,
+        "meanReturnPct": 3.52,
+        "meanDrawdownPct": -30.55,
+        "meanSharpe": 0.138
       },
       {
         "value": "100000000",
@@ -1907,6 +3045,13 @@
         "meanReturnPct": -7.72,
         "meanDrawdownPct": -30.68,
         "meanSharpe": -0.031
+      },
+      {
+        "value": "20000000",
+        "configs": 300,
+        "meanReturnPct": 12.46,
+        "meanDrawdownPct": -28.62,
+        "meanSharpe": 0.275
       },
       {
         "value": "30000000",
@@ -1917,40 +3062,47 @@
       },
       {
         "value": "300000000",
-        "configs": 504,
-        "meanReturnPct": 10.11,
-        "meanDrawdownPct": -25.71,
-        "meanSharpe": 0.255
+        "configs": 804,
+        "meanReturnPct": 13.3,
+        "meanDrawdownPct": -24.93,
+        "meanSharpe": 0.3
+      },
+      {
+        "value": "50000000",
+        "configs": 300,
+        "meanReturnPct": 7.16,
+        "meanDrawdownPct": -27.8,
+        "meanSharpe": 0.204
       },
       {
         "value": "500000000",
-        "configs": 432,
-        "meanReturnPct": 15.67,
-        "meanDrawdownPct": -20.8,
-        "meanSharpe": 0.358
+        "configs": 732,
+        "meanReturnPct": 15.49,
+        "meanDrawdownPct": -20.3,
+        "meanSharpe": 0.36
       }
     ],
     "min_amount_ratio": [
       {
         "value": "0.4",
-        "configs": 540,
-        "meanReturnPct": 0.51,
-        "meanDrawdownPct": -28.31,
-        "meanSharpe": 0.097
+        "configs": 840,
+        "meanReturnPct": 4.83,
+        "meanDrawdownPct": -27.44,
+        "meanSharpe": 0.164
       },
       {
         "value": "0.5",
-        "configs": 612,
-        "meanReturnPct": 1.38,
-        "meanDrawdownPct": -28.49,
-        "meanSharpe": 0.108
+        "configs": 912,
+        "meanReturnPct": 4.86,
+        "meanDrawdownPct": -27.72,
+        "meanSharpe": 0.163
       },
       {
         "value": "0.7",
-        "configs": 540,
-        "meanReturnPct": -0.18,
-        "meanDrawdownPct": -28.05,
-        "meanSharpe": 0.088
+        "configs": 840,
+        "meanReturnPct": 2.78,
+        "meanDrawdownPct": -27.64,
+        "meanSharpe": 0.136
       },
       {
         "value": "0.8",
@@ -1961,40 +3113,54 @@
       },
       {
         "value": "0.9",
-        "configs": 540,
-        "meanReturnPct": 2.64,
-        "meanDrawdownPct": -27.44,
-        "meanSharpe": 0.139
+        "configs": 840,
+        "meanReturnPct": 8.01,
+        "meanDrawdownPct": -26.55,
+        "meanSharpe": 0.223
       },
       {
         "value": "1.0",
-        "configs": 72,
-        "meanReturnPct": 6.08,
-        "meanDrawdownPct": -28.38,
-        "meanSharpe": 0.188
+        "configs": 372,
+        "meanReturnPct": 14.04,
+        "meanDrawdownPct": -25.19,
+        "meanSharpe": 0.314
       }
     ],
     "max_volatility": [
       {
         "value": "35",
-        "configs": 720,
-        "meanReturnPct": 0.03,
-        "meanDrawdownPct": -25.08,
-        "meanSharpe": 0.089
+        "configs": 1020,
+        "meanReturnPct": 2.9,
+        "meanDrawdownPct": -23.98,
+        "meanSharpe": 0.138
+      },
+      {
+        "value": "38",
+        "configs": 300,
+        "meanReturnPct": 10.5,
+        "meanDrawdownPct": -25.33,
+        "meanSharpe": 0.259
       },
       {
         "value": "40",
-        "configs": 72,
-        "meanReturnPct": 14.56,
-        "meanDrawdownPct": -26.89,
-        "meanSharpe": 0.313
+        "configs": 372,
+        "meanReturnPct": 15.68,
+        "meanDrawdownPct": -25.94,
+        "meanSharpe": 0.332
+      },
+      {
+        "value": "42",
+        "configs": 300,
+        "meanReturnPct": 18.23,
+        "meanDrawdownPct": -27.15,
+        "meanSharpe": 0.369
       },
       {
         "value": "45",
-        "configs": 720,
-        "meanReturnPct": 0.91,
-        "meanDrawdownPct": -29.33,
-        "meanSharpe": 0.104
+        "configs": 1020,
+        "meanReturnPct": 4.13,
+        "meanDrawdownPct": -29.16,
+        "meanSharpe": 0.155
       },
       {
         "value": "50",
@@ -2021,17 +3187,17 @@
     "market": [
       {
         "value": "ma10x2",
-        "configs": 828,
-        "meanReturnPct": 7.1,
-        "meanDrawdownPct": -26.25,
-        "meanSharpe": 0.207
+        "configs": 1578,
+        "meanReturnPct": 11.05,
+        "meanDrawdownPct": -26.28,
+        "meanSharpe": 0.265
       },
       {
         "value": "ma10x2_ma20",
-        "configs": 828,
-        "meanReturnPct": 3.27,
-        "meanDrawdownPct": -25.7,
-        "meanSharpe": 0.15
+        "configs": 1578,
+        "meanReturnPct": 7.0,
+        "meanDrawdownPct": -25.37,
+        "meanSharpe": 0.207
       },
       {
         "value": "none",
@@ -2044,40 +3210,40 @@
     "score": [
       {
         "value": "balanced",
-        "configs": 720,
-        "meanReturnPct": 0.42,
-        "meanDrawdownPct": -27.74,
-        "meanSharpe": 0.1
+        "configs": 1220,
+        "meanReturnPct": 5.59,
+        "meanDrawdownPct": -26.69,
+        "meanSharpe": 0.183
       },
       {
         "value": "fast",
-        "configs": 828,
-        "meanReturnPct": -1.34,
-        "meanDrawdownPct": -28.68,
-        "meanSharpe": 0.065
+        "configs": 1328,
+        "meanReturnPct": 2.5,
+        "meanDrawdownPct": -27.74,
+        "meanSharpe": 0.127
       },
       {
         "value": "slow",
-        "configs": 828,
-        "meanReturnPct": 4.88,
-        "meanDrawdownPct": -28.0,
-        "meanSharpe": 0.171
+        "configs": 1328,
+        "meanReturnPct": 9.77,
+        "meanDrawdownPct": -27.11,
+        "meanSharpe": 0.245
       }
     ],
     "rsi_band": [
       {
         "value": "None",
-        "configs": 648,
-        "meanReturnPct": 9.34,
-        "meanDrawdownPct": -29.31,
-        "meanSharpe": 0.247
+        "configs": 1398,
+        "meanReturnPct": 14.55,
+        "meanDrawdownPct": -28.12,
+        "meanSharpe": 0.32
       },
       {
         "value": "[45, 75]",
-        "configs": 648,
-        "meanReturnPct": 2.65,
-        "meanDrawdownPct": -28.29,
-        "meanSharpe": 0.141
+        "configs": 1398,
+        "meanReturnPct": 5.24,
+        "meanDrawdownPct": -26.11,
+        "meanSharpe": 0.182
       },
       {
         "value": "[48, 70]",
