@@ -347,6 +347,7 @@ for rlo,rhi in [(45,70),(47,67),(48,67),(49,68)]:
             WEIGHTED16_CONFIGS.append({"filter":label,"weights":w,"cutoff":cutoff,
               "rsiBand":[rlo,rhi],"volumeBand":[vlo,vhi],"closePositionMin":clv_min,"ma10GapPct":[0,gap_max]})
 
+COMPARISON_FILTERS = {}
 def calc_stats(eq,trades,n):
     if not eq: return {"trades":0,"totalReturnPct":None}
     rets=[eq[i]/eq[i-1]-1 for i in range(1,len(eq)) if eq[i-1]>0]
