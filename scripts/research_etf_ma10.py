@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# 2026-12-30 rerun: execute complete ETF-specific refinement grids on current committed pool data.
 """Independent ETF MA10 dual-confirmation Top4 research.
 All entries/exits are generated only by two consecutive closes relative to MA10.
 ETF-specific auxiliary filters only qualify/rank confirmed entries.
