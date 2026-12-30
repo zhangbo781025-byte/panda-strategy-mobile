@@ -35,6 +35,17 @@ FILTERS={
  "精细网格最佳收益候选_RSI47-66+量比1.2-1.8+换手比1.3-1.8": lambda x: x["rsi"] is not None and 47<=x["rsi"]<=66 and x["vr"] is not None and 1.2<=x["vr"]<=1.8 and x["tr"] is not None and 1.3<=x["tr"]<=1.8,
  "精细网格最佳收益候选+MACD柱改善": lambda x: x["rsi"] is not None and 47<=x["rsi"]<=66 and x["vr"] is not None and 1.2<=x["vr"]<=1.8 and x["tr"] is not None and 1.3<=x["tr"]<=1.8 and x["macd_rising"],
  "精细网格低回撤候选_RSI47-67+量比1.2-1.8+换手比1.3-1.8+MACD柱改善": lambda x: x["rsi"] is not None and 47<=x["rsi"]<=67 and x["vr"] is not None and 1.2<=x["vr"]<=1.8 and x["tr"] is not None and 1.3<=x["tr"]<=1.8 and x["macd_rising"],
+ # Independent-factor tests: each remains a buy filter only; MA10 confirmation/exits are unchanged.
+ "V9+MACD多头(DIF>DEA)": lambda x: x["rsi"] is not None and 48<=x["rsi"]<=67 and x["vr"] is not None and 1.2<=x["vr"]<=1.8 and x["tr"] is not None and 1.2<=x["tr"]<=1.8 and x["macd_bull"],
+ "V9+MACD柱为正": lambda x: x["rsi"] is not None and 48<=x["rsi"]<=67 and x["vr"] is not None and 1.2<=x["vr"]<=1.8 and x["tr"] is not None and 1.2<=x["tr"]<=1.8 and x["macd_hist_positive"],
+ "V9+RSI连续改善": lambda x: x["rsi"] is not None and 48<=x["rsi"]<=67 and x["vr"] is not None and 1.2<=x["vr"]<=1.8 and x["tr"] is not None and 1.2<=x["tr"]<=1.8 and x["rsi_rising"],
+ "V9+KDJ多头": lambda x: x["rsi"] is not None and 48<=x["rsi"]<=67 and x["vr"] is not None and 1.2<=x["vr"]<=1.8 and x["tr"] is not None and 1.2<=x["tr"]<=1.8 and x["kdj_bull"],
+ "V9+个股趋势过滤(MA20>MA60且收盘>MA20)": lambda x: x["rsi"] is not None and 48<=x["rsi"]<=67 and x["vr"] is not None and 1.2<=x["vr"]<=1.8 and x["tr"] is not None and 1.2<=x["tr"]<=1.8 and x["trend_bull"],
+ "V9+阳线放量": lambda x: x["rsi"] is not None and 48<=x["rsi"]<=67 and x["vr"] is not None and 1.2<=x["vr"]<=1.8 and x["tr"] is not None and 1.2<=x["tr"]<=1.8 and x["bullish_volume"],
+ "RSI45-70+MACD多头+量比1.2-1.8": lambda x: x["rsi"] is not None and 45<=x["rsi"]<=70 and x["vr"] is not None and 1.2<=x["vr"]<=1.8 and x["macd_bull"],
+ "RSI45-70+MACD柱改善+量比1.2-1.8": lambda x: x["rsi"] is not None and 45<=x["rsi"]<=70 and x["vr"] is not None and 1.2<=x["vr"]<=1.8 and x["macd_rising"],
+ "RSI45-70+KDJ多头+量比1.2-1.8": lambda x: x["rsi"] is not None and 45<=x["rsi"]<=70 and x["vr"] is not None and 1.2<=x["vr"]<=1.8 and x["kdj_bull"],
+ "RSI45-70+趋势过滤+量比1.2-1.8": lambda x: x["rsi"] is not None and 45<=x["rsi"]<=70 and x["vr"] is not None and 1.2<=x["vr"]<=1.8 and x["trend_bull"],
 }
 
 # Dense local grid: 6 RSI bands x 7 volume bands x 7 turnover bands, with/without MACD histogram improvement = 588 variants.
@@ -136,11 +147,24 @@ def main():
             closes=[float(x["close"]) for x in bars]
             for i,f in enumerate(rows0):
                 ma10=sum(closes[i-9:i+1])/10 if i>=9 else None
+                ma20=sum(closes[i-19:i+1])/20 if i>=19 else None
+                ma60=sum(closes[i-59:i+1])/60 if i>=59 else None
                 prev=f.get("prev") or {}
+                hist=f.get("hist")
+                dif=f.get("dif"); dea=f.get("dea")
+                k=f.get("k"); d=f.get("d")
+                op=float(f["bar"].get("open") or f["close"])
+                vr=f.get("volume_ratio20")
                 rows.append({"date":f["date"],"bar":f["bar"],"close":f["close"],"ma10":ma10,
-                    "rsi":f.get("rsi14"),"vr":f.get("volume_ratio20"),"tr":f.get("turnover_ratio20"),
-                    "macd_rising":f.get("hist") is not None and prev.get("hist") is not None and f["hist"]>prev["hist"],
-                    "k":f.get("k"),"d":f.get("d")})
+                    "rsi":f.get("rsi14"),"vr":vr,"tr":f.get("turnover_ratio20"),
+                    "macd_rising":hist is not None and prev.get("hist") is not None and hist>prev["hist"],
+                    "macd_bull":dif is not None and dea is not None and dif>dea,
+                    "macd_hist_positive":hist is not None and hist>0,
+                    "rsi_rising":f.get("rsi14") is not None and prev.get("rsi14") is not None and f["rsi14"]>prev["rsi14"],
+                    "kdj_bull":k is not None and d is not None and k>d,
+                    "trend_bull":ma20 is not None and ma60 is not None and f["close"]>ma20 and ma20>ma60,
+                    "bullish_volume":vr is not None and vr>=1.2 and f["close"]>op,
+                    "k":k,"d":d})
             latest=dates[-1] if dates else None
             if latest!=engine.normalize_market_date(raw.get("asOf")): reasons.append("非统一最新交易日")
             if reasons:
@@ -191,8 +215,21 @@ def main():
     grid_sharpe=sorted([{"filter":name,**value["fullHistoryOnly"]} for name,value in grid_summaries.items()],
         key=lambda x:(x["medianSharpe"] if x["medianSharpe"] is not None else -999,
                       x["medianMaxDrawdownPct"] if x["medianMaxDrawdownPct"] is not None else -999),reverse=True)
-    report={
-      "version":"selected-41-ma10.3.0","generatedAt":dt.datetime.now(dt.timezone.utc).isoformat(),
+    full_history=[x for x in result if x["bars"]>=260 and x["status"]=="ELIGIBLE"]
+    full_summaries={}
+    for key in FILTERS:
+        vals=[x["results"][key] for x in full_history]
+        totals=[v["totalReturnPct"] for v in vals if v.get("totalReturnPct") is not None]
+        dds=[v["maxDrawdownPct"] for v in vals if v.get("maxDrawdownPct") is not None]
+        sharpes=[v["sharpe"] for v in vals if v.get("sharpe") is not None]
+        full_summaries[key]={"stocksTested":len(vals),"positiveStocks":sum(v>0 for v in totals),
+            "medianTotalReturnPct":round(statistics.median(totals),2) if totals else None,
+            "meanTotalReturnPct":round(statistics.mean(totals),2) if totals else None,
+            "medianMaxDrawdownPct":round(statistics.median(dds),2) if dds else None,
+            "medianSharpe":round(statistics.median(sharpes),3) if sharpes else None,
+            "totalTrades":sum(v["trades"] for v in vals)}
+        report={
+      "version":"selected-41-ma10.4.0","generatedAt":dt.datetime.now(dt.timezone.utc).isoformat(),
       "dataAsOf":raw.get("asOf"),"requestedCount":len(WATCHLIST),"testedCount":len(result),
       "missing":missing,"dataQualityAudit":audit,
       "method":{"core":"MA10 only: prior close at/below MA10, then two consecutive closes above MA10; buy next session open. Sell after two consecutive closes below MA10; sell next session open.",
@@ -202,7 +239,7 @@ def main():
         "execution":"Next-session open; opening-gap filter uses 19.5% for ChiNext/STAR and 9.5% for main-board stocks; per-stock independent 100%-capital normalized simulation, idle cash otherwise. Each stock is a separate standalone backtest, not a combined portfolio.",
         "data":"Forward-adjusted daily OHLCV and turnover from repository stock-pool-data.json; actual turnover ratio requires adequate valid daily turnover observations.",
         "limitations":["The 41 names are a user-selected current watchlist, not a point-in-time historical universe; survivorship bias remains.","No historical delisted/ST constituents are added.","Limit-up/down queues, suspensions, market impact and minimum RMB 5 commission are not fully modeled.","Short histories are retained and flagged; they are not silently treated as full-length comparisons.","Returns are historical simulations, not forecasts or guarantees."]},
-      "filters":list(FILTERS),"summaryByFilter":summaries,"fineGrid":{"filtersTested":len(GRID_FILTERS),"summaryByFilter":grid_summaries,"rankingByMedianReturnFullHistory":grid_return[:20],"rankingByMedianSharpeFullHistory":grid_sharpe[:20]},"stocks":result,
+      "filters":list(FILTERS),"summaryByFilter":summaries,"summaryByFilterFullHistoryOnly":full_summaries,"fullHistoryStockCount":len(full_history),"fineGrid":{"filtersTested":len(GRID_FILTERS),"summaryByFilter":grid_summaries,"rankingByMedianReturnFullHistory":grid_return[:20],"rankingByMedianSharpeFullHistory":grid_sharpe[:20]},"stocks":result,
       "status":"RESEARCH_ONLY"
     }
     OUT.write_text(json.dumps(report,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
