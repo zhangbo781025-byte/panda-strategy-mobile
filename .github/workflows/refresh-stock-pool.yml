@@ -1,4 +1,4 @@
-name: Refresh 91-stock Candidate Pool
+name: Refresh 91-stock V20 Signals
 on:
   push:
     paths:
@@ -26,7 +26,7 @@ jobs:
           python-version: "3.12"
       - name: Validate script syntax
         run: python3 -m py_compile scripts/refresh_stock_pool.py
-      - name: Fetch adjusted daily bars and run backtests
+      - name: Fetch adjusted daily bars and calculate active V20 signals
         id: refresh
         continue-on-error: true
         run: python3 scripts/refresh_stock_pool.py
@@ -42,8 +42,8 @@ jobs:
       - name: Report data coverage
         if: always()
         run: |
-          python3 -c 'import json; d=json.load(open("stock-pool-data.json",encoding="utf-8")); print("Pool:",d.get("poolCount"),"Valid:",d.get("valid"),"Unavailable:",len(d.get("unavailable",[])),"AsOf:",d.get("asOf")); print("Sources:",d.get("sourceSummary")); print("Turnover audit:",d.get("turnoverDataAudit")); print("Backtest:",d.get("backtestSummary")); [print("MISSING",x.get("code"),x.get("name"),x.get("error")) for x in d.get("unavailable",[])]'
-      - name: Commit stock pool data and backtest
+          python3 -c 'import json; d=json.load(open("stock-pool-data.json",encoding="utf-8")); print("Pool:",d.get("poolCount"),"Valid:",d.get("valid"),"Unavailable:",len(d.get("unavailable",[])),"AsOf:",d.get("asOf")); print("Sources:",d.get("sourceSummary")); print("Turnover audit:",d.get("turnoverDataAudit")); print("V20 eligible:",d.get("strategyEligible"),"Buy:",d.get("buySignals"),"Sell:",d.get("sellSignals")); [print("MISSING",x.get("code"),x.get("name"),x.get("error")) for x in d.get("unavailable",[])]'
+      - name: Commit stock pool data and active V20 signals
         if: always() && hashFiles('stock-pool-data.json') != ''
         run: |
           git config user.name "github-actions[bot]"
