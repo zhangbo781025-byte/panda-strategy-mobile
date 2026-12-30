@@ -450,7 +450,7 @@ def calculate(item, bars):
             "changePct": (last / prev - 1) * 100, "ma10": ma10, "prevMa10": prev_ma10,
             "prevClose": prev, "ma20": ma20, "ma60": ma60, "r5": r5, "r20": r20, "r60": r60,
             "amount20": amount20, "volatility": vol, "score": score, "trend": trend,
-            "signal": signal, "signalReason": reason, "buySignal": buy, "sellSignal": sell, "trendExitCondition": adjusted and below_two,
+            "signal": signal, "signalReason": reason, "buySignal": buy, "sellSignal": sell,
             "bars": len(bars),
             "dataSource": bars[-1].get("source", "未知"), "adjustment": bars[-1].get("adjustment", "未知"), "history": bars}
 
@@ -509,7 +509,7 @@ def apply_active_strategy(results):
             "amountRatio": amount_ratio, "volumeRatio": volume_ratio,
             "volatility": volatility, "clv": clv,
             "strategyEligible": eligible, "marketGate": market_gate,
-            "buySignal": buy, "sellSignal": sell,
+            "buySignal": buy, "sellSignal": sell, "trendExitCondition": adjusted and below_two,
             "signal": "买入信号" if buy else ("卖出信号" if sell else ("筛选通过·等待确认" if eligible else "策略筛选未通过")),
             "signalReason": "MA10双日确认、MA20、量价筛选及588110准入通过" if buy else ("连续两日收盘低于MA10，次日开盘退出" if sell else "；".join(reasons)),
             "stopLossPct": 2.3
