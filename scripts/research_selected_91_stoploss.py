@@ -162,6 +162,21 @@ def main():
               "turnoverCoveragePct":round(valid_turn/total_turn*100,2) if total_turn else 0})
         except Exception as e:
             audit.append({"code":code,"name":item.get("name"),"bars":len(bars),"status":"ERROR","reasons":[str(e)]})
+    # Second-round half-point refinement around the strongest broad-sweep Sharpe levels.
+    first_summaries={k:median_summary(v) for k,v in per_level.items()}
+    first_ranked=sorted([(k,v) for k,v in first_summaries.items() if k!="no_stop"],
+      key=lambda kv:(kv[1].get("medianSharpe") if kv[1].get("medianSharpe") is not None else -999,
+                     kv[1].get("medianMaxDrawdownPct") if kv[1].get("medianMaxDrawdownPct") is not None else -999),reverse=True)
+    refine_levels=sorted({round(max(0.02,min(0.14,float(k)+delta)),3) for k,_ in first_ranked[:3] for delta in (-0.01,-0.005,0.005,0.01)})
+    for item in items:
+        code=str(item["code"]); bars=sorted(item.get("history") or [],key=lambda x:engine.normalize_market_date(x.get("date")))
+        if len(bars)<260 or item.get("adjustment")!="前复权" or item.get("dataStatus") or not bars:
+            continue
+        rows,_,_=build_rows(bars)
+        for stop in refine_levels:
+            label=f"{stop:.3f}"
+            metrics=simulate(rows,code,filt,stop)
+            per_level.setdefault(label,[]).append({"code":code,"name":item.get("name"),"bars":len(bars),"status":"ELIGIBLE","metrics":metrics})
     summaries={k:median_summary(v) for k,v in per_level.items()}
     baseline=summaries["no_stop"]
     ranked=[]
@@ -176,7 +191,7 @@ def main():
       "entry":"V20_R01_T01_W01_S0.40; identical V20 confirmed-MA10 entry signals and filter for all variants.",
       "normalExit":"Two consecutive closes below MA10; execute next session open.",
       "stop":"Close at/below entry price*(1-stop threshold) confirms stop; execute next session open. Gap-down uses actual open. Locked limit-down delays execution until executable open.",
-      "levels":[None,0.03,0.04,0.05,0.06,0.07,0.08,0.09,0.10,0.11,0.12],
+      "levels":[None,0.03,0.04,0.05,0.06,0.07,0.08,0.09,0.10,0.11,0.12],\n      "refinementRounds":["R1 broad 3%-12% sweep","R2 half-point local refinement"],
       "refinement":"Broad 3%-12% stop sweep, followed by half-percentage-point refinement around the top three Sharpe candidates; MA10 exit remains active.",
       "costs":{"buy":base.BUY_COST,"sell":base.SELL_COST,"commissionEachSide":0.00025,"transferEachSide":0.00001,"stampDutySell":0.0005,"slippageEachSide":0.001},
       "unit":"Each stock is independently backtested with the same capital-normalized single-stock simulator; statistics are cross-stock medians, not a combined portfolio.",
