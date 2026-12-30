@@ -792,10 +792,10 @@ async function importHoldingsCSV(input){
 function exportHoldingsCSV(){const rows=[["账户","代码","名称","数量","成本价","东方财富现价","市值","浮动盈亏"],...holdings.map(x=>{const q=(window.EM_QUOTES||{})[x.code],p=q&&Number(q.price)>0?Number(q.price):"";return [x.account||"张波",x.code,x.name,x.qty,x.cost,p,p===""?"":p*x.qty,p===""?"":(p-x.cost)*x.qty]})];const csv="\uFEFF"+rows.map(r=>r.map(v=>'"'+String(v??"").replace(/"/g,'""')+'"').join(",")).join("\r\n");const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([csv],{type:"text/csv;charset=utf-8"}));a.download="熊猫策略持仓_"+new Date().toISOString().slice(0,10)+".csv";a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}
 function calcOne(){let a=closes.value.split(/[,，\s]+/).filter(Boolean).map(Number),p=+refPrice.value;if(a.length!==10||a.some(x=>!x)||!p)return oneResult.textContent="请输入恰好10个有效收盘价和参考价";let m=ma(a);oneResult.textContent="MA10："+m.toFixed(4)+"；绝对偏离："+dev(p,m).toFixed(2)+"%"}
 
-function chinaToday(){const p=cnParts();return p.year+"-"+p.month+"-"+p.day}
+function chinaToday(){const p=chinaClock();return p.year+"-"+p.month+"-"+p.day}
 function saveAutoSim(){save("panda_auto_sim_v1",autoSim)}
 function autoSimQuote(code){return (window.EM_QUOTES||{})[String(code)]||null}
-async function fetchAutoSimQuote(code){try{const r=await fetch(EM_API+"/api/quote?code="+encodeURIComponent(code)+"&ts="+Date.now(),{cache:"no-store"});if(r.ok){const j=await r.json(),v=Array.isArray(j.data)?j.data[0]:j.data;if(v&&Number(v.price)>0&&Number.isFinite(Number(v.changePct))){window.EM_QUOTES={...(window.EM_QUOTES||{}),[String(code)]:v};return v}}}catch(e){}return null}
+async function fetchAutoSimQuote(code){const cached=autoSimQuote(code);if(cached&&Number(cached.price)>0&&Number.isFinite(Number(cached.changePct)))return cached;try{const r=await fetch(EM_API+"/api/quote?code="+encodeURIComponent(code)+"&ts="+Date.now(),{cache:"no-store"});if(r.ok){const j=await r.json(),v=Array.isArray(j.data)?j.data[0]:j.data;if(v&&Number(v.price)>0&&Number.isFinite(Number(v.changePct))){window.EM_QUOTES={...(window.EM_QUOTES||{}),[String(code)]:v};return v}}}catch(e){}return null}
 function collectStrategyAlerts(){
  if(!isChinaTradingTime())return;
  const candidates=[];
