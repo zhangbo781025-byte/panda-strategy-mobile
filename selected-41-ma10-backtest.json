@@ -1,6 +1,6 @@
 {
-  "version": "selected-41-ma10.30.0",
-  "generatedAt": "2026-12-30T07:25:22.444561+00:00",
+  "version": "selected-41-ma10.31.0",
+  "generatedAt": "2026-12-30T08:19:33.328257+00:00",
   "dataAsOf": "2026-12-30",
   "requestedCount": 41,
   "testedCount": 3,
@@ -13,7 +13,8 @@
       "status": "ERROR",
       "reasons": [
         "'ma10_gap'"
-      ]
+      ],
+      "traceback": "Traceback (most recent call last):\n  File \"/home/runner/work/panda-strategy-mobile/panda-strategy-mobile/scripts/research_selected_41_ma10.py\", line 606, in main\n    comparison_runs={k:run_one(rows,fn,code) for k,fn in COMPARISON_FILTERS.items()}\n                       ^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/panda-strategy-mobile/panda-strategy-mobile/scripts/research_selected_41_ma10.py\", line 438, in run_one\n    if filt(sig):\n       ^^^^^^^^^\n  File \"/home/runner/work/panda-strategy-mobile/panda-strategy-mobile/scripts/research_selected_41_ma10.py\", line 380, in <lambda>\n    'C_r864市场风控+R1三因子评分':lambda x: r864_core(x) and market_guard(x) and r1_three_factor_score(x),\n                                                                                 ^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/panda-strategy-mobile/panda-strategy-mobile/scripts/research_selected_41_ma10.py\", line 376, in r1_three_factor_score\n    def r1_three_factor_score(x): return r1_score(x,False)>=0.40\n                                         ^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/panda-strategy-mobile/panda-strategy-mobile/scripts/research_selected_41_ma10.py\", line 356, in r1_score\n    return sum(weights[k] for k,v in flags.items() if v)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/panda-strategy-mobile/panda-strategy-mobile/scripts/research_selected_41_ma10.py\", line 356, in <genexpr>\n    return sum(weights[k] for k,v in flags.items() if v)\n               ~~~~~~~^^^\nKeyError: 'ma10_gap'\n"
     },
     {
       "code": "600036",
@@ -22,7 +23,8 @@
       "status": "ERROR",
       "reasons": [
         "'ma10_gap'"
-      ]
+      ],
+      "traceback": "Traceback (most recent call last):\n  File \"/home/runner/work/panda-strategy-mobile/panda-strategy-mobile/scripts/research_selected_41_ma10.py\", line 606, in main\n    comparison_runs={k:run_one(rows,fn,code) for k,fn in COMPARISON_FILTERS.items()}\n                       ^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/panda-strategy-mobile/panda-strategy-mobile/scripts/research_selected_41_ma10.py\", line 438, in run_one\n    if filt(sig):\n       ^^^^^^^^^\n  File \"/home/runner/work/panda-strategy-mobile/panda-strategy-mobile/scripts/research_selected_41_ma10.py\", line 380, in <lambda>\n    'C_r864市场风控+R1三因子评分':lambda x: r864_core(x) and market_guard(x) and r1_three_factor_score(x),\n                                                                                 ^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/panda-strategy-mobile/panda-strategy-mobile/scripts/research_selected_41_ma10.py\", line 376, in r1_three_factor_score\n    def r1_three_factor_score(x): return r1_score(x,False)>=0.40\n                                         ^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/panda-strategy-mobile/panda-strategy-mobile/scripts/research_selected_41_ma10.py\", line 356, in r1_score\n    return sum(weights[k] for k,v in flags.items() if v)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/panda-strategy-mobile/panda-strategy-mobile/scripts/research_selected_41_ma10.py\", line 356, in <genexpr>\n    return sum(weights[k] for k,v in flags.items() if v)\n               ~~~~~~~^^^\nKeyError: 'ma10_gap'\n"
     },
     {
       "code": "601991",
@@ -31,7 +33,8 @@
       "status": "ERROR",
       "reasons": [
         "'ma10_gap'"
-      ]
+      ],
+      "traceback": "Traceback (most recent call last):\n  File \"/home/runner/work/panda-strategy-mobile/panda-strategy-mobile/scripts/research_selected_41_ma10.py\", line 606, in main\n    comparison_runs={k:run_one(rows,fn,code) for k,fn in COMPARISON_FILTERS.items()}\n                       ^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/panda-strategy-mobile/panda-strategy-mobile/scripts/research_selected_41_ma10.py\", line 438, in run_one\n    if filt(sig):\n       ^^^^^^^^^\n  File \"/home/runner/work/panda-strategy-mobile/panda-strategy-mobile/scripts/research_selected_41_ma10.py\", line 380, in <lambda>\n    'C_r864市场风控+R1三因子评分':lambda x: r864_core(x) and market_guard(x) and r1_three_factor_score(x),\n                                                                                 ^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/panda-strategy-mobile/panda-strategy-mobile/scripts/research_selected_41_ma10.py\", line 376, in r1_three_factor_score\n    def r1_three_factor_score(x): return r1_score(x,False)>=0.40\n                                         ^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/panda-strategy-mobile/panda-strategy-mobile/scripts/research_selected_41_ma10.py\", line 356, in r1_score\n    return sum(weights[k] for k,v in flags.items() if v)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/panda-strategy-mobile/panda-strategy-mobile/scripts/research_selected_41_ma10.py\", line 356, in <genexpr>\n    return sum(weights[k] for k,v in flags.items() if v)\n               ~~~~~~~^^^\nKeyError: 'ma10_gap'\n"
     },
     {
       "code": "600905",
@@ -40,7 +43,8 @@
       "status": "ERROR",
       "reasons": [
         "'ma10_gap'"
-      ]
+      ],
+      "traceback": "Traceback (most recent call last):\n  File \"/home/runner/work/panda-strategy-mobile/panda-strategy-mobile/scripts/research_selected_41_ma10.py\", line 606, in main\n    comparison_runs={k:run_one(rows,fn,code) for k,fn in COMPARISON_FILTERS.items()}\n                       ^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/panda-strategy-mobile/panda-strategy-mobile/scripts/research_selected_41_ma10.py\", line 438, in run_one\n    if filt(sig):\n       ^^^^^^^^^\n  File \"/home/runner/work/panda-strategy-mobile/panda-strategy-mobile/scripts/research_selected_41_ma10.py\", line 380, in <lambda>\n    'C_r864市场风控+R1三因子评分':lambda x: r864_core(x) and market_guard(x) and r1_three_factor_score(x),\n                                                                                 ^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/panda-strategy-mobile/panda-strategy-mobile/scripts/research_selected_41_ma10.py\", line 376, in r1_three_factor_score\n    def r1_three_factor_score(x): return r1_score(x,False)>=0.40\n                                         ^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/panda-strategy-mobile/panda-strategy-mobile/scripts/research_selected_41_ma10.py\", line 356, in r1_score\n    return sum(weights[k] for k,v in flags.items() if v)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/panda-strategy-mobile/panda-strategy-mobile/scripts/research_selected_41_ma10.py\", line 356, in <genexpr>\n    return sum(weights[k] for k,v in flags.items() if v)\n               ~~~~~~~^^^\nKeyError: 'ma10_gap'\n"
     },
     {
       "code": "601985",
@@ -49,7 +53,8 @@
       "status": "ERROR",
       "reasons": [
         "'ma10_gap'"
-      ]
+      ],
+      "traceback": "Traceback (most recent call last):\n  File \"/home/runner/work/panda-strategy-mobile/panda-strategy-mobile/scripts/research_selected_41_ma10.py\", line 606, in main\n    comparison_runs={k:run_one(rows,fn,code) for k,fn in COMPARISON_FILTERS.items()}\n                       ^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/panda-strategy-mobile/panda-strategy-mobile/scripts/research_selected_41_ma10.py\", line 438, in run_one\n    if filt(sig):\n       ^^^^^^^^^\n  File \"/home/runner/work/panda-strategy-mobile/panda-strategy-mobile/scripts/research_selected_41_ma10.py\", line 380, in <lambda>\n    'C_r864市场风控+R1三因子评分':lambda x: r864_core(x) and market_guard(x) and r1_three_factor_score(x),\n                                                                                 ^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/panda-strategy-mobile/panda-strategy-mobile/scripts/research_selected_41_ma10.py\", line 376, in r1_three_factor_score\n    def r1_three_factor_score(x): return r1_score(x,False)>=0.40\n                                         ^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/panda-strategy-mobile/panda-strategy-mobile/scripts/research_selected_41_ma10.py\", line 356, in r1_score\n    return sum(weights[k] for k,v in flags.items() if v)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/panda-strategy-mobile/panda-strategy-mobile/scripts/research_selected_41_ma10.py\", line 356, in <genexpr>\n    return sum(weights[k] for k,v in flags.items() if v)\n               ~~~~~~~^^^\nKeyError: 'ma10_gap'\n"
     },
     {
       "code": "600025",
@@ -58,7 +63,8 @@
       "status": "ERROR",
       "reasons": [
         "'ma10_gap'"
-      ]
+      ],
+      "traceback": "Traceback (most recent call last):\n  File \"/home/runner/work/panda-strategy-mobile/panda-strategy-mobile/scripts/research_selected_41_ma10.py\", line 606, in main\n    comparison_runs={k:run_one(rows,fn,code) for k,fn in COMPARISON_FILTERS.items()}\n                       ^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/panda-strategy-mobile/panda-strategy-mobile/scripts/research_selected_41_ma10.py\", line 438, in run_one\n    if filt(sig):\n       ^^^^^^^^^\n  File \"/home/runner/work/panda-strategy-mobile/panda-strategy-mobile/scripts/research_selected_41_ma10.py\", line 380, in <lambda>\n    'C_r864市场风控+R1三因子评分':lambda x: r864_core(x) and market_guard(x) and r1_three_factor_score(x),\n                                                                                 ^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/panda-strategy-mobile/panda-strategy-mobile/scripts/research_selected_41_ma10.py\", line 376, in r1_three_factor_score\n    def r1_three_factor_score(x): return r1_score(x,False)>=0.40\n                                         ^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/panda-strategy-mobile/panda-strategy-mobile/scripts/research_selected_41_ma10.py\", line 356, in r1_score\n    return sum(weights[k] for k,v in flags.items() if v)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/panda-strategy-mobile/panda-strategy-mobile/scripts/research_selected_41_ma10.py\", line 356, in <genexpr>\n    return sum(weights[k] for k,v in flags.items() if v)\n               ~~~~~~~^^^\nKeyError: 'ma10_gap'\n"
     },
     {
       "code": "003816",
@@ -67,7 +73,8 @@
       "status": "ERROR",
       "reasons": [
         "'ma10_gap'"
-      ]
+      ],
+      "traceback": "Traceback (most recent call last):\n  File \"/home/runner/work/panda-strategy-mobile/panda-strategy-mobile/scripts/research_selected_41_ma10.py\", line 606, in main\n    comparison_runs={k:run_one(rows,fn,code) for k,fn in COMPARISON_FILTERS.items()}\n                       ^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/panda-strategy-mobile/panda-strategy-mobile/scripts/research_selected_41_ma10.py\", line 438, in run_one\n    if filt(sig):\n       ^^^^^^^^^\n  File \"/home/runner/work/panda-strategy-mobile/panda-strategy-mobile/scripts/research_selected_41_ma10.py\", line 380, in <lambda>\n    'C_r864市场风控+R1三因子评分':lambda x: r864_core(x) and market_guard(x) and r1_three_factor_score(x),\n                                                                                 ^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/panda-strategy-mobile/panda-strategy-mobile/scripts/research_selected_41_ma10.py\", line 376, in r1_three_factor_score\n    def r1_three_factor_score(x): return r1_score(x,False)>=0.40\n                                         ^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/panda-strategy-mobile/panda-strategy-mobile/scripts/research_selected_41_ma10.py\", line 356, in r1_score\n    return sum(weights[k] for k,v in flags.items() if v)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/panda-strategy-mobile/panda-strategy-mobile/scripts/research_selected_41_ma10.py\", line 356, in <genexpr>\n    return sum(weights[k] for k,v in flags.items() if v)\n               ~~~~~~~^^^\nKeyError: 'ma10_gap'\n"
     },
     {
       "code": "001376",
@@ -76,7 +83,8 @@
       "status": "ERROR",
       "reasons": [
         "'ma10_gap'"
-      ]
+      ],
+      "traceback": "Traceback (most recent call last):\n  File \"/home/runner/work/panda-strategy-mobile/panda-strategy-mobile/scripts/research_selected_41_ma10.py\", line 606, in main\n    comparison_runs={k:run_one(rows,fn,code) for k,fn in COMPARISON_FILTERS.items()}\n                       ^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/panda-strategy-mobile/panda-strategy-mobile/scripts/research_selected_41_ma10.py\", line 438, in run_one\n    if filt(sig):\n       ^^^^^^^^^\n  File \"/home/runner/work/panda-strategy-mobile/panda-strategy-mobile/scripts/research_selected_41_ma10.py\", line 380, in <lambda>\n    'C_r864市场风控+R1三因子评分':lambda x: r864_core(x) and market_guard(x) and r1_three_factor_score(x),\n                                                                                 ^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/panda-strategy-mobile/panda-strategy-mobile/scripts/research_selected_41_ma10.py\", line 376, in r1_three_factor_score\n    def r1_three_factor_score(x): return r1_score(x,False)>=0.40\n                                         ^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/panda-strategy-mobile/panda-strategy-mobile/scripts/research_selected_41_ma10.py\", line 356, in r1_score\n    return sum(weights[k] for k,v in flags.items() if v)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/panda-strategy-mobile/panda-strategy-mobile/scripts/research_selected_41_ma10.py\", line 356, in <genexpr>\n    return sum(weights[k] for k,v in flags.items() if v)\n               ~~~~~~~^^^\nKeyError: 'ma10_gap'\n"
     },
     {
       "code": "600900",
@@ -85,7 +93,8 @@
       "status": "ERROR",
       "reasons": [
         "'ma10_gap'"
-      ]
+      ],
+      "traceback": "Traceback (most recent call last):\n  File \"/home/runner/work/panda-strategy-mobile/panda-strategy-mobile/scripts/research_selected_41_ma10.py\", line 606, in main\n    comparison_runs={k:run_one(rows,fn,code) for k,fn in COMPARISON_FILTERS.items()}\n                       ^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/panda-strategy-mobile/panda-strategy-mobile/scripts/research_selected_41_ma10.py\", line 438, in run_one\n    if filt(sig):\n       ^^^^^^^^^\n  File \"/home/runner/work/panda-strategy-mobile/panda-strategy-mobile/scripts/research_selected_41_ma10.py\", line 380, in <lambda>\n    'C_r864市场风控+R1三因子评分':lambda x: r864_core(x) and market_guard(x) and r1_three_factor_score(x),\n                                                                                 ^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/panda-strategy-mobile/panda-strategy-mobile/scripts/research_selected_41_ma10.py\", line 376, in r1_three_factor_score\n    def r1_three_factor_score(x): return r1_score(x,False)>=0.40\n                                         ^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/panda-strategy-mobile/panda-strategy-mobile/scripts/research_selected_41_ma10.py\", line 356, in r1_score\n    return sum(weights[k] for k,v in flags.items() if v)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/panda-strategy-mobile/panda-strategy-mobile/scripts/research_selected_41_ma10.py\", line 356, in <genexpr>\n    return sum(weights[k] for k,v in flags.items() if v)\n               ~~~~~~~^^^\nKeyError: 'ma10_gap'\n"
     },
     {
       "code": "600886",
@@ -94,7 +103,8 @@
       "status": "ERROR",
       "reasons": [
         "'ma10_gap'"
-      ]
+      ],
+      "traceback": "Traceback (most recent call last):\n  File \"/home/runner/work/panda-strategy-mobile/panda-strategy-mobile/scripts/research_selected_41_ma10.py\", line 606, in main\n    comparison_runs={k:run_one(rows,fn,code) for k,fn in COMPARISON_FILTERS.items()}\n                       ^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/panda-strategy-mobile/panda-strategy-mobile/scripts/research_selected_41_ma10.py\", line 438, in run_one\n    if filt(sig):\n       ^^^^^^^^^\n  File \"/home/runner/work/panda-strategy-mobile/panda-strategy-mobile/scripts/research_selected_41_ma10.py\", line 380, in <lambda>\n    'C_r864市场风控+R1三因子评分':lambda x: r864_core(x) and market_guard(x) and r1_three_factor_score(x),\n                                                                                 ^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/panda-strategy-mobile/panda-strategy-mobile/scripts/research_selected_41_ma10.py\", line 376, in r1_three_factor_score\n    def r1_three_factor_score(x): return r1_score(x,False)>=0.40\n                                         ^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/panda-strategy-mobile/panda-strategy-mobile/scripts/research_selected_41_ma10.py\", line 356, in r1_score\n    return sum(weights[k] for k,v in flags.items() if v)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/panda-strategy-mobile/panda-strategy-mobile/scripts/research_selected_41_ma10.py\", line 356, in <genexpr>\n    return sum(weights[k] for k,v in flags.items() if v)\n               ~~~~~~~^^^\nKeyError: 'ma10_gap'\n"
     },
     {
       "code": "601699",
@@ -103,7 +113,8 @@
       "status": "ERROR",
       "reasons": [
         "'ma10_gap'"
-      ]
+      ],
+      "traceback": "Traceback (most recent call last):\n  File \"/home/runner/work/panda-strategy-mobile/panda-strategy-mobile/scripts/research_selected_41_ma10.py\", line 606, in main\n    comparison_runs={k:run_one(rows,fn,code) for k,fn in COMPARISON_FILTERS.items()}\n                       ^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/panda-strategy-mobile/panda-strategy-mobile/scripts/research_selected_41_ma10.py\", line 438, in run_one\n    if filt(sig):\n       ^^^^^^^^^\n  File \"/home/runner/work/panda-strategy-mobile/panda-strategy-mobile/scripts/research_selected_41_ma10.py\", line 380, in <lambda>\n    'C_r864市场风控+R1三因子评分':lambda x: r864_core(x) and market_guard(x) and r1_three_factor_score(x),\n                                                                                 ^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/panda-strategy-mobile/panda-strategy-mobile/scripts/research_selected_41_ma10.py\", line 376, in r1_three_factor_score\n    def r1_three_factor_score(x): return r1_score(x,False)>=0.40\n                                         ^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/panda-strategy-mobile/panda-strategy-mobile/scripts/research_selected_41_ma10.py\", line 356, in r1_score\n    return sum(weights[k] for k,v in flags.items() if v)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/panda-strategy-mobile/panda-strategy-mobile/scripts/research_selected_41_ma10.py\", line 356, in <genexpr>\n    return sum(weights[k] for k,v in flags.items() if v)\n               ~~~~~~~^^^\nKeyError: 'ma10_gap'\n"
     },
     {
       "code": "601898",
@@ -112,7 +123,8 @@
       "status": "ERROR",
       "reasons": [
         "'ma10_gap'"
-      ]
+      ],
+      "traceback": "Traceback (most recent call last):\n  File \"/home/runner/work/panda-strategy-mobile/panda-strategy-mobile/scripts/research_selected_41_ma10.py\", line 606, in main\n    comparison_runs={k:run_one(rows,fn,code) for k,fn in COMPARISON_FILTERS.items()}\n                       ^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/panda-strategy-mobile/panda-strategy-mobile/scripts/research_selected_41_ma10.py\", line 438, in run_one\n    if filt(sig):\n       ^^^^^^^^^\n  File \"/home/runner/work/panda-strategy-mobile/panda-strategy-mobile/scripts/research_selected_41_ma10.py\", line 380, in <lambda>\n    'C_r864市场风控+R1三因子评分':lambda x: r864_core(x) and market_guard(x) and r1_three_factor_score(x),\n                                                                                 ^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/panda-strategy-mobile/panda-strategy-mobile/scripts/research_selected_41_ma10.py\", line 376, in r1_three_factor_score\n    def r1_three_factor_score(x): return r1_score(x,False)>=0.40\n                                         ^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/panda-strategy-mobile/panda-strategy-mobile/scripts/research_selected_41_ma10.py\", line 356, in r1_score\n    return sum(weights[k] for k,v in flags.items() if v)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/panda-strategy-mobile/panda-strategy-mobile/scripts/research_selected_41_ma10.py\", line 356, in <genexpr>\n    return sum(weights[k] for k,v in flags.items() if v)\n               ~~~~~~~^^^\nKeyError: 'ma10_gap'\n"
     },
     {
       "code": "601225",
@@ -121,7 +133,8 @@
       "status": "ERROR",
       "reasons": [
         "'ma10_gap'"
-      ]
+      ],
+      "traceback": "Traceback (most recent call last):\n  File \"/home/runner/work/panda-strategy-mobile/panda-strategy-mobile/scripts/research_selected_41_ma10.py\", line 606, in main\n    comparison_runs={k:run_one(rows,fn,code) for k,fn in COMPARISON_FILTERS.items()}\n                       ^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/panda-strategy-mobile/panda-strategy-mobile/scripts/research_selected_41_ma10.py\", line 438, in run_one\n    if filt(sig):\n       ^^^^^^^^^\n  File \"/home/runner/work/panda-strategy-mobile/panda-strategy-mobile/scripts/research_selected_41_ma10.py\", line 380, in <lambda>\n    'C_r864市场风控+R1三因子评分':lambda x: r864_core(x) and market_guard(x) and r1_three_factor_score(x),\n                                                                                 ^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/panda-strategy-mobile/panda-strategy-mobile/scripts/research_selected_41_ma10.py\", line 376, in r1_three_factor_score\n    def r1_three_factor_score(x): return r1_score(x,False)>=0.40\n                                         ^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/panda-strategy-mobile/panda-strategy-mobile/scripts/research_selected_41_ma10.py\", line 356, in r1_score\n    return sum(weights[k] for k,v in flags.items() if v)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/panda-strategy-mobile/panda-strategy-mobile/scripts/research_selected_41_ma10.py\", line 356, in <genexpr>\n    return sum(weights[k] for k,v in flags.items() if v)\n               ~~~~~~~^^^\nKeyError: 'ma10_gap'\n"
     },
     {
       "code": "601088",
@@ -130,7 +143,8 @@
       "status": "ERROR",
       "reasons": [
         "'ma10_gap'"
-      ]
+      ],
+      "traceback": "Traceback (most recent call last):\n  File \"/home/runner/work/panda-strategy-mobile/panda-strategy-mobile/scripts/research_selected_41_ma10.py\", line 606, in main\n    comparison_runs={k:run_one(rows,fn,code) for k,fn in COMPARISON_FILTERS.items()}\n                       ^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/panda-strategy-mobile/panda-strategy-mobile/scripts/research_selected_41_ma10.py\", line 438, in run_one\n    if filt(sig):\n       ^^^^^^^^^\n  File \"/home/runner/work/panda-strategy-mobile/panda-strategy-mobile/scripts/research_selected_41_ma10.py\", line 380, in <lambda>\n    'C_r864市场风控+R1三因子评分':lambda x: r864_core(x) and market_guard(x) and r1_three_factor_score(x),\n                                                                                 ^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/panda-strategy-mobile/panda-strategy-mobile/scripts/research_selected_41_ma10.py\", line 376, in r1_three_factor_score\n    def r1_three_factor_score(x): return r1_score(x,False)>=0.40\n                                         ^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/panda-strategy-mobile/panda-strategy-mobile/scripts/research_selected_41_ma10.py\", line 356, in r1_score\n    return sum(weights[k] for k,v in flags.items() if v)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/panda-strategy-mobile/panda-strategy-mobile/scripts/research_selected_41_ma10.py\", line 356, in <genexpr>\n    return sum(weights[k] for k,v in flags.items() if v)\n               ~~~~~~~^^^\nKeyError: 'ma10_gap'\n"
     },
     {
       "code": "600938",
@@ -139,7 +153,8 @@
       "status": "ERROR",
       "reasons": [
         "'ma10_gap'"
-      ]
+      ],
+      "traceback": "Traceback (most recent call last):\n  File \"/home/runner/work/panda-strategy-mobile/panda-strategy-mobile/scripts/research_selected_41_ma10.py\", line 606, in main\n    comparison_runs={k:run_one(rows,fn,code) for k,fn in COMPARISON_FILTERS.items()}\n                       ^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/panda-strategy-mobile/panda-strategy-mobile/scripts/research_selected_41_ma10.py\", line 438, in run_one\n    if filt(sig):\n       ^^^^^^^^^\n  File \"/home/runner/work/panda-strategy-mobile/panda-strategy-mobile/scripts/research_selected_41_ma10.py\", line 380, in <lambda>\n    'C_r864市场风控+R1三因子评分':lambda x: r864_core(x) and market_guard(x) and r1_three_factor_score(x),\n                                                                                 ^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/panda-strategy-mobile/panda-strategy-mobile/scripts/research_selected_41_ma10.py\", line 376, in r1_three_factor_score\n    def r1_three_factor_score(x): return r1_score(x,False)>=0.40\n                                         ^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/panda-strategy-mobile/panda-strategy-mobile/scripts/research_selected_41_ma10.py\", line 356, in r1_score\n    return sum(weights[k] for k,v in flags.items() if v)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/panda-strategy-mobile/panda-strategy-mobile/scripts/research_selected_41_ma10.py\", line 356, in <genexpr>\n    return sum(weights[k] for k,v in flags.items() if v)\n               ~~~~~~~^^^\nKeyError: 'ma10_gap'\n"
     },
     {
       "code": "000157",
@@ -148,7 +163,8 @@
       "status": "ERROR",
       "reasons": [
         "'ma10_gap'"
-      ]
+      ],
+      "traceback": "Traceback (most recent call last):\n  File \"/home/runner/work/panda-strategy-mobile/panda-strategy-mobile/scripts/research_selected_41_ma10.py\", line 606, in main\n    comparison_runs={k:run_one(rows,fn,code) for k,fn in COMPARISON_FILTERS.items()}\n                       ^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/panda-strategy-mobile/panda-strategy-mobile/scripts/research_selected_41_ma10.py\", line 438, in run_one\n    if filt(sig):\n       ^^^^^^^^^\n  File \"/home/runner/work/panda-strategy-mobile/panda-strategy-mobile/scripts/research_selected_41_ma10.py\", line 380, in <lambda>\n    'C_r864市场风控+R1三因子评分':lambda x: r864_core(x) and market_guard(x) and r1_three_factor_score(x),\n                                                                                 ^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/panda-strategy-mobile/panda-strategy-mobile/scripts/research_selected_41_ma10.py\", line 376, in r1_three_factor_score\n    def r1_three_factor_score(x): return r1_score(x,False)>=0.40\n                                         ^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/panda-strategy-mobile/panda-strategy-mobile/scripts/research_selected_41_ma10.py\", line 356, in r1_score\n    return sum(weights[k] for k,v in flags.items() if v)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/panda-strategy-mobile/panda-strategy-mobile/scripts/research_selected_41_ma10.py\", line 356, in <genexpr>\n    return sum(weights[k] for k,v in flags.items() if v)\n               ~~~~~~~^^^\nKeyError: 'ma10_gap'\n"
     },
     {
       "code": "600066",
@@ -157,7 +173,8 @@
       "status": "ERROR",
       "reasons": [
         "'ma10_gap'"
-      ]
+      ],
+      "traceback": "Traceback (most recent call last):\n  File \"/home/runner/work/panda-strategy-mobile/panda-strategy-mobile/scripts/research_selected_41_ma10.py\", line 606, in main\n    comparison_runs={k:run_one(rows,fn,code) for k,fn in COMPARISON_FILTERS.items()}\n                       ^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/panda-strategy-mobile/panda-strategy-mobile/scripts/research_selected_41_ma10.py\", line 438, in run_one\n    if filt(sig):\n       ^^^^^^^^^\n  File \"/home/runner/work/panda-strategy-mobile/panda-strategy-mobile/scripts/research_selected_41_ma10.py\", line 380, in <lambda>\n    'C_r864市场风控+R1三因子评分':lambda x: r864_core(x) and market_guard(x) and r1_three_factor_score(x),\n                                                                                 ^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/panda-strategy-mobile/panda-strategy-mobile/scripts/research_selected_41_ma10.py\", line 376, in r1_three_factor_score\n    def r1_three_factor_score(x): return r1_score(x,False)>=0.40\n                                         ^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/panda-strategy-mobile/panda-strategy-mobile/scripts/research_selected_41_ma10.py\", line 356, in r1_score\n    return sum(weights[k] for k,v in flags.items() if v)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/panda-strategy-mobile/panda-strategy-mobile/scripts/research_selected_41_ma10.py\", line 356, in <genexpr>\n    return sum(weights[k] for k,v in flags.items() if v)\n               ~~~~~~~^^^\nKeyError: 'ma10_gap'\n"
     },
     {
       "code": "600039",
@@ -166,7 +183,8 @@
       "status": "ERROR",
       "reasons": [
         "'ma10_gap'"
-      ]
+      ],
+      "traceback": "Traceback (most recent call last):\n  File \"/home/runner/work/panda-strategy-mobile/panda-strategy-mobile/scripts/research_selected_41_ma10.py\", line 606, in main\n    comparison_runs={k:run_one(rows,fn,code) for k,fn in COMPARISON_FILTERS.items()}\n                       ^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/panda-strategy-mobile/panda-strategy-mobile/scripts/research_selected_41_ma10.py\", line 438, in run_one\n    if filt(sig):\n       ^^^^^^^^^\n  File \"/home/runner/work/panda-strategy-mobile/panda-strategy-mobile/scripts/research_selected_41_ma10.py\", line 380, in <lambda>\n    'C_r864市场风控+R1三因子评分':lambda x: r864_core(x) and market_guard(x) and r1_three_factor_score(x),\n                                                                                 ^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/panda-strategy-mobile/panda-strategy-mobile/scripts/research_selected_41_ma10.py\", line 376, in r1_three_factor_score\n    def r1_three_factor_score(x): return r1_score(x,False)>=0.40\n                                         ^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/panda-strategy-mobile/panda-strategy-mobile/scripts/research_selected_41_ma10.py\", line 356, in r1_score\n    return sum(weights[k] for k,v in flags.items() if v)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/panda-strategy-mobile/panda-strategy-mobile/scripts/research_selected_41_ma10.py\", line 356, in <genexpr>\n    return sum(weights[k] for k,v in flags.items() if v)\n               ~~~~~~~^^^\nKeyError: 'ma10_gap'\n"
     },
     {
       "code": "000568",
@@ -175,7 +193,8 @@
       "status": "ERROR",
       "reasons": [
         "'ma10_gap'"
-      ]
+      ],
+      "traceback": "Traceback (most recent call last):\n  File \"/home/runner/work/panda-strategy-mobile/panda-strategy-mobile/scripts/research_selected_41_ma10.py\", line 606, in main\n    comparison_runs={k:run_one(rows,fn,code) for k,fn in COMPARISON_FILTERS.items()}\n                       ^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/panda-strategy-mobile/panda-strategy-mobile/scripts/research_selected_41_ma10.py\", line 438, in run_one\n    if filt(sig):\n       ^^^^^^^^^\n  File \"/home/runner/work/panda-strategy-mobile/panda-strategy-mobile/scripts/research_selected_41_ma10.py\", line 380, in <lambda>\n    'C_r864市场风控+R1三因子评分':lambda x: r864_core(x) and market_guard(x) and r1_three_factor_score(x),\n                                                                                 ^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/panda-strategy-mobile/panda-strategy-mobile/scripts/research_selected_41_ma10.py\", line 376, in r1_three_factor_score\n    def r1_three_factor_score(x): return r1_score(x,False)>=0.40\n                                         ^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/panda-strategy-mobile/panda-strategy-mobile/scripts/research_selected_41_ma10.py\", line 356, in r1_score\n    return sum(weights[k] for k,v in flags.items() if v)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/panda-strategy-mobile/panda-strategy-mobile/scripts/research_selected_41_ma10.py\", line 356, in <genexpr>\n    return sum(weights[k] for k,v in flags.items() if v)\n               ~~~~~~~^^^\nKeyError: 'ma10_gap'\n"
     },
     {
       "code": "601668",
@@ -184,7 +203,8 @@
       "status": "ERROR",
       "reasons": [
         "'ma10_gap'"
-      ]
+      ],
+      "traceback": "Traceback (most recent call last):\n  File \"/home/runner/work/panda-strategy-mobile/panda-strategy-mobile/scripts/research_selected_41_ma10.py\", line 606, in main\n    comparison_runs={k:run_one(rows,fn,code) for k,fn in COMPARISON_FILTERS.items()}\n                       ^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/panda-strategy-mobile/panda-strategy-mobile/scripts/research_selected_41_ma10.py\", line 438, in run_one\n    if filt(sig):\n       ^^^^^^^^^\n  File \"/home/runner/work/panda-strategy-mobile/panda-strategy-mobile/scripts/research_selected_41_ma10.py\", line 380, in <lambda>\n    'C_r864市场风控+R1三因子评分':lambda x: r864_core(x) and market_guard(x) and r1_three_factor_score(x),\n                                                                                 ^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/panda-strategy-mobile/panda-strategy-mobile/scripts/research_selected_41_ma10.py\", line 376, in r1_three_factor_score\n    def r1_three_factor_score(x): return r1_score(x,False)>=0.40\n                                         ^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/panda-strategy-mobile/panda-strategy-mobile/scripts/research_selected_41_ma10.py\", line 356, in r1_score\n    return sum(weights[k] for k,v in flags.items() if v)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/panda-strategy-mobile/panda-strategy-mobile/scripts/research_selected_41_ma10.py\", line 356, in <genexpr>\n    return sum(weights[k] for k,v in flags.items() if v)\n               ~~~~~~~^^^\nKeyError: 'ma10_gap'\n"
     },
     {
       "code": "002049",
@@ -193,7 +213,8 @@
       "status": "ERROR",
       "reasons": [
         "'ma10_gap'"
-      ]
+      ],
+      "traceback": "Traceback (most recent call last):\n  File \"/home/runner/work/panda-strategy-mobile/panda-strategy-mobile/scripts/research_selected_41_ma10.py\", line 606, in main\n    comparison_runs={k:run_one(rows,fn,code) for k,fn in COMPARISON_FILTERS.items()}\n                       ^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/panda-strategy-mobile/panda-strategy-mobile/scripts/research_selected_41_ma10.py\", line 438, in run_one\n    if filt(sig):\n       ^^^^^^^^^\n  File \"/home/runner/work/panda-strategy-mobile/panda-strategy-mobile/scripts/research_selected_41_ma10.py\", line 380, in <lambda>\n    'C_r864市场风控+R1三因子评分':lambda x: r864_core(x) and market_guard(x) and r1_three_factor_score(x),\n                                                                                 ^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/panda-strategy-mobile/panda-strategy-mobile/scripts/research_selected_41_ma10.py\", line 376, in r1_three_factor_score\n    def r1_three_factor_score(x): return r1_score(x,False)>=0.40\n                                         ^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/panda-strategy-mobile/panda-strategy-mobile/scripts/research_selected_41_ma10.py\", line 356, in r1_score\n    return sum(weights[k] for k,v in flags.items() if v)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/panda-strategy-mobile/panda-strategy-mobile/scripts/research_selected_41_ma10.py\", line 356, in <genexpr>\n    return sum(weights[k] for k,v in flags.items() if v)\n               ~~~~~~~^^^\nKeyError: 'ma10_gap'\n"
     },
     {
       "code": "600930",
@@ -209,7 +230,8 @@
       "status": "ERROR",
       "reasons": [
         "'ma10_gap'"
-      ]
+      ],
+      "traceback": "Traceback (most recent call last):\n  File \"/home/runner/work/panda-strategy-mobile/panda-strategy-mobile/scripts/research_selected_41_ma10.py\", line 606, in main\n    comparison_runs={k:run_one(rows,fn,code) for k,fn in COMPARISON_FILTERS.items()}\n                       ^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/panda-strategy-mobile/panda-strategy-mobile/scripts/research_selected_41_ma10.py\", line 438, in run_one\n    if filt(sig):\n       ^^^^^^^^^\n  File \"/home/runner/work/panda-strategy-mobile/panda-strategy-mobile/scripts/research_selected_41_ma10.py\", line 380, in <lambda>\n    'C_r864市场风控+R1三因子评分':lambda x: r864_core(x) and market_guard(x) and r1_three_factor_score(x),\n                                                                                 ^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/panda-strategy-mobile/panda-strategy-mobile/scripts/research_selected_41_ma10.py\", line 376, in r1_three_factor_score\n    def r1_three_factor_score(x): return r1_score(x,False)>=0.40\n                                         ^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/panda-strategy-mobile/panda-strategy-mobile/scripts/research_selected_41_ma10.py\", line 356, in r1_score\n    return sum(weights[k] for k,v in flags.items() if v)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/panda-strategy-mobile/panda-strategy-mobile/scripts/research_selected_41_ma10.py\", line 356, in <genexpr>\n    return sum(weights[k] for k,v in flags.items() if v)\n               ~~~~~~~^^^\nKeyError: 'ma10_gap'\n"
     },
     {
       "code": "601868",
@@ -218,7 +240,8 @@
       "status": "ERROR",
       "reasons": [
         "'ma10_gap'"
-      ]
+      ],
+      "traceback": "Traceback (most recent call last):\n  File \"/home/runner/work/panda-strategy-mobile/panda-strategy-mobile/scripts/research_selected_41_ma10.py\", line 606, in main\n    comparison_runs={k:run_one(rows,fn,code) for k,fn in COMPARISON_FILTERS.items()}\n                       ^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/panda-strategy-mobile/panda-strategy-mobile/scripts/research_selected_41_ma10.py\", line 438, in run_one\n    if filt(sig):\n       ^^^^^^^^^\n  File \"/home/runner/work/panda-strategy-mobile/panda-strategy-mobile/scripts/research_selected_41_ma10.py\", line 380, in <lambda>\n    'C_r864市场风控+R1三因子评分':lambda x: r864_core(x) and market_guard(x) and r1_three_factor_score(x),\n                                                                                 ^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/panda-strategy-mobile/panda-strategy-mobile/scripts/research_selected_41_ma10.py\", line 376, in r1_three_factor_score\n    def r1_three_factor_score(x): return r1_score(x,False)>=0.40\n                                         ^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/panda-strategy-mobile/panda-strategy-mobile/scripts/research_selected_41_ma10.py\", line 356, in r1_score\n    return sum(weights[k] for k,v in flags.items() if v)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/panda-strategy-mobile/panda-strategy-mobile/scripts/research_selected_41_ma10.py\", line 356, in <genexpr>\n    return sum(weights[k] for k,v in flags.items() if v)\n               ~~~~~~~^^^\nKeyError: 'ma10_gap'\n"
     },
     {
       "code": "603019",
@@ -227,7 +250,8 @@
       "status": "ERROR",
       "reasons": [
         "'ma10_gap'"
-      ]
+      ],
+      "traceback": "Traceback (most recent call last):\n  File \"/home/runner/work/panda-strategy-mobile/panda-strategy-mobile/scripts/research_selected_41_ma10.py\", line 606, in main\n    comparison_runs={k:run_one(rows,fn,code) for k,fn in COMPARISON_FILTERS.items()}\n                       ^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/panda-strategy-mobile/panda-strategy-mobile/scripts/research_selected_41_ma10.py\", line 438, in run_one\n    if filt(sig):\n       ^^^^^^^^^\n  File \"/home/runner/work/panda-strategy-mobile/panda-strategy-mobile/scripts/research_selected_41_ma10.py\", line 380, in <lambda>\n    'C_r864市场风控+R1三因子评分':lambda x: r864_core(x) and market_guard(x) and r1_three_factor_score(x),\n                                                                                 ^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/panda-strategy-mobile/panda-strategy-mobile/scripts/research_selected_41_ma10.py\", line 376, in r1_three_factor_score\n    def r1_three_factor_score(x): return r1_score(x,False)>=0.40\n                                         ^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/panda-strategy-mobile/panda-strategy-mobile/scripts/research_selected_41_ma10.py\", line 356, in r1_score\n    return sum(weights[k] for k,v in flags.items() if v)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/panda-strategy-mobile/panda-strategy-mobile/scripts/research_selected_41_ma10.py\", line 356, in <genexpr>\n    return sum(weights[k] for k,v in flags.items() if v)\n               ~~~~~~~^^^\nKeyError: 'ma10_gap'\n"
     },
     {
       "code": "601138",
@@ -236,7 +260,8 @@
       "status": "ERROR",
       "reasons": [
         "'ma10_gap'"
-      ]
+      ],
+      "traceback": "Traceback (most recent call last):\n  File \"/home/runner/work/panda-strategy-mobile/panda-strategy-mobile/scripts/research_selected_41_ma10.py\", line 606, in main\n    comparison_runs={k:run_one(rows,fn,code) for k,fn in COMPARISON_FILTERS.items()}\n                       ^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/panda-strategy-mobile/panda-strategy-mobile/scripts/research_selected_41_ma10.py\", line 438, in run_one\n    if filt(sig):\n       ^^^^^^^^^\n  File \"/home/runner/work/panda-strategy-mobile/panda-strategy-mobile/scripts/research_selected_41_ma10.py\", line 380, in <lambda>\n    'C_r864市场风控+R1三因子评分':lambda x: r864_core(x) and market_guard(x) and r1_three_factor_score(x),\n                                                                                 ^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/panda-strategy-mobile/panda-strategy-mobile/scripts/research_selected_41_ma10.py\", line 376, in r1_three_factor_score\n    def r1_three_factor_score(x): return r1_score(x,False)>=0.40\n                                         ^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/panda-strategy-mobile/panda-strategy-mobile/scripts/research_selected_41_ma10.py\", line 356, in r1_score\n    return sum(weights[k] for k,v in flags.items() if v)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/panda-strategy-mobile/panda-strategy-mobile/scripts/research_selected_41_ma10.py\", line 356, in <genexpr>\n    return sum(weights[k] for k,v in flags.items() if v)\n               ~~~~~~~^^^\nKeyError: 'ma10_gap'\n"
     },
     {
       "code": "688808",
@@ -254,7 +279,8 @@
       "status": "ERROR",
       "reasons": [
         "'ma10_gap'"
-      ]
+      ],
+      "traceback": "Traceback (most recent call last):\n  File \"/home/runner/work/panda-strategy-mobile/panda-strategy-mobile/scripts/research_selected_41_ma10.py\", line 606, in main\n    comparison_runs={k:run_one(rows,fn,code) for k,fn in COMPARISON_FILTERS.items()}\n                       ^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/panda-strategy-mobile/panda-strategy-mobile/scripts/research_selected_41_ma10.py\", line 438, in run_one\n    if filt(sig):\n       ^^^^^^^^^\n  File \"/home/runner/work/panda-strategy-mobile/panda-strategy-mobile/scripts/research_selected_41_ma10.py\", line 380, in <lambda>\n    'C_r864市场风控+R1三因子评分':lambda x: r864_core(x) and market_guard(x) and r1_three_factor_score(x),\n                                                                                 ^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/panda-strategy-mobile/panda-strategy-mobile/scripts/research_selected_41_ma10.py\", line 376, in r1_three_factor_score\n    def r1_three_factor_score(x): return r1_score(x,False)>=0.40\n                                         ^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/panda-strategy-mobile/panda-strategy-mobile/scripts/research_selected_41_ma10.py\", line 356, in r1_score\n    return sum(weights[k] for k,v in flags.items() if v)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/panda-strategy-mobile/panda-strategy-mobile/scripts/research_selected_41_ma10.py\", line 356, in <genexpr>\n    return sum(weights[k] for k,v in flags.items() if v)\n               ~~~~~~~^^^\nKeyError: 'ma10_gap'\n"
     },
     {
       "code": "002384",
@@ -263,7 +289,8 @@
       "status": "ERROR",
       "reasons": [
         "'ma10_gap'"
-      ]
+      ],
+      "traceback": "Traceback (most recent call last):\n  File \"/home/runner/work/panda-strategy-mobile/panda-strategy-mobile/scripts/research_selected_41_ma10.py\", line 606, in main\n    comparison_runs={k:run_one(rows,fn,code) for k,fn in COMPARISON_FILTERS.items()}\n                       ^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/panda-strategy-mobile/panda-strategy-mobile/scripts/research_selected_41_ma10.py\", line 438, in run_one\n    if filt(sig):\n       ^^^^^^^^^\n  File \"/home/runner/work/panda-strategy-mobile/panda-strategy-mobile/scripts/research_selected_41_ma10.py\", line 380, in <lambda>\n    'C_r864市场风控+R1三因子评分':lambda x: r864_core(x) and market_guard(x) and r1_three_factor_score(x),\n                                                                                 ^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/panda-strategy-mobile/panda-strategy-mobile/scripts/research_selected_41_ma10.py\", line 376, in r1_three_factor_score\n    def r1_three_factor_score(x): return r1_score(x,False)>=0.40\n                                         ^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/panda-strategy-mobile/panda-strategy-mobile/scripts/research_selected_41_ma10.py\", line 356, in r1_score\n    return sum(weights[k] for k,v in flags.items() if v)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/panda-strategy-mobile/panda-strategy-mobile/scripts/research_selected_41_ma10.py\", line 356, in <genexpr>\n    return sum(weights[k] for k,v in flags.items() if v)\n               ~~~~~~~^^^\nKeyError: 'ma10_gap'\n"
     },
     {
       "code": "300394",
@@ -272,7 +299,8 @@
       "status": "ERROR",
       "reasons": [
         "'ma10_gap'"
-      ]
+      ],
+      "traceback": "Traceback (most recent call last):\n  File \"/home/runner/work/panda-strategy-mobile/panda-strategy-mobile/scripts/research_selected_41_ma10.py\", line 606, in main\n    comparison_runs={k:run_one(rows,fn,code) for k,fn in COMPARISON_FILTERS.items()}\n                       ^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/panda-strategy-mobile/panda-strategy-mobile/scripts/research_selected_41_ma10.py\", line 438, in run_one\n    if filt(sig):\n       ^^^^^^^^^\n  File \"/home/runner/work/panda-strategy-mobile/panda-strategy-mobile/scripts/research_selected_41_ma10.py\", line 380, in <lambda>\n    'C_r864市场风控+R1三因子评分':lambda x: r864_core(x) and market_guard(x) and r1_three_factor_score(x),\n                                                                                 ^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/panda-strategy-mobile/panda-strategy-mobile/scripts/research_selected_41_ma10.py\", line 376, in r1_three_factor_score\n    def r1_three_factor_score(x): return r1_score(x,False)>=0.40\n                                         ^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/panda-strategy-mobile/panda-strategy-mobile/scripts/research_selected_41_ma10.py\", line 356, in r1_score\n    return sum(weights[k] for k,v in flags.items() if v)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/panda-strategy-mobile/panda-strategy-mobile/scripts/research_selected_41_ma10.py\", line 356, in <genexpr>\n    return sum(weights[k] for k,v in flags.items() if v)\n               ~~~~~~~^^^\nKeyError: 'ma10_gap'\n"
     },
     {
       "code": "688041",
@@ -281,7 +309,8 @@
       "status": "ERROR",
       "reasons": [
         "'ma10_gap'"
-      ]
+      ],
+      "traceback": "Traceback (most recent call last):\n  File \"/home/runner/work/panda-strategy-mobile/panda-strategy-mobile/scripts/research_selected_41_ma10.py\", line 606, in main\n    comparison_runs={k:run_one(rows,fn,code) for k,fn in COMPARISON_FILTERS.items()}\n                       ^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/panda-strategy-mobile/panda-strategy-mobile/scripts/research_selected_41_ma10.py\", line 438, in run_one\n    if filt(sig):\n       ^^^^^^^^^\n  File \"/home/runner/work/panda-strategy-mobile/panda-strategy-mobile/scripts/research_selected_41_ma10.py\", line 380, in <lambda>\n    'C_r864市场风控+R1三因子评分':lambda x: r864_core(x) and market_guard(x) and r1_three_factor_score(x),\n                                                                                 ^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/panda-strategy-mobile/panda-strategy-mobile/scripts/research_selected_41_ma10.py\", line 376, in r1_three_factor_score\n    def r1_three_factor_score(x): return r1_score(x,False)>=0.40\n                                         ^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/panda-strategy-mobile/panda-strategy-mobile/scripts/research_selected_41_ma10.py\", line 356, in r1_score\n    return sum(weights[k] for k,v in flags.items() if v)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/panda-strategy-mobile/panda-strategy-mobile/scripts/research_selected_41_ma10.py\", line 356, in <genexpr>\n    return sum(weights[k] for k,v in flags.items() if v)\n               ~~~~~~~^^^\nKeyError: 'ma10_gap'\n"
     },
     {
       "code": "688012",
@@ -290,7 +319,8 @@
       "status": "ERROR",
       "reasons": [
         "'ma10_gap'"
-      ]
+      ],
+      "traceback": "Traceback (most recent call last):\n  File \"/home/runner/work/panda-strategy-mobile/panda-strategy-mobile/scripts/research_selected_41_ma10.py\", line 606, in main\n    comparison_runs={k:run_one(rows,fn,code) for k,fn in COMPARISON_FILTERS.items()}\n                       ^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/panda-strategy-mobile/panda-strategy-mobile/scripts/research_selected_41_ma10.py\", line 438, in run_one\n    if filt(sig):\n       ^^^^^^^^^\n  File \"/home/runner/work/panda-strategy-mobile/panda-strategy-mobile/scripts/research_selected_41_ma10.py\", line 380, in <lambda>\n    'C_r864市场风控+R1三因子评分':lambda x: r864_core(x) and market_guard(x) and r1_three_factor_score(x),\n                                                                                 ^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/panda-strategy-mobile/panda-strategy-mobile/scripts/research_selected_41_ma10.py\", line 376, in r1_three_factor_score\n    def r1_three_factor_score(x): return r1_score(x,False)>=0.40\n                                         ^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/panda-strategy-mobile/panda-strategy-mobile/scripts/research_selected_41_ma10.py\", line 356, in r1_score\n    return sum(weights[k] for k,v in flags.items() if v)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/panda-strategy-mobile/panda-strategy-mobile/scripts/research_selected_41_ma10.py\", line 356, in <genexpr>\n    return sum(weights[k] for k,v in flags.items() if v)\n               ~~~~~~~^^^\nKeyError: 'ma10_gap'\n"
     },
     {
       "code": "688008",
@@ -299,7 +329,8 @@
       "status": "ERROR",
       "reasons": [
         "'ma10_gap'"
-      ]
+      ],
+      "traceback": "Traceback (most recent call last):\n  File \"/home/runner/work/panda-strategy-mobile/panda-strategy-mobile/scripts/research_selected_41_ma10.py\", line 606, in main\n    comparison_runs={k:run_one(rows,fn,code) for k,fn in COMPARISON_FILTERS.items()}\n                       ^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/panda-strategy-mobile/panda-strategy-mobile/scripts/research_selected_41_ma10.py\", line 438, in run_one\n    if filt(sig):\n       ^^^^^^^^^\n  File \"/home/runner/work/panda-strategy-mobile/panda-strategy-mobile/scripts/research_selected_41_ma10.py\", line 380, in <lambda>\n    'C_r864市场风控+R1三因子评分':lambda x: r864_core(x) and market_guard(x) and r1_three_factor_score(x),\n                                                                                 ^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/panda-strategy-mobile/panda-strategy-mobile/scripts/research_selected_41_ma10.py\", line 376, in r1_three_factor_score\n    def r1_three_factor_score(x): return r1_score(x,False)>=0.40\n                                         ^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/panda-strategy-mobile/panda-strategy-mobile/scripts/research_selected_41_ma10.py\", line 356, in r1_score\n    return sum(weights[k] for k,v in flags.items() if v)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/panda-strategy-mobile/panda-strategy-mobile/scripts/research_selected_41_ma10.py\", line 356, in <genexpr>\n    return sum(weights[k] for k,v in flags.items() if v)\n               ~~~~~~~^^^\nKeyError: 'ma10_gap'\n"
     },
     {
       "code": "002371",
@@ -308,7 +339,8 @@
       "status": "ERROR",
       "reasons": [
         "'ma10_gap'"
-      ]
+      ],
+      "traceback": "Traceback (most recent call last):\n  File \"/home/runner/work/panda-strategy-mobile/panda-strategy-mobile/scripts/research_selected_41_ma10.py\", line 606, in main\n    comparison_runs={k:run_one(rows,fn,code) for k,fn in COMPARISON_FILTERS.items()}\n                       ^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/panda-strategy-mobile/panda-strategy-mobile/scripts/research_selected_41_ma10.py\", line 438, in run_one\n    if filt(sig):\n       ^^^^^^^^^\n  File \"/home/runner/work/panda-strategy-mobile/panda-strategy-mobile/scripts/research_selected_41_ma10.py\", line 380, in <lambda>\n    'C_r864市场风控+R1三因子评分':lambda x: r864_core(x) and market_guard(x) and r1_three_factor_score(x),\n                                                                                 ^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/panda-strategy-mobile/panda-strategy-mobile/scripts/research_selected_41_ma10.py\", line 376, in r1_three_factor_score\n    def r1_three_factor_score(x): return r1_score(x,False)>=0.40\n                                         ^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/panda-strategy-mobile/panda-strategy-mobile/scripts/research_selected_41_ma10.py\", line 356, in r1_score\n    return sum(weights[k] for k,v in flags.items() if v)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/panda-strategy-mobile/panda-strategy-mobile/scripts/research_selected_41_ma10.py\", line 356, in <genexpr>\n    return sum(weights[k] for k,v in flags.items() if v)\n               ~~~~~~~^^^\nKeyError: 'ma10_gap'\n"
     },
     {
       "code": "603501",
@@ -317,7 +349,8 @@
       "status": "ERROR",
       "reasons": [
         "'ma10_gap'"
-      ]
+      ],
+      "traceback": "Traceback (most recent call last):\n  File \"/home/runner/work/panda-strategy-mobile/panda-strategy-mobile/scripts/research_selected_41_ma10.py\", line 606, in main\n    comparison_runs={k:run_one(rows,fn,code) for k,fn in COMPARISON_FILTERS.items()}\n                       ^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/panda-strategy-mobile/panda-strategy-mobile/scripts/research_selected_41_ma10.py\", line 438, in run_one\n    if filt(sig):\n       ^^^^^^^^^\n  File \"/home/runner/work/panda-strategy-mobile/panda-strategy-mobile/scripts/research_selected_41_ma10.py\", line 380, in <lambda>\n    'C_r864市场风控+R1三因子评分':lambda x: r864_core(x) and market_guard(x) and r1_three_factor_score(x),\n                                                                                 ^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/panda-strategy-mobile/panda-strategy-mobile/scripts/research_selected_41_ma10.py\", line 376, in r1_three_factor_score\n    def r1_three_factor_score(x): return r1_score(x,False)>=0.40\n                                         ^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/panda-strategy-mobile/panda-strategy-mobile/scripts/research_selected_41_ma10.py\", line 356, in r1_score\n    return sum(weights[k] for k,v in flags.items() if v)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/panda-strategy-mobile/panda-strategy-mobile/scripts/research_selected_41_ma10.py\", line 356, in <genexpr>\n    return sum(weights[k] for k,v in flags.items() if v)\n               ~~~~~~~^^^\nKeyError: 'ma10_gap'\n"
     },
     {
       "code": "603296",
@@ -326,7 +359,8 @@
       "status": "ERROR",
       "reasons": [
         "'ma10_gap'"
-      ]
+      ],
+      "traceback": "Traceback (most recent call last):\n  File \"/home/runner/work/panda-strategy-mobile/panda-strategy-mobile/scripts/research_selected_41_ma10.py\", line 606, in main\n    comparison_runs={k:run_one(rows,fn,code) for k,fn in COMPARISON_FILTERS.items()}\n                       ^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/panda-strategy-mobile/panda-strategy-mobile/scripts/research_selected_41_ma10.py\", line 438, in run_one\n    if filt(sig):\n       ^^^^^^^^^\n  File \"/home/runner/work/panda-strategy-mobile/panda-strategy-mobile/scripts/research_selected_41_ma10.py\", line 380, in <lambda>\n    'C_r864市场风控+R1三因子评分':lambda x: r864_core(x) and market_guard(x) and r1_three_factor_score(x),\n                                                                                 ^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/panda-strategy-mobile/panda-strategy-mobile/scripts/research_selected_41_ma10.py\", line 376, in r1_three_factor_score\n    def r1_three_factor_score(x): return r1_score(x,False)>=0.40\n                                         ^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/panda-strategy-mobile/panda-strategy-mobile/scripts/research_selected_41_ma10.py\", line 356, in r1_score\n    return sum(weights[k] for k,v in flags.items() if v)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/panda-strategy-mobile/panda-strategy-mobile/scripts/research_selected_41_ma10.py\", line 356, in <genexpr>\n    return sum(weights[k] for k,v in flags.items() if v)\n               ~~~~~~~^^^\nKeyError: 'ma10_gap'\n"
     },
     {
       "code": "002938",
@@ -335,7 +369,8 @@
       "status": "ERROR",
       "reasons": [
         "'ma10_gap'"
-      ]
+      ],
+      "traceback": "Traceback (most recent call last):\n  File \"/home/runner/work/panda-strategy-mobile/panda-strategy-mobile/scripts/research_selected_41_ma10.py\", line 606, in main\n    comparison_runs={k:run_one(rows,fn,code) for k,fn in COMPARISON_FILTERS.items()}\n                       ^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/panda-strategy-mobile/panda-strategy-mobile/scripts/research_selected_41_ma10.py\", line 438, in run_one\n    if filt(sig):\n       ^^^^^^^^^\n  File \"/home/runner/work/panda-strategy-mobile/panda-strategy-mobile/scripts/research_selected_41_ma10.py\", line 380, in <lambda>\n    'C_r864市场风控+R1三因子评分':lambda x: r864_core(x) and market_guard(x) and r1_three_factor_score(x),\n                                                                                 ^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/panda-strategy-mobile/panda-strategy-mobile/scripts/research_selected_41_ma10.py\", line 376, in r1_three_factor_score\n    def r1_three_factor_score(x): return r1_score(x,False)>=0.40\n                                         ^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/panda-strategy-mobile/panda-strategy-mobile/scripts/research_selected_41_ma10.py\", line 356, in r1_score\n    return sum(weights[k] for k,v in flags.items() if v)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/panda-strategy-mobile/panda-strategy-mobile/scripts/research_selected_41_ma10.py\", line 356, in <genexpr>\n    return sum(weights[k] for k,v in flags.items() if v)\n               ~~~~~~~^^^\nKeyError: 'ma10_gap'\n"
     },
     {
       "code": "001399",
@@ -353,7 +388,8 @@
       "status": "ERROR",
       "reasons": [
         "'ma10_gap'"
-      ]
+      ],
+      "traceback": "Traceback (most recent call last):\n  File \"/home/runner/work/panda-strategy-mobile/panda-strategy-mobile/scripts/research_selected_41_ma10.py\", line 606, in main\n    comparison_runs={k:run_one(rows,fn,code) for k,fn in COMPARISON_FILTERS.items()}\n                       ^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/panda-strategy-mobile/panda-strategy-mobile/scripts/research_selected_41_ma10.py\", line 438, in run_one\n    if filt(sig):\n       ^^^^^^^^^\n  File \"/home/runner/work/panda-strategy-mobile/panda-strategy-mobile/scripts/research_selected_41_ma10.py\", line 380, in <lambda>\n    'C_r864市场风控+R1三因子评分':lambda x: r864_core(x) and market_guard(x) and r1_three_factor_score(x),\n                                                                                 ^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/panda-strategy-mobile/panda-strategy-mobile/scripts/research_selected_41_ma10.py\", line 376, in r1_three_factor_score\n    def r1_three_factor_score(x): return r1_score(x,False)>=0.40\n                                         ^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/panda-strategy-mobile/panda-strategy-mobile/scripts/research_selected_41_ma10.py\", line 356, in r1_score\n    return sum(weights[k] for k,v in flags.items() if v)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/panda-strategy-mobile/panda-strategy-mobile/scripts/research_selected_41_ma10.py\", line 356, in <genexpr>\n    return sum(weights[k] for k,v in flags.items() if v)\n               ~~~~~~~^^^\nKeyError: 'ma10_gap'\n"
     },
     {
       "code": "000725",
@@ -362,7 +398,8 @@
       "status": "ERROR",
       "reasons": [
         "'ma10_gap'"
-      ]
+      ],
+      "traceback": "Traceback (most recent call last):\n  File \"/home/runner/work/panda-strategy-mobile/panda-strategy-mobile/scripts/research_selected_41_ma10.py\", line 606, in main\n    comparison_runs={k:run_one(rows,fn,code) for k,fn in COMPARISON_FILTERS.items()}\n                       ^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/panda-strategy-mobile/panda-strategy-mobile/scripts/research_selected_41_ma10.py\", line 438, in run_one\n    if filt(sig):\n       ^^^^^^^^^\n  File \"/home/runner/work/panda-strategy-mobile/panda-strategy-mobile/scripts/research_selected_41_ma10.py\", line 380, in <lambda>\n    'C_r864市场风控+R1三因子评分':lambda x: r864_core(x) and market_guard(x) and r1_three_factor_score(x),\n                                                                                 ^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/panda-strategy-mobile/panda-strategy-mobile/scripts/research_selected_41_ma10.py\", line 376, in r1_three_factor_score\n    def r1_three_factor_score(x): return r1_score(x,False)>=0.40\n                                         ^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/panda-strategy-mobile/panda-strategy-mobile/scripts/research_selected_41_ma10.py\", line 356, in r1_score\n    return sum(weights[k] for k,v in flags.items() if v)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/panda-strategy-mobile/panda-strategy-mobile/scripts/research_selected_41_ma10.py\", line 356, in <genexpr>\n    return sum(weights[k] for k,v in flags.items() if v)\n               ~~~~~~~^^^\nKeyError: 'ma10_gap'\n"
     },
     {
       "code": "300433",
@@ -371,7 +408,8 @@
       "status": "ERROR",
       "reasons": [
         "'ma10_gap'"
-      ]
+      ],
+      "traceback": "Traceback (most recent call last):\n  File \"/home/runner/work/panda-strategy-mobile/panda-strategy-mobile/scripts/research_selected_41_ma10.py\", line 606, in main\n    comparison_runs={k:run_one(rows,fn,code) for k,fn in COMPARISON_FILTERS.items()}\n                       ^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/panda-strategy-mobile/panda-strategy-mobile/scripts/research_selected_41_ma10.py\", line 438, in run_one\n    if filt(sig):\n       ^^^^^^^^^\n  File \"/home/runner/work/panda-strategy-mobile/panda-strategy-mobile/scripts/research_selected_41_ma10.py\", line 380, in <lambda>\n    'C_r864市场风控+R1三因子评分':lambda x: r864_core(x) and market_guard(x) and r1_three_factor_score(x),\n                                                                                 ^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/panda-strategy-mobile/panda-strategy-mobile/scripts/research_selected_41_ma10.py\", line 376, in r1_three_factor_score\n    def r1_three_factor_score(x): return r1_score(x,False)>=0.40\n                                         ^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/panda-strategy-mobile/panda-strategy-mobile/scripts/research_selected_41_ma10.py\", line 356, in r1_score\n    return sum(weights[k] for k,v in flags.items() if v)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/home/runner/work/panda-strategy-mobile/panda-strategy-mobile/scripts/research_selected_41_ma10.py\", line 356, in <genexpr>\n    return sum(weights[k] for k,v in flags.items() if v)\n               ~~~~~~~^^^\nKeyError: 'ma10_gap'\n"
     }
   ],
   "method": {
@@ -478,7 +516,7 @@
     "V9+中证全指/上证牛市环境",
     "RSI47-66+量比1.2-1.8+中证全指/上证牛市"
   ],
-  "comparisonVersion": "r864-r1-four-way.4",
+  "comparisonVersion": "r864-r1-four-way.5",
   "comparisonMethod": "All variants use the same MA10 dual-confirmation and next-open simulator with identical normal costs. r864 scoring is reconstructed from the committed desktop index.html and is not the unavailable original full source. Fixed comparison feature mapping: MA20 and MA60 are explicitly passed into r864_core. All MA10-gap feature gates use defensive optional access, including V16/V17 weighted-grid callbacks, to prevent an incomplete feature record from aborting a stock run. Historical market guard remains approximated by 588110 two-day bullish regime plus <=3% distance from its MA10. The app's personal-holdings stop condition cannot be reproduced in this stock-universe test; exit simulation is common MA10 dual-confirmation for all four variants.",
   "comparisonSummary": {
     "A_r864原版桌面策略": {
