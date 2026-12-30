@@ -237,7 +237,8 @@ def main():
   result["estimatedTotalFeesPctOfInitialCapital"]=round((total_buy_fees+total_sell_fees)*100,4)
   result["costModel"]="buy 0.126%; sell 0.176%; includes assumed slippage"
   return result
- results={k:run(v) for k,v in FILTERS.items()}\n correlation=corr_report(bycode)
+ results={k:run(v) for k,v in FILTERS.items()}
+ correlation=corr_report(bycode)
  ranked=sorted([{"filter":k,**v} for k,v in results.items()],key=lambda x:x.get("sharpe") if x.get("sharpe") is not None else -999,reverse=True)
  report={"version":"ma10-auxiliary-factor-research.6","generatedAt":dt.datetime.now(dt.timezone.utc).isoformat(),
  "dataAsOf":raw.get("asOf"),"universe":{"stocks":len(bycode),"sessions":len(dates),"start":dates[0],"end":dates[-1],"eligibleAudit":audit},
