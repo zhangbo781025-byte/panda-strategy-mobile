@@ -266,26 +266,21 @@ def main():
     # Second-stage local refinement around the two leaders from the broad grid.
     # This keeps the ETF-specific MA10 trigger unchanged and searches only entry filters/ranking.
     fine_configs = []
+    broad_seen = {json.dumps(cfg, sort_keys=True) for cfg in configs}
     fine_seen = set()
-    for anchor in (
-        {"min_amount20": 300_000_000, "min_amount_ratio": 0.5, "max_volatility": 60,
-         "rsi_band": [45, 75], "market": "ma10x2", "score": "fast"},
-        {"min_amount20": 10_000_000, "min_amount_ratio": 1.0, "max_volatility": 45,
-         "rsi_band": None, "market": "ma10x2", "score": "slow"}
-    ):
-        for liq in (10_000_000, 100_000_000, 300_000_000):
-            for amount_ratio in (0.5, 0.8, 1.0):
-                for vol_cap in (40, 50, 60):
-                    for rsi_band in (None, [45, 75]):
-                        for market_mode in ("ma10x2", "ma10x2_ma20"):
-                            for score_mode in ("fast", "slow"):
-                                cfg = {"min_amount20": liq, "min_amount_ratio": amount_ratio,
-                                       "max_volatility": vol_cap, "rsi_band": rsi_band,
-                                       "market": market_mode, "score": score_mode}
-                                key = json.dumps(cfg, sort_keys=True)
-                                if key not in fine_seen:
-                                    fine_seen.add(key)
-                                    fine_configs.append(cfg)
+    for liq in (10_000_000, 100_000_000, 300_000_000):
+        for amount_ratio in (0.5, 0.8, 1.0):
+            for vol_cap in (40, 50, 60):
+                for rsi_band in (None, [45, 75]):
+                    for market_mode in ("ma10x2", "ma10x2_ma20"):
+                        for score_mode in ("fast", "slow"):
+                            cfg = {"min_amount20": liq, "min_amount_ratio": amount_ratio,
+                                   "max_volatility": vol_cap, "rsi_band": rsi_band,
+                                   "market": market_mode, "score": score_mode}
+                            key = json.dumps(cfg, sort_keys=True)
+                            if key not in fine_seen and key not in broad_seen:
+                                fine_seen.add(key)
+                                fine_configs.append(cfg)
     fine_evaluated = []
     for i, cfg in enumerate(fine_configs, 1):
         stats = simulate(dates, features, market, cfg)
