@@ -131,7 +131,7 @@ def main():
         audit.append(code)
     base_results={k:summary(v) for k,v in rows_by_config.items()}
     # Refine trailing-stop width on the four best risk-filter branches plus baseline.
-    ranked_filters=sorted(base_results,key=lambda k:(base_results[k]["medianSharpe"],base_results[k]["medianMaxDrawdownPct"]),reverse=True)
+    ranked_filters=sorted(base_results,key=lambda k:(base_results[k].get("medianSharpe") if base_results[k].get("medianSharpe") is not None else -999,base_results[k].get("medianMaxDrawdownPct") if base_results[k].get("medianMaxDrawdownPct") is not None else -999),reverse=True)
     selected=list(dict.fromkeys(["V20原筛选"]+ranked_filters[:4]))
     refined={}
     for label in selected:
