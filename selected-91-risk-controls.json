@@ -1,0 +1,313 @@
+{
+  "version": "selected-91-risk-controls.1.0",
+  "dataAsOf": "2026-12-30",
+  "universe": {
+    "requested": 91,
+    "eligible": 88,
+    "excluded": 3
+  },
+  "method": "Same V20 dual-MA10 confirmed entry and normal transaction costs. Compare point-in-time stock trend/volatility and 588110 regime entry gates; then refine intraday trailing stop width. Intraday OHLC execution approximation; per-stock medians, not portfolio returns.",
+  "entryFilterComparisons": {
+    "V20原筛选": {
+      "stocksTested": 88,
+      "positiveStocks": 59,
+      "totalTrades": 2236,
+      "stopLossExecutions": 862,
+      "medianTotalReturnPct": 22.83,
+      "medianAnnualizedReturnPct": 7.06,
+      "medianMaxDrawdownPct": -27.41,
+      "medianSharpe": 0.434,
+      "medianWinRatePct": 37.5
+    },
+    "V20+个股趋势(MA20>MA60且收盘>MA20)": {
+      "stocksTested": 88,
+      "positiveStocks": 53,
+      "totalTrades": 983,
+      "stopLossExecutions": 419,
+      "medianTotalReturnPct": 6.26,
+      "medianAnnualizedReturnPct": 2.04,
+      "medianMaxDrawdownPct": -18.77,
+      "medianSharpe": 0.248,
+      "medianWinRatePct": 36.93
+    },
+    "V20+波动率<=8%": {
+      "stocksTested": 88,
+      "positiveStocks": 3,
+      "totalTrades": 9,
+      "stopLossExecutions": 2,
+      "medianTotalReturnPct": 0.0,
+      "medianAnnualizedReturnPct": 0.0,
+      "medianMaxDrawdownPct": 0.0,
+      "medianSharpe": 0.176,
+      "medianWinRatePct": 0.0
+    },
+    "V20+波动率<=6%": {
+      "stocksTested": 88,
+      "positiveStocks": 0,
+      "totalTrades": 2,
+      "stopLossExecutions": 0,
+      "medianTotalReturnPct": 0.0,
+      "medianAnnualizedReturnPct": 0.0,
+      "medianMaxDrawdownPct": 0.0,
+      "medianSharpe": -0.021,
+      "medianWinRatePct": 0.0
+    },
+    "V20+波动率<=5%": {
+      "stocksTested": 88,
+      "positiveStocks": 0,
+      "totalTrades": 0,
+      "stopLossExecutions": 0,
+      "medianTotalReturnPct": 0.0,
+      "medianAnnualizedReturnPct": 0.0,
+      "medianMaxDrawdownPct": 0.0,
+      "medianSharpe": null,
+      "medianWinRatePct": 0.0
+    },
+    "V20+588110站上MA60": {
+      "stocksTested": 88,
+      "positiveStocks": 47,
+      "totalTrades": 1311,
+      "stopLossExecutions": 491,
+      "medianTotalReturnPct": 1.89,
+      "medianAnnualizedReturnPct": 0.62,
+      "medianMaxDrawdownPct": -20.99,
+      "medianSharpe": 0.111,
+      "medianWinRatePct": 35.0
+    },
+    "V20+588110牛市状态": {
+      "stocksTested": 88,
+      "positiveStocks": 48,
+      "totalTrades": 992,
+      "stopLossExecutions": 390,
+      "medianTotalReturnPct": 3.65,
+      "medianAnnualizedReturnPct": 1.2,
+      "medianMaxDrawdownPct": -19.35,
+      "medianSharpe": 0.161,
+      "medianWinRatePct": 34.52
+    },
+    "V20+个股趋势+588110牛市": {
+      "stocksTested": 88,
+      "positiveStocks": 41,
+      "totalTrades": 525,
+      "stopLossExecutions": 261,
+      "medianTotalReturnPct": -0.52,
+      "medianAnnualizedReturnPct": -0.17,
+      "medianMaxDrawdownPct": -14.14,
+      "medianSharpe": 0.012,
+      "medianWinRatePct": 33.33
+    },
+    "V20+波动率<=6%+588110牛市": {
+      "stocksTested": 88,
+      "positiveStocks": 0,
+      "totalTrades": 2,
+      "stopLossExecutions": 0,
+      "medianTotalReturnPct": 0.0,
+      "medianAnnualizedReturnPct": 0.0,
+      "medianMaxDrawdownPct": 0.0,
+      "medianSharpe": -0.021,
+      "medianWinRatePct": 0.0
+    },
+    "V20+个股趋势+波动率<=6%+588110牛市": {
+      "stocksTested": 88,
+      "positiveStocks": 0,
+      "totalTrades": 0,
+      "stopLossExecutions": 0,
+      "medianTotalReturnPct": 0.0,
+      "medianAnnualizedReturnPct": 0.0,
+      "medianMaxDrawdownPct": 0.0,
+      "medianSharpe": null,
+      "medianWinRatePct": 0.0
+    }
+  },
+  "stopRefinement": {
+    "V20原筛选|盘中移动止损5%": {
+      "stocksTested": 88,
+      "positiveStocks": 60,
+      "totalTrades": 2297,
+      "stopLossExecutions": 1391,
+      "medianTotalReturnPct": 18.45,
+      "medianAnnualizedReturnPct": 5.79,
+      "medianMaxDrawdownPct": -25.34,
+      "medianSharpe": 0.376,
+      "medianWinRatePct": 37.27
+    },
+    "V20原筛选|盘中移动止损6%": {
+      "stocksTested": 88,
+      "positiveStocks": 63,
+      "totalTrades": 2260,
+      "stopLossExecutions": 1083,
+      "medianTotalReturnPct": 20.11,
+      "medianAnnualizedReturnPct": 6.27,
+      "medianMaxDrawdownPct": -26.65,
+      "medianSharpe": 0.395,
+      "medianWinRatePct": 37.5
+    },
+    "V20原筛选|盘中移动止损7%": {
+      "stocksTested": 88,
+      "positiveStocks": 59,
+      "totalTrades": 2236,
+      "stopLossExecutions": 862,
+      "medianTotalReturnPct": 22.83,
+      "medianAnnualizedReturnPct": 7.06,
+      "medianMaxDrawdownPct": -27.41,
+      "medianSharpe": 0.434,
+      "medianWinRatePct": 37.5
+    },
+    "V20原筛选|盘中移动止损8%": {
+      "stocksTested": 88,
+      "positiveStocks": 59,
+      "totalTrades": 2221,
+      "stopLossExecutions": 683,
+      "medianTotalReturnPct": 24.48,
+      "medianAnnualizedReturnPct": 7.54,
+      "medianMaxDrawdownPct": -27.82,
+      "medianSharpe": 0.436,
+      "medianWinRatePct": 37.27
+    },
+    "V20+个股趋势(MA20>MA60且收盘>MA20)|盘中移动止损5%": {
+      "stocksTested": 88,
+      "positiveStocks": 50,
+      "totalTrades": 1003,
+      "stopLossExecutions": 653,
+      "medianTotalReturnPct": 3.36,
+      "medianAnnualizedReturnPct": 1.1,
+      "medianMaxDrawdownPct": -16.81,
+      "medianSharpe": 0.153,
+      "medianWinRatePct": 37.98
+    },
+    "V20+个股趋势(MA20>MA60且收盘>MA20)|盘中移动止损6%": {
+      "stocksTested": 88,
+      "positiveStocks": 50,
+      "totalTrades": 990,
+      "stopLossExecutions": 510,
+      "medianTotalReturnPct": 4.67,
+      "medianAnnualizedReturnPct": 1.53,
+      "medianMaxDrawdownPct": -18.42,
+      "medianSharpe": 0.201,
+      "medianWinRatePct": 36.93
+    },
+    "V20+个股趋势(MA20>MA60且收盘>MA20)|盘中移动止损7%": {
+      "stocksTested": 88,
+      "positiveStocks": 53,
+      "totalTrades": 983,
+      "stopLossExecutions": 419,
+      "medianTotalReturnPct": 6.26,
+      "medianAnnualizedReturnPct": 2.04,
+      "medianMaxDrawdownPct": -18.77,
+      "medianSharpe": 0.248,
+      "medianWinRatePct": 36.93
+    },
+    "V20+个股趋势(MA20>MA60且收盘>MA20)|盘中移动止损8%": {
+      "stocksTested": 88,
+      "positiveStocks": 53,
+      "totalTrades": 977,
+      "stopLossExecutions": 336,
+      "medianTotalReturnPct": 6.26,
+      "medianAnnualizedReturnPct": 2.04,
+      "medianMaxDrawdownPct": -19.3,
+      "medianSharpe": 0.261,
+      "medianWinRatePct": 36.36
+    },
+    "V20+波动率<=8%|盘中移动止损5%": {
+      "stocksTested": 88,
+      "positiveStocks": 3,
+      "totalTrades": 9,
+      "stopLossExecutions": 2,
+      "medianTotalReturnPct": 0.0,
+      "medianAnnualizedReturnPct": 0.0,
+      "medianMaxDrawdownPct": 0.0,
+      "medianSharpe": 0.199,
+      "medianWinRatePct": 0.0
+    },
+    "V20+波动率<=8%|盘中移动止损6%": {
+      "stocksTested": 88,
+      "positiveStocks": 3,
+      "totalTrades": 9,
+      "stopLossExecutions": 2,
+      "medianTotalReturnPct": 0.0,
+      "medianAnnualizedReturnPct": 0.0,
+      "medianMaxDrawdownPct": 0.0,
+      "medianSharpe": 0.129,
+      "medianWinRatePct": 0.0
+    },
+    "V20+波动率<=8%|盘中移动止损7%": {
+      "stocksTested": 88,
+      "positiveStocks": 3,
+      "totalTrades": 9,
+      "stopLossExecutions": 2,
+      "medianTotalReturnPct": 0.0,
+      "medianAnnualizedReturnPct": 0.0,
+      "medianMaxDrawdownPct": 0.0,
+      "medianSharpe": 0.176,
+      "medianWinRatePct": 0.0
+    },
+    "V20+波动率<=8%|盘中移动止损8%": {
+      "stocksTested": 88,
+      "positiveStocks": 3,
+      "totalTrades": 9,
+      "stopLossExecutions": 2,
+      "medianTotalReturnPct": 0.0,
+      "medianAnnualizedReturnPct": 0.0,
+      "medianMaxDrawdownPct": 0.0,
+      "medianSharpe": 0.199,
+      "medianWinRatePct": 0.0
+    },
+    "V20+588110牛市状态|盘中移动止损5%": {
+      "stocksTested": 88,
+      "positiveStocks": 44,
+      "totalTrades": 1007,
+      "stopLossExecutions": 611,
+      "medianTotalReturnPct": 0.04,
+      "medianAnnualizedReturnPct": 0.02,
+      "medianMaxDrawdownPct": -17.12,
+      "medianSharpe": 0.07,
+      "medianWinRatePct": 36.36
+    },
+    "V20+588110牛市状态|盘中移动止损6%": {
+      "stocksTested": 88,
+      "positiveStocks": 45,
+      "totalTrades": 997,
+      "stopLossExecutions": 483,
+      "medianTotalReturnPct": 0.86,
+      "medianAnnualizedReturnPct": 0.29,
+      "medianMaxDrawdownPct": -18.41,
+      "medianSharpe": 0.099,
+      "medianWinRatePct": 33.33
+    },
+    "V20+588110牛市状态|盘中移动止损7%": {
+      "stocksTested": 88,
+      "positiveStocks": 48,
+      "totalTrades": 992,
+      "stopLossExecutions": 390,
+      "medianTotalReturnPct": 3.65,
+      "medianAnnualizedReturnPct": 1.2,
+      "medianMaxDrawdownPct": -19.35,
+      "medianSharpe": 0.161,
+      "medianWinRatePct": 34.52
+    },
+    "V20+588110牛市状态|盘中移动止损8%": {
+      "stocksTested": 88,
+      "positiveStocks": 49,
+      "totalTrades": 986,
+      "stopLossExecutions": 316,
+      "medianTotalReturnPct": 2.7,
+      "medianAnnualizedReturnPct": 0.89,
+      "medianMaxDrawdownPct": -20.16,
+      "medianSharpe": 0.134,
+      "medianWinRatePct": 36.36
+    }
+  },
+  "filterRanking": [
+    "V20原筛选",
+    "V20+个股趋势(MA20>MA60且收盘>MA20)",
+    "V20+波动率<=8%",
+    "V20+588110牛市状态",
+    "V20+588110站上MA60",
+    "V20+个股趋势+588110牛市",
+    "V20+波动率<=6%",
+    "V20+波动率<=6%+588110牛市",
+    "V20+波动率<=5%",
+    "V20+个股趋势+波动率<=6%+588110牛市"
+  ],
+  "status": "RESEARCH_ONLY"
+}\n
