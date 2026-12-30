@@ -982,8 +982,8 @@ function holdingSignalAnalysis(){
  const box=document.getElementById("holdingWarnings"),time=document.getElementById("warningUpdated");if(!box)return;
  if(!holdings.length){box.textContent="当前没有录入持仓。";return}
  const q=window.EM_QUOTES||{},list=holdings.map(x=>{
-  const z=q[x.code],p=Number(z?.price),etf=/^(15|16|18|50|51|52|56|58)/.test(String(x.code)),etfItem=(window.ETF_RECOMMENDATION_DATA?.items||[]).find(v=>String(v.code)===String(x.code)),stockItem=PROFESSIONAL_PICK_ROWS.find(v=>String(v.code)===String(x.code)),bars=etf?(etfItem?.history||[]):(stockItem?.bars||[]);
-  const stop=holdingStopState(x),closes=bars.map(b=>Number(b.close)),ma10=i=>closes.slice(i-9,i+1).reduce((a,b)=>a+b,0)/10,trendExit=closes.length>=11&&closes.at(-2)<ma10(closes.length-2)&&closes.at(-1)<ma10(closes.length-1);
+  const z=q[x.code],p=Number(z?.price),etf=/^(15|16|18|50|51|52|56|58)/.test(String(x.code)),etfItem=(window.ETF_RECOMMENDATION_DATA?.items||[]).find(v=>String(v.code)===String(x.code)),rawStock=(window.STOCK_POOL_DATA?.items||[]).find(v=>String(v.code)===String(x.code)),stockItem=PROFESSIONAL_PICK_ROWS.find(v=>String(v.code)===String(x.code)),bars=etf?(etfItem?.history||[]):(stockItem?.bars||rawStock?.history||[]);
+  let stop=holdingStopState(x);const closes=bars.map(b=>Number(b.close));if(!etf&&!stop.valid&&closes.length>=12){const close=closes.at(-1),peak=updateStockPeak(x,close);stop={...stockStopState(x.cost,peak,close),assetType:"个股",referenceClose:close,asOf:bars.at(-1)?.date}}const ma10=i=>closes.slice(i-9,i+1).reduce((a,b)=>a+b,0)/10,trendExit=closes.length>=11&&closes.at(-2)<ma10(closes.length-2)&&closes.at(-1)<ma10(closes.length-1);
   let cls="signal-watch",tag="持有观察",msg=etf?"ETF固定止损2.3%（收盘确认）":"个股初始3.5% + 最高收盘价移动6.5%（收盘确认）";
   if(!stop.valid)msg=stop.reason||"缺少有效日线收盘，暂不生成止损判断";
   else if(stop.triggered){cls="signal-sell";tag=(etf?"ETF":"个股")+"止损触发";msg=etf?"收盘价触及成本下方2.3%固定止损，次日开盘执行":"收盘价触及3.5%初始止损或观察高点回撤6.5%移动止损，次日开盘执行"}
