@@ -413,52 +413,6 @@ def mean(values):
     return sum(values) / len(values) if values else 0.0
 
 
-def backtest(bars):
-    n, warmup, fee = len(bars), 60, 0.00125
-    if n <= warmup + 10:
-        return {"available": False, "reason": "有效日线不足以完成回测", "bars": n}
-    equity = peak = 1.0
-    max_dd = 0.0
-    in_position = False
-    entry_price = 0.0
-    closed = []
-    position_days = 0
-    closes = [x["close"] for x in bars]
-    for i in range(warmup, n):
-        close, prev = closes[i], closes[i - 1]
-        ma10 = mean(closes[i - 9:i + 1])
-        prev_ma10 = mean(closes[i - 10:i])
-        ma20 = mean(closes[i - 19:i + 1])
-        buy = prev > prev_ma10 and close > ma10 and close > ma20
-        sell = prev < prev_ma10 and close < ma10
-        if in_position:
-            position_days += 1
-            equity *= close / prev
-            if sell:
-                equity *= 1 - fee
-                closed.append((close / entry_price) * (1 - fee) * (1 - fee) - 1)
-                in_position, entry_price = False, 0.0
-        elif buy:
-            equity *= 1 - fee
-            in_position, entry_price = True, close
-        peak = max(peak, equity)
-        max_dd = max(max_dd, (peak - equity) / peak)
-    open_return = (closes[-1] / entry_price) * (1 - fee) * (1 - fee) - 1 if in_position and entry_price > 0 else None
-    final_equity = equity * (1 - fee) if in_position else equity
-    days = max(1, n - warmup)
-    total_return = (final_equity - 1) * 100
-    annualized = (pow(max(0.000001, final_equity), 250 / days) - 1) * 100
-    buy_hold = (closes[-1] / closes[warmup - 1] - 1) * 100
-    return {"available": True, "bars": n, "testBars": days, "warmupBars": warmup,
-            "totalReturn": total_return, "annualizedReturn": annualized,
-            "maxDrawdown": max_dd * 100, "trades": len(closed),
-            "winRate": mean([1.0 if x > 0 else 0.0 for x in closed]) * 100 if closed else None,
-            "buyHoldReturn": buy_hold, "excessReturn": total_return - buy_hold,
-            "exposurePct": position_days / days * 100, "openPosition": in_position,
-            "openTradeReturnPct": open_return * 100 if open_return is not None else None,
-            "feePerSidePct": fee * 100,
-            "method": "MA10连续两日站上且收盘高于MA20买入；连续两日跌破MA10卖出；单边成本按佣金0.025%+滑点0.1%估算，ETF不计印花税"}
-
 
 def calculate(item, bars):
     if len(bars) < 61:
@@ -492,15 +446,12 @@ def calculate(item, bars):
     else:
         signal = "站上MA10·观察" if last > ma10 else ("跌破MA10·观察" if last < ma10 else "MA10附近·观察")
         reason = "尚未满足连续两日买卖确认"
-    backtest_result = backtest(bars) if adjusted else {
-        "available": False, "reason": "备用日线未复权，不纳入正式历史回测", "bars": len(bars)
-    }
     return {**item, "asOf": bars[-1]["date"], "close": last,
             "changePct": (last / prev - 1) * 100, "ma10": ma10, "prevMa10": prev_ma10,
             "prevClose": prev, "ma20": ma20, "ma60": ma60, "r5": r5, "r20": r20, "r60": r60,
             "amount20": amount20, "volatility": vol, "score": score, "trend": trend,
             "signal": signal, "signalReason": reason, "buySignal": buy, "sellSignal": sell,
-            "backtest": backtest_result, "bars": len(bars),
+            "bars": len(bars),
             "dataSource": bars[-1].get("source", "未知"), "adjustment": bars[-1].get("adjustment", "未知"), "history": bars}
 
 

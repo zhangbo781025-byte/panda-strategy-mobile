@@ -158,6 +158,11 @@ def main():
         old=previous_by_code.get(failed["code"])
         if old:
             cached=dict(old)
+            cached.pop("backtest",None)
+            cached["buySignal"]=False
+            cached["sellSignal"]=False
+            cached["strategyEligible"]=False
+            cached["signalReason"]="缓存行情不可用，本次不生成交易信号"
             cached["dataStatus"]="缓存历史（本次行情源失败）"
             cached["refreshError"]=failed.get("error")
             results.append(cached)
