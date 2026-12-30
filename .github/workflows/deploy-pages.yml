@@ -6,7 +6,7 @@ on:
     branches: [main]
   workflow_dispatch:
   workflow_run:
-    workflows: ["Refresh Panda ETF Recommendations"]
+    workflows: ["Refresh Panda ETF Recommendations", "Refresh 91-stock V20 Signals"]
     types: [completed]
     branches: [main]
 
