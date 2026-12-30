@@ -1,4 +1,4 @@
-name: Selected 41 stock MA10 backtest
+name: Selected 91 stock MA10 backtest
 on:
   push:
     paths:
@@ -19,7 +19,7 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - name: Compile and run selected-stock backtest
+      - name: Compile and run desktop 91-stock backtest
         run: |
           python3 -m py_compile scripts/research_strategy_families.py scripts/research_indicator_regimes.py scripts/research_selected_41_ma10.py
           python3 scripts/research_selected_41_ma10.py
@@ -27,11 +27,11 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+users.noreply.github.com"
-          git add selected-41-ma10-backtest.json
+          git add selected-91-ma10-backtest.json
           if git diff --cached --quiet; then
             echo "Report unchanged."
           else
-            git commit -m "Publish selected 41 stock MA10 backtest"
+            git commit -m "Publish selected 91 stock MA10 backtest"
             git pull --rebase origin main
             git push
           fi
