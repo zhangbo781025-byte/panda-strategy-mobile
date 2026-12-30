@@ -348,6 +348,15 @@ for rlo,rhi in [(45,70),(47,67),(48,67),(49,68)]:
               "rsiBand":[rlo,rhi],"volumeBand":[vlo,vhi],"closePositionMin":clv_min,"ma10GapPct":[0,gap_max]})
 
 COMPARISON_FILTERS = {}
+# Four strategy comparison definitions (signal filters on the common MA10 simulator).
+def r1_original(x):
+    return (x.get('rsi') is not None and 45<=x['rsi']<=70 and x.get('vr') is not None and 1.10<=x['vr']<=1.70 and x.get('clv') is not None and x['clv']>=0.60 and x.get('ma10_gap') is not None and 0<=x['ma10_gap']<=5)
+def market_guard(x):
+    return bool(x.get('market_bull')) and x.get('market_gap') is not None and abs(x['market_gap'])<=3
+COMPARISON_FILTERS={'A_r864原版桌面信号规则':lambda x: x.get('ma10') is not None and x.get('ma20') is not None and x['ma10']>x['ma20'] and (x.get('ret5') or 0)>0 and (x.get('ret20') or 0)>0 and market_guard(x),
+ 'B_R1原版':r1_original,
+ 'C_r864市场风控加R1评分':lambda x: market_guard(x) and x.get('ma10') is not None and x.get('ma20') is not None and x['ma10']>x['ma20'] and (x.get('ret5') or 0)>0 and (x.get('ret20') or 0)>0 and r1_original(x),
+ 'D_R1加r864市场风向过滤':lambda x: r1_original(x) and market_guard(x)}
 def calc_stats(eq,trades,n):
     if not eq: return {"trades":0,"totalReturnPct":None}
     rets=[eq[i]/eq[i-1]-1 for i in range(1,len(eq)) if eq[i-1]>0]
