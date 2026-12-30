@@ -1,0 +1,311 @@
+#!/usr/bin/env python3
+"""Independent ETF MA10 dual-confirmation Top4 research.
+All entries/exits are generated only by two consecutive closes relative to MA10.
+ETF-specific auxiliary filters only qualify/rank confirmed entries.
+"""
+import datetime as dt
+import json
+import math
+import statistics
+from pathlib import Path
+
+BUY_COST = 0.00125  # 0.025% commission + 0.10% slippage; no stamp duty
+SELL_COST = 0.00125
+MAX_POSITIONS = 4
+OUT = Path("etf-ma10-optimization.json")
+
+
+def mean(xs):
+    return sum(xs) / len(xs) if xs else 0.0
+
+
+def rsi14(closes, i):
+    if i < 14:
+        return None
+    gains, losses = [], []
+    for j in range(i - 13, i + 1):
+        delta = closes[j] - closes[j - 1]
+        gains.append(max(delta, 0.0))
+        losses.append(max(-delta, 0.0))
+    ag, al = mean(gains), mean(losses)
+    if al == 0:
+        return 100.0 if ag > 0 else 50.0
+    return 100.0 - 100.0 / (1.0 + ag / al)
+
+
+def build_features(items):
+    result = {}
+    audit = []
+    for item in items:
+        bars = sorted(item.get("history") or [], key=lambda x: x["date"])
+        closes = [float(x["close"]) for x in bars]
+        rows = {}
+        for i, bar in enumerate(bars):
+            if i < 60:
+                continue
+            def ret(n):
+                return (closes[i] / closes[i-n] - 1.0) * 100 if closes[i-n] > 0 else None
+            ma10 = mean(closes[i-9:i+1])
+            prev_ma10 = mean(closes[i-10:i]) if i >= 10 else None
+            ma20 = mean(closes[i-19:i+1])
+            ma60 = mean(closes[i-59:i+1])
+            prior_amounts = [float(bars[j].get("amount") or 0) for j in range(i-20, i)]
+            prior_volumes = [float(bars[j].get("volume") or 0) for j in range(i-20, i)]
+            amount20 = mean([x for x in prior_amounts if x > 0]) if any(x > 0 for x in prior_amounts) else None
+            volume20 = mean([x for x in prior_volumes if x > 0]) if any(x > 0 for x in prior_volumes) else None
+            amount = float(bar.get("amount") or 0)
+            volume = float(bar.get("volume") or 0)
+            daily = [(closes[j] / closes[j-1] - 1.0) for j in range(i-19, i+1) if closes[j-1] > 0]
+            vol = statistics.pstdev(daily) * math.sqrt(250) * 100 if len(daily) > 1 else None
+            rows[bar["date"]] = {
+                "date": bar["date"], "bar": bar, "close": closes[i],
+                "ma10": ma10, "prev_ma10": prev_ma10,
+                "above10x2": closes[i] > ma10 and closes[i-1] > prev_ma10,
+                "below10x2": closes[i] < ma10 and closes[i-1] < prev_ma10,
+                "ma20": ma20, "ma60": ma60,
+                "rsi": rsi14(closes, i),
+                "r5": ret(5), "r10": ret(10), "r20": ret(20),
+                "amount20": amount20,
+                "amount_ratio": amount / amount20 if amount20 and amount20 > 0 and amount > 0 else None,
+                "volume_ratio": volume / volume20 if volume20 and volume20 > 0 and volume > 0 else None,
+                "volatility": vol
+            }
+        result[str(item["code"])] = rows
+        audit.append({"code": str(item["code"]), "name": item.get("name"), "bars": len(bars),
+                      "usableFeatureDays": len(rows), "first": bars[0]["date"] if bars else None,
+                      "last": bars[-1]["date"] if bars else None})
+    return result, audit
+
+
+def build_market(bars):
+    closes = [float(x["close"]) for x in bars]
+    out = {}
+    for i, bar in enumerate(bars):
+        if i < 20:
+            continue
+        ma10 = mean(closes[i-9:i+1])
+        prev_ma10 = mean(closes[i-10:i])
+        ma20 = mean(closes[i-19:i+1])
+        out[bar["date"]] = {
+            "above10x2": closes[i] > ma10 and closes[i-1] > prev_ma10,
+            "close": closes[i], "ma20": ma20
+        }
+    return out
+
+
+def market_allowed(m, mode):
+    if mode == "none":
+        return True
+    if not m:
+        return False
+    if mode == "ma10x2":
+        return m["above10x2"]
+    return m["above10x2"] and m["close"] > m["ma20"]
+
+
+def passes(f, cfg):
+    if not f or not f["above10x2"]:
+        return False
+    if f["amount20"] is None or f["amount20"] < cfg["min_amount20"]:
+        return False
+    if f["amount_ratio"] is None or f["amount_ratio"] < cfg["min_amount_ratio"]:
+        return False
+    if f["volatility"] is None or f["volatility"] > cfg["max_volatility"]:
+        return False
+    if cfg["rsi_band"] and (f["rsi"] is None or not cfg["rsi_band"][0] <= f["rsi"] <= cfg["rsi_band"][1]):
+        return False
+    return True
+
+
+def rank_score(f, mode):
+    if mode == "fast":
+        return .50 * f["r5"] + .30 * f["r10"] + .20 * f["r20"]
+    if mode == "slow":
+        return .10 * f["r5"] + .30 * f["r10"] + .60 * f["r20"]
+    return .25 * f["r5"] + .50 * f["r10"] + .25 * f["r20"]
+
+
+def simulate(dates, features, market, cfg):
+    cash = 1.0
+    positions = {}
+    pending_sells = set()
+    pending_buys = []
+    peak = 1.0
+    max_dd = 0.0
+    equity_curve = []
+    trade_returns = []
+
+    def sell(code, pos, price):
+        nonlocal cash
+        cash += pos["shares"] * price * (1 - SELL_COST)
+        trade_returns.append(price / pos["entry"] * (1 - BUY_COST) * (1 - SELL_COST) - 1)
+        positions.pop(code, None)
+        pending_sells.discard(code)
+
+    for day in dates:
+        today = {code: rows.get(day) for code, rows in features.items()}
+        # Execute yesterday's MA10 sell signals at today's open.
+        for code in list(pending_sells):
+            pos, f = positions.get(code), today.get(code)
+            if pos and f:
+                op = float(f["bar"].get("open") or 0)
+                if op > 0:
+                    sell(code, pos, op)
+        # Execute yesterday's confirmed buy candidates at today's open.
+        for code in pending_buys:
+            if code in positions or len(positions) >= MAX_POSITIONS:
+                continue
+            f = today.get(code)
+            if not f:
+                continue
+            op = float(f["bar"].get("open") or 0)
+            if op <= 0 or cash <= 0:
+                continue
+            equity_open = cash + sum(p["shares"] * p["last_close"] for p in positions.values())
+            budget = min(cash, equity_open / MAX_POSITIONS)
+            shares = budget * (1 - BUY_COST) / op
+            cash -= budget
+            positions[code] = {"shares": shares, "entry": op, "last_close": op}
+        pending_buys = []
+
+        # Mark to close and queue only two-day MA10 sell signals.
+        for code, pos in list(positions.items()):
+            f = today.get(code)
+            if not f:
+                continue
+            pos["last_close"] = f["close"]
+            if f["below10x2"]:
+                pending_sells.add(code)
+
+        equity = cash + sum(p["shares"] * p["last_close"] for p in positions.values())
+        peak = max(peak, equity)
+        max_dd = max(max_dd, (peak - equity) / peak if peak else 0.0)
+        equity_curve.append(equity)
+
+        m = market.get(day)
+        if market_allowed(m, cfg["market"]):
+            planned = len([c for c in pending_sells if c in positions])
+            slots = min(MAX_POSITIONS, MAX_POSITIONS - len(positions) + planned)
+            if slots > 0:
+                candidates = []
+                for code, rows in features.items():
+                    if code in positions:
+                        continue
+                    f = rows.get(day)
+                    if passes(f, cfg):
+                        candidates.append((rank_score(f, cfg["score"]), code))
+                candidates.sort(reverse=True)
+                pending_buys = [code for _, code in candidates[:slots]]
+
+    # Close residual holdings at final available close for consistent full-period accounting.
+    for code, pos in list(positions.items()):
+        sell(code, pos, pos["last_close"])
+    total_return = (cash - 1.0) * 100
+    daily_returns = [(equity_curve[i] / equity_curve[i-1] - 1) for i in range(1, len(equity_curve)) if equity_curve[i-1] > 0]
+    sharpe = (mean(daily_returns) / statistics.pstdev(daily_returns) * math.sqrt(250)) if len(daily_returns) > 2 and statistics.pstdev(daily_returns) > 0 else None
+    annualized = ((cash ** (250 / max(1, len(dates))) - 1) * 100) if cash > 0 else -100.0
+    return {
+        "totalReturnPct": round(total_return, 2),
+        "annualizedReturnPct": round(annualized, 2),
+        "maxDrawdownPct": round(-max_dd * 100, 2),
+        "sharpe": round(sharpe, 3) if sharpe is not None else None,
+        "trades": len(trade_returns),
+        "winRatePct": round(sum(x > 0 for x in trade_returns) / len(trade_returns) * 100, 2) if trade_returns else None,
+        "positiveTrades": sum(x > 0 for x in trade_returns),
+        "equityEnd": round(cash, 6)
+    }
+
+
+def main():
+    source = json.loads(Path("recommendations.json").read_text(encoding="utf-8"))
+    items = [x for x in source.get("items", []) if x.get("adjustment") == "前复权" and len(x.get("history") or []) >= 180]
+    if len(items) < 30:
+        raise RuntimeError(f"Adjusted ETF histories insufficient: {len(items)}")
+    stock = json.loads(Path("stock-pool-data.json").read_text(encoding="utf-8"))
+    vane = stock.get("marketVane") or []
+    if len(vane) < 180:
+        raise RuntimeError(f"588110 market vane insufficient: {len(vane)}")
+    features, audit = build_features(items)
+    market = build_market(vane)
+    dates = sorted(set(d for rows in features.values() for d in rows))
+    if len(dates) < 180:
+        raise RuntimeError("Common ETF date coverage insufficient")
+    # Keep the common current 44-ETF universe and use all available historical bars.
+    baseline = {"min_amount20": 0, "min_amount_ratio": 0, "max_volatility": 999,
+                "rsi_band": None, "market": "none", "score": "balanced"}
+    configs = []
+    for liq in (10_000_000, 30_000_000, 100_000_000, 300_000_000):
+        for amount_ratio in (0.5, 0.8, 1.0):
+            for vol_cap in (35, 45, 60):
+                for market_mode in ("none", "ma10x2", "ma10x2_ma20"):
+                    for rsi_band in (None, [45, 75]):
+                        for score_mode in ("fast", "balanced", "slow"):
+                            configs.append({
+                                "min_amount20": liq, "min_amount_ratio": amount_ratio,
+                                "max_volatility": vol_cap, "rsi_band": rsi_band,
+                                "market": market_mode, "score": score_mode
+                            })
+    baseline_result = simulate(dates, features, market, baseline)
+    evaluated = []
+    for i, cfg in enumerate(configs, 1):
+        stats = simulate(dates, features, market, cfg)
+        dd = abs(stats["maxDrawdownPct"] or 0)
+        objective = (stats["totalReturnPct"] or -999) - 0.35 * dd + 0.10 * (stats["sharpe"] or 0)
+        evaluated.append({"config": cfg, **stats, "objective": round(objective, 4)})
+        if i % 100 == 0:
+            print(f"Evaluated {i}/{len(configs)} ETF configurations", flush=True)
+    by_objective = sorted(evaluated, key=lambda x: x["objective"], reverse=True)
+    by_return = sorted(evaluated, key=lambda x: (x["totalReturnPct"], x["sharpe"] or -999), reverse=True)
+    by_sharpe = sorted(evaluated, key=lambda x: (x["sharpe"] or -999, x["maxDrawdownPct"]), reverse=True)
+    # Parameter-level summaries expose whether a single threshold dominates by accident.
+    parameter_summary = {}
+    for key in ("min_amount20", "min_amount_ratio", "max_volatility", "market", "score", "rsi_band"):
+        values = []
+        for value in sorted({str(x["config"][key]) for x in evaluated}):
+            group = [x for x in evaluated if str(x["config"][key]) == value]
+            values.append({
+                "value": value, "configs": len(group),
+                "meanReturnPct": round(mean([x["totalReturnPct"] for x in group]), 2),
+                "meanDrawdownPct": round(mean([x["maxDrawdownPct"] for x in group]), 2),
+                "meanSharpe": round(mean([x["sharpe"] or 0 for x in group]), 3)
+            })
+        parameter_summary[key] = values
+    report = {
+        "version": "etf-ma10.1.0",
+        "generatedAt": dt.datetime.now(dt.timezone.utc).isoformat(),
+        "dataAsOf": source.get("asOf"),
+        "universe": {"requested": 44, "usable": len(items), "tickers": audit},
+        "history": {"tradingDays": len(dates), "firstDate": dates[0], "lastDate": dates[-1],
+                    "marketVaneBars": len(vane), "marketVaneFirst": vane[0].get("date"), "marketVaneLast": vane[-1].get("date")},
+        "method": {
+            "tradeTrigger": "ETF close above MA10 for two consecutive sessions: buy next session open; close below MA10 for two consecutive sessions: sell next session open. No other indicator independently triggers entry or exit.",
+            "portfolio": "Top4 ETF portfolio, up to four equal-budget positions; no forced time exit or auxiliary-indicator exit; residual positions liquidated at final close for accounting.",
+            "auxiliaryFilters": "ETF-specific prior-20-session average traded amount, current amount ratio, 20-session annualized volatility, RSI and optional 588110 market regime only qualify/rank MA10-confirmed entries.",
+            "costs": {"buy": BUY_COST, "sell": SELL_COST, "commissionEachSide": 0.00025, "slippageEachSide": 0.001, "stampDuty": 0},
+            "limitations": [
+                "Current 44-ETF universe is applied retrospectively; survivorship/universe-selection bias remains.",
+                "recommendations.json does not contain reliable ETF turnover rate, NAV premium/discount or index tracking-error history; these fields are not fabricated or used.",
+                "No minimum RMB 5 commission is modeled; no market impact or limit-up/down queue simulation.",
+                "The 588110 market regime is an optional broad technology-market filter, not a universal ETF benchmark."
+            ]
+        },
+        "baselinePureMA10Top4": baseline_result,
+        "configurationsTested": len(configs),
+        "rankingObjective": "full-period return - 0.35 * absolute max drawdown + 0.10 * Sharpe; research ranking only, not a validation claim",
+        "bestBalancedObjective": by_objective[0] if by_objective else None,
+        "top20ByObjective": by_objective[:20],
+        "top20ByReturn": by_return[:20],
+        "top20BySharpe": by_sharpe[:20],
+        "parameterSummary": parameter_summary,
+        "status": "RESEARCH_ONLY"
+    }
+    OUT.write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    print(json.dumps({
+        "version": report["version"], "dataAsOf": report["dataAsOf"],
+        "usableEtfs": len(items), "configurationsTested": len(configs),
+        "baseline": baseline_result, "bestBalancedObjective": report["bestBalancedObjective"]
+    }, ensure_ascii=False), flush=True)
+
+
+if __name__ == "__main__":
+    main()
