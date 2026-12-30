@@ -1,11 +1,5 @@
 name: Selected 91 stock stop-loss execution audit
 on:
-  push:
-    paths:
-      - "scripts/audit_selected_91_stoploss.py"
-      - ".github/workflows/audit-selected-91-stoploss.yml"
-      - "stock-pool-data.json"
-      - "scripts/research_selected_91_stoploss.py"
   workflow_dispatch:
 permissions:
   contents: write

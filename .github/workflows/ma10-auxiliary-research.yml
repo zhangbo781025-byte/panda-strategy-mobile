@@ -1,13 +1,5 @@
 name: Panda MA10 Auxiliary Factor Research
 on:
-  push:
-    branches: [main]
-    paths:
-      - '.github/workflows/ma10-auxiliary-research.yml'
-      - 'scripts/research_ma10_auxiliary.py'
-      - 'scripts/research_indicator_regimes.py'
-      - 'scripts/research_strategy_families.py'
-      - 'stock-pool-data.json'
   workflow_dispatch:
 permissions:
   contents: write

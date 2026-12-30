@@ -1,10 +1,5 @@
 name: Walk-forward Optimize Panda ETF Top4 Strategy
 on:
-  push:
-    paths:
-      - "recommendations.json"
-      - "scripts/optimize_etf_pool.py"
-      - ".github/workflows/optimize-etf-pool.yml"
   workflow_dispatch:
 permissions:
   contents: write
