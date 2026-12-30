@@ -61,6 +61,23 @@ FILTERS={
  "V9+588110收盘站上MA60": lambda x: x["rsi"] is not None and 48<=x["rsi"]<=67 and x["vr"] is not None and 1.2<=x["vr"]<=1.8 and x["tr"] is not None and 1.2<=x["tr"]<=1.8 and x["market_above_ma60"],
  "RSI45-70+量比1.2-1.8+588110牛市": lambda x: x["rsi"] is not None and 45<=x["rsi"]<=70 and x["vr"] is not None and 1.2<=x["vr"]<=1.8 and x["market_bull"],
  "RSI45-70+量比1.2-1.8+588110站上MA60": lambda x: x["rsi"] is not None and 45<=x["rsi"]<=70 and x["vr"] is not None and 1.2<=x["vr"]<=1.8 and x["market_above_ma60"],
+
+ # Independent contribution tests: isolate each signal instead of assuming the RSI/volume/turnover bundle is additive.
+ "仅量比1.2-1.8": lambda x: x["vr"] is not None and 1.2<=x["vr"]<=1.8,
+ "仅换手比1.2-1.8": lambda x: x["tr"] is not None and 1.2<=x["tr"]<=1.8,
+ "仅RSI47-66": lambda x: x["rsi"] is not None and 47<=x["rsi"]<=66,
+ "RSI47-66+量比1.2-1.8": lambda x: x["rsi"] is not None and 47<=x["rsi"]<=66 and x["vr"] is not None and 1.2<=x["vr"]<=1.8,
+ "RSI47-66+换手比1.3-1.8": lambda x: x["rsi"] is not None and 47<=x["rsi"]<=66 and x["tr"] is not None and 1.3<=x["tr"]<=1.8,
+ "量比1.2-1.8+MACD柱改善": lambda x: x["vr"] is not None and 1.2<=x["vr"]<=1.8 and x["macd_rising"],
+ "换手比1.3-1.8+MACD柱改善": lambda x: x["tr"] is not None and 1.3<=x["tr"]<=1.8 and x["macd_rising"],
+ "RSI47-66+MACD柱改善": lambda x: x["rsi"] is not None and 47<=x["rsi"]<=66 and x["macd_rising"],
+ "RSI47-66+KDJ多头": lambda x: x["rsi"] is not None and 47<=x["rsi"]<=66 and x["kdj_bull"],
+ "RSI47-66+个股趋势过滤": lambda x: x["rsi"] is not None and 47<=x["rsi"]<=66 and x["trend_bull"],
+ "RSI47-66+阳线放量": lambda x: x["rsi"] is not None and 47<=x["rsi"]<=66 and x["bullish_volume"],
+ "量比1.2-1.8+MACD多头": lambda x: x["vr"] is not None and 1.2<=x["vr"]<=1.8 and x["macd_bull"],
+ "RSI47-66+量比1.2-1.8+MACD柱改善": lambda x: x["rsi"] is not None and 47<=x["rsi"]<=66 and x["vr"] is not None and 1.2<=x["vr"]<=1.8 and x["macd_rising"],
+ "RSI47-66+换手比1.3-1.8+MACD柱改善": lambda x: x["rsi"] is not None and 47<=x["rsi"]<=66 and x["tr"] is not None and 1.3<=x["tr"]<=1.8 and x["macd_rising"],
+
 }
 
 # Dense local grid: 6 RSI bands x 7 volume bands x 7 turnover bands, with/without MACD histogram improvement = 588 variants.
@@ -309,7 +326,7 @@ def main():
         return out
     entry_event_summary=combine_event_audits(entry_event_audits)
     report={
-      "version":"selected-41-ma10.6.0","generatedAt":dt.datetime.now(dt.timezone.utc).isoformat(),
+      "version":"selected-41-ma10.7.0","generatedAt":dt.datetime.now(dt.timezone.utc).isoformat(),
       "dataAsOf":raw.get("asOf"),"requestedCount":len(WATCHLIST),"testedCount":len(result),
       "missing":missing,"dataQualityAudit":audit,
       "method":{"core":"MA10 only: prior close at/below MA10, then two consecutive closes above MA10; buy next session open. Sell after two consecutive closes below MA10; sell next session open.",
@@ -319,7 +336,7 @@ def main():
         "execution":"Next-session open; opening-gap filter uses 19.5% for ChiNext/STAR and 9.5% for main-board stocks; per-stock independent 100%-capital normalized simulation, idle cash otherwise. Each stock is a separate standalone backtest, not a combined portfolio.",
         "data":"Forward-adjusted daily OHLCV and turnover from repository stock-pool-data.json; actual turnover ratio requires adequate valid daily turnover observations. Market regime gates use the repository 588110 marketVane daily series and its point-in-time MA20/MA60.",
         "limitations":["The 41 names are a user-selected current watchlist, not a point-in-time historical universe; survivorship bias remains.","No historical delisted/ST constituents are added.","Limit-up/down queues, suspensions, market impact and minimum RMB 5 commission are not fully modeled.","Short histories are retained and flagged; they are not silently treated as full-length comparisons.","Returns are historical simulations, not forecasts or guarantees."]},
-      "filters":list(FILTERS),"summaryByFilter":summaries,"summaryByFilterFullHistoryOnly":full_summaries,"fullHistoryStockCount":len(full_history),"sectorSummariesFullHistoryOnly":sector_summaries,"ma10EntryEventAuditByStock":entry_event_audits,"ma10EntryEventAuditSummary":entry_event_summary,"fineGrid":{"filtersTested":len(GRID_FILTERS),"summaryByFilter":grid_summaries,"rankingByMedianReturnFullHistory":grid_return[:20],"rankingByMedianSharpeFullHistory":grid_sharpe[:20]},"stocks":result,
+      "filters":list(FILTERS),"independentFactorTests":[k for k in FILTERS if k.startswith(("仅量比","仅换手比","仅RSI","RSI47-66+","量比1.2-1.8+","换手比1.3-1.8+"))],"summaryByFilter":summaries,"summaryByFilterFullHistoryOnly":full_summaries,"fullHistoryStockCount":len(full_history),"sectorSummariesFullHistoryOnly":sector_summaries,"ma10EntryEventAuditByStock":entry_event_audits,"ma10EntryEventAuditSummary":entry_event_summary,"fineGrid":{"filtersTested":len(GRID_FILTERS),"summaryByFilter":grid_summaries,"rankingByMedianReturnFullHistory":grid_return[:20],"rankingByMedianSharpeFullHistory":grid_sharpe[:20]},"stocks":result,
       "status":"RESEARCH_ONLY"
     }
     OUT.write_text(json.dumps(report,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
