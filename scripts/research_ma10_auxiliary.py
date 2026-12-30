@@ -42,6 +42,19 @@ FILTERS={
  "RSI45-70+量比+换手": lambda x: x["rsi"] is not None and 45<=x["rsi"]<=70 and x["volume_ratio"] is not None and 1.2<=x["volume_ratio"]<=3 and x["turnover_ratio"] is not None and 1.2<=x["turnover_ratio"]<=3,
 }
 
+
+# Fine-grained threshold grid: indicators remain entry filters only.
+for lo,hi in [(40,65),(45,65),(50,65),(45,75),(50,75)]:
+    FILTERS[f"RSI{lo}-{hi}"] = lambda x,lo=lo,hi=hi: x["rsi"] is not None and lo<=x["rsi"]<=hi
+for lo,hi in [(1.0,2.0),(1.2,2.0),(1.5,2.5),(1.0,3.0),(1.2,2.5)]:
+    FILTERS[f"量比{lo:g}-{hi:g}"] = lambda x,lo=lo,hi=hi: x["volume_ratio"] is not None and lo<=x["volume_ratio"]<=hi
+    FILTERS[f"换手比{lo:g}-{hi:g}"] = lambda x,lo=lo,hi=hi: x["turnover_ratio"] is not None and lo<=x["turnover_ratio"]<=hi
+    for rlo,rhi in [(40,65),(45,65),(50,65),(45,75)]:
+        FILTERS[f"RSI{rlo}-{rhi}+量比{lo:g}-{hi:g}"] = lambda x,lo=lo,hi=hi,rlo=rlo,rhi=rhi: x["rsi"] is not None and rlo<=x["rsi"]<=rhi and x["volume_ratio"] is not None and lo<=x["volume_ratio"]<=hi
+        FILTERS[f"RSI{rlo}-{rhi}+换手比{lo:g}-{hi:g}"] = lambda x,lo=lo,hi=hi,rlo=rlo,rhi=rhi: x["rsi"] is not None and rlo<=x["rsi"]<=rhi and x["turnover_ratio"] is not None and lo<=x["turnover_ratio"]<=hi
+    for rlo,rhi in [(40,65),(45,65),(50,65),(45,75)]:
+        FILTERS[f"MACD金叉+RSI{rlo}-{rhi}+量比{lo:g}-{hi:g}"] = lambda x,lo=lo,hi=hi,rlo=rlo,rhi=rhi: x["macd_cross"] and x["rsi"] is not None and rlo<=x["rsi"]<=rhi and x["volume_ratio"] is not None and lo<=x["volume_ratio"]<=hi
+
 def stats(eq,trades,dates,regimes):
  if not eq:return {"trades":0}
  rets=[];p=1.0
@@ -134,7 +147,7 @@ def main():
   return stats(eq,trades,dates,regimes)
  results={k:run(v) for k,v in FILTERS.items()}
  ranked=sorted([{"filter":k,**v} for k,v in results.items()],key=lambda x:x.get("sharpe") if x.get("sharpe") is not None else -999,reverse=True)
- report={"version":"ma10-auxiliary-factor-research.1","generatedAt":dt.datetime.now(dt.timezone.utc).isoformat(),
+ report={"version":"ma10-auxiliary-factor-research.2","generatedAt":dt.datetime.now(dt.timezone.utc).isoformat(),
  "dataAsOf":raw.get("asOf"),"universe":{"stocks":len(bycode),"sessions":len(dates),"start":dates[0],"end":dates[-1],"eligibleAudit":audit},
  "method":{"entry":"Only prior close <= MA10 then two consecutive closes > MA10; fill next session open.",
  "exit":"Only two consecutive closes < MA10; fill next session open. No indicator can trigger exits.",
@@ -149,6 +162,7 @@ def main():
  "Limit-up/down and suspended-trading execution approximations remain.",
  "Gross results exclude all transaction fees and slippage.",
  "Full-history ranking is exploratory and is not independent out-of-sample validation.",
+ "Fine-grid comparisons include RSI, volume/turnover ratio bands, and MACD-cross intersections; exploratory screening only.",
  "Chip distribution is a closing-price volume proxy, not actual shareholder cost distribution.",
  "PE factor excluded because point-in-time historical PE is absent from the available dataset."],
  "status":"RESEARCH_ONLY"}
