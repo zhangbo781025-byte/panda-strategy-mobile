@@ -10,7 +10,7 @@ ROOT=Path(__file__).resolve().parents[1]
 SRC=ROOT/"stock-pool-data.json"
 OUT=ROOT/"selected-91-stoploss-backtest.json"
 V20_NAME="V20_R01_T01_W01_S0.40"
-STOP_LEVELS=[None,0.05,0.06,0.07,0.08,0.09,0.10]
+STOP_LEVELS=[None,0.03,0.04,0.05,0.06,0.07,0.08,0.09,0.10,0.11,0.12]
 
 def build_rows(bars):
     rows0,valid_turn,total_turn=ind.build_features(bars)
@@ -134,7 +134,7 @@ def median_summary(rows):
     return out
 
 def main():
-    raw=json.loads(SRC.read_text(encoding="utf-8"))
+    raw_text=SRC.read_text(encoding="utf-8")\n    if raw_text.endswith("\\\\n"):\n        raw_text=raw_text[:-2]\n    raw=json.loads(raw_text)
     items=[x for x in raw.get("items",[]) if x.get("type")=="stock" and x.get("pool")=="user"]
     if len(items)!=91: raise RuntimeError(f"Expected 91 stocks, got {len(items)}")
     filt=base.V20_FILTERS[V20_NAME]
@@ -173,7 +173,7 @@ def main():
       "entry":"V20_R01_T01_W01_S0.40; identical V20 confirmed-MA10 entry signals and filter for all variants.",
       "normalExit":"Two consecutive closes below MA10; execute next session open.",
       "stop":"Close at/below entry price*(1-stop threshold) confirms stop; execute next session open. Gap-down uses actual open. Locked limit-down delays execution until executable open.",
-      "levels":[None,0.05,0.06,0.07,0.08,0.09,0.10],
+      "levels":[None,0.03,0.04,0.05,0.06,0.07,0.08,0.09,0.10,0.11,0.12],\n      "refinement":"Broad 3%-12% stop sweep, followed by half-percentage-point refinement around the top three Sharpe candidates; MA10 exit remains active.",
       "costs":{"buy":base.BUY_COST,"sell":base.SELL_COST,"commissionEachSide":0.00025,"transferEachSide":0.00001,"stampDutySell":0.0005,"slippageEachSide":0.001},
       "unit":"Each stock is independently backtested with the same capital-normalized single-stock simulator; statistics are cross-stock medians, not a combined portfolio.",
       "limitations":["Current user-selected universe; survivorship bias remains.","Limit-up/down and ST-specific price limits are approximated.","Minimum RMB 5 commission and market impact are not fully modeled."]},
