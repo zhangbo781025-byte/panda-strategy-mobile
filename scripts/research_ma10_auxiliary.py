@@ -55,6 +55,20 @@ for lo,hi in [(1.0,2.0),(1.2,2.0),(1.5,2.5),(1.0,3.0),(1.2,2.5)]:
     for rlo,rhi in [(40,65),(45,65),(50,65),(45,75)]:
         FILTERS[f"MACD金叉+RSI{rlo}-{rhi}+量比{lo:g}-{hi:g}"] = lambda x,lo=lo,hi=hi,rlo=rlo,rhi=rhi: x["macd_cross"] and x["rsi"] is not None and rlo<=x["rsi"]<=rhi and x["volume_ratio"] is not None and lo<=x["volume_ratio"]<=hi
 
+
+# Second refinement: test narrower momentum/participation bands and independent intersections.
+for rlo,rhi in [(35,60),(40,70),(45,60),(45,65),(50,70),(55,75)]:
+    FILTERS[f"RSI{rlo}-{rhi}"] = lambda x,rlo=rlo,rhi=rhi: x["rsi"] is not None and rlo<=x["rsi"]<=rhi
+for vlo,vhi in [(0.8,1.5),(1.0,1.8),(1.1,1.8),(1.2,1.8),(1.2,2.2),(1.3,2.0),(1.5,2.2),(1.0,2.5)]:
+    FILTERS[f"量比{vlo:g}-{vhi:g}"] = lambda x,vlo=vlo,vhi=vhi: x["volume_ratio"] is not None and vlo<=x["volume_ratio"]<=vhi
+    FILTERS[f"换手比{vlo:g}-{vhi:g}"] = lambda x,vlo=vlo,vhi=vhi: x["turnover_ratio"] is not None and vlo<=x["turnover_ratio"]<=vhi
+    for rlo,rhi in [(40,65),(45,65),(50,70)]:
+        FILTERS[f"RSI{rlo}-{rhi}+量比{vlo:g}-{vhi:g}+MACD金叉"] = lambda x,vlo=vlo,vhi=vhi,rlo=rlo,rhi=rhi: x["macd_cross"] and x["rsi"] is not None and rlo<=x["rsi"]<=rhi and x["volume_ratio"] is not None and vlo<=x["volume_ratio"]<=vhi
+        FILTERS[f"RSI{rlo}-{rhi}+换手比{vlo:g}-{vhi:g}+MACD金叉"] = lambda x,vlo=vlo,vhi=vhi,rlo=rlo,rhi=rhi: x["macd_cross"] and x["rsi"] is not None and rlo<=x["rsi"]<=rhi and x["turnover_ratio"] is not None and vlo<=x["turnover_ratio"]<=vhi
+        FILTERS[f"RSI{rlo}-{rhi}+量比{vlo:g}-{vhi:g}+换手比{vlo:g}-{vhi:g}"] = lambda x,vlo=vlo,vhi=vhi,rlo=rlo,rhi=rhi: x["rsi"] is not None and rlo<=x["rsi"]<=rhi and x["volume_ratio"] is not None and vlo<=x["volume_ratio"]<=vhi and x["turnover_ratio"] is not None and vlo<=x["turnover_ratio"]<=vhi
+    FILTERS[f"MACD金叉+量比{vlo:g}-{vhi:g}"] = lambda x,vlo=vlo,vhi=vhi: x["macd_cross"] and x["volume_ratio"] is not None and vlo<=x["volume_ratio"]<=vhi
+    FILTERS[f"MACD柱改善+量比{vlo:g}-{vhi:g}"] = lambda x,vlo=vlo,vhi=vhi: x["macd_rising"] and x["volume_ratio"] is not None and vlo<=x["volume_ratio"]<=vhi
+
 def stats(eq,trades,dates,regimes):
  if not eq:return {"trades":0}
  rets=[];p=1.0
@@ -147,7 +161,7 @@ def main():
   return stats(eq,trades,dates,regimes)
  results={k:run(v) for k,v in FILTERS.items()}
  ranked=sorted([{"filter":k,**v} for k,v in results.items()],key=lambda x:x.get("sharpe") if x.get("sharpe") is not None else -999,reverse=True)
- report={"version":"ma10-auxiliary-factor-research.2","generatedAt":dt.datetime.now(dt.timezone.utc).isoformat(),
+ report={"version":"ma10-auxiliary-factor-research.3","generatedAt":dt.datetime.now(dt.timezone.utc).isoformat(),
  "dataAsOf":raw.get("asOf"),"universe":{"stocks":len(bycode),"sessions":len(dates),"start":dates[0],"end":dates[-1],"eligibleAudit":audit},
  "method":{"entry":"Only prior close <= MA10 then two consecutive closes > MA10; fill next session open.",
  "exit":"Only two consecutive closes < MA10; fill next session open. No indicator can trigger exits.",
@@ -158,11 +172,14 @@ def main():
  "chipProxy":"60-session volume-weighted closing-price distribution. Approximation only; not actual exchange chip distribution.",
  "PE":"Not calculated: current historical daily dataset contains no point-in-time PE series; current PE cannot be backfilled as historical PE."},
  "filters":list(FILTERS),"results":results,"rankingBySharpe":ranked,
+ "rankingByReturn":sorted([{"filter":k,**v} for k,v in results.items()],key=lambda x:x.get("totalReturnPct",-999),reverse=True),
+ "rankingByDrawdown":sorted([{"filter":k,**v} for k,v in results.items()],key=lambda x:x.get("maxDrawdownPct",0),reverse=True),
  "limitations":["Surviving-stock universe only; delisted/ST history not reconstructed.",
  "Limit-up/down and suspended-trading execution approximations remain.",
  "Gross results exclude all transaction fees and slippage.",
  "Full-history ranking is exploratory and is not independent out-of-sample validation.",
  "Fine-grid comparisons include RSI, volume/turnover ratio bands, and MACD-cross intersections; exploratory screening only.",
+ "Second refinement adds narrower RSI/participation bands and MACD-cross conjunctions with volume and turnover ratios.",
  "Chip distribution is a closing-price volume proxy, not actual shareholder cost distribution.",
  "PE factor excluded because point-in-time historical PE is absent from the available dataset."],
  "status":"RESEARCH_ONLY"}
