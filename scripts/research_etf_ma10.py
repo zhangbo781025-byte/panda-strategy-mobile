@@ -256,7 +256,7 @@ def read_json_compat(path):
 
 def main():
     source = read_json_compat("recommendations.json")
-    items = [x for x in source.get("items", []) if x.get("adjustment") == "前复权" and len(x.get("history") or []) >= 180]
+    items = [x for x in source.get("items", []) if x.get("adjustment") == "前复权" and len(x.get("history") or []) >= 61]
     if len(items) < 30:
         raise RuntimeError(f"Adjusted ETF histories insufficient: {len(items)}")
     stock = read_json_compat("stock-pool-data.json")
