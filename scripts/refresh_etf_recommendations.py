@@ -450,7 +450,7 @@ def calculate(item, bars):
             "changePct": (last / prev - 1) * 100, "ma10": ma10, "prevMa10": prev_ma10,
             "prevClose": prev, "ma20": ma20, "ma60": ma60, "r5": r5, "r20": r20, "r60": r60,
             "amount20": amount20, "volatility": vol, "score": score, "trend": trend,
-            "signal": signal, "signalReason": reason, "buySignal": buy, "sellSignal": sell,
+            "signal": signal, "signalReason": reason, "buySignal": buy, "sellSignal": sell, "trendExitCondition": adjusted and below_two,
             "bars": len(bars),
             "dataSource": bars[-1].get("source", "未知"), "adjustment": bars[-1].get("adjustment", "未知"), "history": bars}
 
@@ -499,7 +499,7 @@ def apply_active_strategy(results):
         above_two = c[-2] > prev_ma10 and c[-1] > ma10
         below_two = c[-2] < prev_ma10 and c[-1] < ma10
         buy = eligible and above_two and market_gate
-        sell = adjusted and below_two
+        sell = False
         reasons = [key for key, ok in filters.items() if not ok]
         if not above_two: reasons.append("MA10双日未确认")
         if not market_gate: reasons.append("588110市场准入未通过")

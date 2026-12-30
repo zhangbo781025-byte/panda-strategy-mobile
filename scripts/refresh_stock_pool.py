@@ -123,8 +123,8 @@ def metrics(bars):
         "r3":r(3),"r5":r(5),"r7":r(7),"r20":r(20),"r60":r(60),
         "rsi14":rsi,"volumeRatio":volume_ratio,"clv":clv,"ma10GapPct":ma10_gap,
         "v20Flags":flags,"v20Score":round(score,4),"v20Eligible":eligible,"v20Pass":v20_pass,
-        "score":round(score*100,1),"buySignal":entry and v20_pass,"sellSignal":exit_signal,
-        "signalReason":"MA10上穿后三日确认且V20加权分≥0.40" if entry and v20_pass else ("连续两日收盘低于MA10" if exit_signal else "等待V20筛选/MA10确认"),
+        "score":round(score*100,1),"buySignal":entry and v20_pass,"sellSignal":False,"trendExitCondition":exit_signal,
+        "signalReason":"MA10上穿后三日确认且V20加权分≥0.40" if entry and v20_pass else ("MA10趋势退出条件满足（仅对已持仓标的执行）" if exit_signal else "等待V20筛选/MA10确认"),
         "stopLossPlan":"成本初始止损3.5% + 持仓最高收盘价移动止损6.5%",
         "amount20":avg(amounts)/1e8,"historyBars":n
     }

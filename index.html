@@ -360,7 +360,7 @@ async function runProfessionalScreener(){
    const aboveTwo=prev2<=prev2Ma10&&prev>prevMa10&&last>scored.ma10,belowTwo=prev<prevMa10&&last<scored.ma10,reasons=[],owned=holdings.filter(x=>String(x.code)===String(st.code)&&Number(x.cost)>0);
    const stopHit=owned.some(x=>stockStopState(x.cost,updateStockPeak(x,last),last).triggered);
    let signalState="watch";
-   if(belowTwo){signalState="sell";reasons.push("连续两日收盘低于各自MA10，次日开盘退出")}
+   if(belowTwo&&owned.length){signalState="sell";reasons.push("持仓连续两日收盘低于各自MA10，次日开盘退出")}
    if(stopHit){signalState="sell";reasons.push("个股止损触发：成本下方3.5%初始止损或最高收盘价回撤6.5%移动止损")}
    const buyReady=aboveTwo&&scored.v20Pass;
    if(signalState!=="sell"&&buyReady){signalState="buy";reasons.push("MA10上穿后三日确认，且V20四因子加权分≥0.40")}
@@ -889,11 +889,11 @@ function renderEtfRecommendations(data,stale=false){
   const dr=c.slice(-21).slice(1).map((z,i)=>z/c.slice(-21)[i]-1),mean=dr.reduce((u,z)=>u+z,0)/dr.length,volatility=dr.length===20?Math.sqrt(dr.reduce((u,z)=>u+(z-mean)*(z-mean),0)/dr.length)*Math.sqrt(250)*100:null;
   const clv=Number(bar.high)>Number(bar.low)?(close-Number(bar.low))/(Number(bar.high)-Number(bar.low)):.5,aboveTwo=prev>prevMa10&&close>ma10,belowTwo=prev<prevMa10&&close<ma10,adjusted=x.adjustment==="前复权",marketAllowed=!!window.PANDA_MARKET_SNAPSHOT?.marketAllowed;
   const filters={amount:amount20>=25000000,amountRatio:amountRatio!==null&&amountRatio>=.9,volatility:volatility!==null&&volatility<=43,volume:volumeRatio!==null&&volumeRatio>=1.1,clv:clv>=.55,trend:close>ma20},eligible=adjusted&&Object.values(filters).every(Boolean);
-  const owned=holdings.filter(z=>String(z.code)===String(x.code)&&Number(z.cost)>0),trigger=owned.map(z=>({h:z,state:etfStopState(z.cost,close)})).find(z=>z.state.triggered),r10=(close/c.at(-11)-1)*100,score=.10*Number(x.r5||0)+.25*r10+.65*Number(x.r20||0);
+  const owned=holdings.filter(z=>String(z.code)===String(x.code)&&Number(z.cost)>0),trigger=owned.map(z=>({h:z,state:etfStopState(z.cost,close)})).find(z=>z.state.triggered),trendExit=owned.length>0&&belowTwo,r10=(close/c.at(-11)-1)*100,score=.10*Number(x.r5||0)+.25*r10+.65*Number(x.r20||0);
   x.r10=r10;x.score=score;x.amount20=amount20/1e8;x.amountRatio=amountRatio;x.volumeRatio=volumeRatio;x.volatility=volatility;x.clv=clv;x.strategyEligible=eligible;x.marketAllowed=marketAllowed;x.stopLossPct=2.3;
-  x.buySignal=eligible&&aboveTwo&&marketAllowed;x.sellSignal=belowTwo||!!trigger;
+  x.buySignal=eligible&&aboveTwo&&marketAllowed;x.sellSignal=trendExit||!!trigger;
   x.signal=x.sellSignal?(trigger?"固定止损卖出复核":"MA10双日趋势退出"):(x.buySignal?"ETF策略买入信号":eligible?"筛选通过·等待MA10/市场确认":"策略筛选未通过");
-  x.signalReason=trigger?"ETF固定止损2.3%触发，成本回撤"+trigger.state.returnPct.toFixed(2)+"%，次日开盘执行":x.buySignal?"MA10双日确认、588110准入及量价筛选全部通过":belowTwo?"连续两日收盘低于MA10，次日开盘退出":"未通过项："+Object.entries(filters).filter(([,ok])=>!ok).map(([k])=>({amount:"20日均成交额≥2500万元",amountRatio:"成交额比≥0.90",volatility:"年化波动≤43%",volume:"量比≥1.10",clv:"CLV≥0.55",trend:"收盘高于MA20"}[k])).join("、")+(marketAllowed?"":"；588110市场准入未通过");
+  x.signalReason=trigger?"ETF固定止损2.3%触发，成本回撤"+trigger.state.returnPct.toFixed(2)+"%，次日开盘执行":trendExit?"连续两日收盘低于MA10，次日开盘退出":x.buySignal?"MA10双日确认、588110准入及量价筛选全部通过":(belowTwo?"连续两日低于MA10；非持仓标的暂不发卖出指令。":"未通过项："+Object.entries(filters).filter(([,ok])=>!ok).map(([k])=>({amount:"20日均成交额≥2500万元",amountRatio:"成交额比≥0.90",volatility:"年化波动≤43%",volume:"量比≥1.10",clv:"CLV≥0.55",trend:"收盘高于MA20"}[k])).join("、"))+(marketAllowed?"":"；588110市场准入未通过");
   delete x.backtest;return x;
  }).sort((a,b)=>Number(b.strategyEligible)-Number(a.strategyEligible)||Number(b.score)-Number(a.score));
  data.items=items;data.method="ETF独立策略：MA10双日站上+MA20过滤；588110连续两日站上MA10且高于MA20；20日均额≥2500万元、成交额比≥0.9、年化波动≤43%、量比≥1.1、CLV≥0.55；评分=5/10/20日收益10/25/65；固定止损2.3%。";
