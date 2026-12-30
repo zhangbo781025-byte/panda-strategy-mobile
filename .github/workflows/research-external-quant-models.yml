@@ -1,14 +1,6 @@
 name: Research External Quant Models
 on:
-  push:
-    paths:
-      - "scripts/research_external_quant_models.py"
-      - "external-quant-tool-catalog.json"
-      - "stock-pool-data.json"
-      - ".github/workflows/research-external-quant-models.yml"
   workflow_dispatch:
-  schedule:
-    - cron: '0 9 * * 5'
 permissions:
   contents: write
 concurrency:
