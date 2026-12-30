@@ -156,10 +156,12 @@ def rank_score(f, mode):
     return .25 * f["r5"] + .50 * f["r10"] + .25 * f["r20"]
 
 
-def simulate(dates, features, market, cfg):
+def simulate(dates, features, market, cfg, stop_pct=None):
     cash = 1.0
     positions = {}
     pending_sells = set()
+    pending_stops = set()
+    stop_exits = 0
     pending_buys = []
     peak = 1.0
     max_dd = 0.0
@@ -167,11 +169,14 @@ def simulate(dates, features, market, cfg):
     trade_returns = []
 
     def sell(code, pos, price):
-        nonlocal cash
+        nonlocal cash, stop_exits
         cash += pos["shares"] * price * (1 - SELL_COST)
         trade_returns.append(price / pos["entry"] * (1 - BUY_COST) * (1 - SELL_COST) - 1)
         positions.pop(code, None)
         pending_sells.discard(code)
+        if code in pending_stops:
+            stop_exits += 1
+            pending_stops.discard(code)
 
     for day in dates:
         today = {code: rows.get(day) for code, rows in features.items()}
@@ -207,6 +212,9 @@ def simulate(dates, features, market, cfg):
             pos["last_close"] = f["close"]
             if f["below10x2"]:
                 pending_sells.add(code)
+            if stop_pct is not None and f["close"] <= pos["entry"] * (1 - stop_pct):
+                pending_sells.add(code)
+                pending_stops.add(code)
 
         equity = cash + sum(p["shares"] * p["last_close"] for p in positions.values())
         peak = max(peak, equity)
@@ -243,6 +251,7 @@ def simulate(dates, features, market, cfg):
         "trades": len(trade_returns),
         "winRatePct": round(sum(x > 0 for x in trade_returns) / len(trade_returns) * 100, 2) if trade_returns else None,
         "positiveTrades": sum(x > 0 for x in trade_returns),
+        "stopLossExecutions": stop_exits,
         "equityEnd": round(cash, 6)
     }
 
@@ -530,8 +539,45 @@ def main():
                 "meanSharpe": round(mean([x["sharpe"] or 0 for x in group]), 3)
             })
         parameter_summary[key] = values
+    # Independent ETF stop-loss research: compare a broad sweep, then refine the strongest
+    # thresholds around three distinct ETF-specific entry-filter leaders.
+    stop_levels = [None] + [x / 100 for x in range(3, 13)]
+    seed_configs = []
+    for row in (by_objective[:3] + by_return[:3] + by_sharpe[:3]):
+        if row["config"] not in seed_configs:
+            seed_configs.append(row["config"])
+    stop_rounds = []
+    seen_stop = set()
+    def eval_stop_round(round_name, levels):
+        rows = []
+        for cfg_index, cfg in enumerate(seed_configs):
+            for level in levels:
+                key = (json.dumps(cfg, sort_keys=True), level)
+                if key in seen_stop:
+                    continue
+                seen_stop.add(key)
+                stats = simulate(dates, features, market, cfg, stop_pct=level)
+                rows.append({"config": cfg, "stopLossPct": None if level is None else round(level * 100, 2), **stats,
+                             "researchRound": round_name})
+        stop_rounds.append({"round": round_name, "tested": len(rows), "results": rows})
+        print(f"ETF stop-loss {round_name}: {len(rows)} matched variants complete", flush=True)
+        return rows
+    stop_all = []
+    stop_all.extend(eval_stop_round("R1 broad 3%-12% sweep", stop_levels))
+    r1_sorted = sorted([x for x in stop_all if x["stopLossPct"] is not None],
+                       key=lambda x: (x["sharpe"] or -999, x["maxDrawdownPct"]), reverse=True)
+    r1_best = [x["stopLossPct"] for x in r1_sorted[:3]]
+    r2_levels = sorted({max(2.0, min(13.0, base + delta)) / 100 for base in r1_best for delta in (-1.0, -0.5, 0.5, 1.0)})
+    stop_all.extend(eval_stop_round("R2 half-point local refinement", r2_levels))
+    r2_rows = stop_all[len(stop_rounds[0]["results"]):]
+    r2_sorted = sorted([x for x in r2_rows if x["stopLossPct"] is not None],
+                       key=lambda x: (x["sharpe"] or -999, x["maxDrawdownPct"]), reverse=True)
+    r2_best = [x["stopLossPct"] for x in r2_sorted[:3]]
+    r3_levels = sorted({max(2.0, min(14.0, base + delta)) / 100 for base in r2_best for delta in (-0.5, -0.25, 0.25, 0.5)})
+    stop_all.extend(eval_stop_round("R3 quarter-point precision refinement", r3_levels))
+    stop_ranked = sorted(stop_all, key=lambda x: (x["sharpe"] or -999, x["maxDrawdownPct"]), reverse=True)
     report = {
-        "version": "etf-ma10.7.0",
+        "version": "etf-ma10.8.0-stoploss",
         "generatedAt": dt.datetime.now(dt.timezone.utc).isoformat(),
         "dataAsOf": source.get("asOf"),
         "universe": {"requested": 44, "usable": len(items), "tickers": audit},
@@ -549,7 +595,7 @@ def main():
                 "The 588110 market regime is an optional broad technology-market filter, not a universal ETF benchmark."
             ]
         },
-        "baselinePureMA10Top4": baseline_result,
+        "baselinePureMA10Top4": baseline_result,\n        "stopLossResearch": {"method": "Same ETF-specific MA10x2 entry filters, matched config and transaction costs; close-based stop confirmation and next-session-open execution.", "rounds": [{"round": x["round"], "tested": x["tested"]} for x in stop_rounds], "variantsTested": len(stop_all), "top30BySharpe": stop_ranked[:30], "allResults": stop_all},
         "configurationsTested": len(configs) + len(fine_configs) + len(precision_configs) + len(local_configs) + len(v32_configs) + len(v33_configs) + len(v34_configs),
         "precisionConfigurationsTested": len(precision_configs),
         "localRefinementConfigurationsTested": len(local_configs),
