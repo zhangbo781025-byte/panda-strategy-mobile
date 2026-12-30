@@ -86,7 +86,7 @@ for rlo,rhi in [(42,65),(43,65),(45,62),(45,68),(47,65),(45,70)]:
     FILTERS[f"RSI{rlo}-{rhi}+换手比{vlo:g}-{vhi:g}"] = lambda x,rlo=rlo,rhi=rhi,vlo=vlo,vhi=vhi: x["rsi"] is not None and rlo<=x["rsi"]<=rhi and x["turnover_ratio"] is not None and vlo<=x["turnover_ratio"]<=vhi
     FILTERS[f"RSI{rlo}-{rhi}+量比及换手比{vlo:g}-{vhi:g}"] = lambda x,rlo=rlo,rhi=rhi,vlo=vlo,vhi=vhi: x["rsi"] is not None and rlo<=x["rsi"]<=rhi and x["volume_ratio"] is not None and vlo<=x["volume_ratio"]<=vhi and x["turnover_ratio"] is not None and vlo<=x["turnover_ratio"]<=vhi
     FILTERS[f"RSI{rlo}-{rhi}+量比{vlo:g}-{vhi:g}+MACD柱改善"] = lambda x,rlo=rlo,rhi=rhi,vlo=vlo,vhi=vhi: x["macd_rising"] and x["rsi"] is not None and rlo<=x["rsi"]<=rhi and x["volume_ratio"] is not None and vlo<=x["volume_ratio"]<=vhi
-\n
+
 # Fourth refinement: dense local RSI/volume/turnover search, with each
 # participation proxy tested independently and jointly. Filters never trigger exits.
 for rlo,rhi in [(42,65),(44,65),(45,62),(45,65),(45,68),(46,66),(47,65),(48,66),(50,68)]:
