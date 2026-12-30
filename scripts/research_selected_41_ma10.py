@@ -783,6 +783,10 @@ def main():
                 weighted16_records[weighted_name].append((len(bars),run_one(rows,weighted_fn,code)))
             for weighted_name,weighted_fn in WEIGHTED17_FILTERS.items():
                 weighted17_records[weighted_name].append((len(bars),run_one(rows,weighted_fn,code)))
+            for weighted_name,weighted_fn in WEIGHTED18_FILTERS.items():
+                weighted18_records[weighted_name].append((len(bars),run_one(rows,weighted_fn,code)))
+            for v19_name,v19_fn in V19_FILTERS.items():
+                v19_records[v19_name].append((len(bars),run_one(rows,v19_fn,code)))
             result.append({"code":code,"name":name,"bars":len(bars),"start":dates[0],"end":latest,
                 "turnoverCoveragePct":round(valid_turn/total_turn*100,2) if total_turn else 0,
                 "status":status,"qualityNotes":reasons,"results":runs,"comparisonResults":comparison_runs})
