@@ -22,6 +22,15 @@ WATCHLIST=[
 ("002938","鹏鼎控股"),("001399","惠科股份"),("000100","TCL科技"),("000725","京东方A"),
 ("300433","蓝思科技")
 ]
+# Manual broad-sector buckets based on each company's principal business; used only for subgroup diagnostics.
+SECTOR_GROUPS={
+ "银行":["601187","600036"],
+ "电力公用事业":["601991","600905","601985","600025","003816","001376","600900","600886","600930"],
+ "煤炭油气":["601699","601898","601225","601088","600938"],
+ "工业制造交通基建":["000157","600066","600039","601668","601868"],
+ "消费":["000568"],
+ "科技电子半导体":["002049","300476","603019","601138","688808","300408","002384","300394","688041","688012","688008","002371","603501","603296","002938","001399","000100","000725","300433"]
+}
 FILTERS={
  "MA10双日基准": lambda x: True,
  "RSI48-67": lambda x: x["rsi"] is not None and 48<=x["rsi"]<=67,
@@ -130,7 +139,7 @@ def run_one(rows, filt, code):
 def main():
     raw=json.loads((ROOT/"stock-pool-data.json").read_text(encoding="utf-8"))
     source={str(x.get("code")):x for x in (raw.get("items") or [])}
-    result=[]; missing=[]; audit=[]; grid_records={k:[] for k in GRID_FILTERS}
+    result=[]; missing=[]; audit=[]; grid_records={k:[] for k in GRID_FILTERS}; entry_event_audits=[]
     vane=raw.get("marketVane") or []
     vane_close=[float(x["close"]) for x in vane]
     vane_state={}
@@ -182,6 +191,7 @@ def main():
                     "market_bull":vane_state.get(f["date"],{}).get("bull",False),
                     "market_above_ma60":vane_state.get(f["date"],{}).get("above_ma60",False),
                     "k":k,"d":d})
+            entry_event_audits.append({"code":code,"name":name,**audit_ma10_entry_events(rows)})
             latest=dates[-1] if dates else None
             if latest!=engine.normalize_market_date(raw.get("asOf")): reasons.append("非统一最新交易日")
             if reasons:
@@ -196,6 +206,28 @@ def main():
             audit.append({"code":code,"name":name,"bars":len(bars),"status":status,"reasons":reasons})
         except Exception as exc:
             audit.append({"code":code,"name":name,"bars":len(bars),"status":"ERROR","reasons":[str(exc)]})
+def audit_ma10_entry_events(rows):
+    events=[]
+    for i in range(2,len(rows)-1):
+        a,b,c=rows[i-2],rows[i-1],rows[i]
+        if a["ma10"] is None or b["ma10"] is None or c["ma10"] is None: continue
+        if a["close"]<=a["ma10"] and b["close"]>b["ma10"] and c["close"]>c["ma10"]:
+            events.append(c)
+    rsi=[x for x in events if x["rsi"] is not None]
+    vol=[x for x in rsi if x["vr"] is not None]
+    turn=[x for x in rsi if x["tr"] is not None]
+    rsi_ok=[x for x in rsi if 48<=x["rsi"]<=67]
+    vol_ok=[x for x in rsi_ok if x["vr"] is not None and 1.2<=x["vr"]<=1.8]
+    turn_ok=[x for x in rsi_ok if x["tr"] is not None and 1.2<=x["tr"]<=1.8]
+    both=[x for x in rsi_ok if x["vr"] is not None and x["tr"] is not None and 1.2<=x["vr"]<=1.8 and 1.2<=x["tr"]<=1.8]
+    union=[x for x in rsi_ok if (x["vr"] is not None and 1.2<=x["vr"]<=1.8) or (x["tr"] is not None and 1.2<=x["tr"]<=1.8)]
+    return {"ma10ConfirmedEntryEvents":len(events),"rsiAvailableEvents":len(rsi),
+        "rsi48_67Events":len(rsi_ok),"volumeAvailableAfterRsiEvents":len(vol),
+        "turnoverAvailableAfterRsiEvents":len(turn),"volumeRatioPassEvents":len(vol_ok),
+        "turnoverRatioPassEvents":len(turn_ok),"bothPassEvents":len(both),
+        "volumeTurnoverJaccardPct":round(len(both)/len(union)*100,2) if union else None,
+        "bothPassRateAmongRsiEventsPct":round(len(both)/len(rsi_ok)*100,2) if rsi_ok else None}
+
     summaries={}
     for key in FILTERS:
         vals=[x["results"][key] for x in result if key in x["results"]]
@@ -245,8 +277,38 @@ def main():
             "medianMaxDrawdownPct":round(statistics.median(dds),2) if dds else None,
             "medianSharpe":round(statistics.median(sharpes),3) if sharpes else None,
             "totalTrades":sum(v["trades"] for v in vals)}
-        report={
-      "version":"selected-41-ma10.5.0","generatedAt":dt.datetime.now(dt.timezone.utc).isoformat(),
+        sector_summaries={}
+    for sector,codes in SECTOR_GROUPS.items():
+        sector_rows=[x for x in full_history if x["code"] in codes]
+        sector_summaries[sector]={"stockCount":len(sector_rows),"filters":{}}
+        for key in ["MA10双日基准","RSI48-67+量比及换手比1.2-1.8",
+                    "精细网格最佳收益候选_RSI47-66+量比1.2-1.8+换手比1.3-1.8",
+                    "精细网格最佳收益候选+MACD柱改善",
+                    "V9+个股趋势过滤(MA20>MA60且收盘>MA20)"]:
+            vals=[x["results"][key] for x in sector_rows]
+            rets=[v["totalReturnPct"] for v in vals if v.get("totalReturnPct") is not None]
+            dds=[v["maxDrawdownPct"] for v in vals if v.get("maxDrawdownPct") is not None]
+            sector_summaries[sector]["filters"][key]={
+                "positiveStocks":sum(v>0 for v in rets),"stockCount":len(rets),
+                "medianReturnPct":round(statistics.median(rets),2) if rets else None,
+                "meanReturnPct":round(statistics.mean(rets),2) if rets else None,
+                "medianDrawdownPct":round(statistics.median(dds),2) if dds else None,
+                "totalTrades":sum(v["trades"] for v in vals)}
+    def combine_event_audits(records):
+        keys=["ma10ConfirmedEntryEvents","rsiAvailableEvents","rsi48_67Events",
+              "volumeAvailableAfterRsiEvents","turnoverAvailableAfterRsiEvents",
+              "volumeRatioPassEvents","turnoverRatioPassEvents","bothPassEvents"]
+        out={k:sum(x[k] for x in records) for k in keys}
+        union_total=0
+        # Calculate exact aggregate Jaccard from event sets separately per stock in the audit function.
+        # The mean stock-level Jaccard is reported because event identities differ by ticker.
+        j=[x["volumeTurnoverJaccardPct"] for x in records if x["volumeTurnoverJaccardPct"] is not None]
+        out["meanStockLevelVolumeTurnoverJaccardPct"]=round(statistics.mean(j),2) if j else None
+        out["stocksWithEvents"]=sum(x["ma10ConfirmedEntryEvents"]>0 for x in records)
+        return out
+    entry_event_summary=combine_event_audits(entry_event_audits)
+    report={
+      "version":"selected-41-ma10.6.0","generatedAt":dt.datetime.now(dt.timezone.utc).isoformat(),
       "dataAsOf":raw.get("asOf"),"requestedCount":len(WATCHLIST),"testedCount":len(result),
       "missing":missing,"dataQualityAudit":audit,
       "method":{"core":"MA10 only: prior close at/below MA10, then two consecutive closes above MA10; buy next session open. Sell after two consecutive closes below MA10; sell next session open.",
@@ -256,7 +318,7 @@ def main():
         "execution":"Next-session open; opening-gap filter uses 19.5% for ChiNext/STAR and 9.5% for main-board stocks; per-stock independent 100%-capital normalized simulation, idle cash otherwise. Each stock is a separate standalone backtest, not a combined portfolio.",
         "data":"Forward-adjusted daily OHLCV and turnover from repository stock-pool-data.json; actual turnover ratio requires adequate valid daily turnover observations. Market regime gates use the repository 588110 marketVane daily series and its point-in-time MA20/MA60.",
         "limitations":["The 41 names are a user-selected current watchlist, not a point-in-time historical universe; survivorship bias remains.","No historical delisted/ST constituents are added.","Limit-up/down queues, suspensions, market impact and minimum RMB 5 commission are not fully modeled.","Short histories are retained and flagged; they are not silently treated as full-length comparisons.","Returns are historical simulations, not forecasts or guarantees."]},
-      "filters":list(FILTERS),"summaryByFilter":summaries,"summaryByFilterFullHistoryOnly":full_summaries,"fullHistoryStockCount":len(full_history),"fineGrid":{"filtersTested":len(GRID_FILTERS),"summaryByFilter":grid_summaries,"rankingByMedianReturnFullHistory":grid_return[:20],"rankingByMedianSharpeFullHistory":grid_sharpe[:20]},"stocks":result,
+      "filters":list(FILTERS),"summaryByFilter":summaries,"summaryByFilterFullHistoryOnly":full_summaries,"fullHistoryStockCount":len(full_history),"sectorSummariesFullHistoryOnly":sector_summaries,"ma10EntryEventAuditByStock":entry_event_audits,"ma10EntryEventAuditSummary":entry_event_summary,"fineGrid":{"filtersTested":len(GRID_FILTERS),"summaryByFilter":grid_summaries,"rankingByMedianReturnFullHistory":grid_return[:20],"rankingByMedianSharpeFullHistory":grid_sharpe[:20]},"stocks":result,
       "status":"RESEARCH_ONLY"
     }
     OUT.write_text(json.dumps(report,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
