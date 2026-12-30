@@ -904,32 +904,37 @@ function applyVaneSnapshot(data){
   else if(closes[i]<m){if(above)break;below++}
   else break;
  }
- const locked=Math.abs(deviation)>3;
+ const locked=Math.abs(deviation)>3,ma20Value=closes.slice(-20).reduce((a,b)=>a+b,0)/20;
  const state=below>=2?(locked?"熊市防御·偏离保护":"熊市"):above>=2?(locked?"牛市·偏离保护":"牛市"):(locked?"待确认·偏离保护":"待确认");
  const vane=document.getElementById("vane"),date=document.getElementById("vaneDate"),cap=document.getElementById("cap"),note=document.getElementById("marketNote"),market=document.getElementById("marketState");
  if(vane){vane.textContent=price.toFixed(4);vane.className="metric "+(price>ma10?"up":"down")}
  if(date)date.textContent=bars[last].date+"收盘 · MA10 "+ma10.toFixed(4)+" · 前复权日K "+bars.length+"根";
  if(market)paintMarketState(state);
- if(cap)cap.textContent=below>=2?"25%":above>=2?"60%":"—";
- if(note)note.textContent="588110："+bars[last].date+"收盘 "+price.toFixed(4)+"；MA10 "+ma10.toFixed(4)+"；偏离 "+deviation.toFixed(2)+"%；连续站上 "+above+"日 / 跌破 "+below+"日。"+(locked?"偏离超过3%，禁止切换牛熊状态。":"偏离保护未触发。");
+ if(cap)cap.textContent="双策略";
+ if(note)note.textContent="588110："+bars[last].date+"收盘 "+price.toFixed(4)+"；MA10 "+ma10.toFixed(4)+"；MA20 "+ma20Value.toFixed(4)+"；ETF准入需连续站上MA10并高于MA20。个股独立执行V20规则。";
  const adjusted=(data.items||[]).filter(x=>x.adjustment==="前复权").length,unadjusted=(data.items||[]).length-adjusted;
  if(health){health.textContent="ETF历史日线 "+(data.items||[]).length+"/44 · 588110前复权 "+bars.length+"根 · 数据截至 "+bars[last].date+" · 44只中前复权 "+adjusted+"只、未复权 "+unadjusted+"只（仅观察，不发正式信号）· 用户指定91只个股候选池，历史回测数据独立加载。";health.className=adjusted===44?"muted":"warn"}
- window.PANDA_MARKET_SNAPSHOT={asOf:bars[last].date,price,ma10,prevMa10,deviation,above,below,state,adjustedEtfs:adjusted,unadjustedEtfs:unadjusted};
+ window.PANDA_MARKET_SNAPSHOT={asOf:bars[last].date,price,ma10,prevMa10,ma20:ma20Value,aboveMa20:price>ma20Value,deviation,above,below,state,adjustedEtfs:adjusted,unadjustedEtfs:unadjusted};
+ if(window.ETF_RECOMMENDATION_DATA)renderEtfRecommendations(window.ETF_RECOMMENDATION_DATA,true);
  if(PROFESSIONAL_PICK_ROWS.length)runProfessionalScreener();
  return true;
 }
 function cnParts(){const p=new Intl.DateTimeFormat("en-CA",{timeZone:"Asia/Shanghai",year:"numeric",month:"2-digit",day:"2-digit",weekday:"short",hour:"2-digit",minute:"2-digit",hourCycle:"h23"}).formatToParts(new Date());return Object.fromEntries(p.map(x=>[x.type,x.value]))}
 function renderEtfRecommendations(data,stale=false){
- window.ETF_RECOMMENDATION_DATA=data;
- renderDailyTop4();
+ if(!data?.items?.length){const box=document.getElementById("etfRecommendations");if(box)box.innerHTML="<p class=warn>当前没有有效ETF历史行情。</p>";return}
+ data.items=data.items.map(x=>{const m=etfStrategyMetrics(x);return {...x,...(m||{}),strategyEligible:!!m?.eligible,buySignal:!!m?.buySignal,sellSignal:!!m?.sellSignal,score:m?.score??-999,signal:m?.buySignal?"买入信号":m?.sellSignal?"卖出信号":m?.eligible?"筛选通过·等待MA10/市场确认":"策略筛选未通过",signalReason:m?.buySignal?"ETF自身MA10双日站上、MA20及筛选条件通过，且588110市场准入通过":m?.sellSignal?"连续两日收盘跌破MA10，次日开盘退出":(m?.reasons||["有效日线不足"]).join("；")}});
+ data.items.sort((a,b)=>(Number(b.strategyEligible)-Number(a.strategyEligible))||Number(b.score)-Number(a.score));
+ window.ETF_RECOMMENDATION_DATA=data;renderDailyTop4();
  const box=document.getElementById("etfRecommendations"),meta=document.getElementById("etfAsOf");
- if(!data?.items?.length){box.innerHTML="<p class=warn>当前没有足够有效历史行情，暂不生成ETF排名。</p>";meta.textContent="数据不足";return}
- const sourceText=Object.entries(data.sourceSummary||{}).map(([k,v])=>k+" "+v+"只").join("，");const unadjusted=data.items.filter(x=>x.adjustment!=="前复权").length;meta.textContent="数据日期："+data.asOf+" · 有效日线 "+data.items.length+"/44 · "+data.basis+" · 数据源："+(sourceText||"未知")+" · "+(unadjusted?"未复权备用 "+unadjusted+"只（仅观察）":"全部前复权")+" · "+(stale?"本机缓存":"静态数据") +" · "+new Date(data.generatedAt).toLocaleString();
- const buys=data.items.filter(x=>x.buySignal),sells=data.items.filter(x=>x.sellSignal),alertBox=document.getElementById("etfSignalAlerts");
- if(alertBox)alertBox.innerHTML="<div class=card><b>ETF买卖信号提醒</b><p class=muted>买入信号 "+buys.length+" 只 · 卖出信号 "+sells.length+" 只 · 其余 "+(data.items.length-buys.length-sells.length)+" 只观察</p>"+(buys.length?buys.map(x=>"<p class=signal-buy><b>买入："+esc(x.code)+" "+esc(x.name)+"</b> · 收盘 "+x.close.toFixed(3)+" · "+esc(x.signalReason)+"</p>").join(""):"")+(sells.length?sells.map(x=>"<p class=signal-sell><b>卖出复核："+esc(x.code)+" "+esc(x.name)+"</b> · 收盘 "+x.close.toFixed(3)+" · "+esc(x.signalReason)+"</p>").join(""):"")+(buys.length||sells.length?"":"<p class=muted>当前没有ETF达到买入或卖出确认条件，不操作，继续观察。</p>")+"</div>";
+ const sourceText=Object.entries(data.sourceSummary||{}).map(([k,v])=>k+" "+v+"只").join("，"),unadjusted=data.items.filter(x=>x.adjustment!=="前复权").length;
+ meta.textContent="数据日期："+data.asOf+" · 有效日线 "+data.items.length+"/44 · "+(sourceText||"数据源未知")+" · "+(unadjusted?"未复权备用 "+unadjusted+"只（仅观察）":"全部前复权")+" · "+(stale?"本机缓存":"静态数据");
+ const buys=data.items.filter(x=>x.buySignal),sells=data.items.filter(x=>x.sellSignal),eligible=data.items.filter(x=>x.strategyEligible),alertBox=document.getElementById("etfSignalAlerts");
+ if(alertBox)alertBox.innerHTML="<div class=card><b>ETF新策略信号</b><p class=muted>买点 "+buys.length+"只 · 卖点 "+sells.length+"只 · 筛选通过 "+eligible.length+"只 · 其余观察</p>"+(buys.length?buys.map(x=>"<p class=signal-buy><b>买入："+esc(x.code)+" "+esc(x.name)+"</b> · 收盘 "+x.close.toFixed(3)+" · "+esc(x.signalReason)+"</p>").join(""):"")+(sells.length?sells.map(x=>"<p class=signal-sell><b>卖出："+esc(x.code)+" "+esc(x.name)+"</b> · 收盘 "+x.close.toFixed(3)+" · "+esc(x.signalReason)+"</p>").join(""):"")+(buys.length||sells.length?"":"<p class=muted>当前没有ETF达到买入或卖出确认条件。</p>")+"</div>";
  if(!stale)notifyEtfSignals(data);
- box.innerHTML="<div class=muted>"+esc(data.method)+"</div><div class='recommendation-scroll'><table class='etf-pick-table'><tr><th>排名</th><th>ETF</th><th>收盘</th><th>涨跌</th><th>评分</th><th>5日</th><th>20日</th><th>60日</th><th>20日均成交额</th><th>回测收益</th><th>回测最大回撤</th><th>交易次数</th><th>MA10信号</th><th>触发依据</th></tr>"+data.items.map((x,i)=>"<tr class='sd-click' data-security-code='"+esc(x.code)+"' data-security-type='etf'><td>"+(i+1)+"</td><td><b>"+esc(x.code)+"</b><br>"+esc(resolveSecurityName(x.code,x.name))+"<br><span class=muted>"+esc(x.type)+"</span></td><td>"+Number(x.close).toFixed(3)+"</td><td class='"+(x.changePct>0?"up":x.changePct<0?"down":"flat")+"'>"+(x.changePct>0?"+":"")+Number(x.changePct).toFixed(2)+"%</td><td><b>"+x.score+"</b></td><td class='"+(x.r5>0?"up":x.r5<0?"down":"flat")+"'>"+x.r5.toFixed(2)+"%</td><td class='"+(x.r20>0?"up":x.r20<0?"down":"flat")+"'>"+x.r20.toFixed(2)+"%</td><td class='"+(x.r60>0?"up":x.r60<0?"down":"flat")+"'>"+x.r60.toFixed(2)+"%</td><td>"+x.amount20.toFixed(2)+"亿</td><td>"+(x.backtest?.available?Number(x.backtest.totalReturn).toFixed(2)+"%":"—")+"</td><td>"+(x.backtest?.available?Number(x.backtest.maxDrawdown).toFixed(2)+"%":"—")+"</td><td>"+(x.backtest?.available?x.backtest.trades:"—")+"</td><td>"+esc(x.signal)+"</td><td>"+esc(x.signalReason||"—")+"</td></tr>").join("")+"</table></div>"+(data.unavailable?.length?"<p class=warn>未能计算 "+data.unavailable.length+" 只："+data.unavailable.map(x=>esc(x.code)+"（"+esc(x.error||"数据源不可用")+"）").join("；")+"</p>":"")+"<p class=muted>回测：最多240根日线，前60根预热；MA10双日确认+MA20过滤，单边成本按0.125%估算（佣金0.025%+滑点0.1%，ETF不计印花税）。回测为历史模拟，不代表未来收益；信号基于日线收盘确认。</p>";
+ const rows=data.items.map((x,i)=>"<tr class='sd-click' data-security-code='"+esc(x.code)+"' data-security-type='etf'><td>"+(i+1)+"</td><td><b>"+esc(x.code)+"</b><br>"+esc(resolveSecurityName(x.code,x.name))+"</td><td>"+Number(x.close).toFixed(3)+"</td><td>"+Number(x.score).toFixed(2)+"</td><td>"+Number(x.r5).toFixed(2)+"%</td><td>"+Number(x.r10).toFixed(2)+"%</td><td>"+Number(x.r20).toFixed(2)+"%</td><td>"+(Number(x.amount20)/1e8).toFixed(2)+"亿</td><td>"+(x.amountRatio==null?"—":x.amountRatio.toFixed(2))+"</td><td>"+(x.volumeRatio==null?"—":x.volumeRatio.toFixed(2))+"</td><td>"+(x.volatility==null?"—":x.volatility.toFixed(1)+"%")+"</td><td>"+(x.clv==null?"—":x.clv.toFixed(2))+"</td><td>"+(x.strategyEligible?"通过":"未通过")+"</td><td>"+(x.buySignal?"买点":x.sellSignal?"卖点":"观察")+"</td><td>固定止损2.3%</td></tr>").join("");
+ box.innerHTML="<div class=muted>ETF独立策略：MA10双日确认+MA20过滤；评分=5日10%+10日25%+20日65%；全部筛选条件满足才进入正式候选。固定止损2.3%，收盘确认、次日开盘执行。</div><div class=recommendation-scroll><table class=etf-pick-table><tr><th>排名</th><th>ETF</th><th>收盘</th><th>策略分</th><th>5日</th><th>10日</th><th>20日</th><th>20日均额</th><th>成交额比</th><th>量比</th><th>年化波动</th><th>CLV</th><th>筛选</th><th>信号</th><th>止损</th></tr>"+rows+"</table></div><p class=muted>策略统计：44只ETF、700个交易日；正常单边成本0.125%，ETF不计印花税。未复权数据不发正式信号；588110市场准入未通过时，ETF买点暂停。</p>";
 }
+function notifyEtfSignals
 function notifyEtfSignals(data){
  const actionable=(data.items||[]).filter(x=>x.buySignal||x.sellSignal),key="panda_etf_notified_signals_v1",seen=load(key,[]),fresh=actionable.filter(x=>!seen.includes(x.code+":"+x.signal+":"+x.asOf));
  if(!fresh.length)return;
