@@ -1,4 +1,4 @@
-const CACHE_NAME = "panda-shell-20261231-17";
+const CACHE_NAME = "panda-shell-20261231-18";
 self.addEventListener("install", event => { self.skipWaiting(); });
 self.addEventListener("activate", event => {
   event.waitUntil((async () => {
@@ -30,3 +30,5 @@ self.addEventListener("fetch", event => {
     }
   })());
 });
+
+self.addEventListener("notificationclick", event => { event.notification.close(); event.waitUntil((async () => { const wins = await self.clients.matchAll({ type: "window", includeUncontrolled: true }); for (const client of wins) { if ("focus" in client) return client.focus(); } if (self.clients.openWindow) return self.clients.openWindow("/"); })()); });
