@@ -572,6 +572,70 @@ for _ri, (_vset,_tset) in enumerate(zip(_VOL_BANDS_ROUNDS,_TR_BANDS_ROUNDS),1):
    VOL_TURNOVER_FILTERS[_label]=_r1_vt_filter
    VOL_TURNOVER_CONFIGS.append({"round":_ri,"filter":_label,"volumeRatio":[_vlo,_vhi],"turnoverRatio":[_tlo,_thi],"rsi":[45,70],"clvMin":0.60,"ma10GapPct":[0,5]})
 
+ 
+# V19: soft-score optimization. Volume and turnover are graded continuously rather than
+# used as mandatory pass/fail gates. The MA10 dual-confirmation remains the sole trigger.
+V19_FACTORS=("rsi","volume","turnover","clv","ma10_gap","macd_rising")
+V19_ROUNDS=[
+ {"name":"balanced","weights":[.20,.20,.20,.20,.10,.10]},
+ {"name":"volume_emphasis","weights":[.15,.30,.15,.20,.10,.10]},
+ {"name":"turnover_emphasis","weights":[.15,.15,.30,.20,.10,.10]},
+ {"name":"price_action_emphasis","weights":[.15,.15,.15,.30,.15,.10]},
+ {"name":"momentum_emphasis","weights":[.30,.15,.15,.15,.10,.15]},
+ {"name":"balanced_low_turnover","weights":[.20,.20,.10,.20,.15,.15]},
+ {"name":"liquidity_confirmation","weights":[.15,.25,.25,.15,.10,.10]},
+ {"name":"trend_confirmation","weights":[.15,.15,.15,.15,.20,.20]},
+ {"name":"volume_turnover_pair","weights":[.10,.25,.25,.20,.10,.10]},
+ {"name":"rsi_price_action","weights":[.25,.15,.15,.25,.10,.10]},
+]
+V19_FILTERS={}
+V19_CONFIGS=[]
+def _clip01(v):
+    return max(0.0,min(1.0,float(v)))
+def _rsi_quality(v):
+    if v is None: return None
+    # Smooth preference for constructive momentum; avoid hard RSI cutoffs.
+    if v<40: return _clip01((v-30)/10)*0.35
+    if v<55: return 0.35+(v-40)/15*0.65
+    if v<=65: return 1.0
+    if v<80: return 1.0-(v-65)/15
+    return 0.0
+def _activity_quality(v):
+    if v is None or v<=0: return None
+    # Smoothly reward moderate expansion, penalize both weak and extreme spikes.
+    if v<0.6: return _clip01(v/0.6)*0.35
+    if v<1.0: return 0.35+(v-0.6)/0.4*0.40
+    if v<=1.5: return 0.75+(v-1.0)/0.5*0.25
+    if v<=2.0: return 1.0-(v-1.5)/0.5*0.20
+    if v<=3.0: return 0.80-(v-2.0)*0.35
+    return _clip01(0.45-(v-3.0)*0.20)
+def _gap_quality(v):
+    if v is None or v<0: return None
+    if v<=1.5: return 0.85+0.15*v/1.5
+    if v<=3.0: return 1.0-(v-1.5)/1.5*0.25
+    if v<=5.0: return 0.75-(v-3.0)/2.0*0.75
+    return 0.0
+def _v19_score(x,weights):
+    components={
+      "rsi":_rsi_quality(x.get("rsi")),
+      "volume":_activity_quality(x.get("vr")),
+      "turnover":_activity_quality(x.get("tr")),
+      "clv":_clip01(x["clv"]) if x.get("clv") is not None else None,
+      "ma10_gap":_gap_quality(x.get("ma10_gap")),
+      "macd_rising":1.0 if x.get("macd_rising") else 0.0
+    }
+    available=[(weights[k],v) for k,v in components.items() if v is not None and weights[k]>0]
+    denom=sum(w for w,_ in available)
+    return sum(w*v for w,v in available)/denom if denom else 0.0
+for ri,rd in enumerate(V19_ROUNDS,1):
+  weights=dict(zip(V19_FACTORS,rd["weights"]))
+  for cutoff in (0.50,0.55,0.60,0.65,0.70):
+    label=f"V19_R{ri:02d}_{rd['name']}_S{cutoff:.2f}"
+    def _v19_filter(x,w=weights,t=cutoff):
+      return _v19_score(x,w)>=t
+    V19_FILTERS[label]=_v19_filter
+    V19_CONFIGS.append({"round":ri,"name":rd["name"],"filter":label,"weights":weights,"scoreCutoff":cutoff})
+
 def main():
     pool_text=(ROOT/"stock-pool-data.json").read_text(encoding="utf-8")
     # Tolerate the legacy literal backslash-n suffix written by the enrichment job.
@@ -579,7 +643,7 @@ def main():
         pool_text=pool_text[:-2]
     raw=json.loads(pool_text)
     source={str(x.get("code")):x for x in (raw.get("items") or [])}
-    result=[]; missing=[]; audit=[]; vol_turnover_records={k:[] for k in VOL_TURNOVER_FILTERS}; grid_records={k:[] for k in GRID_FILTERS}; weighted_records={k:[] for k in WEIGHTED_FILTERS}; weighted15_records={k:[] for k in WEIGHTED15_FILTERS}; weighted16_records={k:[] for k in WEIGHTED16_FILTERS}; weighted17_records={k:[] for k in WEIGHTED17_FILTERS}; weighted18_records={k:[] for k in WEIGHTED18_FILTERS}; entry_event_audits=[]
+    result=[]; missing=[]; audit=[]; vol_turnover_records={k:[] for k in VOL_TURNOVER_FILTERS}; grid_records={k:[] for k in GRID_FILTERS}; weighted_records={k:[] for k in WEIGHTED_FILTERS}; weighted15_records={k:[] for k in WEIGHTED15_FILTERS}; weighted16_records={k:[] for k in WEIGHTED16_FILTERS}; weighted17_records={k:[] for k in WEIGHTED17_FILTERS}; weighted18_records={k:[] for k in WEIGHTED18_FILTERS}; v19_records={k:[] for k in V19_FILTERS}; entry_event_audits=[]
     vane=raw.get("marketVane") or []
     # Independent broad-market reference; never substitute the 588110 series for this diagnostic.
     expected_dates=sorted({engine.normalize_market_date(b.get("date")) for item in source.values() for b in (item.get("history") or [])})
@@ -773,7 +837,7 @@ def main():
     weighted15_summaries={name:summarize_grid(records) for name,records in weighted15_records.items()}
     weighted16_summaries={name:summarize_grid(records) for name,records in weighted16_records.items()}
     weighted17_summaries={name:summarize_grid(records) for name,records in weighted17_records.items()}
-    weighted18_summaries={name:summarize_grid(records) for name,records in weighted18_records.items()}
+    weighted18_summaries={name:summarize_grid(records) for name,records in weighted18_records.items()}\n    v19_summaries={name:summarize_grid(records) for name,records in v19_records.items()}
     weighted_rank=sorted([{"filter":name,"weights":next(c["weights"] for c in WEIGHTED_CONFIGS if c["filter"]==name),
         "cutoff":next(c["cutoff"] for c in WEIGHTED_CONFIGS if c["filter"]==name),**value["fullHistoryOnly"]}
         for name,value in weighted_summaries.items()],
@@ -802,6 +866,17 @@ def main():
         for name,value in weighted18_summaries.items()],
         key=lambda x:(x["medianTotalReturnPct"] if x["medianTotalReturnPct"] is not None else -999,
                       x["medianSharpe"] if x["medianSharpe"] is not None else -999),reverse=True)
+    v19_rank=sorted([{"round":next(c["round"] for c in V19_CONFIGS if c["filter"]==name),
+        **next(c for c in V19_CONFIGS if c["filter"]==name),**value["fullHistoryOnly"]}
+        for name,value in v19_summaries.items()],
+        key=lambda x:(x["medianTotalReturnPct"] if x["medianTotalReturnPct"] is not None else -999,
+                      x["medianSharpe"] if x["medianSharpe"] is not None else -999),reverse=True)
+    v19_round_results=[]
+    for ri,rd in enumerate(V19_ROUNDS,1):
+        candidates=[x for x in v19_rank if x["round"]==ri]
+        v19_round_results.append({"round":ri,"name":rd["name"],"configurationsTested":len(candidates),
+          "bestByMedianReturn":candidates[0] if candidates else None,
+          "top5":candidates[:5]})
     weighted17_round_results=[]
     for ri,rd in enumerate(_V17_ROUNDS,1):
         candidates=[x for x in weighted17_rank if x["round"]==ri]
@@ -882,7 +957,7 @@ def main():
         candidates=[x for x in vol_turnover_rank if x["round"]==ri]
         vol_turnover_round_results.append({"round":ri,"configurationsTested":len(candidates),"top5":candidates[:5],"bestByMedianReturn":candidates[0] if candidates else None})
     report={
-      "version":"selected-41-ma10.33.0","generatedAt":dt.datetime.now(dt.timezone.utc).isoformat(),
+      "version":"selected-41-ma10.34.0","generatedAt":dt.datetime.now(dt.timezone.utc).isoformat(),
       "dataAsOf":raw.get("asOf"),"requestedCount":len(WATCHLIST),"testedCount":len(result),
       "missing":missing,"dataQualityAudit":audit,
       "method":{"core":"MA10 only: prior close at/below MA10, then two consecutive closes above MA10; buy next session open. Sell after two consecutive closes below MA10; sell next session open.",
@@ -893,7 +968,7 @@ def main():
         "data":"Forward-adjusted daily OHLCV and turnover from repository stock-pool-data.json; actual turnover ratio requires adequate valid daily turnover observations. 588110 marketVane tests are kept separate from broad-market tests. Broad-market reference is validated CSI All Share (000985), falling back to Shanghai Composite (000001), aligned to stock dates; bull regime requires close>MA60, MA20>MA60, and MA20 above its 5-session-prior MA20.",
         "limitations":["The 41 names are a user-selected current watchlist, not a point-in-time historical universe; survivorship bias remains.","No historical delisted/ST constituents are added.","Limit-up/down queues, suspensions, market impact and minimum RMB 5 commission are not fully modeled.","Short histories are retained and flagged; they are not silently treated as full-length comparisons.","Returns are historical simulations, not forecasts or guarantees."]},
       "broadMarketReference":{"code":broad_code,"source":broad_source,"bars":len(broad_bars),"firstDate":broad_bars[0].get("date") if broad_bars else None,"lastDate":broad_bars[-1].get("date") if broad_bars else None},
-      "filters":list(FILTERS),"comparisonVersion":"r864-r1-four-way.7","comparisonMethod":"All variants use the same MA10 dual-confirmation and next-open simulator with identical normal costs. r864 scoring is reconstructed from the committed desktop index.html and is not the unavailable original full source. Fixed comparison feature mapping: MA20 and MA60 are explicitly passed into r864_core. All MA10-gap feature gates use defensive optional access, including V16/V17/V18 weighted-grid callbacks, to prevent an incomplete feature record from aborting a stock run. Historical market guard remains approximated by 588110 two-day bullish regime plus <=3% distance from its MA10. The app's personal-holdings stop condition cannot be reproduced in this stock-universe test; exit simulation is common MA10 dual-confirmation for all four variants.","comparisonSummary":comparison_summaries,"executionDiagnostics":{"missingOpenExecutions":sum(x["results"]["MA10双日基准"]["missingOpenExecutions"] for x in result),"blockedLimitUpBuys":sum(x["results"]["MA10双日基准"]["blockedLimitUpBuys"] for x in result),"blockedLimitDownSells":sum(x["results"]["MA10双日基准"]["blockedLimitDownSells"] for x in result)},"gridDesign":{"combinedFilters":588,"additionalSingleFactorGridFilters":144,"additionalNarrowIntervalGridFilters":192,"additionalFocusedRSI49_67GridFilters":284,"additionalBalancedRefinementFilters":len(GRID_FILTERS)-1208,"totalGridFilters":len(GRID_FILTERS),"purpose":"dense paired refinement of RSI49-67 high-return and RSI47-66 lower-drawdown volume/turnover bands; unchanged MA10-confirmed signals"},"independentFactorTests":[k for k in FILTERS if k.startswith(("仅量比","仅换手比","仅RSI","RSI47-66+","量比1.2-1.8+","换手比1.3-1.8+"))],"summaryByFilter":summaries,"summaryByFilterFullHistoryOnly":full_summaries,"fullHistoryStockCount":len(full_history),"sectorSummariesFullHistoryOnly":sector_summaries,"ma10EntryEventAuditByStock":entry_event_audits,"ma10EntryEventAuditSummary":entry_event_summary,"weightedParameterResearch":{"configurationsTested":len(WEIGHTED15_FILTERS),"weightStep":0.1,"factors":["rsi_band","volume_band","close_position"],"rankingByMedianReturnFullHistory":weighted15_rank[:40],"nearLeaderWithin3Pct":len(weighted15_near_leaders),"topNearLeaders":weighted15_near_leaders[:20],"summaryByFilter":weighted15_summaries},"weightedFourFactorResearch":{"configurationsTested":len(WEIGHTED16_FILTERS),"factors":["rsi_band","volume_band","close_position","ma10_gap"],"weightPresets":_V16_WEIGHT_PRESETS,"rankingByMedianReturnFullHistory":weighted16_rank[:40],"nearLeaderWithin3Pct":len(weighted16_near_leaders),"topNearLeaders":weighted16_near_leaders[:20],"summaryByFilter":weighted16_summaries},"r1FocusedOptimization":{"configurationsTested":len(WEIGHTED18_FILTERS),"factors":["rsi_band","volume_band","close_position","ma10_gap"],"thresholdBundles":_V18_THRESHOLDS,"weightPresets":_V18_WEIGHT_PRESETS,"scoreCutoffs":[0.30,0.40,0.50],"rankingByMedianReturnFullHistory":weighted18_rank[:60],"topNearLeaders":[x for x in weighted18_rank if weighted18_rank and weighted18_rank[0].get("medianTotalReturnPct") is not None and x.get("medianTotalReturnPct") is not None and x["medianTotalReturnPct"]>=weighted18_rank[0]["medianTotalReturnPct"]-3.0][:30],"summaryByFilter":weighted18_summaries},"r1VolumeTurnoverTenRoundOptimization":{"roundsTested":10,"configurationsTested":len(VOL_TURNOVER_FILTERS),"roundResults":vol_turnover_round_results,"overallTop30":vol_turnover_rank[:30],"summaryByFilter":vol_turnover_summaries,"design":{"base":"R1 RSI45-70 + CLV>=0.60 + MA10 gap 0-5%; volume ratio and turnover ratio both required as entry filters","grid":"10 rounds x 25 paired interval combinations","execution":"unchanged MA10 dual-confirmation; next-session open; existing normal transaction costs"}},
+      "filters":list(FILTERS),"comparisonVersion":"r864-r1-four-way.7","comparisonMethod":"All variants use the same MA10 dual-confirmation and next-open simulator with identical normal costs. r864 scoring is reconstructed from the committed desktop index.html and is not the unavailable original full source. Fixed comparison feature mapping: MA20 and MA60 are explicitly passed into r864_core. All MA10-gap feature gates use defensive optional access, including V16/V17/V18 weighted-grid callbacks, to prevent an incomplete feature record from aborting a stock run. Historical market guard remains approximated by 588110 two-day bullish regime plus <=3% distance from its MA10. The app's personal-holdings stop condition cannot be reproduced in this stock-universe test; exit simulation is common MA10 dual-confirmation for all four variants.","comparisonSummary":comparison_summaries,"executionDiagnostics":{"missingOpenExecutions":sum(x["results"]["MA10双日基准"]["missingOpenExecutions"] for x in result),"blockedLimitUpBuys":sum(x["results"]["MA10双日基准"]["blockedLimitUpBuys"] for x in result),"blockedLimitDownSells":sum(x["results"]["MA10双日基准"]["blockedLimitDownSells"] for x in result)},"gridDesign":{"combinedFilters":588,"additionalSingleFactorGridFilters":144,"additionalNarrowIntervalGridFilters":192,"additionalFocusedRSI49_67GridFilters":284,"additionalBalancedRefinementFilters":len(GRID_FILTERS)-1208,"totalGridFilters":len(GRID_FILTERS),"purpose":"dense paired refinement of RSI49-67 high-return and RSI47-66 lower-drawdown volume/turnover bands; unchanged MA10-confirmed signals"},"independentFactorTests":[k for k in FILTERS if k.startswith(("仅量比","仅换手比","仅RSI","RSI47-66+","量比1.2-1.8+","换手比1.3-1.8+"))],"summaryByFilter":summaries,"summaryByFilterFullHistoryOnly":full_summaries,"fullHistoryStockCount":len(full_history),"sectorSummariesFullHistoryOnly":sector_summaries,"ma10EntryEventAuditByStock":entry_event_audits,"ma10EntryEventAuditSummary":entry_event_summary,"weightedParameterResearch":{"configurationsTested":len(WEIGHTED15_FILTERS),"weightStep":0.1,"factors":["rsi_band","volume_band","close_position"],"rankingByMedianReturnFullHistory":weighted15_rank[:40],"nearLeaderWithin3Pct":len(weighted15_near_leaders),"topNearLeaders":weighted15_near_leaders[:20],"summaryByFilter":weighted15_summaries},"weightedFourFactorResearch":{"configurationsTested":len(WEIGHTED16_FILTERS),"factors":["rsi_band","volume_band","close_position","ma10_gap"],"weightPresets":_V16_WEIGHT_PRESETS,"rankingByMedianReturnFullHistory":weighted16_rank[:40],"nearLeaderWithin3Pct":len(weighted16_near_leaders),"topNearLeaders":weighted16_near_leaders[:20],"summaryByFilter":weighted16_summaries},"r1FocusedOptimization":{"configurationsTested":len(WEIGHTED18_FILTERS),"factors":["rsi_band","volume_band","close_position","ma10_gap"],"thresholdBundles":_V18_THRESHOLDS,"weightPresets":_V18_WEIGHT_PRESETS,"scoreCutoffs":[0.30,0.40,0.50],"rankingByMedianReturnFullHistory":weighted18_rank[:60],"topNearLeaders":[x for x in weighted18_rank if weighted18_rank and weighted18_rank[0].get("medianTotalReturnPct") is not None and x.get("medianTotalReturnPct") is not None and x["medianTotalReturnPct"]>=weighted18_rank[0]["medianTotalReturnPct"]-3.0][:30],"summaryByFilter":weighted18_summaries},"r1SoftScoreTenRoundOptimization":{"roundsTested":len(V19_ROUNDS),"configurationsTested":len(V19_FILTERS),"factors":list(V19_FACTORS),"scoreMethod":"Continuous 0-1 component scores for RSI, volume ratio, turnover ratio, CLV, MA10 gap and MACD histogram improvement; available components are weight-normalized; no mandatory volume/turnover pass gates; MA10 remains sole trigger.","roundResults":v19_round_results,"overallTop30":v19_rank[:30],"summaryByFilter":v19_summaries,"design":V19_ROUNDS},\n       "r1VolumeTurnoverTenRoundOptimization":{"roundsTested":10,"configurationsTested":len(VOL_TURNOVER_FILTERS),"roundResults":vol_turnover_round_results,"overallTop30":vol_turnover_rank[:30],"summaryByFilter":vol_turnover_summaries,"design":{"base":"R1 RSI45-70 + CLV>=0.60 + MA10 gap 0-5%; volume ratio and turnover ratio both required as entry filters","grid":"10 rounds x 25 paired interval combinations","execution":"unchanged MA10 dual-confirmation; next-session open; existing normal transaction costs"}},
       "tenRoundOptimization":{"roundsTested":len(_V17_ROUNDS),"configurationsTested":len(WEIGHTED17_FILTERS),"roundResults":weighted17_round_results,"overallTop20":weighted17_rank[:20],"nearLeaderWithin3Pct":len(weighted17_overall_near),"topNearLeaders":weighted17_overall_near[:30],"summaryByFilter":weighted17_summaries,"design":_V17_ROUNDS},"weightedScoreResearch":{"factors":list(_WEIGHT_FACTORS),"configurationsTested":len(WEIGHTED_FILTERS),"weightStep":0.2,"scoreCutoffs":[0.4,0.6,0.8],"rankingByMedianReturnFullHistory":weighted_rank[:30],"riskAwareRankingFullHistory":weighted_risk_rank,"configurations":WEIGHTED_CONFIGS,"summaryByFilter":weighted_summaries},
       "fineGrid":{"filtersTested":len(GRID_FILTERS),"summaryByFilter":grid_summaries,"rankingByMedianReturnFullHistory":grid_return[:20],"rankingByMedianSharpeFullHistory":grid_sharpe[:20],"rankingByRiskControlledFullHistory":grid_risk_controlled},"stocks":result,
       "status":"RESEARCH_ONLY"
