@@ -119,7 +119,7 @@ def main():
         "matchedBars":matched,"totalBars":total,"matchedCoveragePct":round(coverage,2),
         "updatedBars":updated,"sourceCounts":source_counts,
         "lowCoverageCount":len(unavailable),"lowCoverage":unavailable}
-    DATA.write_text(json.dumps(data,ensure_ascii=False,indent=2)+"\\n",encoding="utf-8")
+    DATA.write_text(json.dumps(data,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
     print("[TURNOVER AUDIT]",json.dumps(data["turnoverDataAudit"],ensure_ascii=False),flush=True)
     if coverage<95:
         raise RuntimeError("Turnover history coverage below 95%; refusing to treat the dataset as complete.")
