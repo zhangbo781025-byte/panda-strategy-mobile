@@ -23,7 +23,7 @@ def main():
     cfg={"min_amount20":25000000,"min_amount_ratio":0.9,"max_volatility":43,
       "rsi_band":None,"market":"ma10x2_ma20","score":"w_10_25_65",
       "trend_filter":"above_ma20","volume_ratio_min":1.1,"clv_min":0.55}
-    levels=[None,0.0275,0.03,0.0325,0.03375,0.035,0.03625,0.0375,0.04,0.0425,0.045]
+    levels=[None,0.025,0.02625,0.026875,0.0275,0.028125,0.02875,0.03,0.03125,0.0325,0.03375,0.035]
     results=[]
     for stop in levels:
         stats=base.simulate(dates,features,market,cfg,stop_pct=stop)
