@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
-"""Refresh and backtest the user's 91-stock candidate universe using adjusted daily bars.
-History is capped at provider availability (760 sessions); never fabricate pre-listing bars."""
+"""Refresh the 91-stock universe and calculate the selected V20 live signals.
+History is capped at provider availability (760 sessions); no daily backtest is run."""
 import concurrent.futures, datetime as dt, json, math, time, urllib.parse, urllib.request, sys
 from pathlib import Path
 

@@ -38,7 +38,7 @@ jobs:
           print("Inline script blocks:", len(scripts))
           PY
           node --check /tmp/panda-dashboard.js
-          python3 -m py_compile scripts/refresh_etf_recommendations.py
+          python3 -m py_compile scripts/refresh_etf_recommendations.py scripts/refresh_stock_pool.py
 
       - name: Prepare mobile PWA for GitHub Pages subpath
         run: |
