@@ -49,3 +49,5 @@ def main():
     OUT.write_text(json.dumps(report,ensure_ascii=False,indent=2)+"\\n",encoding="utf-8")
     print(json.dumps({"version":report["version"],"universe":report["universe"],"rankingBySharpe":ranked},ensure_ascii=False),flush=True)
 if __name__=="__main__": main()
+
+# Focused precision sweep updated for the 2.3% candidate region.
