@@ -252,6 +252,32 @@ for units in _weight_compositions(5,len(_WEIGHT_FACTORS)):
         WEIGHTED_CONFIGS.append({"filter":label,"weights":weights,"cutoff":cutoff})
 
 
+# V15: joint refinement of the three factors that led V14's return ranking.
+# Thresholds and weights are varied together; all remain filters on confirmed MA10 entries.
+WEIGHTED15_FILTERS={}
+WEIGHTED15_CONFIGS=[]
+for rlo,rhi in [(45,70),(47,67),(48,67),(49,68)]:
+  for vlo,vhi in [(0.90,1.50),(1.00,1.50),(1.05,1.60),(1.10,1.70),(1.20,1.80)]:
+    for clv_min in (0.55,0.60,0.65,0.70,0.75,0.80):
+      for rw in (0.1,0.2,0.3,0.4):
+        for vw in (0.1,0.2,0.3,0.4):
+          cw=round(1.0-rw-vw,1)
+          if cw<0.4 or cw>0.8: continue
+          weights={"rsi_band":rw,"volume_band":vw,"close_position":cw}
+          for cutoff in (0.4,0.5,0.6):
+            label=f"W15_R{rlo}-{rhi}_V{vlo:.2f}-{vhi:.2f}_C{clv_min:.2f}_WR{rw:.1f}_WV{vw:.1f}_WC{cw:.1f}_T{cutoff:.1f}"
+            def fn(x,rlo=rlo,rhi=rhi,vlo=vlo,vhi=vhi,clv_min=clv_min,w=weights,t=cutoff):
+              flags={
+                "rsi_band":x["rsi"] is not None and rlo<=x["rsi"]<=rhi,
+                "volume_band":x["vr"] is not None and vlo<=x["vr"]<=vhi,
+                "close_position":x["clv"] is not None and x["clv"]>=clv_min
+              }
+              return sum(w[k] for k,v in flags.items() if v)>=t
+            WEIGHTED15_FILTERS[label]=fn
+            WEIGHTED15_CONFIGS.append({"filter":label,"weights":weights,"cutoff":cutoff,
+              "rsiBand":[rlo,rhi],"volumeBand":[vlo,vhi],"closePositionMin":clv_min})
+
+
 def calc_stats(eq,trades,n):
     if not eq: return {"trades":0,"totalReturnPct":None}
     rets=[eq[i]/eq[i-1]-1 for i in range(1,len(eq)) if eq[i-1]>0]
@@ -361,7 +387,7 @@ def audit_ma10_entry_events(rows):
 def main():
     raw=json.loads((ROOT/"stock-pool-data.json").read_text(encoding="utf-8"))
     source={str(x.get("code")):x for x in (raw.get("items") or [])}
-    result=[]; missing=[]; audit=[]; grid_records={k:[] for k in GRID_FILTERS}; weighted_records={k:[] for k in WEIGHTED_FILTERS}; entry_event_audits=[]
+    result=[]; missing=[]; audit=[]; grid_records={k:[] for k in GRID_FILTERS}; weighted_records={k:[] for k in WEIGHTED_FILTERS}; weighted15_records={k:[] for k in WEIGHTED15_FILTERS}; entry_event_audits=[]
     vane=raw.get("marketVane") or []
     # Independent broad-market reference; never substitute the 588110 series for this diagnostic.
     expected_dates=sorted({engine.normalize_market_date(b.get("date")) for item in source.values() for b in (item.get("history") or [])})
@@ -458,6 +484,8 @@ def main():
                 grid_records[grid_name].append((len(bars),run_one(rows,grid_fn,code)))
             for weighted_name,weighted_fn in WEIGHTED_FILTERS.items():
                 weighted_records[weighted_name].append((len(bars),run_one(rows,weighted_fn,code)))
+            for weighted_name,weighted_fn in WEIGHTED15_FILTERS.items():
+                weighted15_records[weighted_name].append((len(bars),run_one(rows,weighted_fn,code)))
             result.append({"code":code,"name":name,"bars":len(bars),"start":dates[0],"end":latest,
                 "turnoverCoveragePct":round(valid_turn/total_turn*100,2) if total_turn else 0,
                 "status":status,"qualityNotes":reasons,"results":runs})
@@ -495,12 +523,25 @@ def main():
         return {"allRequested":one_set(records),"fullHistoryOnly":one_set(full)}
     grid_summaries={name:summarize_grid(records) for name,records in grid_records.items()}
     weighted_summaries={name:summarize_grid(records) for name,records in weighted_records.items()}
+    weighted15_summaries={name:summarize_grid(records) for name,records in weighted15_records.items()}
     weighted_rank=sorted([{"filter":name,"weights":next(c["weights"] for c in WEIGHTED_CONFIGS if c["filter"]==name),
         "cutoff":next(c["cutoff"] for c in WEIGHTED_CONFIGS if c["filter"]==name),**value["fullHistoryOnly"]}
         for name,value in weighted_summaries.items()],
         key=lambda x:(x["medianTotalReturnPct"] if x["medianTotalReturnPct"] is not None else -999,
                       x["medianSharpe"] if x["medianSharpe"] is not None else -999),reverse=True)
     weighted_risk_rank=[x for x in weighted_rank if x["medianTotalReturnPct"] is not None and x["medianMaxDrawdownPct"] is not None and x["medianSharpe"] is not None and x["medianMaxDrawdownPct"]>=-25 and x["medianSharpe"]>=0.25][:30]
+
+    weighted15_rank=sorted([{"filter":name,
+        **next(c for c in WEIGHTED15_CONFIGS if c["filter"]==name),
+        **value["fullHistoryOnly"]}
+        for name,value in weighted15_summaries.items()],
+        key=lambda x:(x["medianTotalReturnPct"] if x["medianTotalReturnPct"] is not None else -999,
+                      x["medianSharpe"] if x["medianSharpe"] is not None else -999),reverse=True)
+    # Parameter-neighbourhood diagnostics: how many near-top variants remain close to the leader.
+    weighted15_leader=weighted15_rank[0] if weighted15_rank else None
+    weighted15_near_leaders=[x for x in weighted15_rank
+      if weighted15_leader and x["medianTotalReturnPct"]>=weighted15_leader["medianTotalReturnPct"]-3.0]
+
 
     grid_return=sorted([{"filter":name,**value["fullHistoryOnly"]} for name,value in grid_summaries.items()],
         key=lambda x:(x["medianTotalReturnPct"] if x["medianTotalReturnPct"] is not None else -999,
@@ -564,7 +605,7 @@ def main():
         "data":"Forward-adjusted daily OHLCV and turnover from repository stock-pool-data.json; actual turnover ratio requires adequate valid daily turnover observations. 588110 marketVane tests are kept separate from broad-market tests. Broad-market reference is validated CSI All Share (000985), falling back to Shanghai Composite (000001), aligned to stock dates; bull regime requires close>MA60, MA20>MA60, and MA20 above its 5-session-prior MA20.",
         "limitations":["The 41 names are a user-selected current watchlist, not a point-in-time historical universe; survivorship bias remains.","No historical delisted/ST constituents are added.","Limit-up/down queues, suspensions, market impact and minimum RMB 5 commission are not fully modeled.","Short histories are retained and flagged; they are not silently treated as full-length comparisons.","Returns are historical simulations, not forecasts or guarantees."]},
       "broadMarketReference":{"code":broad_code,"source":broad_source,"bars":len(broad_bars),"firstDate":broad_bars[0].get("date") if broad_bars else None,"lastDate":broad_bars[-1].get("date") if broad_bars else None},
-      "filters":list(FILTERS),"executionDiagnostics":{"missingOpenExecutions":sum(x["results"]["MA10双日基准"]["missingOpenExecutions"] for x in result),"blockedLimitUpBuys":sum(x["results"]["MA10双日基准"]["blockedLimitUpBuys"] for x in result),"blockedLimitDownSells":sum(x["results"]["MA10双日基准"]["blockedLimitDownSells"] for x in result)},"gridDesign":{"combinedFilters":588,"additionalSingleFactorGridFilters":144,"additionalNarrowIntervalGridFilters":192,"additionalFocusedRSI49_67GridFilters":284,"additionalBalancedRefinementFilters":len(GRID_FILTERS)-1208,"totalGridFilters":len(GRID_FILTERS),"purpose":"dense paired refinement of RSI49-67 high-return and RSI47-66 lower-drawdown volume/turnover bands; unchanged MA10-confirmed signals"},"independentFactorTests":[k for k in FILTERS if k.startswith(("仅量比","仅换手比","仅RSI","RSI47-66+","量比1.2-1.8+","换手比1.3-1.8+"))],"summaryByFilter":summaries,"summaryByFilterFullHistoryOnly":full_summaries,"fullHistoryStockCount":len(full_history),"sectorSummariesFullHistoryOnly":sector_summaries,"ma10EntryEventAuditByStock":entry_event_audits,"ma10EntryEventAuditSummary":entry_event_summary,"weightedScoreResearch":{"factors":list(_WEIGHT_FACTORS),"configurationsTested":len(WEIGHTED_FILTERS),"weightStep":0.2,"scoreCutoffs":[0.4,0.6,0.8],"rankingByMedianReturnFullHistory":weighted_rank[:30],"riskAwareRankingFullHistory":weighted_risk_rank,"configurations":WEIGHTED_CONFIGS,"summaryByFilter":weighted_summaries},
+      "filters":list(FILTERS),"executionDiagnostics":{"missingOpenExecutions":sum(x["results"]["MA10双日基准"]["missingOpenExecutions"] for x in result),"blockedLimitUpBuys":sum(x["results"]["MA10双日基准"]["blockedLimitUpBuys"] for x in result),"blockedLimitDownSells":sum(x["results"]["MA10双日基准"]["blockedLimitDownSells"] for x in result)},"gridDesign":{"combinedFilters":588,"additionalSingleFactorGridFilters":144,"additionalNarrowIntervalGridFilters":192,"additionalFocusedRSI49_67GridFilters":284,"additionalBalancedRefinementFilters":len(GRID_FILTERS)-1208,"totalGridFilters":len(GRID_FILTERS),"purpose":"dense paired refinement of RSI49-67 high-return and RSI47-66 lower-drawdown volume/turnover bands; unchanged MA10-confirmed signals"},"independentFactorTests":[k for k in FILTERS if k.startswith(("仅量比","仅换手比","仅RSI","RSI47-66+","量比1.2-1.8+","换手比1.3-1.8+"))],"summaryByFilter":summaries,"summaryByFilterFullHistoryOnly":full_summaries,"fullHistoryStockCount":len(full_history),"sectorSummariesFullHistoryOnly":sector_summaries,"ma10EntryEventAuditByStock":entry_event_audits,"ma10EntryEventAuditSummary":entry_event_summary,"weightedParameterResearch":{"configurationsTested":len(WEIGHTED15_FILTERS),"weightStep":0.1,"factors":["rsi_band","volume_band","close_position"],"rankingByMedianReturnFullHistory":weighted15_rank[:40],"nearLeaderWithin3Pct":len(weighted15_near_leaders),"topNearLeaders":weighted15_near_leaders[:20],"summaryByFilter":weighted15_summaries},"weightedScoreResearch":{"factors":list(_WEIGHT_FACTORS),"configurationsTested":len(WEIGHTED_FILTERS),"weightStep":0.2,"scoreCutoffs":[0.4,0.6,0.8],"rankingByMedianReturnFullHistory":weighted_rank[:30],"riskAwareRankingFullHistory":weighted_risk_rank,"configurations":WEIGHTED_CONFIGS,"summaryByFilter":weighted_summaries},
       "fineGrid":{"filtersTested":len(GRID_FILTERS),"summaryByFilter":grid_summaries,"rankingByMedianReturnFullHistory":grid_return[:20],"rankingByMedianSharpeFullHistory":grid_sharpe[:20],"rankingByRiskControlledFullHistory":grid_risk_controlled},"stocks":result,
       "status":"RESEARCH_ONLY"
     }
