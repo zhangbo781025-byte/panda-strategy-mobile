@@ -1,0 +1,43 @@
+#!/usr/bin/env python3
+"""Fine ETF stop-loss sweep around the current 3.5% candidate using the matched ETF config."""
+import json
+from pathlib import Path
+import research_etf_ma10 as base
+ROOT=Path(__file__).resolve().parents[1]
+OUT=ROOT/"etf-stoploss-refinement.json"
+
+def read(path):
+    s=Path(path).read_text(encoding="utf-8")
+    return json.loads(s.removesuffix("\\n"))
+
+def main():
+    src=read(ROOT/"recommendations.json")
+    items=[x for x in src.get("items",[]) if x.get("adjustment")=="前复权" and len(x.get("history") or [])>=61]
+    if len(items)!=44: raise RuntimeError(f"Expected all 44 adjusted ETFs, got {len(items)}")
+    stock=read(ROOT/"stock-pool-data.json")
+    vane=stock.get("marketVane") or []
+    if len(vane)<180: raise RuntimeError("Insufficient 588110 market history")
+    features,audit=base.build_features(items)
+    market=base.build_market(vane)
+    dates=sorted(set(d for rows in features.values() for d in rows))
+    cfg={"min_amount20":25000000,"min_amount_ratio":0.9,"max_volatility":43,
+      "rsi_band":None,"market":"ma10x2_ma20","score":"w_10_25_65",
+      "trend_filter":"above_ma20","volume_ratio_min":1.1,"clv_min":0.55}
+    levels=[None,0.0275,0.03,0.0325,0.03375,0.035,0.03625,0.0375,0.04,0.0425,0.045]
+    results=[]
+    for stop in levels:
+        stats=base.simulate(dates,features,market,cfg,stop_pct=stop)
+        results.append({"stopLossPct":None if stop is None else round(stop*100,3),**stats})
+    baseline=next(x for x in results if x["stopLossPct"] is None)
+    for x in results:
+        x["drawdownImprovementPp"]=round(x["maxDrawdownPct"]-baseline["maxDrawdownPct"],2)
+        x["returnChangePp"]=round(x["totalReturnPct"]-baseline["totalReturnPct"],2)
+    ranked=sorted(results,key=lambda x:(x["sharpe"] if x["sharpe"] is not None else -999,x["maxDrawdownPct"]),reverse=True)
+    report={"version":"etf-stoploss-refinement.1.0","dataAsOf":src.get("asOf"),
+      "universe":{"requested":44,"usable":len(audit),"tradingDays":len(dates)},
+      "method":"Same ETF-only best matched config from etf-ma10.8.0-stoploss; MA10x2 triggers unchanged; normal ETF costs; close-confirmed stop executes next session open. No-stop baseline included.",
+      "config":cfg,"testedStopsPct":[x for x in levels if x is not None],"results":results,
+      "rankingBySharpe":ranked,"status":"RESEARCH_ONLY"}
+    OUT.write_text(json.dumps(report,ensure_ascii=False,indent=2)+"\\n",encoding="utf-8")
+    print(json.dumps({"version":report["version"],"universe":report["universe"],"rankingBySharpe":ranked},ensure_ascii=False),flush=True)
+if __name__=="__main__": main()
