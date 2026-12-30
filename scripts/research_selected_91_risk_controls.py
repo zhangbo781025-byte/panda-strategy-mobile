@@ -119,18 +119,19 @@ def main():
     rows_by_config={k:[] for k in configs}
     stock_items=[x for x in raw.get("items",[]) if x.get("type")=="stock" and x.get("pool")=="user"]
     audit=[]
+    cached=[]
     for item in stock_items:
         bars=sorted(item.get("history") or [],key=lambda x:engine.normalize_market_date(x.get("date")))
         if item.get("adjustment")!="前复权" or item.get("dataStatus") or len(bars)<260: continue
         rows,_,_=study.build_rows(bars)
-        for row in rows:
-            row.update(market.get(row["date"],{}))
-        code=str(item["code"])
+        for row in rows: row.update(market.get(row["date"],{}))
+        cached.append((str(item["code"]),item.get("name"),rows))
+        audit.append(str(item["code"]))
+    # Reuse feature rows for every filter and stop variant; avoid rebuilding indicators in inner loops.
+    for code,name,rows in cached:
         for label,filt in configs.items():
-            rows_by_config[label].append({"code":code,"name":item.get("name"),"metrics":simulate(rows,code,filt,.07)})
-        audit.append(code)
+            rows_by_config[label].append({"code":code,"name":name,"metrics":simulate(rows,code,filt,.07)})
     base_results={k:summary(v) for k,v in rows_by_config.items()}
-    # Refine trailing-stop width on the four best risk-filter branches plus baseline.
     ranked_filters=sorted(base_results,key=lambda k:(base_results[k].get("medianSharpe") if base_results[k].get("medianSharpe") is not None else -999,base_results[k].get("medianMaxDrawdownPct") if base_results[k].get("medianMaxDrawdownPct") is not None else -999),reverse=True)
     selected=list(dict.fromkeys(["V20原筛选"]+ranked_filters[:4]))
     refined={}
@@ -139,12 +140,8 @@ def main():
         for stop in (.05,.06,.07,.08):
             key=f"{label}|盘中移动止损{stop*100:.0f}%"
             records=[]
-            for item in stock_items:
-                bars=sorted(item.get("history") or [],key=lambda x:engine.normalize_market_date(x.get("date")))
-                if item.get("adjustment")!="前复权" or item.get("dataStatus") or len(bars)<260: continue
-                rows,_,_=study.build_rows(bars)
-                for row in rows: row.update(market.get(row["date"],{}))
-                records.append({"code":str(item["code"]),"name":item.get("name"),"metrics":simulate(rows,str(item["code"]),filt,stop)})
+            for code,name,rows in cached:
+                records.append({"code":code,"name":name,"metrics":simulate(rows,code,filt,stop)})
             refined[key]=summary(records)
     report={"version":"selected-91-risk-controls.1.0","dataAsOf":raw.get("asOf"),
       "universe":{"requested":len(stock_items),"eligible":len(audit),"excluded":len(stock_items)-len(audit)},
