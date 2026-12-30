@@ -1,0 +1,105 @@
+{
+  "version": "DUAL-STRATEGY-2026.12.31",
+  "asOf": "2026-12-30",
+  "status": "ACTIVE_DASHBOARD_POLICY",
+  "description": "Two independent operating rules. Stock and ETF stop logic must never be shared.",
+  "stock": {
+    "name": "个股策略",
+    "entryLogic": "沿用个股MA10双日确认及当前个股评分/市场准入条件；本次替换的是风险退出规则，不改动原买入触发。",
+    "initialStopPct": 3.5,
+    "trailingStopPct": 6.5,
+    "trailingReference": "持仓后观察到的最高有效价格；实际运行以已观察行情更新高点，历史模拟以日线收盘高点为准。",
+    "effectiveStopFormula": "max(entryCost*(1-0.035), observedPeak*(1-0.065))",
+    "execution": "日线收盘触发，按回测口径下一交易日开盘执行；跳空可能扩大实际亏损。",
+    "backtest": {
+      "universeRequested": 91,
+      "universeUsable": 88,
+      "parameterCombinations": 35,
+      "totalTradesAcrossStocks": 2294,
+      "stopExecutionsAcrossStocks": 1316,
+      "positiveStocks": 59,
+      "medianCumulativeReturnPct": 22.19,
+      "medianAnnualizedReturnPct": 6.88,
+      "medianMaxDrawdownPct": -25.24,
+      "medianSharpe": 0.442,
+      "medianWinRatePct": 34.7,
+      "benchmark": {
+        "name": "原V20 + 7%移动止损",
+        "medianCumulativeReturnPct": 22.83,
+        "medianMaxDrawdownPct": -27.41,
+        "medianSharpe": 0.434
+      },
+      "differenceVsBenchmark": {
+        "medianCumulativeReturnPp": -0.64,
+        "medianMaxDrawdownImprovementPp": 2.17,
+        "medianSharpeChange": 0.008
+      },
+      "method": "88只有效股票分别回测；统计为单股结果中位数，不是组合资金加权收益。沿用V20的MA10双日确认入场，正常交易成本，OHLC止损触发近似，次日开盘执行。"
+    }
+  },
+  "etf": {
+    "name": "ETF策略",
+    "entryLogic": "沿用ETF独立MA10双日确认、MA20趋势过滤及ETF评分/成交额/波动过滤。",
+    "fixedStopPct": 2.3,
+    "execution": "收盘价确认固定止损，按回测口径下一交易日开盘执行；跳空可能扩大实际亏损。",
+    "backtest": {
+      "universeRequested": 44,
+      "universeUsable": 44,
+      "tradingDays": 700,
+      "trades": 124,
+      "winRatePct": 38.71,
+      "positiveTrades": 48,
+      "stopExecutions": 46,
+      "totalReturnPct": 86.94,
+      "annualizedReturnPct": 25.04,
+      "maxDrawdownPct": -21.83,
+      "sharpe": 1.126,
+      "comparisonNoStop": {
+        "totalReturnPct": 62.21,
+        "annualizedReturnPct": 18.86,
+        "maxDrawdownPct": -26.14,
+        "sharpe": 0.877,
+        "trades": 119,
+        "winRatePct": 40.34,
+        "positiveTrades": 48
+      },
+      "differenceVsNoStop": {
+        "totalReturnPp": 24.73,
+        "annualizedReturnPp": 6.18,
+        "maxDrawdownImprovementPp": 4.31,
+        "sharpeChange": 0.249
+      },
+      "testedPlateau": {
+        "2.275%": {
+          "totalReturnPct": 86.94,
+          "annualizedReturnPct": 25.04,
+          "maxDrawdownPct": -21.83,
+          "sharpe": 1.126,
+          "trades": 124,
+          "stopExecutions": 46
+        },
+        "2.3%": {
+          "totalReturnPct": 86.94,
+          "annualizedReturnPct": 25.04,
+          "maxDrawdownPct": -21.83,
+          "sharpe": 1.126,
+          "trades": 124,
+          "stopExecutions": 46
+        }
+      },
+      "method": "44只ETF全部有效，700根交易日日线；使用ETF独立MA10策略配置，正常ETF交易成本（单边佣金0.025%及滑点0.1%，ETF不计印花税），收盘确认止损、下一交易日开盘执行。"
+    }
+  },
+  "retiredRules": [
+    "r864固定10%移动止损",
+    "r864固定8%预警线",
+    "旧策略参数基线与旧止损信号"
+  ],
+  "guardrails": [
+    "个股仅用3.5%初始止损和6.5%移动止损",
+    "ETF仅用2.3%固定止损",
+    "任何一类资产不得调用另一类资产止损参数",
+    "缺少持仓成本或有效行情时不生成成本止损信号",
+    "止损触发价不等于实际成交价或最大亏损上限"
+  ]
+}
