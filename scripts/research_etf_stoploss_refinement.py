@@ -24,7 +24,7 @@ def main():
       "rsi_band":None,"market":"ma10x2_ma20","score":"w_10_25_65",
       "trend_filter":"above_ma20","volume_ratio_min":1.1,"clv_min":0.55}
     # Focused comparison: fixed close-confirmed stops vs peak-close trailing stops.
-    fixed_levels=[None,0.0225,0.023,0.0235,0.024,0.0245,0.025,0.0255]
+    fixed_levels=[None,0.0225,0.02275,0.023,0.023125,0.02325,0.023375,0.0235,0.02375,0.024]
     trailing_levels=[0.025,0.03,0.035,0.04,0.045,0.05]
     results=[]
     for stop in fixed_levels:
@@ -41,7 +41,7 @@ def main():
         x["drawdownImprovementPp"]=round(x["maxDrawdownPct"]-baseline["maxDrawdownPct"],2)
         x["returnChangePp"]=round(x["totalReturnPct"]-baseline["totalReturnPct"],2)
     ranked=sorted(results,key=lambda x:(x["sharpe"] if x["sharpe"] is not None else -999,x["maxDrawdownPct"]),reverse=True)
-    report={"version":"etf-stoploss-refinement.2.0","dataAsOf":src.get("asOf"),
+    report={"version":"etf-stoploss-refinement.3.0","dataAsOf":src.get("asOf"),
       "universe":{"requested":44,"usable":len(audit),"tradingDays":len(dates)},
       "method":"Same ETF-only best matched config from etf-ma10.8.0-stoploss; MA10x2 triggers unchanged; normal ETF costs; close-confirmed stop executes next session open. No-stop baseline included.",
       "config":cfg,"testedFixedStopsPct":[x*100 for x in fixed_levels if x is not None],"testedTrailingStopsPct":[x*100 for x in trailing_levels],"results":results,
