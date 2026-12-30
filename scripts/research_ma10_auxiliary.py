@@ -1,0 +1,157 @@
+#!/usr/bin/env python3
+"""Full-history MA10 auxiliary-filter comparison; no cost stress or OOS split.
+MA10 double-close confirmation is the sole entry/exit trigger. Filters only gate entries.
+"""
+import datetime as dt, json, math, statistics
+from pathlib import Path
+import research_indicator_regimes as ind
+import research_strategy_families as engine
+
+ROOT=Path(__file__).resolve().parents[1]
+OUT=ROOT/"ma10-auxiliary-factor-research.json"
+SLOTS=4
+
+FILTERS={
+ "MA10基准": lambda x: True,
+ "RSI低位<=30": lambda x: x["rsi"] is not None and x["rsi"]<=30,
+ "RSI30-45": lambda x: x["rsi"] is not None and 30<=x["rsi"]<=45,
+ "RSI40-60": lambda x: x["rsi"] is not None and 40<=x["rsi"]<=60,
+ "RSI45-70": lambda x: x["rsi"] is not None and 45<=x["rsi"]<=70,
+ "RSI50-70": lambda x: x["rsi"] is not None and 50<=x["rsi"]<=70,
+ "KDJ多头": lambda x: x["k"] is not None and x["d"] is not None and x["k"]>x["d"],
+ "KDJ金叉": lambda x: x["kdj_cross"],
+ "KDJ低位多头": lambda x: x["k"] is not None and x["d"] is not None and x["k"]>x["d"] and x["k"]<50,
+ "MACD柱为正": lambda x: x["macd"] is not None and x["macd"]>0,
+ "MACD柱改善": lambda x: x["macd_rising"],
+ "MACD金叉": lambda x: x["macd_cross"],
+ "成交量比>=1.2": lambda x: x["volume_ratio"] is not None and x["volume_ratio"]>=1.2,
+ "成交量比1.2-3": lambda x: x["volume_ratio"] is not None and 1.2<=x["volume_ratio"]<=3,
+ "成交量比>=1.5": lambda x: x["volume_ratio"] is not None and x["volume_ratio"]>=1.5,
+ "换手率比>=1.2": lambda x: x["turnover_ratio"] is not None and x["turnover_ratio"]>=1.2,
+ "换手率比1.2-3": lambda x: x["turnover_ratio"] is not None and 1.2<=x["turnover_ratio"]<=3,
+ "换手率比>=1.5": lambda x: x["turnover_ratio"] is not None and x["turnover_ratio"]>=1.5,
+ "筹码获利比例>=50%": lambda x: x["chip_profit"] is not None and x["chip_profit"]>=50,
+ "筹码获利比例30-70%": lambda x: x["chip_profit"] is not None and 30<=x["chip_profit"]<=70,
+ "筹码集中度较高": lambda x: x["chip_concentration"] is not None and x["chip_concentration"]<=0.12,
+ "RSI45-70+量比1.2-3": lambda x: x["rsi"] is not None and 45<=x["rsi"]<=70 and x["volume_ratio"] is not None and 1.2<=x["volume_ratio"]<=3,
+ "RSI45-70+换手1.2-3": lambda x: x["rsi"] is not None and 45<=x["rsi"]<=70 and x["turnover_ratio"] is not None and 1.2<=x["turnover_ratio"]<=3,
+ "RSI45-70+MACD正": lambda x: x["rsi"] is not None and 45<=x["rsi"]<=70 and x["macd"] is not None and x["macd"]>0,
+ "RSI45-70+KDJ多头": lambda x: x["rsi"] is not None and 45<=x["rsi"]<=70 and x["k"] is not None and x["d"] is not None and x["k"]>x["d"],
+ "RSI45-70+筹码获利30-70": lambda x: x["rsi"] is not None and 45<=x["rsi"]<=70 and x["chip_profit"] is not None and 30<=x["chip_profit"]<=70,
+ "量比1.2-3+换手1.2-3": lambda x: x["volume_ratio"] is not None and 1.2<=x["volume_ratio"]<=3 and x["turnover_ratio"] is not None and 1.2<=x["turnover_ratio"]<=3,
+ "RSI45-70+量比+换手": lambda x: x["rsi"] is not None and 45<=x["rsi"]<=70 and x["volume_ratio"] is not None and 1.2<=x["volume_ratio"]<=3 and x["turnover_ratio"] is not None and 1.2<=x["turnover_ratio"]<=3,
+}
+
+def stats(eq,trades,dates,regimes):
+ if not eq:return {"trades":0}
+ rets=[];p=1.0
+ for x in eq: rets.append(x/p-1 if p else 0);p=x
+ peak=1.;dd=0.
+ for x in eq: peak=max(peak,x);dd=min(dd,x/peak-1)
+ vol=statistics.pstdev(rets)*math.sqrt(252) if len(rets)>1 else 0
+ sh=statistics.mean(rets)*252/vol if vol else None
+ wins=[x["returnPct"] for x in trades if x["returnPct"]>0]
+ losses=[x["returnPct"] for x in trades if x["returnPct"]<0]
+ byreg={}
+ for rg in ("bull","bear","sideways","unknown"):
+  rr=[rets[i] for i,d in enumerate(dates) if i<len(rets) and regimes.get(d)==rg]
+  byreg[rg]=round((math.prod(1+x for x in rr)-1)*100,2) if rr else None
+ years=max(len(rets)/252,1/252)
+ return {"totalReturnPct":round((eq[-1]-1)*100,2),
+ "annualizedReturnPct":round((eq[-1]**(1/years)-1)*100,2) if eq[-1]>0 else -100,
+ "maxDrawdownPct":round(dd*100,2),"sharpe":round(sh,3) if sh is not None else None,
+ "trades":len(trades),"winRatePct":round(len(wins)/len(trades)*100,2) if trades else 0,
+ "profitFactor":round(sum(wins)/abs(sum(losses)),3) if losses and wins else None,
+ "marketRegimeReturnsPct":byreg}
+
+def main():
+ raw=json.loads((ROOT/"stock-pool-data.json").read_text(encoding="utf-8"))
+ items,audit=engine.prepare_stock_research_universe(raw)
+ if not audit.get("passed") or len(items)<50: raise RuntimeError("Universe gate failed: "+json.dumps(audit))
+ broad_code,broad,source=engine.fetch_broad_market_index([x.get("date") for x in raw.get("marketVane",[])])
+ regimes=ind.market_regimes(broad)
+ bycode={};dates_all=set();buy_events={};sell_events={}
+ for item in items:
+  bars=sorted(item.get("history") or [],key=lambda x:engine.normalize_market_date(x.get("date")))
+  feat,_,_=ind.build_features(bars)
+  closes=[float(b["close"]) for b in bars]
+  mas=[sum(closes[i-9:i+1])/10 if i>=9 else None for i in range(len(bars))]
+  rows=[]
+  for i,f in enumerate(feat):
+   d=f["date"];dates_all.add(d)
+   # 60-session volume-weighted closing-price distribution proxy (not exchange chip data).
+   lo=max(0,i-59); hist=bars[lo:i+1]
+   total=sum(float(z.get("volume") or 0) for z in hist)
+   profit=(sum(float(z.get("volume") or 0) for z in hist if float(z["close"])<=closes[i])/total*100) if total>0 else None
+   weighted=(sum(float(z.get("volume") or 0)*float(z["close"]) for z in hist)/total) if total>0 else None
+   concentration=((max(float(z["close"]) for z in hist)-min(float(z["close"]) for z in hist))/weighted) if weighted else None
+   prev=feat[i-1] if i else {}
+   macd=f["hist"]
+   rows.append({"date":d,"bar":bars[i],"close":closes[i],"ma10":mas[i],
+    "rsi":f["rsi14"],"volume_ratio":f["volume_ratio20"],"turnover_ratio":f["turnover_ratio20"],
+    "macd":macd,"macd_rising":macd is not None and prev.get("hist") is not None and macd>prev["hist"],
+    "macd_cross":macd is not None and prev.get("hist") is not None and prev["hist"]<=0<macd,
+    "k":f["k"],"d":f["d"],"kdj_cross":f["k"] is not None and f["d"] is not None and prev.get("k") is not None and prev.get("d") is not None and prev["k"]<=prev["d"] and f["k"]>f["d"],
+    "chip_profit":profit,"chip_concentration":concentration})
+  code=str(item["code"]);bycode[code]={x["date"]:x for x in rows}
+  for i in range(2,len(rows)-1):
+   a,b,c,nxt=rows[i-2],rows[i-1],rows[i],rows[i+1]
+   if None in (a["ma10"],b["ma10"],c["ma10"]):continue
+   if a["close"]<=a["ma10"] and b["close"]>b["ma10"] and c["close"]>c["ma10"]:
+    ev={"code":code,"row":nxt,"signal":c,"strength":c["close"]/c["ma10"]-1}
+    buy_events.setdefault(nxt["date"],[]).append(ev)
+   if b["close"]<b["ma10"] and c["close"]<c["ma10"]:
+    sell_events.setdefault(nxt["date"],[]).append(code)
+ dates=sorted(d for d in dates_all if d in regimes)
+ if len(dates)<500:raise RuntimeError("Insufficient aligned sessions: "+str(len(dates)))
+ def run(filter_fn):
+  cash=1.;pos={};eq=[];trades=[]
+  for day in dates:
+   for code in sell_events.get(day,[]):
+    if code not in pos:continue
+    row=bycode[code].get(day)
+    if not row:continue
+    op=float(row["bar"].get("open") or row["close"]);p=pos.pop(code)
+    proceeds=p["shares"]*op
+    trades.append({"code":code,"entryDate":p["date"],"exitDate":day,"returnPct":(proceeds/p["capital"]-1)*100})
+    cash+=proceeds
+   candidates=[e for e in buy_events.get(day,[]) if e["code"] not in pos and filter_fn(e["signal"])]
+   candidates.sort(key=lambda e:(-e["strength"],e["code"]))
+   for e in candidates:
+    if len(pos)>=SLOTS or cash<=1e-9:break
+    code=e["code"];row=e["row"];op=float(row["bar"].get("open") or row["close"])
+    prevclose=e["signal"]["close"]
+    if prevclose and op>=prevclose*1.095:continue
+    capital=min(cash,1/SLOTS);shares=capital/op;cash-=capital
+    pos[code]={"shares":shares,"capital":capital,"date":day}
+   nav=cash+sum(p["shares"]*(bycode[c].get(day,{}).get("close") or p["capital"]/p["shares"]) for c,p in pos.items())
+   eq.append(nav)
+  if dates:
+   day=dates[-1]
+   for code,p in pos.items():
+    row=bycode[code].get(day);px=row["close"] if row else p["capital"]/p["shares"]
+    trades.append({"code":code,"entryDate":p["date"],"exitDate":day,"returnPct":(p["shares"]*px/p["capital"]-1)*100,"reason":"期末估值"})
+  return stats(eq,trades,dates,regimes)
+ results={k:run(v) for k,v in FILTERS.items()}
+ ranked=sorted([{"filter":k,**v} for k,v in results.items()],key=lambda x:x.get("sharpe") if x.get("sharpe") is not None else -999,reverse=True)
+ report={"version":"ma10-auxiliary-factor-research.1","generatedAt":dt.datetime.now(dt.timezone.utc).isoformat(),
+ "dataAsOf":raw.get("asOf"),"universe":{"stocks":len(bycode),"sessions":len(dates),"start":dates[0],"end":dates[-1],"eligibleAudit":audit},
+ "method":{"entry":"Only prior close <= MA10 then two consecutive closes > MA10; fill next session open.",
+ "exit":"Only two consecutive closes < MA10; fill next session open. No indicator can trigger exits.",
+ "auxiliary":"Filters only gate entry candidates after MA10 confirmation.",
+ "costs":"Excluded by user request; results are gross returns before fees and slippage.",
+ "validation":"Single full-history comparison; no train/validation/test split per user request.",
+ "portfolio":"Four equal-capital slots; breakout strength ranking; idle cash retained.",
+ "chipProxy":"60-session volume-weighted closing-price distribution. Approximation only; not actual exchange chip distribution.",
+ "PE":"Not calculated: current historical daily dataset contains no point-in-time PE series; current PE cannot be backfilled as historical PE."},
+ "filters":list(FILTERS),"results":results,"rankingBySharpe":ranked,
+ "limitations":["Surviving-stock universe only; delisted/ST history not reconstructed.",
+ "Limit-up/down and suspended-trading execution approximations remain.",
+ "Gross results exclude all transaction fees and slippage.",
+ "Full-history ranking is exploratory and is not independent out-of-sample validation.",
+ "Chip distribution is a closing-price volume proxy, not actual shareholder cost distribution.",
+ "PE factor excluded because point-in-time historical PE is absent from the available dataset."],
+ "status":"RESEARCH_ONLY"}
+ OUT.write_text(json.dumps(report,ensure_ascii=False,indent=2),encoding="utf-8")
+ print(json.dumps({"asOf":report["dataAsOf"],"stocks":len(bycode),"sessions":len(dates),"top":ranked[:12]},ensure_ascii=False),flush=True)
+if __name__=="__main__":main()
