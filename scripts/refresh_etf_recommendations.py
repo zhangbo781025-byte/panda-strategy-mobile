@@ -10,6 +10,7 @@ import json
 import math
 import sys
 import time
+import threading
 import urllib.error
 import urllib.parse
 import urllib.request
@@ -239,6 +240,7 @@ ETF_POOL = [
 ]
 USER_AGENT = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/131.0 Safari/537.36"
 HEADERS = {"User-Agent": USER_AGENT, "Accept": "application/json,text/plain,*/*", "Referer": "https://quote.eastmoney.com/"}
+BAOSTOCK_LOCK = threading.Lock()
 FIELDS1 = "f1,f2,f3,f4,f5,f6"
 FIELDS2 = "f51,f52,f53,f54,f55,f56,f57,f58,f59,f60,f61"
 
@@ -338,18 +340,71 @@ def tencent_bars(code):
     return bars[-760:]
 
 
+def baostock_bars(code):
+    """Baostock ETF daily bars, explicitly requesting forward-adjusted prices."""
+    import baostock as bs
+    market = "sh" if code.startswith(("5", "6", "9")) else "sz"
+    bs_code = market + "." + code
+    with BAOSTOCK_LOCK:
+        login = bs.login()
+        if login.error_code != "0":
+            raise RuntimeError("Baostock login failed: " + login.error_msg)
+        try:
+            rs = bs.query_history_k_data_plus(
+                bs_code,
+                "date,code,open,high,low,close,volume,amount,adjustflag,turn",
+                start_date="2005-01-01",
+                end_date=dt.date.today().isoformat(),
+                frequency="d",
+                adjustflag="2",
+            )
+            if rs.error_code != "0":
+                raise RuntimeError("Baostock query failed: " + rs.error_msg)
+            bars = []
+            while rs.next():
+                row = dict(zip(rs.fields, rs.get_row_data()))
+                close = float(row.get("close") or 0)
+                if close <= 0:
+                    continue
+                bars.append({
+                    "date": row["date"],
+                    "open": float(row.get("open") or close),
+                    "close": close,
+                    "high": float(row.get("high") or close),
+                    "low": float(row.get("low") or close),
+                    "volume": float(row.get("volume") or 0),
+                    "amount": float(row.get("amount") or 0),
+                    "turnover": float(row["turn"]) if row.get("turn") not in (None, "") else None,
+                    "source": "Baostock ETF日K",
+                    "adjustment": "前复权",
+                })
+            if len(bars) < 61:
+                raise RuntimeError(f"Baostock前复权有效日K不足61根：{len(bars)}")
+            return bars[-760:]
+        finally:
+            bs.logout()
+
+
 def fetch_bars(item):
     code = item["code"]
     errors = []
-    for provider in (eastmoney_bars, tencent_bars, sina_bars):
+    unadjusted_fallback = None
+    # Do not stop at unadjusted Tencent/Sina data while adjusted sources remain.
+    for provider in (eastmoney_bars, tencent_bars, baostock_bars, sina_bars):
         for attempt in range(2 if provider is eastmoney_bars else 1):
             try:
                 bars = provider(code)
-                return item, bars
+                if bars and bars[-1].get("adjustment") == "前复权":
+                    return item, bars
+                if bars:
+                    unadjusted_fallback = bars
+                    errors.append(f"{provider.__name__}: returned unadjusted data")
             except Exception as exc:
                 errors.append(f"{provider.__name__}:{exc}")
                 if attempt == 0 and provider is eastmoney_bars:
                     time.sleep(0.4)
+    if unadjusted_fallback:
+        return item, unadjusted_fallback
     raise RuntimeError("；".join(errors))
 
 
