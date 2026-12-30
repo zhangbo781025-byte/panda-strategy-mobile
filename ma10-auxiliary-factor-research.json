@@ -1,6 +1,6 @@
 {
   "version": "ma10-auxiliary-factor-research.9",
-  "generatedAt": "2026-12-30T00:34:09.122561+00:00",
+  "generatedAt": "2026-12-30T00:58:39.252692+00:00",
   "dataAsOf": "2026-12-29",
   "universe": {
     "stocks": 88,
@@ -608,6 +608,15 @@
       "volumeCoverageByTurnoverPct": 97.88,
       "turnoverCoverageByVolumePct": 98.61
     }
+  },
+  "ma10EntryEventOverlap": {
+    "ma10BuyEvents": 4098,
+    "volumeBandEvents": 992,
+    "turnoverBandEvents": 978,
+    "bothBandsEvents": 967,
+    "jaccardPct": 96.41,
+    "volumeCoverageByTurnoverPct": 97.48,
+    "turnoverCoverageByVolumePct": 98.88
   },
   "filters": [
     "MA10基准",
