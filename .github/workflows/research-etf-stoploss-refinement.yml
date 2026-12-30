@@ -1,0 +1,38 @@
+name: ETF stop-loss precision refinement
+on:
+  push:
+    paths:
+      - "scripts/research_etf_stoploss_refinement.py"
+      - ".github/workflows/research-etf-stoploss-refinement.yml"
+      - "recommendations.json"
+      - "stock-pool-data.json"
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: panda-etf-stoploss-refinement
+  cancel-in-progress: true
+jobs:
+  research:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Compile and run ETF stop-loss precision refinement
+        run: |
+          python3 -m py_compile scripts/research_etf_ma10.py scripts/research_etf_stoploss_refinement.py
+          python3 scripts/research_etf_stoploss_refinement.py
+      - name: Publish ETF stop-loss refinement
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+users.noreply.github.com"
+          git add etf-stoploss-refinement.json
+          if git diff --cached --quiet; then
+            echo "ETF stop-loss refinement unchanged."
+          else
+            git commit -m "Publish ETF stop-loss precision refinement"
+            git pull --rebase origin main
+            git push
+          fi
