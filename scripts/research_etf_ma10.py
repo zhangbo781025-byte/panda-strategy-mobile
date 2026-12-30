@@ -316,6 +316,32 @@ def main():
         if i%150==0:
             print(f"Precision-refined {i}/{len(precision_configs)} ETF configurations",flush=True)
     evaluated.extend(precision_evaluated)
+
+    # V3.1: focused local refinement around the strongest V3.0 configuration.
+    # Keep MA10x2 as the only entry trigger; refine liquidity, amount-ratio and volatility boundaries.
+    local_configs=[]
+    local_seen=set()
+    for liq in (10_000_000, 15_000_000, 20_000_000, 25_000_000, 30_000_000):
+        for amount_ratio in (0.8, 0.9, 1.0, 1.1, 1.2):
+            for vol_cap in (38, 39, 40, 41, 42):
+                for market_mode in ("ma10x2", "ma10x2_ma20"):
+                    for score_mode in ("slow", "balanced", "fast"):
+                        cfg={"min_amount20":liq,"min_amount_ratio":amount_ratio,
+                             "max_volatility":vol_cap,"rsi_band":None,
+                             "market":market_mode,"score":score_mode}
+                        key=json.dumps(cfg,sort_keys=True)
+                        if key not in local_seen:
+                            local_seen.add(key)
+                            local_configs.append(cfg)
+    local_evaluated=[]
+    for i,cfg in enumerate(local_configs,1):
+        stats=simulate(dates,features,market,cfg)
+        dd=abs(stats["maxDrawdownPct"] or 0)
+        objective=(stats["totalReturnPct"] or -999)-0.35*dd+0.10*(stats["sharpe"] or 0)
+        local_evaluated.append({"config":cfg,**stats,"objective":round(objective,4)})
+        if i%150==0:
+            print(f"V3.1 local-refined {i}/{len(local_configs)} ETF configurations",flush=True)
+    evaluated.extend(local_evaluated)
     by_objective = sorted(evaluated, key=lambda x: x["objective"], reverse=True)
     by_return = sorted(evaluated, key=lambda x: (x["totalReturnPct"], x["sharpe"] or -999), reverse=True)
     by_sharpe = sorted(evaluated, key=lambda x: (x["sharpe"] or -999, x["maxDrawdownPct"]), reverse=True)
@@ -334,7 +360,7 @@ def main():
             })
         parameter_summary[key] = values
     report = {
-        "version": "etf-ma10.3.0",
+        "version": "etf-ma10.4.0",
         "generatedAt": dt.datetime.now(dt.timezone.utc).isoformat(),
         "dataAsOf": source.get("asOf"),
         "universe": {"requested": 44, "usable": len(items), "tickers": audit},
@@ -353,13 +379,17 @@ def main():
             ]
         },
         "baselinePureMA10Top4": baseline_result,
-        "configurationsTested": len(configs) + len(fine_configs) + len(precision_configs),
+        "configurationsTested": len(configs) + len(fine_configs) + len(precision_configs) + len(local_configs),
         "precisionConfigurationsTested": len(precision_configs),
+        "localRefinementConfigurationsTested": len(local_configs),
+        "localRefinementTop20ByObjective": sorted(local_evaluated,key=lambda x:x["objective"],reverse=True)[:20],
+        "localRefinementTop20ByReturn": sorted(local_evaluated,key=lambda x:(x["totalReturnPct"],x["sharpe"] or -999),reverse=True)[:20],
         "precisionTop20ByObjective": sorted(precision_evaluated,key=lambda x:x["objective"],reverse=True)[:20],
         "precisionTop20ByReturn": sorted(precision_evaluated,key=lambda x:(x["totalReturnPct"],x["sharpe"] or -999),reverse=True)[:20],
         "riskControlledMaxDrawdown25Pct": risk_controlled[:20],
         "broadConfigurationsTested": len(configs),
         "fineConfigurationsTested": len(fine_configs),
+        "localRefinementConfigurationsTested": len(local_configs),
         "rankingObjective": "full-period return - 0.35 * absolute max drawdown + 0.10 * Sharpe; research ranking only, not a validation claim",
         "bestBalancedObjective": by_objective[0] if by_objective else None,
         "top20ByObjective": by_objective[:20],
@@ -373,8 +403,9 @@ def main():
     OUT.write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     print(json.dumps({
         "version": report["version"], "dataAsOf": report["dataAsOf"],
-        "usableEtfs": len(items), "configurationsTested": len(configs) + len(fine_configs) + len(precision_configs),
+        "usableEtfs": len(items), "configurationsTested": len(configs) + len(fine_configs) + len(precision_configs) + len(local_configs),
         "precisionConfigurationsTested": len(precision_configs),
+        "localRefinementConfigurationsTested": len(local_configs),
         "baseline": baseline_result, "bestBalancedObjective": report["bestBalancedObjective"]
     }, ensure_ascii=False), flush=True)
 
