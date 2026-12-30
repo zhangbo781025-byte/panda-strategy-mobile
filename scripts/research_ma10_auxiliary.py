@@ -261,7 +261,8 @@ def main():
  "Same-day re-entry into a symbol just sold is blocked to avoid artificial churn.",
  "Fine-grid comparisons include RSI, volume/turnover ratio bands, and MACD-cross intersections; exploratory screening only.",
  "Second refinement adds narrower RSI/participation bands and MACD-cross conjunctions with volume and turnover ratios.",
- "Third refinement locally searches RSI and volume/turnover ratio thresholds around the strongest previous bands.",\n "Fourth refinement uses denser RSI/volume/turnover grids and reports Pearson/Spearman correlations and signal overlap for the two participation proxies.",
+ "Third refinement locally searches RSI and volume/turnover ratio thresholds around the strongest previous bands.",
+ "Fourth refinement uses denser RSI/volume/turnover grids and reports Pearson/Spearman correlations and signal overlap for the two participation proxies.",
  "Chip distribution is a closing-price volume proxy, not actual shareholder cost distribution.",
  "PE factor excluded because point-in-time historical PE is absent from the available dataset."],
  "status":"RESEARCH_ONLY"}
