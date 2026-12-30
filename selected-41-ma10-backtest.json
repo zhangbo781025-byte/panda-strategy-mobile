@@ -1,6 +1,6 @@
 {
-  "version": "selected-41-ma10.11.0",
-  "generatedAt": "2026-12-30T03:37:02.612011+00:00",
+  "version": "selected-41-ma10.12.0",
+  "generatedAt": "2026-12-30T03:40:17.774545+00:00",
   "dataAsOf": "2026-12-29",
   "requestedCount": 41,
   "testedCount": 41,
@@ -322,7 +322,7 @@
   },
   "broadMarketReference": {
     "code": "000001",
-    "source": "东方财富",
+    "source": "腾讯财经",
     "bars": 760,
     "firstDate": "2023-11-14",
     "lastDate": "2026-12-30"
@@ -411,8 +411,9 @@
     "combinedFilters": 588,
     "additionalSingleFactorGridFilters": 144,
     "additionalNarrowIntervalGridFilters": 192,
-    "totalGridFilters": 924,
-    "purpose": "separate volume-only and turnover-only grids, then refine intervals around RSI49-67 candidates under unchanged MA10-confirmed signals"
+    "additionalFocusedRSI49_67GridFilters": 284,
+    "totalGridFilters": 1208,
+    "purpose": "refine RSI49-67 volume-only and turnover-only intervals and matched two-factor ranges under unchanged MA10-confirmed signals"
   },
   "independentFactorTests": [
     "仅量比1.2-1.8",
@@ -2713,7 +2714,7 @@
     "stocksWithEvents": 41
   },
   "fineGrid": {
-    "filtersTested": 924,
+    "filtersTested": 1208,
     "summaryByFilter": {
       "RSI47-66+量比1.1-1.7+换手比1.1-1.7": {
         "allRequested": {
@@ -21194,11 +21195,5721 @@
           "medianSharpe": 0.313,
           "totalTrades": 330
         }
+      },
+      "RSI48-67+精细单独量比0.95-1.45": {
+        "allRequested": {
+          "stocksTested": 41,
+          "positiveStocks": 23,
+          "medianTotalReturnPct": 1.82,
+          "meanTotalReturnPct": 19.73,
+          "medianMaxDrawdownPct": -21.94,
+          "medianSharpe": 0.123,
+          "totalTrades": 435
+        },
+        "fullHistoryOnly": {
+          "stocksTested": 39,
+          "positiveStocks": 23,
+          "medianTotalReturnPct": 2.18,
+          "meanTotalReturnPct": 20.74,
+          "medianMaxDrawdownPct": -21.98,
+          "medianSharpe": 0.123,
+          "totalTrades": 435
+        }
+      },
+      "RSI48-67+精细单独量比1.05-1.55": {
+        "allRequested": {
+          "stocksTested": 41,
+          "positiveStocks": 27,
+          "medianTotalReturnPct": 9.57,
+          "meanTotalReturnPct": 26.59,
+          "medianMaxDrawdownPct": -19.74,
+          "medianSharpe": 0.346,
+          "totalTrades": 346
+        },
+        "fullHistoryOnly": {
+          "stocksTested": 39,
+          "positiveStocks": 26,
+          "medianTotalReturnPct": 9.57,
+          "meanTotalReturnPct": 27.44,
+          "medianMaxDrawdownPct": -20.72,
+          "medianSharpe": 0.343,
+          "totalTrades": 345
+        }
+      },
+      "RSI48-67+精细单独量比1.05-1.6": {
+        "allRequested": {
+          "stocksTested": 41,
+          "positiveStocks": 29,
+          "medianTotalReturnPct": 9.68,
+          "meanTotalReturnPct": 28.39,
+          "medianMaxDrawdownPct": -20.72,
+          "medianSharpe": 0.34,
+          "totalTrades": 371
+        },
+        "fullHistoryOnly": {
+          "stocksTested": 39,
+          "positiveStocks": 28,
+          "medianTotalReturnPct": 9.68,
+          "meanTotalReturnPct": 29.33,
+          "medianMaxDrawdownPct": -21.05,
+          "medianSharpe": 0.336,
+          "totalTrades": 370
+        }
+      },
+      "RSI48-67+精细单独量比1.1-1.6": {
+        "allRequested": {
+          "stocksTested": 41,
+          "positiveStocks": 29,
+          "medianTotalReturnPct": 9.43,
+          "meanTotalReturnPct": 24.62,
+          "medianMaxDrawdownPct": -17.5,
+          "medianSharpe": 0.387,
+          "totalTrades": 322
+        },
+        "fullHistoryOnly": {
+          "stocksTested": 39,
+          "positiveStocks": 28,
+          "medianTotalReturnPct": 9.43,
+          "meanTotalReturnPct": 25.36,
+          "medianMaxDrawdownPct": -18.85,
+          "medianSharpe": 0.382,
+          "totalTrades": 321
+        }
+      },
+      "RSI48-67+精细单独量比1.15-1.55": {
+        "allRequested": {
+          "stocksTested": 41,
+          "positiveStocks": 25,
+          "medianTotalReturnPct": 8.85,
+          "meanTotalReturnPct": 21.35,
+          "medianMaxDrawdownPct": -14.71,
+          "medianSharpe": 0.315,
+          "totalTrades": 256
+        },
+        "fullHistoryOnly": {
+          "stocksTested": 39,
+          "positiveStocks": 24,
+          "medianTotalReturnPct": 8.85,
+          "meanTotalReturnPct": 21.92,
+          "medianMaxDrawdownPct": -15.4,
+          "medianSharpe": 0.308,
+          "totalTrades": 255
+        }
+      },
+      "RSI48-67+精细单独量比1.15-1.65": {
+        "allRequested": {
+          "stocksTested": 41,
+          "positiveStocks": 24,
+          "medianTotalReturnPct": 6.68,
+          "meanTotalReturnPct": 20.65,
+          "medianMaxDrawdownPct": -15.94,
+          "medianSharpe": 0.256,
+          "totalTrades": 302
+        },
+        "fullHistoryOnly": {
+          "stocksTested": 39,
+          "positiveStocks": 23,
+          "medianTotalReturnPct": 6.68,
+          "meanTotalReturnPct": 21.19,
+          "medianMaxDrawdownPct": -16.07,
+          "medianSharpe": 0.251,
+          "totalTrades": 301
+        }
+      },
+      "RSI48-67+精细单独量比1.2-1.6": {
+        "allRequested": {
+          "stocksTested": 41,
+          "positiveStocks": 27,
+          "medianTotalReturnPct": 11.66,
+          "meanTotalReturnPct": 23.23,
+          "medianMaxDrawdownPct": -15.94,
+          "medianSharpe": 0.349,
+          "totalTrades": 241
+        },
+        "fullHistoryOnly": {
+          "stocksTested": 39,
+          "positiveStocks": 26,
+          "medianTotalReturnPct": 11.66,
+          "meanTotalReturnPct": 23.9,
+          "medianMaxDrawdownPct": -16.07,
+          "medianSharpe": 0.336,
+          "totalTrades": 240
+        }
+      },
+      "RSI48-67+精细单独量比1.25-1.65": {
+        "allRequested": {
+          "stocksTested": 41,
+          "positiveStocks": 25,
+          "medianTotalReturnPct": 2.64,
+          "meanTotalReturnPct": 15.33,
+          "medianMaxDrawdownPct": -13.96,
+          "medianSharpe": 0.214,
+          "totalTrades": 223
+        },
+        "fullHistoryOnly": {
+          "stocksTested": 39,
+          "positiveStocks": 24,
+          "medianTotalReturnPct": 2.64,
+          "meanTotalReturnPct": 15.6,
+          "medianMaxDrawdownPct": -14.41,
+          "medianSharpe": 0.182,
+          "totalTrades": 222
+        }
+      },
+      "RSI48-67+精细单独量比1.25-1.75": {
+        "allRequested": {
+          "stocksTested": 41,
+          "positiveStocks": 26,
+          "medianTotalReturnPct": 3.41,
+          "meanTotalReturnPct": 19.15,
+          "medianMaxDrawdownPct": -15.01,
+          "medianSharpe": 0.214,
+          "totalTrades": 260
+        },
+        "fullHistoryOnly": {
+          "stocksTested": 39,
+          "positiveStocks": 25,
+          "medianTotalReturnPct": 3.41,
+          "meanTotalReturnPct": 19.62,
+          "medianMaxDrawdownPct": -16.07,
+          "medianSharpe": 0.182,
+          "totalTrades": 259
+        }
+      },
+      "RSI48-67+精细单独量比1.35-1.85": {
+        "allRequested": {
+          "stocksTested": 41,
+          "positiveStocks": 25,
+          "medianTotalReturnPct": 5.98,
+          "meanTotalReturnPct": 13.97,
+          "medianMaxDrawdownPct": -14.41,
+          "medianSharpe": 0.234,
+          "totalTrades": 209
+        },
+        "fullHistoryOnly": {
+          "stocksTested": 39,
+          "positiveStocks": 24,
+          "medianTotalReturnPct": 5.98,
+          "meanTotalReturnPct": 14.16,
+          "medianMaxDrawdownPct": -14.81,
+          "medianSharpe": 0.224,
+          "totalTrades": 208
+        }
+      },
+      "RSI48-67+精细单独量比1.4-2": {
+        "allRequested": {
+          "stocksTested": 41,
+          "positiveStocks": 21,
+          "medianTotalReturnPct": 0.89,
+          "meanTotalReturnPct": 9.61,
+          "medianMaxDrawdownPct": -14.81,
+          "medianSharpe": 0.162,
+          "totalTrades": 204
+        },
+        "fullHistoryOnly": {
+          "stocksTested": 39,
+          "positiveStocks": 20,
+          "medianTotalReturnPct": 0.89,
+          "meanTotalReturnPct": 9.58,
+          "medianMaxDrawdownPct": -15.04,
+          "medianSharpe": 0.1,
+          "totalTrades": 203
+        }
+      },
+      "RSI48-67+精细单独换手比0.95-1.45": {
+        "allRequested": {
+          "stocksTested": 41,
+          "positiveStocks": 22,
+          "medianTotalReturnPct": 1.41,
+          "meanTotalReturnPct": 19.09,
+          "medianMaxDrawdownPct": -21.94,
+          "medianSharpe": 0.116,
+          "totalTrades": 432
+        },
+        "fullHistoryOnly": {
+          "stocksTested": 39,
+          "positiveStocks": 22,
+          "medianTotalReturnPct": 1.82,
+          "meanTotalReturnPct": 20.07,
+          "medianMaxDrawdownPct": -21.98,
+          "medianSharpe": 0.116,
+          "totalTrades": 432
+        }
+      },
+      "RSI48-67+精细单独换手比1.05-1.55": {
+        "allRequested": {
+          "stocksTested": 41,
+          "positiveStocks": 27,
+          "medianTotalReturnPct": 9.87,
+          "meanTotalReturnPct": 26.26,
+          "medianMaxDrawdownPct": -19.74,
+          "medianSharpe": 0.346,
+          "totalTrades": 346
+        },
+        "fullHistoryOnly": {
+          "stocksTested": 39,
+          "positiveStocks": 26,
+          "medianTotalReturnPct": 9.87,
+          "meanTotalReturnPct": 27.09,
+          "medianMaxDrawdownPct": -20.72,
+          "medianSharpe": 0.343,
+          "totalTrades": 345
+        }
+      },
+      "RSI48-67+精细单独换手比1.05-1.6": {
+        "allRequested": {
+          "stocksTested": 41,
+          "positiveStocks": 28,
+          "medianTotalReturnPct": 9.37,
+          "meanTotalReturnPct": 27.32,
+          "medianMaxDrawdownPct": -20.72,
+          "medianSharpe": 0.286,
+          "totalTrades": 372
+        },
+        "fullHistoryOnly": {
+          "stocksTested": 39,
+          "positiveStocks": 27,
+          "medianTotalReturnPct": 9.37,
+          "meanTotalReturnPct": 28.2,
+          "medianMaxDrawdownPct": -21.05,
+          "medianSharpe": 0.279,
+          "totalTrades": 371
+        }
+      },
+      "RSI48-67+精细单独换手比1.1-1.6": {
+        "allRequested": {
+          "stocksTested": 41,
+          "positiveStocks": 28,
+          "medianTotalReturnPct": 9.32,
+          "meanTotalReturnPct": 23.67,
+          "medianMaxDrawdownPct": -17.5,
+          "medianSharpe": 0.374,
+          "totalTrades": 320
+        },
+        "fullHistoryOnly": {
+          "stocksTested": 39,
+          "positiveStocks": 27,
+          "medianTotalReturnPct": 9.32,
+          "meanTotalReturnPct": 24.36,
+          "medianMaxDrawdownPct": -18.85,
+          "medianSharpe": 0.367,
+          "totalTrades": 319
+        }
+      },
+      "RSI48-67+精细单独换手比1.15-1.55": {
+        "allRequested": {
+          "stocksTested": 41,
+          "positiveStocks": 26,
+          "medianTotalReturnPct": 10.27,
+          "meanTotalReturnPct": 21.51,
+          "medianMaxDrawdownPct": -14.71,
+          "medianSharpe": 0.34,
+          "totalTrades": 255
+        },
+        "fullHistoryOnly": {
+          "stocksTested": 39,
+          "positiveStocks": 25,
+          "medianTotalReturnPct": 10.27,
+          "meanTotalReturnPct": 22.09,
+          "medianMaxDrawdownPct": -15.4,
+          "medianSharpe": 0.321,
+          "totalTrades": 254
+        }
+      },
+      "RSI48-67+精细单独换手比1.15-1.65": {
+        "allRequested": {
+          "stocksTested": 41,
+          "positiveStocks": 25,
+          "medianTotalReturnPct": 4.69,
+          "meanTotalReturnPct": 20.01,
+          "medianMaxDrawdownPct": -15.94,
+          "medianSharpe": 0.232,
+          "totalTrades": 303
+        },
+        "fullHistoryOnly": {
+          "stocksTested": 39,
+          "positiveStocks": 24,
+          "medianTotalReturnPct": 4.69,
+          "meanTotalReturnPct": 20.52,
+          "medianMaxDrawdownPct": -16.07,
+          "medianSharpe": 0.203,
+          "totalTrades": 302
+        }
+      },
+      "RSI48-67+精细单独换手比1.2-1.6": {
+        "allRequested": {
+          "stocksTested": 41,
+          "positiveStocks": 27,
+          "medianTotalReturnPct": 8.69,
+          "meanTotalReturnPct": 21.8,
+          "medianMaxDrawdownPct": -15.94,
+          "medianSharpe": 0.349,
+          "totalTrades": 241
+        },
+        "fullHistoryOnly": {
+          "stocksTested": 39,
+          "positiveStocks": 26,
+          "medianTotalReturnPct": 8.69,
+          "meanTotalReturnPct": 22.4,
+          "medianMaxDrawdownPct": -16.07,
+          "medianSharpe": 0.336,
+          "totalTrades": 240
+        }
+      },
+      "RSI48-67+精细单独换手比1.25-1.65": {
+        "allRequested": {
+          "stocksTested": 41,
+          "positiveStocks": 25,
+          "medianTotalReturnPct": 2.64,
+          "meanTotalReturnPct": 14.12,
+          "medianMaxDrawdownPct": -14.41,
+          "medianSharpe": 0.17,
+          "totalTrades": 225
+        },
+        "fullHistoryOnly": {
+          "stocksTested": 39,
+          "positiveStocks": 24,
+          "medianTotalReturnPct": 2.64,
+          "meanTotalReturnPct": 14.33,
+          "medianMaxDrawdownPct": -14.71,
+          "medianSharpe": 0.159,
+          "totalTrades": 224
+        }
+      },
+      "RSI48-67+精细单独换手比1.25-1.75": {
+        "allRequested": {
+          "stocksTested": 41,
+          "positiveStocks": 26,
+          "medianTotalReturnPct": 3.88,
+          "meanTotalReturnPct": 18.29,
+          "medianMaxDrawdownPct": -15.01,
+          "medianSharpe": 0.188,
+          "totalTrades": 257
+        },
+        "fullHistoryOnly": {
+          "stocksTested": 39,
+          "positiveStocks": 25,
+          "medianTotalReturnPct": 3.88,
+          "meanTotalReturnPct": 18.71,
+          "medianMaxDrawdownPct": -15.56,
+          "medianSharpe": 0.182,
+          "totalTrades": 256
+        }
+      },
+      "RSI48-67+精细单独换手比1.35-1.85": {
+        "allRequested": {
+          "stocksTested": 41,
+          "positiveStocks": 26,
+          "medianTotalReturnPct": 5.98,
+          "meanTotalReturnPct": 12.79,
+          "medianMaxDrawdownPct": -13.24,
+          "medianSharpe": 0.234,
+          "totalTrades": 204
+        },
+        "fullHistoryOnly": {
+          "stocksTested": 39,
+          "positiveStocks": 25,
+          "medianTotalReturnPct": 5.98,
+          "meanTotalReturnPct": 12.93,
+          "medianMaxDrawdownPct": -14.41,
+          "medianSharpe": 0.224,
+          "totalTrades": 203
+        }
+      },
+      "RSI48-67+精细单独换手比1.4-2": {
+        "allRequested": {
+          "stocksTested": 41,
+          "positiveStocks": 21,
+          "medianTotalReturnPct": 0.89,
+          "meanTotalReturnPct": 8.26,
+          "medianMaxDrawdownPct": -14.81,
+          "medianSharpe": 0.142,
+          "totalTrades": 199
+        },
+        "fullHistoryOnly": {
+          "stocksTested": 39,
+          "positiveStocks": 20,
+          "medianTotalReturnPct": 0.89,
+          "meanTotalReturnPct": 8.17,
+          "medianMaxDrawdownPct": -14.85,
+          "medianSharpe": 0.1,
+          "totalTrades": 198
+        }
+      },
+      "RSI48-67+精细量比1.05-1.55+换手比1.05-1.55": {
+        "allRequested": {
+          "stocksTested": 41,
+          "positiveStocks": 27,
+          "medianTotalReturnPct": 9.87,
+          "meanTotalReturnPct": 26.63,
+          "medianMaxDrawdownPct": -19.74,
+          "medianSharpe": 0.346,
+          "totalTrades": 343
+        },
+        "fullHistoryOnly": {
+          "stocksTested": 39,
+          "positiveStocks": 26,
+          "medianTotalReturnPct": 9.87,
+          "meanTotalReturnPct": 27.48,
+          "medianMaxDrawdownPct": -20.72,
+          "medianSharpe": 0.343,
+          "totalTrades": 342
+        }
+      },
+      "RSI48-67+精细量比1.05-1.55+换手比1.1-1.6": {
+        "allRequested": {
+          "stocksTested": 41,
+          "positiveStocks": 29,
+          "medianTotalReturnPct": 9.57,
+          "meanTotalReturnPct": 23.0,
+          "medianMaxDrawdownPct": -16.79,
+          "medianSharpe": 0.338,
+          "totalTrades": 293
+        },
+        "fullHistoryOnly": {
+          "stocksTested": 39,
+          "positiveStocks": 28,
+          "medianTotalReturnPct": 9.57,
+          "meanTotalReturnPct": 23.66,
+          "medianMaxDrawdownPct": -16.94,
+          "medianSharpe": 0.308,
+          "totalTrades": 292
+        }
+      },
+      "RSI48-67+精细量比1.05-1.55+换手比1.15-1.65": {
+        "allRequested": {
+          "stocksTested": 41,
+          "positiveStocks": 26,
+          "medianTotalReturnPct": 10.27,
+          "meanTotalReturnPct": 21.71,
+          "medianMaxDrawdownPct": -14.71,
+          "medianSharpe": 0.34,
+          "totalTrades": 255
+        },
+        "fullHistoryOnly": {
+          "stocksTested": 39,
+          "positiveStocks": 25,
+          "medianTotalReturnPct": 10.27,
+          "meanTotalReturnPct": 22.31,
+          "medianMaxDrawdownPct": -15.4,
+          "medianSharpe": 0.321,
+          "totalTrades": 254
+        }
+      },
+      "RSI48-67+精细量比1.05-1.55+换手比1.2-1.6": {
+        "allRequested": {
+          "stocksTested": 41,
+          "positiveStocks": 27,
+          "medianTotalReturnPct": 6.19,
+          "meanTotalReturnPct": 20.8,
+          "medianMaxDrawdownPct": -14.0,
+          "medianSharpe": 0.249,
+          "totalTrades": 215
+        },
+        "fullHistoryOnly": {
+          "stocksTested": 39,
+          "positiveStocks": 26,
+          "medianTotalReturnPct": 6.19,
+          "meanTotalReturnPct": 21.35,
+          "medianMaxDrawdownPct": -14.71,
+          "medianSharpe": 0.22,
+          "totalTrades": 214
+        }
+      },
+      "RSI48-67+精细量比1.05-1.55+换手比1.25-1.65": {
+        "allRequested": {
+          "stocksTested": 41,
+          "positiveStocks": 26,
+          "medianTotalReturnPct": 4.46,
+          "meanTotalReturnPct": 15.02,
+          "medianMaxDrawdownPct": -11.75,
+          "medianSharpe": 0.3,
+          "totalTrades": 176
+        },
+        "fullHistoryOnly": {
+          "stocksTested": 39,
+          "positiveStocks": 25,
+          "medianTotalReturnPct": 4.46,
+          "meanTotalReturnPct": 15.27,
+          "medianMaxDrawdownPct": -11.98,
+          "medianSharpe": 0.283,
+          "totalTrades": 175
+        }
+      },
+      "RSI48-67+精细量比1.05-1.55+换手比1.25-1.75": {
+        "allRequested": {
+          "stocksTested": 41,
+          "positiveStocks": 26,
+          "medianTotalReturnPct": 4.46,
+          "meanTotalReturnPct": 15.02,
+          "medianMaxDrawdownPct": -11.75,
+          "medianSharpe": 0.3,
+          "totalTrades": 176
+        },
+        "fullHistoryOnly": {
+          "stocksTested": 39,
+          "positiveStocks": 25,
+          "medianTotalReturnPct": 4.46,
+          "meanTotalReturnPct": 15.27,
+          "medianMaxDrawdownPct": -11.98,
+          "medianSharpe": 0.283,
+          "totalTrades": 175
+        }
+      },
+      "RSI48-67+精细量比1.05-1.55+换手比1.35-1.85": {
+        "allRequested": {
+          "stocksTested": 41,
+          "positiveStocks": 21,
+          "medianTotalReturnPct": 0.99,
+          "meanTotalReturnPct": 7.36,
+          "medianMaxDrawdownPct": -8.14,
+          "medianSharpe": 0.196,
+          "totalTrades": 105
+        },
+        "fullHistoryOnly": {
+          "stocksTested": 39,
+          "positiveStocks": 20,
+          "medianTotalReturnPct": 0.99,
+          "meanTotalReturnPct": 7.22,
+          "medianMaxDrawdownPct": -8.28,
+          "medianSharpe": 0.154,
+          "totalTrades": 104
+        }
+      },
+      "RSI48-67+精细量比1.1-1.6+换手比1.05-1.55": {
+        "allRequested": {
+          "stocksTested": 41,
+          "positiveStocks": 29,
+          "medianTotalReturnPct": 9.57,
+          "meanTotalReturnPct": 22.9,
+          "medianMaxDrawdownPct": -16.79,
+          "medianSharpe": 0.338,
+          "totalTrades": 295
+        },
+        "fullHistoryOnly": {
+          "stocksTested": 39,
+          "positiveStocks": 28,
+          "medianTotalReturnPct": 9.57,
+          "meanTotalReturnPct": 23.56,
+          "medianMaxDrawdownPct": -16.94,
+          "medianSharpe": 0.308,
+          "totalTrades": 294
+        }
+      },
+      "RSI48-67+精细量比1.1-1.6+换手比1.1-1.6": {
+        "allRequested": {
+          "stocksTested": 41,
+          "positiveStocks": 28,
+          "medianTotalReturnPct": 9.32,
+          "meanTotalReturnPct": 24.03,
+          "medianMaxDrawdownPct": -17.5,
+          "medianSharpe": 0.374,
+          "totalTrades": 317
+        },
+        "fullHistoryOnly": {
+          "stocksTested": 39,
+          "positiveStocks": 27,
+          "medianTotalReturnPct": 9.32,
+          "meanTotalReturnPct": 24.75,
+          "medianMaxDrawdownPct": -18.85,
+          "medianSharpe": 0.367,
+          "totalTrades": 316
+        }
+      },
+      "RSI48-67+精细量比1.1-1.6+换手比1.15-1.65": {
+        "allRequested": {
+          "stocksTested": 41,
+          "positiveStocks": 25,
+          "medianTotalReturnPct": 8.97,
+          "meanTotalReturnPct": 22.78,
+          "medianMaxDrawdownPct": -15.94,
+          "medianSharpe": 0.352,
+          "totalTrades": 279
+        },
+        "fullHistoryOnly": {
+          "stocksTested": 39,
+          "positiveStocks": 24,
+          "medianTotalReturnPct": 8.97,
+          "meanTotalReturnPct": 23.43,
+          "medianMaxDrawdownPct": -16.07,
+          "medianSharpe": 0.344,
+          "totalTrades": 278
+        }
+      },
+      "RSI48-67+精细量比1.1-1.6+换手比1.2-1.6": {
+        "allRequested": {
+          "stocksTested": 41,
+          "positiveStocks": 27,
+          "medianTotalReturnPct": 11.66,
+          "meanTotalReturnPct": 22.19,
+          "medianMaxDrawdownPct": -15.94,
+          "medianSharpe": 0.349,
+          "totalTrades": 239
+        },
+        "fullHistoryOnly": {
+          "stocksTested": 39,
+          "positiveStocks": 26,
+          "medianTotalReturnPct": 11.66,
+          "meanTotalReturnPct": 22.81,
+          "medianMaxDrawdownPct": -16.07,
+          "medianSharpe": 0.336,
+          "totalTrades": 238
+        }
+      },
+      "RSI48-67+精细量比1.1-1.6+换手比1.25-1.65": {
+        "allRequested": {
+          "stocksTested": 41,
+          "positiveStocks": 27,
+          "medianTotalReturnPct": 4.46,
+          "meanTotalReturnPct": 16.36,
+          "medianMaxDrawdownPct": -14.41,
+          "medianSharpe": 0.318,
+          "totalTrades": 200
+        },
+        "fullHistoryOnly": {
+          "stocksTested": 39,
+          "positiveStocks": 26,
+          "medianTotalReturnPct": 4.46,
+          "meanTotalReturnPct": 16.68,
+          "medianMaxDrawdownPct": -14.43,
+          "medianSharpe": 0.274,
+          "totalTrades": 199
+        }
+      },
+      "RSI48-67+精细量比1.1-1.6+换手比1.25-1.75": {
+        "allRequested": {
+          "stocksTested": 41,
+          "positiveStocks": 27,
+          "medianTotalReturnPct": 4.46,
+          "meanTotalReturnPct": 16.36,
+          "medianMaxDrawdownPct": -14.41,
+          "medianSharpe": 0.318,
+          "totalTrades": 200
+        },
+        "fullHistoryOnly": {
+          "stocksTested": 39,
+          "positiveStocks": 26,
+          "medianTotalReturnPct": 4.46,
+          "meanTotalReturnPct": 16.68,
+          "medianMaxDrawdownPct": -14.43,
+          "medianSharpe": 0.274,
+          "totalTrades": 199
+        }
+      },
+      "RSI48-67+精细量比1.1-1.6+换手比1.35-1.85": {
+        "allRequested": {
+          "stocksTested": 41,
+          "positiveStocks": 22,
+          "medianTotalReturnPct": 1.76,
+          "meanTotalReturnPct": 9.04,
+          "medianMaxDrawdownPct": -10.07,
+          "medianSharpe": 0.154,
+          "totalTrades": 129
+        },
+        "fullHistoryOnly": {
+          "stocksTested": 39,
+          "positiveStocks": 21,
+          "medianTotalReturnPct": 1.76,
+          "meanTotalReturnPct": 8.98,
+          "medianMaxDrawdownPct": -10.25,
+          "medianSharpe": 0.149,
+          "totalTrades": 128
+        }
+      },
+      "RSI48-67+精细量比1.15-1.65+换手比1.05-1.55": {
+        "allRequested": {
+          "stocksTested": 41,
+          "positiveStocks": 25,
+          "medianTotalReturnPct": 8.85,
+          "meanTotalReturnPct": 21.33,
+          "medianMaxDrawdownPct": -14.71,
+          "medianSharpe": 0.315,
+          "totalTrades": 254
+        },
+        "fullHistoryOnly": {
+          "stocksTested": 39,
+          "positiveStocks": 24,
+          "medianTotalReturnPct": 8.85,
+          "meanTotalReturnPct": 21.9,
+          "medianMaxDrawdownPct": -15.4,
+          "medianSharpe": 0.308,
+          "totalTrades": 253
+        }
+      },
+      "RSI48-67+精细量比1.15-1.65+换手比1.1-1.6": {
+        "allRequested": {
+          "stocksTested": 41,
+          "positiveStocks": 24,
+          "medianTotalReturnPct": 8.85,
+          "meanTotalReturnPct": 22.27,
+          "medianMaxDrawdownPct": -15.94,
+          "medianSharpe": 0.302,
+          "totalTrades": 280
+        },
+        "fullHistoryOnly": {
+          "stocksTested": 39,
+          "positiveStocks": 23,
+          "medianTotalReturnPct": 8.85,
+          "meanTotalReturnPct": 22.9,
+          "medianMaxDrawdownPct": -16.07,
+          "medianSharpe": 0.26,
+          "totalTrades": 279
+        }
+      },
+      "RSI48-67+精细量比1.15-1.65+换手比1.15-1.65": {
+        "allRequested": {
+          "stocksTested": 41,
+          "positiveStocks": 24,
+          "medianTotalReturnPct": 3.86,
+          "meanTotalReturnPct": 20.09,
+          "medianMaxDrawdownPct": -15.94,
+          "medianSharpe": 0.191,
+          "totalTrades": 298
+        },
+        "fullHistoryOnly": {
+          "stocksTested": 39,
+          "positiveStocks": 23,
+          "medianTotalReturnPct": 3.86,
+          "meanTotalReturnPct": 20.61,
+          "medianMaxDrawdownPct": -16.07,
+          "medianSharpe": 0.179,
+          "totalTrades": 297
+        }
+      },
+      "RSI48-67+精细量比1.15-1.65+换手比1.2-1.6": {
+        "allRequested": {
+          "stocksTested": 41,
+          "positiveStocks": 27,
+          "medianTotalReturnPct": 11.66,
+          "meanTotalReturnPct": 22.1,
+          "medianMaxDrawdownPct": -15.94,
+          "medianSharpe": 0.349,
+          "totalTrades": 240
+        },
+        "fullHistoryOnly": {
+          "stocksTested": 39,
+          "positiveStocks": 26,
+          "medianTotalReturnPct": 11.66,
+          "meanTotalReturnPct": 22.72,
+          "medianMaxDrawdownPct": -16.07,
+          "medianSharpe": 0.336,
+          "totalTrades": 239
+        }
+      },
+      "RSI48-67+精细量比1.15-1.65+换手比1.25-1.65": {
+        "allRequested": {
+          "stocksTested": 41,
+          "positiveStocks": 25,
+          "medianTotalReturnPct": 2.64,
+          "meanTotalReturnPct": 14.53,
+          "medianMaxDrawdownPct": -14.41,
+          "medianSharpe": 0.17,
+          "totalTrades": 221
+        },
+        "fullHistoryOnly": {
+          "stocksTested": 39,
+          "positiveStocks": 24,
+          "medianTotalReturnPct": 2.64,
+          "meanTotalReturnPct": 14.76,
+          "medianMaxDrawdownPct": -14.71,
+          "medianSharpe": 0.159,
+          "totalTrades": 220
+        }
+      },
+      "RSI48-67+精细量比1.15-1.65+换手比1.25-1.75": {
+        "allRequested": {
+          "stocksTested": 41,
+          "positiveStocks": 25,
+          "medianTotalReturnPct": 2.64,
+          "meanTotalReturnPct": 14.46,
+          "medianMaxDrawdownPct": -14.41,
+          "medianSharpe": 0.17,
+          "totalTrades": 222
+        },
+        "fullHistoryOnly": {
+          "stocksTested": 39,
+          "positiveStocks": 24,
+          "medianTotalReturnPct": 2.64,
+          "meanTotalReturnPct": 14.68,
+          "medianMaxDrawdownPct": -14.71,
+          "medianSharpe": 0.159,
+          "totalTrades": 221
+        }
+      },
+      "RSI48-67+精细量比1.15-1.65+换手比1.35-1.85": {
+        "allRequested": {
+          "stocksTested": 41,
+          "positiveStocks": 21,
+          "medianTotalReturnPct": 0.99,
+          "meanTotalReturnPct": 7.58,
+          "medianMaxDrawdownPct": -11.47,
+          "medianSharpe": 0.16,
+          "totalTrades": 151
+        },
+        "fullHistoryOnly": {
+          "stocksTested": 39,
+          "positiveStocks": 20,
+          "medianTotalReturnPct": 0.99,
+          "meanTotalReturnPct": 7.45,
+          "medianMaxDrawdownPct": -11.55,
+          "medianSharpe": 0.122,
+          "totalTrades": 150
+        }
+      },
+      "RSI48-67+精细量比1.2-1.6+换手比1.05-1.55": {
+        "allRequested": {
+          "stocksTested": 41,
+          "positiveStocks": 27,
+          "medianTotalReturnPct": 6.19,
+          "meanTotalReturnPct": 20.94,
+          "medianMaxDrawdownPct": -14.0,
+          "medianSharpe": 0.259,
+          "totalTrades": 214
+        },
+        "fullHistoryOnly": {
+          "stocksTested": 39,
+          "positiveStocks": 26,
+          "medianTotalReturnPct": 6.19,
+          "meanTotalReturnPct": 21.49,
+          "medianMaxDrawdownPct": -14.71,
+          "medianSharpe": 0.24,
+          "totalTrades": 213
+        }
+      },
+      "RSI48-67+精细量比1.2-1.6+换手比1.1-1.6": {
+        "allRequested": {
+          "stocksTested": 41,
+          "positiveStocks": 27,
+          "medianTotalReturnPct": 11.66,
+          "meanTotalReturnPct": 22.29,
+          "medianMaxDrawdownPct": -15.94,
+          "medianSharpe": 0.349,
+          "totalTrades": 239
+        },
+        "fullHistoryOnly": {
+          "stocksTested": 39,
+          "positiveStocks": 26,
+          "medianTotalReturnPct": 11.66,
+          "meanTotalReturnPct": 22.92,
+          "medianMaxDrawdownPct": -16.07,
+          "medianSharpe": 0.336,
+          "totalTrades": 238
+        }
+      },
+      "RSI48-67+精细量比1.2-1.6+换手比1.15-1.65": {
+        "allRequested": {
+          "stocksTested": 41,
+          "positiveStocks": 27,
+          "medianTotalReturnPct": 11.66,
+          "meanTotalReturnPct": 22.29,
+          "medianMaxDrawdownPct": -15.94,
+          "medianSharpe": 0.349,
+          "totalTrades": 239
+        },
+        "fullHistoryOnly": {
+          "stocksTested": 39,
+          "positiveStocks": 26,
+          "medianTotalReturnPct": 11.66,
+          "meanTotalReturnPct": 22.92,
+          "medianMaxDrawdownPct": -16.07,
+          "medianSharpe": 0.336,
+          "totalTrades": 238
+        }
+      },
+      "RSI48-67+精细量比1.2-1.6+换手比1.2-1.6": {
+        "allRequested": {
+          "stocksTested": 41,
+          "positiveStocks": 27,
+          "medianTotalReturnPct": 11.66,
+          "meanTotalReturnPct": 22.25,
+          "medianMaxDrawdownPct": -15.94,
+          "medianSharpe": 0.349,
+          "totalTrades": 237
+        },
+        "fullHistoryOnly": {
+          "stocksTested": 39,
+          "positiveStocks": 26,
+          "medianTotalReturnPct": 11.66,
+          "meanTotalReturnPct": 22.87,
+          "medianMaxDrawdownPct": -16.07,
+          "medianSharpe": 0.336,
+          "totalTrades": 236
+        }
+      },
+      "RSI48-67+精细量比1.2-1.6+换手比1.25-1.65": {
+        "allRequested": {
+          "stocksTested": 41,
+          "positiveStocks": 27,
+          "medianTotalReturnPct": 4.46,
+          "meanTotalReturnPct": 16.36,
+          "medianMaxDrawdownPct": -14.41,
+          "medianSharpe": 0.318,
+          "totalTrades": 200
+        },
+        "fullHistoryOnly": {
+          "stocksTested": 39,
+          "positiveStocks": 26,
+          "medianTotalReturnPct": 4.46,
+          "meanTotalReturnPct": 16.68,
+          "medianMaxDrawdownPct": -14.43,
+          "medianSharpe": 0.274,
+          "totalTrades": 199
+        }
+      },
+      "RSI48-67+精细量比1.2-1.6+换手比1.25-1.75": {
+        "allRequested": {
+          "stocksTested": 41,
+          "positiveStocks": 27,
+          "medianTotalReturnPct": 4.46,
+          "meanTotalReturnPct": 16.36,
+          "medianMaxDrawdownPct": -14.41,
+          "medianSharpe": 0.318,
+          "totalTrades": 200
+        },
+        "fullHistoryOnly": {
+          "stocksTested": 39,
+          "positiveStocks": 26,
+          "medianTotalReturnPct": 4.46,
+          "meanTotalReturnPct": 16.68,
+          "medianMaxDrawdownPct": -14.43,
+          "medianSharpe": 0.274,
+          "totalTrades": 199
+        }
+      },
+      "RSI48-67+精细量比1.2-1.6+换手比1.35-1.85": {
+        "allRequested": {
+          "stocksTested": 41,
+          "positiveStocks": 22,
+          "medianTotalReturnPct": 1.76,
+          "meanTotalReturnPct": 9.04,
+          "medianMaxDrawdownPct": -10.07,
+          "medianSharpe": 0.154,
+          "totalTrades": 129
+        },
+        "fullHistoryOnly": {
+          "stocksTested": 39,
+          "positiveStocks": 21,
+          "medianTotalReturnPct": 1.76,
+          "meanTotalReturnPct": 8.98,
+          "medianMaxDrawdownPct": -10.25,
+          "medianSharpe": 0.149,
+          "totalTrades": 128
+        }
+      },
+      "RSI48-67+精细量比1.25-1.65+换手比1.05-1.55": {
+        "allRequested": {
+          "stocksTested": 41,
+          "positiveStocks": 26,
+          "medianTotalReturnPct": 4.0,
+          "meanTotalReturnPct": 15.01,
+          "medianMaxDrawdownPct": -11.72,
+          "medianSharpe": 0.319,
+          "totalTrades": 174
+        },
+        "fullHistoryOnly": {
+          "stocksTested": 39,
+          "positiveStocks": 25,
+          "medianTotalReturnPct": 4.0,
+          "meanTotalReturnPct": 15.26,
+          "medianMaxDrawdownPct": -11.75,
+          "medianSharpe": 0.317,
+          "totalTrades": 173
+        }
+      },
+      "RSI48-67+精细量比1.25-1.65+换手比1.1-1.6": {
+        "allRequested": {
+          "stocksTested": 41,
+          "positiveStocks": 26,
+          "medianTotalReturnPct": 4.46,
+          "meanTotalReturnPct": 16.23,
+          "medianMaxDrawdownPct": -13.96,
+          "medianSharpe": 0.361,
+          "totalTrades": 200
+        },
+        "fullHistoryOnly": {
+          "stocksTested": 39,
+          "positiveStocks": 25,
+          "medianTotalReturnPct": 4.46,
+          "meanTotalReturnPct": 16.54,
+          "medianMaxDrawdownPct": -14.41,
+          "medianSharpe": 0.361,
+          "totalTrades": 199
+        }
+      },
+      "RSI48-67+精细量比1.25-1.65+换手比1.15-1.65": {
+        "allRequested": {
+          "stocksTested": 41,
+          "positiveStocks": 25,
+          "medianTotalReturnPct": 2.64,
+          "meanTotalReturnPct": 14.48,
+          "medianMaxDrawdownPct": -13.96,
+          "medianSharpe": 0.188,
+          "totalTrades": 220
+        },
+        "fullHistoryOnly": {
+          "stocksTested": 39,
+          "positiveStocks": 24,
+          "medianTotalReturnPct": 2.64,
+          "meanTotalReturnPct": 14.7,
+          "medianMaxDrawdownPct": -14.41,
+          "medianSharpe": 0.182,
+          "totalTrades": 219
+        }
+      },
+      "RSI48-67+精细量比1.25-1.65+换手比1.2-1.6": {
+        "allRequested": {
+          "stocksTested": 41,
+          "positiveStocks": 26,
+          "medianTotalReturnPct": 4.46,
+          "meanTotalReturnPct": 16.23,
+          "medianMaxDrawdownPct": -13.96,
+          "medianSharpe": 0.361,
+          "totalTrades": 200
+        },
+        "fullHistoryOnly": {
+          "stocksTested": 39,
+          "positiveStocks": 25,
+          "medianTotalReturnPct": 4.46,
+          "meanTotalReturnPct": 16.54,
+          "medianMaxDrawdownPct": -14.41,
+          "medianSharpe": 0.361,
+          "totalTrades": 199
+        }
+      },
+      "RSI48-67+精细量比1.25-1.65+换手比1.25-1.65": {
+        "allRequested": {
+          "stocksTested": 41,
+          "positiveStocks": 25,
+          "medianTotalReturnPct": 2.64,
+          "meanTotalReturnPct": 14.54,
+          "medianMaxDrawdownPct": -13.96,
+          "medianSharpe": 0.188,
+          "totalTrades": 219
+        },
+        "fullHistoryOnly": {
+          "stocksTested": 39,
+          "positiveStocks": 24,
+          "medianTotalReturnPct": 2.64,
+          "meanTotalReturnPct": 14.77,
+          "medianMaxDrawdownPct": -14.41,
+          "medianSharpe": 0.182,
+          "totalTrades": 218
+        }
+      },
+      "RSI48-67+精细量比1.25-1.65+换手比1.25-1.75": {
+        "allRequested": {
+          "stocksTested": 41,
+          "positiveStocks": 25,
+          "medianTotalReturnPct": 2.64,
+          "meanTotalReturnPct": 14.46,
+          "medianMaxDrawdownPct": -13.96,
+          "medianSharpe": 0.188,
+          "totalTrades": 220
+        },
+        "fullHistoryOnly": {
+          "stocksTested": 39,
+          "positiveStocks": 24,
+          "medianTotalReturnPct": 2.64,
+          "meanTotalReturnPct": 14.69,
+          "medianMaxDrawdownPct": -14.41,
+          "medianSharpe": 0.182,
+          "totalTrades": 219
+        }
+      },
+      "RSI48-67+精细量比1.25-1.65+换手比1.35-1.85": {
+        "allRequested": {
+          "stocksTested": 41,
+          "positiveStocks": 21,
+          "medianTotalReturnPct": 0.99,
+          "meanTotalReturnPct": 7.58,
+          "medianMaxDrawdownPct": -11.47,
+          "medianSharpe": 0.16,
+          "totalTrades": 151
+        },
+        "fullHistoryOnly": {
+          "stocksTested": 39,
+          "positiveStocks": 20,
+          "medianTotalReturnPct": 0.99,
+          "meanTotalReturnPct": 7.45,
+          "medianMaxDrawdownPct": -11.55,
+          "medianSharpe": 0.122,
+          "totalTrades": 150
+        }
+      },
+      "RSI48-67+精细量比1.25-1.75+换手比1.05-1.55": {
+        "allRequested": {
+          "stocksTested": 41,
+          "positiveStocks": 26,
+          "medianTotalReturnPct": 4.0,
+          "meanTotalReturnPct": 14.77,
+          "medianMaxDrawdownPct": -11.72,
+          "medianSharpe": 0.319,
+          "totalTrades": 175
+        },
+        "fullHistoryOnly": {
+          "stocksTested": 39,
+          "positiveStocks": 25,
+          "medianTotalReturnPct": 4.0,
+          "meanTotalReturnPct": 15.01,
+          "medianMaxDrawdownPct": -11.75,
+          "medianSharpe": 0.317,
+          "totalTrades": 174
+        }
+      },
+      "RSI48-67+精细量比1.25-1.75+换手比1.1-1.6": {
+        "allRequested": {
+          "stocksTested": 41,
+          "positiveStocks": 26,
+          "medianTotalReturnPct": 4.46,
+          "meanTotalReturnPct": 15.99,
+          "medianMaxDrawdownPct": -13.96,
+          "medianSharpe": 0.361,
+          "totalTrades": 201
+        },
+        "fullHistoryOnly": {
+          "stocksTested": 39,
+          "positiveStocks": 25,
+          "medianTotalReturnPct": 4.46,
+          "meanTotalReturnPct": 16.29,
+          "medianMaxDrawdownPct": -14.41,
+          "medianSharpe": 0.361,
+          "totalTrades": 200
+        }
+      },
+      "RSI48-67+精细量比1.25-1.75+换手比1.15-1.65": {
+        "allRequested": {
+          "stocksTested": 41,
+          "positiveStocks": 25,
+          "medianTotalReturnPct": 2.64,
+          "meanTotalReturnPct": 14.03,
+          "medianMaxDrawdownPct": -13.96,
+          "medianSharpe": 0.188,
+          "totalTrades": 223
+        },
+        "fullHistoryOnly": {
+          "stocksTested": 39,
+          "positiveStocks": 24,
+          "medianTotalReturnPct": 2.64,
+          "meanTotalReturnPct": 14.23,
+          "medianMaxDrawdownPct": -14.41,
+          "medianSharpe": 0.182,
+          "totalTrades": 222
+        }
+      },
+      "RSI48-67+精细量比1.25-1.75+换手比1.2-1.6": {
+        "allRequested": {
+          "stocksTested": 41,
+          "positiveStocks": 26,
+          "medianTotalReturnPct": 4.46,
+          "meanTotalReturnPct": 15.99,
+          "medianMaxDrawdownPct": -13.96,
+          "medianSharpe": 0.361,
+          "totalTrades": 201
+        },
+        "fullHistoryOnly": {
+          "stocksTested": 39,
+          "positiveStocks": 25,
+          "medianTotalReturnPct": 4.46,
+          "meanTotalReturnPct": 16.29,
+          "medianMaxDrawdownPct": -14.41,
+          "medianSharpe": 0.361,
+          "totalTrades": 200
+        }
+      },
+      "RSI48-67+精细量比1.25-1.75+换手比1.25-1.65": {
+        "allRequested": {
+          "stocksTested": 41,
+          "positiveStocks": 25,
+          "medianTotalReturnPct": 2.64,
+          "meanTotalReturnPct": 14.09,
+          "medianMaxDrawdownPct": -13.96,
+          "medianSharpe": 0.188,
+          "totalTrades": 222
+        },
+        "fullHistoryOnly": {
+          "stocksTested": 39,
+          "positiveStocks": 24,
+          "medianTotalReturnPct": 2.64,
+          "meanTotalReturnPct": 14.3,
+          "medianMaxDrawdownPct": -14.41,
+          "medianSharpe": 0.182,
+          "totalTrades": 221
+        }
+      },
+      "RSI48-67+精细量比1.25-1.75+换手比1.25-1.75": {
+        "allRequested": {
+          "stocksTested": 41,
+          "positiveStocks": 26,
+          "medianTotalReturnPct": 3.41,
+          "meanTotalReturnPct": 18.26,
+          "medianMaxDrawdownPct": -14.81,
+          "medianSharpe": 0.188,
+          "totalTrades": 254
+        },
+        "fullHistoryOnly": {
+          "stocksTested": 39,
+          "positiveStocks": 25,
+          "medianTotalReturnPct": 3.41,
+          "meanTotalReturnPct": 18.67,
+          "medianMaxDrawdownPct": -15.01,
+          "medianSharpe": 0.182,
+          "totalTrades": 253
+        }
+      },
+      "RSI48-67+精细量比1.25-1.75+换手比1.35-1.85": {
+        "allRequested": {
+          "stocksTested": 41,
+          "positiveStocks": 23,
+          "medianTotalReturnPct": 3.45,
+          "meanTotalReturnPct": 11.23,
+          "medianMaxDrawdownPct": -13.16,
+          "medianSharpe": 0.189,
+          "totalTrades": 187
+        },
+        "fullHistoryOnly": {
+          "stocksTested": 39,
+          "positiveStocks": 22,
+          "medianTotalReturnPct": 3.45,
+          "meanTotalReturnPct": 11.28,
+          "medianMaxDrawdownPct": -13.83,
+          "medianSharpe": 0.186,
+          "totalTrades": 186
+        }
+      },
+      "RSI48-67+精细量比1.35-1.85+换手比1.05-1.55": {
+        "allRequested": {
+          "stocksTested": 41,
+          "positiveStocks": 20,
+          "medianTotalReturnPct": 0.0,
+          "meanTotalReturnPct": 6.88,
+          "medianMaxDrawdownPct": -8.28,
+          "medianSharpe": 0.119,
+          "totalTrades": 108
+        },
+        "fullHistoryOnly": {
+          "stocksTested": 39,
+          "positiveStocks": 19,
+          "medianTotalReturnPct": 0.0,
+          "meanTotalReturnPct": 6.71,
+          "medianMaxDrawdownPct": -8.54,
+          "medianSharpe": 0.085,
+          "totalTrades": 107
+        }
+      },
+      "RSI48-67+精细量比1.35-1.85+换手比1.1-1.6": {
+        "allRequested": {
+          "stocksTested": 41,
+          "positiveStocks": 21,
+          "medianTotalReturnPct": 0.11,
+          "meanTotalReturnPct": 8.44,
+          "medianMaxDrawdownPct": -10.18,
+          "medianSharpe": 0.13,
+          "totalTrades": 134
+        },
+        "fullHistoryOnly": {
+          "stocksTested": 39,
+          "positiveStocks": 20,
+          "medianTotalReturnPct": 0.11,
+          "meanTotalReturnPct": 8.35,
+          "medianMaxDrawdownPct": -10.28,
+          "medianSharpe": 0.108,
+          "totalTrades": 133
+        }
+      },
+      "RSI48-67+精细量比1.35-1.85+换手比1.15-1.65": {
+        "allRequested": {
+          "stocksTested": 41,
+          "positiveStocks": 20,
+          "medianTotalReturnPct": 0.0,
+          "meanTotalReturnPct": 6.93,
+          "medianMaxDrawdownPct": -10.7,
+          "medianSharpe": 0.045,
+          "totalTrades": 156
+        },
+        "fullHistoryOnly": {
+          "stocksTested": 39,
+          "positiveStocks": 19,
+          "medianTotalReturnPct": 0.0,
+          "meanTotalReturnPct": 6.76,
+          "medianMaxDrawdownPct": -11.47,
+          "medianSharpe": 0.032,
+          "totalTrades": 155
+        }
+      },
+      "RSI48-67+精细量比1.35-1.85+换手比1.2-1.6": {
+        "allRequested": {
+          "stocksTested": 41,
+          "positiveStocks": 21,
+          "medianTotalReturnPct": 0.11,
+          "meanTotalReturnPct": 8.44,
+          "medianMaxDrawdownPct": -10.18,
+          "medianSharpe": 0.13,
+          "totalTrades": 134
+        },
+        "fullHistoryOnly": {
+          "stocksTested": 39,
+          "positiveStocks": 20,
+          "medianTotalReturnPct": 0.11,
+          "meanTotalReturnPct": 8.35,
+          "medianMaxDrawdownPct": -10.28,
+          "medianSharpe": 0.108,
+          "totalTrades": 133
+        }
+      },
+      "RSI48-67+精细量比1.35-1.85+换手比1.25-1.65": {
+        "allRequested": {
+          "stocksTested": 41,
+          "positiveStocks": 20,
+          "medianTotalReturnPct": 0.0,
+          "meanTotalReturnPct": 6.93,
+          "medianMaxDrawdownPct": -10.7,
+          "medianSharpe": 0.045,
+          "totalTrades": 156
+        },
+        "fullHistoryOnly": {
+          "stocksTested": 39,
+          "positiveStocks": 19,
+          "medianTotalReturnPct": 0.0,
+          "meanTotalReturnPct": 6.76,
+          "medianMaxDrawdownPct": -11.47,
+          "medianSharpe": 0.032,
+          "totalTrades": 155
+        }
+      },
+      "RSI48-67+精细量比1.35-1.85+换手比1.25-1.75": {
+        "allRequested": {
+          "stocksTested": 41,
+          "positiveStocks": 22,
+          "medianTotalReturnPct": 1.76,
+          "meanTotalReturnPct": 11.06,
+          "medianMaxDrawdownPct": -12.49,
+          "medianSharpe": 0.182,
+          "totalTrades": 188
+        },
+        "fullHistoryOnly": {
+          "stocksTested": 39,
+          "positiveStocks": 21,
+          "medianTotalReturnPct": 1.76,
+          "meanTotalReturnPct": 11.11,
+          "medianMaxDrawdownPct": -13.16,
+          "medianSharpe": 0.165,
+          "totalTrades": 187
+        }
+      },
+      "RSI48-67+精细量比1.35-1.85+换手比1.35-1.85": {
+        "allRequested": {
+          "stocksTested": 41,
+          "positiveStocks": 25,
+          "medianTotalReturnPct": 5.98,
+          "meanTotalReturnPct": 12.58,
+          "medianMaxDrawdownPct": -13.24,
+          "medianSharpe": 0.234,
+          "totalTrades": 202
+        },
+        "fullHistoryOnly": {
+          "stocksTested": 39,
+          "positiveStocks": 24,
+          "medianTotalReturnPct": 5.98,
+          "meanTotalReturnPct": 12.71,
+          "medianMaxDrawdownPct": -14.41,
+          "medianSharpe": 0.224,
+          "totalTrades": 201
+        }
+      },
+      "RSI49-67+精细单独量比0.95-1.45": {
+        "allRequested": {
+          "stocksTested": 41,
+          "positiveStocks": 24,
+          "medianTotalReturnPct": 2.18,
+          "meanTotalReturnPct": 15.53,
+          "medianMaxDrawdownPct": -21.98,
+          "medianSharpe": 0.155,
+          "totalTrades": 413
+        },
+        "fullHistoryOnly": {
+          "stocksTested": 39,
+          "positiveStocks": 24,
+          "medianTotalReturnPct": 3.69,
+          "meanTotalReturnPct": 16.33,
+          "medianMaxDrawdownPct": -22.21,
+          "medianSharpe": 0.155,
+          "totalTrades": 413
+        }
+      },
+      "RSI49-67+精细单独量比1.05-1.55": {
+        "allRequested": {
+          "stocksTested": 41,
+          "positiveStocks": 28,
+          "medianTotalReturnPct": 9.87,
+          "meanTotalReturnPct": 22.48,
+          "medianMaxDrawdownPct": -19.01,
+          "medianSharpe": 0.373,
+          "totalTrades": 331
+        },
+        "fullHistoryOnly": {
+          "stocksTested": 39,
+          "positiveStocks": 27,
+          "medianTotalReturnPct": 9.87,
+          "meanTotalReturnPct": 23.12,
+          "medianMaxDrawdownPct": -19.08,
+          "medianSharpe": 0.345,
+          "totalTrades": 330
+        }
+      },
+      "RSI49-67+精细单独量比1.05-1.6": {
+        "allRequested": {
+          "stocksTested": 41,
+          "positiveStocks": 30,
+          "medianTotalReturnPct": 11.94,
+          "meanTotalReturnPct": 24.58,
+          "medianMaxDrawdownPct": -20.72,
+          "medianSharpe": 0.353,
+          "totalTrades": 356
+        },
+        "fullHistoryOnly": {
+          "stocksTested": 39,
+          "positiveStocks": 29,
+          "medianTotalReturnPct": 11.94,
+          "meanTotalReturnPct": 25.32,
+          "medianMaxDrawdownPct": -20.85,
+          "medianSharpe": 0.353,
+          "totalTrades": 355
+        }
+      },
+      "RSI49-67+精细单独量比1.1-1.6": {
+        "allRequested": {
+          "stocksTested": 41,
+          "positiveStocks": 29,
+          "medianTotalReturnPct": 11.74,
+          "meanTotalReturnPct": 22.61,
+          "medianMaxDrawdownPct": -17.5,
+          "medianSharpe": 0.402,
+          "totalTrades": 311
+        },
+        "fullHistoryOnly": {
+          "stocksTested": 39,
+          "positiveStocks": 28,
+          "medianTotalReturnPct": 11.74,
+          "meanTotalReturnPct": 23.25,
+          "medianMaxDrawdownPct": -19.08,
+          "medianSharpe": 0.398,
+          "totalTrades": 310
+        }
+      },
+      "RSI49-67+精细单独量比1.15-1.55": {
+        "allRequested": {
+          "stocksTested": 41,
+          "positiveStocks": 26,
+          "medianTotalReturnPct": 5.66,
+          "meanTotalReturnPct": 18.87,
+          "medianMaxDrawdownPct": -14.71,
+          "medianSharpe": 0.262,
+          "totalTrades": 246
+        },
+        "fullHistoryOnly": {
+          "stocksTested": 39,
+          "positiveStocks": 25,
+          "medianTotalReturnPct": 5.66,
+          "meanTotalReturnPct": 19.32,
+          "medianMaxDrawdownPct": -15.4,
+          "medianSharpe": 0.203,
+          "totalTrades": 245
+        }
+      },
+      "RSI49-67+精细单独量比1.15-1.65": {
+        "allRequested": {
+          "stocksTested": 41,
+          "positiveStocks": 24,
+          "medianTotalReturnPct": 6.68,
+          "meanTotalReturnPct": 18.66,
+          "medianMaxDrawdownPct": -15.94,
+          "medianSharpe": 0.309,
+          "totalTrades": 292
+        },
+        "fullHistoryOnly": {
+          "stocksTested": 39,
+          "positiveStocks": 23,
+          "medianTotalReturnPct": 6.68,
+          "meanTotalReturnPct": 19.1,
+          "medianMaxDrawdownPct": -16.07,
+          "medianSharpe": 0.251,
+          "totalTrades": 291
+        }
+      },
+      "RSI49-67+精细单独量比1.2-1.6": {
+        "allRequested": {
+          "stocksTested": 41,
+          "positiveStocks": 28,
+          "medianTotalReturnPct": 10.75,
+          "meanTotalReturnPct": 23.69,
+          "medianMaxDrawdownPct": -15.94,
+          "medianSharpe": 0.32,
+          "totalTrades": 233
+        },
+        "fullHistoryOnly": {
+          "stocksTested": 39,
+          "positiveStocks": 27,
+          "medianTotalReturnPct": 10.75,
+          "meanTotalReturnPct": 24.38,
+          "medianMaxDrawdownPct": -16.07,
+          "medianSharpe": 0.278,
+          "totalTrades": 232
+        }
+      },
+      "RSI49-67+精细单独量比1.25-1.65": {
+        "allRequested": {
+          "stocksTested": 41,
+          "positiveStocks": 26,
+          "medianTotalReturnPct": 2.87,
+          "meanTotalReturnPct": 15.78,
+          "medianMaxDrawdownPct": -13.96,
+          "medianSharpe": 0.214,
+          "totalTrades": 215
+        },
+        "fullHistoryOnly": {
+          "stocksTested": 39,
+          "positiveStocks": 25,
+          "medianTotalReturnPct": 2.87,
+          "meanTotalReturnPct": 16.07,
+          "medianMaxDrawdownPct": -14.41,
+          "medianSharpe": 0.182,
+          "totalTrades": 214
+        }
+      },
+      "RSI49-67+精细单独量比1.25-1.75": {
+        "allRequested": {
+          "stocksTested": 41,
+          "positiveStocks": 27,
+          "medianTotalReturnPct": 3.37,
+          "meanTotalReturnPct": 18.99,
+          "medianMaxDrawdownPct": -15.01,
+          "medianSharpe": 0.177,
+          "totalTrades": 250
+        },
+        "fullHistoryOnly": {
+          "stocksTested": 39,
+          "positiveStocks": 26,
+          "medianTotalReturnPct": 3.37,
+          "meanTotalReturnPct": 19.45,
+          "medianMaxDrawdownPct": -16.07,
+          "medianSharpe": 0.173,
+          "totalTrades": 249
+        }
+      },
+      "RSI49-67+精细单独量比1.35-1.85": {
+        "allRequested": {
+          "stocksTested": 41,
+          "positiveStocks": 24,
+          "medianTotalReturnPct": 4.61,
+          "meanTotalReturnPct": 13.11,
+          "medianMaxDrawdownPct": -14.41,
+          "medianSharpe": 0.213,
+          "totalTrades": 202
+        },
+        "fullHistoryOnly": {
+          "stocksTested": 39,
+          "positiveStocks": 23,
+          "medianTotalReturnPct": 4.61,
+          "meanTotalReturnPct": 13.26,
+          "medianMaxDrawdownPct": -14.81,
+          "medianSharpe": 0.201,
+          "totalTrades": 201
+        }
+      },
+      "RSI49-67+精细单独量比1.4-2": {
+        "allRequested": {
+          "stocksTested": 41,
+          "positiveStocks": 20,
+          "medianTotalReturnPct": 0.0,
+          "meanTotalReturnPct": 9.5,
+          "medianMaxDrawdownPct": -14.81,
+          "medianSharpe": 0.088,
+          "totalTrades": 198
+        },
+        "fullHistoryOnly": {
+          "stocksTested": 39,
+          "positiveStocks": 19,
+          "medianTotalReturnPct": -0.5,
+          "meanTotalReturnPct": 9.47,
+          "medianMaxDrawdownPct": -15.04,
+          "medianSharpe": 0.076,
+          "totalTrades": 197
+        }
+      },
+      "RSI49-67+精细单独换手比0.95-1.45": {
+        "allRequested": {
+          "stocksTested": 41,
+          "positiveStocks": 23,
+          "medianTotalReturnPct": 1.93,
+          "meanTotalReturnPct": 14.91,
+          "medianMaxDrawdownPct": -21.98,
+          "medianSharpe": 0.121,
+          "totalTrades": 410
+        },
+        "fullHistoryOnly": {
+          "stocksTested": 39,
+          "positiveStocks": 23,
+          "medianTotalReturnPct": 2.18,
+          "meanTotalReturnPct": 15.68,
+          "medianMaxDrawdownPct": -22.65,
+          "medianSharpe": 0.121,
+          "totalTrades": 410
+        }
+      },
+      "RSI49-67+精细单独换手比1.05-1.55": {
+        "allRequested": {
+          "stocksTested": 41,
+          "positiveStocks": 28,
+          "medianTotalReturnPct": 10.83,
+          "meanTotalReturnPct": 22.16,
+          "medianMaxDrawdownPct": -19.01,
+          "medianSharpe": 0.373,
+          "totalTrades": 331
+        },
+        "fullHistoryOnly": {
+          "stocksTested": 39,
+          "positiveStocks": 27,
+          "medianTotalReturnPct": 10.83,
+          "meanTotalReturnPct": 22.77,
+          "medianMaxDrawdownPct": -19.08,
+          "medianSharpe": 0.345,
+          "totalTrades": 330
+        }
+      },
+      "RSI49-67+精细单独换手比1.05-1.6": {
+        "allRequested": {
+          "stocksTested": 41,
+          "positiveStocks": 30,
+          "medianTotalReturnPct": 10.01,
+          "meanTotalReturnPct": 23.4,
+          "medianMaxDrawdownPct": -20.72,
+          "medianSharpe": 0.33,
+          "totalTrades": 357
+        },
+        "fullHistoryOnly": {
+          "stocksTested": 39,
+          "positiveStocks": 29,
+          "medianTotalReturnPct": 10.01,
+          "meanTotalReturnPct": 24.08,
+          "medianMaxDrawdownPct": -20.85,
+          "medianSharpe": 0.316,
+          "totalTrades": 356
+        }
+      },
+      "RSI49-67+精细单独换手比1.1-1.6": {
+        "allRequested": {
+          "stocksTested": 41,
+          "positiveStocks": 29,
+          "medianTotalReturnPct": 11.74,
+          "meanTotalReturnPct": 21.54,
+          "medianMaxDrawdownPct": -17.5,
+          "medianSharpe": 0.392,
+          "totalTrades": 309
+        },
+        "fullHistoryOnly": {
+          "stocksTested": 39,
+          "positiveStocks": 28,
+          "medianTotalReturnPct": 11.74,
+          "meanTotalReturnPct": 22.13,
+          "medianMaxDrawdownPct": -19.08,
+          "medianSharpe": 0.386,
+          "totalTrades": 308
+        }
+      },
+      "RSI49-67+精细单独换手比1.15-1.55": {
+        "allRequested": {
+          "stocksTested": 41,
+          "positiveStocks": 27,
+          "medianTotalReturnPct": 9.1,
+          "meanTotalReturnPct": 19.03,
+          "medianMaxDrawdownPct": -14.71,
+          "medianSharpe": 0.35,
+          "totalTrades": 245
+        },
+        "fullHistoryOnly": {
+          "stocksTested": 39,
+          "positiveStocks": 26,
+          "medianTotalReturnPct": 9.1,
+          "meanTotalReturnPct": 19.49,
+          "medianMaxDrawdownPct": -15.4,
+          "medianSharpe": 0.321,
+          "totalTrades": 244
+        }
+      },
+      "RSI49-67+精细单独换手比1.15-1.65": {
+        "allRequested": {
+          "stocksTested": 41,
+          "positiveStocks": 25,
+          "medianTotalReturnPct": 9.1,
+          "meanTotalReturnPct": 17.9,
+          "medianMaxDrawdownPct": -15.94,
+          "medianSharpe": 0.36,
+          "totalTrades": 293
+        },
+        "fullHistoryOnly": {
+          "stocksTested": 39,
+          "positiveStocks": 24,
+          "medianTotalReturnPct": 9.1,
+          "meanTotalReturnPct": 18.3,
+          "medianMaxDrawdownPct": -16.07,
+          "medianSharpe": 0.354,
+          "totalTrades": 292
+        }
+      },
+      "RSI49-67+精细单独换手比1.2-1.6": {
+        "allRequested": {
+          "stocksTested": 41,
+          "positiveStocks": 28,
+          "medianTotalReturnPct": 6.56,
+          "meanTotalReturnPct": 22.1,
+          "medianMaxDrawdownPct": -15.94,
+          "medianSharpe": 0.294,
+          "totalTrades": 233
+        },
+        "fullHistoryOnly": {
+          "stocksTested": 39,
+          "positiveStocks": 27,
+          "medianTotalReturnPct": 6.56,
+          "meanTotalReturnPct": 22.72,
+          "medianMaxDrawdownPct": -16.07,
+          "medianSharpe": 0.227,
+          "totalTrades": 232
+        }
+      },
+      "RSI49-67+精细单独换手比1.25-1.65": {
+        "allRequested": {
+          "stocksTested": 41,
+          "positiveStocks": 26,
+          "medianTotalReturnPct": 2.87,
+          "meanTotalReturnPct": 14.41,
+          "medianMaxDrawdownPct": -14.41,
+          "medianSharpe": 0.171,
+          "totalTrades": 217
+        },
+        "fullHistoryOnly": {
+          "stocksTested": 39,
+          "positiveStocks": 25,
+          "medianTotalReturnPct": 2.87,
+          "meanTotalReturnPct": 14.63,
+          "medianMaxDrawdownPct": -14.71,
+          "medianSharpe": 0.161,
+          "totalTrades": 216
+        }
+      },
+      "RSI49-67+精细单独换手比1.25-1.75": {
+        "allRequested": {
+          "stocksTested": 41,
+          "positiveStocks": 28,
+          "medianTotalReturnPct": 3.88,
+          "meanTotalReturnPct": 17.92,
+          "medianMaxDrawdownPct": -15.01,
+          "medianSharpe": 0.186,
+          "totalTrades": 247
+        },
+        "fullHistoryOnly": {
+          "stocksTested": 39,
+          "positiveStocks": 27,
+          "medianTotalReturnPct": 3.88,
+          "meanTotalReturnPct": 18.32,
+          "medianMaxDrawdownPct": -15.56,
+          "medianSharpe": 0.182,
+          "totalTrades": 246
+        }
+      },
+      "RSI49-67+精细单独换手比1.35-1.85": {
+        "allRequested": {
+          "stocksTested": 41,
+          "positiveStocks": 25,
+          "medianTotalReturnPct": 3.45,
+          "meanTotalReturnPct": 11.91,
+          "medianMaxDrawdownPct": -13.24,
+          "medianSharpe": 0.213,
+          "totalTrades": 197
+        },
+        "fullHistoryOnly": {
+          "stocksTested": 39,
+          "positiveStocks": 24,
+          "medianTotalReturnPct": 3.45,
+          "meanTotalReturnPct": 12.0,
+          "medianMaxDrawdownPct": -14.41,
+          "medianSharpe": 0.201,
+          "totalTrades": 196
+        }
+      },
+      "RSI49-67+精细单独换手比1.4-2": {
+        "allRequested": {
+          "stocksTested": 41,
+          "positiveStocks": 20,
+          "medianTotalReturnPct": 0.0,
+          "meanTotalReturnPct": 8.16,
+          "medianMaxDrawdownPct": -14.81,
+          "medianSharpe": 0.088,
+          "totalTrades": 193
+        },
+        "fullHistoryOnly": {
+          "stocksTested": 39,
+          "positiveStocks": 19,
+          "medianTotalReturnPct": -0.5,
+          "meanTotalReturnPct": 8.06,
+          "medianMaxDrawdownPct": -14.85,
+          "medianSharpe": 0.076,
+          "totalTrades": 192
+        }
+      },
+      "RSI49-67+精细量比1.05-1.55+换手比1.05-1.55": {
+        "allRequested": {
+          "stocksTested": 41,
+          "positiveStocks": 28,
+          "medianTotalReturnPct": 10.83,
+          "meanTotalReturnPct": 22.52,
+          "medianMaxDrawdownPct": -19.01,
+          "medianSharpe": 0.373,
+          "totalTrades": 328
+        },
+        "fullHistoryOnly": {
+          "stocksTested": 39,
+          "positiveStocks": 27,
+          "medianTotalReturnPct": 10.83,
+          "meanTotalReturnPct": 23.16,
+          "medianMaxDrawdownPct": -19.08,
+          "medianSharpe": 0.345,
+          "totalTrades": 327
+        }
+      },
+      "RSI49-67+精细量比1.05-1.55+换手比1.1-1.6": {
+        "allRequested": {
+          "stocksTested": 41,
+          "positiveStocks": 29,
+          "medianTotalReturnPct": 9.1,
+          "meanTotalReturnPct": 20.68,
+          "medianMaxDrawdownPct": -16.97,
+          "medianSharpe": 0.389,
+          "totalTrades": 282
+        },
+        "fullHistoryOnly": {
+          "stocksTested": 39,
+          "positiveStocks": 28,
+          "medianTotalReturnPct": 9.1,
+          "meanTotalReturnPct": 21.23,
+          "medianMaxDrawdownPct": -17.16,
+          "medianSharpe": 0.379,
+          "totalTrades": 281
+        }
+      },
+      "RSI49-67+精细量比1.05-1.55+换手比1.15-1.65": {
+        "allRequested": {
+          "stocksTested": 41,
+          "positiveStocks": 27,
+          "medianTotalReturnPct": 9.1,
+          "meanTotalReturnPct": 19.24,
+          "medianMaxDrawdownPct": -14.71,
+          "medianSharpe": 0.35,
+          "totalTrades": 245
+        },
+        "fullHistoryOnly": {
+          "stocksTested": 39,
+          "positiveStocks": 26,
+          "medianTotalReturnPct": 9.1,
+          "meanTotalReturnPct": 19.7,
+          "medianMaxDrawdownPct": -15.4,
+          "medianSharpe": 0.321,
+          "totalTrades": 244
+        }
+      },
+      "RSI49-67+精细量比1.05-1.55+换手比1.2-1.6": {
+        "allRequested": {
+          "stocksTested": 41,
+          "positiveStocks": 29,
+          "medianTotalReturnPct": 6.19,
+          "meanTotalReturnPct": 20.9,
+          "medianMaxDrawdownPct": -14.0,
+          "medianSharpe": 0.249,
+          "totalTrades": 207
+        },
+        "fullHistoryOnly": {
+          "stocksTested": 39,
+          "positiveStocks": 28,
+          "medianTotalReturnPct": 6.19,
+          "meanTotalReturnPct": 21.45,
+          "medianMaxDrawdownPct": -14.71,
+          "medianSharpe": 0.22,
+          "totalTrades": 206
+        }
+      },
+      "RSI49-67+精细量比1.05-1.55+换手比1.25-1.65": {
+        "allRequested": {
+          "stocksTested": 41,
+          "positiveStocks": 27,
+          "medianTotalReturnPct": 4.46,
+          "meanTotalReturnPct": 15.1,
+          "medianMaxDrawdownPct": -11.75,
+          "medianSharpe": 0.3,
+          "totalTrades": 168
+        },
+        "fullHistoryOnly": {
+          "stocksTested": 39,
+          "positiveStocks": 26,
+          "medianTotalReturnPct": 4.46,
+          "meanTotalReturnPct": 15.36,
+          "medianMaxDrawdownPct": -11.98,
+          "medianSharpe": 0.283,
+          "totalTrades": 167
+        }
+      },
+      "RSI49-67+精细量比1.05-1.55+换手比1.25-1.75": {
+        "allRequested": {
+          "stocksTested": 41,
+          "positiveStocks": 27,
+          "medianTotalReturnPct": 4.46,
+          "meanTotalReturnPct": 15.1,
+          "medianMaxDrawdownPct": -11.75,
+          "medianSharpe": 0.3,
+          "totalTrades": 168
+        },
+        "fullHistoryOnly": {
+          "stocksTested": 39,
+          "positiveStocks": 26,
+          "medianTotalReturnPct": 4.46,
+          "meanTotalReturnPct": 15.36,
+          "medianMaxDrawdownPct": -11.98,
+          "medianSharpe": 0.283,
+          "totalTrades": 167
+        }
+      },
+      "RSI49-67+精细量比1.05-1.55+换手比1.35-1.85": {
+        "allRequested": {
+          "stocksTested": 41,
+          "positiveStocks": 21,
+          "medianTotalReturnPct": 0.99,
+          "meanTotalReturnPct": 6.87,
+          "medianMaxDrawdownPct": -8.0,
+          "medianSharpe": 0.248,
+          "totalTrades": 101
+        },
+        "fullHistoryOnly": {
+          "stocksTested": 39,
+          "positiveStocks": 20,
+          "medianTotalReturnPct": 0.99,
+          "meanTotalReturnPct": 6.7,
+          "medianMaxDrawdownPct": -8.28,
+          "medianSharpe": 0.238,
+          "totalTrades": 100
+        }
+      },
+      "RSI49-67+精细量比1.1-1.6+换手比1.05-1.55": {
+        "allRequested": {
+          "stocksTested": 41,
+          "positiveStocks": 29,
+          "medianTotalReturnPct": 9.1,
+          "meanTotalReturnPct": 20.59,
+          "medianMaxDrawdownPct": -16.97,
+          "medianSharpe": 0.389,
+          "totalTrades": 284
+        },
+        "fullHistoryOnly": {
+          "stocksTested": 39,
+          "positiveStocks": 28,
+          "medianTotalReturnPct": 9.1,
+          "meanTotalReturnPct": 21.12,
+          "medianMaxDrawdownPct": -17.16,
+          "medianSharpe": 0.379,
+          "totalTrades": 283
+        }
+      },
+      "RSI49-67+精细量比1.1-1.6+换手比1.1-1.6": {
+        "allRequested": {
+          "stocksTested": 41,
+          "positiveStocks": 29,
+          "medianTotalReturnPct": 14.09,
+          "meanTotalReturnPct": 21.91,
+          "medianMaxDrawdownPct": -17.5,
+          "medianSharpe": 0.392,
+          "totalTrades": 306
+        },
+        "fullHistoryOnly": {
+          "stocksTested": 39,
+          "positiveStocks": 28,
+          "medianTotalReturnPct": 14.09,
+          "meanTotalReturnPct": 22.51,
+          "medianMaxDrawdownPct": -19.08,
+          "medianSharpe": 0.386,
+          "totalTrades": 305
+        }
+      },
+      "RSI49-67+精细量比1.1-1.6+换手比1.15-1.65": {
+        "allRequested": {
+          "stocksTested": 41,
+          "positiveStocks": 27,
+          "medianTotalReturnPct": 10.27,
+          "meanTotalReturnPct": 20.5,
+          "medianMaxDrawdownPct": -15.94,
+          "medianSharpe": 0.364,
+          "totalTrades": 269
+        },
+        "fullHistoryOnly": {
+          "stocksTested": 39,
+          "positiveStocks": 26,
+          "medianTotalReturnPct": 10.27,
+          "meanTotalReturnPct": 21.03,
+          "medianMaxDrawdownPct": -16.07,
+          "medianSharpe": 0.361,
+          "totalTrades": 268
+        }
+      },
+      "RSI49-67+精细量比1.1-1.6+换手比1.2-1.6": {
+        "allRequested": {
+          "stocksTested": 41,
+          "positiveStocks": 28,
+          "medianTotalReturnPct": 8.69,
+          "meanTotalReturnPct": 22.5,
+          "medianMaxDrawdownPct": -15.94,
+          "medianSharpe": 0.32,
+          "totalTrades": 231
+        },
+        "fullHistoryOnly": {
+          "stocksTested": 39,
+          "positiveStocks": 27,
+          "medianTotalReturnPct": 8.69,
+          "meanTotalReturnPct": 23.13,
+          "medianMaxDrawdownPct": -16.07,
+          "medianSharpe": 0.278,
+          "totalTrades": 230
+        }
+      },
+      "RSI49-67+精细量比1.1-1.6+换手比1.25-1.65": {
+        "allRequested": {
+          "stocksTested": 41,
+          "positiveStocks": 29,
+          "medianTotalReturnPct": 4.46,
+          "meanTotalReturnPct": 16.64,
+          "medianMaxDrawdownPct": -14.41,
+          "medianSharpe": 0.294,
+          "totalTrades": 192
+        },
+        "fullHistoryOnly": {
+          "stocksTested": 39,
+          "positiveStocks": 28,
+          "medianTotalReturnPct": 4.46,
+          "meanTotalReturnPct": 16.97,
+          "medianMaxDrawdownPct": -14.43,
+          "medianSharpe": 0.274,
+          "totalTrades": 191
+        }
+      },
+      "RSI49-67+精细量比1.1-1.6+换手比1.25-1.75": {
+        "allRequested": {
+          "stocksTested": 41,
+          "positiveStocks": 29,
+          "medianTotalReturnPct": 4.46,
+          "meanTotalReturnPct": 16.64,
+          "medianMaxDrawdownPct": -14.41,
+          "medianSharpe": 0.294,
+          "totalTrades": 192
+        },
+        "fullHistoryOnly": {
+          "stocksTested": 39,
+          "positiveStocks": 28,
+          "medianTotalReturnPct": 4.46,
+          "meanTotalReturnPct": 16.97,
+          "medianMaxDrawdownPct": -14.43,
+          "medianSharpe": 0.274,
+          "totalTrades": 191
+        }
+      },
+      "RSI49-67+精细量比1.1-1.6+换手比1.35-1.85": {
+        "allRequested": {
+          "stocksTested": 41,
+          "positiveStocks": 22,
+          "medianTotalReturnPct": 1.76,
+          "meanTotalReturnPct": 8.56,
+          "medianMaxDrawdownPct": -10.07,
+          "medianSharpe": 0.182,
+          "totalTrades": 125
+        },
+        "fullHistoryOnly": {
+          "stocksTested": 39,
+          "positiveStocks": 21,
+          "medianTotalReturnPct": 1.76,
+          "meanTotalReturnPct": 8.48,
+          "medianMaxDrawdownPct": -10.25,
+          "medianSharpe": 0.163,
+          "totalTrades": 124
+        }
+      },
+      "RSI49-67+精细量比1.15-1.65+换手比1.05-1.55": {
+        "allRequested": {
+          "stocksTested": 41,
+          "positiveStocks": 26,
+          "medianTotalReturnPct": 5.66,
+          "meanTotalReturnPct": 18.85,
+          "medianMaxDrawdownPct": -14.71,
+          "medianSharpe": 0.262,
+          "totalTrades": 244
+        },
+        "fullHistoryOnly": {
+          "stocksTested": 39,
+          "positiveStocks": 25,
+          "medianTotalReturnPct": 5.66,
+          "meanTotalReturnPct": 19.3,
+          "medianMaxDrawdownPct": -15.4,
+          "medianSharpe": 0.203,
+          "totalTrades": 243
+        }
+      },
+      "RSI49-67+精细量比1.15-1.65+换手比1.1-1.6": {
+        "allRequested": {
+          "stocksTested": 41,
+          "positiveStocks": 26,
+          "medianTotalReturnPct": 9.1,
+          "meanTotalReturnPct": 19.99,
+          "medianMaxDrawdownPct": -15.94,
+          "medianSharpe": 0.352,
+          "totalTrades": 270
+        },
+        "fullHistoryOnly": {
+          "stocksTested": 39,
+          "positiveStocks": 25,
+          "medianTotalReturnPct": 9.1,
+          "meanTotalReturnPct": 20.5,
+          "medianMaxDrawdownPct": -16.07,
+          "medianSharpe": 0.344,
+          "totalTrades": 269
+        }
+      },
+      "RSI49-67+精细量比1.15-1.65+换手比1.15-1.65": {
+        "allRequested": {
+          "stocksTested": 41,
+          "positiveStocks": 24,
+          "medianTotalReturnPct": 4.69,
+          "meanTotalReturnPct": 17.99,
+          "medianMaxDrawdownPct": -15.94,
+          "medianSharpe": 0.278,
+          "totalTrades": 288
+        },
+        "fullHistoryOnly": {
+          "stocksTested": 39,
+          "positiveStocks": 23,
+          "medianTotalReturnPct": 4.69,
+          "meanTotalReturnPct": 18.39,
+          "medianMaxDrawdownPct": -16.07,
+          "medianSharpe": 0.203,
+          "totalTrades": 287
+        }
+      },
+      "RSI49-67+精细量比1.15-1.65+换手比1.2-1.6": {
+        "allRequested": {
+          "stocksTested": 41,
+          "positiveStocks": 28,
+          "medianTotalReturnPct": 8.69,
+          "meanTotalReturnPct": 22.41,
+          "medianMaxDrawdownPct": -15.94,
+          "medianSharpe": 0.32,
+          "totalTrades": 232
+        },
+        "fullHistoryOnly": {
+          "stocksTested": 39,
+          "positiveStocks": 27,
+          "medianTotalReturnPct": 8.69,
+          "meanTotalReturnPct": 23.04,
+          "medianMaxDrawdownPct": -16.07,
+          "medianSharpe": 0.278,
+          "totalTrades": 231
+        }
+      },
+      "RSI49-67+精细量比1.15-1.65+换手比1.25-1.65": {
+        "allRequested": {
+          "stocksTested": 41,
+          "positiveStocks": 26,
+          "medianTotalReturnPct": 2.87,
+          "meanTotalReturnPct": 14.82,
+          "medianMaxDrawdownPct": -14.41,
+          "medianSharpe": 0.171,
+          "totalTrades": 213
+        },
+        "fullHistoryOnly": {
+          "stocksTested": 39,
+          "positiveStocks": 25,
+          "medianTotalReturnPct": 2.87,
+          "meanTotalReturnPct": 15.07,
+          "medianMaxDrawdownPct": -14.71,
+          "medianSharpe": 0.161,
+          "totalTrades": 212
+        }
+      },
+      "RSI49-67+精细量比1.15-1.65+换手比1.25-1.75": {
+        "allRequested": {
+          "stocksTested": 41,
+          "positiveStocks": 26,
+          "medianTotalReturnPct": 2.87,
+          "meanTotalReturnPct": 14.75,
+          "medianMaxDrawdownPct": -14.41,
+          "medianSharpe": 0.171,
+          "totalTrades": 214
+        },
+        "fullHistoryOnly": {
+          "stocksTested": 39,
+          "positiveStocks": 25,
+          "medianTotalReturnPct": 2.87,
+          "meanTotalReturnPct": 14.99,
+          "medianMaxDrawdownPct": -14.71,
+          "medianSharpe": 0.161,
+          "totalTrades": 213
+        }
+      },
+      "RSI49-67+精细量比1.15-1.65+换手比1.35-1.85": {
+        "allRequested": {
+          "stocksTested": 41,
+          "positiveStocks": 21,
+          "medianTotalReturnPct": 0.99,
+          "meanTotalReturnPct": 7.09,
+          "medianMaxDrawdownPct": -11.47,
+          "medianSharpe": 0.16,
+          "totalTrades": 147
+        },
+        "fullHistoryOnly": {
+          "stocksTested": 39,
+          "positiveStocks": 20,
+          "medianTotalReturnPct": 0.99,
+          "meanTotalReturnPct": 6.94,
+          "medianMaxDrawdownPct": -11.55,
+          "medianSharpe": 0.122,
+          "totalTrades": 146
+        }
+      },
+      "RSI49-67+精细量比1.2-1.6+换手比1.05-1.55": {
+        "allRequested": {
+          "stocksTested": 41,
+          "positiveStocks": 29,
+          "medianTotalReturnPct": 6.19,
+          "meanTotalReturnPct": 21.04,
+          "medianMaxDrawdownPct": -14.0,
+          "medianSharpe": 0.265,
+          "totalTrades": 206
+        },
+        "fullHistoryOnly": {
+          "stocksTested": 39,
+          "positiveStocks": 28,
+          "medianTotalReturnPct": 6.19,
+          "meanTotalReturnPct": 21.6,
+          "medianMaxDrawdownPct": -14.71,
+          "medianSharpe": 0.251,
+          "totalTrades": 205
+        }
+      },
+      "RSI49-67+精细量比1.2-1.6+换手比1.1-1.6": {
+        "allRequested": {
+          "stocksTested": 41,
+          "positiveStocks": 28,
+          "medianTotalReturnPct": 8.69,
+          "meanTotalReturnPct": 22.6,
+          "medianMaxDrawdownPct": -15.94,
+          "medianSharpe": 0.32,
+          "totalTrades": 231
+        },
+        "fullHistoryOnly": {
+          "stocksTested": 39,
+          "positiveStocks": 27,
+          "medianTotalReturnPct": 8.69,
+          "meanTotalReturnPct": 23.24,
+          "medianMaxDrawdownPct": -16.07,
+          "medianSharpe": 0.278,
+          "totalTrades": 230
+        }
+      },
+      "RSI49-67+精细量比1.2-1.6+换手比1.15-1.65": {
+        "allRequested": {
+          "stocksTested": 41,
+          "positiveStocks": 28,
+          "medianTotalReturnPct": 8.69,
+          "meanTotalReturnPct": 22.6,
+          "medianMaxDrawdownPct": -15.94,
+          "medianSharpe": 0.32,
+          "totalTrades": 231
+        },
+        "fullHistoryOnly": {
+          "stocksTested": 39,
+          "positiveStocks": 27,
+          "medianTotalReturnPct": 8.69,
+          "meanTotalReturnPct": 23.24,
+          "medianMaxDrawdownPct": -16.07,
+          "medianSharpe": 0.278,
+          "totalTrades": 230
+        }
+      },
+      "RSI49-67+精细量比1.2-1.6+换手比1.2-1.6": {
+        "allRequested": {
+          "stocksTested": 41,
+          "positiveStocks": 28,
+          "medianTotalReturnPct": 8.69,
+          "meanTotalReturnPct": 22.55,
+          "medianMaxDrawdownPct": -15.94,
+          "medianSharpe": 0.32,
+          "totalTrades": 229
+        },
+        "fullHistoryOnly": {
+          "stocksTested": 39,
+          "positiveStocks": 27,
+          "medianTotalReturnPct": 8.69,
+          "meanTotalReturnPct": 23.19,
+          "medianMaxDrawdownPct": -16.07,
+          "medianSharpe": 0.278,
+          "totalTrades": 228
+        }
+      },
+      "RSI49-67+精细量比1.2-1.6+换手比1.25-1.65": {
+        "allRequested": {
+          "stocksTested": 41,
+          "positiveStocks": 29,
+          "medianTotalReturnPct": 4.46,
+          "meanTotalReturnPct": 16.64,
+          "medianMaxDrawdownPct": -14.41,
+          "medianSharpe": 0.294,
+          "totalTrades": 192
+        },
+        "fullHistoryOnly": {
+          "stocksTested": 39,
+          "positiveStocks": 28,
+          "medianTotalReturnPct": 4.46,
+          "meanTotalReturnPct": 16.97,
+          "medianMaxDrawdownPct": -14.43,
+          "medianSharpe": 0.274,
+          "totalTrades": 191
+        }
+      },
+      "RSI49-67+精细量比1.2-1.6+换手比1.25-1.75": {
+        "allRequested": {
+          "stocksTested": 41,
+          "positiveStocks": 29,
+          "medianTotalReturnPct": 4.46,
+          "meanTotalReturnPct": 16.64,
+          "medianMaxDrawdownPct": -14.41,
+          "medianSharpe": 0.294,
+          "totalTrades": 192
+        },
+        "fullHistoryOnly": {
+          "stocksTested": 39,
+          "positiveStocks": 28,
+          "medianTotalReturnPct": 4.46,
+          "meanTotalReturnPct": 16.97,
+          "medianMaxDrawdownPct": -14.43,
+          "medianSharpe": 0.274,
+          "totalTrades": 191
+        }
+      },
+      "RSI49-67+精细量比1.2-1.6+换手比1.35-1.85": {
+        "allRequested": {
+          "stocksTested": 41,
+          "positiveStocks": 22,
+          "medianTotalReturnPct": 1.76,
+          "meanTotalReturnPct": 8.56,
+          "medianMaxDrawdownPct": -10.07,
+          "medianSharpe": 0.182,
+          "totalTrades": 125
+        },
+        "fullHistoryOnly": {
+          "stocksTested": 39,
+          "positiveStocks": 21,
+          "medianTotalReturnPct": 1.76,
+          "meanTotalReturnPct": 8.48,
+          "medianMaxDrawdownPct": -10.25,
+          "medianSharpe": 0.163,
+          "totalTrades": 124
+        }
+      },
+      "RSI49-67+精细量比1.25-1.65+换手比1.05-1.55": {
+        "allRequested": {
+          "stocksTested": 41,
+          "positiveStocks": 27,
+          "medianTotalReturnPct": 4.0,
+          "meanTotalReturnPct": 15.09,
+          "medianMaxDrawdownPct": -11.72,
+          "medianSharpe": 0.319,
+          "totalTrades": 166
+        },
+        "fullHistoryOnly": {
+          "stocksTested": 39,
+          "positiveStocks": 26,
+          "medianTotalReturnPct": 4.0,
+          "meanTotalReturnPct": 15.35,
+          "medianMaxDrawdownPct": -11.75,
+          "medianSharpe": 0.317,
+          "totalTrades": 165
+        }
+      },
+      "RSI49-67+精细量比1.25-1.65+换手比1.1-1.6": {
+        "allRequested": {
+          "stocksTested": 41,
+          "positiveStocks": 28,
+          "medianTotalReturnPct": 4.46,
+          "meanTotalReturnPct": 16.5,
+          "medianMaxDrawdownPct": -13.96,
+          "medianSharpe": 0.307,
+          "totalTrades": 192
+        },
+        "fullHistoryOnly": {
+          "stocksTested": 39,
+          "positiveStocks": 27,
+          "medianTotalReturnPct": 4.46,
+          "meanTotalReturnPct": 16.83,
+          "medianMaxDrawdownPct": -14.41,
+          "medianSharpe": 0.254,
+          "totalTrades": 191
+        }
+      },
+      "RSI49-67+精细量比1.25-1.65+换手比1.15-1.65": {
+        "allRequested": {
+          "stocksTested": 41,
+          "positiveStocks": 26,
+          "medianTotalReturnPct": 2.87,
+          "meanTotalReturnPct": 14.78,
+          "medianMaxDrawdownPct": -13.96,
+          "medianSharpe": 0.188,
+          "totalTrades": 212
+        },
+        "fullHistoryOnly": {
+          "stocksTested": 39,
+          "positiveStocks": 25,
+          "medianTotalReturnPct": 2.87,
+          "meanTotalReturnPct": 15.01,
+          "medianMaxDrawdownPct": -14.41,
+          "medianSharpe": 0.182,
+          "totalTrades": 211
+        }
+      },
+      "RSI49-67+精细量比1.25-1.65+换手比1.2-1.6": {
+        "allRequested": {
+          "stocksTested": 41,
+          "positiveStocks": 28,
+          "medianTotalReturnPct": 4.46,
+          "meanTotalReturnPct": 16.5,
+          "medianMaxDrawdownPct": -13.96,
+          "medianSharpe": 0.307,
+          "totalTrades": 192
+        },
+        "fullHistoryOnly": {
+          "stocksTested": 39,
+          "positiveStocks": 27,
+          "medianTotalReturnPct": 4.46,
+          "meanTotalReturnPct": 16.83,
+          "medianMaxDrawdownPct": -14.41,
+          "medianSharpe": 0.254,
+          "totalTrades": 191
+        }
+      },
+      "RSI49-67+精细量比1.25-1.65+换手比1.25-1.65": {
+        "allRequested": {
+          "stocksTested": 41,
+          "positiveStocks": 26,
+          "medianTotalReturnPct": 2.87,
+          "meanTotalReturnPct": 14.83,
+          "medianMaxDrawdownPct": -13.96,
+          "medianSharpe": 0.188,
+          "totalTrades": 211
+        },
+        "fullHistoryOnly": {
+          "stocksTested": 39,
+          "positiveStocks": 25,
+          "medianTotalReturnPct": 2.87,
+          "meanTotalReturnPct": 15.07,
+          "medianMaxDrawdownPct": -14.41,
+          "medianSharpe": 0.182,
+          "totalTrades": 210
+        }
+      },
+      "RSI49-67+精细量比1.25-1.65+换手比1.25-1.75": {
+        "allRequested": {
+          "stocksTested": 41,
+          "positiveStocks": 26,
+          "medianTotalReturnPct": 2.87,
+          "meanTotalReturnPct": 14.76,
+          "medianMaxDrawdownPct": -13.96,
+          "medianSharpe": 0.188,
+          "totalTrades": 212
+        },
+        "fullHistoryOnly": {
+          "stocksTested": 39,
+          "positiveStocks": 25,
+          "medianTotalReturnPct": 2.87,
+          "meanTotalReturnPct": 14.99,
+          "medianMaxDrawdownPct": -14.41,
+          "medianSharpe": 0.182,
+          "totalTrades": 211
+        }
+      },
+      "RSI49-67+精细量比1.25-1.65+换手比1.35-1.85": {
+        "allRequested": {
+          "stocksTested": 41,
+          "positiveStocks": 21,
+          "medianTotalReturnPct": 0.99,
+          "meanTotalReturnPct": 7.09,
+          "medianMaxDrawdownPct": -11.47,
+          "medianSharpe": 0.16,
+          "totalTrades": 147
+        },
+        "fullHistoryOnly": {
+          "stocksTested": 39,
+          "positiveStocks": 20,
+          "medianTotalReturnPct": 0.99,
+          "meanTotalReturnPct": 6.94,
+          "medianMaxDrawdownPct": -11.55,
+          "medianSharpe": 0.122,
+          "totalTrades": 146
+        }
+      },
+      "RSI49-67+精细量比1.25-1.75+换手比1.05-1.55": {
+        "allRequested": {
+          "stocksTested": 41,
+          "positiveStocks": 27,
+          "medianTotalReturnPct": 4.0,
+          "meanTotalReturnPct": 14.85,
+          "medianMaxDrawdownPct": -11.72,
+          "medianSharpe": 0.319,
+          "totalTrades": 167
+        },
+        "fullHistoryOnly": {
+          "stocksTested": 39,
+          "positiveStocks": 26,
+          "medianTotalReturnPct": 4.0,
+          "meanTotalReturnPct": 15.09,
+          "medianMaxDrawdownPct": -11.75,
+          "medianSharpe": 0.317,
+          "totalTrades": 166
+        }
+      },
+      "RSI49-67+精细量比1.25-1.75+换手比1.1-1.6": {
+        "allRequested": {
+          "stocksTested": 41,
+          "positiveStocks": 28,
+          "medianTotalReturnPct": 4.46,
+          "meanTotalReturnPct": 16.27,
+          "medianMaxDrawdownPct": -13.96,
+          "medianSharpe": 0.307,
+          "totalTrades": 193
+        },
+        "fullHistoryOnly": {
+          "stocksTested": 39,
+          "positiveStocks": 27,
+          "medianTotalReturnPct": 4.46,
+          "meanTotalReturnPct": 16.58,
+          "medianMaxDrawdownPct": -14.41,
+          "medianSharpe": 0.254,
+          "totalTrades": 192
+        }
+      },
+      "RSI49-67+精细量比1.25-1.75+换手比1.15-1.65": {
+        "allRequested": {
+          "stocksTested": 41,
+          "positiveStocks": 26,
+          "medianTotalReturnPct": 2.87,
+          "meanTotalReturnPct": 14.33,
+          "medianMaxDrawdownPct": -13.96,
+          "medianSharpe": 0.188,
+          "totalTrades": 215
+        },
+        "fullHistoryOnly": {
+          "stocksTested": 39,
+          "positiveStocks": 25,
+          "medianTotalReturnPct": 2.87,
+          "meanTotalReturnPct": 14.55,
+          "medianMaxDrawdownPct": -14.41,
+          "medianSharpe": 0.182,
+          "totalTrades": 214
+        }
+      },
+      "RSI49-67+精细量比1.25-1.75+换手比1.2-1.6": {
+        "allRequested": {
+          "stocksTested": 41,
+          "positiveStocks": 28,
+          "medianTotalReturnPct": 4.46,
+          "meanTotalReturnPct": 16.27,
+          "medianMaxDrawdownPct": -13.96,
+          "medianSharpe": 0.307,
+          "totalTrades": 193
+        },
+        "fullHistoryOnly": {
+          "stocksTested": 39,
+          "positiveStocks": 27,
+          "medianTotalReturnPct": 4.46,
+          "meanTotalReturnPct": 16.58,
+          "medianMaxDrawdownPct": -14.41,
+          "medianSharpe": 0.254,
+          "totalTrades": 192
+        }
+      },
+      "RSI49-67+精细量比1.25-1.75+换手比1.25-1.65": {
+        "allRequested": {
+          "stocksTested": 41,
+          "positiveStocks": 26,
+          "medianTotalReturnPct": 2.87,
+          "meanTotalReturnPct": 14.38,
+          "medianMaxDrawdownPct": -13.96,
+          "medianSharpe": 0.188,
+          "totalTrades": 214
+        },
+        "fullHistoryOnly": {
+          "stocksTested": 39,
+          "positiveStocks": 25,
+          "medianTotalReturnPct": 2.87,
+          "meanTotalReturnPct": 14.6,
+          "medianMaxDrawdownPct": -14.41,
+          "medianSharpe": 0.182,
+          "totalTrades": 213
+        }
+      },
+      "RSI49-67+精细量比1.25-1.75+换手比1.25-1.75": {
+        "allRequested": {
+          "stocksTested": 41,
+          "positiveStocks": 28,
+          "medianTotalReturnPct": 3.41,
+          "meanTotalReturnPct": 17.89,
+          "medianMaxDrawdownPct": -14.81,
+          "medianSharpe": 0.186,
+          "totalTrades": 244
+        },
+        "fullHistoryOnly": {
+          "stocksTested": 39,
+          "positiveStocks": 27,
+          "medianTotalReturnPct": 3.41,
+          "meanTotalReturnPct": 18.29,
+          "medianMaxDrawdownPct": -15.01,
+          "medianSharpe": 0.182,
+          "totalTrades": 243
+        }
+      },
+      "RSI49-67+精细量比1.25-1.75+换手比1.35-1.85": {
+        "allRequested": {
+          "stocksTested": 41,
+          "positiveStocks": 23,
+          "medianTotalReturnPct": 3.41,
+          "meanTotalReturnPct": 10.2,
+          "medianMaxDrawdownPct": -13.16,
+          "medianSharpe": 0.184,
+          "totalTrades": 181
+        },
+        "fullHistoryOnly": {
+          "stocksTested": 39,
+          "positiveStocks": 22,
+          "medianTotalReturnPct": 3.41,
+          "meanTotalReturnPct": 10.21,
+          "medianMaxDrawdownPct": -13.83,
+          "medianSharpe": 0.183,
+          "totalTrades": 180
+        }
+      },
+      "RSI49-67+精细量比1.35-1.85+换手比1.05-1.55": {
+        "allRequested": {
+          "stocksTested": 41,
+          "positiveStocks": 20,
+          "medianTotalReturnPct": 0.0,
+          "meanTotalReturnPct": 6.4,
+          "medianMaxDrawdownPct": -8.28,
+          "medianSharpe": 0.162,
+          "totalTrades": 104
+        },
+        "fullHistoryOnly": {
+          "stocksTested": 39,
+          "positiveStocks": 19,
+          "medianTotalReturnPct": 0.0,
+          "meanTotalReturnPct": 6.21,
+          "medianMaxDrawdownPct": -8.54,
+          "medianSharpe": 0.085,
+          "totalTrades": 103
+        }
+      },
+      "RSI49-67+精细量比1.35-1.85+换手比1.1-1.6": {
+        "allRequested": {
+          "stocksTested": 41,
+          "positiveStocks": 21,
+          "medianTotalReturnPct": 0.11,
+          "meanTotalReturnPct": 7.98,
+          "medianMaxDrawdownPct": -10.18,
+          "medianSharpe": 0.13,
+          "totalTrades": 130
+        },
+        "fullHistoryOnly": {
+          "stocksTested": 39,
+          "positiveStocks": 20,
+          "medianTotalReturnPct": 0.11,
+          "meanTotalReturnPct": 7.87,
+          "medianMaxDrawdownPct": -10.28,
+          "medianSharpe": 0.108,
+          "totalTrades": 129
+        }
+      },
+      "RSI49-67+精细量比1.35-1.85+换手比1.15-1.65": {
+        "allRequested": {
+          "stocksTested": 41,
+          "positiveStocks": 20,
+          "medianTotalReturnPct": 0.0,
+          "meanTotalReturnPct": 6.46,
+          "medianMaxDrawdownPct": -10.7,
+          "medianSharpe": 0.045,
+          "totalTrades": 152
+        },
+        "fullHistoryOnly": {
+          "stocksTested": 39,
+          "positiveStocks": 19,
+          "medianTotalReturnPct": 0.0,
+          "meanTotalReturnPct": 6.28,
+          "medianMaxDrawdownPct": -11.47,
+          "medianSharpe": 0.032,
+          "totalTrades": 151
+        }
+      },
+      "RSI49-67+精细量比1.35-1.85+换手比1.2-1.6": {
+        "allRequested": {
+          "stocksTested": 41,
+          "positiveStocks": 21,
+          "medianTotalReturnPct": 0.11,
+          "meanTotalReturnPct": 7.98,
+          "medianMaxDrawdownPct": -10.18,
+          "medianSharpe": 0.13,
+          "totalTrades": 130
+        },
+        "fullHistoryOnly": {
+          "stocksTested": 39,
+          "positiveStocks": 20,
+          "medianTotalReturnPct": 0.11,
+          "meanTotalReturnPct": 7.87,
+          "medianMaxDrawdownPct": -10.28,
+          "medianSharpe": 0.108,
+          "totalTrades": 129
+        }
+      },
+      "RSI49-67+精细量比1.35-1.85+换手比1.25-1.65": {
+        "allRequested": {
+          "stocksTested": 41,
+          "positiveStocks": 20,
+          "medianTotalReturnPct": 0.0,
+          "meanTotalReturnPct": 6.46,
+          "medianMaxDrawdownPct": -10.7,
+          "medianSharpe": 0.045,
+          "totalTrades": 152
+        },
+        "fullHistoryOnly": {
+          "stocksTested": 39,
+          "positiveStocks": 19,
+          "medianTotalReturnPct": 0.0,
+          "meanTotalReturnPct": 6.28,
+          "medianMaxDrawdownPct": -11.47,
+          "medianSharpe": 0.032,
+          "totalTrades": 151
+        }
+      },
+      "RSI49-67+精细量比1.35-1.85+换手比1.25-1.75": {
+        "allRequested": {
+          "stocksTested": 41,
+          "positiveStocks": 22,
+          "medianTotalReturnPct": 0.99,
+          "meanTotalReturnPct": 10.07,
+          "medianMaxDrawdownPct": -12.49,
+          "medianSharpe": 0.149,
+          "totalTrades": 182
+        },
+        "fullHistoryOnly": {
+          "stocksTested": 39,
+          "positiveStocks": 21,
+          "medianTotalReturnPct": 0.99,
+          "meanTotalReturnPct": 10.06,
+          "medianMaxDrawdownPct": -13.16,
+          "medianSharpe": 0.117,
+          "totalTrades": 181
+        }
+      },
+      "RSI49-67+精细量比1.35-1.85+换手比1.35-1.85": {
+        "allRequested": {
+          "stocksTested": 41,
+          "positiveStocks": 24,
+          "medianTotalReturnPct": 3.45,
+          "meanTotalReturnPct": 11.7,
+          "medianMaxDrawdownPct": -13.24,
+          "medianSharpe": 0.213,
+          "totalTrades": 195
+        },
+        "fullHistoryOnly": {
+          "stocksTested": 39,
+          "positiveStocks": 23,
+          "medianTotalReturnPct": 3.45,
+          "meanTotalReturnPct": 11.78,
+          "medianMaxDrawdownPct": -14.41,
+          "medianSharpe": 0.201,
+          "totalTrades": 194
+        }
+      },
+      "RSI49-68+精细单独量比0.95-1.45": {
+        "allRequested": {
+          "stocksTested": 41,
+          "positiveStocks": 22,
+          "medianTotalReturnPct": 0.2,
+          "meanTotalReturnPct": 14.74,
+          "medianMaxDrawdownPct": -21.98,
+          "medianSharpe": 0.111,
+          "totalTrades": 420
+        },
+        "fullHistoryOnly": {
+          "stocksTested": 39,
+          "positiveStocks": 22,
+          "medianTotalReturnPct": 1.27,
+          "meanTotalReturnPct": 15.5,
+          "medianMaxDrawdownPct": -22.21,
+          "medianSharpe": 0.111,
+          "totalTrades": 420
+        }
+      },
+      "RSI49-68+精细单独量比1.05-1.55": {
+        "allRequested": {
+          "stocksTested": 41,
+          "positiveStocks": 27,
+          "medianTotalReturnPct": 9.43,
+          "meanTotalReturnPct": 21.95,
+          "medianMaxDrawdownPct": -19.01,
+          "medianSharpe": 0.344,
+          "totalTrades": 337
+        },
+        "fullHistoryOnly": {
+          "stocksTested": 39,
+          "positiveStocks": 26,
+          "medianTotalReturnPct": 9.43,
+          "meanTotalReturnPct": 22.56,
+          "medianMaxDrawdownPct": -19.08,
+          "medianSharpe": 0.343,
+          "totalTrades": 336
+        }
+      },
+      "RSI49-68+精细单独量比1.05-1.6": {
+        "allRequested": {
+          "stocksTested": 41,
+          "positiveStocks": 29,
+          "medianTotalReturnPct": 9.87,
+          "meanTotalReturnPct": 24.05,
+          "medianMaxDrawdownPct": -20.72,
+          "medianSharpe": 0.348,
+          "totalTrades": 362
+        },
+        "fullHistoryOnly": {
+          "stocksTested": 39,
+          "positiveStocks": 28,
+          "medianTotalReturnPct": 9.87,
+          "meanTotalReturnPct": 24.76,
+          "medianMaxDrawdownPct": -20.85,
+          "medianSharpe": 0.343,
+          "totalTrades": 361
+        }
+      },
+      "RSI49-68+精细单独量比1.1-1.6": {
+        "allRequested": {
+          "stocksTested": 41,
+          "positiveStocks": 28,
+          "medianTotalReturnPct": 11.58,
+          "meanTotalReturnPct": 22.07,
+          "medianMaxDrawdownPct": -17.93,
+          "medianSharpe": 0.402,
+          "totalTrades": 317
+        },
+        "fullHistoryOnly": {
+          "stocksTested": 39,
+          "positiveStocks": 27,
+          "medianTotalReturnPct": 11.58,
+          "meanTotalReturnPct": 22.69,
+          "medianMaxDrawdownPct": -19.08,
+          "medianSharpe": 0.398,
+          "totalTrades": 316
+        }
+      },
+      "RSI49-68+精细单独量比1.15-1.55": {
+        "allRequested": {
+          "stocksTested": 41,
+          "positiveStocks": 26,
+          "medianTotalReturnPct": 5.66,
+          "meanTotalReturnPct": 18.47,
+          "medianMaxDrawdownPct": -15.4,
+          "medianSharpe": 0.295,
+          "totalTrades": 251
+        },
+        "fullHistoryOnly": {
+          "stocksTested": 39,
+          "positiveStocks": 25,
+          "medianTotalReturnPct": 5.66,
+          "meanTotalReturnPct": 18.9,
+          "medianMaxDrawdownPct": -15.81,
+          "medianSharpe": 0.269,
+          "totalTrades": 250
+        }
+      },
+      "RSI49-68+精细单独量比1.15-1.65": {
+        "allRequested": {
+          "stocksTested": 41,
+          "positiveStocks": 25,
+          "medianTotalReturnPct": 4.52,
+          "meanTotalReturnPct": 18.3,
+          "medianMaxDrawdownPct": -15.94,
+          "medianSharpe": 0.26,
+          "totalTrades": 297
+        },
+        "fullHistoryOnly": {
+          "stocksTested": 39,
+          "positiveStocks": 24,
+          "medianTotalReturnPct": 4.52,
+          "meanTotalReturnPct": 18.72,
+          "medianMaxDrawdownPct": -16.07,
+          "medianSharpe": 0.251,
+          "totalTrades": 296
+        }
+      },
+      "RSI49-68+精细单独量比1.2-1.6": {
+        "allRequested": {
+          "stocksTested": 41,
+          "positiveStocks": 28,
+          "medianTotalReturnPct": 10.75,
+          "meanTotalReturnPct": 23.39,
+          "medianMaxDrawdownPct": -15.94,
+          "medianSharpe": 0.387,
+          "totalTrades": 236
+        },
+        "fullHistoryOnly": {
+          "stocksTested": 39,
+          "positiveStocks": 27,
+          "medianTotalReturnPct": 10.75,
+          "meanTotalReturnPct": 24.07,
+          "medianMaxDrawdownPct": -16.07,
+          "medianSharpe": 0.361,
+          "totalTrades": 235
+        }
+      },
+      "RSI49-68+精细单独量比1.25-1.65": {
+        "allRequested": {
+          "stocksTested": 41,
+          "positiveStocks": 27,
+          "medianTotalReturnPct": 2.87,
+          "meanTotalReturnPct": 15.92,
+          "medianMaxDrawdownPct": -13.96,
+          "medianSharpe": 0.214,
+          "totalTrades": 216
+        },
+        "fullHistoryOnly": {
+          "stocksTested": 39,
+          "positiveStocks": 26,
+          "medianTotalReturnPct": 2.87,
+          "meanTotalReturnPct": 16.22,
+          "medianMaxDrawdownPct": -14.41,
+          "medianSharpe": 0.182,
+          "totalTrades": 215
+        }
+      },
+      "RSI49-68+精细单独量比1.25-1.75": {
+        "allRequested": {
+          "stocksTested": 41,
+          "positiveStocks": 28,
+          "medianTotalReturnPct": 3.37,
+          "meanTotalReturnPct": 19.14,
+          "medianMaxDrawdownPct": -15.01,
+          "medianSharpe": 0.177,
+          "totalTrades": 251
+        },
+        "fullHistoryOnly": {
+          "stocksTested": 39,
+          "positiveStocks": 27,
+          "medianTotalReturnPct": 3.37,
+          "meanTotalReturnPct": 19.6,
+          "medianMaxDrawdownPct": -16.07,
+          "medianSharpe": 0.173,
+          "totalTrades": 250
+        }
+      },
+      "RSI49-68+精细单独量比1.35-1.85": {
+        "allRequested": {
+          "stocksTested": 41,
+          "positiveStocks": 24,
+          "medianTotalReturnPct": 4.61,
+          "meanTotalReturnPct": 13.11,
+          "medianMaxDrawdownPct": -14.41,
+          "medianSharpe": 0.213,
+          "totalTrades": 202
+        },
+        "fullHistoryOnly": {
+          "stocksTested": 39,
+          "positiveStocks": 23,
+          "medianTotalReturnPct": 4.61,
+          "meanTotalReturnPct": 13.26,
+          "medianMaxDrawdownPct": -14.81,
+          "medianSharpe": 0.201,
+          "totalTrades": 201
+        }
+      },
+      "RSI49-68+精细单独量比1.4-2": {
+        "allRequested": {
+          "stocksTested": 41,
+          "positiveStocks": 21,
+          "medianTotalReturnPct": 0.89,
+          "meanTotalReturnPct": 9.72,
+          "medianMaxDrawdownPct": -14.81,
+          "medianSharpe": 0.13,
+          "totalTrades": 199
+        },
+        "fullHistoryOnly": {
+          "stocksTested": 39,
+          "positiveStocks": 20,
+          "medianTotalReturnPct": 0.89,
+          "meanTotalReturnPct": 9.7,
+          "medianMaxDrawdownPct": -15.04,
+          "medianSharpe": 0.1,
+          "totalTrades": 198
+        }
+      },
+      "RSI49-68+精细单独换手比0.95-1.45": {
+        "allRequested": {
+          "stocksTested": 41,
+          "positiveStocks": 21,
+          "medianTotalReturnPct": 0.03,
+          "meanTotalReturnPct": 14.13,
+          "medianMaxDrawdownPct": -22.65,
+          "medianSharpe": 0.094,
+          "totalTrades": 417
+        },
+        "fullHistoryOnly": {
+          "stocksTested": 39,
+          "positiveStocks": 21,
+          "medianTotalReturnPct": 0.2,
+          "meanTotalReturnPct": 14.86,
+          "medianMaxDrawdownPct": -23.07,
+          "medianSharpe": 0.094,
+          "totalTrades": 417
+        }
+      },
+      "RSI49-68+精细单独换手比1.05-1.55": {
+        "allRequested": {
+          "stocksTested": 41,
+          "positiveStocks": 27,
+          "medianTotalReturnPct": 9.87,
+          "meanTotalReturnPct": 21.62,
+          "medianMaxDrawdownPct": -19.01,
+          "medianSharpe": 0.373,
+          "totalTrades": 337
+        },
+        "fullHistoryOnly": {
+          "stocksTested": 39,
+          "positiveStocks": 26,
+          "medianTotalReturnPct": 9.87,
+          "meanTotalReturnPct": 22.21,
+          "medianMaxDrawdownPct": -19.08,
+          "medianSharpe": 0.345,
+          "totalTrades": 336
+        }
+      },
+      "RSI49-68+精细单独换手比1.05-1.6": {
+        "allRequested": {
+          "stocksTested": 41,
+          "positiveStocks": 29,
+          "medianTotalReturnPct": 9.87,
+          "meanTotalReturnPct": 22.86,
+          "medianMaxDrawdownPct": -20.72,
+          "medianSharpe": 0.33,
+          "totalTrades": 363
+        },
+        "fullHistoryOnly": {
+          "stocksTested": 39,
+          "positiveStocks": 28,
+          "medianTotalReturnPct": 9.87,
+          "meanTotalReturnPct": 23.52,
+          "medianMaxDrawdownPct": -20.85,
+          "medianSharpe": 0.316,
+          "totalTrades": 362
+        }
+      },
+      "RSI49-68+精细单独换手比1.1-1.6": {
+        "allRequested": {
+          "stocksTested": 41,
+          "positiveStocks": 29,
+          "medianTotalReturnPct": 11.61,
+          "meanTotalReturnPct": 21.18,
+          "medianMaxDrawdownPct": -17.5,
+          "medianSharpe": 0.392,
+          "totalTrades": 314
+        },
+        "fullHistoryOnly": {
+          "stocksTested": 39,
+          "positiveStocks": 28,
+          "medianTotalReturnPct": 11.61,
+          "meanTotalReturnPct": 21.75,
+          "medianMaxDrawdownPct": -19.08,
+          "medianSharpe": 0.386,
+          "totalTrades": 313
+        }
+      },
+      "RSI49-68+精细单独换手比1.15-1.55": {
+        "allRequested": {
+          "stocksTested": 41,
+          "positiveStocks": 27,
+          "medianTotalReturnPct": 9.27,
+          "meanTotalReturnPct": 18.77,
+          "medianMaxDrawdownPct": -15.4,
+          "medianSharpe": 0.38,
+          "totalTrades": 249
+        },
+        "fullHistoryOnly": {
+          "stocksTested": 39,
+          "positiveStocks": 26,
+          "medianTotalReturnPct": 9.27,
+          "meanTotalReturnPct": 19.22,
+          "medianMaxDrawdownPct": -15.81,
+          "medianSharpe": 0.379,
+          "totalTrades": 248
+        }
+      },
+      "RSI49-68+精细单独换手比1.15-1.65": {
+        "allRequested": {
+          "stocksTested": 41,
+          "positiveStocks": 26,
+          "medianTotalReturnPct": 9.1,
+          "meanTotalReturnPct": 17.68,
+          "medianMaxDrawdownPct": -15.94,
+          "medianSharpe": 0.36,
+          "totalTrades": 297
+        },
+        "fullHistoryOnly": {
+          "stocksTested": 39,
+          "positiveStocks": 25,
+          "medianTotalReturnPct": 9.1,
+          "meanTotalReturnPct": 18.07,
+          "medianMaxDrawdownPct": -16.07,
+          "medianSharpe": 0.354,
+          "totalTrades": 296
+        }
+      },
+      "RSI49-68+精细单独换手比1.2-1.6": {
+        "allRequested": {
+          "stocksTested": 41,
+          "positiveStocks": 28,
+          "medianTotalReturnPct": 8.69,
+          "meanTotalReturnPct": 21.8,
+          "medianMaxDrawdownPct": -15.94,
+          "medianSharpe": 0.387,
+          "totalTrades": 236
+        },
+        "fullHistoryOnly": {
+          "stocksTested": 39,
+          "positiveStocks": 27,
+          "medianTotalReturnPct": 8.69,
+          "meanTotalReturnPct": 22.4,
+          "medianMaxDrawdownPct": -16.07,
+          "medianSharpe": 0.361,
+          "totalTrades": 235
+        }
+      },
+      "RSI49-68+精细单独换手比1.25-1.65": {
+        "allRequested": {
+          "stocksTested": 41,
+          "positiveStocks": 27,
+          "medianTotalReturnPct": 2.87,
+          "meanTotalReturnPct": 14.56,
+          "medianMaxDrawdownPct": -14.41,
+          "medianSharpe": 0.171,
+          "totalTrades": 218
+        },
+        "fullHistoryOnly": {
+          "stocksTested": 39,
+          "positiveStocks": 26,
+          "medianTotalReturnPct": 2.87,
+          "meanTotalReturnPct": 14.79,
+          "medianMaxDrawdownPct": -14.71,
+          "medianSharpe": 0.161,
+          "totalTrades": 217
+        }
+      },
+      "RSI49-68+精细单独换手比1.25-1.75": {
+        "allRequested": {
+          "stocksTested": 41,
+          "positiveStocks": 29,
+          "medianTotalReturnPct": 3.88,
+          "meanTotalReturnPct": 18.07,
+          "medianMaxDrawdownPct": -15.01,
+          "medianSharpe": 0.186,
+          "totalTrades": 248
+        },
+        "fullHistoryOnly": {
+          "stocksTested": 39,
+          "positiveStocks": 28,
+          "medianTotalReturnPct": 3.88,
+          "meanTotalReturnPct": 18.48,
+          "medianMaxDrawdownPct": -15.56,
+          "medianSharpe": 0.182,
+          "totalTrades": 247
+        }
+      },
+      "RSI49-68+精细单独换手比1.35-1.85": {
+        "allRequested": {
+          "stocksTested": 41,
+          "positiveStocks": 25,
+          "medianTotalReturnPct": 3.45,
+          "meanTotalReturnPct": 11.91,
+          "medianMaxDrawdownPct": -13.24,
+          "medianSharpe": 0.213,
+          "totalTrades": 197
+        },
+        "fullHistoryOnly": {
+          "stocksTested": 39,
+          "positiveStocks": 24,
+          "medianTotalReturnPct": 3.45,
+          "meanTotalReturnPct": 12.0,
+          "medianMaxDrawdownPct": -14.41,
+          "medianSharpe": 0.201,
+          "totalTrades": 196
+        }
+      },
+      "RSI49-68+精细单独换手比1.4-2": {
+        "allRequested": {
+          "stocksTested": 41,
+          "positiveStocks": 20,
+          "medianTotalReturnPct": 0.0,
+          "meanTotalReturnPct": 8.41,
+          "medianMaxDrawdownPct": -14.81,
+          "medianSharpe": 0.088,
+          "totalTrades": 194
+        },
+        "fullHistoryOnly": {
+          "stocksTested": 39,
+          "positiveStocks": 19,
+          "medianTotalReturnPct": -0.5,
+          "meanTotalReturnPct": 8.32,
+          "medianMaxDrawdownPct": -14.85,
+          "medianSharpe": 0.076,
+          "totalTrades": 193
+        }
+      },
+      "RSI49-68+精细量比1.05-1.55+换手比1.05-1.55": {
+        "allRequested": {
+          "stocksTested": 41,
+          "positiveStocks": 27,
+          "medianTotalReturnPct": 9.87,
+          "meanTotalReturnPct": 21.98,
+          "medianMaxDrawdownPct": -19.01,
+          "medianSharpe": 0.373,
+          "totalTrades": 334
+        },
+        "fullHistoryOnly": {
+          "stocksTested": 39,
+          "positiveStocks": 26,
+          "medianTotalReturnPct": 9.87,
+          "meanTotalReturnPct": 22.59,
+          "medianMaxDrawdownPct": -19.08,
+          "medianSharpe": 0.345,
+          "totalTrades": 333
+        }
+      },
+      "RSI49-68+精细量比1.05-1.55+换手比1.1-1.6": {
+        "allRequested": {
+          "stocksTested": 41,
+          "positiveStocks": 29,
+          "medianTotalReturnPct": 9.1,
+          "meanTotalReturnPct": 20.32,
+          "medianMaxDrawdownPct": -16.97,
+          "medianSharpe": 0.389,
+          "totalTrades": 287
+        },
+        "fullHistoryOnly": {
+          "stocksTested": 39,
+          "positiveStocks": 28,
+          "medianTotalReturnPct": 9.1,
+          "meanTotalReturnPct": 20.85,
+          "medianMaxDrawdownPct": -17.16,
+          "medianSharpe": 0.379,
+          "totalTrades": 286
+        }
+      },
+      "RSI49-68+精细量比1.05-1.55+换手比1.15-1.65": {
+        "allRequested": {
+          "stocksTested": 41,
+          "positiveStocks": 27,
+          "medianTotalReturnPct": 9.27,
+          "meanTotalReturnPct": 18.98,
+          "medianMaxDrawdownPct": -15.4,
+          "medianSharpe": 0.38,
+          "totalTrades": 249
+        },
+        "fullHistoryOnly": {
+          "stocksTested": 39,
+          "positiveStocks": 26,
+          "medianTotalReturnPct": 9.27,
+          "meanTotalReturnPct": 19.43,
+          "medianMaxDrawdownPct": -15.81,
+          "medianSharpe": 0.379,
+          "totalTrades": 248
+        }
+      },
+      "RSI49-68+精细量比1.05-1.55+换手比1.2-1.6": {
+        "allRequested": {
+          "stocksTested": 41,
+          "positiveStocks": 29,
+          "medianTotalReturnPct": 9.27,
+          "meanTotalReturnPct": 20.6,
+          "medianMaxDrawdownPct": -14.71,
+          "medianSharpe": 0.299,
+          "totalTrades": 210
+        },
+        "fullHistoryOnly": {
+          "stocksTested": 39,
+          "positiveStocks": 28,
+          "medianTotalReturnPct": 9.27,
+          "meanTotalReturnPct": 21.14,
+          "medianMaxDrawdownPct": -15.4,
+          "medianSharpe": 0.278,
+          "totalTrades": 209
+        }
+      },
+      "RSI49-68+精细量比1.05-1.55+换手比1.25-1.65": {
+        "allRequested": {
+          "stocksTested": 41,
+          "positiveStocks": 27,
+          "medianTotalReturnPct": 5.89,
+          "meanTotalReturnPct": 15.26,
+          "medianMaxDrawdownPct": -11.75,
+          "medianSharpe": 0.319,
+          "totalTrades": 169
+        },
+        "fullHistoryOnly": {
+          "stocksTested": 39,
+          "positiveStocks": 26,
+          "medianTotalReturnPct": 5.89,
+          "meanTotalReturnPct": 15.52,
+          "medianMaxDrawdownPct": -11.98,
+          "medianSharpe": 0.317,
+          "totalTrades": 168
+        }
+      },
+      "RSI49-68+精细量比1.05-1.55+换手比1.25-1.75": {
+        "allRequested": {
+          "stocksTested": 41,
+          "positiveStocks": 27,
+          "medianTotalReturnPct": 5.89,
+          "meanTotalReturnPct": 15.26,
+          "medianMaxDrawdownPct": -11.75,
+          "medianSharpe": 0.319,
+          "totalTrades": 169
+        },
+        "fullHistoryOnly": {
+          "stocksTested": 39,
+          "positiveStocks": 26,
+          "medianTotalReturnPct": 5.89,
+          "meanTotalReturnPct": 15.52,
+          "medianMaxDrawdownPct": -11.98,
+          "medianSharpe": 0.317,
+          "totalTrades": 168
+        }
+      },
+      "RSI49-68+精细量比1.05-1.55+换手比1.35-1.85": {
+        "allRequested": {
+          "stocksTested": 41,
+          "positiveStocks": 21,
+          "medianTotalReturnPct": 0.99,
+          "meanTotalReturnPct": 6.87,
+          "medianMaxDrawdownPct": -8.0,
+          "medianSharpe": 0.248,
+          "totalTrades": 101
+        },
+        "fullHistoryOnly": {
+          "stocksTested": 39,
+          "positiveStocks": 20,
+          "medianTotalReturnPct": 0.99,
+          "meanTotalReturnPct": 6.7,
+          "medianMaxDrawdownPct": -8.28,
+          "medianSharpe": 0.238,
+          "totalTrades": 100
+        }
+      },
+      "RSI49-68+精细量比1.1-1.6+换手比1.05-1.55": {
+        "allRequested": {
+          "stocksTested": 41,
+          "positiveStocks": 28,
+          "medianTotalReturnPct": 9.1,
+          "meanTotalReturnPct": 20.05,
+          "medianMaxDrawdownPct": -17.16,
+          "medianSharpe": 0.389,
+          "totalTrades": 290
+        },
+        "fullHistoryOnly": {
+          "stocksTested": 39,
+          "positiveStocks": 27,
+          "medianTotalReturnPct": 9.1,
+          "meanTotalReturnPct": 20.56,
+          "medianMaxDrawdownPct": -17.31,
+          "medianSharpe": 0.379,
+          "totalTrades": 289
+        }
+      },
+      "RSI49-68+精细量比1.1-1.6+换手比1.1-1.6": {
+        "allRequested": {
+          "stocksTested": 41,
+          "positiveStocks": 29,
+          "medianTotalReturnPct": 11.74,
+          "meanTotalReturnPct": 21.55,
+          "medianMaxDrawdownPct": -17.5,
+          "medianSharpe": 0.392,
+          "totalTrades": 311
+        },
+        "fullHistoryOnly": {
+          "stocksTested": 39,
+          "positiveStocks": 28,
+          "medianTotalReturnPct": 11.74,
+          "meanTotalReturnPct": 22.13,
+          "medianMaxDrawdownPct": -19.08,
+          "medianSharpe": 0.386,
+          "totalTrades": 310
+        }
+      },
+      "RSI49-68+精细量比1.1-1.6+换手比1.15-1.65": {
+        "allRequested": {
+          "stocksTested": 41,
+          "positiveStocks": 27,
+          "medianTotalReturnPct": 10.27,
+          "meanTotalReturnPct": 20.24,
+          "medianMaxDrawdownPct": -15.94,
+          "medianSharpe": 0.373,
+          "totalTrades": 273
+        },
+        "fullHistoryOnly": {
+          "stocksTested": 39,
+          "positiveStocks": 26,
+          "medianTotalReturnPct": 10.27,
+          "meanTotalReturnPct": 20.76,
+          "medianMaxDrawdownPct": -16.07,
+          "medianSharpe": 0.367,
+          "totalTrades": 272
+        }
+      },
+      "RSI49-68+精细量比1.1-1.6+换手比1.2-1.6": {
+        "allRequested": {
+          "stocksTested": 41,
+          "positiveStocks": 28,
+          "medianTotalReturnPct": 9.27,
+          "meanTotalReturnPct": 22.2,
+          "medianMaxDrawdownPct": -15.94,
+          "medianSharpe": 0.387,
+          "totalTrades": 234
+        },
+        "fullHistoryOnly": {
+          "stocksTested": 39,
+          "positiveStocks": 27,
+          "medianTotalReturnPct": 9.27,
+          "meanTotalReturnPct": 22.82,
+          "medianMaxDrawdownPct": -16.07,
+          "medianSharpe": 0.361,
+          "totalTrades": 233
+        }
+      },
+      "RSI49-68+精细量比1.1-1.6+换手比1.25-1.65": {
+        "allRequested": {
+          "stocksTested": 41,
+          "positiveStocks": 29,
+          "medianTotalReturnPct": 5.89,
+          "meanTotalReturnPct": 16.79,
+          "medianMaxDrawdownPct": -14.41,
+          "medianSharpe": 0.338,
+          "totalTrades": 193
+        },
+        "fullHistoryOnly": {
+          "stocksTested": 39,
+          "positiveStocks": 28,
+          "medianTotalReturnPct": 5.89,
+          "meanTotalReturnPct": 17.14,
+          "medianMaxDrawdownPct": -14.43,
+          "medianSharpe": 0.315,
+          "totalTrades": 192
+        }
+      },
+      "RSI49-68+精细量比1.1-1.6+换手比1.25-1.75": {
+        "allRequested": {
+          "stocksTested": 41,
+          "positiveStocks": 29,
+          "medianTotalReturnPct": 5.89,
+          "meanTotalReturnPct": 16.79,
+          "medianMaxDrawdownPct": -14.41,
+          "medianSharpe": 0.338,
+          "totalTrades": 193
+        },
+        "fullHistoryOnly": {
+          "stocksTested": 39,
+          "positiveStocks": 28,
+          "medianTotalReturnPct": 5.89,
+          "meanTotalReturnPct": 17.14,
+          "medianMaxDrawdownPct": -14.43,
+          "medianSharpe": 0.315,
+          "totalTrades": 192
+        }
+      },
+      "RSI49-68+精细量比1.1-1.6+换手比1.35-1.85": {
+        "allRequested": {
+          "stocksTested": 41,
+          "positiveStocks": 22,
+          "medianTotalReturnPct": 1.76,
+          "meanTotalReturnPct": 8.56,
+          "medianMaxDrawdownPct": -10.07,
+          "medianSharpe": 0.182,
+          "totalTrades": 125
+        },
+        "fullHistoryOnly": {
+          "stocksTested": 39,
+          "positiveStocks": 21,
+          "medianTotalReturnPct": 1.76,
+          "meanTotalReturnPct": 8.48,
+          "medianMaxDrawdownPct": -10.25,
+          "medianSharpe": 0.163,
+          "totalTrades": 124
+        }
+      },
+      "RSI49-68+精细量比1.15-1.65+换手比1.05-1.55": {
+        "allRequested": {
+          "stocksTested": 41,
+          "positiveStocks": 26,
+          "medianTotalReturnPct": 5.66,
+          "meanTotalReturnPct": 18.45,
+          "medianMaxDrawdownPct": -15.4,
+          "medianSharpe": 0.295,
+          "totalTrades": 249
+        },
+        "fullHistoryOnly": {
+          "stocksTested": 39,
+          "positiveStocks": 25,
+          "medianTotalReturnPct": 5.66,
+          "meanTotalReturnPct": 18.88,
+          "medianMaxDrawdownPct": -15.81,
+          "medianSharpe": 0.269,
+          "totalTrades": 248
+        }
+      },
+      "RSI49-68+精细量比1.15-1.65+换手比1.1-1.6": {
+        "allRequested": {
+          "stocksTested": 41,
+          "positiveStocks": 26,
+          "medianTotalReturnPct": 9.1,
+          "meanTotalReturnPct": 19.6,
+          "medianMaxDrawdownPct": -15.94,
+          "medianSharpe": 0.352,
+          "totalTrades": 275
+        },
+        "fullHistoryOnly": {
+          "stocksTested": 39,
+          "positiveStocks": 25,
+          "medianTotalReturnPct": 9.1,
+          "meanTotalReturnPct": 20.08,
+          "medianMaxDrawdownPct": -16.07,
+          "medianSharpe": 0.344,
+          "totalTrades": 274
+        }
+      },
+      "RSI49-68+精细量比1.15-1.65+换手比1.15-1.65": {
+        "allRequested": {
+          "stocksTested": 41,
+          "positiveStocks": 25,
+          "medianTotalReturnPct": 4.69,
+          "meanTotalReturnPct": 17.77,
+          "medianMaxDrawdownPct": -15.94,
+          "medianSharpe": 0.278,
+          "totalTrades": 292
+        },
+        "fullHistoryOnly": {
+          "stocksTested": 39,
+          "positiveStocks": 24,
+          "medianTotalReturnPct": 4.69,
+          "meanTotalReturnPct": 18.16,
+          "medianMaxDrawdownPct": -16.07,
+          "medianSharpe": 0.203,
+          "totalTrades": 291
+        }
+      },
+      "RSI49-68+精细量比1.15-1.65+换手比1.2-1.6": {
+        "allRequested": {
+          "stocksTested": 41,
+          "positiveStocks": 28,
+          "medianTotalReturnPct": 9.27,
+          "meanTotalReturnPct": 22.11,
+          "medianMaxDrawdownPct": -15.94,
+          "medianSharpe": 0.387,
+          "totalTrades": 235
+        },
+        "fullHistoryOnly": {
+          "stocksTested": 39,
+          "positiveStocks": 27,
+          "medianTotalReturnPct": 9.27,
+          "meanTotalReturnPct": 22.72,
+          "medianMaxDrawdownPct": -16.07,
+          "medianSharpe": 0.361,
+          "totalTrades": 234
+        }
+      },
+      "RSI49-68+精细量比1.15-1.65+换手比1.25-1.65": {
+        "allRequested": {
+          "stocksTested": 41,
+          "positiveStocks": 27,
+          "medianTotalReturnPct": 2.87,
+          "meanTotalReturnPct": 14.97,
+          "medianMaxDrawdownPct": -14.41,
+          "medianSharpe": 0.171,
+          "totalTrades": 214
+        },
+        "fullHistoryOnly": {
+          "stocksTested": 39,
+          "positiveStocks": 26,
+          "medianTotalReturnPct": 2.87,
+          "meanTotalReturnPct": 15.22,
+          "medianMaxDrawdownPct": -14.71,
+          "medianSharpe": 0.161,
+          "totalTrades": 213
+        }
+      },
+      "RSI49-68+精细量比1.15-1.65+换手比1.25-1.75": {
+        "allRequested": {
+          "stocksTested": 41,
+          "positiveStocks": 27,
+          "medianTotalReturnPct": 2.87,
+          "meanTotalReturnPct": 14.9,
+          "medianMaxDrawdownPct": -14.41,
+          "medianSharpe": 0.171,
+          "totalTrades": 215
+        },
+        "fullHistoryOnly": {
+          "stocksTested": 39,
+          "positiveStocks": 26,
+          "medianTotalReturnPct": 2.87,
+          "meanTotalReturnPct": 15.14,
+          "medianMaxDrawdownPct": -14.71,
+          "medianSharpe": 0.161,
+          "totalTrades": 214
+        }
+      },
+      "RSI49-68+精细量比1.15-1.65+换手比1.35-1.85": {
+        "allRequested": {
+          "stocksTested": 41,
+          "positiveStocks": 21,
+          "medianTotalReturnPct": 0.99,
+          "meanTotalReturnPct": 7.09,
+          "medianMaxDrawdownPct": -11.47,
+          "medianSharpe": 0.16,
+          "totalTrades": 147
+        },
+        "fullHistoryOnly": {
+          "stocksTested": 39,
+          "positiveStocks": 20,
+          "medianTotalReturnPct": 0.99,
+          "meanTotalReturnPct": 6.94,
+          "medianMaxDrawdownPct": -11.55,
+          "medianSharpe": 0.122,
+          "totalTrades": 146
+        }
+      },
+      "RSI49-68+精细量比1.2-1.6+换手比1.05-1.55": {
+        "allRequested": {
+          "stocksTested": 41,
+          "positiveStocks": 29,
+          "medianTotalReturnPct": 9.27,
+          "meanTotalReturnPct": 20.74,
+          "medianMaxDrawdownPct": -14.71,
+          "medianSharpe": 0.299,
+          "totalTrades": 209
+        },
+        "fullHistoryOnly": {
+          "stocksTested": 39,
+          "positiveStocks": 28,
+          "medianTotalReturnPct": 9.27,
+          "meanTotalReturnPct": 21.28,
+          "medianMaxDrawdownPct": -15.4,
+          "medianSharpe": 0.278,
+          "totalTrades": 208
+        }
+      },
+      "RSI49-68+精细量比1.2-1.6+换手比1.1-1.6": {
+        "allRequested": {
+          "stocksTested": 41,
+          "positiveStocks": 28,
+          "medianTotalReturnPct": 9.27,
+          "meanTotalReturnPct": 22.3,
+          "medianMaxDrawdownPct": -15.94,
+          "medianSharpe": 0.387,
+          "totalTrades": 234
+        },
+        "fullHistoryOnly": {
+          "stocksTested": 39,
+          "positiveStocks": 27,
+          "medianTotalReturnPct": 9.27,
+          "meanTotalReturnPct": 22.92,
+          "medianMaxDrawdownPct": -16.07,
+          "medianSharpe": 0.361,
+          "totalTrades": 233
+        }
+      },
+      "RSI49-68+精细量比1.2-1.6+换手比1.15-1.65": {
+        "allRequested": {
+          "stocksTested": 41,
+          "positiveStocks": 28,
+          "medianTotalReturnPct": 9.27,
+          "meanTotalReturnPct": 22.3,
+          "medianMaxDrawdownPct": -15.94,
+          "medianSharpe": 0.387,
+          "totalTrades": 234
+        },
+        "fullHistoryOnly": {
+          "stocksTested": 39,
+          "positiveStocks": 27,
+          "medianTotalReturnPct": 9.27,
+          "meanTotalReturnPct": 22.92,
+          "medianMaxDrawdownPct": -16.07,
+          "medianSharpe": 0.361,
+          "totalTrades": 233
+        }
+      },
+      "RSI49-68+精细量比1.2-1.6+换手比1.2-1.6": {
+        "allRequested": {
+          "stocksTested": 41,
+          "positiveStocks": 28,
+          "medianTotalReturnPct": 9.27,
+          "meanTotalReturnPct": 22.25,
+          "medianMaxDrawdownPct": -15.94,
+          "medianSharpe": 0.387,
+          "totalTrades": 232
+        },
+        "fullHistoryOnly": {
+          "stocksTested": 39,
+          "positiveStocks": 27,
+          "medianTotalReturnPct": 9.27,
+          "meanTotalReturnPct": 22.87,
+          "medianMaxDrawdownPct": -16.07,
+          "medianSharpe": 0.361,
+          "totalTrades": 231
+        }
+      },
+      "RSI49-68+精细量比1.2-1.6+换手比1.25-1.65": {
+        "allRequested": {
+          "stocksTested": 41,
+          "positiveStocks": 29,
+          "medianTotalReturnPct": 5.89,
+          "meanTotalReturnPct": 16.79,
+          "medianMaxDrawdownPct": -14.41,
+          "medianSharpe": 0.338,
+          "totalTrades": 193
+        },
+        "fullHistoryOnly": {
+          "stocksTested": 39,
+          "positiveStocks": 28,
+          "medianTotalReturnPct": 5.89,
+          "meanTotalReturnPct": 17.14,
+          "medianMaxDrawdownPct": -14.43,
+          "medianSharpe": 0.315,
+          "totalTrades": 192
+        }
+      },
+      "RSI49-68+精细量比1.2-1.6+换手比1.25-1.75": {
+        "allRequested": {
+          "stocksTested": 41,
+          "positiveStocks": 29,
+          "medianTotalReturnPct": 5.89,
+          "meanTotalReturnPct": 16.79,
+          "medianMaxDrawdownPct": -14.41,
+          "medianSharpe": 0.338,
+          "totalTrades": 193
+        },
+        "fullHistoryOnly": {
+          "stocksTested": 39,
+          "positiveStocks": 28,
+          "medianTotalReturnPct": 5.89,
+          "meanTotalReturnPct": 17.14,
+          "medianMaxDrawdownPct": -14.43,
+          "medianSharpe": 0.315,
+          "totalTrades": 192
+        }
+      },
+      "RSI49-68+精细量比1.2-1.6+换手比1.35-1.85": {
+        "allRequested": {
+          "stocksTested": 41,
+          "positiveStocks": 22,
+          "medianTotalReturnPct": 1.76,
+          "meanTotalReturnPct": 8.56,
+          "medianMaxDrawdownPct": -10.07,
+          "medianSharpe": 0.182,
+          "totalTrades": 125
+        },
+        "fullHistoryOnly": {
+          "stocksTested": 39,
+          "positiveStocks": 21,
+          "medianTotalReturnPct": 1.76,
+          "meanTotalReturnPct": 8.48,
+          "medianMaxDrawdownPct": -10.25,
+          "medianSharpe": 0.163,
+          "totalTrades": 124
+        }
+      },
+      "RSI49-68+精细量比1.25-1.65+换手比1.05-1.55": {
+        "allRequested": {
+          "stocksTested": 41,
+          "positiveStocks": 27,
+          "medianTotalReturnPct": 4.46,
+          "meanTotalReturnPct": 15.25,
+          "medianMaxDrawdownPct": -11.72,
+          "medianSharpe": 0.349,
+          "totalTrades": 167
+        },
+        "fullHistoryOnly": {
+          "stocksTested": 39,
+          "positiveStocks": 26,
+          "medianTotalReturnPct": 4.46,
+          "meanTotalReturnPct": 15.51,
+          "medianMaxDrawdownPct": -11.75,
+          "medianSharpe": 0.321,
+          "totalTrades": 166
+        }
+      },
+      "RSI49-68+精细量比1.25-1.65+换手比1.1-1.6": {
+        "allRequested": {
+          "stocksTested": 41,
+          "positiveStocks": 28,
+          "medianTotalReturnPct": 7.44,
+          "meanTotalReturnPct": 16.66,
+          "medianMaxDrawdownPct": -13.96,
+          "medianSharpe": 0.368,
+          "totalTrades": 193
+        },
+        "fullHistoryOnly": {
+          "stocksTested": 39,
+          "positiveStocks": 27,
+          "medianTotalReturnPct": 7.44,
+          "meanTotalReturnPct": 17.0,
+          "medianMaxDrawdownPct": -14.41,
+          "medianSharpe": 0.361,
+          "totalTrades": 192
+        }
+      },
+      "RSI49-68+精细量比1.25-1.65+换手比1.15-1.65": {
+        "allRequested": {
+          "stocksTested": 41,
+          "positiveStocks": 27,
+          "medianTotalReturnPct": 2.87,
+          "meanTotalReturnPct": 14.92,
+          "medianMaxDrawdownPct": -13.96,
+          "medianSharpe": 0.188,
+          "totalTrades": 213
+        },
+        "fullHistoryOnly": {
+          "stocksTested": 39,
+          "positiveStocks": 26,
+          "medianTotalReturnPct": 2.87,
+          "meanTotalReturnPct": 15.17,
+          "medianMaxDrawdownPct": -14.41,
+          "medianSharpe": 0.182,
+          "totalTrades": 212
+        }
+      },
+      "RSI49-68+精细量比1.25-1.65+换手比1.2-1.6": {
+        "allRequested": {
+          "stocksTested": 41,
+          "positiveStocks": 28,
+          "medianTotalReturnPct": 7.44,
+          "meanTotalReturnPct": 16.66,
+          "medianMaxDrawdownPct": -13.96,
+          "medianSharpe": 0.368,
+          "totalTrades": 193
+        },
+        "fullHistoryOnly": {
+          "stocksTested": 39,
+          "positiveStocks": 27,
+          "medianTotalReturnPct": 7.44,
+          "meanTotalReturnPct": 17.0,
+          "medianMaxDrawdownPct": -14.41,
+          "medianSharpe": 0.361,
+          "totalTrades": 192
+        }
+      },
+      "RSI49-68+精细量比1.25-1.65+换手比1.25-1.65": {
+        "allRequested": {
+          "stocksTested": 41,
+          "positiveStocks": 27,
+          "medianTotalReturnPct": 2.87,
+          "meanTotalReturnPct": 14.98,
+          "medianMaxDrawdownPct": -13.96,
+          "medianSharpe": 0.188,
+          "totalTrades": 212
+        },
+        "fullHistoryOnly": {
+          "stocksTested": 39,
+          "positiveStocks": 26,
+          "medianTotalReturnPct": 2.87,
+          "meanTotalReturnPct": 15.23,
+          "medianMaxDrawdownPct": -14.41,
+          "medianSharpe": 0.182,
+          "totalTrades": 211
+        }
+      },
+      "RSI49-68+精细量比1.25-1.65+换手比1.25-1.75": {
+        "allRequested": {
+          "stocksTested": 41,
+          "positiveStocks": 27,
+          "medianTotalReturnPct": 2.87,
+          "meanTotalReturnPct": 14.9,
+          "medianMaxDrawdownPct": -13.96,
+          "medianSharpe": 0.188,
+          "totalTrades": 213
+        },
+        "fullHistoryOnly": {
+          "stocksTested": 39,
+          "positiveStocks": 26,
+          "medianTotalReturnPct": 2.87,
+          "meanTotalReturnPct": 15.15,
+          "medianMaxDrawdownPct": -14.41,
+          "medianSharpe": 0.182,
+          "totalTrades": 212
+        }
+      },
+      "RSI49-68+精细量比1.25-1.65+换手比1.35-1.85": {
+        "allRequested": {
+          "stocksTested": 41,
+          "positiveStocks": 21,
+          "medianTotalReturnPct": 0.99,
+          "meanTotalReturnPct": 7.09,
+          "medianMaxDrawdownPct": -11.47,
+          "medianSharpe": 0.16,
+          "totalTrades": 147
+        },
+        "fullHistoryOnly": {
+          "stocksTested": 39,
+          "positiveStocks": 20,
+          "medianTotalReturnPct": 0.99,
+          "meanTotalReturnPct": 6.94,
+          "medianMaxDrawdownPct": -11.55,
+          "medianSharpe": 0.122,
+          "totalTrades": 146
+        }
+      },
+      "RSI49-68+精细量比1.25-1.75+换手比1.05-1.55": {
+        "allRequested": {
+          "stocksTested": 41,
+          "positiveStocks": 27,
+          "medianTotalReturnPct": 4.46,
+          "meanTotalReturnPct": 15.01,
+          "medianMaxDrawdownPct": -11.72,
+          "medianSharpe": 0.349,
+          "totalTrades": 168
+        },
+        "fullHistoryOnly": {
+          "stocksTested": 39,
+          "positiveStocks": 26,
+          "medianTotalReturnPct": 4.46,
+          "meanTotalReturnPct": 15.26,
+          "medianMaxDrawdownPct": -11.75,
+          "medianSharpe": 0.321,
+          "totalTrades": 167
+        }
+      },
+      "RSI49-68+精细量比1.25-1.75+换手比1.1-1.6": {
+        "allRequested": {
+          "stocksTested": 41,
+          "positiveStocks": 28,
+          "medianTotalReturnPct": 7.44,
+          "meanTotalReturnPct": 16.42,
+          "medianMaxDrawdownPct": -13.96,
+          "medianSharpe": 0.368,
+          "totalTrades": 194
+        },
+        "fullHistoryOnly": {
+          "stocksTested": 39,
+          "positiveStocks": 27,
+          "medianTotalReturnPct": 7.44,
+          "meanTotalReturnPct": 16.75,
+          "medianMaxDrawdownPct": -14.41,
+          "medianSharpe": 0.361,
+          "totalTrades": 193
+        }
+      },
+      "RSI49-68+精细量比1.25-1.75+换手比1.15-1.65": {
+        "allRequested": {
+          "stocksTested": 41,
+          "positiveStocks": 27,
+          "medianTotalReturnPct": 2.87,
+          "meanTotalReturnPct": 14.48,
+          "medianMaxDrawdownPct": -13.96,
+          "medianSharpe": 0.188,
+          "totalTrades": 216
+        },
+        "fullHistoryOnly": {
+          "stocksTested": 39,
+          "positiveStocks": 26,
+          "medianTotalReturnPct": 2.87,
+          "meanTotalReturnPct": 14.7,
+          "medianMaxDrawdownPct": -14.41,
+          "medianSharpe": 0.182,
+          "totalTrades": 215
+        }
+      },
+      "RSI49-68+精细量比1.25-1.75+换手比1.2-1.6": {
+        "allRequested": {
+          "stocksTested": 41,
+          "positiveStocks": 28,
+          "medianTotalReturnPct": 7.44,
+          "meanTotalReturnPct": 16.42,
+          "medianMaxDrawdownPct": -13.96,
+          "medianSharpe": 0.368,
+          "totalTrades": 194
+        },
+        "fullHistoryOnly": {
+          "stocksTested": 39,
+          "positiveStocks": 27,
+          "medianTotalReturnPct": 7.44,
+          "meanTotalReturnPct": 16.75,
+          "medianMaxDrawdownPct": -14.41,
+          "medianSharpe": 0.361,
+          "totalTrades": 193
+        }
+      },
+      "RSI49-68+精细量比1.25-1.75+换手比1.25-1.65": {
+        "allRequested": {
+          "stocksTested": 41,
+          "positiveStocks": 27,
+          "medianTotalReturnPct": 2.87,
+          "meanTotalReturnPct": 14.53,
+          "medianMaxDrawdownPct": -13.96,
+          "medianSharpe": 0.188,
+          "totalTrades": 215
+        },
+        "fullHistoryOnly": {
+          "stocksTested": 39,
+          "positiveStocks": 26,
+          "medianTotalReturnPct": 2.87,
+          "meanTotalReturnPct": 14.76,
+          "medianMaxDrawdownPct": -14.41,
+          "medianSharpe": 0.182,
+          "totalTrades": 214
+        }
+      },
+      "RSI49-68+精细量比1.25-1.75+换手比1.25-1.75": {
+        "allRequested": {
+          "stocksTested": 41,
+          "positiveStocks": 29,
+          "medianTotalReturnPct": 3.41,
+          "meanTotalReturnPct": 18.04,
+          "medianMaxDrawdownPct": -14.81,
+          "medianSharpe": 0.186,
+          "totalTrades": 245
+        },
+        "fullHistoryOnly": {
+          "stocksTested": 39,
+          "positiveStocks": 28,
+          "medianTotalReturnPct": 3.41,
+          "meanTotalReturnPct": 18.44,
+          "medianMaxDrawdownPct": -15.01,
+          "medianSharpe": 0.182,
+          "totalTrades": 244
+        }
+      },
+      "RSI49-68+精细量比1.25-1.75+换手比1.35-1.85": {
+        "allRequested": {
+          "stocksTested": 41,
+          "positiveStocks": 23,
+          "medianTotalReturnPct": 3.41,
+          "meanTotalReturnPct": 10.2,
+          "medianMaxDrawdownPct": -13.16,
+          "medianSharpe": 0.184,
+          "totalTrades": 181
+        },
+        "fullHistoryOnly": {
+          "stocksTested": 39,
+          "positiveStocks": 22,
+          "medianTotalReturnPct": 3.41,
+          "meanTotalReturnPct": 10.21,
+          "medianMaxDrawdownPct": -13.83,
+          "medianSharpe": 0.183,
+          "totalTrades": 180
+        }
+      },
+      "RSI49-68+精细量比1.35-1.85+换手比1.05-1.55": {
+        "allRequested": {
+          "stocksTested": 41,
+          "positiveStocks": 20,
+          "medianTotalReturnPct": 0.0,
+          "meanTotalReturnPct": 6.4,
+          "medianMaxDrawdownPct": -8.28,
+          "medianSharpe": 0.162,
+          "totalTrades": 104
+        },
+        "fullHistoryOnly": {
+          "stocksTested": 39,
+          "positiveStocks": 19,
+          "medianTotalReturnPct": 0.0,
+          "meanTotalReturnPct": 6.21,
+          "medianMaxDrawdownPct": -8.54,
+          "medianSharpe": 0.085,
+          "totalTrades": 103
+        }
+      },
+      "RSI49-68+精细量比1.35-1.85+换手比1.1-1.6": {
+        "allRequested": {
+          "stocksTested": 41,
+          "positiveStocks": 21,
+          "medianTotalReturnPct": 0.11,
+          "meanTotalReturnPct": 7.98,
+          "medianMaxDrawdownPct": -10.18,
+          "medianSharpe": 0.13,
+          "totalTrades": 130
+        },
+        "fullHistoryOnly": {
+          "stocksTested": 39,
+          "positiveStocks": 20,
+          "medianTotalReturnPct": 0.11,
+          "meanTotalReturnPct": 7.87,
+          "medianMaxDrawdownPct": -10.28,
+          "medianSharpe": 0.108,
+          "totalTrades": 129
+        }
+      },
+      "RSI49-68+精细量比1.35-1.85+换手比1.15-1.65": {
+        "allRequested": {
+          "stocksTested": 41,
+          "positiveStocks": 20,
+          "medianTotalReturnPct": 0.0,
+          "meanTotalReturnPct": 6.46,
+          "medianMaxDrawdownPct": -10.7,
+          "medianSharpe": 0.045,
+          "totalTrades": 152
+        },
+        "fullHistoryOnly": {
+          "stocksTested": 39,
+          "positiveStocks": 19,
+          "medianTotalReturnPct": 0.0,
+          "meanTotalReturnPct": 6.28,
+          "medianMaxDrawdownPct": -11.47,
+          "medianSharpe": 0.032,
+          "totalTrades": 151
+        }
+      },
+      "RSI49-68+精细量比1.35-1.85+换手比1.2-1.6": {
+        "allRequested": {
+          "stocksTested": 41,
+          "positiveStocks": 21,
+          "medianTotalReturnPct": 0.11,
+          "meanTotalReturnPct": 7.98,
+          "medianMaxDrawdownPct": -10.18,
+          "medianSharpe": 0.13,
+          "totalTrades": 130
+        },
+        "fullHistoryOnly": {
+          "stocksTested": 39,
+          "positiveStocks": 20,
+          "medianTotalReturnPct": 0.11,
+          "meanTotalReturnPct": 7.87,
+          "medianMaxDrawdownPct": -10.28,
+          "medianSharpe": 0.108,
+          "totalTrades": 129
+        }
+      },
+      "RSI49-68+精细量比1.35-1.85+换手比1.25-1.65": {
+        "allRequested": {
+          "stocksTested": 41,
+          "positiveStocks": 20,
+          "medianTotalReturnPct": 0.0,
+          "meanTotalReturnPct": 6.46,
+          "medianMaxDrawdownPct": -10.7,
+          "medianSharpe": 0.045,
+          "totalTrades": 152
+        },
+        "fullHistoryOnly": {
+          "stocksTested": 39,
+          "positiveStocks": 19,
+          "medianTotalReturnPct": 0.0,
+          "meanTotalReturnPct": 6.28,
+          "medianMaxDrawdownPct": -11.47,
+          "medianSharpe": 0.032,
+          "totalTrades": 151
+        }
+      },
+      "RSI49-68+精细量比1.35-1.85+换手比1.25-1.75": {
+        "allRequested": {
+          "stocksTested": 41,
+          "positiveStocks": 22,
+          "medianTotalReturnPct": 0.99,
+          "meanTotalReturnPct": 10.07,
+          "medianMaxDrawdownPct": -12.49,
+          "medianSharpe": 0.149,
+          "totalTrades": 182
+        },
+        "fullHistoryOnly": {
+          "stocksTested": 39,
+          "positiveStocks": 21,
+          "medianTotalReturnPct": 0.99,
+          "meanTotalReturnPct": 10.06,
+          "medianMaxDrawdownPct": -13.16,
+          "medianSharpe": 0.117,
+          "totalTrades": 181
+        }
+      },
+      "RSI49-68+精细量比1.35-1.85+换手比1.35-1.85": {
+        "allRequested": {
+          "stocksTested": 41,
+          "positiveStocks": 24,
+          "medianTotalReturnPct": 3.45,
+          "meanTotalReturnPct": 11.7,
+          "medianMaxDrawdownPct": -13.24,
+          "medianSharpe": 0.213,
+          "totalTrades": 195
+        },
+        "fullHistoryOnly": {
+          "stocksTested": 39,
+          "positiveStocks": 23,
+          "medianTotalReturnPct": 3.45,
+          "meanTotalReturnPct": 11.78,
+          "medianMaxDrawdownPct": -14.41,
+          "medianSharpe": 0.201,
+          "totalTrades": 194
+        }
+      },
+      "RSI50-68+精细单独量比0.95-1.45": {
+        "allRequested": {
+          "stocksTested": 41,
+          "positiveStocks": 23,
+          "medianTotalReturnPct": 1.27,
+          "meanTotalReturnPct": 17.13,
+          "medianMaxDrawdownPct": -21.67,
+          "medianSharpe": 0.123,
+          "totalTrades": 393
+        },
+        "fullHistoryOnly": {
+          "stocksTested": 39,
+          "positiveStocks": 23,
+          "medianTotalReturnPct": 1.97,
+          "meanTotalReturnPct": 18.01,
+          "medianMaxDrawdownPct": -21.69,
+          "medianSharpe": 0.123,
+          "totalTrades": 393
+        }
+      },
+      "RSI50-68+精细单独量比1.05-1.55": {
+        "allRequested": {
+          "stocksTested": 41,
+          "positiveStocks": 25,
+          "medianTotalReturnPct": 7.39,
+          "meanTotalReturnPct": 23.61,
+          "medianMaxDrawdownPct": -19.01,
+          "medianSharpe": 0.344,
+          "totalTrades": 322
+        },
+        "fullHistoryOnly": {
+          "stocksTested": 39,
+          "positiveStocks": 24,
+          "medianTotalReturnPct": 7.39,
+          "meanTotalReturnPct": 24.3,
+          "medianMaxDrawdownPct": -19.08,
+          "medianSharpe": 0.343,
+          "totalTrades": 321
+        }
+      },
+      "RSI50-68+精细单独量比1.05-1.6": {
+        "allRequested": {
+          "stocksTested": 41,
+          "positiveStocks": 27,
+          "medianTotalReturnPct": 9.43,
+          "meanTotalReturnPct": 25.68,
+          "medianMaxDrawdownPct": -20.72,
+          "medianSharpe": 0.335,
+          "totalTrades": 347
+        },
+        "fullHistoryOnly": {
+          "stocksTested": 39,
+          "positiveStocks": 26,
+          "medianTotalReturnPct": 9.43,
+          "meanTotalReturnPct": 26.48,
+          "medianMaxDrawdownPct": -20.85,
+          "medianSharpe": 0.316,
+          "totalTrades": 346
+        }
+      },
+      "RSI50-68+精细单独量比1.1-1.6": {
+        "allRequested": {
+          "stocksTested": 41,
+          "positiveStocks": 26,
+          "medianTotalReturnPct": 9.1,
+          "meanTotalReturnPct": 23.55,
+          "medianMaxDrawdownPct": -19.01,
+          "medianSharpe": 0.383,
+          "totalTrades": 304
+        },
+        "fullHistoryOnly": {
+          "stocksTested": 39,
+          "positiveStocks": 25,
+          "medianTotalReturnPct": 9.1,
+          "meanTotalReturnPct": 24.24,
+          "medianMaxDrawdownPct": -19.08,
+          "medianSharpe": 0.379,
+          "totalTrades": 303
+        }
+      },
+      "RSI50-68+精细单独量比1.15-1.55": {
+        "allRequested": {
+          "stocksTested": 41,
+          "positiveStocks": 25,
+          "medianTotalReturnPct": 5.55,
+          "meanTotalReturnPct": 19.38,
+          "medianMaxDrawdownPct": -15.4,
+          "medianSharpe": 0.236,
+          "totalTrades": 241
+        },
+        "fullHistoryOnly": {
+          "stocksTested": 39,
+          "positiveStocks": 24,
+          "medianTotalReturnPct": 5.55,
+          "meanTotalReturnPct": 19.85,
+          "medianMaxDrawdownPct": -15.81,
+          "medianSharpe": 0.203,
+          "totalTrades": 240
+        }
+      },
+      "RSI50-68+精细单独量比1.15-1.65": {
+        "allRequested": {
+          "stocksTested": 41,
+          "positiveStocks": 24,
+          "medianTotalReturnPct": 4.52,
+          "meanTotalReturnPct": 19.21,
+          "medianMaxDrawdownPct": -15.94,
+          "medianSharpe": 0.215,
+          "totalTrades": 288
+        },
+        "fullHistoryOnly": {
+          "stocksTested": 39,
+          "positiveStocks": 23,
+          "medianTotalReturnPct": 4.52,
+          "meanTotalReturnPct": 19.68,
+          "medianMaxDrawdownPct": -16.07,
+          "medianSharpe": 0.179,
+          "totalTrades": 287
+        }
+      },
+      "RSI50-68+精细单独量比1.2-1.6": {
+        "allRequested": {
+          "stocksTested": 41,
+          "positiveStocks": 29,
+          "medianTotalReturnPct": 9.27,
+          "meanTotalReturnPct": 23.98,
+          "medianMaxDrawdownPct": -15.94,
+          "medianSharpe": 0.32,
+          "totalTrades": 229
+        },
+        "fullHistoryOnly": {
+          "stocksTested": 39,
+          "positiveStocks": 28,
+          "medianTotalReturnPct": 9.27,
+          "meanTotalReturnPct": 24.69,
+          "medianMaxDrawdownPct": -16.07,
+          "medianSharpe": 0.278,
+          "totalTrades": 228
+        }
+      },
+      "RSI50-68+精细单独量比1.25-1.65": {
+        "allRequested": {
+          "stocksTested": 41,
+          "positiveStocks": 25,
+          "medianTotalReturnPct": 2.87,
+          "meanTotalReturnPct": 16.41,
+          "medianMaxDrawdownPct": -13.68,
+          "medianSharpe": 0.171,
+          "totalTrades": 210
+        },
+        "fullHistoryOnly": {
+          "stocksTested": 39,
+          "positiveStocks": 24,
+          "medianTotalReturnPct": 2.87,
+          "meanTotalReturnPct": 16.73,
+          "medianMaxDrawdownPct": -13.96,
+          "medianSharpe": 0.161,
+          "totalTrades": 209
+        }
+      },
+      "RSI50-68+精细单独量比1.25-1.75": {
+        "allRequested": {
+          "stocksTested": 41,
+          "positiveStocks": 26,
+          "medianTotalReturnPct": 3.15,
+          "meanTotalReturnPct": 19.77,
+          "medianMaxDrawdownPct": -14.71,
+          "medianSharpe": 0.167,
+          "totalTrades": 243
+        },
+        "fullHistoryOnly": {
+          "stocksTested": 39,
+          "positiveStocks": 25,
+          "medianTotalReturnPct": 3.15,
+          "meanTotalReturnPct": 20.26,
+          "medianMaxDrawdownPct": -15.01,
+          "medianSharpe": 0.161,
+          "totalTrades": 242
+        }
+      },
+      "RSI50-68+精细单独量比1.35-1.85": {
+        "allRequested": {
+          "stocksTested": 41,
+          "positiveStocks": 23,
+          "medianTotalReturnPct": 3.41,
+          "meanTotalReturnPct": 13.36,
+          "medianMaxDrawdownPct": -13.68,
+          "medianSharpe": 0.201,
+          "totalTrades": 197
+        },
+        "fullHistoryOnly": {
+          "stocksTested": 39,
+          "positiveStocks": 22,
+          "medianTotalReturnPct": 3.41,
+          "meanTotalReturnPct": 13.52,
+          "medianMaxDrawdownPct": -14.15,
+          "medianSharpe": 0.2,
+          "totalTrades": 196
+        }
+      },
+      "RSI50-68+精细单独量比1.4-2": {
+        "allRequested": {
+          "stocksTested": 41,
+          "positiveStocks": 20,
+          "medianTotalReturnPct": 0.0,
+          "meanTotalReturnPct": 9.82,
+          "medianMaxDrawdownPct": -14.41,
+          "medianSharpe": 0.088,
+          "totalTrades": 195
+        },
+        "fullHistoryOnly": {
+          "stocksTested": 39,
+          "positiveStocks": 19,
+          "medianTotalReturnPct": -0.5,
+          "meanTotalReturnPct": 9.8,
+          "medianMaxDrawdownPct": -14.78,
+          "medianSharpe": 0.076,
+          "totalTrades": 194
+        }
+      },
+      "RSI50-68+精细单独换手比0.95-1.45": {
+        "allRequested": {
+          "stocksTested": 41,
+          "positiveStocks": 22,
+          "medianTotalReturnPct": 0.2,
+          "meanTotalReturnPct": 16.7,
+          "medianMaxDrawdownPct": -21.71,
+          "medianSharpe": 0.103,
+          "totalTrades": 390
+        },
+        "fullHistoryOnly": {
+          "stocksTested": 39,
+          "positiveStocks": 22,
+          "medianTotalReturnPct": 1.27,
+          "meanTotalReturnPct": 17.56,
+          "medianMaxDrawdownPct": -21.9,
+          "medianSharpe": 0.103,
+          "totalTrades": 390
+        }
+      },
+      "RSI50-68+精细单独换手比1.05-1.55": {
+        "allRequested": {
+          "stocksTested": 41,
+          "positiveStocks": 25,
+          "medianTotalReturnPct": 8.37,
+          "meanTotalReturnPct": 23.28,
+          "medianMaxDrawdownPct": -19.01,
+          "medianSharpe": 0.373,
+          "totalTrades": 322
+        },
+        "fullHistoryOnly": {
+          "stocksTested": 39,
+          "positiveStocks": 24,
+          "medianTotalReturnPct": 8.37,
+          "meanTotalReturnPct": 23.95,
+          "medianMaxDrawdownPct": -19.08,
+          "medianSharpe": 0.345,
+          "totalTrades": 321
+        }
+      },
+      "RSI50-68+精细单独换手比1.05-1.6": {
+        "allRequested": {
+          "stocksTested": 41,
+          "positiveStocks": 27,
+          "medianTotalReturnPct": 8.37,
+          "meanTotalReturnPct": 24.5,
+          "medianMaxDrawdownPct": -20.72,
+          "medianSharpe": 0.31,
+          "totalTrades": 348
+        },
+        "fullHistoryOnly": {
+          "stocksTested": 39,
+          "positiveStocks": 26,
+          "medianTotalReturnPct": 8.37,
+          "meanTotalReturnPct": 25.24,
+          "medianMaxDrawdownPct": -20.85,
+          "medianSharpe": 0.305,
+          "totalTrades": 347
+        }
+      },
+      "RSI50-68+精细单独换手比1.1-1.6": {
+        "allRequested": {
+          "stocksTested": 41,
+          "positiveStocks": 27,
+          "medianTotalReturnPct": 9.1,
+          "meanTotalReturnPct": 22.66,
+          "medianMaxDrawdownPct": -19.01,
+          "medianSharpe": 0.346,
+          "totalTrades": 301
+        },
+        "fullHistoryOnly": {
+          "stocksTested": 39,
+          "positiveStocks": 26,
+          "medianTotalReturnPct": 9.1,
+          "meanTotalReturnPct": 23.31,
+          "medianMaxDrawdownPct": -19.08,
+          "medianSharpe": 0.312,
+          "totalTrades": 300
+        }
+      },
+      "RSI50-68+精细单独换手比1.15-1.55": {
+        "allRequested": {
+          "stocksTested": 41,
+          "positiveStocks": 25,
+          "medianTotalReturnPct": 5.66,
+          "meanTotalReturnPct": 19.64,
+          "medianMaxDrawdownPct": -15.4,
+          "medianSharpe": 0.262,
+          "totalTrades": 239
+        },
+        "fullHistoryOnly": {
+          "stocksTested": 39,
+          "positiveStocks": 24,
+          "medianTotalReturnPct": 5.66,
+          "meanTotalReturnPct": 20.13,
+          "medianMaxDrawdownPct": -15.81,
+          "medianSharpe": 0.203,
+          "totalTrades": 238
+        }
+      },
+      "RSI50-68+精细单独换手比1.15-1.65": {
+        "allRequested": {
+          "stocksTested": 41,
+          "positiveStocks": 25,
+          "medianTotalReturnPct": 4.69,
+          "meanTotalReturnPct": 18.55,
+          "medianMaxDrawdownPct": -15.94,
+          "medianSharpe": 0.191,
+          "totalTrades": 288
+        },
+        "fullHistoryOnly": {
+          "stocksTested": 39,
+          "positiveStocks": 24,
+          "medianTotalReturnPct": 4.69,
+          "meanTotalReturnPct": 18.98,
+          "medianMaxDrawdownPct": -16.07,
+          "medianSharpe": 0.179,
+          "totalTrades": 287
+        }
+      },
+      "RSI50-68+精细单独换手比1.2-1.6": {
+        "allRequested": {
+          "stocksTested": 41,
+          "positiveStocks": 29,
+          "medianTotalReturnPct": 8.69,
+          "meanTotalReturnPct": 22.4,
+          "medianMaxDrawdownPct": -15.94,
+          "medianSharpe": 0.306,
+          "totalTrades": 229
+        },
+        "fullHistoryOnly": {
+          "stocksTested": 39,
+          "positiveStocks": 28,
+          "medianTotalReturnPct": 8.69,
+          "meanTotalReturnPct": 23.03,
+          "medianMaxDrawdownPct": -16.07,
+          "medianSharpe": 0.252,
+          "totalTrades": 228
+        }
+      },
+      "RSI50-68+精细单独换手比1.25-1.65": {
+        "allRequested": {
+          "stocksTested": 41,
+          "positiveStocks": 25,
+          "medianTotalReturnPct": 2.87,
+          "meanTotalReturnPct": 15.05,
+          "medianMaxDrawdownPct": -13.96,
+          "medianSharpe": 0.16,
+          "totalTrades": 212
+        },
+        "fullHistoryOnly": {
+          "stocksTested": 39,
+          "positiveStocks": 24,
+          "medianTotalReturnPct": 2.87,
+          "meanTotalReturnPct": 15.3,
+          "medianMaxDrawdownPct": -14.41,
+          "medianSharpe": 0.159,
+          "totalTrades": 211
+        }
+      },
+      "RSI50-68+精细单独换手比1.25-1.75": {
+        "allRequested": {
+          "stocksTested": 41,
+          "positiveStocks": 27,
+          "medianTotalReturnPct": 3.55,
+          "meanTotalReturnPct": 18.7,
+          "medianMaxDrawdownPct": -14.71,
+          "medianSharpe": 0.171,
+          "totalTrades": 240
+        },
+        "fullHistoryOnly": {
+          "stocksTested": 39,
+          "positiveStocks": 26,
+          "medianTotalReturnPct": 3.55,
+          "meanTotalReturnPct": 19.14,
+          "medianMaxDrawdownPct": -14.74,
+          "medianSharpe": 0.161,
+          "totalTrades": 239
+        }
+      },
+      "RSI50-68+精细单独换手比1.35-1.85": {
+        "allRequested": {
+          "stocksTested": 41,
+          "positiveStocks": 24,
+          "medianTotalReturnPct": 3.41,
+          "meanTotalReturnPct": 12.01,
+          "medianMaxDrawdownPct": -13.24,
+          "medianSharpe": 0.193,
+          "totalTrades": 193
+        },
+        "fullHistoryOnly": {
+          "stocksTested": 39,
+          "positiveStocks": 23,
+          "medianTotalReturnPct": 3.41,
+          "meanTotalReturnPct": 12.1,
+          "medianMaxDrawdownPct": -13.68,
+          "medianSharpe": 0.184,
+          "totalTrades": 192
+        }
+      },
+      "RSI50-68+精细单独换手比1.4-2": {
+        "allRequested": {
+          "stocksTested": 41,
+          "positiveStocks": 19,
+          "medianTotalReturnPct": -0.5,
+          "meanTotalReturnPct": 8.5,
+          "medianMaxDrawdownPct": -14.41,
+          "medianSharpe": 0.048,
+          "totalTrades": 190
+        },
+        "fullHistoryOnly": {
+          "stocksTested": 39,
+          "positiveStocks": 18,
+          "medianTotalReturnPct": -0.7,
+          "meanTotalReturnPct": 8.42,
+          "medianMaxDrawdownPct": -14.78,
+          "medianSharpe": 0.019,
+          "totalTrades": 189
+        }
+      },
+      "RSI50-68+精细量比1.05-1.55+换手比1.05-1.55": {
+        "allRequested": {
+          "stocksTested": 41,
+          "positiveStocks": 25,
+          "medianTotalReturnPct": 8.37,
+          "meanTotalReturnPct": 23.65,
+          "medianMaxDrawdownPct": -19.01,
+          "medianSharpe": 0.373,
+          "totalTrades": 319
+        },
+        "fullHistoryOnly": {
+          "stocksTested": 39,
+          "positiveStocks": 24,
+          "medianTotalReturnPct": 8.37,
+          "meanTotalReturnPct": 24.34,
+          "medianMaxDrawdownPct": -19.08,
+          "medianSharpe": 0.345,
+          "totalTrades": 318
+        }
+      },
+      "RSI50-68+精细量比1.05-1.55+换手比1.1-1.6": {
+        "allRequested": {
+          "stocksTested": 41,
+          "positiveStocks": 27,
+          "medianTotalReturnPct": 5.28,
+          "meanTotalReturnPct": 21.85,
+          "medianMaxDrawdownPct": -16.94,
+          "medianSharpe": 0.216,
+          "totalTrades": 274
+        },
+        "fullHistoryOnly": {
+          "stocksTested": 39,
+          "positiveStocks": 26,
+          "medianTotalReturnPct": 5.28,
+          "meanTotalReturnPct": 22.45,
+          "medianMaxDrawdownPct": -16.97,
+          "medianSharpe": 0.203,
+          "totalTrades": 273
+        }
+      },
+      "RSI50-68+精细量比1.05-1.55+换手比1.15-1.65": {
+        "allRequested": {
+          "stocksTested": 41,
+          "positiveStocks": 25,
+          "medianTotalReturnPct": 5.66,
+          "meanTotalReturnPct": 19.85,
+          "medianMaxDrawdownPct": -15.4,
+          "medianSharpe": 0.262,
+          "totalTrades": 239
+        },
+        "fullHistoryOnly": {
+          "stocksTested": 39,
+          "positiveStocks": 24,
+          "medianTotalReturnPct": 5.66,
+          "meanTotalReturnPct": 20.35,
+          "medianMaxDrawdownPct": -15.81,
+          "medianSharpe": 0.203,
+          "totalTrades": 238
+        }
+      },
+      "RSI50-68+精细量比1.05-1.55+换手比1.2-1.6": {
+        "allRequested": {
+          "stocksTested": 41,
+          "positiveStocks": 29,
+          "medianTotalReturnPct": 6.19,
+          "meanTotalReturnPct": 21.26,
+          "medianMaxDrawdownPct": -14.71,
+          "medianSharpe": 0.249,
+          "totalTrades": 203
+        },
+        "fullHistoryOnly": {
+          "stocksTested": 39,
+          "positiveStocks": 28,
+          "medianTotalReturnPct": 6.19,
+          "meanTotalReturnPct": 21.83,
+          "medianMaxDrawdownPct": -15.4,
+          "medianSharpe": 0.22,
+          "totalTrades": 202
+        }
+      },
+      "RSI50-68+精细量比1.05-1.55+换手比1.25-1.65": {
+        "allRequested": {
+          "stocksTested": 41,
+          "positiveStocks": 25,
+          "medianTotalReturnPct": 4.46,
+          "meanTotalReturnPct": 15.75,
+          "medianMaxDrawdownPct": -11.98,
+          "medianSharpe": 0.3,
+          "totalTrades": 163
+        },
+        "fullHistoryOnly": {
+          "stocksTested": 39,
+          "positiveStocks": 24,
+          "medianTotalReturnPct": 4.46,
+          "meanTotalReturnPct": 16.04,
+          "medianMaxDrawdownPct": -12.59,
+          "medianSharpe": 0.283,
+          "totalTrades": 162
+        }
+      },
+      "RSI50-68+精细量比1.05-1.55+换手比1.25-1.75": {
+        "allRequested": {
+          "stocksTested": 41,
+          "positiveStocks": 25,
+          "medianTotalReturnPct": 4.46,
+          "meanTotalReturnPct": 15.75,
+          "medianMaxDrawdownPct": -11.98,
+          "medianSharpe": 0.3,
+          "totalTrades": 163
+        },
+        "fullHistoryOnly": {
+          "stocksTested": 39,
+          "positiveStocks": 24,
+          "medianTotalReturnPct": 4.46,
+          "meanTotalReturnPct": 16.04,
+          "medianMaxDrawdownPct": -12.59,
+          "medianSharpe": 0.283,
+          "totalTrades": 162
+        }
+      },
+      "RSI50-68+精细量比1.05-1.55+换手比1.35-1.85": {
+        "allRequested": {
+          "stocksTested": 41,
+          "positiveStocks": 20,
+          "medianTotalReturnPct": 0.0,
+          "meanTotalReturnPct": 6.57,
+          "medianMaxDrawdownPct": -7.92,
+          "medianSharpe": 0.191,
+          "totalTrades": 99
+        },
+        "fullHistoryOnly": {
+          "stocksTested": 39,
+          "positiveStocks": 19,
+          "medianTotalReturnPct": 0.0,
+          "meanTotalReturnPct": 6.39,
+          "medianMaxDrawdownPct": -8.0,
+          "medianSharpe": 0.144,
+          "totalTrades": 98
+        }
+      },
+      "RSI50-68+精细量比1.1-1.6+换手比1.05-1.55": {
+        "allRequested": {
+          "stocksTested": 41,
+          "positiveStocks": 26,
+          "medianTotalReturnPct": 4.02,
+          "meanTotalReturnPct": 21.58,
+          "medianMaxDrawdownPct": -16.94,
+          "medianSharpe": 0.202,
+          "totalTrades": 277
+        },
+        "fullHistoryOnly": {
+          "stocksTested": 39,
+          "positiveStocks": 25,
+          "medianTotalReturnPct": 4.02,
+          "meanTotalReturnPct": 22.16,
+          "medianMaxDrawdownPct": -16.97,
+          "medianSharpe": 0.201,
+          "totalTrades": 276
+        }
+      },
+      "RSI50-68+精细量比1.1-1.6+换手比1.1-1.6": {
+        "allRequested": {
+          "stocksTested": 41,
+          "positiveStocks": 27,
+          "medianTotalReturnPct": 9.1,
+          "meanTotalReturnPct": 23.03,
+          "medianMaxDrawdownPct": -19.01,
+          "medianSharpe": 0.346,
+          "totalTrades": 298
+        },
+        "fullHistoryOnly": {
+          "stocksTested": 39,
+          "positiveStocks": 26,
+          "medianTotalReturnPct": 9.1,
+          "meanTotalReturnPct": 23.69,
+          "medianMaxDrawdownPct": -19.08,
+          "medianSharpe": 0.312,
+          "totalTrades": 297
+        }
+      },
+      "RSI50-68+精细量比1.1-1.6+换手比1.15-1.65": {
+        "allRequested": {
+          "stocksTested": 41,
+          "positiveStocks": 26,
+          "medianTotalReturnPct": 9.1,
+          "meanTotalReturnPct": 21.05,
+          "medianMaxDrawdownPct": -15.94,
+          "medianSharpe": 0.364,
+          "totalTrades": 263
+        },
+        "fullHistoryOnly": {
+          "stocksTested": 39,
+          "positiveStocks": 25,
+          "medianTotalReturnPct": 9.1,
+          "meanTotalReturnPct": 21.61,
+          "medianMaxDrawdownPct": -16.07,
+          "medianSharpe": 0.361,
+          "totalTrades": 262
+        }
+      },
+      "RSI50-68+精细量比1.1-1.6+换手比1.2-1.6": {
+        "allRequested": {
+          "stocksTested": 41,
+          "positiveStocks": 29,
+          "medianTotalReturnPct": 9.1,
+          "meanTotalReturnPct": 22.79,
+          "medianMaxDrawdownPct": -15.94,
+          "medianSharpe": 0.32,
+          "totalTrades": 227
+        },
+        "fullHistoryOnly": {
+          "stocksTested": 39,
+          "positiveStocks": 28,
+          "medianTotalReturnPct": 9.1,
+          "meanTotalReturnPct": 23.44,
+          "medianMaxDrawdownPct": -16.07,
+          "medianSharpe": 0.278,
+          "totalTrades": 226
+        }
+      },
+      "RSI50-68+精细量比1.1-1.6+换手比1.25-1.65": {
+        "allRequested": {
+          "stocksTested": 41,
+          "positiveStocks": 28,
+          "medianTotalReturnPct": 4.46,
+          "meanTotalReturnPct": 17.23,
+          "medianMaxDrawdownPct": -14.41,
+          "medianSharpe": 0.294,
+          "totalTrades": 187
+        },
+        "fullHistoryOnly": {
+          "stocksTested": 39,
+          "positiveStocks": 27,
+          "medianTotalReturnPct": 4.46,
+          "meanTotalReturnPct": 17.6,
+          "medianMaxDrawdownPct": -14.43,
+          "medianSharpe": 0.274,
+          "totalTrades": 186
+        }
+      },
+      "RSI50-68+精细量比1.1-1.6+换手比1.25-1.75": {
+        "allRequested": {
+          "stocksTested": 41,
+          "positiveStocks": 28,
+          "medianTotalReturnPct": 4.46,
+          "meanTotalReturnPct": 17.23,
+          "medianMaxDrawdownPct": -14.41,
+          "medianSharpe": 0.294,
+          "totalTrades": 187
+        },
+        "fullHistoryOnly": {
+          "stocksTested": 39,
+          "positiveStocks": 27,
+          "medianTotalReturnPct": 4.46,
+          "meanTotalReturnPct": 17.6,
+          "medianMaxDrawdownPct": -14.43,
+          "medianSharpe": 0.274,
+          "totalTrades": 186
+        }
+      },
+      "RSI50-68+精细量比1.1-1.6+换手比1.35-1.85": {
+        "allRequested": {
+          "stocksTested": 41,
+          "positiveStocks": 21,
+          "medianTotalReturnPct": 0.99,
+          "meanTotalReturnPct": 8.27,
+          "medianMaxDrawdownPct": -10.07,
+          "medianSharpe": 0.144,
+          "totalTrades": 123
+        },
+        "fullHistoryOnly": {
+          "stocksTested": 39,
+          "positiveStocks": 20,
+          "medianTotalReturnPct": 0.99,
+          "meanTotalReturnPct": 8.17,
+          "medianMaxDrawdownPct": -10.25,
+          "medianSharpe": 0.137,
+          "totalTrades": 122
+        }
+      },
+      "RSI50-68+精细量比1.15-1.65+换手比1.05-1.55": {
+        "allRequested": {
+          "stocksTested": 41,
+          "positiveStocks": 25,
+          "medianTotalReturnPct": 5.55,
+          "meanTotalReturnPct": 19.36,
+          "medianMaxDrawdownPct": -15.4,
+          "medianSharpe": 0.236,
+          "totalTrades": 239
+        },
+        "fullHistoryOnly": {
+          "stocksTested": 39,
+          "positiveStocks": 24,
+          "medianTotalReturnPct": 5.55,
+          "meanTotalReturnPct": 19.83,
+          "medianMaxDrawdownPct": -15.81,
+          "medianSharpe": 0.203,
+          "totalTrades": 238
+        }
+      },
+      "RSI50-68+精细量比1.15-1.65+换手比1.1-1.6": {
+        "allRequested": {
+          "stocksTested": 41,
+          "positiveStocks": 26,
+          "medianTotalReturnPct": 8.69,
+          "meanTotalReturnPct": 20.44,
+          "medianMaxDrawdownPct": -15.94,
+          "medianSharpe": 0.337,
+          "totalTrades": 265
+        },
+        "fullHistoryOnly": {
+          "stocksTested": 39,
+          "positiveStocks": 25,
+          "medianTotalReturnPct": 8.69,
+          "meanTotalReturnPct": 20.97,
+          "medianMaxDrawdownPct": -16.07,
+          "medianSharpe": 0.312,
+          "totalTrades": 264
+        }
+      },
+      "RSI50-68+精细量比1.15-1.65+换手比1.15-1.65": {
+        "allRequested": {
+          "stocksTested": 41,
+          "positiveStocks": 24,
+          "medianTotalReturnPct": 4.69,
+          "meanTotalReturnPct": 18.68,
+          "medianMaxDrawdownPct": -15.94,
+          "medianSharpe": 0.191,
+          "totalTrades": 283
+        },
+        "fullHistoryOnly": {
+          "stocksTested": 39,
+          "positiveStocks": 23,
+          "medianTotalReturnPct": 4.69,
+          "meanTotalReturnPct": 19.12,
+          "medianMaxDrawdownPct": -16.07,
+          "medianSharpe": 0.179,
+          "totalTrades": 282
+        }
+      },
+      "RSI50-68+精细量比1.15-1.65+换手比1.2-1.6": {
+        "allRequested": {
+          "stocksTested": 41,
+          "positiveStocks": 29,
+          "medianTotalReturnPct": 9.1,
+          "meanTotalReturnPct": 22.71,
+          "medianMaxDrawdownPct": -15.94,
+          "medianSharpe": 0.32,
+          "totalTrades": 228
+        },
+        "fullHistoryOnly": {
+          "stocksTested": 39,
+          "positiveStocks": 28,
+          "medianTotalReturnPct": 9.1,
+          "meanTotalReturnPct": 23.35,
+          "medianMaxDrawdownPct": -16.07,
+          "medianSharpe": 0.278,
+          "totalTrades": 227
+        }
+      },
+      "RSI50-68+精细量比1.15-1.65+换手比1.25-1.65": {
+        "allRequested": {
+          "stocksTested": 41,
+          "positiveStocks": 25,
+          "medianTotalReturnPct": 2.87,
+          "meanTotalReturnPct": 15.46,
+          "medianMaxDrawdownPct": -13.96,
+          "medianSharpe": 0.16,
+          "totalTrades": 208
+        },
+        "fullHistoryOnly": {
+          "stocksTested": 39,
+          "positiveStocks": 24,
+          "medianTotalReturnPct": 2.87,
+          "meanTotalReturnPct": 15.73,
+          "medianMaxDrawdownPct": -14.41,
+          "medianSharpe": 0.159,
+          "totalTrades": 207
+        }
+      },
+      "RSI50-68+精细量比1.15-1.65+换手比1.25-1.75": {
+        "allRequested": {
+          "stocksTested": 41,
+          "positiveStocks": 25,
+          "medianTotalReturnPct": 2.87,
+          "meanTotalReturnPct": 15.39,
+          "medianMaxDrawdownPct": -13.96,
+          "medianSharpe": 0.16,
+          "totalTrades": 209
+        },
+        "fullHistoryOnly": {
+          "stocksTested": 39,
+          "positiveStocks": 24,
+          "medianTotalReturnPct": 2.87,
+          "meanTotalReturnPct": 15.66,
+          "medianMaxDrawdownPct": -14.41,
+          "medianSharpe": 0.159,
+          "totalTrades": 208
+        }
+      },
+      "RSI50-68+精细量比1.15-1.65+换手比1.35-1.85": {
+        "allRequested": {
+          "stocksTested": 41,
+          "positiveStocks": 20,
+          "medianTotalReturnPct": 0.0,
+          "meanTotalReturnPct": 6.8,
+          "medianMaxDrawdownPct": -11.47,
+          "medianSharpe": 0.085,
+          "totalTrades": 145
+        },
+        "fullHistoryOnly": {
+          "stocksTested": 39,
+          "positiveStocks": 19,
+          "medianTotalReturnPct": 0.0,
+          "meanTotalReturnPct": 6.63,
+          "medianMaxDrawdownPct": -11.55,
+          "medianSharpe": 0.052,
+          "totalTrades": 144
+        }
+      },
+      "RSI50-68+精细量比1.2-1.6+换手比1.05-1.55": {
+        "allRequested": {
+          "stocksTested": 41,
+          "positiveStocks": 29,
+          "medianTotalReturnPct": 6.19,
+          "meanTotalReturnPct": 21.4,
+          "medianMaxDrawdownPct": -14.71,
+          "medianSharpe": 0.265,
+          "totalTrades": 202
+        },
+        "fullHistoryOnly": {
+          "stocksTested": 39,
+          "positiveStocks": 28,
+          "medianTotalReturnPct": 6.19,
+          "meanTotalReturnPct": 21.97,
+          "medianMaxDrawdownPct": -15.4,
+          "medianSharpe": 0.251,
+          "totalTrades": 201
+        }
+      },
+      "RSI50-68+精细量比1.2-1.6+换手比1.1-1.6": {
+        "allRequested": {
+          "stocksTested": 41,
+          "positiveStocks": 29,
+          "medianTotalReturnPct": 9.1,
+          "meanTotalReturnPct": 22.9,
+          "medianMaxDrawdownPct": -15.94,
+          "medianSharpe": 0.32,
+          "totalTrades": 227
+        },
+        "fullHistoryOnly": {
+          "stocksTested": 39,
+          "positiveStocks": 28,
+          "medianTotalReturnPct": 9.1,
+          "meanTotalReturnPct": 23.55,
+          "medianMaxDrawdownPct": -16.07,
+          "medianSharpe": 0.278,
+          "totalTrades": 226
+        }
+      },
+      "RSI50-68+精细量比1.2-1.6+换手比1.15-1.65": {
+        "allRequested": {
+          "stocksTested": 41,
+          "positiveStocks": 29,
+          "medianTotalReturnPct": 9.1,
+          "meanTotalReturnPct": 22.9,
+          "medianMaxDrawdownPct": -15.94,
+          "medianSharpe": 0.32,
+          "totalTrades": 227
+        },
+        "fullHistoryOnly": {
+          "stocksTested": 39,
+          "positiveStocks": 28,
+          "medianTotalReturnPct": 9.1,
+          "meanTotalReturnPct": 23.55,
+          "medianMaxDrawdownPct": -16.07,
+          "medianSharpe": 0.278,
+          "totalTrades": 226
+        }
+      },
+      "RSI50-68+精细量比1.2-1.6+换手比1.2-1.6": {
+        "allRequested": {
+          "stocksTested": 41,
+          "positiveStocks": 29,
+          "medianTotalReturnPct": 9.1,
+          "meanTotalReturnPct": 22.85,
+          "medianMaxDrawdownPct": -15.94,
+          "medianSharpe": 0.32,
+          "totalTrades": 225
+        },
+        "fullHistoryOnly": {
+          "stocksTested": 39,
+          "positiveStocks": 28,
+          "medianTotalReturnPct": 9.1,
+          "meanTotalReturnPct": 23.5,
+          "medianMaxDrawdownPct": -16.07,
+          "medianSharpe": 0.278,
+          "totalTrades": 224
+        }
+      },
+      "RSI50-68+精细量比1.2-1.6+换手比1.25-1.65": {
+        "allRequested": {
+          "stocksTested": 41,
+          "positiveStocks": 28,
+          "medianTotalReturnPct": 4.46,
+          "meanTotalReturnPct": 17.23,
+          "medianMaxDrawdownPct": -14.41,
+          "medianSharpe": 0.294,
+          "totalTrades": 187
+        },
+        "fullHistoryOnly": {
+          "stocksTested": 39,
+          "positiveStocks": 27,
+          "medianTotalReturnPct": 4.46,
+          "meanTotalReturnPct": 17.6,
+          "medianMaxDrawdownPct": -14.43,
+          "medianSharpe": 0.274,
+          "totalTrades": 186
+        }
+      },
+      "RSI50-68+精细量比1.2-1.6+换手比1.25-1.75": {
+        "allRequested": {
+          "stocksTested": 41,
+          "positiveStocks": 28,
+          "medianTotalReturnPct": 4.46,
+          "meanTotalReturnPct": 17.23,
+          "medianMaxDrawdownPct": -14.41,
+          "medianSharpe": 0.294,
+          "totalTrades": 187
+        },
+        "fullHistoryOnly": {
+          "stocksTested": 39,
+          "positiveStocks": 27,
+          "medianTotalReturnPct": 4.46,
+          "meanTotalReturnPct": 17.6,
+          "medianMaxDrawdownPct": -14.43,
+          "medianSharpe": 0.274,
+          "totalTrades": 186
+        }
+      },
+      "RSI50-68+精细量比1.2-1.6+换手比1.35-1.85": {
+        "allRequested": {
+          "stocksTested": 41,
+          "positiveStocks": 21,
+          "medianTotalReturnPct": 0.99,
+          "meanTotalReturnPct": 8.27,
+          "medianMaxDrawdownPct": -10.07,
+          "medianSharpe": 0.144,
+          "totalTrades": 123
+        },
+        "fullHistoryOnly": {
+          "stocksTested": 39,
+          "positiveStocks": 20,
+          "medianTotalReturnPct": 0.99,
+          "meanTotalReturnPct": 8.17,
+          "medianMaxDrawdownPct": -10.25,
+          "medianSharpe": 0.137,
+          "totalTrades": 122
+        }
+      },
+      "RSI50-68+精细量比1.25-1.65+换手比1.05-1.55": {
+        "allRequested": {
+          "stocksTested": 41,
+          "positiveStocks": 25,
+          "medianTotalReturnPct": 4.0,
+          "meanTotalReturnPct": 15.74,
+          "medianMaxDrawdownPct": -11.75,
+          "medianSharpe": 0.319,
+          "totalTrades": 161
+        },
+        "fullHistoryOnly": {
+          "stocksTested": 39,
+          "positiveStocks": 24,
+          "medianTotalReturnPct": 4.0,
+          "meanTotalReturnPct": 16.03,
+          "medianMaxDrawdownPct": -11.98,
+          "medianSharpe": 0.317,
+          "totalTrades": 160
+        }
+      },
+      "RSI50-68+精细量比1.25-1.65+换手比1.1-1.6": {
+        "allRequested": {
+          "stocksTested": 41,
+          "positiveStocks": 27,
+          "medianTotalReturnPct": 4.46,
+          "meanTotalReturnPct": 17.1,
+          "medianMaxDrawdownPct": -13.96,
+          "medianSharpe": 0.307,
+          "totalTrades": 187
+        },
+        "fullHistoryOnly": {
+          "stocksTested": 39,
+          "positiveStocks": 26,
+          "medianTotalReturnPct": 4.46,
+          "meanTotalReturnPct": 17.46,
+          "medianMaxDrawdownPct": -14.41,
+          "medianSharpe": 0.254,
+          "totalTrades": 186
+        }
+      },
+      "RSI50-68+精细量比1.25-1.65+换手比1.15-1.65": {
+        "allRequested": {
+          "stocksTested": 41,
+          "positiveStocks": 25,
+          "medianTotalReturnPct": 2.87,
+          "meanTotalReturnPct": 15.41,
+          "medianMaxDrawdownPct": -13.68,
+          "medianSharpe": 0.171,
+          "totalTrades": 207
+        },
+        "fullHistoryOnly": {
+          "stocksTested": 39,
+          "positiveStocks": 24,
+          "medianTotalReturnPct": 2.87,
+          "meanTotalReturnPct": 15.68,
+          "medianMaxDrawdownPct": -13.96,
+          "medianSharpe": 0.161,
+          "totalTrades": 206
+        }
+      },
+      "RSI50-68+精细量比1.25-1.65+换手比1.2-1.6": {
+        "allRequested": {
+          "stocksTested": 41,
+          "positiveStocks": 27,
+          "medianTotalReturnPct": 4.46,
+          "meanTotalReturnPct": 17.1,
+          "medianMaxDrawdownPct": -13.96,
+          "medianSharpe": 0.307,
+          "totalTrades": 187
+        },
+        "fullHistoryOnly": {
+          "stocksTested": 39,
+          "positiveStocks": 26,
+          "medianTotalReturnPct": 4.46,
+          "meanTotalReturnPct": 17.46,
+          "medianMaxDrawdownPct": -14.41,
+          "medianSharpe": 0.254,
+          "totalTrades": 186
+        }
+      },
+      "RSI50-68+精细量比1.25-1.65+换手比1.25-1.65": {
+        "allRequested": {
+          "stocksTested": 41,
+          "positiveStocks": 25,
+          "medianTotalReturnPct": 2.87,
+          "meanTotalReturnPct": 15.47,
+          "medianMaxDrawdownPct": -13.68,
+          "medianSharpe": 0.171,
+          "totalTrades": 206
+        },
+        "fullHistoryOnly": {
+          "stocksTested": 39,
+          "positiveStocks": 24,
+          "medianTotalReturnPct": 2.87,
+          "meanTotalReturnPct": 15.74,
+          "medianMaxDrawdownPct": -13.96,
+          "medianSharpe": 0.161,
+          "totalTrades": 205
+        }
+      },
+      "RSI50-68+精细量比1.25-1.65+换手比1.25-1.75": {
+        "allRequested": {
+          "stocksTested": 41,
+          "positiveStocks": 25,
+          "medianTotalReturnPct": 2.87,
+          "meanTotalReturnPct": 15.39,
+          "medianMaxDrawdownPct": -13.68,
+          "medianSharpe": 0.171,
+          "totalTrades": 207
+        },
+        "fullHistoryOnly": {
+          "stocksTested": 39,
+          "positiveStocks": 24,
+          "medianTotalReturnPct": 2.87,
+          "meanTotalReturnPct": 15.66,
+          "medianMaxDrawdownPct": -13.96,
+          "medianSharpe": 0.161,
+          "totalTrades": 206
+        }
+      },
+      "RSI50-68+精细量比1.25-1.65+换手比1.35-1.85": {
+        "allRequested": {
+          "stocksTested": 41,
+          "positiveStocks": 20,
+          "medianTotalReturnPct": 0.0,
+          "meanTotalReturnPct": 6.8,
+          "medianMaxDrawdownPct": -11.47,
+          "medianSharpe": 0.085,
+          "totalTrades": 145
+        },
+        "fullHistoryOnly": {
+          "stocksTested": 39,
+          "positiveStocks": 19,
+          "medianTotalReturnPct": 0.0,
+          "meanTotalReturnPct": 6.63,
+          "medianMaxDrawdownPct": -11.55,
+          "medianSharpe": 0.052,
+          "totalTrades": 144
+        }
+      },
+      "RSI50-68+精细量比1.25-1.75+换手比1.05-1.55": {
+        "allRequested": {
+          "stocksTested": 41,
+          "positiveStocks": 25,
+          "medianTotalReturnPct": 4.0,
+          "meanTotalReturnPct": 15.5,
+          "medianMaxDrawdownPct": -11.75,
+          "medianSharpe": 0.319,
+          "totalTrades": 162
+        },
+        "fullHistoryOnly": {
+          "stocksTested": 39,
+          "positiveStocks": 24,
+          "medianTotalReturnPct": 4.0,
+          "meanTotalReturnPct": 15.78,
+          "medianMaxDrawdownPct": -11.98,
+          "medianSharpe": 0.317,
+          "totalTrades": 161
+        }
+      },
+      "RSI50-68+精细量比1.25-1.75+换手比1.1-1.6": {
+        "allRequested": {
+          "stocksTested": 41,
+          "positiveStocks": 27,
+          "medianTotalReturnPct": 4.46,
+          "meanTotalReturnPct": 16.86,
+          "medianMaxDrawdownPct": -13.96,
+          "medianSharpe": 0.307,
+          "totalTrades": 188
+        },
+        "fullHistoryOnly": {
+          "stocksTested": 39,
+          "positiveStocks": 26,
+          "medianTotalReturnPct": 4.46,
+          "meanTotalReturnPct": 17.21,
+          "medianMaxDrawdownPct": -14.41,
+          "medianSharpe": 0.254,
+          "totalTrades": 187
+        }
+      },
+      "RSI50-68+精细量比1.25-1.75+换手比1.15-1.65": {
+        "allRequested": {
+          "stocksTested": 41,
+          "positiveStocks": 25,
+          "medianTotalReturnPct": 2.87,
+          "meanTotalReturnPct": 14.97,
+          "medianMaxDrawdownPct": -13.68,
+          "medianSharpe": 0.171,
+          "totalTrades": 210
+        },
+        "fullHistoryOnly": {
+          "stocksTested": 39,
+          "positiveStocks": 24,
+          "medianTotalReturnPct": 2.87,
+          "meanTotalReturnPct": 15.21,
+          "medianMaxDrawdownPct": -13.96,
+          "medianSharpe": 0.161,
+          "totalTrades": 209
+        }
+      },
+      "RSI50-68+精细量比1.25-1.75+换手比1.2-1.6": {
+        "allRequested": {
+          "stocksTested": 41,
+          "positiveStocks": 27,
+          "medianTotalReturnPct": 4.46,
+          "meanTotalReturnPct": 16.86,
+          "medianMaxDrawdownPct": -13.96,
+          "medianSharpe": 0.307,
+          "totalTrades": 188
+        },
+        "fullHistoryOnly": {
+          "stocksTested": 39,
+          "positiveStocks": 26,
+          "medianTotalReturnPct": 4.46,
+          "meanTotalReturnPct": 17.21,
+          "medianMaxDrawdownPct": -14.41,
+          "medianSharpe": 0.254,
+          "totalTrades": 187
+        }
+      },
+      "RSI50-68+精细量比1.25-1.75+换手比1.25-1.65": {
+        "allRequested": {
+          "stocksTested": 41,
+          "positiveStocks": 25,
+          "medianTotalReturnPct": 2.87,
+          "meanTotalReturnPct": 15.02,
+          "medianMaxDrawdownPct": -13.68,
+          "medianSharpe": 0.171,
+          "totalTrades": 209
+        },
+        "fullHistoryOnly": {
+          "stocksTested": 39,
+          "positiveStocks": 24,
+          "medianTotalReturnPct": 2.87,
+          "meanTotalReturnPct": 15.27,
+          "medianMaxDrawdownPct": -13.96,
+          "medianSharpe": 0.161,
+          "totalTrades": 208
+        }
+      },
+      "RSI50-68+精细量比1.25-1.75+换手比1.25-1.75": {
+        "allRequested": {
+          "stocksTested": 41,
+          "positiveStocks": 27,
+          "medianTotalReturnPct": 3.41,
+          "meanTotalReturnPct": 18.67,
+          "medianMaxDrawdownPct": -14.5,
+          "medianSharpe": 0.177,
+          "totalTrades": 237
+        },
+        "fullHistoryOnly": {
+          "stocksTested": 39,
+          "positiveStocks": 26,
+          "medianTotalReturnPct": 3.41,
+          "meanTotalReturnPct": 19.11,
+          "medianMaxDrawdownPct": -14.66,
+          "medianSharpe": 0.173,
+          "totalTrades": 236
+        }
+      },
+      "RSI50-68+精细量比1.25-1.75+换手比1.35-1.85": {
+        "allRequested": {
+          "stocksTested": 41,
+          "positiveStocks": 22,
+          "medianTotalReturnPct": 1.76,
+          "meanTotalReturnPct": 10.13,
+          "medianMaxDrawdownPct": -13.16,
+          "medianSharpe": 0.182,
+          "totalTrades": 177
+        },
+        "fullHistoryOnly": {
+          "stocksTested": 39,
+          "positiveStocks": 21,
+          "medianTotalReturnPct": 1.76,
+          "meanTotalReturnPct": 10.13,
+          "medianMaxDrawdownPct": -13.68,
+          "medianSharpe": 0.165,
+          "totalTrades": 176
+        }
+      },
+      "RSI50-68+精细量比1.35-1.85+换手比1.05-1.55": {
+        "allRequested": {
+          "stocksTested": 41,
+          "positiveStocks": 19,
+          "medianTotalReturnPct": 0.0,
+          "meanTotalReturnPct": 6.23,
+          "medianMaxDrawdownPct": -8.0,
+          "medianSharpe": 0.067,
+          "totalTrades": 101
+        },
+        "fullHistoryOnly": {
+          "stocksTested": 39,
+          "positiveStocks": 18,
+          "medianTotalReturnPct": 0.0,
+          "meanTotalReturnPct": 6.03,
+          "medianMaxDrawdownPct": -8.28,
+          "medianSharpe": 0.048,
+          "totalTrades": 100
+        }
+      },
+      "RSI50-68+精细量比1.35-1.85+换手比1.1-1.6": {
+        "allRequested": {
+          "stocksTested": 41,
+          "positiveStocks": 20,
+          "medianTotalReturnPct": 0.0,
+          "meanTotalReturnPct": 7.81,
+          "medianMaxDrawdownPct": -10.18,
+          "medianSharpe": 0.085,
+          "totalTrades": 127
+        },
+        "fullHistoryOnly": {
+          "stocksTested": 39,
+          "positiveStocks": 19,
+          "medianTotalReturnPct": 0.0,
+          "meanTotalReturnPct": 7.69,
+          "medianMaxDrawdownPct": -10.28,
+          "medianSharpe": 0.065,
+          "totalTrades": 126
+        }
+      },
+      "RSI50-68+精细量比1.35-1.85+换手比1.15-1.65": {
+        "allRequested": {
+          "stocksTested": 41,
+          "positiveStocks": 19,
+          "medianTotalReturnPct": 0.0,
+          "meanTotalReturnPct": 6.29,
+          "medianMaxDrawdownPct": -10.7,
+          "medianSharpe": 0.018,
+          "totalTrades": 149
+        },
+        "fullHistoryOnly": {
+          "stocksTested": 39,
+          "positiveStocks": 18,
+          "medianTotalReturnPct": -0.84,
+          "meanTotalReturnPct": 6.1,
+          "medianMaxDrawdownPct": -11.47,
+          "medianSharpe": 0.01,
+          "totalTrades": 148
+        }
+      },
+      "RSI50-68+精细量比1.35-1.85+换手比1.2-1.6": {
+        "allRequested": {
+          "stocksTested": 41,
+          "positiveStocks": 20,
+          "medianTotalReturnPct": 0.0,
+          "meanTotalReturnPct": 7.81,
+          "medianMaxDrawdownPct": -10.18,
+          "medianSharpe": 0.085,
+          "totalTrades": 127
+        },
+        "fullHistoryOnly": {
+          "stocksTested": 39,
+          "positiveStocks": 19,
+          "medianTotalReturnPct": 0.0,
+          "meanTotalReturnPct": 7.69,
+          "medianMaxDrawdownPct": -10.28,
+          "medianSharpe": 0.065,
+          "totalTrades": 126
+        }
+      },
+      "RSI50-68+精细量比1.35-1.85+换手比1.25-1.65": {
+        "allRequested": {
+          "stocksTested": 41,
+          "positiveStocks": 19,
+          "medianTotalReturnPct": 0.0,
+          "meanTotalReturnPct": 6.29,
+          "medianMaxDrawdownPct": -10.7,
+          "medianSharpe": 0.018,
+          "totalTrades": 149
+        },
+        "fullHistoryOnly": {
+          "stocksTested": 39,
+          "positiveStocks": 18,
+          "medianTotalReturnPct": -0.84,
+          "meanTotalReturnPct": 6.1,
+          "medianMaxDrawdownPct": -11.47,
+          "medianSharpe": 0.01,
+          "totalTrades": 148
+        }
+      },
+      "RSI50-68+精细量比1.35-1.85+换手比1.25-1.75": {
+        "allRequested": {
+          "stocksTested": 41,
+          "positiveStocks": 21,
+          "medianTotalReturnPct": 0.11,
+          "meanTotalReturnPct": 10.16,
+          "medianMaxDrawdownPct": -11.65,
+          "medianSharpe": 0.085,
+          "totalTrades": 177
+        },
+        "fullHistoryOnly": {
+          "stocksTested": 39,
+          "positiveStocks": 20,
+          "medianTotalReturnPct": 0.11,
+          "meanTotalReturnPct": 10.16,
+          "medianMaxDrawdownPct": -13.16,
+          "medianSharpe": 0.065,
+          "totalTrades": 176
+        }
+      },
+      "RSI50-68+精细量比1.35-1.85+换手比1.35-1.85": {
+        "allRequested": {
+          "stocksTested": 41,
+          "positiveStocks": 23,
+          "medianTotalReturnPct": 3.41,
+          "meanTotalReturnPct": 11.8,
+          "medianMaxDrawdownPct": -13.24,
+          "medianSharpe": 0.193,
+          "totalTrades": 191
+        },
+        "fullHistoryOnly": {
+          "stocksTested": 39,
+          "positiveStocks": 22,
+          "medianTotalReturnPct": 3.41,
+          "meanTotalReturnPct": 11.89,
+          "medianMaxDrawdownPct": -13.68,
+          "medianSharpe": 0.184,
+          "totalTrades": 190
+        }
       }
     },
     "rankingByMedianReturnFullHistory": [
       {
+        "filter": "RSI49-67+精细量比1.1-1.6+换手比1.1-1.6",
+        "stocksTested": 39,
+        "positiveStocks": 28,
+        "medianTotalReturnPct": 14.09,
+        "meanTotalReturnPct": 22.51,
+        "medianMaxDrawdownPct": -19.08,
+        "medianSharpe": 0.386,
+        "totalTrades": 305
+      },
+      {
+        "filter": "RSI49-67+精细单独量比1.05-1.6",
+        "stocksTested": 39,
+        "positiveStocks": 29,
+        "medianTotalReturnPct": 11.94,
+        "meanTotalReturnPct": 25.32,
+        "medianMaxDrawdownPct": -20.85,
+        "medianSharpe": 0.353,
+        "totalTrades": 355
+      },
+      {
         "filter": "RSI49-67+单独量比1.1-1.6",
+        "stocksTested": 39,
+        "positiveStocks": 28,
+        "medianTotalReturnPct": 11.74,
+        "meanTotalReturnPct": 23.25,
+        "medianMaxDrawdownPct": -19.08,
+        "medianSharpe": 0.398,
+        "totalTrades": 310
+      },
+      {
+        "filter": "RSI49-67+精细单独量比1.1-1.6",
         "stocksTested": 39,
         "positiveStocks": 28,
         "medianTotalReturnPct": 11.74,
@@ -21226,6 +26937,26 @@
         "medianMaxDrawdownPct": -19.08,
         "medianSharpe": 0.386,
         "totalTrades": 308
+      },
+      {
+        "filter": "RSI49-67+精细单独换手比1.1-1.6",
+        "stocksTested": 39,
+        "positiveStocks": 28,
+        "medianTotalReturnPct": 11.74,
+        "meanTotalReturnPct": 22.13,
+        "medianMaxDrawdownPct": -19.08,
+        "medianSharpe": 0.386,
+        "totalTrades": 308
+      },
+      {
+        "filter": "RSI49-68+精细量比1.1-1.6+换手比1.1-1.6",
+        "stocksTested": 39,
+        "positiveStocks": 28,
+        "medianTotalReturnPct": 11.74,
+        "meanTotalReturnPct": 22.13,
+        "medianMaxDrawdownPct": -19.08,
+        "medianSharpe": 0.386,
+        "totalTrades": 310
       },
       {
         "filter": "RSI49-67+单独换手比1.1-1.6+MACD柱改善",
@@ -21346,56 +27077,6 @@
         "medianMaxDrawdownPct": -15.94,
         "medianSharpe": 0.336,
         "totalTrades": 246
-      },
-      {
-        "filter": "RSI47-66+量比精细1.2-1.6+MACD柱改善",
-        "stocksTested": 39,
-        "positiveStocks": 26,
-        "medianTotalReturnPct": 11.66,
-        "meanTotalReturnPct": 19.17,
-        "medianMaxDrawdownPct": -15.94,
-        "medianSharpe": 0.336,
-        "totalTrades": 232
-      },
-      {
-        "filter": "RSI48-67+量比精细1.2-1.6",
-        "stocksTested": 39,
-        "positiveStocks": 26,
-        "medianTotalReturnPct": 11.66,
-        "meanTotalReturnPct": 23.9,
-        "medianMaxDrawdownPct": -16.07,
-        "medianSharpe": 0.336,
-        "totalTrades": 240
-      },
-      {
-        "filter": "RSI48-67+量比精细1.2-1.6+MACD柱改善",
-        "stocksTested": 39,
-        "positiveStocks": 25,
-        "medianTotalReturnPct": 11.66,
-        "meanTotalReturnPct": 22.1,
-        "medianMaxDrawdownPct": -16.07,
-        "medianSharpe": 0.336,
-        "totalTrades": 227
-      },
-      {
-        "filter": "RSI49-67+量比精细1.2-2+MACD柱改善",
-        "stocksTested": 39,
-        "positiveStocks": 24,
-        "medianTotalReturnPct": 11.65,
-        "meanTotalReturnPct": 27.53,
-        "medianMaxDrawdownPct": -19.08,
-        "medianSharpe": 0.313,
-        "totalTrades": 312
-      },
-      {
-        "filter": "RSI49-67+换手率精细1.2-2+MACD柱改善",
-        "stocksTested": 39,
-        "positiveStocks": 24,
-        "medianTotalReturnPct": 11.65,
-        "meanTotalReturnPct": 26.0,
-        "medianMaxDrawdownPct": -19.08,
-        "medianSharpe": 0.313,
-        "totalTrades": 309
       }
     ],
     "rankingByMedianSharpeFullHistory": [
@@ -21420,6 +27101,26 @@
         "totalTrades": 310
       },
       {
+        "filter": "RSI49-67+精细单独量比1.1-1.6",
+        "stocksTested": 39,
+        "positiveStocks": 28,
+        "medianTotalReturnPct": 11.74,
+        "meanTotalReturnPct": 23.25,
+        "medianMaxDrawdownPct": -19.08,
+        "medianSharpe": 0.398,
+        "totalTrades": 310
+      },
+      {
+        "filter": "RSI49-68+精细单独量比1.1-1.6",
+        "stocksTested": 39,
+        "positiveStocks": 27,
+        "medianTotalReturnPct": 11.58,
+        "meanTotalReturnPct": 22.69,
+        "medianMaxDrawdownPct": -19.08,
+        "medianSharpe": 0.398,
+        "totalTrades": 316
+      },
+      {
         "filter": "RSI49-67+单独量比1.1-1.6+MACD柱改善",
         "stocksTested": 39,
         "positiveStocks": 27,
@@ -21440,7 +27141,57 @@
         "totalTrades": 308
       },
       {
+        "filter": "RSI49-67+精细单独换手比1.1-1.6",
+        "stocksTested": 39,
+        "positiveStocks": 28,
+        "medianTotalReturnPct": 11.74,
+        "meanTotalReturnPct": 22.13,
+        "medianMaxDrawdownPct": -19.08,
+        "medianSharpe": 0.386,
+        "totalTrades": 308
+      },
+      {
+        "filter": "RSI49-67+精细量比1.1-1.6+换手比1.1-1.6",
+        "stocksTested": 39,
+        "positiveStocks": 28,
+        "medianTotalReturnPct": 14.09,
+        "meanTotalReturnPct": 22.51,
+        "medianMaxDrawdownPct": -19.08,
+        "medianSharpe": 0.386,
+        "totalTrades": 305
+      },
+      {
+        "filter": "RSI49-68+精细单独换手比1.1-1.6",
+        "stocksTested": 39,
+        "positiveStocks": 28,
+        "medianTotalReturnPct": 11.61,
+        "meanTotalReturnPct": 21.75,
+        "medianMaxDrawdownPct": -19.08,
+        "medianSharpe": 0.386,
+        "totalTrades": 313
+      },
+      {
+        "filter": "RSI49-68+精细量比1.1-1.6+换手比1.1-1.6",
+        "stocksTested": 39,
+        "positiveStocks": 28,
+        "medianTotalReturnPct": 11.74,
+        "meanTotalReturnPct": 22.13,
+        "medianMaxDrawdownPct": -19.08,
+        "medianSharpe": 0.386,
+        "totalTrades": 310
+      },
+      {
         "filter": "RSI48-67+单独量比1.1-1.6",
+        "stocksTested": 39,
+        "positiveStocks": 28,
+        "medianTotalReturnPct": 9.43,
+        "meanTotalReturnPct": 25.36,
+        "medianMaxDrawdownPct": -18.85,
+        "medianSharpe": 0.382,
+        "totalTrades": 321
+      },
+      {
+        "filter": "RSI48-67+精细单独量比1.1-1.6",
         "stocksTested": 39,
         "positiveStocks": 28,
         "medianTotalReturnPct": 9.43,
@@ -21460,6 +27211,66 @@
         "totalTrades": 275
       },
       {
+        "filter": "RSI49-68+精细单独换手比1.15-1.55",
+        "stocksTested": 39,
+        "positiveStocks": 26,
+        "medianTotalReturnPct": 9.27,
+        "meanTotalReturnPct": 19.22,
+        "medianMaxDrawdownPct": -15.81,
+        "medianSharpe": 0.379,
+        "totalTrades": 248
+      },
+      {
+        "filter": "RSI49-68+精细量比1.05-1.55+换手比1.15-1.65",
+        "stocksTested": 39,
+        "positiveStocks": 26,
+        "medianTotalReturnPct": 9.27,
+        "meanTotalReturnPct": 19.43,
+        "medianMaxDrawdownPct": -15.81,
+        "medianSharpe": 0.379,
+        "totalTrades": 248
+      },
+      {
+        "filter": "RSI49-67+精细量比1.05-1.55+换手比1.1-1.6",
+        "stocksTested": 39,
+        "positiveStocks": 28,
+        "medianTotalReturnPct": 9.1,
+        "meanTotalReturnPct": 21.23,
+        "medianMaxDrawdownPct": -17.16,
+        "medianSharpe": 0.379,
+        "totalTrades": 281
+      },
+      {
+        "filter": "RSI49-67+精细量比1.1-1.6+换手比1.05-1.55",
+        "stocksTested": 39,
+        "positiveStocks": 28,
+        "medianTotalReturnPct": 9.1,
+        "meanTotalReturnPct": 21.12,
+        "medianMaxDrawdownPct": -17.16,
+        "medianSharpe": 0.379,
+        "totalTrades": 283
+      },
+      {
+        "filter": "RSI49-68+精细量比1.05-1.55+换手比1.1-1.6",
+        "stocksTested": 39,
+        "positiveStocks": 28,
+        "medianTotalReturnPct": 9.1,
+        "meanTotalReturnPct": 20.85,
+        "medianMaxDrawdownPct": -17.16,
+        "medianSharpe": 0.379,
+        "totalTrades": 286
+      },
+      {
+        "filter": "RSI49-68+精细量比1.1-1.6+换手比1.05-1.55",
+        "stocksTested": 39,
+        "positiveStocks": 27,
+        "medianTotalReturnPct": 9.1,
+        "meanTotalReturnPct": 20.56,
+        "medianMaxDrawdownPct": -17.31,
+        "medianSharpe": 0.379,
+        "totalTrades": 289
+      },
+      {
         "filter": "RSI49-67+单独换手比1.1-1.6+MACD柱改善",
         "stocksTested": 39,
         "positiveStocks": 27,
@@ -21468,136 +27279,6 @@
         "medianMaxDrawdownPct": -19.08,
         "medianSharpe": 0.379,
         "totalTrades": 293
-      },
-      {
-        "filter": "RSI47-66+单独量比1.3-2",
-        "stocksTested": 39,
-        "positiveStocks": 26,
-        "medianTotalReturnPct": 10.63,
-        "meanTotalReturnPct": 18.42,
-        "medianMaxDrawdownPct": -16.78,
-        "medianSharpe": 0.372,
-        "totalTrades": 256
-      },
-      {
-        "filter": "RSI47-67+单独换手比1.3-2+MACD柱改善",
-        "stocksTested": 39,
-        "positiveStocks": 26,
-        "medianTotalReturnPct": 10.2,
-        "meanTotalReturnPct": 19.04,
-        "medianMaxDrawdownPct": -16.78,
-        "medianSharpe": 0.37,
-        "totalTrades": 255
-      },
-      {
-        "filter": "RSI47-66+单独量比1.3-2+MACD柱改善",
-        "stocksTested": 39,
-        "positiveStocks": 26,
-        "medianTotalReturnPct": 10.63,
-        "meanTotalReturnPct": 17.55,
-        "medianMaxDrawdownPct": -16.94,
-        "medianSharpe": 0.37,
-        "totalTrades": 244
-      },
-      {
-        "filter": "RSI47-66+单独换手比1.3-2+MACD柱改善",
-        "stocksTested": 39,
-        "positiveStocks": 26,
-        "medianTotalReturnPct": 11.15,
-        "meanTotalReturnPct": 16.05,
-        "medianMaxDrawdownPct": -16.94,
-        "medianSharpe": 0.37,
-        "totalTrades": 244
-      },
-      {
-        "filter": "RSI47-67+单独量比1.3-2+MACD柱改善",
-        "stocksTested": 39,
-        "positiveStocks": 26,
-        "medianTotalReturnPct": 10.2,
-        "meanTotalReturnPct": 20.63,
-        "medianMaxDrawdownPct": -16.94,
-        "medianSharpe": 0.37,
-        "totalTrades": 255
-      },
-      {
-        "filter": "RSI48-67+单独换手比1.1-1.6",
-        "stocksTested": 39,
-        "positiveStocks": 27,
-        "medianTotalReturnPct": 9.32,
-        "meanTotalReturnPct": 24.36,
-        "medianMaxDrawdownPct": -18.85,
-        "medianSharpe": 0.367,
-        "totalTrades": 319
-      },
-      {
-        "filter": "RSI47-67+单独换手比1.3-2",
-        "stocksTested": 39,
-        "positiveStocks": 26,
-        "medianTotalReturnPct": 10.2,
-        "meanTotalReturnPct": 20.15,
-        "medianMaxDrawdownPct": -16.45,
-        "medianSharpe": 0.366,
-        "totalTrades": 268
-      },
-      {
-        "filter": "RSI47-66+单独换手比1.3-2",
-        "stocksTested": 39,
-        "positiveStocks": 26,
-        "medianTotalReturnPct": 11.15,
-        "meanTotalReturnPct": 16.87,
-        "medianMaxDrawdownPct": -16.78,
-        "medianSharpe": 0.366,
-        "totalTrades": 256
-      },
-      {
-        "filter": "RSI47-67+单独量比1.3-2",
-        "stocksTested": 39,
-        "positiveStocks": 26,
-        "medianTotalReturnPct": 10.2,
-        "meanTotalReturnPct": 21.81,
-        "medianMaxDrawdownPct": -16.78,
-        "medianSharpe": 0.366,
-        "totalTrades": 268
-      },
-      {
-        "filter": "RSI49-68+量比精细1.1-1.7",
-        "stocksTested": 39,
-        "positiveStocks": 25,
-        "medianTotalReturnPct": 11.58,
-        "meanTotalReturnPct": 20.84,
-        "medianMaxDrawdownPct": -19.43,
-        "medianSharpe": 0.366,
-        "totalTrades": 351
-      },
-      {
-        "filter": "RSI46-68+量比精细1.2-1.6",
-        "stocksTested": 39,
-        "positiveStocks": 26,
-        "medianTotalReturnPct": 9.8,
-        "meanTotalReturnPct": 22.51,
-        "medianMaxDrawdownPct": -15.94,
-        "medianSharpe": 0.361,
-        "totalTrades": 265
-      },
-      {
-        "filter": "RSI46-68+量比精细1.2-1.6+MACD柱改善",
-        "stocksTested": 39,
-        "positiveStocks": 26,
-        "medianTotalReturnPct": 9.8,
-        "meanTotalReturnPct": 20.44,
-        "medianMaxDrawdownPct": -15.94,
-        "medianSharpe": 0.361,
-        "totalTrades": 251
-      },
-      {
-        "filter": "RSI46-68+换手率精细1.2-1.6",
-        "stocksTested": 39,
-        "positiveStocks": 26,
-        "medianTotalReturnPct": 8.69,
-        "meanTotalReturnPct": 21.01,
-        "medianMaxDrawdownPct": -15.94,
-        "medianSharpe": 0.361,
-        "totalTrades": 266
       }
     ]
   },
