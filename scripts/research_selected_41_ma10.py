@@ -354,7 +354,7 @@ def r1_score(x, include_gap=True):
     if not include_gap: weights={"rsi_band":0.10,"volume_band":0.30,"close_position":0.40}
     return sum(weights[k] for k,v in flags.items() if v)
 def r1_original(x): return r1_score(x,True)>=0.40
-def market_guard(x): return bool(x.get("market_bull")) and x.get("market_gap") is not None and abs(x["market_gap"])<=3
+def market_guard(x): return x.get("market_above_days",0)>=2 and x.get("market_gap") is not None and abs(x["market_gap"])<=3
 def desktop_score(x):
     def band(v,steps):
         if v is None: return None
@@ -510,6 +510,15 @@ def main():
         day=engine.normalize_market_date(vb.get("date"))
         vane_state[day]={"bull":m20 is not None and m60 is not None and vane_close[vi]>m20>m60,
                          "above_ma60":m60 is not None and vane_close[vi]>m60}
+    vane_above_days={}
+    for vi,vb in enumerate(vane):
+        if vi<9: continue
+        count=0
+        for vj in range(vi,8,-1):
+            m10=sum(vane_close[vj-9:vj+1])/10
+            if vane_close[vj]>m10: count+=1
+            else: break
+        vane_above_days[engine.normalize_market_date(vb.get("date"))]=count
     for code,name in WATCHLIST:
         item=source.get(code)
         if not item:
@@ -580,7 +589,7 @@ def main():
                     "kdj_bull":k is not None and d is not None and k>d,
                     "trend_bull":ma20 is not None and ma60 is not None and f["close"]>ma20 and ma20>ma60,
                     "bullish_volume":vr is not None and vr>=1.2 and f["close"]>op,
-                    "clv":clv,"body_atr":body_atr,"atr_pct":(atr/f["close"]*100) if atr and f["close"]>0 else None,"ma10_gap":ma10_gap,"ret5":ret5,"ret3":ret3,"ret7":ret7,"ret20":ret20,"ma5":ma5,"amount20":amount20,"volatility":volatility,"market_gap":market_gap,"trend_score":trend_score,"turnover_raw":float(f["bar"].get("turnover") or 0) or None,"kdj_score":kdj_score,
+                    "clv":clv,"body_atr":body_atr,"atr_pct":(atr/f["close"]*100) if atr and f["close"]>0 else None,"ma10_gap":ma10_gap,"ret5":ret5,"ret3":ret3,"ret7":ret7,"ret20":ret20,"ma5":ma5,"amount20":amount20,"volatility":volatility,"market_gap":market_gap,"market_above_days":vane_above_days.get(f["date"],0),"trend_score":trend_score,"turnover_raw":float(f["bar"].get("turnover") or 0) or None,"kdj_score":kdj_score,
                     "broad_market_bull":broad_state.get(f["date"],{}).get("bull",False),
                     "broad_market_above_ma60":broad_state.get(f["date"],{}).get("above_ma60",False),
                     "market_bull":vane_state.get(f["date"],{}).get("bull",False),
