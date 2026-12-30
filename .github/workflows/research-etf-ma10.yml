@@ -1,0 +1,49 @@
+name: Independent ETF MA10 Strategy Research
+on:
+  push:
+    paths:
+      - "recommendations.json"
+      - "stock-pool-data.json"
+      - "scripts/research_etf_ma10.py"
+      - ".github/workflows/research-etf-ma10.yml"
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: panda-etf-ma10-research
+  cancel-in-progress: true
+jobs:
+  research:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Validate adjusted ETF and market data
+        run: |
+          python3 - <<'PY'
+          import json,sys
+          d=json.load(open("recommendations.json",encoding="utf-8"))
+          etfs=[x for x in d.get("items",[]) if x.get("adjustment")=="前复权" and len(x.get("history") or [])>=180]
+          m=json.load(open("stock-pool-data.json",encoding="utf-8"))
+          vane=m.get("marketVane") or []
+          print("Adjusted ETF histories:",len(etfs),"588110 bars:",len(vane),"asOf:",d.get("asOf"))
+          if len(etfs)<30 or len(vane)<180: sys.exit("Insufficient ETF/market history")
+          PY
+      - name: Compile and run independent ETF MA10 optimization
+        run: |
+          python3 -m py_compile scripts/research_etf_ma10.py
+          python3 scripts/research_etf_ma10.py
+      - name: Publish ETF MA10 report
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add etf-ma10-optimization.json
+          if git diff --cached --quiet; then
+            echo "ETF MA10 report unchanged."
+          else
+            git commit -m "Publish independent ETF MA10 strategy research"
+            git pull --rebase origin main
+            git push
+          fi
