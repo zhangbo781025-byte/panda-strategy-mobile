@@ -144,6 +144,21 @@ for rlo,rhi in [(45,70),(47,66),(47,67),(48,67),(49,67),(50,70)]:
         GRID_FILTERS[base]=fn
         GRID_FILTERS[base+"+MACD柱改善"]=lambda x,fn=fn: fn(x) and x["macd_rising"]
 
+# Narrower interval sweep around the strongest RSI49-67 single-factor candidates.
+for rlo,rhi in [(47,66),(48,67),(49,67),(49,68),(50,68),(50,70),(46,68),(48,70)]:
+    for vlo,vhi in [(1.00,1.40),(1.00,1.60),(1.10,1.50),(1.10,1.70),(1.20,1.60),(1.20,2.00)]:
+        base=f"RSI{rlo}-{rhi}+量比精细{vlo:g}-{vhi:g}"
+        def fn(x,rlo=rlo,rhi=rhi,vlo=vlo,vhi=vhi):
+            return x["rsi"] is not None and rlo<=x["rsi"]<=rhi and x["vr"] is not None and vlo<=x["vr"]<=vhi
+        GRID_FILTERS[base]=fn
+        GRID_FILTERS[base+"+MACD柱改善"]=lambda x,fn=fn: fn(x) and x["macd_rising"]
+    for tlo,thi in [(1.00,1.40),(1.00,1.60),(1.10,1.50),(1.10,1.70),(1.20,1.60),(1.20,2.00)]:
+        base=f"RSI{rlo}-{rhi}+换手率精细{tlo:g}-{thi:g}"
+        def fn(x,rlo=rlo,rhi=rhi,tlo=tlo,thi=thi):
+            return x["rsi"] is not None and rlo<=x["rsi"]<=rhi and x["tr"] is not None and tlo<=x["tr"]<=thi
+        GRID_FILTERS[base]=fn
+        GRID_FILTERS[base+"+MACD柱改善"]=lambda x,fn=fn: fn(x) and x["macd_rising"]
+
 def calc_stats(eq,trades,n):
     if not eq: return {"trades":0,"totalReturnPct":None}
     rets=[eq[i]/eq[i-1]-1 for i in range(1,len(eq)) if eq[i-1]>0]
@@ -434,7 +449,7 @@ def main():
         return out
     entry_event_summary=combine_event_audits(entry_event_audits)
     report={
-      "version":"selected-41-ma10.10.0","generatedAt":dt.datetime.now(dt.timezone.utc).isoformat(),
+      "version":"selected-41-ma10.11.0","generatedAt":dt.datetime.now(dt.timezone.utc).isoformat(),
       "dataAsOf":raw.get("asOf"),"requestedCount":len(WATCHLIST),"testedCount":len(result),
       "missing":missing,"dataQualityAudit":audit,
       "method":{"core":"MA10 only: prior close at/below MA10, then two consecutive closes above MA10; buy next session open. Sell after two consecutive closes below MA10; sell next session open.",
@@ -445,7 +460,7 @@ def main():
         "data":"Forward-adjusted daily OHLCV and turnover from repository stock-pool-data.json; actual turnover ratio requires adequate valid daily turnover observations. 588110 marketVane tests are kept separate from broad-market tests. Broad-market reference is validated CSI All Share (000985), falling back to Shanghai Composite (000001), aligned to stock dates; bull regime requires close>MA60, MA20>MA60, and MA20 above its 5-session-prior MA20.",
         "limitations":["The 41 names are a user-selected current watchlist, not a point-in-time historical universe; survivorship bias remains.","No historical delisted/ST constituents are added.","Limit-up/down queues, suspensions, market impact and minimum RMB 5 commission are not fully modeled.","Short histories are retained and flagged; they are not silently treated as full-length comparisons.","Returns are historical simulations, not forecasts or guarantees."]},
       "broadMarketReference":{"code":broad_code,"source":broad_source,"bars":len(broad_bars),"firstDate":broad_bars[0].get("date") if broad_bars else None,"lastDate":broad_bars[-1].get("date") if broad_bars else None},
-      "filters":list(FILTERS),"gridDesign":{"combinedFilters":588,"additionalSingleFactorGridFilters":144,"totalGridFilters":len(GRID_FILTERS),"purpose":"separate volume-only and turnover-only grids under unchanged MA10-confirmed signals"},"independentFactorTests":[k for k in FILTERS if k.startswith(("仅量比","仅换手比","仅RSI","RSI47-66+","量比1.2-1.8+","换手比1.3-1.8+"))],"summaryByFilter":summaries,"summaryByFilterFullHistoryOnly":full_summaries,"fullHistoryStockCount":len(full_history),"sectorSummariesFullHistoryOnly":sector_summaries,"ma10EntryEventAuditByStock":entry_event_audits,"ma10EntryEventAuditSummary":entry_event_summary,"fineGrid":{"filtersTested":len(GRID_FILTERS),"summaryByFilter":grid_summaries,"rankingByMedianReturnFullHistory":grid_return[:20],"rankingByMedianSharpeFullHistory":grid_sharpe[:20]},"stocks":result,
+      "filters":list(FILTERS),"executionDiagnostics":{"missingOpenExecutions":sum(x["results"]["MA10双日基准"]["missingOpenExecutions"] for x in result),"blockedLimitUpBuys":sum(x["results"]["MA10双日基准"]["blockedLimitUpBuys"] for x in result),"blockedLimitDownSells":sum(x["results"]["MA10双日基准"]["blockedLimitDownSells"] for x in result)},"gridDesign":{"combinedFilters":588,"additionalSingleFactorGridFilters":144,"additionalNarrowIntervalGridFilters":192,"totalGridFilters":len(GRID_FILTERS),"purpose":"separate volume-only and turnover-only grids, then refine intervals around RSI49-67 candidates under unchanged MA10-confirmed signals"},"independentFactorTests":[k for k in FILTERS if k.startswith(("仅量比","仅换手比","仅RSI","RSI47-66+","量比1.2-1.8+","换手比1.3-1.8+"))],"summaryByFilter":summaries,"summaryByFilterFullHistoryOnly":full_summaries,"fullHistoryStockCount":len(full_history),"sectorSummariesFullHistoryOnly":sector_summaries,"ma10EntryEventAuditByStock":entry_event_audits,"ma10EntryEventAuditSummary":entry_event_summary,"fineGrid":{"filtersTested":len(GRID_FILTERS),"summaryByFilter":grid_summaries,"rankingByMedianReturnFullHistory":grid_return[:20],"rankingByMedianSharpeFullHistory":grid_sharpe[:20]},"stocks":result,
       "status":"RESEARCH_ONLY"
     }
     OUT.write_text(json.dumps(report,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
