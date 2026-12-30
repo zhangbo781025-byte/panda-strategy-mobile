@@ -1,0 +1,170 @@
+#!/usr/bin/env python3
+"""Per-stock MA10 dual-confirmation comparison on the user's 41-stock watchlist."""
+import datetime as dt, json, math, statistics
+from pathlib import Path
+import research_indicator_regimes as ind
+import research_strategy_families as engine
+
+ROOT=Path(__file__).resolve().parents[1]
+OUT=ROOT/"selected-41-ma10-backtest.json"
+BUY_COST=0.00126
+SELL_COST=0.00176
+WATCHLIST=[
+("601187","厦门银行"),("600036","招商银行"),("601991","大唐发电"),("600905","三峡能源"),
+("601985","中国核电"),("600025","华能水电"),("003816","中国广核"),("001376","百通能源"),
+("600900","长江电力"),("600886","国投电力"),("601699","潞安环能"),("601898","中煤能源"),
+("601225","陕西煤业"),("601088","中国神华"),("600938","中国海油"),("000157","中联重科"),
+("600066","宇通客车"),("600039","四川路桥"),("000568","泸州老窖"),("601668","中国建筑"),
+("002049","紫光国微"),("600930","华电新能"),("300476","胜宏科技"),("601868","中国能建"),
+("603019","中科曙光"),("601138","工业富联"),("688808","联讯仪器"),("300408","三环集团"),
+("002384","东山精密"),("300394","天孚通信"),("688041","海光信息"),("688012","中微公司"),
+("688008","澜起科技"),("002371","北方华创"),("603501","豪威集团"),("603296","华勤技术"),
+("002938","鹏鼎控股"),("001399","惠科股份"),("000100","TCL科技"),("000725","京东方A"),
+("300433","蓝思科技")
+]
+FILTERS={
+ "MA10双日基准": lambda x: True,
+ "RSI48-67": lambda x: x["rsi"] is not None and 48<=x["rsi"]<=67,
+ "RSI48-67+量比1.2-1.8": lambda x: x["rsi"] is not None and 48<=x["rsi"]<=67 and x["vr"] is not None and 1.2<=x["vr"]<=1.8,
+ "RSI48-67+换手比1.2-1.8": lambda x: x["rsi"] is not None and 48<=x["rsi"]<=67 and x["tr"] is not None and 1.2<=x["tr"]<=1.8,
+ "RSI48-67+量比及换手比1.2-1.8": lambda x: x["rsi"] is not None and 48<=x["rsi"]<=67 and x["vr"] is not None and 1.2<=x["vr"]<=1.8 and x["tr"] is not None and 1.2<=x["tr"]<=1.8,
+ "RSI48-66+量比及换手比1.2-1.8": lambda x: x["rsi"] is not None and 48<=x["rsi"]<=66 and x["vr"] is not None and 1.2<=x["vr"]<=1.8 and x["tr"] is not None and 1.2<=x["tr"]<=1.8,
+ "RSI47-67+量比1.3-1.8+换手比1.2-1.8+MACD柱改善": lambda x: x["rsi"] is not None and 47<=x["rsi"]<=67 and x["vr"] is not None and 1.3<=x["vr"]<=1.8 and x["tr"] is not None and 1.2<=x["tr"]<=1.8 and x["macd_rising"],
+ "RSI48-67+量比及换手比1.2-1.8+MACD柱改善": lambda x: x["rsi"] is not None and 48<=x["rsi"]<=67 and x["vr"] is not None and 1.2<=x["vr"]<=1.8 and x["tr"] is not None and 1.2<=x["tr"]<=1.8 and x["macd_rising"],
+ "RSI48-67+量比及换手比1.2-1.8+KDJ多头": lambda x: x["rsi"] is not None and 48<=x["rsi"]<=67 and x["vr"] is not None and 1.2<=x["vr"]<=1.8 and x["tr"] is not None and 1.2<=x["tr"]<=1.8 and x["k"] is not None and x["d"] is not None and x["k"]>x["d"],
+}
+
+def calc_stats(eq,trades,n):
+    if not eq: return {"trades":0,"totalReturnPct":None}
+    rets=[eq[i]/eq[i-1]-1 for i in range(1,len(eq)) if eq[i-1]>0]
+    peak=1.0; dd=0.0
+    for v in eq:
+        peak=max(peak,v); dd=min(dd,v/peak-1)
+    vol=statistics.pstdev(rets)*math.sqrt(252) if len(rets)>1 else 0
+    sharpe=(statistics.mean(rets)*252/vol) if vol>0 else None
+    wins=[x for x in trades if x>0]; losses=[x for x in trades if x<0]
+    years=max((n-1)/252,1/252)
+    final=eq[-1]
+    return {
+      "totalReturnPct":round((final-1)*100,2),
+      "annualizedReturnPct":round(((final**(1/years)-1)*100) if final>0 else -100,2),
+      "maxDrawdownPct":round(dd*100,2),
+      "sharpe":round(sharpe,3) if sharpe is not None else None,
+      "trades":len(trades),"winRatePct":round(len(wins)/len(trades)*100,2) if trades else 0,
+      "profitFactor":round(sum(wins)/abs(sum(losses)),3) if losses and wins else (99 if wins and not losses else None)
+    }
+
+def run_one(rows, filt):
+    bars=[x["bar"] for x in rows]
+    buy_exec={}; sell_exec={}
+    for i in range(2,len(rows)-1):
+        a,b,c,nxt=rows[i-2],rows[i-1],rows[i],rows[i+1]
+        if any(z["ma10"] is None for z in (a,b,c)): continue
+        if a["close"]<=a["ma10"] and b["close"]>b["ma10"] and c["close"]>c["ma10"]:
+            buy_exec.setdefault(nxt["date"],[]).append(c)
+        if b["close"]<b["ma10"] and c["close"]<c["ma10"]:
+            sell_exec[nxt["date"]]=True
+    cash=1.0; shares=0.0; active=None; eq=[]; trades=[]; skipped=0
+    for row in rows:
+        day=row["date"]; sold=False
+        if active and sell_exec.get(day):
+            op=float(row["bar"].get("open") or row["close"])
+            proceeds=shares*op*(1-SELL_COST)
+            trades.append((proceeds/active["entryCapital"]-1)*100)
+            cash+=proceeds; shares=0.0; active=None; sold=True
+        if not active and not sold:
+            candidates=buy_exec.get(day,[])
+            if candidates:
+                sig=candidates[0]
+                if filt(sig):
+                    op=float(row["bar"].get("open") or row["close"])
+                    if op>0 and op < sig["close"]*1.095:
+                        shares=cash/(op*(1+BUY_COST))
+                        active={"entryCapital":cash,"entryDate":day,"entryPrice":op}
+                        cash=0.0
+                else: skipped+=1
+        nav=cash+(shares*row["close"]*(1-SELL_COST) if active else 0.0)
+        eq.append(nav)
+    if active and rows:
+        last=rows[-1]
+        proceeds=shares*last["close"]*(1-SELL_COST)
+        trades.append((proceeds/active["entryCapital"]-1)*100)
+    out=calc_stats(eq,trades,len(rows))
+    out["filteredSignalsSkipped"]=skipped
+    return out
+
+def main():
+    raw=json.loads((ROOT/"stock-pool-data.json").read_text(encoding="utf-8"))
+    source={str(x.get("code")):x for x in (raw.get("items") or [])}
+    result=[]; missing=[]; audit=[]
+    for code,name in WATCHLIST:
+        item=source.get(code)
+        if not item:
+            missing.append({"code":code,"name":name,"reason":"数据池中没有该代码"})
+            continue
+        bars=sorted(item.get("history") or [],key=lambda x:engine.normalize_market_date(x.get("date")))
+        reasons=[]
+        if item.get("adjustment")!="前复权": reasons.append("非前复权")
+        if item.get("dataStatus"): reasons.append("数据源标记异常/缓存降级")
+        if len(bars)<60: reasons.append("历史K线少于60根")
+        dates=[engine.normalize_market_date(x.get("date")) for x in bars]
+        if len(set(dates))!=len(dates) or dates!=sorted(dates): reasons.append("日期重复或未排序")
+        if not bars:
+            audit.append({"code":code,"name":name,"bars":0,"status":"EXCLUDED","reasons":reasons or ["无历史数据"]})
+            continue
+        try:
+            rows0,valid_turn,total_turn=ind.build_features(bars)
+            rows=[]
+            closes=[float(x["close"]) for x in bars]
+            for i,f in enumerate(rows0):
+                ma10=sum(closes[i-9:i+1])/10 if i>=9 else None
+                prev=f.get("prev") or {}
+                rows.append({"date":f["date"],"bar":f["bar"],"close":f["close"],"ma10":ma10,
+                    "rsi":f.get("rsi14"),"vr":f.get("volume_ratio20"),"tr":f.get("turnover_ratio20"),
+                    "macd_rising":f.get("hist") is not None and prev.get("hist") is not None and f["hist"]>prev["hist"],
+                    "k":f.get("k"),"d":f.get("d")})
+            latest=dates[-1] if dates else None
+            if latest!=engine.normalize_market_date(raw.get("asOf")): reasons.append("非统一最新交易日")
+            if reasons:
+                status="LIMITED_HISTORY" if len(bars)<260 and not any(x in reasons for x in ("非前复权","数据源标记异常/缓存降级","日期重复或未排序")) else "EXCLUDED"
+            else: status="ELIGIBLE"
+            runs={k:run_one(rows,fn) for k,fn in FILTERS.items()}
+            result.append({"code":code,"name":name,"bars":len(bars),"start":dates[0],"end":latest,
+                "turnoverCoveragePct":round(valid_turn/total_turn*100,2) if total_turn else 0,
+                "status":status,"qualityNotes":reasons,"results":runs})
+            audit.append({"code":code,"name":name,"bars":len(bars),"status":status,"reasons":reasons})
+        except Exception as exc:
+            audit.append({"code":code,"name":name,"bars":len(bars),"status":"ERROR","reasons":[str(exc)]})
+    summaries={}
+    for key in FILTERS:
+        vals=[x["results"][key] for x in result if key in x["results"]]
+        totals=[v["totalReturnPct"] for v in vals if v.get("totalReturnPct") is not None]
+        dds=[v["maxDrawdownPct"] for v in vals if v.get("maxDrawdownPct") is not None]
+        sharpes=[v["sharpe"] for v in vals if v.get("sharpe") is not None]
+        summaries[key]={
+          "stocksTested":len(vals),"positiveStocks":sum(1 for x in totals if x>0),
+          "medianTotalReturnPct":round(statistics.median(totals),2) if totals else None,
+          "meanTotalReturnPct":round(statistics.mean(totals),2) if totals else None,
+          "medianAnnualizedReturnPct":round(statistics.median([v["annualizedReturnPct"] for v in vals]),2) if vals else None,
+          "medianMaxDrawdownPct":round(statistics.median(dds),2) if dds else None,
+          "medianSharpe":round(statistics.median(sharpes),3) if sharpes else None,
+          "totalTrades":sum(v["trades"] for v in vals)
+        }
+    report={
+      "version":"selected-41-ma10.1.0","generatedAt":dt.datetime.now(dt.timezone.utc).isoformat(),
+      "dataAsOf":raw.get("asOf"),"requestedCount":len(WATCHLIST),"testedCount":len(result),
+      "missing":missing,"dataQualityAudit":audit,
+      "method":{"core":"MA10 only: prior close at/below MA10, then two consecutive closes above MA10; buy next session open. Sell after two consecutive closes below MA10; sell next session open.",
+        "filters":"Auxiliary indicators only filter confirmed MA10 buy signals; no auxiliary indicator independently triggers an entry or exit.",
+        "candidate":"RSI 48-67 + volume ratio 1.2-1.8 + turnover ratio 1.2-1.8; based on broad-universe V9 candidate, not yet promoted as final.",
+        "costs":{"buy":BUY_COST,"sell":SELL_COST,"commissionEachSide":0.00025,"transferEachSide":0.00001,"stampDutySell":0.0005,"slippageEachSide":0.001},
+        "execution":"Next-session open, with simple limit-up opening guard; per-stock independent 100%-capital normalized simulation, idle cash otherwise. Each stock is a separate standalone backtest, not a combined portfolio.",
+        "data":"Forward-adjusted daily OHLCV and turnover from repository stock-pool-data.json; actual turnover ratio requires adequate valid daily turnover observations.",
+        "limitations":["The 41 names are a user-selected current watchlist, not a point-in-time historical universe; survivorship bias remains.","No historical delisted/ST constituents are added.","Limit-up/down queues, suspensions, market impact and minimum RMB 5 commission are not fully modeled.","Short histories are retained and flagged; they are not silently treated as full-length comparisons.","Returns are historical simulations, not forecasts or guarantees."]},
+      "filters":list(FILTERS),"summaryByFilter":summaries,"stocks":result,
+      "status":"RESEARCH_ONLY"
+    }
+    OUT.write_text(json.dumps(report,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
+    print(json.dumps({"version":report["version"],"dataAsOf":report["dataAsOf"],"requested":len(WATCHLIST),
+      "tested":len(result),"missing":missing,"summaries":summaries},ensure_ascii=False),flush=True)
+if __name__=="__main__": main()
