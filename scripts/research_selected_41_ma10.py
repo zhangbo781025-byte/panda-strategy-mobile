@@ -136,6 +136,29 @@ def run_one(rows, filt, code):
     out["filteredSignalsSkipped"]=skipped
     return out
 
+def audit_ma10_entry_events(rows):
+    events=[]
+    for i in range(2,len(rows)-1):
+        a,b,c=rows[i-2],rows[i-1],rows[i]
+        if a["ma10"] is None or b["ma10"] is None or c["ma10"] is None: continue
+        if a["close"]<=a["ma10"] and b["close"]>b["ma10"] and c["close"]>c["ma10"]:
+            events.append(c)
+    rsi=[x for x in events if x["rsi"] is not None]
+    vol=[x for x in rsi if x["vr"] is not None]
+    turn=[x for x in rsi if x["tr"] is not None]
+    rsi_ok=[x for x in rsi if 48<=x["rsi"]<=67]
+    vol_ok=[x for x in rsi_ok if x["vr"] is not None and 1.2<=x["vr"]<=1.8]
+    turn_ok=[x for x in rsi_ok if x["tr"] is not None and 1.2<=x["tr"]<=1.8]
+    both=[x for x in rsi_ok if x["vr"] is not None and x["tr"] is not None and 1.2<=x["vr"]<=1.8 and 1.2<=x["tr"]<=1.8]
+    union=[x for x in rsi_ok if (x["vr"] is not None and 1.2<=x["vr"]<=1.8) or (x["tr"] is not None and 1.2<=x["tr"]<=1.8)]
+    return {"ma10ConfirmedEntryEvents":len(events),"rsiAvailableEvents":len(rsi),
+        "rsi48_67Events":len(rsi_ok),"volumeAvailableAfterRsiEvents":len(vol),
+        "turnoverAvailableAfterRsiEvents":len(turn),"volumeRatioPassEvents":len(vol_ok),
+        "turnoverRatioPassEvents":len(turn_ok),"bothPassEvents":len(both),
+        "volumeTurnoverJaccardPct":round(len(both)/len(union)*100,2) if union else None,
+        "bothPassRateAmongRsiEventsPct":round(len(both)/len(rsi_ok)*100,2) if rsi_ok else None}
+
+
 def main():
     raw=json.loads((ROOT/"stock-pool-data.json").read_text(encoding="utf-8"))
     source={str(x.get("code")):x for x in (raw.get("items") or [])}
@@ -206,28 +229,6 @@ def main():
             audit.append({"code":code,"name":name,"bars":len(bars),"status":status,"reasons":reasons})
         except Exception as exc:
             audit.append({"code":code,"name":name,"bars":len(bars),"status":"ERROR","reasons":[str(exc)]})
-def audit_ma10_entry_events(rows):
-    events=[]
-    for i in range(2,len(rows)-1):
-        a,b,c=rows[i-2],rows[i-1],rows[i]
-        if a["ma10"] is None or b["ma10"] is None or c["ma10"] is None: continue
-        if a["close"]<=a["ma10"] and b["close"]>b["ma10"] and c["close"]>c["ma10"]:
-            events.append(c)
-    rsi=[x for x in events if x["rsi"] is not None]
-    vol=[x for x in rsi if x["vr"] is not None]
-    turn=[x for x in rsi if x["tr"] is not None]
-    rsi_ok=[x for x in rsi if 48<=x["rsi"]<=67]
-    vol_ok=[x for x in rsi_ok if x["vr"] is not None and 1.2<=x["vr"]<=1.8]
-    turn_ok=[x for x in rsi_ok if x["tr"] is not None and 1.2<=x["tr"]<=1.8]
-    both=[x for x in rsi_ok if x["vr"] is not None and x["tr"] is not None and 1.2<=x["vr"]<=1.8 and 1.2<=x["tr"]<=1.8]
-    union=[x for x in rsi_ok if (x["vr"] is not None and 1.2<=x["vr"]<=1.8) or (x["tr"] is not None and 1.2<=x["tr"]<=1.8)]
-    return {"ma10ConfirmedEntryEvents":len(events),"rsiAvailableEvents":len(rsi),
-        "rsi48_67Events":len(rsi_ok),"volumeAvailableAfterRsiEvents":len(vol),
-        "turnoverAvailableAfterRsiEvents":len(turn),"volumeRatioPassEvents":len(vol_ok),
-        "turnoverRatioPassEvents":len(turn_ok),"bothPassEvents":len(both),
-        "volumeTurnoverJaccardPct":round(len(both)/len(union)*100,2) if union else None,
-        "bothPassRateAmongRsiEventsPct":round(len(both)/len(rsi_ok)*100,2) if rsi_ok else None}
-
     summaries={}
     for key in FILTERS:
         vals=[x["results"][key] for x in result if key in x["results"]]
