@@ -1,6 +1,6 @@
 {
-  "version": "selected-41-ma10.5.0",
-  "generatedAt": "2026-12-30T01:14:49.548225+00:00",
+  "version": "selected-41-ma10.6.0",
+  "generatedAt": "2026-12-30T01:18:00.913372+00:00",
   "dataAsOf": "2026-12-29",
   "requestedCount": 41,
   "testedCount": 41,
@@ -867,6 +867,866 @@
     }
   },
   "fullHistoryStockCount": 39,
+  "sectorSummariesFullHistoryOnly": {
+    "银行": {
+      "stockCount": 2,
+      "filters": {
+        "MA10双日基准": {
+          "positiveStocks": 1,
+          "stockCount": 2,
+          "medianReturnPct": 11.93,
+          "meanReturnPct": 11.93,
+          "medianDrawdownPct": -27.23,
+          "totalTrades": 79
+        },
+        "RSI48-67+量比及换手比1.2-1.8": {
+          "positiveStocks": 2,
+          "stockCount": 2,
+          "medianReturnPct": 3.04,
+          "meanReturnPct": 3.04,
+          "medianDrawdownPct": -13.5,
+          "totalTrades": 13
+        },
+        "精细网格最佳收益候选_RSI47-66+量比1.2-1.8+换手比1.3-1.8": {
+          "positiveStocks": 1,
+          "stockCount": 2,
+          "medianReturnPct": -0.03,
+          "meanReturnPct": -0.03,
+          "medianDrawdownPct": -11.02,
+          "totalTrades": 9
+        },
+        "精细网格最佳收益候选+MACD柱改善": {
+          "positiveStocks": 1,
+          "stockCount": 2,
+          "medianReturnPct": -0.03,
+          "meanReturnPct": -0.03,
+          "medianDrawdownPct": -11.02,
+          "totalTrades": 9
+        },
+        "V9+个股趋势过滤(MA20>MA60且收盘>MA20)": {
+          "positiveStocks": 2,
+          "stockCount": 2,
+          "medianReturnPct": 9.48,
+          "meanReturnPct": 9.48,
+          "medianDrawdownPct": -6.42,
+          "totalTrades": 5
+        }
+      }
+    },
+    "电力公用事业": {
+      "stockCount": 9,
+      "filters": {
+        "MA10双日基准": {
+          "positiveStocks": 3,
+          "stockCount": 9,
+          "medianReturnPct": -21.98,
+          "meanReturnPct": -12.77,
+          "medianDrawdownPct": -33.8,
+          "totalTrades": 323
+        },
+        "RSI48-67+量比及换手比1.2-1.8": {
+          "positiveStocks": 4,
+          "stockCount": 9,
+          "medianReturnPct": -6.26,
+          "meanReturnPct": 1.68,
+          "medianDrawdownPct": -14.81,
+          "totalTrades": 74
+        },
+        "精细网格最佳收益候选_RSI47-66+量比1.2-1.8+换手比1.3-1.8": {
+          "positiveStocks": 3,
+          "stockCount": 9,
+          "medianReturnPct": -6.57,
+          "meanReturnPct": -2.9,
+          "medianDrawdownPct": -13.71,
+          "totalTrades": 52
+        },
+        "精细网格最佳收益候选+MACD柱改善": {
+          "positiveStocks": 3,
+          "stockCount": 9,
+          "medianReturnPct": -6.57,
+          "meanReturnPct": -4.11,
+          "medianDrawdownPct": -12.81,
+          "totalTrades": 49
+        },
+        "V9+个股趋势过滤(MA20>MA60且收盘>MA20)": {
+          "positiveStocks": 5,
+          "stockCount": 9,
+          "medianReturnPct": 1.7,
+          "meanReturnPct": 2.43,
+          "medianDrawdownPct": -7.23,
+          "totalTrades": 33
+        }
+      }
+    },
+    "煤炭油气": {
+      "stockCount": 5,
+      "filters": {
+        "MA10双日基准": {
+          "positiveStocks": 4,
+          "stockCount": 5,
+          "medianReturnPct": 20.16,
+          "meanReturnPct": 21.47,
+          "medianDrawdownPct": -32.86,
+          "totalTrades": 184
+        },
+        "RSI48-67+量比及换手比1.2-1.8": {
+          "positiveStocks": 4,
+          "stockCount": 5,
+          "medianReturnPct": 3.94,
+          "meanReturnPct": 9.05,
+          "medianDrawdownPct": -15.32,
+          "totalTrades": 38
+        },
+        "精细网格最佳收益候选_RSI47-66+量比1.2-1.8+换手比1.3-1.8": {
+          "positiveStocks": 3,
+          "stockCount": 5,
+          "medianReturnPct": 7.97,
+          "meanReturnPct": 12.89,
+          "medianDrawdownPct": -10.35,
+          "totalTrades": 26
+        },
+        "精细网格最佳收益候选+MACD柱改善": {
+          "positiveStocks": 4,
+          "stockCount": 5,
+          "medianReturnPct": 7.97,
+          "meanReturnPct": 12.12,
+          "medianDrawdownPct": -10.35,
+          "totalTrades": 24
+        },
+        "V9+个股趋势过滤(MA20>MA60且收盘>MA20)": {
+          "positiveStocks": 3,
+          "stockCount": 5,
+          "medianReturnPct": 2.66,
+          "meanReturnPct": 3.89,
+          "medianDrawdownPct": -8.55,
+          "totalTrades": 20
+        }
+      }
+    },
+    "工业制造交通基建": {
+      "stockCount": 5,
+      "filters": {
+        "MA10双日基准": {
+          "positiveStocks": 4,
+          "stockCount": 5,
+          "medianReturnPct": 17.74,
+          "meanReturnPct": 28.04,
+          "medianDrawdownPct": -32.41,
+          "totalTrades": 185
+        },
+        "RSI48-67+量比及换手比1.2-1.8": {
+          "positiveStocks": 3,
+          "stockCount": 5,
+          "medianReturnPct": 10.78,
+          "meanReturnPct": 21.82,
+          "medianDrawdownPct": -14.41,
+          "totalTrades": 36
+        },
+        "精细网格最佳收益候选_RSI47-66+量比1.2-1.8+换手比1.3-1.8": {
+          "positiveStocks": 5,
+          "stockCount": 5,
+          "medianReturnPct": 11.47,
+          "meanReturnPct": 27.82,
+          "medianDrawdownPct": -9.63,
+          "totalTrades": 29
+        },
+        "精细网格最佳收益候选+MACD柱改善": {
+          "positiveStocks": 5,
+          "stockCount": 5,
+          "medianReturnPct": 11.47,
+          "meanReturnPct": 27.82,
+          "medianDrawdownPct": -9.63,
+          "totalTrades": 29
+        },
+        "V9+个股趋势过滤(MA20>MA60且收盘>MA20)": {
+          "positiveStocks": 3,
+          "stockCount": 5,
+          "medianReturnPct": 7.58,
+          "meanReturnPct": 8.08,
+          "medianDrawdownPct": -10.92,
+          "totalTrades": 12
+        }
+      }
+    },
+    "消费": {
+      "stockCount": 1,
+      "filters": {
+        "MA10双日基准": {
+          "positiveStocks": 0,
+          "stockCount": 1,
+          "medianReturnPct": -33.04,
+          "meanReturnPct": -33.04,
+          "medianDrawdownPct": -43.89,
+          "totalTrades": 38
+        },
+        "RSI48-67+量比及换手比1.2-1.8": {
+          "positiveStocks": 0,
+          "stockCount": 1,
+          "medianReturnPct": -10.28,
+          "meanReturnPct": -10.28,
+          "medianDrawdownPct": -10.28,
+          "totalTrades": 2
+        },
+        "精细网格最佳收益候选_RSI47-66+量比1.2-1.8+换手比1.3-1.8": {
+          "positiveStocks": 0,
+          "stockCount": 1,
+          "medianReturnPct": -3.56,
+          "meanReturnPct": -3.56,
+          "medianDrawdownPct": -15.02,
+          "totalTrades": 3
+        },
+        "精细网格最佳收益候选+MACD柱改善": {
+          "positiveStocks": 0,
+          "stockCount": 1,
+          "medianReturnPct": -3.56,
+          "meanReturnPct": -3.56,
+          "medianDrawdownPct": -15.02,
+          "totalTrades": 3
+        },
+        "V9+个股趋势过滤(MA20>MA60且收盘>MA20)": {
+          "positiveStocks": 0,
+          "stockCount": 1,
+          "medianReturnPct": -10.28,
+          "meanReturnPct": -10.28,
+          "medianDrawdownPct": -10.28,
+          "totalTrades": 2
+        }
+      }
+    },
+    "科技电子半导体": {
+      "stockCount": 17,
+      "filters": {
+        "MA10双日基准": {
+          "positiveStocks": 14,
+          "stockCount": 17,
+          "medianReturnPct": 34.43,
+          "meanReturnPct": 53.02,
+          "medianDrawdownPct": -46.6,
+          "totalTrades": 643
+        },
+        "RSI48-67+量比及换手比1.2-1.8": {
+          "positiveStocks": 14,
+          "stockCount": 17,
+          "medianReturnPct": 36.36,
+          "meanReturnPct": 54.66,
+          "medianDrawdownPct": -21.64,
+          "totalTrades": 143
+        },
+        "精细网格最佳收益候选_RSI47-66+量比1.2-1.8+换手比1.3-1.8": {
+          "positiveStocks": 16,
+          "stockCount": 17,
+          "medianReturnPct": 19.62,
+          "meanReturnPct": 30.96,
+          "medianDrawdownPct": -19.81,
+          "totalTrades": 109
+        },
+        "精细网格最佳收益候选+MACD柱改善": {
+          "positiveStocks": 16,
+          "stockCount": 17,
+          "medianReturnPct": 19.62,
+          "meanReturnPct": 29.78,
+          "medianDrawdownPct": -20.22,
+          "totalTrades": 102
+        },
+        "V9+个股趋势过滤(MA20>MA60且收盘>MA20)": {
+          "positiveStocks": 13,
+          "stockCount": 17,
+          "medianReturnPct": 7.02,
+          "meanReturnPct": 23.44,
+          "medianDrawdownPct": -15.2,
+          "totalTrades": 66
+        }
+      }
+    }
+  },
+  "ma10EntryEventAuditByStock": [
+    {
+      "code": "601187",
+      "name": "厦门银行",
+      "ma10ConfirmedEntryEvents": 48,
+      "rsiAvailableEvents": 48,
+      "rsi48_67Events": 35,
+      "volumeAvailableAfterRsiEvents": 48,
+      "turnoverAvailableAfterRsiEvents": 48,
+      "volumeRatioPassEvents": 8,
+      "turnoverRatioPassEvents": 7,
+      "bothPassEvents": 7,
+      "volumeTurnoverJaccardPct": 87.5,
+      "bothPassRateAmongRsiEventsPct": 20.0
+    },
+    {
+      "code": "600036",
+      "name": "招商银行",
+      "ma10ConfirmedEntryEvents": 47,
+      "rsiAvailableEvents": 47,
+      "rsi48_67Events": 38,
+      "volumeAvailableAfterRsiEvents": 47,
+      "turnoverAvailableAfterRsiEvents": 47,
+      "volumeRatioPassEvents": 8,
+      "turnoverRatioPassEvents": 7,
+      "bothPassEvents": 7,
+      "volumeTurnoverJaccardPct": 87.5,
+      "bothPassRateAmongRsiEventsPct": 18.42
+    },
+    {
+      "code": "601991",
+      "name": "大唐发电",
+      "ma10ConfirmedEntryEvents": 42,
+      "rsiAvailableEvents": 42,
+      "rsi48_67Events": 32,
+      "volumeAvailableAfterRsiEvents": 42,
+      "turnoverAvailableAfterRsiEvents": 42,
+      "volumeRatioPassEvents": 13,
+      "turnoverRatioPassEvents": 13,
+      "bothPassEvents": 13,
+      "volumeTurnoverJaccardPct": 100.0,
+      "bothPassRateAmongRsiEventsPct": 40.62
+    },
+    {
+      "code": "600905",
+      "name": "三峡能源",
+      "ma10ConfirmedEntryEvents": 48,
+      "rsiAvailableEvents": 48,
+      "rsi48_67Events": 32,
+      "volumeAvailableAfterRsiEvents": 48,
+      "turnoverAvailableAfterRsiEvents": 48,
+      "volumeRatioPassEvents": 10,
+      "turnoverRatioPassEvents": 10,
+      "bothPassEvents": 9,
+      "volumeTurnoverJaccardPct": 81.82,
+      "bothPassRateAmongRsiEventsPct": 28.12
+    },
+    {
+      "code": "601985",
+      "name": "中国核电",
+      "ma10ConfirmedEntryEvents": 51,
+      "rsiAvailableEvents": 51,
+      "rsi48_67Events": 37,
+      "volumeAvailableAfterRsiEvents": 50,
+      "turnoverAvailableAfterRsiEvents": 50,
+      "volumeRatioPassEvents": 10,
+      "turnoverRatioPassEvents": 10,
+      "bothPassEvents": 10,
+      "volumeTurnoverJaccardPct": 100.0,
+      "bothPassRateAmongRsiEventsPct": 27.03
+    },
+    {
+      "code": "600025",
+      "name": "华能水电",
+      "ma10ConfirmedEntryEvents": 42,
+      "rsiAvailableEvents": 41,
+      "rsi48_67Events": 28,
+      "volumeAvailableAfterRsiEvents": 41,
+      "turnoverAvailableAfterRsiEvents": 41,
+      "volumeRatioPassEvents": 8,
+      "turnoverRatioPassEvents": 9,
+      "bothPassEvents": 8,
+      "volumeTurnoverJaccardPct": 88.89,
+      "bothPassRateAmongRsiEventsPct": 28.57
+    },
+    {
+      "code": "003816",
+      "name": "中国广核",
+      "ma10ConfirmedEntryEvents": 49,
+      "rsiAvailableEvents": 48,
+      "rsi48_67Events": 36,
+      "volumeAvailableAfterRsiEvents": 48,
+      "turnoverAvailableAfterRsiEvents": 48,
+      "volumeRatioPassEvents": 11,
+      "turnoverRatioPassEvents": 11,
+      "bothPassEvents": 11,
+      "volumeTurnoverJaccardPct": 100.0,
+      "bothPassRateAmongRsiEventsPct": 30.56
+    },
+    {
+      "code": "001376",
+      "name": "百通能源",
+      "ma10ConfirmedEntryEvents": 44,
+      "rsiAvailableEvents": 44,
+      "rsi48_67Events": 24,
+      "volumeAvailableAfterRsiEvents": 44,
+      "turnoverAvailableAfterRsiEvents": 44,
+      "volumeRatioPassEvents": 5,
+      "turnoverRatioPassEvents": 5,
+      "bothPassEvents": 5,
+      "volumeTurnoverJaccardPct": 100.0,
+      "bothPassRateAmongRsiEventsPct": 20.83
+    },
+    {
+      "code": "600900",
+      "name": "长江电力",
+      "ma10ConfirmedEntryEvents": 48,
+      "rsiAvailableEvents": 48,
+      "rsi48_67Events": 41,
+      "volumeAvailableAfterRsiEvents": 47,
+      "turnoverAvailableAfterRsiEvents": 47,
+      "volumeRatioPassEvents": 7,
+      "turnoverRatioPassEvents": 7,
+      "bothPassEvents": 7,
+      "volumeTurnoverJaccardPct": 100.0,
+      "bothPassRateAmongRsiEventsPct": 17.07
+    },
+    {
+      "code": "600886",
+      "name": "国投电力",
+      "ma10ConfirmedEntryEvents": 45,
+      "rsiAvailableEvents": 45,
+      "rsi48_67Events": 33,
+      "volumeAvailableAfterRsiEvents": 44,
+      "turnoverAvailableAfterRsiEvents": 44,
+      "volumeRatioPassEvents": 8,
+      "turnoverRatioPassEvents": 8,
+      "bothPassEvents": 8,
+      "volumeTurnoverJaccardPct": 100.0,
+      "bothPassRateAmongRsiEventsPct": 24.24
+    },
+    {
+      "code": "601699",
+      "name": "潞安环能",
+      "ma10ConfirmedEntryEvents": 42,
+      "rsiAvailableEvents": 42,
+      "rsi48_67Events": 29,
+      "volumeAvailableAfterRsiEvents": 42,
+      "turnoverAvailableAfterRsiEvents": 42,
+      "volumeRatioPassEvents": 9,
+      "turnoverRatioPassEvents": 9,
+      "bothPassEvents": 9,
+      "volumeTurnoverJaccardPct": 100.0,
+      "bothPassRateAmongRsiEventsPct": 31.03
+    },
+    {
+      "code": "601898",
+      "name": "中煤能源",
+      "ma10ConfirmedEntryEvents": 44,
+      "rsiAvailableEvents": 44,
+      "rsi48_67Events": 32,
+      "volumeAvailableAfterRsiEvents": 44,
+      "turnoverAvailableAfterRsiEvents": 44,
+      "volumeRatioPassEvents": 5,
+      "turnoverRatioPassEvents": 5,
+      "bothPassEvents": 5,
+      "volumeTurnoverJaccardPct": 100.0,
+      "bothPassRateAmongRsiEventsPct": 15.62
+    },
+    {
+      "code": "601225",
+      "name": "陕西煤业",
+      "ma10ConfirmedEntryEvents": 51,
+      "rsiAvailableEvents": 51,
+      "rsi48_67Events": 33,
+      "volumeAvailableAfterRsiEvents": 51,
+      "turnoverAvailableAfterRsiEvents": 51,
+      "volumeRatioPassEvents": 8,
+      "turnoverRatioPassEvents": 8,
+      "bothPassEvents": 8,
+      "volumeTurnoverJaccardPct": 100.0,
+      "bothPassRateAmongRsiEventsPct": 24.24
+    },
+    {
+      "code": "601088",
+      "name": "中国神华",
+      "ma10ConfirmedEntryEvents": 49,
+      "rsiAvailableEvents": 49,
+      "rsi48_67Events": 41,
+      "volumeAvailableAfterRsiEvents": 48,
+      "turnoverAvailableAfterRsiEvents": 48,
+      "volumeRatioPassEvents": 9,
+      "turnoverRatioPassEvents": 9,
+      "bothPassEvents": 9,
+      "volumeTurnoverJaccardPct": 100.0,
+      "bothPassRateAmongRsiEventsPct": 21.95
+    },
+    {
+      "code": "600938",
+      "name": "中国海油",
+      "ma10ConfirmedEntryEvents": 46,
+      "rsiAvailableEvents": 46,
+      "rsi48_67Events": 35,
+      "volumeAvailableAfterRsiEvents": 46,
+      "turnoverAvailableAfterRsiEvents": 46,
+      "volumeRatioPassEvents": 11,
+      "turnoverRatioPassEvents": 11,
+      "bothPassEvents": 11,
+      "volumeTurnoverJaccardPct": 100.0,
+      "bothPassRateAmongRsiEventsPct": 31.43
+    },
+    {
+      "code": "000157",
+      "name": "中联重科",
+      "ma10ConfirmedEntryEvents": 47,
+      "rsiAvailableEvents": 47,
+      "rsi48_67Events": 36,
+      "volumeAvailableAfterRsiEvents": 47,
+      "turnoverAvailableAfterRsiEvents": 47,
+      "volumeRatioPassEvents": 11,
+      "turnoverRatioPassEvents": 11,
+      "bothPassEvents": 11,
+      "volumeTurnoverJaccardPct": 100.0,
+      "bothPassRateAmongRsiEventsPct": 30.56
+    },
+    {
+      "code": "600066",
+      "name": "宇通客车",
+      "ma10ConfirmedEntryEvents": 48,
+      "rsiAvailableEvents": 48,
+      "rsi48_67Events": 33,
+      "volumeAvailableAfterRsiEvents": 48,
+      "turnoverAvailableAfterRsiEvents": 48,
+      "volumeRatioPassEvents": 9,
+      "turnoverRatioPassEvents": 9,
+      "bothPassEvents": 9,
+      "volumeTurnoverJaccardPct": 100.0,
+      "bothPassRateAmongRsiEventsPct": 27.27
+    },
+    {
+      "code": "600039",
+      "name": "四川路桥",
+      "ma10ConfirmedEntryEvents": 42,
+      "rsiAvailableEvents": 42,
+      "rsi48_67Events": 29,
+      "volumeAvailableAfterRsiEvents": 42,
+      "turnoverAvailableAfterRsiEvents": 42,
+      "volumeRatioPassEvents": 4,
+      "turnoverRatioPassEvents": 5,
+      "bothPassEvents": 4,
+      "volumeTurnoverJaccardPct": 80.0,
+      "bothPassRateAmongRsiEventsPct": 13.79
+    },
+    {
+      "code": "000568",
+      "name": "泸州老窖",
+      "ma10ConfirmedEntryEvents": 39,
+      "rsiAvailableEvents": 39,
+      "rsi48_67Events": 23,
+      "volumeAvailableAfterRsiEvents": 39,
+      "turnoverAvailableAfterRsiEvents": 39,
+      "volumeRatioPassEvents": 2,
+      "turnoverRatioPassEvents": 2,
+      "bothPassEvents": 2,
+      "volumeTurnoverJaccardPct": 100.0,
+      "bothPassRateAmongRsiEventsPct": 8.7
+    },
+    {
+      "code": "601668",
+      "name": "中国建筑",
+      "ma10ConfirmedEntryEvents": 41,
+      "rsiAvailableEvents": 41,
+      "rsi48_67Events": 26,
+      "volumeAvailableAfterRsiEvents": 41,
+      "turnoverAvailableAfterRsiEvents": 41,
+      "volumeRatioPassEvents": 5,
+      "turnoverRatioPassEvents": 5,
+      "bothPassEvents": 5,
+      "volumeTurnoverJaccardPct": 100.0,
+      "bothPassRateAmongRsiEventsPct": 19.23
+    },
+    {
+      "code": "002049",
+      "name": "紫光国微",
+      "ma10ConfirmedEntryEvents": 47,
+      "rsiAvailableEvents": 47,
+      "rsi48_67Events": 26,
+      "volumeAvailableAfterRsiEvents": 47,
+      "turnoverAvailableAfterRsiEvents": 47,
+      "volumeRatioPassEvents": 6,
+      "turnoverRatioPassEvents": 6,
+      "bothPassEvents": 6,
+      "volumeTurnoverJaccardPct": 100.0,
+      "bothPassRateAmongRsiEventsPct": 23.08
+    },
+    {
+      "code": "600930",
+      "name": "华电新能",
+      "ma10ConfirmedEntryEvents": 20,
+      "rsiAvailableEvents": 20,
+      "rsi48_67Events": 12,
+      "volumeAvailableAfterRsiEvents": 20,
+      "turnoverAvailableAfterRsiEvents": 20,
+      "volumeRatioPassEvents": 4,
+      "turnoverRatioPassEvents": 4,
+      "bothPassEvents": 4,
+      "volumeTurnoverJaccardPct": 100.0,
+      "bothPassRateAmongRsiEventsPct": 33.33
+    },
+    {
+      "code": "300476",
+      "name": "胜宏科技",
+      "ma10ConfirmedEntryEvents": 43,
+      "rsiAvailableEvents": 43,
+      "rsi48_67Events": 27,
+      "volumeAvailableAfterRsiEvents": 43,
+      "turnoverAvailableAfterRsiEvents": 43,
+      "volumeRatioPassEvents": 9,
+      "turnoverRatioPassEvents": 9,
+      "bothPassEvents": 9,
+      "volumeTurnoverJaccardPct": 100.0,
+      "bothPassRateAmongRsiEventsPct": 33.33
+    },
+    {
+      "code": "601868",
+      "name": "中国能建",
+      "ma10ConfirmedEntryEvents": 51,
+      "rsiAvailableEvents": 51,
+      "rsi48_67Events": 38,
+      "volumeAvailableAfterRsiEvents": 51,
+      "turnoverAvailableAfterRsiEvents": 51,
+      "volumeRatioPassEvents": 9,
+      "turnoverRatioPassEvents": 9,
+      "bothPassEvents": 9,
+      "volumeTurnoverJaccardPct": 100.0,
+      "bothPassRateAmongRsiEventsPct": 23.68
+    },
+    {
+      "code": "603019",
+      "name": "中科曙光",
+      "ma10ConfirmedEntryEvents": 45,
+      "rsiAvailableEvents": 45,
+      "rsi48_67Events": 24,
+      "volumeAvailableAfterRsiEvents": 44,
+      "turnoverAvailableAfterRsiEvents": 44,
+      "volumeRatioPassEvents": 5,
+      "turnoverRatioPassEvents": 5,
+      "bothPassEvents": 5,
+      "volumeTurnoverJaccardPct": 100.0,
+      "bothPassRateAmongRsiEventsPct": 20.83
+    },
+    {
+      "code": "601138",
+      "name": "工业富联",
+      "ma10ConfirmedEntryEvents": 44,
+      "rsiAvailableEvents": 44,
+      "rsi48_67Events": 29,
+      "volumeAvailableAfterRsiEvents": 44,
+      "turnoverAvailableAfterRsiEvents": 44,
+      "volumeRatioPassEvents": 7,
+      "turnoverRatioPassEvents": 7,
+      "bothPassEvents": 7,
+      "volumeTurnoverJaccardPct": 100.0,
+      "bothPassRateAmongRsiEventsPct": 24.14
+    },
+    {
+      "code": "688808",
+      "name": "联讯仪器",
+      "ma10ConfirmedEntryEvents": 7,
+      "rsiAvailableEvents": 7,
+      "rsi48_67Events": 4,
+      "volumeAvailableAfterRsiEvents": 7,
+      "turnoverAvailableAfterRsiEvents": 7,
+      "volumeRatioPassEvents": 1,
+      "turnoverRatioPassEvents": 1,
+      "bothPassEvents": 1,
+      "volumeTurnoverJaccardPct": 100.0,
+      "bothPassRateAmongRsiEventsPct": 25.0
+    },
+    {
+      "code": "300408",
+      "name": "三环集团",
+      "ma10ConfirmedEntryEvents": 45,
+      "rsiAvailableEvents": 45,
+      "rsi48_67Events": 35,
+      "volumeAvailableAfterRsiEvents": 45,
+      "turnoverAvailableAfterRsiEvents": 45,
+      "volumeRatioPassEvents": 11,
+      "turnoverRatioPassEvents": 11,
+      "bothPassEvents": 11,
+      "volumeTurnoverJaccardPct": 100.0,
+      "bothPassRateAmongRsiEventsPct": 31.43
+    },
+    {
+      "code": "002384",
+      "name": "东山精密",
+      "ma10ConfirmedEntryEvents": 44,
+      "rsiAvailableEvents": 44,
+      "rsi48_67Events": 35,
+      "volumeAvailableAfterRsiEvents": 44,
+      "turnoverAvailableAfterRsiEvents": 44,
+      "volumeRatioPassEvents": 9,
+      "turnoverRatioPassEvents": 9,
+      "bothPassEvents": 9,
+      "volumeTurnoverJaccardPct": 100.0,
+      "bothPassRateAmongRsiEventsPct": 25.71
+    },
+    {
+      "code": "300394",
+      "name": "天孚通信",
+      "ma10ConfirmedEntryEvents": 56,
+      "rsiAvailableEvents": 56,
+      "rsi48_67Events": 35,
+      "volumeAvailableAfterRsiEvents": 55,
+      "turnoverAvailableAfterRsiEvents": 55,
+      "volumeRatioPassEvents": 10,
+      "turnoverRatioPassEvents": 10,
+      "bothPassEvents": 10,
+      "volumeTurnoverJaccardPct": 100.0,
+      "bothPassRateAmongRsiEventsPct": 28.57
+    },
+    {
+      "code": "688041",
+      "name": "海光信息",
+      "ma10ConfirmedEntryEvents": 49,
+      "rsiAvailableEvents": 48,
+      "rsi48_67Events": 34,
+      "volumeAvailableAfterRsiEvents": 47,
+      "turnoverAvailableAfterRsiEvents": 47,
+      "volumeRatioPassEvents": 15,
+      "turnoverRatioPassEvents": 14,
+      "bothPassEvents": 14,
+      "volumeTurnoverJaccardPct": 93.33,
+      "bothPassRateAmongRsiEventsPct": 41.18
+    },
+    {
+      "code": "688012",
+      "name": "中微公司",
+      "ma10ConfirmedEntryEvents": 44,
+      "rsiAvailableEvents": 44,
+      "rsi48_67Events": 33,
+      "volumeAvailableAfterRsiEvents": 44,
+      "turnoverAvailableAfterRsiEvents": 44,
+      "volumeRatioPassEvents": 7,
+      "turnoverRatioPassEvents": 7,
+      "bothPassEvents": 7,
+      "volumeTurnoverJaccardPct": 100.0,
+      "bothPassRateAmongRsiEventsPct": 21.21
+    },
+    {
+      "code": "688008",
+      "name": "澜起科技",
+      "ma10ConfirmedEntryEvents": 47,
+      "rsiAvailableEvents": 47,
+      "rsi48_67Events": 37,
+      "volumeAvailableAfterRsiEvents": 46,
+      "turnoverAvailableAfterRsiEvents": 46,
+      "volumeRatioPassEvents": 10,
+      "turnoverRatioPassEvents": 10,
+      "bothPassEvents": 10,
+      "volumeTurnoverJaccardPct": 100.0,
+      "bothPassRateAmongRsiEventsPct": 27.03
+    },
+    {
+      "code": "002371",
+      "name": "北方华创",
+      "ma10ConfirmedEntryEvents": 44,
+      "rsiAvailableEvents": 44,
+      "rsi48_67Events": 35,
+      "volumeAvailableAfterRsiEvents": 44,
+      "turnoverAvailableAfterRsiEvents": 44,
+      "volumeRatioPassEvents": 8,
+      "turnoverRatioPassEvents": 7,
+      "bothPassEvents": 7,
+      "volumeTurnoverJaccardPct": 87.5,
+      "bothPassRateAmongRsiEventsPct": 20.0
+    },
+    {
+      "code": "603501",
+      "name": "豪威集团",
+      "ma10ConfirmedEntryEvents": 39,
+      "rsiAvailableEvents": 38,
+      "rsi48_67Events": 25,
+      "volumeAvailableAfterRsiEvents": 38,
+      "turnoverAvailableAfterRsiEvents": 38,
+      "volumeRatioPassEvents": 10,
+      "turnoverRatioPassEvents": 10,
+      "bothPassEvents": 10,
+      "volumeTurnoverJaccardPct": 100.0,
+      "bothPassRateAmongRsiEventsPct": 40.0
+    },
+    {
+      "code": "603296",
+      "name": "华勤技术",
+      "ma10ConfirmedEntryEvents": 45,
+      "rsiAvailableEvents": 45,
+      "rsi48_67Events": 34,
+      "volumeAvailableAfterRsiEvents": 44,
+      "turnoverAvailableAfterRsiEvents": 44,
+      "volumeRatioPassEvents": 7,
+      "turnoverRatioPassEvents": 7,
+      "bothPassEvents": 7,
+      "volumeTurnoverJaccardPct": 100.0,
+      "bothPassRateAmongRsiEventsPct": 20.59
+    },
+    {
+      "code": "002938",
+      "name": "鹏鼎控股",
+      "ma10ConfirmedEntryEvents": 43,
+      "rsiAvailableEvents": 43,
+      "rsi48_67Events": 28,
+      "volumeAvailableAfterRsiEvents": 43,
+      "turnoverAvailableAfterRsiEvents": 43,
+      "volumeRatioPassEvents": 7,
+      "turnoverRatioPassEvents": 7,
+      "bothPassEvents": 7,
+      "volumeTurnoverJaccardPct": 100.0,
+      "bothPassRateAmongRsiEventsPct": 25.0
+    },
+    {
+      "code": "001399",
+      "name": "惠科股份",
+      "ma10ConfirmedEntryEvents": 6,
+      "rsiAvailableEvents": 6,
+      "rsi48_67Events": 0,
+      "volumeAvailableAfterRsiEvents": 6,
+      "turnoverAvailableAfterRsiEvents": 6,
+      "volumeRatioPassEvents": 0,
+      "turnoverRatioPassEvents": 0,
+      "bothPassEvents": 0,
+      "volumeTurnoverJaccardPct": null,
+      "bothPassRateAmongRsiEventsPct": null
+    },
+    {
+      "code": "000100",
+      "name": "TCL科技",
+      "ma10ConfirmedEntryEvents": 51,
+      "rsiAvailableEvents": 50,
+      "rsi48_67Events": 35,
+      "volumeAvailableAfterRsiEvents": 50,
+      "turnoverAvailableAfterRsiEvents": 50,
+      "volumeRatioPassEvents": 10,
+      "turnoverRatioPassEvents": 10,
+      "bothPassEvents": 10,
+      "volumeTurnoverJaccardPct": 100.0,
+      "bothPassRateAmongRsiEventsPct": 28.57
+    },
+    {
+      "code": "000725",
+      "name": "京东方A",
+      "ma10ConfirmedEntryEvents": 53,
+      "rsiAvailableEvents": 53,
+      "rsi48_67Events": 35,
+      "volumeAvailableAfterRsiEvents": 53,
+      "turnoverAvailableAfterRsiEvents": 53,
+      "volumeRatioPassEvents": 10,
+      "turnoverRatioPassEvents": 10,
+      "bothPassEvents": 10,
+      "volumeTurnoverJaccardPct": 100.0,
+      "bothPassRateAmongRsiEventsPct": 28.57
+    },
+    {
+      "code": "300433",
+      "name": "蓝思科技",
+      "ma10ConfirmedEntryEvents": 45,
+      "rsiAvailableEvents": 45,
+      "rsi48_67Events": 33,
+      "volumeAvailableAfterRsiEvents": 45,
+      "turnoverAvailableAfterRsiEvents": 45,
+      "volumeRatioPassEvents": 12,
+      "turnoverRatioPassEvents": 12,
+      "bothPassEvents": 12,
+      "volumeTurnoverJaccardPct": 100.0,
+      "bothPassRateAmongRsiEventsPct": 36.36
+    }
+  ],
+  "ma10EntryEventAuditSummary": {
+    "ma10ConfirmedEntryEvents": 1781,
+    "rsiAvailableEvents": 1776,
+    "rsi48_67Events": 1247,
+    "volumeAvailableAfterRsiEvents": 1767,
+    "turnoverAvailableAfterRsiEvents": 1767,
+    "volumeRatioPassEvents": 328,
+    "turnoverRatioPassEvents": 326,
+    "bothPassEvents": 323,
+    "meanStockLevelVolumeTurnoverJaccardPct": 97.66,
+    "stocksWithEvents": 41
+  },
   "fineGrid": {
     "filtersTested": 588,
     "summaryByFilter": {
