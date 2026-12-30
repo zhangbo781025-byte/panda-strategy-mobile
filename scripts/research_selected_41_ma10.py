@@ -348,20 +348,21 @@ for rlo,rhi in [(45,70),(47,67),(48,67),(49,68)]:
               "rsiBand":[rlo,rhi],"volumeBand":[vlo,vhi],"closePositionMin":clv_min,"ma10GapPct":[0,gap_max]})
 
 COMPARISON_FILTERS = {}
-# Four strategy comparison definitions (signal filters on the common MA10 simulator).
-def r1_original(x):
-    return (x.get('rsi') is not None and 45<=x['rsi']<=70 and x.get('vr') is not None and 1.10<=x['vr']<=1.70 and x.get('clv') is not None and x['clv']>=0.60 and x.get('ma10_gap') is not None and 0<=x['ma10_gap']<=5)
-def market_guard(x):
-    return bool(x.get('market_bull')) and x.get('market_gap') is not None and abs(x['market_gap'])<=3
+def r1_score(x, include_gap=True):
+    flags={"rsi_band":x.get("rsi") is not None and 45<=x["rsi"]<=70,"volume_band":x.get("vr") is not None and 1.10<=x["vr"]<=1.70,"close_position":x.get("clv") is not None and x["clv"]>=0.60,"ma10_gap":x.get("ma10_gap") is not None and 0<=x["ma10_gap"]<=5}
+    weights={"rsi_band":0.10,"volume_band":0.30,"close_position":0.40,"ma10_gap":0.20}
+    if not include_gap: weights={"rsi_band":0.10,"volume_band":0.30,"close_position":0.40}
+    return sum(weights[k] for k,v in flags.items() if v)
+def r1_original(x): return r1_score(x,True)>=0.40
+def market_guard(x): return bool(x.get("market_bull")) and x.get("market_gap") is not None and abs(x["market_gap"])<=3
 def desktop_score(x):
     def band(v,steps):
         if v is None: return None
         for upper,score in steps:
             if v<=upper: return score
         return steps[-1][1]
-    r3=x.get('ret3') or 0; r5=x.get('ret5') or 0; r7=x.get('ret7') or 0
-    vals={'momentum':max(0,min(100,50+r3*3+r5*2.5+r7*1.8)),
-      'trend':x.get('trend_score'),
+    r3=x.get("ret3") or 0; r5=x.get("ret5") or 0; r7=x.get("ret7") or 0
+    vals={'momentum':max(0,min(100,50+r3*3+r5*2.5+r7*1.8)),'trend':x.get('trend_score'),
       'volume':band(x.get('vr'),[(.5,20),(.8,45),(1.2,70),(2.5,100),(4,65),(float('inf'),30)]),
       'turnover':band(x.get('turnover_raw'),[(.2,20),(.5,40),(1,65),(3,90),(8,100),(15,65),(float('inf'),20)]),
       'liquidity':band(x.get('amount20'),[(1e7,20),(3e7,40),(8e7,60),(2e8,80),(5e8,100),(float('inf'),100)]),
@@ -369,11 +370,15 @@ def desktop_score(x):
     weights={'momentum':30,'trend':20,'volume':15,'turnover':10,'liquidity':5,'kdj':10,'risk':10}
     keys=[k for k,v in vals.items() if v is not None]
     return sum(vals[k]*weights[k] for k in keys)/sum(weights[k] for k in keys) if keys else 0
-
-COMPARISON_FILTERS={'A_r864原版桌面信号规则':lambda x: x.get('ma10') is not None and x.get('ma20') is not None and x['ma10']>x['ma20'] and (x.get('ret5') or 0)>0 and (x.get('ret20') or 0)>0 and desktop_score(x)>=60 and market_guard(x),
- 'B_R1原版':r1_original,
- 'C_r864市场风控加R1评分':lambda x: market_guard(x) and x.get('ma10') is not None and x.get('ma20') is not None and x['ma10']>x['ma20'] and (x.get('ret5') or 0)>0 and (x.get('ret20') or 0)>0 and desktop_score(x)>=60 and r1_original(x),
- 'D_R1加r864市场风向过滤':lambda x: r1_original(x) and market_guard(x)}
+def r864_core(x):
+    return x.get('ma10') is not None and x.get('ma20') is not None and x['ma10']>x['ma20'] and (x.get('ret5') or 0)>0 and (x.get('ret20') or 0)>0 and desktop_score(x)>=60
+def r1_three_factor_score(x): return r1_score(x,False)>=0.40
+COMPARISON_FILTERS={
+ 'A_r864原版桌面策略':lambda x: r864_core(x) and market_guard(x),
+ 'B_R1原版策略':r1_original,
+ 'C_r864市场风控+R1三因子评分':lambda x: r864_core(x) and market_guard(x) and r1_three_factor_score(x),
+ 'D_R1原版评分+r864市场风向过滤':lambda x: r1_original(x) and market_guard(x)
+}
 def calc_stats(eq,trades,n):
     if not eq: return {"trades":0,"totalReturnPct":None}
     rets=[eq[i]/eq[i-1]-1 for i in range(1,len(eq)) if eq[i-1]>0]
