@@ -1,6 +1,6 @@
 {
-  "version": "selected-41-ma10.8.0",
-  "generatedAt": "2026-12-30T01:29:09.077886+00:00",
+  "version": "selected-41-ma10.9.0",
+  "generatedAt": "2026-12-30T02:23:11.736555+00:00",
   "dataAsOf": "2026-12-29",
   "requestedCount": 41,
   "testedCount": 41,
@@ -310,7 +310,7 @@
       "stampDutySell": 0.0005,
       "slippageEachSide": 0.001
     },
-    "execution": "Next-session open; opening-gap filter uses 19.5% for ChiNext/STAR and 9.5% for main-board stocks; per-stock independent 100%-capital normalized simulation, idle cash otherwise. Each stock is a separate standalone backtest, not a combined portfolio.",
+    "execution": "Next-session open only; missing or invalid OHLC rows fail the quality gate rather than silently substituting close for open. Opening-gap filter uses 19.5% for ChiNext/STAR and 9.5% for main-board stocks; per-stock independent 100%-capital normalized simulation, idle cash otherwise. Each stock is a separate standalone backtest, not a combined portfolio.",
     "data": "Forward-adjusted daily OHLCV and turnover from repository stock-pool-data.json; actual turnover ratio requires adequate valid daily turnover observations. 588110 marketVane tests are kept separate from broad-market tests. Broad-market reference is validated CSI All Share (000985), falling back to Shanghai Composite (000001), aligned to stock dates; bull regime requires close>MA60, MA20>MA60, and MA20 above its 5-session-prior MA20.",
     "limitations": [
       "The 41 names are a user-selected current watchlist, not a point-in-time historical universe; survivorship bias remains.",
@@ -322,7 +322,7 @@
   },
   "broadMarketReference": {
     "code": "000001",
-    "source": "东方财富",
+    "source": "腾讯财经",
     "bars": 760,
     "firstDate": "2023-11-14",
     "lastDate": "2026-12-30"
@@ -360,10 +360,18 @@
     "仅RSI47-66",
     "RSI47-66+量比1.2-1.8",
     "RSI47-66+换手比1.3-1.8",
+    "RSI47-66+量比单独(排除换手率通过)",
+    "RSI47-66+换手率单独(排除量比通过)",
+    "RSI47-66+量比或换手率至少一项通过",
+    "RSI47-66+MACD柱为正",
+    "RSI47-66+RSI连续改善",
+    "RSI47-66+KDJ多头",
+    "RSI47-66+ATR波动率<=4%",
+    "RSI47-66+ATR波动率<=6%",
+    "RSI47-66+ATR波动率<=8%",
     "量比1.2-1.8+MACD柱改善",
     "换手比1.3-1.8+MACD柱改善",
     "RSI47-66+MACD柱改善",
-    "RSI47-66+KDJ多头",
     "RSI47-66+个股趋势过滤",
     "RSI47-66+阳线放量",
     "量比1.2-1.8+MACD多头",
@@ -388,10 +396,18 @@
     "仅RSI47-66",
     "RSI47-66+量比1.2-1.8",
     "RSI47-66+换手比1.3-1.8",
+    "RSI47-66+量比单独(排除换手率通过)",
+    "RSI47-66+换手率单独(排除量比通过)",
+    "RSI47-66+量比或换手率至少一项通过",
+    "RSI47-66+MACD柱为正",
+    "RSI47-66+RSI连续改善",
+    "RSI47-66+KDJ多头",
+    "RSI47-66+ATR波动率<=4%",
+    "RSI47-66+ATR波动率<=6%",
+    "RSI47-66+ATR波动率<=8%",
     "量比1.2-1.8+MACD柱改善",
     "换手比1.3-1.8+MACD柱改善",
     "RSI47-66+MACD柱改善",
-    "RSI47-66+KDJ多头",
     "RSI47-66+个股趋势过滤",
     "RSI47-66+阳线放量",
     "量比1.2-1.8+MACD多头",
@@ -729,6 +745,96 @@
       "medianSharpe": 0.362,
       "totalTrades": 230
     },
+    "RSI47-66+量比单独(排除换手率通过)": {
+      "stocksTested": 41,
+      "positiveStocks": 16,
+      "medianTotalReturnPct": 0.0,
+      "meanTotalReturnPct": 6.55,
+      "medianAnnualizedReturnPct": 0.0,
+      "medianMaxDrawdownPct": -9.52,
+      "medianSharpe": 0.035,
+      "totalTrades": 94
+    },
+    "RSI47-66+换手率单独(排除量比通过)": {
+      "stocksTested": 41,
+      "positiveStocks": 1,
+      "medianTotalReturnPct": 0.0,
+      "meanTotalReturnPct": 0.03,
+      "medianAnnualizedReturnPct": 0.0,
+      "medianMaxDrawdownPct": 0.0,
+      "medianSharpe": 0.146,
+      "totalTrades": 1
+    },
+    "RSI47-66+量比或换手率至少一项通过": {
+      "stocksTested": 41,
+      "positiveStocks": 31,
+      "medianTotalReturnPct": 7.73,
+      "meanTotalReturnPct": 26.54,
+      "medianAnnualizedReturnPct": 2.5,
+      "medianMaxDrawdownPct": -17.31,
+      "medianSharpe": 0.282,
+      "totalTrades": 319
+    },
+    "RSI47-66+MACD柱为正": {
+      "stocksTested": 41,
+      "positiveStocks": 22,
+      "medianTotalReturnPct": 2.95,
+      "meanTotalReturnPct": 26.3,
+      "medianAnnualizedReturnPct": 0.97,
+      "medianMaxDrawdownPct": -25.09,
+      "medianSharpe": 0.199,
+      "totalTrades": 653
+    },
+    "RSI47-66+RSI连续改善": {
+      "stocksTested": 41,
+      "positiveStocks": 22,
+      "medianTotalReturnPct": 5.59,
+      "meanTotalReturnPct": 21.67,
+      "medianAnnualizedReturnPct": 1.82,
+      "medianMaxDrawdownPct": -27.2,
+      "medianSharpe": 0.232,
+      "totalTrades": 777
+    },
+    "RSI47-66+KDJ多头": {
+      "stocksTested": 41,
+      "positiveStocks": 24,
+      "medianTotalReturnPct": 6.81,
+      "meanTotalReturnPct": 25.95,
+      "medianAnnualizedReturnPct": 2.21,
+      "medianMaxDrawdownPct": -29.71,
+      "medianSharpe": 0.223,
+      "totalTrades": 1008
+    },
+    "RSI47-66+ATR波动率<=4%": {
+      "stocksTested": 41,
+      "positiveStocks": 19,
+      "medianTotalReturnPct": 0.0,
+      "meanTotalReturnPct": 9.39,
+      "medianAnnualizedReturnPct": 0.0,
+      "medianMaxDrawdownPct": -26.35,
+      "medianSharpe": 0.05,
+      "totalTrades": 780
+    },
+    "RSI47-66+ATR波动率<=6%": {
+      "stocksTested": 41,
+      "positiveStocks": 23,
+      "medianTotalReturnPct": 5.25,
+      "meanTotalReturnPct": 27.22,
+      "medianAnnualizedReturnPct": 1.71,
+      "medianMaxDrawdownPct": -29.28,
+      "medianSharpe": 0.221,
+      "totalTrades": 987
+    },
+    "RSI47-66+ATR波动率<=8%": {
+      "stocksTested": 41,
+      "positiveStocks": 22,
+      "medianTotalReturnPct": 1.05,
+      "meanTotalReturnPct": 24.55,
+      "medianAnnualizedReturnPct": 0.35,
+      "medianMaxDrawdownPct": -29.3,
+      "medianSharpe": 0.201,
+      "totalTrades": 1069
+    },
     "量比1.2-1.8+MACD柱改善": {
       "stocksTested": 41,
       "positiveStocks": 29,
@@ -758,16 +864,6 @@
       "medianMaxDrawdownPct": -29.17,
       "medianSharpe": 0.117,
       "totalTrades": 1023
-    },
-    "RSI47-66+KDJ多头": {
-      "stocksTested": 41,
-      "positiveStocks": 24,
-      "medianTotalReturnPct": 6.81,
-      "meanTotalReturnPct": 25.95,
-      "medianAnnualizedReturnPct": 2.21,
-      "medianMaxDrawdownPct": -29.71,
-      "medianSharpe": 0.223,
-      "totalTrades": 1008
     },
     "RSI47-66+个股趋势过滤": {
       "stocksTested": 41,
@@ -1229,6 +1325,87 @@
       "medianSharpe": 0.358,
       "totalTrades": 229
     },
+    "RSI47-66+量比单独(排除换手率通过)": {
+      "stocksTested": 39,
+      "positiveStocks": 16,
+      "medianTotalReturnPct": 0.0,
+      "meanTotalReturnPct": 6.89,
+      "medianMaxDrawdownPct": -9.53,
+      "medianSharpe": 0.035,
+      "totalTrades": 94
+    },
+    "RSI47-66+换手率单独(排除量比通过)": {
+      "stocksTested": 39,
+      "positiveStocks": 1,
+      "medianTotalReturnPct": 0.0,
+      "meanTotalReturnPct": 0.04,
+      "medianMaxDrawdownPct": 0.0,
+      "medianSharpe": 0.146,
+      "totalTrades": 1
+    },
+    "RSI47-66+量比或换手率至少一项通过": {
+      "stocksTested": 39,
+      "positiveStocks": 30,
+      "medianTotalReturnPct": 7.73,
+      "meanTotalReturnPct": 27.38,
+      "medianMaxDrawdownPct": -17.48,
+      "medianSharpe": 0.278,
+      "totalTrades": 318
+    },
+    "RSI47-66+MACD柱为正": {
+      "stocksTested": 39,
+      "positiveStocks": 22,
+      "medianTotalReturnPct": 5.44,
+      "meanTotalReturnPct": 27.75,
+      "medianMaxDrawdownPct": -25.09,
+      "medianSharpe": 0.204,
+      "totalTrades": 650
+    },
+    "RSI47-66+RSI连续改善": {
+      "stocksTested": 39,
+      "positiveStocks": 21,
+      "medianTotalReturnPct": 5.59,
+      "meanTotalReturnPct": 22.52,
+      "medianMaxDrawdownPct": -29.5,
+      "medianSharpe": 0.228,
+      "totalTrades": 775
+    },
+    "RSI47-66+KDJ多头": {
+      "stocksTested": 39,
+      "positiveStocks": 24,
+      "medianTotalReturnPct": 6.97,
+      "meanTotalReturnPct": 27.59,
+      "medianMaxDrawdownPct": -29.86,
+      "medianSharpe": 0.234,
+      "totalTrades": 1004
+    },
+    "RSI47-66+ATR波动率<=4%": {
+      "stocksTested": 39,
+      "positiveStocks": 19,
+      "medianTotalReturnPct": 0.0,
+      "meanTotalReturnPct": 9.87,
+      "medianMaxDrawdownPct": -26.48,
+      "medianSharpe": 0.05,
+      "totalTrades": 780
+    },
+    "RSI47-66+ATR波动率<=6%": {
+      "stocksTested": 39,
+      "positiveStocks": 23,
+      "medianTotalReturnPct": 7.71,
+      "meanTotalReturnPct": 28.61,
+      "medianMaxDrawdownPct": -29.86,
+      "medianSharpe": 0.221,
+      "totalTrades": 987
+    },
+    "RSI47-66+ATR波动率<=8%": {
+      "stocksTested": 39,
+      "positiveStocks": 21,
+      "medianTotalReturnPct": 1.05,
+      "meanTotalReturnPct": 25.77,
+      "medianMaxDrawdownPct": -29.86,
+      "medianSharpe": 0.189,
+      "totalTrades": 1068
+    },
     "量比1.2-1.8+MACD柱改善": {
       "stocksTested": 39,
       "positiveStocks": 27,
@@ -1255,15 +1432,6 @@
       "medianMaxDrawdownPct": -30.16,
       "medianSharpe": 0.135,
       "totalTrades": 1019
-    },
-    "RSI47-66+KDJ多头": {
-      "stocksTested": 39,
-      "positiveStocks": 24,
-      "medianTotalReturnPct": 6.97,
-      "meanTotalReturnPct": 27.59,
-      "medianMaxDrawdownPct": -29.86,
-      "medianSharpe": 0.234,
-      "totalTrades": 1004
     },
     "RSI47-66+个股趋势过滤": {
       "stocksTested": 39,
@@ -14780,6 +14948,96 @@
           "profitFactor": 1.405,
           "filteredSignalsSkipped": 41
         },
+        "RSI47-66+量比单独(排除换手率通过)": {
+          "totalReturnPct": 2.67,
+          "annualizedReturnPct": 0.88,
+          "maxDrawdownPct": -8.27,
+          "sharpe": 0.16,
+          "trades": 3,
+          "winRatePct": 66.67,
+          "profitFactor": 1.751,
+          "filteredSignalsSkipped": 45
+        },
+        "RSI47-66+换手率单独(排除量比通过)": {
+          "totalReturnPct": 0.0,
+          "annualizedReturnPct": 0.0,
+          "maxDrawdownPct": 0.0,
+          "sharpe": null,
+          "trades": 0,
+          "winRatePct": 0,
+          "profitFactor": null,
+          "filteredSignalsSkipped": 48
+        },
+        "RSI47-66+量比或换手率至少一项通过": {
+          "totalReturnPct": 5.4,
+          "annualizedReturnPct": 1.76,
+          "maxDrawdownPct": -14.78,
+          "sharpe": 0.211,
+          "trades": 7,
+          "winRatePct": 42.86,
+          "profitFactor": 1.512,
+          "filteredSignalsSkipped": 38
+        },
+        "RSI47-66+MACD柱为正": {
+          "totalReturnPct": -11.79,
+          "annualizedReturnPct": -4.08,
+          "maxDrawdownPct": -25.31,
+          "sharpe": -0.214,
+          "trades": 20,
+          "winRatePct": 35.0,
+          "profitFactor": 0.707,
+          "filteredSignalsSkipped": 23
+        },
+        "RSI47-66+RSI连续改善": {
+          "totalReturnPct": -1.22,
+          "annualizedReturnPct": -0.41,
+          "maxDrawdownPct": -22.41,
+          "sharpe": 0.068,
+          "trades": 23,
+          "winRatePct": 39.13,
+          "profitFactor": 1.043,
+          "filteredSignalsSkipped": 19
+        },
+        "RSI47-66+KDJ多头": {
+          "totalReturnPct": -17.03,
+          "annualizedReturnPct": -6.01,
+          "maxDrawdownPct": -29.71,
+          "sharpe": -0.248,
+          "trades": 28,
+          "winRatePct": 28.57,
+          "profitFactor": 0.771,
+          "filteredSignalsSkipped": 13
+        },
+        "RSI47-66+ATR波动率<=4%": {
+          "totalReturnPct": -16.58,
+          "annualizedReturnPct": -5.84,
+          "maxDrawdownPct": -30.46,
+          "sharpe": -0.222,
+          "trades": 31,
+          "winRatePct": 32.26,
+          "profitFactor": 0.785,
+          "filteredSignalsSkipped": 10
+        },
+        "RSI47-66+ATR波动率<=6%": {
+          "totalReturnPct": -17.59,
+          "annualizedReturnPct": -6.22,
+          "maxDrawdownPct": -30.46,
+          "sharpe": -0.239,
+          "trades": 32,
+          "winRatePct": 31.25,
+          "profitFactor": 0.772,
+          "filteredSignalsSkipped": 9
+        },
+        "RSI47-66+ATR波动率<=8%": {
+          "totalReturnPct": -17.59,
+          "annualizedReturnPct": -6.22,
+          "maxDrawdownPct": -30.46,
+          "sharpe": -0.239,
+          "trades": 32,
+          "winRatePct": 31.25,
+          "profitFactor": 0.772,
+          "filteredSignalsSkipped": 9
+        },
         "量比1.2-1.8+MACD柱改善": {
           "totalReturnPct": 15.26,
           "annualizedReturnPct": 4.83,
@@ -14809,16 +15067,6 @@
           "winRatePct": 31.03,
           "profitFactor": 0.799,
           "filteredSignalsSkipped": 12
-        },
-        "RSI47-66+KDJ多头": {
-          "totalReturnPct": -17.03,
-          "annualizedReturnPct": -6.01,
-          "maxDrawdownPct": -29.71,
-          "sharpe": -0.248,
-          "trades": 28,
-          "winRatePct": 28.57,
-          "profitFactor": 0.771,
-          "filteredSignalsSkipped": 13
         },
         "RSI47-66+个股趋势过滤": {
           "totalReturnPct": 10.6,
@@ -15322,6 +15570,96 @@
           "profitFactor": 0.51,
           "filteredSignalsSkipped": 41
         },
+        "RSI47-66+量比单独(排除换手率通过)": {
+          "totalReturnPct": 7.91,
+          "annualizedReturnPct": 2.56,
+          "maxDrawdownPct": -7.09,
+          "sharpe": 0.476,
+          "trades": 3,
+          "winRatePct": 66.67,
+          "profitFactor": 4.817,
+          "filteredSignalsSkipped": 44
+        },
+        "RSI47-66+换手率单独(排除量比通过)": {
+          "totalReturnPct": 0.0,
+          "annualizedReturnPct": 0.0,
+          "maxDrawdownPct": 0.0,
+          "sharpe": null,
+          "trades": 0,
+          "winRatePct": 0,
+          "profitFactor": null,
+          "filteredSignalsSkipped": 47
+        },
+        "RSI47-66+量比或换手率至少一项通过": {
+          "totalReturnPct": 4.97,
+          "annualizedReturnPct": 1.62,
+          "maxDrawdownPct": -10.97,
+          "sharpe": 0.24,
+          "trades": 8,
+          "winRatePct": 37.5,
+          "profitFactor": 1.699,
+          "filteredSignalsSkipped": 38
+        },
+        "RSI47-66+MACD柱为正": {
+          "totalReturnPct": 5.44,
+          "annualizedReturnPct": 1.77,
+          "maxDrawdownPct": -21.39,
+          "sharpe": 0.231,
+          "trades": 19,
+          "winRatePct": 31.58,
+          "profitFactor": 1.317,
+          "filteredSignalsSkipped": 24
+        },
+        "RSI47-66+RSI连续改善": {
+          "totalReturnPct": -22.73,
+          "annualizedReturnPct": -8.2,
+          "maxDrawdownPct": -24.17,
+          "sharpe": -0.806,
+          "trades": 26,
+          "winRatePct": 26.92,
+          "profitFactor": 0.285,
+          "filteredSignalsSkipped": 17
+        },
+        "RSI47-66+KDJ多头": {
+          "totalReturnPct": 0.43,
+          "annualizedReturnPct": 0.14,
+          "maxDrawdownPct": -23.74,
+          "sharpe": 0.076,
+          "trades": 30,
+          "winRatePct": 33.33,
+          "profitFactor": 1.057,
+          "filteredSignalsSkipped": 13
+        },
+        "RSI47-66+ATR波动率<=4%": {
+          "totalReturnPct": 0.89,
+          "annualizedReturnPct": 0.29,
+          "maxDrawdownPct": -23.39,
+          "sharpe": 0.089,
+          "trades": 33,
+          "winRatePct": 36.36,
+          "profitFactor": 1.068,
+          "filteredSignalsSkipped": 8
+        },
+        "RSI47-66+ATR波动率<=6%": {
+          "totalReturnPct": 0.89,
+          "annualizedReturnPct": 0.29,
+          "maxDrawdownPct": -23.39,
+          "sharpe": 0.089,
+          "trades": 33,
+          "winRatePct": 36.36,
+          "profitFactor": 1.068,
+          "filteredSignalsSkipped": 8
+        },
+        "RSI47-66+ATR波动率<=8%": {
+          "totalReturnPct": 0.89,
+          "annualizedReturnPct": 0.29,
+          "maxDrawdownPct": -23.39,
+          "sharpe": 0.089,
+          "trades": 33,
+          "winRatePct": 36.36,
+          "profitFactor": 1.068,
+          "filteredSignalsSkipped": 8
+        },
         "量比1.2-1.8+MACD柱改善": {
           "totalReturnPct": 5.54,
           "annualizedReturnPct": 1.8,
@@ -15351,16 +15689,6 @@
           "winRatePct": 37.5,
           "profitFactor": 1.079,
           "filteredSignalsSkipped": 9
-        },
-        "RSI47-66+KDJ多头": {
-          "totalReturnPct": 0.43,
-          "annualizedReturnPct": 0.14,
-          "maxDrawdownPct": -23.74,
-          "sharpe": 0.076,
-          "trades": 30,
-          "winRatePct": 33.33,
-          "profitFactor": 1.057,
-          "filteredSignalsSkipped": 13
         },
         "RSI47-66+个股趋势过滤": {
           "totalReturnPct": -2.36,
@@ -15864,6 +16192,96 @@
           "profitFactor": 0.294,
           "filteredSignalsSkipped": 34
         },
+        "RSI47-66+量比单独(排除换手率通过)": {
+          "totalReturnPct": 30.65,
+          "annualizedReturnPct": 9.28,
+          "maxDrawdownPct": -10.05,
+          "sharpe": 0.942,
+          "trades": 5,
+          "winRatePct": 60.0,
+          "profitFactor": 6.656,
+          "filteredSignalsSkipped": 35
+        },
+        "RSI47-66+换手率单独(排除量比通过)": {
+          "totalReturnPct": 0.0,
+          "annualizedReturnPct": 0.0,
+          "maxDrawdownPct": 0.0,
+          "sharpe": null,
+          "trades": 0,
+          "winRatePct": 0,
+          "profitFactor": null,
+          "filteredSignalsSkipped": 42
+        },
+        "RSI47-66+量比或换手率至少一项通过": {
+          "totalReturnPct": 7.73,
+          "annualizedReturnPct": 2.5,
+          "maxDrawdownPct": -20.27,
+          "sharpe": 0.237,
+          "trades": 13,
+          "winRatePct": 38.46,
+          "profitFactor": 1.353,
+          "filteredSignalsSkipped": 27
+        },
+        "RSI47-66+MACD柱为正": {
+          "totalReturnPct": -14.76,
+          "annualizedReturnPct": -5.16,
+          "maxDrawdownPct": -32.57,
+          "sharpe": -0.207,
+          "trades": 15,
+          "winRatePct": 33.33,
+          "profitFactor": 0.756,
+          "filteredSignalsSkipped": 23
+        },
+        "RSI47-66+RSI连续改善": {
+          "totalReturnPct": -20.93,
+          "annualizedReturnPct": -7.5,
+          "maxDrawdownPct": -32.08,
+          "sharpe": -0.267,
+          "trades": 21,
+          "winRatePct": 33.33,
+          "profitFactor": 0.648,
+          "filteredSignalsSkipped": 19
+        },
+        "RSI47-66+KDJ多头": {
+          "totalReturnPct": -36.28,
+          "annualizedReturnPct": -13.9,
+          "maxDrawdownPct": -48.22,
+          "sharpe": -0.493,
+          "trades": 29,
+          "winRatePct": 31.03,
+          "profitFactor": 0.618,
+          "filteredSignalsSkipped": 9
+        },
+        "RSI47-66+ATR波动率<=4%": {
+          "totalReturnPct": -20.23,
+          "annualizedReturnPct": -7.23,
+          "maxDrawdownPct": -30.79,
+          "sharpe": -0.251,
+          "trades": 26,
+          "winRatePct": 30.77,
+          "profitFactor": 0.76,
+          "filteredSignalsSkipped": 13
+        },
+        "RSI47-66+ATR波动率<=6%": {
+          "totalReturnPct": -23.19,
+          "annualizedReturnPct": -8.39,
+          "maxDrawdownPct": -33.47,
+          "sharpe": -0.278,
+          "trades": 28,
+          "winRatePct": 32.14,
+          "profitFactor": 0.747,
+          "filteredSignalsSkipped": 10
+        },
+        "RSI47-66+ATR波动率<=8%": {
+          "totalReturnPct": -23.19,
+          "annualizedReturnPct": -8.39,
+          "maxDrawdownPct": -33.47,
+          "sharpe": -0.278,
+          "trades": 28,
+          "winRatePct": 32.14,
+          "profitFactor": 0.747,
+          "filteredSignalsSkipped": 10
+        },
         "量比1.2-1.8+MACD柱改善": {
           "totalReturnPct": -9.76,
           "annualizedReturnPct": -3.35,
@@ -15892,16 +16310,6 @@
           "trades": 29,
           "winRatePct": 31.03,
           "profitFactor": 0.599,
-          "filteredSignalsSkipped": 9
-        },
-        "RSI47-66+KDJ多头": {
-          "totalReturnPct": -36.28,
-          "annualizedReturnPct": -13.9,
-          "maxDrawdownPct": -48.22,
-          "sharpe": -0.493,
-          "trades": 29,
-          "winRatePct": 31.03,
-          "profitFactor": 0.618,
           "filteredSignalsSkipped": 9
         },
         "RSI47-66+个股趋势过滤": {
@@ -16406,6 +16814,96 @@
           "profitFactor": 0.225,
           "filteredSignalsSkipped": 38
         },
+        "RSI47-66+量比单独(排除换手率通过)": {
+          "totalReturnPct": -5.99,
+          "annualizedReturnPct": -2.03,
+          "maxDrawdownPct": -6.88,
+          "sharpe": -0.777,
+          "trades": 3,
+          "winRatePct": 0.0,
+          "profitFactor": null,
+          "filteredSignalsSkipped": 44
+        },
+        "RSI47-66+换手率单独(排除量比通过)": {
+          "totalReturnPct": 0.0,
+          "annualizedReturnPct": 0.0,
+          "maxDrawdownPct": 0.0,
+          "sharpe": null,
+          "trades": 0,
+          "winRatePct": 0,
+          "profitFactor": null,
+          "filteredSignalsSkipped": 48
+        },
+        "RSI47-66+量比或换手率至少一项通过": {
+          "totalReturnPct": -15.32,
+          "annualizedReturnPct": -5.37,
+          "maxDrawdownPct": -18.88,
+          "sharpe": -0.916,
+          "trades": 11,
+          "winRatePct": 9.09,
+          "profitFactor": 0.154,
+          "filteredSignalsSkipped": 34
+        },
+        "RSI47-66+MACD柱为正": {
+          "totalReturnPct": -15.62,
+          "annualizedReturnPct": -5.48,
+          "maxDrawdownPct": -19.16,
+          "sharpe": -0.759,
+          "trades": 17,
+          "winRatePct": 11.76,
+          "profitFactor": 0.332,
+          "filteredSignalsSkipped": 27
+        },
+        "RSI47-66+RSI连续改善": {
+          "totalReturnPct": -22.14,
+          "annualizedReturnPct": -7.97,
+          "maxDrawdownPct": -26.75,
+          "sharpe": -1.026,
+          "trades": 22,
+          "winRatePct": 13.64,
+          "profitFactor": 0.269,
+          "filteredSignalsSkipped": 23
+        },
+        "RSI47-66+KDJ多头": {
+          "totalReturnPct": -24.51,
+          "annualizedReturnPct": -8.91,
+          "maxDrawdownPct": -28.99,
+          "sharpe": -1.134,
+          "trades": 25,
+          "winRatePct": 16.0,
+          "profitFactor": 0.25,
+          "filteredSignalsSkipped": 17
+        },
+        "RSI47-66+ATR波动率<=4%": {
+          "totalReturnPct": -26.25,
+          "annualizedReturnPct": -9.62,
+          "maxDrawdownPct": -30.63,
+          "sharpe": -1.273,
+          "trades": 26,
+          "winRatePct": 15.38,
+          "profitFactor": 0.235,
+          "filteredSignalsSkipped": 17
+        },
+        "RSI47-66+ATR波动率<=6%": {
+          "totalReturnPct": -26.09,
+          "annualizedReturnPct": -9.55,
+          "maxDrawdownPct": -30.48,
+          "sharpe": -1.203,
+          "trades": 26,
+          "winRatePct": 15.38,
+          "profitFactor": 0.237,
+          "filteredSignalsSkipped": 16
+        },
+        "RSI47-66+ATR波动率<=8%": {
+          "totalReturnPct": -26.09,
+          "annualizedReturnPct": -9.55,
+          "maxDrawdownPct": -30.48,
+          "sharpe": -1.203,
+          "trades": 26,
+          "winRatePct": 15.38,
+          "profitFactor": 0.237,
+          "filteredSignalsSkipped": 16
+        },
         "量比1.2-1.8+MACD柱改善": {
           "totalReturnPct": -10.98,
           "annualizedReturnPct": -3.79,
@@ -16427,16 +16925,6 @@
           "filteredSignalsSkipped": 37
         },
         "RSI47-66+MACD柱改善": {
-          "totalReturnPct": -24.51,
-          "annualizedReturnPct": -8.91,
-          "maxDrawdownPct": -28.99,
-          "sharpe": -1.134,
-          "trades": 25,
-          "winRatePct": 16.0,
-          "profitFactor": 0.25,
-          "filteredSignalsSkipped": 17
-        },
-        "RSI47-66+KDJ多头": {
           "totalReturnPct": -24.51,
           "annualizedReturnPct": -8.91,
           "maxDrawdownPct": -28.99,
@@ -16948,6 +17436,96 @@
           "profitFactor": 0.588,
           "filteredSignalsSkipped": 44
         },
+        "RSI47-66+量比单独(排除换手率通过)": {
+          "totalReturnPct": -6.04,
+          "annualizedReturnPct": -2.05,
+          "maxDrawdownPct": -8.84,
+          "sharpe": -0.358,
+          "trades": 3,
+          "winRatePct": 0.0,
+          "profitFactor": null,
+          "filteredSignalsSkipped": 47
+        },
+        "RSI47-66+换手率单独(排除量比通过)": {
+          "totalReturnPct": 0.0,
+          "annualizedReturnPct": 0.0,
+          "maxDrawdownPct": 0.0,
+          "sharpe": null,
+          "trades": 0,
+          "winRatePct": 0,
+          "profitFactor": null,
+          "filteredSignalsSkipped": 51
+        },
+        "RSI47-66+量比或换手率至少一项通过": {
+          "totalReturnPct": -10.58,
+          "annualizedReturnPct": -3.65,
+          "maxDrawdownPct": -21.76,
+          "sharpe": -0.455,
+          "trades": 9,
+          "winRatePct": 11.11,
+          "profitFactor": 0.514,
+          "filteredSignalsSkipped": 41
+        },
+        "RSI47-66+MACD柱为正": {
+          "totalReturnPct": -27.52,
+          "annualizedReturnPct": -10.13,
+          "maxDrawdownPct": -28.77,
+          "sharpe": -0.993,
+          "trades": 22,
+          "winRatePct": 27.27,
+          "profitFactor": 0.195,
+          "filteredSignalsSkipped": 26
+        },
+        "RSI47-66+RSI连续改善": {
+          "totalReturnPct": -3.7,
+          "annualizedReturnPct": -1.24,
+          "maxDrawdownPct": -35.77,
+          "sharpe": -0.02,
+          "trades": 26,
+          "winRatePct": 30.77,
+          "profitFactor": 0.959,
+          "filteredSignalsSkipped": 19
+        },
+        "RSI47-66+KDJ多头": {
+          "totalReturnPct": -10.93,
+          "annualizedReturnPct": -3.77,
+          "maxDrawdownPct": -33.36,
+          "sharpe": -0.198,
+          "trades": 29,
+          "winRatePct": 31.03,
+          "profitFactor": 0.797,
+          "filteredSignalsSkipped": 16
+        },
+        "RSI47-66+ATR波动率<=4%": {
+          "totalReturnPct": -4.52,
+          "annualizedReturnPct": -1.52,
+          "maxDrawdownPct": -38.31,
+          "sharpe": -0.019,
+          "trades": 31,
+          "winRatePct": 32.26,
+          "profitFactor": 0.954,
+          "filteredSignalsSkipped": 14
+        },
+        "RSI47-66+ATR波动率<=6%": {
+          "totalReturnPct": -6.1,
+          "annualizedReturnPct": -2.07,
+          "maxDrawdownPct": -39.33,
+          "sharpe": -0.053,
+          "trades": 32,
+          "winRatePct": 31.25,
+          "profitFactor": 0.922,
+          "filteredSignalsSkipped": 13
+        },
+        "RSI47-66+ATR波动率<=8%": {
+          "totalReturnPct": -6.1,
+          "annualizedReturnPct": -2.07,
+          "maxDrawdownPct": -39.33,
+          "sharpe": -0.053,
+          "trades": 32,
+          "winRatePct": 31.25,
+          "profitFactor": 0.922,
+          "filteredSignalsSkipped": 13
+        },
         "量比1.2-1.8+MACD柱改善": {
           "totalReturnPct": -22.75,
           "annualizedReturnPct": -8.21,
@@ -16976,16 +17554,6 @@
           "trades": 29,
           "winRatePct": 31.03,
           "profitFactor": 0.741,
-          "filteredSignalsSkipped": 16
-        },
-        "RSI47-66+KDJ多头": {
-          "totalReturnPct": -10.93,
-          "annualizedReturnPct": -3.77,
-          "maxDrawdownPct": -33.36,
-          "sharpe": -0.198,
-          "trades": 29,
-          "winRatePct": 31.03,
-          "profitFactor": 0.797,
           "filteredSignalsSkipped": 16
         },
         "RSI47-66+个股趋势过滤": {
@@ -17490,6 +18058,96 @@
           "profitFactor": 1.861,
           "filteredSignalsSkipped": 37
         },
+        "RSI47-66+量比单独(排除换手率通过)": {
+          "totalReturnPct": 9.69,
+          "annualizedReturnPct": 3.12,
+          "maxDrawdownPct": -5.39,
+          "sharpe": 0.602,
+          "trades": 4,
+          "winRatePct": 50.0,
+          "profitFactor": 3.311,
+          "filteredSignalsSkipped": 36
+        },
+        "RSI47-66+换手率单独(排除量比通过)": {
+          "totalReturnPct": 0.0,
+          "annualizedReturnPct": 0.0,
+          "maxDrawdownPct": 0.0,
+          "sharpe": null,
+          "trades": 0,
+          "winRatePct": 0,
+          "profitFactor": null,
+          "filteredSignalsSkipped": 42
+        },
+        "RSI47-66+量比或换手率至少一项通过": {
+          "totalReturnPct": 15.4,
+          "annualizedReturnPct": 4.87,
+          "maxDrawdownPct": -10.98,
+          "sharpe": 0.663,
+          "trades": 9,
+          "winRatePct": 44.44,
+          "profitFactor": 2.436,
+          "filteredSignalsSkipped": 31
+        },
+        "RSI47-66+MACD柱为正": {
+          "totalReturnPct": 28.24,
+          "annualizedReturnPct": 8.61,
+          "maxDrawdownPct": -10.6,
+          "sharpe": 0.823,
+          "trades": 18,
+          "winRatePct": 38.89,
+          "profitFactor": 2.112,
+          "filteredSignalsSkipped": 21
+        },
+        "RSI47-66+RSI连续改善": {
+          "totalReturnPct": 23.02,
+          "annualizedReturnPct": 7.12,
+          "maxDrawdownPct": -16.62,
+          "sharpe": 0.634,
+          "trades": 21,
+          "winRatePct": 38.1,
+          "profitFactor": 1.808,
+          "filteredSignalsSkipped": 17
+        },
+        "RSI47-66+KDJ多头": {
+          "totalReturnPct": 18.68,
+          "annualizedReturnPct": 5.85,
+          "maxDrawdownPct": -15.07,
+          "sharpe": 0.539,
+          "trades": 23,
+          "winRatePct": 34.78,
+          "profitFactor": 1.608,
+          "filteredSignalsSkipped": 17
+        },
+        "RSI47-66+ATR波动率<=4%": {
+          "totalReturnPct": 29.22,
+          "annualizedReturnPct": 8.88,
+          "maxDrawdownPct": -12.97,
+          "sharpe": 0.725,
+          "trades": 27,
+          "winRatePct": 37.04,
+          "profitFactor": 1.784,
+          "filteredSignalsSkipped": 11
+        },
+        "RSI47-66+ATR波动率<=6%": {
+          "totalReturnPct": 29.22,
+          "annualizedReturnPct": 8.88,
+          "maxDrawdownPct": -12.97,
+          "sharpe": 0.725,
+          "trades": 27,
+          "winRatePct": 37.04,
+          "profitFactor": 1.784,
+          "filteredSignalsSkipped": 11
+        },
+        "RSI47-66+ATR波动率<=8%": {
+          "totalReturnPct": 29.22,
+          "annualizedReturnPct": 8.88,
+          "maxDrawdownPct": -12.97,
+          "sharpe": 0.725,
+          "trades": 27,
+          "winRatePct": 37.04,
+          "profitFactor": 1.784,
+          "filteredSignalsSkipped": 11
+        },
         "量比1.2-1.8+MACD柱改善": {
           "totalReturnPct": 7.68,
           "annualizedReturnPct": 2.49,
@@ -17519,16 +18177,6 @@
           "winRatePct": 38.46,
           "profitFactor": 1.965,
           "filteredSignalsSkipped": 12
-        },
-        "RSI47-66+KDJ多头": {
-          "totalReturnPct": 18.68,
-          "annualizedReturnPct": 5.85,
-          "maxDrawdownPct": -15.07,
-          "sharpe": 0.539,
-          "trades": 23,
-          "winRatePct": 34.78,
-          "profitFactor": 1.608,
-          "filteredSignalsSkipped": 17
         },
         "RSI47-66+个股趋势过滤": {
           "totalReturnPct": -5.86,
@@ -18032,6 +18680,96 @@
           "profitFactor": 0.481,
           "filteredSignalsSkipped": 44
         },
+        "RSI47-66+量比单独(排除换手率通过)": {
+          "totalReturnPct": -0.96,
+          "annualizedReturnPct": -0.32,
+          "maxDrawdownPct": -17.29,
+          "sharpe": -0.006,
+          "trades": 4,
+          "winRatePct": 25.0,
+          "profitFactor": 0.887,
+          "filteredSignalsSkipped": 45
+        },
+        "RSI47-66+换手率单独(排除量比通过)": {
+          "totalReturnPct": 0.0,
+          "annualizedReturnPct": 0.0,
+          "maxDrawdownPct": 0.0,
+          "sharpe": null,
+          "trades": 0,
+          "winRatePct": 0,
+          "profitFactor": null,
+          "filteredSignalsSkipped": 49
+        },
+        "RSI47-66+量比或换手率至少一项通过": {
+          "totalReturnPct": -7.46,
+          "annualizedReturnPct": -2.54,
+          "maxDrawdownPct": -22.32,
+          "sharpe": -0.221,
+          "trades": 9,
+          "winRatePct": 22.22,
+          "profitFactor": 0.62,
+          "filteredSignalsSkipped": 40
+        },
+        "RSI47-66+MACD柱为正": {
+          "totalReturnPct": -14.78,
+          "annualizedReturnPct": -5.17,
+          "maxDrawdownPct": -33.94,
+          "sharpe": -0.407,
+          "trades": 17,
+          "winRatePct": 29.41,
+          "profitFactor": 0.601,
+          "filteredSignalsSkipped": 28
+        },
+        "RSI47-66+RSI连续改善": {
+          "totalReturnPct": -29.28,
+          "annualizedReturnPct": -10.87,
+          "maxDrawdownPct": -45.07,
+          "sharpe": -0.724,
+          "trades": 25,
+          "winRatePct": 28.0,
+          "profitFactor": 0.413,
+          "filteredSignalsSkipped": 20
+        },
+        "RSI47-66+KDJ多头": {
+          "totalReturnPct": -33.08,
+          "annualizedReturnPct": -12.48,
+          "maxDrawdownPct": -47.4,
+          "sharpe": -0.776,
+          "trades": 31,
+          "winRatePct": 29.03,
+          "profitFactor": 0.449,
+          "filteredSignalsSkipped": 14
+        },
+        "RSI47-66+ATR波动率<=4%": {
+          "totalReturnPct": -35.25,
+          "annualizedReturnPct": -13.44,
+          "maxDrawdownPct": -47.91,
+          "sharpe": -0.842,
+          "trades": 32,
+          "winRatePct": 28.12,
+          "profitFactor": 0.429,
+          "filteredSignalsSkipped": 13
+        },
+        "RSI47-66+ATR波动率<=6%": {
+          "totalReturnPct": -35.25,
+          "annualizedReturnPct": -13.44,
+          "maxDrawdownPct": -47.91,
+          "sharpe": -0.842,
+          "trades": 32,
+          "winRatePct": 28.12,
+          "profitFactor": 0.429,
+          "filteredSignalsSkipped": 13
+        },
+        "RSI47-66+ATR波动率<=8%": {
+          "totalReturnPct": -35.25,
+          "annualizedReturnPct": -13.44,
+          "maxDrawdownPct": -47.91,
+          "sharpe": -0.842,
+          "trades": 32,
+          "winRatePct": 28.12,
+          "profitFactor": 0.429,
+          "filteredSignalsSkipped": 13
+        },
         "量比1.2-1.8+MACD柱改善": {
           "totalReturnPct": -2.14,
           "annualizedReturnPct": -0.71,
@@ -18060,16 +18798,6 @@
           "trades": 31,
           "winRatePct": 29.03,
           "profitFactor": 0.443,
-          "filteredSignalsSkipped": 14
-        },
-        "RSI47-66+KDJ多头": {
-          "totalReturnPct": -33.08,
-          "annualizedReturnPct": -12.48,
-          "maxDrawdownPct": -47.4,
-          "sharpe": -0.776,
-          "trades": 31,
-          "winRatePct": 29.03,
-          "profitFactor": 0.449,
           "filteredSignalsSkipped": 14
         },
         "RSI47-66+个股趋势过滤": {
@@ -18574,6 +19302,96 @@
           "profitFactor": 5.032,
           "filteredSignalsSkipped": 39
         },
+        "RSI47-66+量比单独(排除换手率通过)": {
+          "totalReturnPct": 0.0,
+          "annualizedReturnPct": 0.0,
+          "maxDrawdownPct": 0.0,
+          "sharpe": null,
+          "trades": 0,
+          "winRatePct": 0,
+          "profitFactor": null,
+          "filteredSignalsSkipped": 44
+        },
+        "RSI47-66+换手率单独(排除量比通过)": {
+          "totalReturnPct": 0.0,
+          "annualizedReturnPct": 0.0,
+          "maxDrawdownPct": 0.0,
+          "sharpe": null,
+          "trades": 0,
+          "winRatePct": 0,
+          "profitFactor": null,
+          "filteredSignalsSkipped": 44
+        },
+        "RSI47-66+量比或换手率至少一项通过": {
+          "totalReturnPct": 22.01,
+          "annualizedReturnPct": 6.83,
+          "maxDrawdownPct": -16.94,
+          "sharpe": 0.499,
+          "trades": 5,
+          "winRatePct": 60.0,
+          "profitFactor": 5.032,
+          "filteredSignalsSkipped": 39
+        },
+        "RSI47-66+MACD柱为正": {
+          "totalReturnPct": -52.25,
+          "annualizedReturnPct": -21.76,
+          "maxDrawdownPct": -60.37,
+          "sharpe": -0.837,
+          "trades": 14,
+          "winRatePct": 35.71,
+          "profitFactor": 0.213,
+          "filteredSignalsSkipped": 26
+        },
+        "RSI47-66+RSI连续改善": {
+          "totalReturnPct": -43.12,
+          "annualizedReturnPct": -17.08,
+          "maxDrawdownPct": -47.47,
+          "sharpe": -0.538,
+          "trades": 13,
+          "winRatePct": 38.46,
+          "profitFactor": 0.286,
+          "filteredSignalsSkipped": 27
+        },
+        "RSI47-66+KDJ多头": {
+          "totalReturnPct": -38.68,
+          "annualizedReturnPct": -14.99,
+          "maxDrawdownPct": -49.11,
+          "sharpe": -0.395,
+          "trades": 19,
+          "winRatePct": 47.37,
+          "profitFactor": 0.534,
+          "filteredSignalsSkipped": 21
+        },
+        "RSI47-66+ATR波动率<=4%": {
+          "totalReturnPct": -12.96,
+          "annualizedReturnPct": -4.5,
+          "maxDrawdownPct": -39.32,
+          "sharpe": -0.155,
+          "trades": 11,
+          "winRatePct": 45.45,
+          "profitFactor": 0.59,
+          "filteredSignalsSkipped": 31
+        },
+        "RSI47-66+ATR波动率<=6%": {
+          "totalReturnPct": -50.04,
+          "annualizedReturnPct": -20.58,
+          "maxDrawdownPct": -58.54,
+          "sharpe": -0.843,
+          "trades": 15,
+          "winRatePct": 40.0,
+          "profitFactor": 0.228,
+          "filteredSignalsSkipped": 26
+        },
+        "RSI47-66+ATR波动率<=8%": {
+          "totalReturnPct": -51.33,
+          "annualizedReturnPct": -21.26,
+          "maxDrawdownPct": -59.61,
+          "sharpe": -0.634,
+          "trades": 20,
+          "winRatePct": 40.0,
+          "profitFactor": 0.355,
+          "filteredSignalsSkipped": 20
+        },
         "量比1.2-1.8+MACD柱改善": {
           "totalReturnPct": 18.14,
           "annualizedReturnPct": 5.69,
@@ -18603,16 +19421,6 @@
           "winRatePct": 40.0,
           "profitFactor": 0.355,
           "filteredSignalsSkipped": 20
-        },
-        "RSI47-66+KDJ多头": {
-          "totalReturnPct": -38.68,
-          "annualizedReturnPct": -14.99,
-          "maxDrawdownPct": -49.11,
-          "sharpe": -0.395,
-          "trades": 19,
-          "winRatePct": 47.37,
-          "profitFactor": 0.534,
-          "filteredSignalsSkipped": 21
         },
         "RSI47-66+个股趋势过滤": {
           "totalReturnPct": 19.23,
@@ -19116,6 +19924,96 @@
           "profitFactor": 0.645,
           "filteredSignalsSkipped": 44
         },
+        "RSI47-66+量比单独(排除换手率通过)": {
+          "totalReturnPct": 15.26,
+          "annualizedReturnPct": 4.83,
+          "maxDrawdownPct": -3.58,
+          "sharpe": 0.886,
+          "trades": 4,
+          "winRatePct": 100.0,
+          "profitFactor": 99,
+          "filteredSignalsSkipped": 42
+        },
+        "RSI47-66+换手率单独(排除量比通过)": {
+          "totalReturnPct": 0.0,
+          "annualizedReturnPct": 0.0,
+          "maxDrawdownPct": 0.0,
+          "sharpe": null,
+          "trades": 0,
+          "winRatePct": 0,
+          "profitFactor": null,
+          "filteredSignalsSkipped": 48
+        },
+        "RSI47-66+量比或换手率至少一项通过": {
+          "totalReturnPct": 13.28,
+          "annualizedReturnPct": 4.23,
+          "maxDrawdownPct": -6.27,
+          "sharpe": 0.623,
+          "trades": 7,
+          "winRatePct": 71.43,
+          "profitFactor": 3.834,
+          "filteredSignalsSkipped": 38
+        },
+        "RSI47-66+MACD柱为正": {
+          "totalReturnPct": 11.87,
+          "annualizedReturnPct": 3.8,
+          "maxDrawdownPct": -14.08,
+          "sharpe": 0.446,
+          "trades": 18,
+          "winRatePct": 50.0,
+          "profitFactor": 1.652,
+          "filteredSignalsSkipped": 24
+        },
+        "RSI47-66+RSI连续改善": {
+          "totalReturnPct": 18.78,
+          "annualizedReturnPct": 5.88,
+          "maxDrawdownPct": -12.55,
+          "sharpe": 0.601,
+          "trades": 23,
+          "winRatePct": 47.83,
+          "profitFactor": 1.906,
+          "filteredSignalsSkipped": 16
+        },
+        "RSI47-66+KDJ多头": {
+          "totalReturnPct": 13.92,
+          "annualizedReturnPct": 4.42,
+          "maxDrawdownPct": -12.55,
+          "sharpe": 0.449,
+          "trades": 32,
+          "winRatePct": 40.62,
+          "profitFactor": 1.485,
+          "filteredSignalsSkipped": 7
+        },
+        "RSI47-66+ATR波动率<=4%": {
+          "totalReturnPct": 13.92,
+          "annualizedReturnPct": 4.42,
+          "maxDrawdownPct": -12.55,
+          "sharpe": 0.449,
+          "trades": 32,
+          "winRatePct": 40.62,
+          "profitFactor": 1.485,
+          "filteredSignalsSkipped": 7
+        },
+        "RSI47-66+ATR波动率<=6%": {
+          "totalReturnPct": 13.92,
+          "annualizedReturnPct": 4.42,
+          "maxDrawdownPct": -12.55,
+          "sharpe": 0.449,
+          "trades": 32,
+          "winRatePct": 40.62,
+          "profitFactor": 1.485,
+          "filteredSignalsSkipped": 7
+        },
+        "RSI47-66+ATR波动率<=8%": {
+          "totalReturnPct": 13.92,
+          "annualizedReturnPct": 4.42,
+          "maxDrawdownPct": -12.55,
+          "sharpe": 0.449,
+          "trades": 32,
+          "winRatePct": 40.62,
+          "profitFactor": 1.485,
+          "filteredSignalsSkipped": 7
+        },
         "量比1.2-1.8+MACD柱改善": {
           "totalReturnPct": 10.05,
           "annualizedReturnPct": 3.23,
@@ -19145,16 +20043,6 @@
           "winRatePct": 40.0,
           "profitFactor": 1.468,
           "filteredSignalsSkipped": 9
-        },
-        "RSI47-66+KDJ多头": {
-          "totalReturnPct": 13.92,
-          "annualizedReturnPct": 4.42,
-          "maxDrawdownPct": -12.55,
-          "sharpe": 0.449,
-          "trades": 32,
-          "winRatePct": 40.62,
-          "profitFactor": 1.485,
-          "filteredSignalsSkipped": 7
         },
         "RSI47-66+个股趋势过滤": {
           "totalReturnPct": -6.75,
@@ -19658,6 +20546,96 @@
           "profitFactor": 1.139,
           "filteredSignalsSkipped": 35
         },
+        "RSI47-66+量比单独(排除换手率通过)": {
+          "totalReturnPct": -0.02,
+          "annualizedReturnPct": -0.01,
+          "maxDrawdownPct": -2.27,
+          "sharpe": 0.002,
+          "trades": 1,
+          "winRatePct": 0.0,
+          "profitFactor": null,
+          "filteredSignalsSkipped": 44
+        },
+        "RSI47-66+换手率单独(排除量比通过)": {
+          "totalReturnPct": 0.0,
+          "annualizedReturnPct": 0.0,
+          "maxDrawdownPct": 0.0,
+          "sharpe": null,
+          "trades": 0,
+          "winRatePct": 0,
+          "profitFactor": null,
+          "filteredSignalsSkipped": 45
+        },
+        "RSI47-66+量比或换手率至少一项通过": {
+          "totalReturnPct": 0.84,
+          "annualizedReturnPct": 0.28,
+          "maxDrawdownPct": -9.36,
+          "sharpe": 0.076,
+          "trades": 8,
+          "winRatePct": 37.5,
+          "profitFactor": 1.136,
+          "filteredSignalsSkipped": 34
+        },
+        "RSI47-66+MACD柱为正": {
+          "totalReturnPct": -1.06,
+          "annualizedReturnPct": -0.35,
+          "maxDrawdownPct": -11.44,
+          "sharpe": 0.028,
+          "trades": 15,
+          "winRatePct": 33.33,
+          "profitFactor": 0.991,
+          "filteredSignalsSkipped": 26
+        },
+        "RSI47-66+RSI连续改善": {
+          "totalReturnPct": 20.99,
+          "annualizedReturnPct": 6.53,
+          "maxDrawdownPct": -14.33,
+          "sharpe": 0.526,
+          "trades": 20,
+          "winRatePct": 40.0,
+          "profitFactor": 1.983,
+          "filteredSignalsSkipped": 20
+        },
+        "RSI47-66+KDJ多头": {
+          "totalReturnPct": 17.47,
+          "annualizedReturnPct": 5.49,
+          "maxDrawdownPct": -14.02,
+          "sharpe": 0.451,
+          "trades": 23,
+          "winRatePct": 39.13,
+          "profitFactor": 1.666,
+          "filteredSignalsSkipped": 16
+        },
+        "RSI47-66+ATR波动率<=4%": {
+          "totalReturnPct": 22.28,
+          "annualizedReturnPct": 6.91,
+          "maxDrawdownPct": -14.02,
+          "sharpe": 0.528,
+          "trades": 25,
+          "winRatePct": 40.0,
+          "profitFactor": 1.798,
+          "filteredSignalsSkipped": 13
+        },
+        "RSI47-66+ATR波动率<=6%": {
+          "totalReturnPct": 22.28,
+          "annualizedReturnPct": 6.91,
+          "maxDrawdownPct": -14.02,
+          "sharpe": 0.528,
+          "trades": 25,
+          "winRatePct": 40.0,
+          "profitFactor": 1.798,
+          "filteredSignalsSkipped": 13
+        },
+        "RSI47-66+ATR波动率<=8%": {
+          "totalReturnPct": 22.28,
+          "annualizedReturnPct": 6.91,
+          "maxDrawdownPct": -14.02,
+          "sharpe": 0.528,
+          "trades": 25,
+          "winRatePct": 40.0,
+          "profitFactor": 1.798,
+          "filteredSignalsSkipped": 13
+        },
         "量比1.2-1.8+MACD柱改善": {
           "totalReturnPct": 5.53,
           "annualizedReturnPct": 1.8,
@@ -19687,16 +20665,6 @@
           "winRatePct": 39.13,
           "profitFactor": 1.73,
           "filteredSignalsSkipped": 15
-        },
-        "RSI47-66+KDJ多头": {
-          "totalReturnPct": 17.47,
-          "annualizedReturnPct": 5.49,
-          "maxDrawdownPct": -14.02,
-          "sharpe": 0.451,
-          "trades": 23,
-          "winRatePct": 39.13,
-          "profitFactor": 1.666,
-          "filteredSignalsSkipped": 16
         },
         "RSI47-66+个股趋势过滤": {
           "totalReturnPct": 15.22,
@@ -20200,6 +21168,96 @@
           "profitFactor": 0.709,
           "filteredSignalsSkipped": 36
         },
+        "RSI47-66+量比单独(排除换手率通过)": {
+          "totalReturnPct": 6.26,
+          "annualizedReturnPct": 2.04,
+          "maxDrawdownPct": -17.47,
+          "sharpe": 0.221,
+          "trades": 5,
+          "winRatePct": 60.0,
+          "profitFactor": 2.869,
+          "filteredSignalsSkipped": 35
+        },
+        "RSI47-66+换手率单独(排除量比通过)": {
+          "totalReturnPct": 0.0,
+          "annualizedReturnPct": 0.0,
+          "maxDrawdownPct": 0.0,
+          "sharpe": null,
+          "trades": 0,
+          "winRatePct": 0,
+          "profitFactor": null,
+          "filteredSignalsSkipped": 42
+        },
+        "RSI47-66+量比或换手率至少一项通过": {
+          "totalReturnPct": 0.36,
+          "annualizedReturnPct": 0.12,
+          "maxDrawdownPct": -24.49,
+          "sharpe": 0.083,
+          "trades": 9,
+          "winRatePct": 44.44,
+          "profitFactor": 1.088,
+          "filteredSignalsSkipped": 29
+        },
+        "RSI47-66+MACD柱为正": {
+          "totalReturnPct": -22.19,
+          "annualizedReturnPct": -7.99,
+          "maxDrawdownPct": -39.38,
+          "sharpe": -0.308,
+          "trades": 17,
+          "winRatePct": 29.41,
+          "profitFactor": 0.499,
+          "filteredSignalsSkipped": 19
+        },
+        "RSI47-66+RSI连续改善": {
+          "totalReturnPct": -0.61,
+          "annualizedReturnPct": -0.2,
+          "maxDrawdownPct": -35.32,
+          "sharpe": 0.1,
+          "trades": 17,
+          "winRatePct": 41.18,
+          "profitFactor": 1.059,
+          "filteredSignalsSkipped": 19
+        },
+        "RSI47-66+KDJ多头": {
+          "totalReturnPct": -13.1,
+          "annualizedReturnPct": -4.56,
+          "maxDrawdownPct": -43.16,
+          "sharpe": -0.109,
+          "trades": 21,
+          "winRatePct": 33.33,
+          "profitFactor": 0.807,
+          "filteredSignalsSkipped": 15
+        },
+        "RSI47-66+ATR波动率<=4%": {
+          "totalReturnPct": -15.75,
+          "annualizedReturnPct": -5.53,
+          "maxDrawdownPct": -31.24,
+          "sharpe": -0.304,
+          "trades": 13,
+          "winRatePct": 23.08,
+          "profitFactor": 0.468,
+          "filteredSignalsSkipped": 25
+        },
+        "RSI47-66+ATR波动率<=6%": {
+          "totalReturnPct": -4.08,
+          "annualizedReturnPct": -1.37,
+          "maxDrawdownPct": -40.11,
+          "sharpe": 0.061,
+          "trades": 24,
+          "winRatePct": 33.33,
+          "profitFactor": 0.996,
+          "filteredSignalsSkipped": 10
+        },
+        "RSI47-66+ATR波动率<=8%": {
+          "totalReturnPct": -4.08,
+          "annualizedReturnPct": -1.37,
+          "maxDrawdownPct": -40.11,
+          "sharpe": 0.061,
+          "trades": 24,
+          "winRatePct": 33.33,
+          "profitFactor": 0.996,
+          "filteredSignalsSkipped": 10
+        },
         "量比1.2-1.8+MACD柱改善": {
           "totalReturnPct": -8.99,
           "annualizedReturnPct": -3.08,
@@ -20229,16 +21287,6 @@
           "winRatePct": 34.78,
           "profitFactor": 0.861,
           "filteredSignalsSkipped": 12
-        },
-        "RSI47-66+KDJ多头": {
-          "totalReturnPct": -13.1,
-          "annualizedReturnPct": -4.56,
-          "maxDrawdownPct": -43.16,
-          "sharpe": -0.109,
-          "trades": 21,
-          "winRatePct": 33.33,
-          "profitFactor": 0.807,
-          "filteredSignalsSkipped": 15
         },
         "RSI47-66+个股趋势过滤": {
           "totalReturnPct": 28.38,
@@ -20742,6 +21790,96 @@
           "profitFactor": 4.717,
           "filteredSignalsSkipped": 38
         },
+        "RSI47-66+量比单独(排除换手率通过)": {
+          "totalReturnPct": 0.0,
+          "annualizedReturnPct": 0.0,
+          "maxDrawdownPct": 0.0,
+          "sharpe": null,
+          "trades": 0,
+          "winRatePct": 0,
+          "profitFactor": null,
+          "filteredSignalsSkipped": 44
+        },
+        "RSI47-66+换手率单独(排除量比通过)": {
+          "totalReturnPct": 0.0,
+          "annualizedReturnPct": 0.0,
+          "maxDrawdownPct": 0.0,
+          "sharpe": null,
+          "trades": 0,
+          "winRatePct": 0,
+          "profitFactor": null,
+          "filteredSignalsSkipped": 44
+        },
+        "RSI47-66+量比或换手率至少一项通过": {
+          "totalReturnPct": 19.81,
+          "annualizedReturnPct": 6.18,
+          "maxDrawdownPct": -8.1,
+          "sharpe": 0.602,
+          "trades": 5,
+          "winRatePct": 40.0,
+          "profitFactor": 4.717,
+          "filteredSignalsSkipped": 38
+        },
+        "RSI47-66+MACD柱为正": {
+          "totalReturnPct": 43.41,
+          "annualizedReturnPct": 12.72,
+          "maxDrawdownPct": -23.12,
+          "sharpe": 0.657,
+          "trades": 20,
+          "winRatePct": 25.0,
+          "profitFactor": 2.118,
+          "filteredSignalsSkipped": 20
+        },
+        "RSI47-66+RSI连续改善": {
+          "totalReturnPct": 15.06,
+          "annualizedReturnPct": 4.77,
+          "maxDrawdownPct": -20.2,
+          "sharpe": 0.331,
+          "trades": 18,
+          "winRatePct": 27.78,
+          "profitFactor": 1.499,
+          "filteredSignalsSkipped": 25
+        },
+        "RSI47-66+KDJ多头": {
+          "totalReturnPct": 17.31,
+          "annualizedReturnPct": 5.44,
+          "maxDrawdownPct": -22.94,
+          "sharpe": 0.335,
+          "trades": 27,
+          "winRatePct": 25.93,
+          "profitFactor": 1.411,
+          "filteredSignalsSkipped": 13
+        },
+        "RSI47-66+ATR波动率<=4%": {
+          "totalReturnPct": 6.91,
+          "annualizedReturnPct": 2.24,
+          "maxDrawdownPct": -23.74,
+          "sharpe": 0.215,
+          "trades": 19,
+          "winRatePct": 26.32,
+          "profitFactor": 1.292,
+          "filteredSignalsSkipped": 22
+        },
+        "RSI47-66+ATR波动率<=6%": {
+          "totalReturnPct": 16.39,
+          "annualizedReturnPct": 5.17,
+          "maxDrawdownPct": -23.54,
+          "sharpe": 0.325,
+          "trades": 28,
+          "winRatePct": 25.0,
+          "profitFactor": 1.394,
+          "filteredSignalsSkipped": 12
+        },
+        "RSI47-66+ATR波动率<=8%": {
+          "totalReturnPct": 6.68,
+          "annualizedReturnPct": 2.17,
+          "maxDrawdownPct": -23.79,
+          "sharpe": 0.212,
+          "trades": 29,
+          "winRatePct": 24.14,
+          "profitFactor": 1.237,
+          "filteredSignalsSkipped": 11
+        },
         "量比1.2-1.8+MACD柱改善": {
           "totalReturnPct": 12.5,
           "annualizedReturnPct": 3.99,
@@ -20771,16 +21909,6 @@
           "winRatePct": 25.0,
           "profitFactor": 1.394,
           "filteredSignalsSkipped": 12
-        },
-        "RSI47-66+KDJ多头": {
-          "totalReturnPct": 17.31,
-          "annualizedReturnPct": 5.44,
-          "maxDrawdownPct": -22.94,
-          "sharpe": 0.335,
-          "trades": 27,
-          "winRatePct": 25.93,
-          "profitFactor": 1.411,
-          "filteredSignalsSkipped": 13
         },
         "RSI47-66+个股趋势过滤": {
           "totalReturnPct": -29.37,
@@ -21284,6 +22412,96 @@
           "profitFactor": 1.945,
           "filteredSignalsSkipped": 45
         },
+        "RSI47-66+量比单独(排除换手率通过)": {
+          "totalReturnPct": -12.0,
+          "annualizedReturnPct": -4.15,
+          "maxDrawdownPct": -13.01,
+          "sharpe": -0.627,
+          "trades": 4,
+          "winRatePct": 0.0,
+          "profitFactor": null,
+          "filteredSignalsSkipped": 47
+        },
+        "RSI47-66+换手率单独(排除量比通过)": {
+          "totalReturnPct": 0.0,
+          "annualizedReturnPct": 0.0,
+          "maxDrawdownPct": 0.0,
+          "sharpe": null,
+          "trades": 0,
+          "winRatePct": 0,
+          "profitFactor": null,
+          "filteredSignalsSkipped": 51
+        },
+        "RSI47-66+量比或换手率至少一项通过": {
+          "totalReturnPct": -4.98,
+          "annualizedReturnPct": -1.68,
+          "maxDrawdownPct": -17.0,
+          "sharpe": -0.114,
+          "trades": 8,
+          "winRatePct": 25.0,
+          "profitFactor": 0.854,
+          "filteredSignalsSkipped": 41
+        },
+        "RSI47-66+MACD柱为正": {
+          "totalReturnPct": 38.39,
+          "annualizedReturnPct": 11.39,
+          "maxDrawdownPct": -24.39,
+          "sharpe": 0.75,
+          "trades": 17,
+          "winRatePct": 29.41,
+          "profitFactor": 2.276,
+          "filteredSignalsSkipped": 27
+        },
+        "RSI47-66+RSI连续改善": {
+          "totalReturnPct": -8.76,
+          "annualizedReturnPct": -3.0,
+          "maxDrawdownPct": -37.95,
+          "sharpe": -0.082,
+          "trades": 23,
+          "winRatePct": 34.78,
+          "profitFactor": 0.997,
+          "filteredSignalsSkipped": 21
+        },
+        "RSI47-66+KDJ多头": {
+          "totalReturnPct": 14.1,
+          "annualizedReturnPct": 4.48,
+          "maxDrawdownPct": -31.5,
+          "sharpe": 0.321,
+          "trades": 25,
+          "winRatePct": 40.0,
+          "profitFactor": 1.391,
+          "filteredSignalsSkipped": 17
+        },
+        "RSI47-66+ATR波动率<=4%": {
+          "totalReturnPct": -15.83,
+          "annualizedReturnPct": -5.56,
+          "maxDrawdownPct": -42.76,
+          "sharpe": -0.213,
+          "trades": 26,
+          "winRatePct": 30.77,
+          "profitFactor": 0.888,
+          "filteredSignalsSkipped": 17
+        },
+        "RSI47-66+ATR波动率<=6%": {
+          "totalReturnPct": -5.0,
+          "annualizedReturnPct": -1.69,
+          "maxDrawdownPct": -40.97,
+          "sharpe": 0.021,
+          "trades": 29,
+          "winRatePct": 34.48,
+          "profitFactor": 1.077,
+          "filteredSignalsSkipped": 13
+        },
+        "RSI47-66+ATR波动率<=8%": {
+          "totalReturnPct": -5.0,
+          "annualizedReturnPct": -1.69,
+          "maxDrawdownPct": -40.97,
+          "sharpe": 0.021,
+          "trades": 29,
+          "winRatePct": 34.48,
+          "profitFactor": 1.077,
+          "filteredSignalsSkipped": 13
+        },
         "量比1.2-1.8+MACD柱改善": {
           "totalReturnPct": -8.91,
           "annualizedReturnPct": -3.05,
@@ -21313,16 +22531,6 @@
           "winRatePct": 34.62,
           "profitFactor": 0.664,
           "filteredSignalsSkipped": 18
-        },
-        "RSI47-66+KDJ多头": {
-          "totalReturnPct": 14.1,
-          "annualizedReturnPct": 4.48,
-          "maxDrawdownPct": -31.5,
-          "sharpe": 0.321,
-          "trades": 25,
-          "winRatePct": 40.0,
-          "profitFactor": 1.391,
-          "filteredSignalsSkipped": 17
         },
         "RSI47-66+个股趋势过滤": {
           "totalReturnPct": -33.65,
@@ -21826,6 +23034,96 @@
           "profitFactor": 0.912,
           "filteredSignalsSkipped": 42
         },
+        "RSI47-66+量比单独(排除换手率通过)": {
+          "totalReturnPct": 9.16,
+          "annualizedReturnPct": 2.95,
+          "maxDrawdownPct": -9.53,
+          "sharpe": 0.512,
+          "trades": 3,
+          "winRatePct": 66.67,
+          "profitFactor": 3.208,
+          "filteredSignalsSkipped": 45
+        },
+        "RSI47-66+换手率单独(排除量比通过)": {
+          "totalReturnPct": 0.0,
+          "annualizedReturnPct": 0.0,
+          "maxDrawdownPct": 0.0,
+          "sharpe": null,
+          "trades": 0,
+          "winRatePct": 0,
+          "profitFactor": null,
+          "filteredSignalsSkipped": 49
+        },
+        "RSI47-66+量比或换手率至少一项通过": {
+          "totalReturnPct": 3.94,
+          "annualizedReturnPct": 1.29,
+          "maxDrawdownPct": -15.32,
+          "sharpe": 0.188,
+          "trades": 7,
+          "winRatePct": 42.86,
+          "profitFactor": 1.35,
+          "filteredSignalsSkipped": 39
+        },
+        "RSI47-66+MACD柱为正": {
+          "totalReturnPct": 5.69,
+          "annualizedReturnPct": 1.85,
+          "maxDrawdownPct": -15.26,
+          "sharpe": 0.204,
+          "trades": 15,
+          "winRatePct": 46.67,
+          "profitFactor": 1.321,
+          "filteredSignalsSkipped": 30
+        },
+        "RSI47-66+RSI连续改善": {
+          "totalReturnPct": 5.59,
+          "annualizedReturnPct": 1.82,
+          "maxDrawdownPct": -20.53,
+          "sharpe": 0.191,
+          "trades": 24,
+          "winRatePct": 45.83,
+          "profitFactor": 1.196,
+          "filteredSignalsSkipped": 18
+        },
+        "RSI47-66+KDJ多头": {
+          "totalReturnPct": 6.81,
+          "annualizedReturnPct": 2.21,
+          "maxDrawdownPct": -23.72,
+          "sharpe": 0.211,
+          "trades": 29,
+          "winRatePct": 48.28,
+          "profitFactor": 1.204,
+          "filteredSignalsSkipped": 12
+        },
+        "RSI47-66+ATR波动率<=4%": {
+          "totalReturnPct": -7.72,
+          "annualizedReturnPct": -2.63,
+          "maxDrawdownPct": -25.62,
+          "sharpe": -0.051,
+          "trades": 33,
+          "winRatePct": 42.42,
+          "profitFactor": 0.91,
+          "filteredSignalsSkipped": 8
+        },
+        "RSI47-66+ATR波动率<=6%": {
+          "totalReturnPct": -10.03,
+          "annualizedReturnPct": -3.45,
+          "maxDrawdownPct": -27.48,
+          "sharpe": -0.095,
+          "trades": 34,
+          "winRatePct": 41.18,
+          "profitFactor": 0.873,
+          "filteredSignalsSkipped": 7
+        },
+        "RSI47-66+ATR波动率<=8%": {
+          "totalReturnPct": -10.03,
+          "annualizedReturnPct": -3.45,
+          "maxDrawdownPct": -27.48,
+          "sharpe": -0.095,
+          "trades": 34,
+          "winRatePct": 41.18,
+          "profitFactor": 0.873,
+          "filteredSignalsSkipped": 7
+        },
         "量比1.2-1.8+MACD柱改善": {
           "totalReturnPct": 18.09,
           "annualizedReturnPct": 5.68,
@@ -21855,16 +23153,6 @@
           "winRatePct": 46.67,
           "profitFactor": 1.04,
           "filteredSignalsSkipped": 11
-        },
-        "RSI47-66+KDJ多头": {
-          "totalReturnPct": 6.81,
-          "annualizedReturnPct": 2.21,
-          "maxDrawdownPct": -23.72,
-          "sharpe": 0.211,
-          "trades": 29,
-          "winRatePct": 48.28,
-          "profitFactor": 1.204,
-          "filteredSignalsSkipped": 12
         },
         "RSI47-66+个股趋势过滤": {
           "totalReturnPct": -16.76,
@@ -22368,6 +23656,96 @@
           "profitFactor": 15.168,
           "filteredSignalsSkipped": 33
         },
+        "RSI47-66+量比单独(排除换手率通过)": {
+          "totalReturnPct": -12.29,
+          "annualizedReturnPct": -4.26,
+          "maxDrawdownPct": -15.41,
+          "sharpe": -0.597,
+          "trades": 2,
+          "winRatePct": 0.0,
+          "profitFactor": null,
+          "filteredSignalsSkipped": 43
+        },
+        "RSI47-66+换手率单独(排除量比通过)": {
+          "totalReturnPct": 0.0,
+          "annualizedReturnPct": 0.0,
+          "maxDrawdownPct": 0.0,
+          "sharpe": null,
+          "trades": 0,
+          "winRatePct": 0,
+          "profitFactor": null,
+          "filteredSignalsSkipped": 46
+        },
+        "RSI47-66+量比或换手率至少一项通过": {
+          "totalReturnPct": 25.9,
+          "annualizedReturnPct": 7.95,
+          "maxDrawdownPct": -13.96,
+          "sharpe": 0.598,
+          "trades": 10,
+          "winRatePct": 40.0,
+          "profitFactor": 2.717,
+          "filteredSignalsSkipped": 30
+        },
+        "RSI47-66+MACD柱为正": {
+          "totalReturnPct": 16.83,
+          "annualizedReturnPct": 5.3,
+          "maxDrawdownPct": -20.46,
+          "sharpe": 0.399,
+          "trades": 16,
+          "winRatePct": 43.75,
+          "profitFactor": 1.58,
+          "filteredSignalsSkipped": 24
+        },
+        "RSI47-66+RSI连续改善": {
+          "totalReturnPct": -13.97,
+          "annualizedReturnPct": -4.87,
+          "maxDrawdownPct": -25.51,
+          "sharpe": -0.234,
+          "trades": 19,
+          "winRatePct": 26.32,
+          "profitFactor": 0.762,
+          "filteredSignalsSkipped": 19
+        },
+        "RSI47-66+KDJ多头": {
+          "totalReturnPct": 12.2,
+          "annualizedReturnPct": 3.9,
+          "maxDrawdownPct": -20.96,
+          "sharpe": 0.303,
+          "trades": 21,
+          "winRatePct": 33.33,
+          "profitFactor": 1.374,
+          "filteredSignalsSkipped": 17
+        },
+        "RSI47-66+ATR波动率<=4%": {
+          "totalReturnPct": -4.4,
+          "annualizedReturnPct": -1.48,
+          "maxDrawdownPct": -26.35,
+          "sharpe": 0.011,
+          "trades": 24,
+          "winRatePct": 33.33,
+          "profitFactor": 1.01,
+          "filteredSignalsSkipped": 14
+        },
+        "RSI47-66+ATR波动率<=6%": {
+          "totalReturnPct": -8.71,
+          "annualizedReturnPct": -2.98,
+          "maxDrawdownPct": -26.35,
+          "sharpe": -0.067,
+          "trades": 25,
+          "winRatePct": 32.0,
+          "profitFactor": 0.938,
+          "filteredSignalsSkipped": 12
+        },
+        "RSI47-66+ATR波动率<=8%": {
+          "totalReturnPct": -12.21,
+          "annualizedReturnPct": -4.23,
+          "maxDrawdownPct": -29.17,
+          "sharpe": -0.134,
+          "trades": 26,
+          "winRatePct": 30.77,
+          "profitFactor": 0.884,
+          "filteredSignalsSkipped": 11
+        },
         "量比1.2-1.8+MACD柱改善": {
           "totalReturnPct": 29.68,
           "annualizedReturnPct": 9.01,
@@ -22397,16 +23775,6 @@
           "winRatePct": 27.27,
           "profitFactor": 0.887,
           "filteredSignalsSkipped": 15
-        },
-        "RSI47-66+KDJ多头": {
-          "totalReturnPct": 12.2,
-          "annualizedReturnPct": 3.9,
-          "maxDrawdownPct": -20.96,
-          "sharpe": 0.303,
-          "trades": 21,
-          "winRatePct": 33.33,
-          "profitFactor": 1.374,
-          "filteredSignalsSkipped": 17
         },
         "RSI47-66+个股趋势过滤": {
           "totalReturnPct": -7.62,
@@ -22910,6 +24278,96 @@
           "profitFactor": 1.191,
           "filteredSignalsSkipped": 39
         },
+        "RSI47-66+量比单独(排除换手率通过)": {
+          "totalReturnPct": -6.63,
+          "annualizedReturnPct": -2.25,
+          "maxDrawdownPct": -14.34,
+          "sharpe": -0.403,
+          "trades": 4,
+          "winRatePct": 0.0,
+          "profitFactor": null,
+          "filteredSignalsSkipped": 42
+        },
+        "RSI47-66+换手率单独(排除量比通过)": {
+          "totalReturnPct": 0.0,
+          "annualizedReturnPct": 0.0,
+          "maxDrawdownPct": 0.0,
+          "sharpe": null,
+          "trades": 0,
+          "winRatePct": 0,
+          "profitFactor": null,
+          "filteredSignalsSkipped": 47
+        },
+        "RSI47-66+量比或换手率至少一项通过": {
+          "totalReturnPct": -5.23,
+          "annualizedReturnPct": -1.77,
+          "maxDrawdownPct": -15.67,
+          "sharpe": -0.119,
+          "trades": 10,
+          "winRatePct": 20.0,
+          "profitFactor": 0.79,
+          "filteredSignalsSkipped": 34
+        },
+        "RSI47-66+MACD柱为正": {
+          "totalReturnPct": -8.56,
+          "annualizedReturnPct": -2.93,
+          "maxDrawdownPct": -24.29,
+          "sharpe": -0.141,
+          "trades": 16,
+          "winRatePct": 31.25,
+          "profitFactor": 0.81,
+          "filteredSignalsSkipped": 27
+        },
+        "RSI47-66+RSI连续改善": {
+          "totalReturnPct": -7.88,
+          "annualizedReturnPct": -2.69,
+          "maxDrawdownPct": -27.2,
+          "sharpe": -0.084,
+          "trades": 21,
+          "winRatePct": 33.33,
+          "profitFactor": 0.847,
+          "filteredSignalsSkipped": 20
+        },
+        "RSI47-66+KDJ多头": {
+          "totalReturnPct": -3.06,
+          "annualizedReturnPct": -1.03,
+          "maxDrawdownPct": -29.86,
+          "sharpe": 0.038,
+          "trades": 27,
+          "winRatePct": 37.04,
+          "profitFactor": 0.998,
+          "filteredSignalsSkipped": 10
+        },
+        "RSI47-66+ATR波动率<=4%": {
+          "totalReturnPct": -8.12,
+          "annualizedReturnPct": -2.77,
+          "maxDrawdownPct": -29.86,
+          "sharpe": -0.062,
+          "trades": 28,
+          "winRatePct": 35.71,
+          "profitFactor": 0.904,
+          "filteredSignalsSkipped": 10
+        },
+        "RSI47-66+ATR波动率<=6%": {
+          "totalReturnPct": -5.37,
+          "annualizedReturnPct": -1.81,
+          "maxDrawdownPct": -29.86,
+          "sharpe": -0.005,
+          "trades": 28,
+          "winRatePct": 35.71,
+          "profitFactor": 0.953,
+          "filteredSignalsSkipped": 9
+        },
+        "RSI47-66+ATR波动率<=8%": {
+          "totalReturnPct": -5.37,
+          "annualizedReturnPct": -1.81,
+          "maxDrawdownPct": -29.86,
+          "sharpe": -0.005,
+          "trades": 28,
+          "winRatePct": 35.71,
+          "profitFactor": 0.953,
+          "filteredSignalsSkipped": 9
+        },
         "量比1.2-1.8+MACD柱改善": {
           "totalReturnPct": -13.78,
           "annualizedReturnPct": -4.8,
@@ -22939,16 +24397,6 @@
           "winRatePct": 34.62,
           "profitFactor": 0.869,
           "filteredSignalsSkipped": 12
-        },
-        "RSI47-66+KDJ多头": {
-          "totalReturnPct": -3.06,
-          "annualizedReturnPct": -1.03,
-          "maxDrawdownPct": -29.86,
-          "sharpe": 0.038,
-          "trades": 27,
-          "winRatePct": 37.04,
-          "profitFactor": 0.998,
-          "filteredSignalsSkipped": 10
         },
         "RSI47-66+个股趋势过滤": {
           "totalReturnPct": 8.23,
@@ -23452,6 +24900,96 @@
           "profitFactor": 20.546,
           "filteredSignalsSkipped": 38
         },
+        "RSI47-66+量比单独(排除换手率通过)": {
+          "totalReturnPct": 25.22,
+          "annualizedReturnPct": 7.75,
+          "maxDrawdownPct": -6.53,
+          "sharpe": 0.789,
+          "trades": 1,
+          "winRatePct": 100.0,
+          "profitFactor": 99,
+          "filteredSignalsSkipped": 46
+        },
+        "RSI47-66+换手率单独(排除量比通过)": {
+          "totalReturnPct": 0.0,
+          "annualizedReturnPct": 0.0,
+          "maxDrawdownPct": 0.0,
+          "sharpe": null,
+          "trades": 0,
+          "winRatePct": 0,
+          "profitFactor": null,
+          "filteredSignalsSkipped": 48
+        },
+        "RSI47-66+量比或换手率至少一项通过": {
+          "totalReturnPct": 95.03,
+          "annualizedReturnPct": 24.83,
+          "maxDrawdownPct": -9.6,
+          "sharpe": 1.206,
+          "trades": 8,
+          "winRatePct": 87.5,
+          "profitFactor": 23.023,
+          "filteredSignalsSkipped": 37
+        },
+        "RSI47-66+MACD柱为正": {
+          "totalReturnPct": 144.55,
+          "annualizedReturnPct": 34.57,
+          "maxDrawdownPct": -13.78,
+          "sharpe": 1.422,
+          "trades": 10,
+          "winRatePct": 80.0,
+          "profitFactor": 10.081,
+          "filteredSignalsSkipped": 31
+        },
+        "RSI47-66+RSI连续改善": {
+          "totalReturnPct": 109.67,
+          "annualizedReturnPct": 27.87,
+          "maxDrawdownPct": -16.15,
+          "sharpe": 1.097,
+          "trades": 17,
+          "winRatePct": 58.82,
+          "profitFactor": 3.842,
+          "filteredSignalsSkipped": 22
+        },
+        "RSI47-66+KDJ多头": {
+          "totalReturnPct": 59.89,
+          "annualizedReturnPct": 16.86,
+          "maxDrawdownPct": -21.6,
+          "sharpe": 0.713,
+          "trades": 26,
+          "winRatePct": 46.15,
+          "profitFactor": 1.927,
+          "filteredSignalsSkipped": 12
+        },
+        "RSI47-66+ATR波动率<=4%": {
+          "totalReturnPct": 59.93,
+          "annualizedReturnPct": 16.87,
+          "maxDrawdownPct": -20.21,
+          "sharpe": 0.778,
+          "trades": 20,
+          "winRatePct": 50.0,
+          "profitFactor": 2.298,
+          "filteredSignalsSkipped": 20
+        },
+        "RSI47-66+ATR波动率<=6%": {
+          "totalReturnPct": 59.89,
+          "annualizedReturnPct": 16.86,
+          "maxDrawdownPct": -21.6,
+          "sharpe": 0.713,
+          "trades": 26,
+          "winRatePct": 46.15,
+          "profitFactor": 1.927,
+          "filteredSignalsSkipped": 12
+        },
+        "RSI47-66+ATR波动率<=8%": {
+          "totalReturnPct": 59.89,
+          "annualizedReturnPct": 16.86,
+          "maxDrawdownPct": -21.6,
+          "sharpe": 0.713,
+          "trades": 26,
+          "winRatePct": 46.15,
+          "profitFactor": 1.927,
+          "filteredSignalsSkipped": 12
+        },
         "量比1.2-1.8+MACD柱改善": {
           "totalReturnPct": 139.68,
           "annualizedReturnPct": 33.67,
@@ -23481,16 +25019,6 @@
           "winRatePct": 48.0,
           "profitFactor": 2.185,
           "filteredSignalsSkipped": 13
-        },
-        "RSI47-66+KDJ多头": {
-          "totalReturnPct": 59.89,
-          "annualizedReturnPct": 16.86,
-          "maxDrawdownPct": -21.6,
-          "sharpe": 0.713,
-          "trades": 26,
-          "winRatePct": 46.15,
-          "profitFactor": 1.927,
-          "filteredSignalsSkipped": 12
         },
         "RSI47-66+个股趋势过滤": {
           "totalReturnPct": 1.23,
@@ -23994,6 +25522,96 @@
           "profitFactor": 3.404,
           "filteredSignalsSkipped": 38
         },
+        "RSI47-66+量比单独(排除换手率通过)": {
+          "totalReturnPct": -8.9,
+          "annualizedReturnPct": -3.05,
+          "maxDrawdownPct": -9.52,
+          "sharpe": -0.486,
+          "trades": 1,
+          "winRatePct": 0.0,
+          "profitFactor": null,
+          "filteredSignalsSkipped": 40
+        },
+        "RSI47-66+换手率单独(排除量比通过)": {
+          "totalReturnPct": 1.43,
+          "annualizedReturnPct": 0.47,
+          "maxDrawdownPct": -5.13,
+          "sharpe": 0.146,
+          "trades": 1,
+          "winRatePct": 100.0,
+          "profitFactor": 99,
+          "filteredSignalsSkipped": 41
+        },
+        "RSI47-66+量比或换手率至少一项通过": {
+          "totalReturnPct": -0.4,
+          "annualizedReturnPct": -0.13,
+          "maxDrawdownPct": -9.52,
+          "sharpe": 0.038,
+          "trades": 4,
+          "winRatePct": 50.0,
+          "profitFactor": 1.063,
+          "filteredSignalsSkipped": 36
+        },
+        "RSI47-66+MACD柱为正": {
+          "totalReturnPct": -4.64,
+          "annualizedReturnPct": -1.57,
+          "maxDrawdownPct": -14.52,
+          "sharpe": -0.054,
+          "trades": 13,
+          "winRatePct": 46.15,
+          "profitFactor": 0.893,
+          "filteredSignalsSkipped": 27
+        },
+        "RSI47-66+RSI连续改善": {
+          "totalReturnPct": -9.59,
+          "annualizedReturnPct": -3.29,
+          "maxDrawdownPct": -22.02,
+          "sharpe": -0.105,
+          "trades": 22,
+          "winRatePct": 40.91,
+          "profitFactor": 0.854,
+          "filteredSignalsSkipped": 17
+        },
+        "RSI47-66+KDJ多头": {
+          "totalReturnPct": -12.41,
+          "annualizedReturnPct": -4.3,
+          "maxDrawdownPct": -22.29,
+          "sharpe": -0.167,
+          "trades": 22,
+          "winRatePct": 36.36,
+          "profitFactor": 0.768,
+          "filteredSignalsSkipped": 15
+        },
+        "RSI47-66+ATR波动率<=4%": {
+          "totalReturnPct": -9.25,
+          "annualizedReturnPct": -3.17,
+          "maxDrawdownPct": -20.96,
+          "sharpe": -0.084,
+          "trades": 25,
+          "winRatePct": 40.0,
+          "profitFactor": 0.865,
+          "filteredSignalsSkipped": 12
+        },
+        "RSI47-66+ATR波动率<=6%": {
+          "totalReturnPct": -11.91,
+          "annualizedReturnPct": -4.12,
+          "maxDrawdownPct": -20.96,
+          "sharpe": -0.131,
+          "trades": 26,
+          "winRatePct": 38.46,
+          "profitFactor": 0.816,
+          "filteredSignalsSkipped": 11
+        },
+        "RSI47-66+ATR波动率<=8%": {
+          "totalReturnPct": -11.91,
+          "annualizedReturnPct": -4.12,
+          "maxDrawdownPct": -20.96,
+          "sharpe": -0.131,
+          "trades": 26,
+          "winRatePct": 38.46,
+          "profitFactor": 0.816,
+          "filteredSignalsSkipped": 11
+        },
         "量比1.2-1.8+MACD柱改善": {
           "totalReturnPct": 0.54,
           "annualizedReturnPct": 0.18,
@@ -24023,16 +25641,6 @@
           "winRatePct": 41.67,
           "profitFactor": 0.884,
           "filteredSignalsSkipped": 13
-        },
-        "RSI47-66+KDJ多头": {
-          "totalReturnPct": -12.41,
-          "annualizedReturnPct": -4.3,
-          "maxDrawdownPct": -22.29,
-          "sharpe": -0.167,
-          "trades": 22,
-          "winRatePct": 36.36,
-          "profitFactor": 0.768,
-          "filteredSignalsSkipped": 15
         },
         "RSI47-66+个股趋势过滤": {
           "totalReturnPct": -1.42,
@@ -24536,6 +26144,96 @@
           "profitFactor": 0.71,
           "filteredSignalsSkipped": 36
         },
+        "RSI47-66+量比单独(排除换手率通过)": {
+          "totalReturnPct": 0.0,
+          "annualizedReturnPct": 0.0,
+          "maxDrawdownPct": 0.0,
+          "sharpe": null,
+          "trades": 0,
+          "winRatePct": 0,
+          "profitFactor": null,
+          "filteredSignalsSkipped": 39
+        },
+        "RSI47-66+换手率单独(排除量比通过)": {
+          "totalReturnPct": 0.0,
+          "annualizedReturnPct": 0.0,
+          "maxDrawdownPct": 0.0,
+          "sharpe": null,
+          "trades": 0,
+          "winRatePct": 0,
+          "profitFactor": null,
+          "filteredSignalsSkipped": 39
+        },
+        "RSI47-66+量比或换手率至少一项通过": {
+          "totalReturnPct": -3.56,
+          "annualizedReturnPct": -1.2,
+          "maxDrawdownPct": -15.02,
+          "sharpe": -0.15,
+          "trades": 3,
+          "winRatePct": 33.33,
+          "profitFactor": 0.71,
+          "filteredSignalsSkipped": 36
+        },
+        "RSI47-66+MACD柱为正": {
+          "totalReturnPct": 41.58,
+          "annualizedReturnPct": 12.24,
+          "maxDrawdownPct": -19.13,
+          "sharpe": 0.66,
+          "trades": 13,
+          "winRatePct": 53.85,
+          "profitFactor": 2.758,
+          "filteredSignalsSkipped": 25
+        },
+        "RSI47-66+RSI连续改善": {
+          "totalReturnPct": 32.59,
+          "annualizedReturnPct": 9.82,
+          "maxDrawdownPct": -21.37,
+          "sharpe": 0.535,
+          "trades": 19,
+          "winRatePct": 42.11,
+          "profitFactor": 1.946,
+          "filteredSignalsSkipped": 19
+        },
+        "RSI47-66+KDJ多头": {
+          "totalReturnPct": 10.46,
+          "annualizedReturnPct": 3.36,
+          "maxDrawdownPct": -30.26,
+          "sharpe": 0.257,
+          "trades": 21,
+          "winRatePct": 38.1,
+          "profitFactor": 1.302,
+          "filteredSignalsSkipped": 17
+        },
+        "RSI47-66+ATR波动率<=4%": {
+          "totalReturnPct": 9.41,
+          "annualizedReturnPct": 3.03,
+          "maxDrawdownPct": -26.48,
+          "sharpe": 0.243,
+          "trades": 21,
+          "winRatePct": 38.1,
+          "profitFactor": 1.279,
+          "filteredSignalsSkipped": 17
+        },
+        "RSI47-66+ATR波动率<=6%": {
+          "totalReturnPct": 5.25,
+          "annualizedReturnPct": 1.71,
+          "maxDrawdownPct": -28.03,
+          "sharpe": 0.189,
+          "trades": 24,
+          "winRatePct": 37.5,
+          "profitFactor": 1.186,
+          "filteredSignalsSkipped": 14
+        },
+        "RSI47-66+ATR波动率<=8%": {
+          "totalReturnPct": 5.25,
+          "annualizedReturnPct": 1.71,
+          "maxDrawdownPct": -28.03,
+          "sharpe": 0.189,
+          "trades": 24,
+          "winRatePct": 37.5,
+          "profitFactor": 1.186,
+          "filteredSignalsSkipped": 14
+        },
         "量比1.2-1.8+MACD柱改善": {
           "totalReturnPct": -13.52,
           "annualizedReturnPct": -4.71,
@@ -24565,16 +26263,6 @@
           "winRatePct": 37.5,
           "profitFactor": 1.186,
           "filteredSignalsSkipped": 14
-        },
-        "RSI47-66+KDJ多头": {
-          "totalReturnPct": 10.46,
-          "annualizedReturnPct": 3.36,
-          "maxDrawdownPct": -30.26,
-          "sharpe": 0.257,
-          "trades": 21,
-          "winRatePct": 38.1,
-          "profitFactor": 1.302,
-          "filteredSignalsSkipped": 17
         },
         "RSI47-66+个股趋势过滤": {
           "totalReturnPct": -11.73,
@@ -25078,6 +26766,96 @@
           "profitFactor": 4.47,
           "filteredSignalsSkipped": 35
         },
+        "RSI47-66+量比单独(排除换手率通过)": {
+          "totalReturnPct": -4.02,
+          "annualizedReturnPct": -1.35,
+          "maxDrawdownPct": -4.47,
+          "sharpe": -0.513,
+          "trades": 2,
+          "winRatePct": 0.0,
+          "profitFactor": null,
+          "filteredSignalsSkipped": 39
+        },
+        "RSI47-66+换手率单独(排除量比通过)": {
+          "totalReturnPct": 0.0,
+          "annualizedReturnPct": 0.0,
+          "maxDrawdownPct": 0.0,
+          "sharpe": null,
+          "trades": 0,
+          "winRatePct": 0,
+          "profitFactor": null,
+          "filteredSignalsSkipped": 41
+        },
+        "RSI47-66+量比或换手率至少一项通过": {
+          "totalReturnPct": 6.99,
+          "annualizedReturnPct": 2.27,
+          "maxDrawdownPct": -9.26,
+          "sharpe": 0.359,
+          "trades": 7,
+          "winRatePct": 42.86,
+          "profitFactor": 2.008,
+          "filteredSignalsSkipped": 33
+        },
+        "RSI47-66+MACD柱为正": {
+          "totalReturnPct": -0.19,
+          "annualizedReturnPct": -0.06,
+          "maxDrawdownPct": -13.46,
+          "sharpe": 0.037,
+          "trades": 16,
+          "winRatePct": 37.5,
+          "profitFactor": 1.034,
+          "filteredSignalsSkipped": 24
+        },
+        "RSI47-66+RSI连续改善": {
+          "totalReturnPct": -22.38,
+          "annualizedReturnPct": -8.07,
+          "maxDrawdownPct": -29.87,
+          "sharpe": -0.843,
+          "trades": 22,
+          "winRatePct": 22.73,
+          "profitFactor": 0.406,
+          "filteredSignalsSkipped": 18
+        },
+        "RSI47-66+KDJ多头": {
+          "totalReturnPct": -16.03,
+          "annualizedReturnPct": -5.64,
+          "maxDrawdownPct": -24.93,
+          "sharpe": -0.441,
+          "trades": 26,
+          "winRatePct": 26.92,
+          "profitFactor": 0.625,
+          "filteredSignalsSkipped": 13
+        },
+        "RSI47-66+ATR波动率<=4%": {
+          "totalReturnPct": -16.03,
+          "annualizedReturnPct": -5.64,
+          "maxDrawdownPct": -24.93,
+          "sharpe": -0.441,
+          "trades": 26,
+          "winRatePct": 26.92,
+          "profitFactor": 0.625,
+          "filteredSignalsSkipped": 13
+        },
+        "RSI47-66+ATR波动率<=6%": {
+          "totalReturnPct": -16.03,
+          "annualizedReturnPct": -5.64,
+          "maxDrawdownPct": -24.93,
+          "sharpe": -0.441,
+          "trades": 26,
+          "winRatePct": 26.92,
+          "profitFactor": 0.625,
+          "filteredSignalsSkipped": 13
+        },
+        "RSI47-66+ATR波动率<=8%": {
+          "totalReturnPct": -16.03,
+          "annualizedReturnPct": -5.64,
+          "maxDrawdownPct": -24.93,
+          "sharpe": -0.441,
+          "trades": 26,
+          "winRatePct": 26.92,
+          "profitFactor": 0.625,
+          "filteredSignalsSkipped": 13
+        },
         "量比1.2-1.8+MACD柱改善": {
           "totalReturnPct": 2.51,
           "annualizedReturnPct": 0.83,
@@ -25099,16 +26877,6 @@
           "filteredSignalsSkipped": 33
         },
         "RSI47-66+MACD柱改善": {
-          "totalReturnPct": -16.03,
-          "annualizedReturnPct": -5.64,
-          "maxDrawdownPct": -24.93,
-          "sharpe": -0.441,
-          "trades": 26,
-          "winRatePct": 26.92,
-          "profitFactor": 0.625,
-          "filteredSignalsSkipped": 13
-        },
-        "RSI47-66+KDJ多头": {
           "totalReturnPct": -16.03,
           "annualizedReturnPct": -5.64,
           "maxDrawdownPct": -24.93,
@@ -25620,6 +27388,96 @@
           "profitFactor": 2.965,
           "filteredSignalsSkipped": 37
         },
+        "RSI47-66+量比单独(排除换手率通过)": {
+          "totalReturnPct": -24.59,
+          "annualizedReturnPct": -8.94,
+          "maxDrawdownPct": -25.7,
+          "sharpe": -1.38,
+          "trades": 4,
+          "winRatePct": 0.0,
+          "profitFactor": null,
+          "filteredSignalsSkipped": 43
+        },
+        "RSI47-66+换手率单独(排除量比通过)": {
+          "totalReturnPct": 0.0,
+          "annualizedReturnPct": 0.0,
+          "maxDrawdownPct": 0.0,
+          "sharpe": null,
+          "trades": 0,
+          "winRatePct": 0,
+          "profitFactor": null,
+          "filteredSignalsSkipped": 47
+        },
+        "RSI47-66+量比或换手率至少一项通过": {
+          "totalReturnPct": 6.46,
+          "annualizedReturnPct": 2.1,
+          "maxDrawdownPct": -23.52,
+          "sharpe": 0.204,
+          "trades": 9,
+          "winRatePct": 33.33,
+          "profitFactor": 1.309,
+          "filteredSignalsSkipped": 34
+        },
+        "RSI47-66+MACD柱为正": {
+          "totalReturnPct": 42.06,
+          "annualizedReturnPct": 12.36,
+          "maxDrawdownPct": -28.33,
+          "sharpe": 0.578,
+          "trades": 17,
+          "winRatePct": 41.18,
+          "profitFactor": 1.878,
+          "filteredSignalsSkipped": 25
+        },
+        "RSI47-66+RSI连续改善": {
+          "totalReturnPct": 45.68,
+          "annualizedReturnPct": 13.3,
+          "maxDrawdownPct": -30.01,
+          "sharpe": 0.597,
+          "trades": 20,
+          "winRatePct": 40.0,
+          "profitFactor": 1.947,
+          "filteredSignalsSkipped": 23
+        },
+        "RSI47-66+KDJ多头": {
+          "totalReturnPct": 15.33,
+          "annualizedReturnPct": 4.85,
+          "maxDrawdownPct": -32.01,
+          "sharpe": 0.306,
+          "trades": 26,
+          "winRatePct": 34.62,
+          "profitFactor": 1.331,
+          "filteredSignalsSkipped": 16
+        },
+        "RSI47-66+ATR波动率<=4%": {
+          "totalReturnPct": 17.19,
+          "annualizedReturnPct": 5.41,
+          "maxDrawdownPct": -24.82,
+          "sharpe": 0.342,
+          "trades": 17,
+          "winRatePct": 35.29,
+          "profitFactor": 1.496,
+          "filteredSignalsSkipped": 25
+        },
+        "RSI47-66+ATR波动率<=6%": {
+          "totalReturnPct": 30.37,
+          "annualizedReturnPct": 9.21,
+          "maxDrawdownPct": -32.01,
+          "sharpe": 0.446,
+          "trades": 25,
+          "winRatePct": 36.0,
+          "profitFactor": 1.526,
+          "filteredSignalsSkipped": 16
+        },
+        "RSI47-66+ATR波动率<=8%": {
+          "totalReturnPct": 19.81,
+          "annualizedReturnPct": 6.19,
+          "maxDrawdownPct": -32.01,
+          "sharpe": 0.349,
+          "trades": 26,
+          "winRatePct": 34.62,
+          "profitFactor": 1.379,
+          "filteredSignalsSkipped": 15
+        },
         "量比1.2-1.8+MACD柱改善": {
           "totalReturnPct": -2.27,
           "annualizedReturnPct": -0.76,
@@ -25649,16 +27507,6 @@
           "winRatePct": 34.62,
           "profitFactor": 1.312,
           "filteredSignalsSkipped": 17
-        },
-        "RSI47-66+KDJ多头": {
-          "totalReturnPct": 15.33,
-          "annualizedReturnPct": 4.85,
-          "maxDrawdownPct": -32.01,
-          "sharpe": 0.306,
-          "trades": 26,
-          "winRatePct": 34.62,
-          "profitFactor": 1.331,
-          "filteredSignalsSkipped": 16
         },
         "RSI47-66+个股趋势过滤": {
           "totalReturnPct": -29.13,
@@ -26162,6 +28010,96 @@
           "profitFactor": 0.019,
           "filteredSignalsSkipped": 15
         },
+        "RSI47-66+量比单独(排除换手率通过)": {
+          "totalReturnPct": 0.0,
+          "annualizedReturnPct": 0.0,
+          "maxDrawdownPct": 0.0,
+          "sharpe": null,
+          "trades": 0,
+          "winRatePct": 0,
+          "profitFactor": null,
+          "filteredSignalsSkipped": 20
+        },
+        "RSI47-66+换手率单独(排除量比通过)": {
+          "totalReturnPct": 0.0,
+          "annualizedReturnPct": 0.0,
+          "maxDrawdownPct": 0.0,
+          "sharpe": null,
+          "trades": 0,
+          "winRatePct": 0,
+          "profitFactor": null,
+          "filteredSignalsSkipped": 20
+        },
+        "RSI47-66+量比或换手率至少一项通过": {
+          "totalReturnPct": -10.25,
+          "annualizedReturnPct": -7.41,
+          "maxDrawdownPct": -14.81,
+          "sharpe": -1.021,
+          "trades": 4,
+          "winRatePct": 25.0,
+          "profitFactor": 0.019,
+          "filteredSignalsSkipped": 15
+        },
+        "RSI47-66+MACD柱为正": {
+          "totalReturnPct": -16.52,
+          "annualizedReturnPct": -12.06,
+          "maxDrawdownPct": -18.23,
+          "sharpe": -1.452,
+          "trades": 10,
+          "winRatePct": 10.0,
+          "profitFactor": 0.011,
+          "filteredSignalsSkipped": 9
+        },
+        "RSI47-66+RSI连续改善": {
+          "totalReturnPct": -16.14,
+          "annualizedReturnPct": -11.77,
+          "maxDrawdownPct": -18.17,
+          "sharpe": -1.611,
+          "trades": 6,
+          "winRatePct": 0.0,
+          "profitFactor": null,
+          "filteredSignalsSkipped": 14
+        },
+        "RSI47-66+KDJ多头": {
+          "totalReturnPct": -19.4,
+          "annualizedReturnPct": -14.23,
+          "maxDrawdownPct": -19.59,
+          "sharpe": -1.709,
+          "trades": 11,
+          "winRatePct": 9.09,
+          "profitFactor": 0.01,
+          "filteredSignalsSkipped": 8
+        },
+        "RSI47-66+ATR波动率<=4%": {
+          "totalReturnPct": -19.4,
+          "annualizedReturnPct": -14.23,
+          "maxDrawdownPct": -19.59,
+          "sharpe": -1.709,
+          "trades": 11,
+          "winRatePct": 9.09,
+          "profitFactor": 0.01,
+          "filteredSignalsSkipped": 8
+        },
+        "RSI47-66+ATR波动率<=6%": {
+          "totalReturnPct": -19.4,
+          "annualizedReturnPct": -14.23,
+          "maxDrawdownPct": -19.59,
+          "sharpe": -1.709,
+          "trades": 11,
+          "winRatePct": 9.09,
+          "profitFactor": 0.01,
+          "filteredSignalsSkipped": 8
+        },
+        "RSI47-66+ATR波动率<=8%": {
+          "totalReturnPct": -19.4,
+          "annualizedReturnPct": -14.23,
+          "maxDrawdownPct": -19.59,
+          "sharpe": -1.709,
+          "trades": 11,
+          "winRatePct": 9.09,
+          "profitFactor": 0.01,
+          "filteredSignalsSkipped": 8
+        },
         "量比1.2-1.8+MACD柱改善": {
           "totalReturnPct": -10.25,
           "annualizedReturnPct": -7.41,
@@ -26183,16 +28121,6 @@
           "filteredSignalsSkipped": 15
         },
         "RSI47-66+MACD柱改善": {
-          "totalReturnPct": -19.4,
-          "annualizedReturnPct": -14.23,
-          "maxDrawdownPct": -19.59,
-          "sharpe": -1.709,
-          "trades": 11,
-          "winRatePct": 9.09,
-          "profitFactor": 0.01,
-          "filteredSignalsSkipped": 8
-        },
-        "RSI47-66+KDJ多头": {
           "totalReturnPct": -19.4,
           "annualizedReturnPct": -14.23,
           "maxDrawdownPct": -19.59,
@@ -26704,6 +28632,96 @@
           "profitFactor": 3.693,
           "filteredSignalsSkipped": 34
         },
+        "RSI47-66+量比单独(排除换手率通过)": {
+          "totalReturnPct": 43.82,
+          "annualizedReturnPct": 12.82,
+          "maxDrawdownPct": -10.22,
+          "sharpe": 0.878,
+          "trades": 1,
+          "winRatePct": 100.0,
+          "profitFactor": 99,
+          "filteredSignalsSkipped": 42
+        },
+        "RSI47-66+换手率单独(排除量比通过)": {
+          "totalReturnPct": 0.0,
+          "annualizedReturnPct": 0.0,
+          "maxDrawdownPct": 0.0,
+          "sharpe": null,
+          "trades": 0,
+          "winRatePct": 0,
+          "profitFactor": null,
+          "filteredSignalsSkipped": 43
+        },
+        "RSI47-66+量比或换手率至少一项通过": {
+          "totalReturnPct": 142.99,
+          "annualizedReturnPct": 34.28,
+          "maxDrawdownPct": -30.28,
+          "sharpe": 0.987,
+          "trades": 9,
+          "winRatePct": 66.67,
+          "profitFactor": 5.405,
+          "filteredSignalsSkipped": 33
+        },
+        "RSI47-66+MACD柱为正": {
+          "totalReturnPct": 2.95,
+          "annualizedReturnPct": 0.97,
+          "maxDrawdownPct": -50.44,
+          "sharpe": 0.193,
+          "trades": 15,
+          "winRatePct": 26.67,
+          "profitFactor": 1.331,
+          "filteredSignalsSkipped": 26
+        },
+        "RSI47-66+RSI连续改善": {
+          "totalReturnPct": 5.05,
+          "annualizedReturnPct": 1.65,
+          "maxDrawdownPct": -48.67,
+          "sharpe": 0.228,
+          "trades": 18,
+          "winRatePct": 33.33,
+          "profitFactor": 1.348,
+          "filteredSignalsSkipped": 24
+        },
+        "RSI47-66+KDJ多头": {
+          "totalReturnPct": 106.28,
+          "annualizedReturnPct": 27.18,
+          "maxDrawdownPct": -57.18,
+          "sharpe": 0.733,
+          "trades": 27,
+          "winRatePct": 37.04,
+          "profitFactor": 2.063,
+          "filteredSignalsSkipped": 13
+        },
+        "RSI47-66+ATR波动率<=4%": {
+          "totalReturnPct": 0.0,
+          "annualizedReturnPct": 0.0,
+          "maxDrawdownPct": 0.0,
+          "sharpe": null,
+          "trades": 0,
+          "winRatePct": 0,
+          "profitFactor": null,
+          "filteredSignalsSkipped": 43
+        },
+        "RSI47-66+ATR波动率<=6%": {
+          "totalReturnPct": 46.78,
+          "annualizedReturnPct": 13.59,
+          "maxDrawdownPct": -42.57,
+          "sharpe": 0.551,
+          "trades": 14,
+          "winRatePct": 35.71,
+          "profitFactor": 2.03,
+          "filteredSignalsSkipped": 28
+        },
+        "RSI47-66+ATR波动率<=8%": {
+          "totalReturnPct": 9.32,
+          "annualizedReturnPct": 3.0,
+          "maxDrawdownPct": -55.29,
+          "sharpe": 0.273,
+          "trades": 25,
+          "winRatePct": 32.0,
+          "profitFactor": 1.439,
+          "filteredSignalsSkipped": 15
+        },
         "量比1.2-1.8+MACD柱改善": {
           "totalReturnPct": 173.06,
           "annualizedReturnPct": 39.59,
@@ -26733,16 +28751,6 @@
           "winRatePct": 33.33,
           "profitFactor": 1.887,
           "filteredSignalsSkipped": 14
-        },
-        "RSI47-66+KDJ多头": {
-          "totalReturnPct": 106.28,
-          "annualizedReturnPct": 27.18,
-          "maxDrawdownPct": -57.18,
-          "sharpe": 0.733,
-          "trades": 27,
-          "winRatePct": 37.04,
-          "profitFactor": 2.063,
-          "filteredSignalsSkipped": 13
         },
         "RSI47-66+个股趋势过滤": {
           "totalReturnPct": 101.27,
@@ -27246,6 +29254,96 @@
           "profitFactor": 4.301,
           "filteredSignalsSkipped": 41
         },
+        "RSI47-66+量比单独(排除换手率通过)": {
+          "totalReturnPct": -3.6,
+          "annualizedReturnPct": -1.21,
+          "maxDrawdownPct": -5.01,
+          "sharpe": -0.727,
+          "trades": 2,
+          "winRatePct": 0.0,
+          "profitFactor": null,
+          "filteredSignalsSkipped": 49
+        },
+        "RSI47-66+换手率单独(排除量比通过)": {
+          "totalReturnPct": 0.0,
+          "annualizedReturnPct": 0.0,
+          "maxDrawdownPct": 0.0,
+          "sharpe": null,
+          "trades": 0,
+          "winRatePct": 0,
+          "profitFactor": null,
+          "filteredSignalsSkipped": 51
+        },
+        "RSI47-66+量比或换手率至少一项通过": {
+          "totalReturnPct": 31.22,
+          "annualizedReturnPct": 9.44,
+          "maxDrawdownPct": -19.43,
+          "sharpe": 0.6,
+          "trades": 10,
+          "winRatePct": 30.0,
+          "profitFactor": 3.23,
+          "filteredSignalsSkipped": 39
+        },
+        "RSI47-66+MACD柱为正": {
+          "totalReturnPct": 42.76,
+          "annualizedReturnPct": 12.55,
+          "maxDrawdownPct": -24.49,
+          "sharpe": 0.649,
+          "trades": 25,
+          "winRatePct": 40.0,
+          "profitFactor": 2.712,
+          "filteredSignalsSkipped": 18
+        },
+        "RSI47-66+RSI连续改善": {
+          "totalReturnPct": 8.47,
+          "annualizedReturnPct": 2.74,
+          "maxDrawdownPct": -25.92,
+          "sharpe": 0.236,
+          "trades": 22,
+          "winRatePct": 31.82,
+          "profitFactor": 1.409,
+          "filteredSignalsSkipped": 25
+        },
+        "RSI47-66+KDJ多头": {
+          "totalReturnPct": 23.46,
+          "annualizedReturnPct": 7.25,
+          "maxDrawdownPct": -26.82,
+          "sharpe": 0.422,
+          "trades": 32,
+          "winRatePct": 37.5,
+          "profitFactor": 1.702,
+          "filteredSignalsSkipped": 10
+        },
+        "RSI47-66+ATR波动率<=4%": {
+          "totalReturnPct": 22.69,
+          "annualizedReturnPct": 7.02,
+          "maxDrawdownPct": -27.32,
+          "sharpe": 0.412,
+          "trades": 33,
+          "winRatePct": 36.36,
+          "profitFactor": 1.675,
+          "filteredSignalsSkipped": 9
+        },
+        "RSI47-66+ATR波动率<=6%": {
+          "totalReturnPct": 21.25,
+          "annualizedReturnPct": 6.61,
+          "maxDrawdownPct": -27.32,
+          "sharpe": 0.395,
+          "trades": 34,
+          "winRatePct": 35.29,
+          "profitFactor": 1.627,
+          "filteredSignalsSkipped": 8
+        },
+        "RSI47-66+ATR波动率<=8%": {
+          "totalReturnPct": 21.25,
+          "annualizedReturnPct": 6.61,
+          "maxDrawdownPct": -27.32,
+          "sharpe": 0.395,
+          "trades": 34,
+          "winRatePct": 35.29,
+          "profitFactor": 1.627,
+          "filteredSignalsSkipped": 8
+        },
         "量比1.2-1.8+MACD柱改善": {
           "totalReturnPct": 24.64,
           "annualizedReturnPct": 7.59,
@@ -27275,16 +29373,6 @@
           "winRatePct": 36.36,
           "profitFactor": 1.675,
           "filteredSignalsSkipped": 9
-        },
-        "RSI47-66+KDJ多头": {
-          "totalReturnPct": 23.46,
-          "annualizedReturnPct": 7.25,
-          "maxDrawdownPct": -26.82,
-          "sharpe": 0.422,
-          "trades": 32,
-          "winRatePct": 37.5,
-          "profitFactor": 1.702,
-          "filteredSignalsSkipped": 10
         },
         "RSI47-66+个股趋势过滤": {
           "totalReturnPct": 14.79,
@@ -27788,6 +29876,96 @@
           "profitFactor": 3.137,
           "filteredSignalsSkipped": 40
         },
+        "RSI47-66+量比单独(排除换手率通过)": {
+          "totalReturnPct": -8.69,
+          "annualizedReturnPct": -2.97,
+          "maxDrawdownPct": -11.23,
+          "sharpe": -0.678,
+          "trades": 1,
+          "winRatePct": 0.0,
+          "profitFactor": null,
+          "filteredSignalsSkipped": 44
+        },
+        "RSI47-66+换手率单独(排除量比通过)": {
+          "totalReturnPct": 0.0,
+          "annualizedReturnPct": 0.0,
+          "maxDrawdownPct": 0.0,
+          "sharpe": null,
+          "trades": 0,
+          "winRatePct": 0,
+          "profitFactor": null,
+          "filteredSignalsSkipped": 45
+        },
+        "RSI47-66+量比或换手率至少一项通过": {
+          "totalReturnPct": 4.43,
+          "annualizedReturnPct": 1.45,
+          "maxDrawdownPct": -16.78,
+          "sharpe": 0.17,
+          "trades": 5,
+          "winRatePct": 60.0,
+          "profitFactor": 1.384,
+          "filteredSignalsSkipped": 39
+        },
+        "RSI47-66+MACD柱为正": {
+          "totalReturnPct": 12.56,
+          "annualizedReturnPct": 4.01,
+          "maxDrawdownPct": -26.88,
+          "sharpe": 0.308,
+          "trades": 11,
+          "winRatePct": 36.36,
+          "profitFactor": 1.548,
+          "filteredSignalsSkipped": 33
+        },
+        "RSI47-66+RSI连续改善": {
+          "totalReturnPct": 9.92,
+          "annualizedReturnPct": 3.19,
+          "maxDrawdownPct": -32.06,
+          "sharpe": 0.251,
+          "trades": 13,
+          "winRatePct": 46.15,
+          "profitFactor": 1.39,
+          "filteredSignalsSkipped": 31
+        },
+        "RSI47-66+KDJ多头": {
+          "totalReturnPct": -20.95,
+          "annualizedReturnPct": -7.51,
+          "maxDrawdownPct": -47.04,
+          "sharpe": -0.196,
+          "trades": 22,
+          "winRatePct": 31.82,
+          "profitFactor": 0.881,
+          "filteredSignalsSkipped": 22
+        },
+        "RSI47-66+ATR波动率<=4%": {
+          "totalReturnPct": -15.42,
+          "annualizedReturnPct": -5.41,
+          "maxDrawdownPct": -26.66,
+          "sharpe": -0.223,
+          "trades": 12,
+          "winRatePct": 41.67,
+          "profitFactor": 0.685,
+          "filteredSignalsSkipped": 32
+        },
+        "RSI47-66+ATR波动率<=6%": {
+          "totalReturnPct": -19.49,
+          "annualizedReturnPct": -6.94,
+          "maxDrawdownPct": -44.8,
+          "sharpe": -0.177,
+          "trades": 22,
+          "winRatePct": 31.82,
+          "profitFactor": 0.899,
+          "filteredSignalsSkipped": 22
+        },
+        "RSI47-66+ATR波动率<=8%": {
+          "totalReturnPct": -28.06,
+          "annualizedReturnPct": -10.36,
+          "maxDrawdownPct": -50.68,
+          "sharpe": -0.31,
+          "trades": 24,
+          "winRatePct": 29.17,
+          "profitFactor": 0.799,
+          "filteredSignalsSkipped": 20
+        },
         "量比1.2-1.8+MACD柱改善": {
           "totalReturnPct": 5.02,
           "annualizedReturnPct": 1.64,
@@ -27817,16 +29995,6 @@
           "winRatePct": 30.43,
           "profitFactor": 0.818,
           "filteredSignalsSkipped": 21
-        },
-        "RSI47-66+KDJ多头": {
-          "totalReturnPct": -20.95,
-          "annualizedReturnPct": -7.51,
-          "maxDrawdownPct": -47.04,
-          "sharpe": -0.196,
-          "trades": 22,
-          "winRatePct": 31.82,
-          "profitFactor": 0.881,
-          "filteredSignalsSkipped": 22
         },
         "RSI47-66+个股趋势过滤": {
           "totalReturnPct": -24.29,
@@ -28330,6 +30498,96 @@
           "profitFactor": 4.352,
           "filteredSignalsSkipped": 38
         },
+        "RSI47-66+量比单独(排除换手率通过)": {
+          "totalReturnPct": 114.2,
+          "annualizedReturnPct": 28.78,
+          "maxDrawdownPct": -13.32,
+          "sharpe": 1.477,
+          "trades": 2,
+          "winRatePct": 50.0,
+          "profitFactor": 28.504,
+          "filteredSignalsSkipped": 41
+        },
+        "RSI47-66+换手率单独(排除量比通过)": {
+          "totalReturnPct": 0.0,
+          "annualizedReturnPct": 0.0,
+          "maxDrawdownPct": 0.0,
+          "sharpe": null,
+          "trades": 0,
+          "winRatePct": 0,
+          "profitFactor": null,
+          "filteredSignalsSkipped": 44
+        },
+        "RSI47-66+量比或换手率至少一项通过": {
+          "totalReturnPct": 245.67,
+          "annualizedReturnPct": 50.95,
+          "maxDrawdownPct": -17.48,
+          "sharpe": 1.641,
+          "trades": 7,
+          "winRatePct": 42.86,
+          "profitFactor": 8.806,
+          "filteredSignalsSkipped": 35
+        },
+        "RSI47-66+MACD柱为正": {
+          "totalReturnPct": -5.24,
+          "annualizedReturnPct": -1.77,
+          "maxDrawdownPct": -37.45,
+          "sharpe": 0.073,
+          "trades": 17,
+          "winRatePct": 17.65,
+          "profitFactor": 1.181,
+          "filteredSignalsSkipped": 26
+        },
+        "RSI47-66+RSI连续改善": {
+          "totalReturnPct": 97.01,
+          "annualizedReturnPct": 25.25,
+          "maxDrawdownPct": -35.18,
+          "sharpe": 0.838,
+          "trades": 18,
+          "winRatePct": 22.22,
+          "profitFactor": 2.471,
+          "filteredSignalsSkipped": 23
+        },
+        "RSI47-66+KDJ多头": {
+          "totalReturnPct": 103.95,
+          "annualizedReturnPct": 26.7,
+          "maxDrawdownPct": -32.42,
+          "sharpe": 0.813,
+          "trades": 26,
+          "winRatePct": 30.77,
+          "profitFactor": 2.222,
+          "filteredSignalsSkipped": 14
+        },
+        "RSI47-66+ATR波动率<=4%": {
+          "totalReturnPct": 103.84,
+          "annualizedReturnPct": 26.67,
+          "maxDrawdownPct": -19.3,
+          "sharpe": 1.073,
+          "trades": 11,
+          "winRatePct": 27.27,
+          "profitFactor": 3.908,
+          "filteredSignalsSkipped": 31
+        },
+        "RSI47-66+ATR波动率<=6%": {
+          "totalReturnPct": 13.3,
+          "annualizedReturnPct": 4.23,
+          "maxDrawdownPct": -40.12,
+          "sharpe": 0.286,
+          "trades": 22,
+          "winRatePct": 22.73,
+          "profitFactor": 1.597,
+          "filteredSignalsSkipped": 18
+        },
+        "RSI47-66+ATR波动率<=8%": {
+          "totalReturnPct": 87.07,
+          "annualizedReturnPct": 23.11,
+          "maxDrawdownPct": -36.79,
+          "sharpe": 0.736,
+          "trades": 27,
+          "winRatePct": 29.63,
+          "profitFactor": 2.07,
+          "filteredSignalsSkipped": 13
+        },
         "量比1.2-1.8+MACD柱改善": {
           "totalReturnPct": 238.32,
           "annualizedReturnPct": 49.88,
@@ -28359,16 +30617,6 @@
           "winRatePct": 32.0,
           "profitFactor": 2.276,
           "filteredSignalsSkipped": 16
-        },
-        "RSI47-66+KDJ多头": {
-          "totalReturnPct": 103.95,
-          "annualizedReturnPct": 26.7,
-          "maxDrawdownPct": -32.42,
-          "sharpe": 0.813,
-          "trades": 26,
-          "winRatePct": 30.77,
-          "profitFactor": 2.222,
-          "filteredSignalsSkipped": 14
         },
         "RSI47-66+个股趋势过滤": {
           "totalReturnPct": 38.17,
@@ -28874,6 +31122,96 @@
           "profitFactor": 99,
           "filteredSignalsSkipped": 6
         },
+        "RSI47-66+量比单独(排除换手率通过)": {
+          "totalReturnPct": 0.0,
+          "annualizedReturnPct": 0.0,
+          "maxDrawdownPct": 0.0,
+          "sharpe": null,
+          "trades": 0,
+          "winRatePct": 0,
+          "profitFactor": null,
+          "filteredSignalsSkipped": 7
+        },
+        "RSI47-66+换手率单独(排除量比通过)": {
+          "totalReturnPct": 0.0,
+          "annualizedReturnPct": 0.0,
+          "maxDrawdownPct": 0.0,
+          "sharpe": null,
+          "trades": 0,
+          "winRatePct": 0,
+          "profitFactor": null,
+          "filteredSignalsSkipped": 7
+        },
+        "RSI47-66+量比或换手率至少一项通过": {
+          "totalReturnPct": 20.24,
+          "annualizedReturnPct": 32.06,
+          "maxDrawdownPct": -7.12,
+          "sharpe": 1.389,
+          "trades": 1,
+          "winRatePct": 100.0,
+          "profitFactor": 99,
+          "filteredSignalsSkipped": 6
+        },
+        "RSI47-66+MACD柱为正": {
+          "totalReturnPct": -4.02,
+          "annualizedReturnPct": -6.0,
+          "maxDrawdownPct": -28.36,
+          "sharpe": -0.027,
+          "trades": 3,
+          "winRatePct": 66.67,
+          "profitFactor": 1.017,
+          "filteredSignalsSkipped": 4
+        },
+        "RSI47-66+RSI连续改善": {
+          "totalReturnPct": 10.15,
+          "annualizedReturnPct": 15.7,
+          "maxDrawdownPct": -18.85,
+          "sharpe": 0.613,
+          "trades": 2,
+          "winRatePct": 50.0,
+          "profitFactor": 2.411,
+          "filteredSignalsSkipped": 5
+        },
+        "RSI47-66+KDJ多头": {
+          "totalReturnPct": -12.08,
+          "annualizedReturnPct": -17.65,
+          "maxDrawdownPct": -28.36,
+          "sharpe": -0.278,
+          "trades": 4,
+          "winRatePct": 50.0,
+          "profitFactor": 0.729,
+          "filteredSignalsSkipped": 3
+        },
+        "RSI47-66+ATR波动率<=4%": {
+          "totalReturnPct": 0.0,
+          "annualizedReturnPct": 0.0,
+          "maxDrawdownPct": 0.0,
+          "sharpe": null,
+          "trades": 0,
+          "winRatePct": 0,
+          "profitFactor": null,
+          "filteredSignalsSkipped": 7
+        },
+        "RSI47-66+ATR波动率<=6%": {
+          "totalReturnPct": 0.0,
+          "annualizedReturnPct": 0.0,
+          "maxDrawdownPct": 0.0,
+          "sharpe": null,
+          "trades": 0,
+          "winRatePct": 0,
+          "profitFactor": null,
+          "filteredSignalsSkipped": 7
+        },
+        "RSI47-66+ATR波动率<=8%": {
+          "totalReturnPct": 1.37,
+          "annualizedReturnPct": 2.08,
+          "maxDrawdownPct": -8.92,
+          "sharpe": 0.212,
+          "trades": 1,
+          "winRatePct": 100.0,
+          "profitFactor": 99,
+          "filteredSignalsSkipped": 6
+        },
         "量比1.2-1.8+MACD柱改善": {
           "totalReturnPct": 15.98,
           "annualizedReturnPct": 25.07,
@@ -28895,16 +31233,6 @@
           "filteredSignalsSkipped": 5
         },
         "RSI47-66+MACD柱改善": {
-          "totalReturnPct": -12.08,
-          "annualizedReturnPct": -17.65,
-          "maxDrawdownPct": -28.36,
-          "sharpe": -0.278,
-          "trades": 4,
-          "winRatePct": 50.0,
-          "profitFactor": 0.729,
-          "filteredSignalsSkipped": 3
-        },
-        "RSI47-66+KDJ多头": {
           "totalReturnPct": -12.08,
           "annualizedReturnPct": -17.65,
           "maxDrawdownPct": -28.36,
@@ -29416,6 +31744,96 @@
           "profitFactor": 0.426,
           "filteredSignalsSkipped": 34
         },
+        "RSI47-66+量比单独(排除换手率通过)": {
+          "totalReturnPct": 18.06,
+          "annualizedReturnPct": 5.67,
+          "maxDrawdownPct": -10.55,
+          "sharpe": 0.51,
+          "trades": 3,
+          "winRatePct": 33.33,
+          "profitFactor": 12.57,
+          "filteredSignalsSkipped": 42
+        },
+        "RSI47-66+换手率单独(排除量比通过)": {
+          "totalReturnPct": 0.0,
+          "annualizedReturnPct": 0.0,
+          "maxDrawdownPct": 0.0,
+          "sharpe": null,
+          "trades": 0,
+          "winRatePct": 0,
+          "profitFactor": null,
+          "filteredSignalsSkipped": 45
+        },
+        "RSI47-66+量比或换手率至少一项通过": {
+          "totalReturnPct": -4.86,
+          "annualizedReturnPct": -1.64,
+          "maxDrawdownPct": -28.65,
+          "sharpe": 0.017,
+          "trades": 12,
+          "winRatePct": 25.0,
+          "profitFactor": 0.967,
+          "filteredSignalsSkipped": 31
+        },
+        "RSI47-66+MACD柱为正": {
+          "totalReturnPct": 172.83,
+          "annualizedReturnPct": 39.55,
+          "maxDrawdownPct": -25.08,
+          "sharpe": 1.247,
+          "trades": 19,
+          "winRatePct": 36.84,
+          "profitFactor": 5.447,
+          "filteredSignalsSkipped": 21
+        },
+        "RSI47-66+RSI连续改善": {
+          "totalReturnPct": 114.55,
+          "annualizedReturnPct": 28.85,
+          "maxDrawdownPct": -30.3,
+          "sharpe": 0.949,
+          "trades": 20,
+          "winRatePct": 40.0,
+          "profitFactor": 3.378,
+          "filteredSignalsSkipped": 17
+        },
+        "RSI47-66+KDJ多头": {
+          "totalReturnPct": 201.85,
+          "annualizedReturnPct": 44.31,
+          "maxDrawdownPct": -28.97,
+          "sharpe": 1.213,
+          "trades": 26,
+          "winRatePct": 50.0,
+          "profitFactor": 4.181,
+          "filteredSignalsSkipped": 10
+        },
+        "RSI47-66+ATR波动率<=4%": {
+          "totalReturnPct": 25.21,
+          "annualizedReturnPct": 7.75,
+          "maxDrawdownPct": -29.28,
+          "sharpe": 0.437,
+          "trades": 19,
+          "winRatePct": 42.11,
+          "profitFactor": 1.781,
+          "filteredSignalsSkipped": 20
+        },
+        "RSI47-66+ATR波动率<=6%": {
+          "totalReturnPct": 278.24,
+          "annualizedReturnPct": 55.54,
+          "maxDrawdownPct": -29.28,
+          "sharpe": 1.428,
+          "trades": 26,
+          "winRatePct": 53.85,
+          "profitFactor": 5.472,
+          "filteredSignalsSkipped": 10
+        },
+        "RSI47-66+ATR波动率<=8%": {
+          "totalReturnPct": 210.57,
+          "annualizedReturnPct": 45.68,
+          "maxDrawdownPct": -29.3,
+          "sharpe": 1.221,
+          "trades": 29,
+          "winRatePct": 48.28,
+          "profitFactor": 3.804,
+          "filteredSignalsSkipped": 7
+        },
         "量比1.2-1.8+MACD柱改善": {
           "totalReturnPct": 26.43,
           "annualizedReturnPct": 8.1,
@@ -29445,16 +31863,6 @@
           "winRatePct": 51.85,
           "profitFactor": 3.834,
           "filteredSignalsSkipped": 9
-        },
-        "RSI47-66+KDJ多头": {
-          "totalReturnPct": 201.85,
-          "annualizedReturnPct": 44.31,
-          "maxDrawdownPct": -28.97,
-          "sharpe": 1.213,
-          "trades": 26,
-          "winRatePct": 50.0,
-          "profitFactor": 4.181,
-          "filteredSignalsSkipped": 10
         },
         "RSI47-66+个股趋势过滤": {
           "totalReturnPct": 199.66,
@@ -29958,6 +32366,96 @@
           "profitFactor": 1.798,
           "filteredSignalsSkipped": 37
         },
+        "RSI47-66+量比单独(排除换手率通过)": {
+          "totalReturnPct": -6.04,
+          "annualizedReturnPct": -2.05,
+          "maxDrawdownPct": -26.79,
+          "sharpe": -0.1,
+          "trades": 2,
+          "winRatePct": 50.0,
+          "profitFactor": 0.737,
+          "filteredSignalsSkipped": 42
+        },
+        "RSI47-66+换手率单独(排除量比通过)": {
+          "totalReturnPct": 0.0,
+          "annualizedReturnPct": 0.0,
+          "maxDrawdownPct": 0.0,
+          "sharpe": null,
+          "trades": 0,
+          "winRatePct": 0,
+          "profitFactor": null,
+          "filteredSignalsSkipped": 44
+        },
+        "RSI47-66+量比或换手率至少一项通过": {
+          "totalReturnPct": 12.39,
+          "annualizedReturnPct": 3.96,
+          "maxDrawdownPct": -48.13,
+          "sharpe": 0.278,
+          "trades": 8,
+          "winRatePct": 37.5,
+          "profitFactor": 1.509,
+          "filteredSignalsSkipped": 35
+        },
+        "RSI47-66+MACD柱为正": {
+          "totalReturnPct": -0.91,
+          "annualizedReturnPct": -0.3,
+          "maxDrawdownPct": -48.15,
+          "sharpe": 0.143,
+          "trades": 19,
+          "winRatePct": 21.05,
+          "profitFactor": 1.247,
+          "filteredSignalsSkipped": 25
+        },
+        "RSI47-66+RSI连续改善": {
+          "totalReturnPct": -15.67,
+          "annualizedReturnPct": -5.5,
+          "maxDrawdownPct": -61.53,
+          "sharpe": 0.043,
+          "trades": 22,
+          "winRatePct": 31.82,
+          "profitFactor": 1.097,
+          "filteredSignalsSkipped": 20
+        },
+        "RSI47-66+KDJ多头": {
+          "totalReturnPct": 4.03,
+          "annualizedReturnPct": 1.32,
+          "maxDrawdownPct": -62.14,
+          "sharpe": 0.234,
+          "trades": 26,
+          "winRatePct": 30.77,
+          "profitFactor": 1.266,
+          "filteredSignalsSkipped": 12
+        },
+        "RSI47-66+ATR波动率<=4%": {
+          "totalReturnPct": 53.1,
+          "annualizedReturnPct": 15.19,
+          "maxDrawdownPct": -14.19,
+          "sharpe": 0.989,
+          "trades": 4,
+          "winRatePct": 50.0,
+          "profitFactor": 5.751,
+          "filteredSignalsSkipped": 39
+        },
+        "RSI47-66+ATR波动率<=6%": {
+          "totalReturnPct": 14.81,
+          "annualizedReturnPct": 4.69,
+          "maxDrawdownPct": -42.47,
+          "sharpe": 0.302,
+          "trades": 18,
+          "winRatePct": 27.78,
+          "profitFactor": 1.437,
+          "filteredSignalsSkipped": 23
+        },
+        "RSI47-66+ATR波动率<=8%": {
+          "totalReturnPct": -6.31,
+          "annualizedReturnPct": -2.14,
+          "maxDrawdownPct": -58.56,
+          "sharpe": 0.146,
+          "trades": 29,
+          "winRatePct": 27.59,
+          "profitFactor": 1.183,
+          "filteredSignalsSkipped": 10
+        },
         "量比1.2-1.8+MACD柱改善": {
           "totalReturnPct": 95.87,
           "annualizedReturnPct": 25.01,
@@ -29987,16 +32485,6 @@
           "winRatePct": 27.59,
           "profitFactor": 1.13,
           "filteredSignalsSkipped": 9
-        },
-        "RSI47-66+KDJ多头": {
-          "totalReturnPct": 4.03,
-          "annualizedReturnPct": 1.32,
-          "maxDrawdownPct": -62.14,
-          "sharpe": 0.234,
-          "trades": 26,
-          "winRatePct": 30.77,
-          "profitFactor": 1.266,
-          "filteredSignalsSkipped": 12
         },
         "RSI47-66+个股趋势过滤": {
           "totalReturnPct": -28.14,
@@ -30500,6 +32988,96 @@
           "profitFactor": 1.639,
           "filteredSignalsSkipped": 47
         },
+        "RSI47-66+量比单独(排除换手率通过)": {
+          "totalReturnPct": 11.1,
+          "annualizedReturnPct": 3.56,
+          "maxDrawdownPct": -25.47,
+          "sharpe": 0.266,
+          "trades": 3,
+          "winRatePct": 33.33,
+          "profitFactor": 1.841,
+          "filteredSignalsSkipped": 53
+        },
+        "RSI47-66+换手率单独(排除量比通过)": {
+          "totalReturnPct": 0.0,
+          "annualizedReturnPct": 0.0,
+          "maxDrawdownPct": 0.0,
+          "sharpe": null,
+          "trades": 0,
+          "winRatePct": 0,
+          "profitFactor": null,
+          "filteredSignalsSkipped": 56
+        },
+        "RSI47-66+量比或换手率至少一项通过": {
+          "totalReturnPct": 48.02,
+          "annualizedReturnPct": 13.91,
+          "maxDrawdownPct": -42.28,
+          "sharpe": 0.527,
+          "trades": 9,
+          "winRatePct": 33.33,
+          "profitFactor": 2.128,
+          "filteredSignalsSkipped": 45
+        },
+        "RSI47-66+MACD柱为正": {
+          "totalReturnPct": 53.88,
+          "annualizedReturnPct": 15.39,
+          "maxDrawdownPct": -48.58,
+          "sharpe": 0.537,
+          "trades": 17,
+          "winRatePct": 47.06,
+          "profitFactor": 1.769,
+          "filteredSignalsSkipped": 37
+        },
+        "RSI47-66+RSI连续改善": {
+          "totalReturnPct": -5.58,
+          "annualizedReturnPct": -1.89,
+          "maxDrawdownPct": -49.88,
+          "sharpe": 0.185,
+          "trades": 20,
+          "winRatePct": 45.0,
+          "profitFactor": 1.216,
+          "filteredSignalsSkipped": 30
+        },
+        "RSI47-66+KDJ多头": {
+          "totalReturnPct": -28.77,
+          "annualizedReturnPct": -10.65,
+          "maxDrawdownPct": -69.32,
+          "sharpe": 0.054,
+          "trades": 31,
+          "winRatePct": 35.48,
+          "profitFactor": 1.058,
+          "filteredSignalsSkipped": 18
+        },
+        "RSI47-66+ATR波动率<=4%": {
+          "totalReturnPct": 1.23,
+          "annualizedReturnPct": 0.41,
+          "maxDrawdownPct": -5.49,
+          "sharpe": 0.091,
+          "trades": 1,
+          "winRatePct": 100.0,
+          "profitFactor": 99,
+          "filteredSignalsSkipped": 54
+        },
+        "RSI47-66+ATR波动率<=6%": {
+          "totalReturnPct": 10.38,
+          "annualizedReturnPct": 3.33,
+          "maxDrawdownPct": -49.34,
+          "sharpe": 0.269,
+          "trades": 12,
+          "winRatePct": 41.67,
+          "profitFactor": 1.398,
+          "filteredSignalsSkipped": 42
+        },
+        "RSI47-66+ATR波动率<=8%": {
+          "totalReturnPct": 1.05,
+          "annualizedReturnPct": 0.35,
+          "maxDrawdownPct": -66.97,
+          "sharpe": 0.263,
+          "trades": 28,
+          "winRatePct": 39.29,
+          "profitFactor": 1.255,
+          "filteredSignalsSkipped": 22
+        },
         "量比1.2-1.8+MACD柱改善": {
           "totalReturnPct": 5.63,
           "annualizedReturnPct": 1.83,
@@ -30529,16 +33107,6 @@
           "winRatePct": 36.67,
           "profitFactor": 1.085,
           "filteredSignalsSkipped": 19
-        },
-        "RSI47-66+KDJ多头": {
-          "totalReturnPct": -28.77,
-          "annualizedReturnPct": -10.65,
-          "maxDrawdownPct": -69.32,
-          "sharpe": 0.054,
-          "trades": 31,
-          "winRatePct": 35.48,
-          "profitFactor": 1.058,
-          "filteredSignalsSkipped": 18
         },
         "RSI47-66+个股趋势过滤": {
           "totalReturnPct": -15.13,
@@ -31042,6 +33610,96 @@
           "profitFactor": 24.925,
           "filteredSignalsSkipped": 42
         },
+        "RSI47-66+量比单独(排除换手率通过)": {
+          "totalReturnPct": 0.65,
+          "annualizedReturnPct": 0.21,
+          "maxDrawdownPct": -27.35,
+          "sharpe": 0.119,
+          "trades": 8,
+          "winRatePct": 25.0,
+          "profitFactor": 1.198,
+          "filteredSignalsSkipped": 41
+        },
+        "RSI47-66+换手率单独(排除量比通过)": {
+          "totalReturnPct": 0.0,
+          "annualizedReturnPct": 0.0,
+          "maxDrawdownPct": 0.0,
+          "sharpe": null,
+          "trades": 0,
+          "winRatePct": 0,
+          "profitFactor": null,
+          "filteredSignalsSkipped": 49
+        },
+        "RSI47-66+量比或换手率至少一项通过": {
+          "totalReturnPct": 120.59,
+          "annualizedReturnPct": 30.04,
+          "maxDrawdownPct": -27.05,
+          "sharpe": 0.893,
+          "trades": 14,
+          "winRatePct": 42.86,
+          "profitFactor": 4.205,
+          "filteredSignalsSkipped": 34
+        },
+        "RSI47-66+MACD柱为正": {
+          "totalReturnPct": 57.76,
+          "annualizedReturnPct": 16.34,
+          "maxDrawdownPct": -27.56,
+          "sharpe": 0.623,
+          "trades": 18,
+          "winRatePct": 22.22,
+          "profitFactor": 2.336,
+          "filteredSignalsSkipped": 29
+        },
+        "RSI47-66+RSI连续改善": {
+          "totalReturnPct": 66.79,
+          "annualizedReturnPct": 18.51,
+          "maxDrawdownPct": -33.02,
+          "sharpe": 0.617,
+          "trades": 22,
+          "winRatePct": 31.82,
+          "profitFactor": 1.95,
+          "filteredSignalsSkipped": 24
+        },
+        "RSI47-66+KDJ多头": {
+          "totalReturnPct": 68.57,
+          "annualizedReturnPct": 18.93,
+          "maxDrawdownPct": -30.25,
+          "sharpe": 0.609,
+          "trades": 29,
+          "winRatePct": 31.03,
+          "profitFactor": 1.836,
+          "filteredSignalsSkipped": 16
+        },
+        "RSI47-66+ATR波动率<=4%": {
+          "totalReturnPct": 33.84,
+          "annualizedReturnPct": 10.16,
+          "maxDrawdownPct": -26.92,
+          "sharpe": 0.468,
+          "trades": 12,
+          "winRatePct": 25.0,
+          "profitFactor": 2.064,
+          "filteredSignalsSkipped": 34
+        },
+        "RSI47-66+ATR波动率<=6%": {
+          "totalReturnPct": 75.71,
+          "annualizedReturnPct": 20.58,
+          "maxDrawdownPct": -32.02,
+          "sharpe": 0.657,
+          "trades": 25,
+          "winRatePct": 32.0,
+          "profitFactor": 2.03,
+          "filteredSignalsSkipped": 20
+        },
+        "RSI47-66+ATR波动率<=8%": {
+          "totalReturnPct": 56.9,
+          "annualizedReturnPct": 16.13,
+          "maxDrawdownPct": -33.92,
+          "sharpe": 0.553,
+          "trades": 31,
+          "winRatePct": 29.03,
+          "profitFactor": 1.712,
+          "filteredSignalsSkipped": 13
+        },
         "量比1.2-1.8+MACD柱改善": {
           "totalReturnPct": 127.03,
           "annualizedReturnPct": 31.29,
@@ -31071,16 +33729,6 @@
           "winRatePct": 28.57,
           "profitFactor": 1.649,
           "filteredSignalsSkipped": 17
-        },
-        "RSI47-66+KDJ多头": {
-          "totalReturnPct": 68.57,
-          "annualizedReturnPct": 18.93,
-          "maxDrawdownPct": -30.25,
-          "sharpe": 0.609,
-          "trades": 29,
-          "winRatePct": 31.03,
-          "profitFactor": 1.836,
-          "filteredSignalsSkipped": 16
         },
         "RSI47-66+个股趋势过滤": {
           "totalReturnPct": 21.16,
@@ -31584,6 +34232,96 @@
           "profitFactor": 2.823,
           "filteredSignalsSkipped": 37
         },
+        "RSI47-66+量比单独(排除换手率通过)": {
+          "totalReturnPct": 6.19,
+          "annualizedReturnPct": 2.01,
+          "maxDrawdownPct": -6.73,
+          "sharpe": 0.441,
+          "trades": 1,
+          "winRatePct": 100.0,
+          "profitFactor": 99,
+          "filteredSignalsSkipped": 43
+        },
+        "RSI47-66+换手率单独(排除量比通过)": {
+          "totalReturnPct": 0.0,
+          "annualizedReturnPct": 0.0,
+          "maxDrawdownPct": 0.0,
+          "sharpe": null,
+          "trades": 0,
+          "winRatePct": 0,
+          "profitFactor": null,
+          "filteredSignalsSkipped": 44
+        },
+        "RSI47-66+量比或换手率至少一项通过": {
+          "totalReturnPct": 37.12,
+          "annualizedReturnPct": 11.05,
+          "maxDrawdownPct": -19.81,
+          "sharpe": 0.584,
+          "trades": 7,
+          "winRatePct": 57.14,
+          "profitFactor": 3.181,
+          "filteredSignalsSkipped": 36
+        },
+        "RSI47-66+MACD柱为正": {
+          "totalReturnPct": 6.87,
+          "annualizedReturnPct": 2.23,
+          "maxDrawdownPct": -36.1,
+          "sharpe": 0.212,
+          "trades": 18,
+          "winRatePct": 33.33,
+          "profitFactor": 1.277,
+          "filteredSignalsSkipped": 23
+        },
+        "RSI47-66+RSI连续改善": {
+          "totalReturnPct": 27.42,
+          "annualizedReturnPct": 8.38,
+          "maxDrawdownPct": -33.16,
+          "sharpe": 0.404,
+          "trades": 23,
+          "winRatePct": 26.09,
+          "profitFactor": 1.539,
+          "filteredSignalsSkipped": 16
+        },
+        "RSI47-66+KDJ多头": {
+          "totalReturnPct": 38.99,
+          "annualizedReturnPct": 11.55,
+          "maxDrawdownPct": -34.34,
+          "sharpe": 0.478,
+          "trades": 29,
+          "winRatePct": 27.59,
+          "profitFactor": 1.577,
+          "filteredSignalsSkipped": 10
+        },
+        "RSI47-66+ATR波动率<=4%": {
+          "totalReturnPct": -20.16,
+          "annualizedReturnPct": -7.2,
+          "maxDrawdownPct": -30.28,
+          "sharpe": -0.23,
+          "trades": 15,
+          "winRatePct": 26.67,
+          "profitFactor": 0.53,
+          "filteredSignalsSkipped": 26
+        },
+        "RSI47-66+ATR波动率<=6%": {
+          "totalReturnPct": 27.36,
+          "annualizedReturnPct": 8.36,
+          "maxDrawdownPct": -33.67,
+          "sharpe": 0.408,
+          "trades": 25,
+          "winRatePct": 28.0,
+          "profitFactor": 1.526,
+          "filteredSignalsSkipped": 14
+        },
+        "RSI47-66+ATR波动率<=8%": {
+          "totalReturnPct": 26.6,
+          "annualizedReturnPct": 8.15,
+          "maxDrawdownPct": -37.71,
+          "sharpe": 0.395,
+          "trades": 29,
+          "winRatePct": 27.59,
+          "profitFactor": 1.434,
+          "filteredSignalsSkipped": 10
+        },
         "量比1.2-1.8+MACD柱改善": {
           "totalReturnPct": 41.23,
           "annualizedReturnPct": 12.14,
@@ -31613,16 +34351,6 @@
           "winRatePct": 26.67,
           "profitFactor": 1.449,
           "filteredSignalsSkipped": 9
-        },
-        "RSI47-66+KDJ多头": {
-          "totalReturnPct": 38.99,
-          "annualizedReturnPct": 11.55,
-          "maxDrawdownPct": -34.34,
-          "sharpe": 0.478,
-          "trades": 29,
-          "winRatePct": 27.59,
-          "profitFactor": 1.577,
-          "filteredSignalsSkipped": 10
         },
         "RSI47-66+个股趋势过滤": {
           "totalReturnPct": 29.99,
@@ -32126,6 +34854,96 @@
           "profitFactor": 2.036,
           "filteredSignalsSkipped": 37
         },
+        "RSI47-66+量比单独(排除换手率通过)": {
+          "totalReturnPct": 19.45,
+          "annualizedReturnPct": 6.08,
+          "maxDrawdownPct": -17.31,
+          "sharpe": 0.602,
+          "trades": 1,
+          "winRatePct": 100.0,
+          "profitFactor": 99,
+          "filteredSignalsSkipped": 46
+        },
+        "RSI47-66+换手率单独(排除量比通过)": {
+          "totalReturnPct": 0.0,
+          "annualizedReturnPct": 0.0,
+          "maxDrawdownPct": 0.0,
+          "sharpe": null,
+          "trades": 0,
+          "winRatePct": 0,
+          "profitFactor": null,
+          "filteredSignalsSkipped": 47
+        },
+        "RSI47-66+量比或换手率至少一项通过": {
+          "totalReturnPct": 36.36,
+          "annualizedReturnPct": 10.84,
+          "maxDrawdownPct": -17.31,
+          "sharpe": 0.612,
+          "trades": 8,
+          "winRatePct": 37.5,
+          "profitFactor": 3.288,
+          "filteredSignalsSkipped": 36
+        },
+        "RSI47-66+MACD柱为正": {
+          "totalReturnPct": 113.58,
+          "annualizedReturnPct": 28.65,
+          "maxDrawdownPct": -30.89,
+          "sharpe": 0.894,
+          "trades": 19,
+          "winRatePct": 36.84,
+          "profitFactor": 3.26,
+          "filteredSignalsSkipped": 23
+        },
+        "RSI47-66+RSI连续改善": {
+          "totalReturnPct": 43.22,
+          "annualizedReturnPct": 12.67,
+          "maxDrawdownPct": -29.5,
+          "sharpe": 0.524,
+          "trades": 18,
+          "winRatePct": 33.33,
+          "profitFactor": 1.93,
+          "filteredSignalsSkipped": 23
+        },
+        "RSI47-66+KDJ多头": {
+          "totalReturnPct": 138.92,
+          "annualizedReturnPct": 33.53,
+          "maxDrawdownPct": -33.11,
+          "sharpe": 0.93,
+          "trades": 22,
+          "winRatePct": 45.45,
+          "profitFactor": 3.107,
+          "filteredSignalsSkipped": 18
+        },
+        "RSI47-66+ATR波动率<=4%": {
+          "totalReturnPct": 53.29,
+          "annualizedReturnPct": 15.24,
+          "maxDrawdownPct": -31.18,
+          "sharpe": 0.64,
+          "trades": 14,
+          "winRatePct": 50.0,
+          "profitFactor": 2.739,
+          "filteredSignalsSkipped": 27
+        },
+        "RSI47-66+ATR波动率<=6%": {
+          "totalReturnPct": 107.94,
+          "annualizedReturnPct": 27.52,
+          "maxDrawdownPct": -30.96,
+          "sharpe": 0.84,
+          "trades": 23,
+          "winRatePct": 39.13,
+          "profitFactor": 2.783,
+          "filteredSignalsSkipped": 16
+        },
+        "RSI47-66+ATR波动率<=8%": {
+          "totalReturnPct": 160.96,
+          "annualizedReturnPct": 37.5,
+          "maxDrawdownPct": -30.96,
+          "sharpe": 0.976,
+          "trades": 27,
+          "winRatePct": 40.74,
+          "profitFactor": 2.875,
+          "filteredSignalsSkipped": 12
+        },
         "量比1.2-1.8+MACD柱改善": {
           "totalReturnPct": 14.15,
           "annualizedReturnPct": 4.49,
@@ -32155,16 +34973,6 @@
           "winRatePct": 41.67,
           "profitFactor": 2.716,
           "filteredSignalsSkipped": 15
-        },
-        "RSI47-66+KDJ多头": {
-          "totalReturnPct": 138.92,
-          "annualizedReturnPct": 33.53,
-          "maxDrawdownPct": -33.11,
-          "sharpe": 0.93,
-          "trades": 22,
-          "winRatePct": 45.45,
-          "profitFactor": 3.107,
-          "filteredSignalsSkipped": 18
         },
         "RSI47-66+个股趋势过滤": {
           "totalReturnPct": 17.37,
@@ -32668,6 +35476,96 @@
           "profitFactor": 3.771,
           "filteredSignalsSkipped": 37
         },
+        "RSI47-66+量比单独(排除换手率通过)": {
+          "totalReturnPct": -7.05,
+          "annualizedReturnPct": -2.4,
+          "maxDrawdownPct": -12.63,
+          "sharpe": -0.299,
+          "trades": 3,
+          "winRatePct": 0.0,
+          "profitFactor": null,
+          "filteredSignalsSkipped": 41
+        },
+        "RSI47-66+换手率单独(排除量比通过)": {
+          "totalReturnPct": 0.0,
+          "annualizedReturnPct": 0.0,
+          "maxDrawdownPct": 0.0,
+          "sharpe": null,
+          "trades": 0,
+          "winRatePct": 0,
+          "profitFactor": null,
+          "filteredSignalsSkipped": 44
+        },
+        "RSI47-66+量比或换手率至少一项通过": {
+          "totalReturnPct": 14.51,
+          "annualizedReturnPct": 4.6,
+          "maxDrawdownPct": -16.07,
+          "sharpe": 0.361,
+          "trades": 8,
+          "winRatePct": 37.5,
+          "profitFactor": 2.049,
+          "filteredSignalsSkipped": 34
+        },
+        "RSI47-66+MACD柱为正": {
+          "totalReturnPct": 1.82,
+          "annualizedReturnPct": 0.6,
+          "maxDrawdownPct": -29.26,
+          "sharpe": 0.13,
+          "trades": 17,
+          "winRatePct": 35.29,
+          "profitFactor": 1.155,
+          "filteredSignalsSkipped": 25
+        },
+        "RSI47-66+RSI连续改善": {
+          "totalReturnPct": 13.54,
+          "annualizedReturnPct": 4.31,
+          "maxDrawdownPct": -31.97,
+          "sharpe": 0.295,
+          "trades": 20,
+          "winRatePct": 40.0,
+          "profitFactor": 1.39,
+          "filteredSignalsSkipped": 21
+        },
+        "RSI47-66+KDJ多头": {
+          "totalReturnPct": 4.6,
+          "annualizedReturnPct": 1.51,
+          "maxDrawdownPct": -34.58,
+          "sharpe": 0.194,
+          "trades": 32,
+          "winRatePct": 37.5,
+          "profitFactor": 1.156,
+          "filteredSignalsSkipped": 9
+        },
+        "RSI47-66+ATR波动率<=4%": {
+          "totalReturnPct": -9.89,
+          "annualizedReturnPct": -3.4,
+          "maxDrawdownPct": -28.99,
+          "sharpe": -0.056,
+          "trades": 23,
+          "winRatePct": 39.13,
+          "profitFactor": 0.886,
+          "filteredSignalsSkipped": 19
+        },
+        "RSI47-66+ATR波动率<=6%": {
+          "totalReturnPct": 26.32,
+          "annualizedReturnPct": 8.07,
+          "maxDrawdownPct": -25.52,
+          "sharpe": 0.422,
+          "trades": 29,
+          "winRatePct": 44.83,
+          "profitFactor": 1.492,
+          "filteredSignalsSkipped": 11
+        },
+        "RSI47-66+ATR波动率<=8%": {
+          "totalReturnPct": 27.33,
+          "annualizedReturnPct": 8.35,
+          "maxDrawdownPct": -28.37,
+          "sharpe": 0.422,
+          "trades": 32,
+          "winRatePct": 43.75,
+          "profitFactor": 1.431,
+          "filteredSignalsSkipped": 8
+        },
         "量比1.2-1.8+MACD柱改善": {
           "totalReturnPct": 11.58,
           "annualizedReturnPct": 3.71,
@@ -32689,16 +35587,6 @@
           "filteredSignalsSkipped": 36
         },
         "RSI47-66+MACD柱改善": {
-          "totalReturnPct": 4.6,
-          "annualizedReturnPct": 1.51,
-          "maxDrawdownPct": -34.58,
-          "sharpe": 0.194,
-          "trades": 32,
-          "winRatePct": 37.5,
-          "profitFactor": 1.156,
-          "filteredSignalsSkipped": 9
-        },
-        "RSI47-66+KDJ多头": {
           "totalReturnPct": 4.6,
           "annualizedReturnPct": 1.51,
           "maxDrawdownPct": -34.58,
@@ -33210,6 +36098,96 @@
           "profitFactor": 1.217,
           "filteredSignalsSkipped": 29
         },
+        "RSI47-66+量比单独(排除换手率通过)": {
+          "totalReturnPct": 0.0,
+          "annualizedReturnPct": 0.0,
+          "maxDrawdownPct": 0.0,
+          "sharpe": null,
+          "trades": 0,
+          "winRatePct": 0,
+          "profitFactor": null,
+          "filteredSignalsSkipped": 39
+        },
+        "RSI47-66+换手率单独(排除量比通过)": {
+          "totalReturnPct": 0.0,
+          "annualizedReturnPct": 0.0,
+          "maxDrawdownPct": 0.0,
+          "sharpe": null,
+          "trades": 0,
+          "winRatePct": 0,
+          "profitFactor": null,
+          "filteredSignalsSkipped": 39
+        },
+        "RSI47-66+量比或换手率至少一项通过": {
+          "totalReturnPct": 3.41,
+          "annualizedReturnPct": 1.12,
+          "maxDrawdownPct": -21.64,
+          "sharpe": 0.149,
+          "trades": 10,
+          "winRatePct": 30.0,
+          "profitFactor": 1.217,
+          "filteredSignalsSkipped": 29
+        },
+        "RSI47-66+MACD柱为正": {
+          "totalReturnPct": 19.16,
+          "annualizedReturnPct": 5.99,
+          "maxDrawdownPct": -25.09,
+          "sharpe": 0.377,
+          "trades": 17,
+          "winRatePct": 29.41,
+          "profitFactor": 1.579,
+          "filteredSignalsSkipped": 20
+        },
+        "RSI47-66+RSI连续改善": {
+          "totalReturnPct": -14.82,
+          "annualizedReturnPct": -5.19,
+          "maxDrawdownPct": -30.3,
+          "sharpe": -0.202,
+          "trades": 14,
+          "winRatePct": 35.71,
+          "profitFactor": 0.662,
+          "filteredSignalsSkipped": 23
+        },
+        "RSI47-66+KDJ多头": {
+          "totalReturnPct": 6.97,
+          "annualizedReturnPct": 2.26,
+          "maxDrawdownPct": -29.37,
+          "sharpe": 0.21,
+          "trades": 21,
+          "winRatePct": 28.57,
+          "profitFactor": 1.278,
+          "filteredSignalsSkipped": 17
+        },
+        "RSI47-66+ATR波动率<=4%": {
+          "totalReturnPct": -15.53,
+          "annualizedReturnPct": -5.45,
+          "maxDrawdownPct": -30.33,
+          "sharpe": -0.251,
+          "trades": 17,
+          "winRatePct": 29.41,
+          "profitFactor": 0.656,
+          "filteredSignalsSkipped": 19
+        },
+        "RSI47-66+ATR波动率<=6%": {
+          "totalReturnPct": 13.64,
+          "annualizedReturnPct": 4.34,
+          "maxDrawdownPct": -25.93,
+          "sharpe": 0.298,
+          "trades": 21,
+          "winRatePct": 38.1,
+          "profitFactor": 1.418,
+          "filteredSignalsSkipped": 15
+        },
+        "RSI47-66+ATR波动率<=8%": {
+          "totalReturnPct": 7.37,
+          "annualizedReturnPct": 2.39,
+          "maxDrawdownPct": -25.93,
+          "sharpe": 0.216,
+          "trades": 22,
+          "winRatePct": 36.36,
+          "profitFactor": 1.281,
+          "filteredSignalsSkipped": 14
+        },
         "量比1.2-1.8+MACD柱改善": {
           "totalReturnPct": -1.72,
           "annualizedReturnPct": -0.58,
@@ -33239,16 +36217,6 @@
           "winRatePct": 31.58,
           "profitFactor": 1.344,
           "filteredSignalsSkipped": 19
-        },
-        "RSI47-66+KDJ多头": {
-          "totalReturnPct": 6.97,
-          "annualizedReturnPct": 2.26,
-          "maxDrawdownPct": -29.37,
-          "sharpe": 0.21,
-          "trades": 21,
-          "winRatePct": 28.57,
-          "profitFactor": 1.278,
-          "filteredSignalsSkipped": 17
         },
         "RSI47-66+个股趋势过滤": {
           "totalReturnPct": -13.83,
@@ -33752,6 +36720,96 @@
           "profitFactor": 2.006,
           "filteredSignalsSkipped": 40
         },
+        "RSI47-66+量比单独(排除换手率通过)": {
+          "totalReturnPct": -5.79,
+          "annualizedReturnPct": -1.96,
+          "maxDrawdownPct": -5.92,
+          "sharpe": -0.584,
+          "trades": 1,
+          "winRatePct": 0.0,
+          "profitFactor": null,
+          "filteredSignalsSkipped": 44
+        },
+        "RSI47-66+换手率单独(排除量比通过)": {
+          "totalReturnPct": 0.0,
+          "annualizedReturnPct": 0.0,
+          "maxDrawdownPct": 0.0,
+          "sharpe": null,
+          "trades": 0,
+          "winRatePct": 0,
+          "profitFactor": null,
+          "filteredSignalsSkipped": 45
+        },
+        "RSI47-66+量比或换手率至少一项通过": {
+          "totalReturnPct": 6.46,
+          "annualizedReturnPct": 2.1,
+          "maxDrawdownPct": -28.22,
+          "sharpe": 0.204,
+          "trades": 6,
+          "winRatePct": 50.0,
+          "profitFactor": 1.448,
+          "filteredSignalsSkipped": 39
+        },
+        "RSI47-66+MACD柱为正": {
+          "totalReturnPct": -42.87,
+          "annualizedReturnPct": -16.96,
+          "maxDrawdownPct": -61.76,
+          "sharpe": -0.603,
+          "trades": 19,
+          "winRatePct": 21.05,
+          "profitFactor": 0.585,
+          "filteredSignalsSkipped": 23
+        },
+        "RSI47-66+RSI连续改善": {
+          "totalReturnPct": -13.86,
+          "annualizedReturnPct": -4.83,
+          "maxDrawdownPct": -57.43,
+          "sharpe": 0.01,
+          "trades": 24,
+          "winRatePct": 33.33,
+          "profitFactor": 0.978,
+          "filteredSignalsSkipped": 18
+        },
+        "RSI47-66+KDJ多头": {
+          "totalReturnPct": -28.99,
+          "annualizedReturnPct": -10.74,
+          "maxDrawdownPct": -61.49,
+          "sharpe": -0.165,
+          "trades": 29,
+          "winRatePct": 27.59,
+          "profitFactor": 0.827,
+          "filteredSignalsSkipped": 12
+        },
+        "RSI47-66+ATR波动率<=4%": {
+          "totalReturnPct": 5.49,
+          "annualizedReturnPct": 1.79,
+          "maxDrawdownPct": -30.62,
+          "sharpe": 0.192,
+          "trades": 15,
+          "winRatePct": 33.33,
+          "profitFactor": 1.225,
+          "filteredSignalsSkipped": 29
+        },
+        "RSI47-66+ATR波动率<=6%": {
+          "totalReturnPct": -9.51,
+          "annualizedReturnPct": -3.26,
+          "maxDrawdownPct": -48.05,
+          "sharpe": 0.057,
+          "trades": 28,
+          "winRatePct": 28.57,
+          "profitFactor": 1.013,
+          "filteredSignalsSkipped": 14
+        },
+        "RSI47-66+ATR波动率<=8%": {
+          "totalReturnPct": -32.92,
+          "annualizedReturnPct": -12.41,
+          "maxDrawdownPct": -61.49,
+          "sharpe": -0.219,
+          "trades": 31,
+          "winRatePct": 25.81,
+          "profitFactor": 0.791,
+          "filteredSignalsSkipped": 10
+        },
         "量比1.2-1.8+MACD柱改善": {
           "totalReturnPct": -0.2,
           "annualizedReturnPct": -0.07,
@@ -33781,16 +36839,6 @@
           "winRatePct": 28.57,
           "profitFactor": 0.856,
           "filteredSignalsSkipped": 13
-        },
-        "RSI47-66+KDJ多头": {
-          "totalReturnPct": -28.99,
-          "annualizedReturnPct": -10.74,
-          "maxDrawdownPct": -61.49,
-          "sharpe": -0.165,
-          "trades": 29,
-          "winRatePct": 27.59,
-          "profitFactor": 0.827,
-          "filteredSignalsSkipped": 12
         },
         "RSI47-66+个股趋势过滤": {
           "totalReturnPct": 2.68,
@@ -34294,6 +37342,96 @@
           "profitFactor": 99,
           "filteredSignalsSkipped": 42
         },
+        "RSI47-66+量比单独(排除换手率通过)": {
+          "totalReturnPct": 65.63,
+          "annualizedReturnPct": 18.24,
+          "maxDrawdownPct": -19.83,
+          "sharpe": 0.892,
+          "trades": 5,
+          "winRatePct": 40.0,
+          "profitFactor": 5.674,
+          "filteredSignalsSkipped": 36
+        },
+        "RSI47-66+换手率单独(排除量比通过)": {
+          "totalReturnPct": 0.0,
+          "annualizedReturnPct": 0.0,
+          "maxDrawdownPct": 0.0,
+          "sharpe": null,
+          "trades": 0,
+          "winRatePct": 0,
+          "profitFactor": null,
+          "filteredSignalsSkipped": 43
+        },
+        "RSI47-66+量比或换手率至少一项通过": {
+          "totalReturnPct": 94.43,
+          "annualizedReturnPct": 24.7,
+          "maxDrawdownPct": -19.83,
+          "sharpe": 1.093,
+          "trades": 6,
+          "winRatePct": 50.0,
+          "profitFactor": 6.745,
+          "filteredSignalsSkipped": 35
+        },
+        "RSI47-66+MACD柱为正": {
+          "totalReturnPct": 198.91,
+          "annualizedReturnPct": 43.84,
+          "maxDrawdownPct": -16.45,
+          "sharpe": 1.411,
+          "trades": 11,
+          "winRatePct": 45.45,
+          "profitFactor": 6.422,
+          "filteredSignalsSkipped": 26
+        },
+        "RSI47-66+RSI连续改善": {
+          "totalReturnPct": 153.02,
+          "annualizedReturnPct": 36.1,
+          "maxDrawdownPct": -25.95,
+          "sharpe": 1.113,
+          "trades": 15,
+          "winRatePct": 40.0,
+          "profitFactor": 3.591,
+          "filteredSignalsSkipped": 23
+        },
+        "RSI47-66+KDJ多头": {
+          "totalReturnPct": 323.19,
+          "annualizedReturnPct": 61.44,
+          "maxDrawdownPct": -29.04,
+          "sharpe": 1.438,
+          "trades": 22,
+          "winRatePct": 45.45,
+          "profitFactor": 4.085,
+          "filteredSignalsSkipped": 13
+        },
+        "RSI47-66+ATR波动率<=4%": {
+          "totalReturnPct": 45.67,
+          "annualizedReturnPct": 13.3,
+          "maxDrawdownPct": -16.37,
+          "sharpe": 0.825,
+          "trades": 3,
+          "winRatePct": 33.33,
+          "profitFactor": 4.558,
+          "filteredSignalsSkipped": 40
+        },
+        "RSI47-66+ATR波动率<=6%": {
+          "totalReturnPct": 380.68,
+          "annualizedReturnPct": 68.42,
+          "maxDrawdownPct": -27.57,
+          "sharpe": 1.647,
+          "trades": 18,
+          "winRatePct": 50.0,
+          "profitFactor": 5.132,
+          "filteredSignalsSkipped": 18
+        },
+        "RSI47-66+ATR波动率<=8%": {
+          "totalReturnPct": 373.99,
+          "annualizedReturnPct": 67.64,
+          "maxDrawdownPct": -27.57,
+          "sharpe": 1.578,
+          "trades": 20,
+          "winRatePct": 50.0,
+          "profitFactor": 4.822,
+          "filteredSignalsSkipped": 15
+        },
         "量比1.2-1.8+MACD柱改善": {
           "totalReturnPct": 26.37,
           "annualizedReturnPct": 8.08,
@@ -34315,16 +37453,6 @@
           "filteredSignalsSkipped": 40
         },
         "RSI47-66+MACD柱改善": {
-          "totalReturnPct": 323.19,
-          "annualizedReturnPct": 61.44,
-          "maxDrawdownPct": -29.04,
-          "sharpe": 1.438,
-          "trades": 22,
-          "winRatePct": 45.45,
-          "profitFactor": 4.085,
-          "filteredSignalsSkipped": 13
-        },
-        "RSI47-66+KDJ多头": {
           "totalReturnPct": 323.19,
           "annualizedReturnPct": 61.44,
           "maxDrawdownPct": -29.04,
@@ -34838,6 +37966,96 @@
           "profitFactor": null,
           "filteredSignalsSkipped": 6
         },
+        "RSI47-66+量比单独(排除换手率通过)": {
+          "totalReturnPct": 0.0,
+          "annualizedReturnPct": 0.0,
+          "maxDrawdownPct": 0.0,
+          "sharpe": null,
+          "trades": 0,
+          "winRatePct": 0,
+          "profitFactor": null,
+          "filteredSignalsSkipped": 6
+        },
+        "RSI47-66+换手率单独(排除量比通过)": {
+          "totalReturnPct": 0.0,
+          "annualizedReturnPct": 0.0,
+          "maxDrawdownPct": 0.0,
+          "sharpe": null,
+          "trades": 0,
+          "winRatePct": 0,
+          "profitFactor": null,
+          "filteredSignalsSkipped": 6
+        },
+        "RSI47-66+量比或换手率至少一项通过": {
+          "totalReturnPct": 0.0,
+          "annualizedReturnPct": 0.0,
+          "maxDrawdownPct": 0.0,
+          "sharpe": null,
+          "trades": 0,
+          "winRatePct": 0,
+          "profitFactor": null,
+          "filteredSignalsSkipped": 6
+        },
+        "RSI47-66+MACD柱为正": {
+          "totalReturnPct": 0.0,
+          "annualizedReturnPct": 0.0,
+          "maxDrawdownPct": 0.0,
+          "sharpe": null,
+          "trades": 0,
+          "winRatePct": 0,
+          "profitFactor": null,
+          "filteredSignalsSkipped": 6
+        },
+        "RSI47-66+RSI连续改善": {
+          "totalReturnPct": 0.0,
+          "annualizedReturnPct": 0.0,
+          "maxDrawdownPct": 0.0,
+          "sharpe": null,
+          "trades": 0,
+          "winRatePct": 0,
+          "profitFactor": null,
+          "filteredSignalsSkipped": 6
+        },
+        "RSI47-66+KDJ多头": {
+          "totalReturnPct": 0.0,
+          "annualizedReturnPct": 0.0,
+          "maxDrawdownPct": 0.0,
+          "sharpe": null,
+          "trades": 0,
+          "winRatePct": 0,
+          "profitFactor": null,
+          "filteredSignalsSkipped": 6
+        },
+        "RSI47-66+ATR波动率<=4%": {
+          "totalReturnPct": 0.0,
+          "annualizedReturnPct": 0.0,
+          "maxDrawdownPct": 0.0,
+          "sharpe": null,
+          "trades": 0,
+          "winRatePct": 0,
+          "profitFactor": null,
+          "filteredSignalsSkipped": 6
+        },
+        "RSI47-66+ATR波动率<=6%": {
+          "totalReturnPct": 0.0,
+          "annualizedReturnPct": 0.0,
+          "maxDrawdownPct": 0.0,
+          "sharpe": null,
+          "trades": 0,
+          "winRatePct": 0,
+          "profitFactor": null,
+          "filteredSignalsSkipped": 6
+        },
+        "RSI47-66+ATR波动率<=8%": {
+          "totalReturnPct": 0.0,
+          "annualizedReturnPct": 0.0,
+          "maxDrawdownPct": 0.0,
+          "sharpe": null,
+          "trades": 0,
+          "winRatePct": 0,
+          "profitFactor": null,
+          "filteredSignalsSkipped": 6
+        },
         "量比1.2-1.8+MACD柱改善": {
           "totalReturnPct": 1.58,
           "annualizedReturnPct": 3.18,
@@ -34859,16 +38077,6 @@
           "filteredSignalsSkipped": 5
         },
         "RSI47-66+MACD柱改善": {
-          "totalReturnPct": 0.0,
-          "annualizedReturnPct": 0.0,
-          "maxDrawdownPct": 0.0,
-          "sharpe": null,
-          "trades": 0,
-          "winRatePct": 0,
-          "profitFactor": null,
-          "filteredSignalsSkipped": 6
-        },
-        "RSI47-66+KDJ多头": {
           "totalReturnPct": 0.0,
           "annualizedReturnPct": 0.0,
           "maxDrawdownPct": 0.0,
@@ -35380,6 +38588,96 @@
           "profitFactor": 3.159,
           "filteredSignalsSkipped": 43
         },
+        "RSI47-66+量比单独(排除换手率通过)": {
+          "totalReturnPct": -0.76,
+          "annualizedReturnPct": -0.25,
+          "maxDrawdownPct": -15.2,
+          "sharpe": 0.035,
+          "trades": 4,
+          "winRatePct": 75.0,
+          "profitFactor": 0.817,
+          "filteredSignalsSkipped": 47
+        },
+        "RSI47-66+换手率单独(排除量比通过)": {
+          "totalReturnPct": 0.0,
+          "annualizedReturnPct": 0.0,
+          "maxDrawdownPct": 0.0,
+          "sharpe": null,
+          "trades": 0,
+          "winRatePct": 0,
+          "profitFactor": null,
+          "filteredSignalsSkipped": 51
+        },
+        "RSI47-66+量比或换手率至少一项通过": {
+          "totalReturnPct": 10.85,
+          "annualizedReturnPct": 3.48,
+          "maxDrawdownPct": -20.97,
+          "sharpe": 0.287,
+          "trades": 9,
+          "winRatePct": 66.67,
+          "profitFactor": 2.223,
+          "filteredSignalsSkipped": 39
+        },
+        "RSI47-66+MACD柱为正": {
+          "totalReturnPct": -12.9,
+          "annualizedReturnPct": -4.48,
+          "maxDrawdownPct": -28.75,
+          "sharpe": -0.162,
+          "trades": 16,
+          "winRatePct": 31.25,
+          "profitFactor": 0.571,
+          "filteredSignalsSkipped": 31
+        },
+        "RSI47-66+RSI连续改善": {
+          "totalReturnPct": 13.3,
+          "annualizedReturnPct": 4.23,
+          "maxDrawdownPct": -16.3,
+          "sharpe": 0.299,
+          "trades": 20,
+          "winRatePct": 50.0,
+          "profitFactor": 1.558,
+          "filteredSignalsSkipped": 28
+        },
+        "RSI47-66+KDJ多头": {
+          "totalReturnPct": -2.59,
+          "annualizedReturnPct": -0.87,
+          "maxDrawdownPct": -23.98,
+          "sharpe": 0.086,
+          "trades": 28,
+          "winRatePct": 39.29,
+          "profitFactor": 0.99,
+          "filteredSignalsSkipped": 17
+        },
+        "RSI47-66+ATR波动率<=4%": {
+          "totalReturnPct": -10.24,
+          "annualizedReturnPct": -3.52,
+          "maxDrawdownPct": -22.24,
+          "sharpe": -0.085,
+          "trades": 27,
+          "winRatePct": 37.04,
+          "profitFactor": 0.756,
+          "filteredSignalsSkipped": 18
+        },
+        "RSI47-66+ATR波动率<=6%": {
+          "totalReturnPct": 3.15,
+          "annualizedReturnPct": 1.03,
+          "maxDrawdownPct": -19.67,
+          "sharpe": 0.163,
+          "trades": 29,
+          "winRatePct": 41.38,
+          "profitFactor": 1.13,
+          "filteredSignalsSkipped": 16
+        },
+        "RSI47-66+ATR波动率<=8%": {
+          "totalReturnPct": -3.15,
+          "annualizedReturnPct": -1.06,
+          "maxDrawdownPct": -23.98,
+          "sharpe": 0.079,
+          "trades": 30,
+          "winRatePct": 40.0,
+          "profitFactor": 0.978,
+          "filteredSignalsSkipped": 15
+        },
         "量比1.2-1.8+MACD柱改善": {
           "totalReturnPct": 12.19,
           "annualizedReturnPct": 3.89,
@@ -35409,16 +38707,6 @@
           "winRatePct": 40.74,
           "profitFactor": 1.077,
           "filteredSignalsSkipped": 18
-        },
-        "RSI47-66+KDJ多头": {
-          "totalReturnPct": -2.59,
-          "annualizedReturnPct": -0.87,
-          "maxDrawdownPct": -23.98,
-          "sharpe": 0.086,
-          "trades": 28,
-          "winRatePct": 39.29,
-          "profitFactor": 0.99,
-          "filteredSignalsSkipped": 17
         },
         "RSI47-66+个股趋势过滤": {
           "totalReturnPct": 20.82,
@@ -35922,6 +39210,96 @@
           "profitFactor": 2.255,
           "filteredSignalsSkipped": 43
         },
+        "RSI47-66+量比单独(排除换手率通过)": {
+          "totalReturnPct": 0.0,
+          "annualizedReturnPct": 0.0,
+          "maxDrawdownPct": 0.0,
+          "sharpe": null,
+          "trades": 0,
+          "winRatePct": 0,
+          "profitFactor": null,
+          "filteredSignalsSkipped": 53
+        },
+        "RSI47-66+换手率单独(排除量比通过)": {
+          "totalReturnPct": 0.0,
+          "annualizedReturnPct": 0.0,
+          "maxDrawdownPct": 0.0,
+          "sharpe": null,
+          "trades": 0,
+          "winRatePct": 0,
+          "profitFactor": null,
+          "filteredSignalsSkipped": 53
+        },
+        "RSI47-66+量比或换手率至少一项通过": {
+          "totalReturnPct": 21.06,
+          "annualizedReturnPct": 6.55,
+          "maxDrawdownPct": -18.84,
+          "sharpe": 0.446,
+          "trades": 9,
+          "winRatePct": 44.44,
+          "profitFactor": 2.255,
+          "filteredSignalsSkipped": 43
+        },
+        "RSI47-66+MACD柱为正": {
+          "totalReturnPct": -1.26,
+          "annualizedReturnPct": -0.42,
+          "maxDrawdownPct": -24.42,
+          "sharpe": 0.073,
+          "trades": 21,
+          "winRatePct": 28.57,
+          "profitFactor": 1.122,
+          "filteredSignalsSkipped": 23
+        },
+        "RSI47-66+RSI连续改善": {
+          "totalReturnPct": 17.37,
+          "annualizedReturnPct": 5.46,
+          "maxDrawdownPct": -23.68,
+          "sharpe": 0.35,
+          "trades": 23,
+          "winRatePct": 34.78,
+          "profitFactor": 1.506,
+          "filteredSignalsSkipped": 23
+        },
+        "RSI47-66+KDJ多头": {
+          "totalReturnPct": 10.12,
+          "annualizedReturnPct": 3.25,
+          "maxDrawdownPct": -24.83,
+          "sharpe": 0.254,
+          "trades": 28,
+          "winRatePct": 32.14,
+          "profitFactor": 1.322,
+          "filteredSignalsSkipped": 18
+        },
+        "RSI47-66+ATR波动率<=4%": {
+          "totalReturnPct": 12.34,
+          "annualizedReturnPct": 3.94,
+          "maxDrawdownPct": -30.77,
+          "sharpe": 0.285,
+          "trades": 28,
+          "winRatePct": 35.71,
+          "profitFactor": 1.389,
+          "filteredSignalsSkipped": 15
+        },
+        "RSI47-66+ATR波动率<=6%": {
+          "totalReturnPct": 7.71,
+          "annualizedReturnPct": 2.5,
+          "maxDrawdownPct": -26.87,
+          "sharpe": 0.221,
+          "trades": 31,
+          "winRatePct": 35.48,
+          "profitFactor": 1.262,
+          "filteredSignalsSkipped": 12
+        },
+        "RSI47-66+ATR波动率<=8%": {
+          "totalReturnPct": 7.71,
+          "annualizedReturnPct": 2.5,
+          "maxDrawdownPct": -26.87,
+          "sharpe": 0.221,
+          "trades": 31,
+          "winRatePct": 35.48,
+          "profitFactor": 1.262,
+          "filteredSignalsSkipped": 12
+        },
         "量比1.2-1.8+MACD柱改善": {
           "totalReturnPct": 14.56,
           "annualizedReturnPct": 4.62,
@@ -35951,16 +39329,6 @@
           "winRatePct": 32.14,
           "profitFactor": 1.252,
           "filteredSignalsSkipped": 17
-        },
-        "RSI47-66+KDJ多头": {
-          "totalReturnPct": 10.12,
-          "annualizedReturnPct": 3.25,
-          "maxDrawdownPct": -24.83,
-          "sharpe": 0.254,
-          "trades": 28,
-          "winRatePct": 32.14,
-          "profitFactor": 1.322,
-          "filteredSignalsSkipped": 18
         },
         "RSI47-66+个股趋势过滤": {
           "totalReturnPct": 28.27,
@@ -36464,6 +39832,96 @@
           "profitFactor": 2.875,
           "filteredSignalsSkipped": 29
         },
+        "RSI47-66+量比单独(排除换手率通过)": {
+          "totalReturnPct": -4.02,
+          "annualizedReturnPct": -1.35,
+          "maxDrawdownPct": -12.38,
+          "sharpe": -0.207,
+          "trades": 1,
+          "winRatePct": 0.0,
+          "profitFactor": null,
+          "filteredSignalsSkipped": 44
+        },
+        "RSI47-66+换手率单独(排除量比通过)": {
+          "totalReturnPct": 0.0,
+          "annualizedReturnPct": 0.0,
+          "maxDrawdownPct": 0.0,
+          "sharpe": null,
+          "trades": 0,
+          "winRatePct": 0,
+          "profitFactor": null,
+          "filteredSignalsSkipped": 45
+        },
+        "RSI47-66+量比或换手率至少一项通过": {
+          "totalReturnPct": 72.98,
+          "annualizedReturnPct": 19.95,
+          "maxDrawdownPct": -33.16,
+          "sharpe": 0.739,
+          "trades": 11,
+          "winRatePct": 45.45,
+          "profitFactor": 2.611,
+          "filteredSignalsSkipped": 28
+        },
+        "RSI47-66+MACD柱为正": {
+          "totalReturnPct": 274.07,
+          "annualizedReturnPct": 54.96,
+          "maxDrawdownPct": -29.55,
+          "sharpe": 1.309,
+          "trades": 16,
+          "winRatePct": 56.25,
+          "profitFactor": 4.047,
+          "filteredSignalsSkipped": 20
+        },
+        "RSI47-66+RSI连续改善": {
+          "totalReturnPct": 309.6,
+          "annualizedReturnPct": 59.7,
+          "maxDrawdownPct": -22.46,
+          "sharpe": 1.414,
+          "trades": 15,
+          "winRatePct": 53.33,
+          "profitFactor": 4.53,
+          "filteredSignalsSkipped": 23
+        },
+        "RSI47-66+KDJ多头": {
+          "totalReturnPct": 164.25,
+          "annualizedReturnPct": 38.07,
+          "maxDrawdownPct": -31.08,
+          "sharpe": 0.985,
+          "trades": 23,
+          "winRatePct": 39.13,
+          "profitFactor": 2.431,
+          "filteredSignalsSkipped": 12
+        },
+        "RSI47-66+ATR波动率<=4%": {
+          "totalReturnPct": 151.9,
+          "annualizedReturnPct": 35.9,
+          "maxDrawdownPct": -18.66,
+          "sharpe": 1.207,
+          "trades": 9,
+          "winRatePct": 55.56,
+          "profitFactor": 6.693,
+          "filteredSignalsSkipped": 30
+        },
+        "RSI47-66+ATR波动率<=6%": {
+          "totalReturnPct": 178.23,
+          "annualizedReturnPct": 40.46,
+          "maxDrawdownPct": -31.08,
+          "sharpe": 1.038,
+          "trades": 22,
+          "winRatePct": 45.45,
+          "profitFactor": 2.568,
+          "filteredSignalsSkipped": 13
+        },
+        "RSI47-66+ATR波动率<=8%": {
+          "totalReturnPct": 171.16,
+          "annualizedReturnPct": 39.26,
+          "maxDrawdownPct": -31.08,
+          "sharpe": 1.004,
+          "trades": 23,
+          "winRatePct": 43.48,
+          "profitFactor": 2.497,
+          "filteredSignalsSkipped": 11
+        },
         "量比1.2-1.8+MACD柱改善": {
           "totalReturnPct": 31.83,
           "annualizedReturnPct": 9.61,
@@ -36493,16 +39951,6 @@
           "winRatePct": 40.91,
           "profitFactor": 2.495,
           "filteredSignalsSkipped": 13
-        },
-        "RSI47-66+KDJ多头": {
-          "totalReturnPct": 164.25,
-          "annualizedReturnPct": 38.07,
-          "maxDrawdownPct": -31.08,
-          "sharpe": 0.985,
-          "trades": 23,
-          "winRatePct": 39.13,
-          "profitFactor": 2.431,
-          "filteredSignalsSkipped": 12
         },
         "RSI47-66+个股趋势过滤": {
           "totalReturnPct": 52.39,
