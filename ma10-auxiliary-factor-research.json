@@ -1,6 +1,6 @@
 {
-  "version": "ma10-auxiliary-factor-research.1",
-  "generatedAt": "2026-12-30T00:03:51.774753+00:00",
+  "version": "ma10-auxiliary-factor-research.2",
+  "generatedAt": "2026-12-30T00:08:59.071954+00:00",
   "dataAsOf": "2026-12-29",
   "universe": {
     "stocks": 88,
@@ -84,7 +84,82 @@
     "RSI45-70+KDJ多头",
     "RSI45-70+筹码获利30-70",
     "量比1.2-3+换手1.2-3",
-    "RSI45-70+量比+换手"
+    "RSI45-70+量比+换手",
+    "RSI40-65",
+    "RSI45-65",
+    "RSI50-65",
+    "RSI45-75",
+    "RSI50-75",
+    "量比1-2",
+    "换手比1-2",
+    "RSI40-65+量比1-2",
+    "RSI40-65+换手比1-2",
+    "RSI45-65+量比1-2",
+    "RSI45-65+换手比1-2",
+    "RSI50-65+量比1-2",
+    "RSI50-65+换手比1-2",
+    "RSI45-75+量比1-2",
+    "RSI45-75+换手比1-2",
+    "MACD金叉+RSI40-65+量比1-2",
+    "MACD金叉+RSI45-65+量比1-2",
+    "MACD金叉+RSI50-65+量比1-2",
+    "MACD金叉+RSI45-75+量比1-2",
+    "量比1.2-2",
+    "换手比1.2-2",
+    "RSI40-65+量比1.2-2",
+    "RSI40-65+换手比1.2-2",
+    "RSI45-65+量比1.2-2",
+    "RSI45-65+换手比1.2-2",
+    "RSI50-65+量比1.2-2",
+    "RSI50-65+换手比1.2-2",
+    "RSI45-75+量比1.2-2",
+    "RSI45-75+换手比1.2-2",
+    "MACD金叉+RSI40-65+量比1.2-2",
+    "MACD金叉+RSI45-65+量比1.2-2",
+    "MACD金叉+RSI50-65+量比1.2-2",
+    "MACD金叉+RSI45-75+量比1.2-2",
+    "量比1.5-2.5",
+    "换手比1.5-2.5",
+    "RSI40-65+量比1.5-2.5",
+    "RSI40-65+换手比1.5-2.5",
+    "RSI45-65+量比1.5-2.5",
+    "RSI45-65+换手比1.5-2.5",
+    "RSI50-65+量比1.5-2.5",
+    "RSI50-65+换手比1.5-2.5",
+    "RSI45-75+量比1.5-2.5",
+    "RSI45-75+换手比1.5-2.5",
+    "MACD金叉+RSI40-65+量比1.5-2.5",
+    "MACD金叉+RSI45-65+量比1.5-2.5",
+    "MACD金叉+RSI50-65+量比1.5-2.5",
+    "MACD金叉+RSI45-75+量比1.5-2.5",
+    "量比1-3",
+    "换手比1-3",
+    "RSI40-65+量比1-3",
+    "RSI40-65+换手比1-3",
+    "RSI45-65+量比1-3",
+    "RSI45-65+换手比1-3",
+    "RSI50-65+量比1-3",
+    "RSI50-65+换手比1-3",
+    "RSI45-75+量比1-3",
+    "RSI45-75+换手比1-3",
+    "MACD金叉+RSI40-65+量比1-3",
+    "MACD金叉+RSI45-65+量比1-3",
+    "MACD金叉+RSI50-65+量比1-3",
+    "MACD金叉+RSI45-75+量比1-3",
+    "量比1.2-2.5",
+    "换手比1.2-2.5",
+    "RSI40-65+量比1.2-2.5",
+    "RSI40-65+换手比1.2-2.5",
+    "RSI45-65+量比1.2-2.5",
+    "RSI45-65+换手比1.2-2.5",
+    "RSI50-65+量比1.2-2.5",
+    "RSI50-65+换手比1.2-2.5",
+    "RSI45-75+量比1.2-2.5",
+    "RSI45-75+换手比1.2-2.5",
+    "MACD金叉+RSI40-65+量比1.2-2.5",
+    "MACD金叉+RSI45-65+量比1.2-2.5",
+    "MACD金叉+RSI50-65+量比1.2-2.5",
+    "MACD金叉+RSI45-75+量比1.2-2.5"
   ],
   "results": {
     "MA10基准": {
@@ -506,9 +581,1342 @@
         "sideways": 76.54,
         "unknown": -4.57
       }
+    },
+    "RSI40-65": {
+      "totalReturnPct": 124.95,
+      "annualizedReturnPct": 30.84,
+      "maxDrawdownPct": -16.08,
+      "sharpe": 1.26,
+      "trades": 290,
+      "winRatePct": 40.0,
+      "profitFactor": 1.693,
+      "marketRegimeReturnsPct": {
+        "bull": 42.43,
+        "bear": 2.23,
+        "sideways": 66.27,
+        "unknown": -7.08
+      }
+    },
+    "RSI45-65": {
+      "totalReturnPct": 115.0,
+      "annualizedReturnPct": 28.89,
+      "maxDrawdownPct": -16.7,
+      "sharpe": 1.176,
+      "trades": 284,
+      "winRatePct": 41.55,
+      "profitFactor": 1.673,
+      "marketRegimeReturnsPct": {
+        "bull": 43.11,
+        "bear": 3.49,
+        "sideways": 58.17,
+        "unknown": -8.22
+      }
+    },
+    "RSI50-65": {
+      "totalReturnPct": 111.2,
+      "annualizedReturnPct": 28.13,
+      "maxDrawdownPct": -14.57,
+      "sharpe": 1.229,
+      "trades": 276,
+      "winRatePct": 39.13,
+      "profitFactor": 1.681,
+      "marketRegimeReturnsPct": {
+        "bull": 61.18,
+        "bear": -8.22,
+        "sideways": 41.29,
+        "unknown": 1.05
+      }
+    },
+    "RSI45-75": {
+      "totalReturnPct": 101.65,
+      "annualizedReturnPct": 26.18,
+      "maxDrawdownPct": -14.72,
+      "sharpe": 1.083,
+      "trades": 286,
+      "winRatePct": 37.76,
+      "profitFactor": 1.502,
+      "marketRegimeReturnsPct": {
+        "bull": 31.72,
+        "bear": 4.2,
+        "sideways": 52.96,
+        "unknown": -3.95
+      }
+    },
+    "RSI50-75": {
+      "totalReturnPct": 112.99,
+      "annualizedReturnPct": 28.49,
+      "maxDrawdownPct": -25.39,
+      "sharpe": 1.12,
+      "trades": 267,
+      "winRatePct": 38.95,
+      "profitFactor": 1.637,
+      "marketRegimeReturnsPct": {
+        "bull": 65.48,
+        "bear": -10.2,
+        "sideways": 43.06,
+        "unknown": 0.18
+      }
+    },
+    "量比1-2": {
+      "totalReturnPct": 166.8,
+      "annualizedReturnPct": 38.46,
+      "maxDrawdownPct": -18.92,
+      "sharpe": 1.474,
+      "trades": 273,
+      "winRatePct": 39.93,
+      "profitFactor": 1.988,
+      "marketRegimeReturnsPct": {
+        "bull": 90.65,
+        "bear": 10.57,
+        "sideways": 47.56,
+        "unknown": -14.23
+      }
+    },
+    "换手比1-2": {
+      "totalReturnPct": 178.9,
+      "annualizedReturnPct": 40.51,
+      "maxDrawdownPct": -18.92,
+      "sharpe": 1.542,
+      "trades": 271,
+      "winRatePct": 41.7,
+      "profitFactor": 2.077,
+      "marketRegimeReturnsPct": {
+        "bull": 89.74,
+        "bear": 14.58,
+        "sideways": 49.58,
+        "unknown": -14.23
+      }
+    },
+    "RSI40-65+量比1-2": {
+      "totalReturnPct": 101.03,
+      "annualizedReturnPct": 26.05,
+      "maxDrawdownPct": -14.26,
+      "sharpe": 1.126,
+      "trades": 276,
+      "winRatePct": 39.13,
+      "profitFactor": 1.634,
+      "marketRegimeReturnsPct": {
+        "bull": 46.01,
+        "bear": 7.57,
+        "sideways": 41.1,
+        "unknown": -9.29
+      }
+    },
+    "RSI40-65+换手比1-2": {
+      "totalReturnPct": 114.24,
+      "annualizedReturnPct": 28.74,
+      "maxDrawdownPct": -14.26,
+      "sharpe": 1.262,
+      "trades": 276,
+      "winRatePct": 40.58,
+      "profitFactor": 1.756,
+      "marketRegimeReturnsPct": {
+        "bull": 44.21,
+        "bear": 9.9,
+        "sideways": 49.03,
+        "unknown": -9.29
+      }
+    },
+    "RSI45-65+量比1-2": {
+      "totalReturnPct": 87.44,
+      "annualizedReturnPct": 23.16,
+      "maxDrawdownPct": -14.42,
+      "sharpe": 1.028,
+      "trades": 273,
+      "winRatePct": 39.19,
+      "profitFactor": 1.544,
+      "marketRegimeReturnsPct": {
+        "bull": 52.71,
+        "bear": 3.59,
+        "sideways": 27.0,
+        "unknown": -6.71
+      }
+    },
+    "RSI45-65+换手比1-2": {
+      "totalReturnPct": 99.51,
+      "annualizedReturnPct": 25.74,
+      "maxDrawdownPct": -13.54,
+      "sharpe": 1.162,
+      "trades": 274,
+      "winRatePct": 40.51,
+      "profitFactor": 1.653,
+      "marketRegimeReturnsPct": {
+        "bull": 50.37,
+        "bear": 5.48,
+        "sideways": 34.82,
+        "unknown": -6.71
+      }
+    },
+    "RSI50-65+量比1-2": {
+      "totalReturnPct": 125.98,
+      "annualizedReturnPct": 31.04,
+      "maxDrawdownPct": -16.34,
+      "sharpe": 1.368,
+      "trades": 256,
+      "winRatePct": 43.36,
+      "profitFactor": 1.875,
+      "marketRegimeReturnsPct": {
+        "bull": 66.65,
+        "bear": -1.85,
+        "sideways": 30.6,
+        "unknown": 5.79
+      }
+    },
+    "RSI50-65+换手比1-2": {
+      "totalReturnPct": 125.08,
+      "annualizedReturnPct": 30.87,
+      "maxDrawdownPct": -15.57,
+      "sharpe": 1.363,
+      "trades": 259,
+      "winRatePct": 42.86,
+      "profitFactor": 1.874,
+      "marketRegimeReturnsPct": {
+        "bull": 67.17,
+        "bear": -0.9,
+        "sideways": 28.43,
+        "unknown": 5.79
+      }
+    },
+    "RSI45-75+量比1-2": {
+      "totalReturnPct": 137.72,
+      "annualizedReturnPct": 33.26,
+      "maxDrawdownPct": -15.47,
+      "sharpe": 1.323,
+      "trades": 275,
+      "winRatePct": 38.55,
+      "profitFactor": 1.763,
+      "marketRegimeReturnsPct": {
+        "bull": 80.47,
+        "bear": 1.42,
+        "sideways": 40.48,
+        "unknown": -7.54
+      }
+    },
+    "RSI45-75+换手比1-2": {
+      "totalReturnPct": 146.53,
+      "annualizedReturnPct": 34.88,
+      "maxDrawdownPct": -15.33,
+      "sharpe": 1.368,
+      "trades": 280,
+      "winRatePct": 39.29,
+      "profitFactor": 1.803,
+      "marketRegimeReturnsPct": {
+        "bull": 84.0,
+        "bear": 2.74,
+        "sideways": 42.73,
+        "unknown": -8.63
+      }
+    },
+    "MACD金叉+RSI40-65+量比1-2": {
+      "totalReturnPct": 166.33,
+      "annualizedReturnPct": 38.38,
+      "maxDrawdownPct": -9.53,
+      "sharpe": 1.687,
+      "trades": 184,
+      "winRatePct": 41.85,
+      "profitFactor": 2.567,
+      "marketRegimeReturnsPct": {
+        "bull": 71.27,
+        "bear": 2.01,
+        "sideways": 50.88,
+        "unknown": 1.03
+      }
+    },
+    "MACD金叉+RSI45-65+量比1-2": {
+      "totalReturnPct": 148.07,
+      "annualizedReturnPct": 35.15,
+      "maxDrawdownPct": -10.23,
+      "sharpe": 1.555,
+      "trades": 177,
+      "winRatePct": 40.68,
+      "profitFactor": 2.378,
+      "marketRegimeReturnsPct": {
+        "bull": 74.93,
+        "bear": -5.09,
+        "sideways": 45.95,
+        "unknown": 2.38
+      }
+    },
+    "MACD金叉+RSI50-65+量比1-2": {
+      "totalReturnPct": 102.76,
+      "annualizedReturnPct": 26.41,
+      "maxDrawdownPct": -14.28,
+      "sharpe": 1.261,
+      "trades": 159,
+      "winRatePct": 41.51,
+      "profitFactor": 2.058,
+      "marketRegimeReturnsPct": {
+        "bull": 55.21,
+        "bear": -9.51,
+        "sideways": 43.61,
+        "unknown": 0.52
+      }
+    },
+    "MACD金叉+RSI45-75+量比1-2": {
+      "totalReturnPct": 182.75,
+      "annualizedReturnPct": 41.15,
+      "maxDrawdownPct": -14.3,
+      "sharpe": 1.68,
+      "trades": 187,
+      "winRatePct": 39.04,
+      "profitFactor": 2.45,
+      "marketRegimeReturnsPct": {
+        "bull": 110.31,
+        "bear": 6.2,
+        "sideways": 24.77,
+        "unknown": 1.46
+      }
+    },
+    "量比1.2-2": {
+      "totalReturnPct": 207.68,
+      "annualizedReturnPct": 45.16,
+      "maxDrawdownPct": -13.01,
+      "sharpe": 1.835,
+      "trades": 247,
+      "winRatePct": 43.32,
+      "profitFactor": 2.338,
+      "marketRegimeReturnsPct": {
+        "bull": 88.92,
+        "bear": 9.38,
+        "sideways": 56.65,
+        "unknown": -4.95
+      }
+    },
+    "换手比1.2-2": {
+      "totalReturnPct": 195.2,
+      "annualizedReturnPct": 43.18,
+      "maxDrawdownPct": -13.67,
+      "sharpe": 1.747,
+      "trades": 242,
+      "winRatePct": 43.8,
+      "profitFactor": 2.293,
+      "marketRegimeReturnsPct": {
+        "bull": 101.04,
+        "bear": 7.59,
+        "sideways": 45.74,
+        "unknown": -6.36
+      }
+    },
+    "RSI40-65+量比1.2-2": {
+      "totalReturnPct": 177.14,
+      "annualizedReturnPct": 40.21,
+      "maxDrawdownPct": -11.44,
+      "sharpe": 1.782,
+      "trades": 244,
+      "winRatePct": 43.44,
+      "profitFactor": 2.32,
+      "marketRegimeReturnsPct": {
+        "bull": 50.1,
+        "bear": 9.34,
+        "sideways": 71.21,
+        "unknown": -1.37
+      }
+    },
+    "RSI40-65+换手比1.2-2": {
+      "totalReturnPct": 158.48,
+      "annualizedReturnPct": 37.01,
+      "maxDrawdownPct": -12.17,
+      "sharpe": 1.648,
+      "trades": 242,
+      "winRatePct": 43.8,
+      "profitFactor": 2.188,
+      "marketRegimeReturnsPct": {
+        "bull": 54.83,
+        "bear": 7.1,
+        "sideways": 62.77,
+        "unknown": -4.24
+      }
+    },
+    "RSI45-65+量比1.2-2": {
+      "totalReturnPct": 179.65,
+      "annualizedReturnPct": 40.63,
+      "maxDrawdownPct": -11.14,
+      "sharpe": 1.823,
+      "trades": 236,
+      "winRatePct": 43.64,
+      "profitFactor": 2.497,
+      "marketRegimeReturnsPct": {
+        "bull": 53.34,
+        "bear": 12.22,
+        "sideways": 64.43,
+        "unknown": -1.17
+      }
+    },
+    "RSI45-65+换手比1.2-2": {
+      "totalReturnPct": 176.33,
+      "annualizedReturnPct": 40.08,
+      "maxDrawdownPct": -11.09,
+      "sharpe": 1.803,
+      "trades": 234,
+      "winRatePct": 44.44,
+      "profitFactor": 2.494,
+      "marketRegimeReturnsPct": {
+        "bull": 52.42,
+        "bear": 12.25,
+        "sideways": 63.11,
+        "unknown": -0.98
+      }
+    },
+    "RSI50-65+量比1.2-2": {
+      "totalReturnPct": 156.61,
+      "annualizedReturnPct": 36.68,
+      "maxDrawdownPct": -11.95,
+      "sharpe": 1.639,
+      "trades": 221,
+      "winRatePct": 45.7,
+      "profitFactor": 2.355,
+      "marketRegimeReturnsPct": {
+        "bull": 65.09,
+        "bear": 2.93,
+        "sideways": 44.0,
+        "unknown": 4.87
+      }
+    },
+    "RSI50-65+换手比1.2-2": {
+      "totalReturnPct": 159.81,
+      "annualizedReturnPct": 37.24,
+      "maxDrawdownPct": -11.92,
+      "sharpe": 1.669,
+      "trades": 219,
+      "winRatePct": 45.66,
+      "profitFactor": 2.389,
+      "marketRegimeReturnsPct": {
+        "bull": 69.18,
+        "bear": 3.77,
+        "sideways": 40.91,
+        "unknown": 5.02
+      }
+    },
+    "RSI45-75+量比1.2-2": {
+      "totalReturnPct": 201.85,
+      "annualizedReturnPct": 44.24,
+      "maxDrawdownPct": -14.99,
+      "sharpe": 1.817,
+      "trades": 241,
+      "winRatePct": 42.32,
+      "profitFactor": 2.383,
+      "marketRegimeReturnsPct": {
+        "bull": 88.99,
+        "bear": 9.7,
+        "sideways": 50.29,
+        "unknown": -3.12
+      }
+    },
+    "RSI45-75+换手比1.2-2": {
+      "totalReturnPct": 184.11,
+      "annualizedReturnPct": 41.37,
+      "maxDrawdownPct": -13.39,
+      "sharpe": 1.752,
+      "trades": 240,
+      "winRatePct": 41.67,
+      "profitFactor": 2.267,
+      "marketRegimeReturnsPct": {
+        "bull": 75.39,
+        "bear": 11.17,
+        "sideways": 48.01,
+        "unknown": -1.55
+      }
+    },
+    "MACD金叉+RSI40-65+量比1.2-2": {
+      "totalReturnPct": 103.08,
+      "annualizedReturnPct": 26.48,
+      "maxDrawdownPct": -9.54,
+      "sharpe": 1.428,
+      "trades": 151,
+      "winRatePct": 45.03,
+      "profitFactor": 2.298,
+      "marketRegimeReturnsPct": {
+        "bull": 39.43,
+        "bear": 7.25,
+        "sideways": 37.48,
+        "unknown": -1.23
+      }
+    },
+    "MACD金叉+RSI45-65+量比1.2-2": {
+      "totalReturnPct": 130.51,
+      "annualizedReturnPct": 31.91,
+      "maxDrawdownPct": -9.48,
+      "sharpe": 1.472,
+      "trades": 143,
+      "winRatePct": 44.06,
+      "profitFactor": 2.713,
+      "marketRegimeReturnsPct": {
+        "bull": 34.18,
+        "bear": 6.76,
+        "sideways": 61.56,
+        "unknown": -0.4
+      }
+    },
+    "MACD金叉+RSI50-65+量比1.2-2": {
+      "totalReturnPct": 93.48,
+      "annualizedReturnPct": 24.46,
+      "maxDrawdownPct": -10.78,
+      "sharpe": 1.294,
+      "trades": 125,
+      "winRatePct": 44.0,
+      "profitFactor": 2.36,
+      "marketRegimeReturnsPct": {
+        "bull": 35.15,
+        "bear": 5.75,
+        "sideways": 40.73,
+        "unknown": -3.81
+      }
+    },
+    "MACD金叉+RSI45-75+量比1.2-2": {
+      "totalReturnPct": 151.9,
+      "annualizedReturnPct": 35.84,
+      "maxDrawdownPct": -10.39,
+      "sharpe": 1.666,
+      "trades": 155,
+      "winRatePct": 42.58,
+      "profitFactor": 2.639,
+      "marketRegimeReturnsPct": {
+        "bull": 83.48,
+        "bear": 7.94,
+        "sideways": 29.7,
+        "unknown": -1.93
+      }
+    },
+    "量比1.5-2.5": {
+      "totalReturnPct": 84.79,
+      "annualizedReturnPct": 22.58,
+      "maxDrawdownPct": -14.86,
+      "sharpe": 0.997,
+      "trades": 217,
+      "winRatePct": 41.47,
+      "profitFactor": 1.59,
+      "marketRegimeReturnsPct": {
+        "bull": 44.04,
+        "bear": -0.34,
+        "sideways": 27.87,
+        "unknown": 0.67
+      }
+    },
+    "换手比1.5-2.5": {
+      "totalReturnPct": 95.48,
+      "annualizedReturnPct": 24.89,
+      "maxDrawdownPct": -14.07,
+      "sharpe": 1.11,
+      "trades": 217,
+      "winRatePct": 41.94,
+      "profitFactor": 1.68,
+      "marketRegimeReturnsPct": {
+        "bull": 41.28,
+        "bear": -0.08,
+        "sideways": 37.54,
+        "unknown": 0.67
+      }
+    },
+    "RSI40-65+量比1.5-2.5": {
+      "totalReturnPct": 41.35,
+      "annualizedReturnPct": 12.16,
+      "maxDrawdownPct": -20.58,
+      "sharpe": 0.61,
+      "trades": 213,
+      "winRatePct": 36.15,
+      "profitFactor": 1.303,
+      "marketRegimeReturnsPct": {
+        "bull": 19.77,
+        "bear": -3.24,
+        "sideways": 26.47,
+        "unknown": -3.57
+      }
+    },
+    "RSI40-65+换手比1.5-2.5": {
+      "totalReturnPct": 57.16,
+      "annualizedReturnPct": 16.17,
+      "maxDrawdownPct": -18.82,
+      "sharpe": 0.785,
+      "trades": 212,
+      "winRatePct": 36.79,
+      "profitFactor": 1.424,
+      "marketRegimeReturnsPct": {
+        "bull": 16.44,
+        "bear": -2.37,
+        "sideways": 43.36,
+        "unknown": -3.57
+      }
+    },
+    "RSI45-65+量比1.5-2.5": {
+      "totalReturnPct": 48.06,
+      "annualizedReturnPct": 13.9,
+      "maxDrawdownPct": -20.94,
+      "sharpe": 0.68,
+      "trades": 208,
+      "winRatePct": 36.54,
+      "profitFactor": 1.328,
+      "marketRegimeReturnsPct": {
+        "bull": 26.18,
+        "bear": -3.99,
+        "sideways": 26.75,
+        "unknown": -3.57
+      }
+    },
+    "RSI45-65+换手比1.5-2.5": {
+      "totalReturnPct": 64.01,
+      "annualizedReturnPct": 17.83,
+      "maxDrawdownPct": -19.14,
+      "sharpe": 0.853,
+      "trades": 207,
+      "winRatePct": 37.2,
+      "profitFactor": 1.452,
+      "marketRegimeReturnsPct": {
+        "bull": 22.49,
+        "bear": -3.41,
+        "sideways": 43.76,
+        "unknown": -3.57
+      }
+    },
+    "RSI50-65+量比1.5-2.5": {
+      "totalReturnPct": 46.72,
+      "annualizedReturnPct": 13.55,
+      "maxDrawdownPct": -21.17,
+      "sharpe": 0.688,
+      "trades": 197,
+      "winRatePct": 37.06,
+      "profitFactor": 1.339,
+      "marketRegimeReturnsPct": {
+        "bull": 23.12,
+        "bear": -6.48,
+        "sideways": 29.31,
+        "unknown": -1.46
+      }
+    },
+    "RSI50-65+换手比1.5-2.5": {
+      "totalReturnPct": 64.67,
+      "annualizedReturnPct": 17.98,
+      "maxDrawdownPct": -18.5,
+      "sharpe": 0.893,
+      "trades": 194,
+      "winRatePct": 38.14,
+      "profitFactor": 1.496,
+      "marketRegimeReturnsPct": {
+        "bull": 19.64,
+        "bear": -4.9,
+        "sideways": 46.88,
+        "unknown": -1.46
+      }
+    },
+    "RSI45-75+量比1.5-2.5": {
+      "totalReturnPct": 71.23,
+      "annualizedReturnPct": 19.52,
+      "maxDrawdownPct": -15.72,
+      "sharpe": 0.887,
+      "trades": 212,
+      "winRatePct": 41.51,
+      "profitFactor": 1.483,
+      "marketRegimeReturnsPct": {
+        "bull": 30.98,
+        "bear": -1.65,
+        "sideways": 32.04,
+        "unknown": 0.67
+      }
+    },
+    "RSI45-75+换手比1.5-2.5": {
+      "totalReturnPct": 81.91,
+      "annualizedReturnPct": 21.95,
+      "maxDrawdownPct": -12.88,
+      "sharpe": 1.006,
+      "trades": 212,
+      "winRatePct": 41.98,
+      "profitFactor": 1.57,
+      "marketRegimeReturnsPct": {
+        "bull": 28.88,
+        "bear": -1.41,
+        "sideways": 42.21,
+        "unknown": 0.67
+      }
+    },
+    "MACD金叉+RSI40-65+量比1.5-2.5": {
+      "totalReturnPct": 75.29,
+      "annualizedReturnPct": 20.46,
+      "maxDrawdownPct": -8.8,
+      "sharpe": 1.168,
+      "trades": 97,
+      "winRatePct": 48.45,
+      "profitFactor": 2.44,
+      "marketRegimeReturnsPct": {
+        "bull": 15.46,
+        "bear": 0.04,
+        "sideways": 55.02,
+        "unknown": -2.11
+      }
+    },
+    "MACD金叉+RSI45-65+量比1.5-2.5": {
+      "totalReturnPct": 87.8,
+      "annualizedReturnPct": 23.24,
+      "maxDrawdownPct": -8.1,
+      "sharpe": 1.178,
+      "trades": 94,
+      "winRatePct": 47.87,
+      "profitFactor": 2.699,
+      "marketRegimeReturnsPct": {
+        "bull": 11.66,
+        "bear": -0.01,
+        "sideways": 71.81,
+        "unknown": -2.11
+      }
+    },
+    "MACD金叉+RSI50-65+量比1.5-2.5": {
+      "totalReturnPct": 52.58,
+      "annualizedReturnPct": 15.04,
+      "maxDrawdownPct": -7.9,
+      "sharpe": 0.939,
+      "trades": 84,
+      "winRatePct": 46.43,
+      "profitFactor": 2.106,
+      "marketRegimeReturnsPct": {
+        "bull": 9.54,
+        "bear": -1.01,
+        "sideways": 46.11,
+        "unknown": -3.7
+      }
+    },
+    "MACD金叉+RSI45-75+量比1.5-2.5": {
+      "totalReturnPct": 121.71,
+      "annualizedReturnPct": 30.21,
+      "maxDrawdownPct": -9.07,
+      "sharpe": 1.558,
+      "trades": 112,
+      "winRatePct": 48.21,
+      "profitFactor": 2.78,
+      "marketRegimeReturnsPct": {
+        "bull": 49.57,
+        "bear": 3.97,
+        "sideways": 45.51,
+        "unknown": -2.02
+      }
+    },
+    "量比1-3": {
+      "totalReturnPct": 174.62,
+      "annualizedReturnPct": 39.79,
+      "maxDrawdownPct": -20.24,
+      "sharpe": 1.443,
+      "trades": 264,
+      "winRatePct": 40.91,
+      "profitFactor": 2.022,
+      "marketRegimeReturnsPct": {
+        "bull": 100.83,
+        "bear": 6.97,
+        "sideways": 34.61,
+        "unknown": -5.04
+      }
+    },
+    "换手比1-3": {
+      "totalReturnPct": 177.41,
+      "annualizedReturnPct": 40.26,
+      "maxDrawdownPct": -20.24,
+      "sharpe": 1.467,
+      "trades": 266,
+      "winRatePct": 41.35,
+      "profitFactor": 2.029,
+      "marketRegimeReturnsPct": {
+        "bull": 96.47,
+        "bear": 5.56,
+        "sideways": 40.86,
+        "unknown": -5.04
+      }
+    },
+    "RSI40-65+量比1-3": {
+      "totalReturnPct": 115.32,
+      "annualizedReturnPct": 28.96,
+      "maxDrawdownPct": -17.02,
+      "sharpe": 1.179,
+      "trades": 270,
+      "winRatePct": 40.0,
+      "profitFactor": 1.706,
+      "marketRegimeReturnsPct": {
+        "bull": 33.95,
+        "bear": 1.88,
+        "sideways": 61.89,
+        "unknown": -2.54
+      }
+    },
+    "RSI40-65+换手比1-3": {
+      "totalReturnPct": 130.48,
+      "annualizedReturnPct": 31.9,
+      "maxDrawdownPct": -16.89,
+      "sharpe": 1.315,
+      "trades": 268,
+      "winRatePct": 41.79,
+      "profitFactor": 1.826,
+      "marketRegimeReturnsPct": {
+        "bull": 29.52,
+        "bear": 2.52,
+        "sideways": 78.09,
+        "unknown": -2.54
+      }
+    },
+    "RSI45-65+量比1-3": {
+      "totalReturnPct": 116.59,
+      "annualizedReturnPct": 29.21,
+      "maxDrawdownPct": -15.47,
+      "sharpe": 1.185,
+      "trades": 268,
+      "winRatePct": 39.93,
+      "profitFactor": 1.758,
+      "marketRegimeReturnsPct": {
+        "bull": 39.59,
+        "bear": 1.89,
+        "sideways": 64.6,
+        "unknown": -7.48
+      }
+    },
+    "RSI45-65+换手比1-3": {
+      "totalReturnPct": 130.52,
+      "annualizedReturnPct": 31.91,
+      "maxDrawdownPct": -15.36,
+      "sharpe": 1.309,
+      "trades": 267,
+      "winRatePct": 41.57,
+      "profitFactor": 1.869,
+      "marketRegimeReturnsPct": {
+        "bull": 34.59,
+        "bear": 2.46,
+        "sideways": 80.69,
+        "unknown": -7.48
+      }
+    },
+    "RSI50-65+量比1-3": {
+      "totalReturnPct": 111.74,
+      "annualizedReturnPct": 28.24,
+      "maxDrawdownPct": -19.22,
+      "sharpe": 1.16,
+      "trades": 256,
+      "winRatePct": 42.58,
+      "profitFactor": 1.739,
+      "marketRegimeReturnsPct": {
+        "bull": 54.13,
+        "bear": -8.96,
+        "sideways": 47.56,
+        "unknown": 2.26
+      }
+    },
+    "RSI50-65+换手比1-3": {
+      "totalReturnPct": 116.14,
+      "annualizedReturnPct": 29.12,
+      "maxDrawdownPct": -17.28,
+      "sharpe": 1.203,
+      "trades": 257,
+      "winRatePct": 43.19,
+      "profitFactor": 1.751,
+      "marketRegimeReturnsPct": {
+        "bull": 50.66,
+        "bear": -7.67,
+        "sideways": 51.95,
+        "unknown": 2.26
+      }
+    },
+    "RSI45-75+量比1-3": {
+      "totalReturnPct": 161.79,
+      "annualizedReturnPct": 37.59,
+      "maxDrawdownPct": -20.19,
+      "sharpe": 1.393,
+      "trades": 267,
+      "winRatePct": 39.33,
+      "profitFactor": 1.948,
+      "marketRegimeReturnsPct": {
+        "bull": 106.6,
+        "bear": -4.84,
+        "sideways": 37.07,
+        "unknown": -2.86
+      }
+    },
+    "RSI45-75+换手比1-3": {
+      "totalReturnPct": 169.44,
+      "annualizedReturnPct": 38.91,
+      "maxDrawdownPct": -20.19,
+      "sharpe": 1.444,
+      "trades": 267,
+      "winRatePct": 40.45,
+      "profitFactor": 2.0,
+      "marketRegimeReturnsPct": {
+        "bull": 101.3,
+        "bear": -4.46,
+        "sideways": 44.22,
+        "unknown": -2.86
+      }
+    },
+    "MACD金叉+RSI40-65+量比1-3": {
+      "totalReturnPct": 185.53,
+      "annualizedReturnPct": 41.61,
+      "maxDrawdownPct": -9.62,
+      "sharpe": 1.84,
+      "trades": 187,
+      "winRatePct": 44.39,
+      "profitFactor": 2.768,
+      "marketRegimeReturnsPct": {
+        "bull": 67.08,
+        "bear": 4.15,
+        "sideways": 59.8,
+        "unknown": 2.68
+      }
+    },
+    "MACD金叉+RSI45-65+量比1-3": {
+      "totalReturnPct": 183.45,
+      "annualizedReturnPct": 41.26,
+      "maxDrawdownPct": -9.58,
+      "sharpe": 1.725,
+      "trades": 180,
+      "winRatePct": 42.78,
+      "profitFactor": 2.746,
+      "marketRegimeReturnsPct": {
+        "bull": 63.89,
+        "bear": 2.78,
+        "sideways": 62.19,
+        "unknown": 3.75
+      }
+    },
+    "MACD金叉+RSI50-65+量比1-3": {
+      "totalReturnPct": 134.46,
+      "annualizedReturnPct": 32.65,
+      "maxDrawdownPct": -11.59,
+      "sharpe": 1.452,
+      "trades": 167,
+      "winRatePct": 43.71,
+      "profitFactor": 2.362,
+      "marketRegimeReturnsPct": {
+        "bull": 44.93,
+        "bear": -0.29,
+        "sideways": 56.76,
+        "unknown": 3.49
+      }
+    },
+    "MACD金叉+RSI45-75+量比1-3": {
+      "totalReturnPct": 193.04,
+      "annualizedReturnPct": 42.83,
+      "maxDrawdownPct": -12.8,
+      "sharpe": 1.719,
+      "trades": 198,
+      "winRatePct": 40.4,
+      "profitFactor": 2.428,
+      "marketRegimeReturnsPct": {
+        "bull": 103.44,
+        "bear": 6.65,
+        "sideways": 35.36,
+        "unknown": -0.23
+      }
+    },
+    "量比1.2-2.5": {
+      "totalReturnPct": 136.5,
+      "annualizedReturnPct": 33.03,
+      "maxDrawdownPct": -18.14,
+      "sharpe": 1.318,
+      "trades": 256,
+      "winRatePct": 42.58,
+      "profitFactor": 1.83,
+      "marketRegimeReturnsPct": {
+        "bull": 54.11,
+        "bear": -0.43,
+        "sideways": 56.08,
+        "unknown": -1.25
+      }
+    },
+    "换手比1.2-2.5": {
+      "totalReturnPct": 176.92,
+      "annualizedReturnPct": 40.18,
+      "maxDrawdownPct": -16.49,
+      "sharpe": 1.577,
+      "trades": 249,
+      "winRatePct": 45.38,
+      "profitFactor": 2.171,
+      "marketRegimeReturnsPct": {
+        "bull": 60.21,
+        "bear": 0.4,
+        "sideways": 69.3,
+        "unknown": 1.69
+      }
+    },
+    "RSI40-65+量比1.2-2.5": {
+      "totalReturnPct": 119.96,
+      "annualizedReturnPct": 29.87,
+      "maxDrawdownPct": -15.12,
+      "sharpe": 1.317,
+      "trades": 251,
+      "winRatePct": 41.83,
+      "profitFactor": 1.783,
+      "marketRegimeReturnsPct": {
+        "bull": 23.74,
+        "bear": 5.61,
+        "sideways": 70.26,
+        "unknown": -1.14
+      }
+    },
+    "RSI40-65+换手比1.2-2.5": {
+      "totalReturnPct": 117.88,
+      "annualizedReturnPct": 29.46,
+      "maxDrawdownPct": -14.95,
+      "sharpe": 1.286,
+      "trades": 247,
+      "winRatePct": 41.7,
+      "profitFactor": 1.776,
+      "marketRegimeReturnsPct": {
+        "bull": 37.09,
+        "bear": 1.94,
+        "sideways": 60.47,
+        "unknown": -2.84
+      }
+    },
+    "RSI45-65+量比1.2-2.5": {
+      "totalReturnPct": 144.83,
+      "annualizedReturnPct": 34.57,
+      "maxDrawdownPct": -12.33,
+      "sharpe": 1.484,
+      "trades": 243,
+      "winRatePct": 42.8,
+      "profitFactor": 2.06,
+      "marketRegimeReturnsPct": {
+        "bull": 34.22,
+        "bear": 5.88,
+        "sideways": 72.26,
+        "unknown": 0.01
+      }
+    },
+    "RSI45-65+换手比1.2-2.5": {
+      "totalReturnPct": 148.79,
+      "annualizedReturnPct": 35.28,
+      "maxDrawdownPct": -12.74,
+      "sharpe": 1.49,
+      "trades": 238,
+      "winRatePct": 44.12,
+      "profitFactor": 2.131,
+      "marketRegimeReturnsPct": {
+        "bull": 40.94,
+        "bear": 5.47,
+        "sideways": 72.27,
+        "unknown": -2.84
+      }
+    },
+    "RSI50-65+量比1.2-2.5": {
+      "totalReturnPct": 129.33,
+      "annualizedReturnPct": 31.68,
+      "maxDrawdownPct": -14.56,
+      "sharpe": 1.382,
+      "trades": 230,
+      "winRatePct": 44.35,
+      "profitFactor": 1.983,
+      "marketRegimeReturnsPct": {
+        "bull": 30.42,
+        "bear": 0.52,
+        "sideways": 72.74,
+        "unknown": 1.28
+      }
+    },
+    "RSI50-65+换手比1.2-2.5": {
+      "totalReturnPct": 133.61,
+      "annualizedReturnPct": 32.49,
+      "maxDrawdownPct": -15.22,
+      "sharpe": 1.389,
+      "trades": 227,
+      "winRatePct": 45.37,
+      "profitFactor": 2.043,
+      "marketRegimeReturnsPct": {
+        "bull": 37.28,
+        "bear": 0.93,
+        "sideways": 71.1,
+        "unknown": -1.46
+      }
+    },
+    "RSI45-75+量比1.2-2.5": {
+      "totalReturnPct": 132.75,
+      "annualizedReturnPct": 32.33,
+      "maxDrawdownPct": -18.08,
+      "sharpe": 1.335,
+      "trades": 250,
+      "winRatePct": 42.8,
+      "profitFactor": 1.835,
+      "marketRegimeReturnsPct": {
+        "bull": 40.85,
+        "bear": 1.46,
+        "sideways": 62.86,
+        "unknown": 0.01
+      }
+    },
+    "RSI45-75+换手比1.2-2.5": {
+      "totalReturnPct": 132.17,
+      "annualizedReturnPct": 32.22,
+      "maxDrawdownPct": -16.0,
+      "sharpe": 1.367,
+      "trades": 245,
+      "winRatePct": 42.86,
+      "profitFactor": 1.864,
+      "marketRegimeReturnsPct": {
+        "bull": 34.35,
+        "bear": 1.68,
+        "sideways": 64.53,
+        "unknown": 3.3
+      }
+    },
+    "MACD金叉+RSI40-65+量比1.2-2.5": {
+      "totalReturnPct": 119.31,
+      "annualizedReturnPct": 29.74,
+      "maxDrawdownPct": -9.67,
+      "sharpe": 1.548,
+      "trades": 164,
+      "winRatePct": 46.34,
+      "profitFactor": 2.383,
+      "marketRegimeReturnsPct": {
+        "bull": 41.21,
+        "bear": 5.43,
+        "sideways": 47.15,
+        "unknown": 0.11
+      }
+    },
+    "MACD金叉+RSI45-65+量比1.2-2.5": {
+      "totalReturnPct": 146.97,
+      "annualizedReturnPct": 34.96,
+      "maxDrawdownPct": -9.62,
+      "sharpe": 1.582,
+      "trades": 154,
+      "winRatePct": 45.45,
+      "profitFactor": 2.783,
+      "marketRegimeReturnsPct": {
+        "bull": 35.97,
+        "bear": 4.95,
+        "sideways": 71.6,
+        "unknown": 0.85
+      }
+    },
+    "MACD金叉+RSI50-65+量比1.2-2.5": {
+      "totalReturnPct": 111.46,
+      "annualizedReturnPct": 28.19,
+      "maxDrawdownPct": -10.49,
+      "sharpe": 1.421,
+      "trades": 138,
+      "winRatePct": 45.65,
+      "profitFactor": 2.5,
+      "marketRegimeReturnsPct": {
+        "bull": 34.35,
+        "bear": 4.44,
+        "sideways": 52.17,
+        "unknown": -0.97
+      }
+    },
+    "MACD金叉+RSI45-75+量比1.2-2.5": {
+      "totalReturnPct": 179.03,
+      "annualizedReturnPct": 40.53,
+      "maxDrawdownPct": -11.0,
+      "sharpe": 1.773,
+      "trades": 169,
+      "winRatePct": 44.38,
+      "profitFactor": 2.778,
+      "marketRegimeReturnsPct": {
+        "bull": 80.38,
+        "bear": 8.24,
+        "sideways": 43.45,
+        "unknown": -0.37
+      }
     }
   },
   "rankingBySharpe": [
+    {
+      "filter": "MACD金叉+RSI40-65+量比1-3",
+      "totalReturnPct": 185.53,
+      "annualizedReturnPct": 41.61,
+      "maxDrawdownPct": -9.62,
+      "sharpe": 1.84,
+      "trades": 187,
+      "winRatePct": 44.39,
+      "profitFactor": 2.768,
+      "marketRegimeReturnsPct": {
+        "bull": 67.08,
+        "bear": 4.15,
+        "sideways": 59.8,
+        "unknown": 2.68
+      }
+    },
+    {
+      "filter": "量比1.2-2",
+      "totalReturnPct": 207.68,
+      "annualizedReturnPct": 45.16,
+      "maxDrawdownPct": -13.01,
+      "sharpe": 1.835,
+      "trades": 247,
+      "winRatePct": 43.32,
+      "profitFactor": 2.338,
+      "marketRegimeReturnsPct": {
+        "bull": 88.92,
+        "bear": 9.38,
+        "sideways": 56.65,
+        "unknown": -4.95
+      }
+    },
+    {
+      "filter": "RSI45-65+量比1.2-2",
+      "totalReturnPct": 179.65,
+      "annualizedReturnPct": 40.63,
+      "maxDrawdownPct": -11.14,
+      "sharpe": 1.823,
+      "trades": 236,
+      "winRatePct": 43.64,
+      "profitFactor": 2.497,
+      "marketRegimeReturnsPct": {
+        "bull": 53.34,
+        "bear": 12.22,
+        "sideways": 64.43,
+        "unknown": -1.17
+      }
+    },
+    {
+      "filter": "RSI45-75+量比1.2-2",
+      "totalReturnPct": 201.85,
+      "annualizedReturnPct": 44.24,
+      "maxDrawdownPct": -14.99,
+      "sharpe": 1.817,
+      "trades": 241,
+      "winRatePct": 42.32,
+      "profitFactor": 2.383,
+      "marketRegimeReturnsPct": {
+        "bull": 88.99,
+        "bear": 9.7,
+        "sideways": 50.29,
+        "unknown": -3.12
+      }
+    },
+    {
+      "filter": "RSI45-65+换手比1.2-2",
+      "totalReturnPct": 176.33,
+      "annualizedReturnPct": 40.08,
+      "maxDrawdownPct": -11.09,
+      "sharpe": 1.803,
+      "trades": 234,
+      "winRatePct": 44.44,
+      "profitFactor": 2.494,
+      "marketRegimeReturnsPct": {
+        "bull": 52.42,
+        "bear": 12.25,
+        "sideways": 63.11,
+        "unknown": -0.98
+      }
+    },
+    {
+      "filter": "RSI40-65+量比1.2-2",
+      "totalReturnPct": 177.14,
+      "annualizedReturnPct": 40.21,
+      "maxDrawdownPct": -11.44,
+      "sharpe": 1.782,
+      "trades": 244,
+      "winRatePct": 43.44,
+      "profitFactor": 2.32,
+      "marketRegimeReturnsPct": {
+        "bull": 50.1,
+        "bear": 9.34,
+        "sideways": 71.21,
+        "unknown": -1.37
+      }
+    },
+    {
+      "filter": "MACD金叉+RSI45-75+量比1.2-2.5",
+      "totalReturnPct": 179.03,
+      "annualizedReturnPct": 40.53,
+      "maxDrawdownPct": -11.0,
+      "sharpe": 1.773,
+      "trades": 169,
+      "winRatePct": 44.38,
+      "profitFactor": 2.778,
+      "marketRegimeReturnsPct": {
+        "bull": 80.38,
+        "bear": 8.24,
+        "sideways": 43.45,
+        "unknown": -0.37
+      }
+    },
+    {
+      "filter": "RSI45-75+换手比1.2-2",
+      "totalReturnPct": 184.11,
+      "annualizedReturnPct": 41.37,
+      "maxDrawdownPct": -13.39,
+      "sharpe": 1.752,
+      "trades": 240,
+      "winRatePct": 41.67,
+      "profitFactor": 2.267,
+      "marketRegimeReturnsPct": {
+        "bull": 75.39,
+        "bear": 11.17,
+        "sideways": 48.01,
+        "unknown": -1.55
+      }
+    },
+    {
+      "filter": "换手比1.2-2",
+      "totalReturnPct": 195.2,
+      "annualizedReturnPct": 43.18,
+      "maxDrawdownPct": -13.67,
+      "sharpe": 1.747,
+      "trades": 242,
+      "winRatePct": 43.8,
+      "profitFactor": 2.293,
+      "marketRegimeReturnsPct": {
+        "bull": 101.04,
+        "bear": 7.59,
+        "sideways": 45.74,
+        "unknown": -6.36
+      }
+    },
+    {
+      "filter": "MACD金叉+RSI45-65+量比1-3",
+      "totalReturnPct": 183.45,
+      "annualizedReturnPct": 41.26,
+      "maxDrawdownPct": -9.58,
+      "sharpe": 1.725,
+      "trades": 180,
+      "winRatePct": 42.78,
+      "profitFactor": 2.746,
+      "marketRegimeReturnsPct": {
+        "bull": 63.89,
+        "bear": 2.78,
+        "sideways": 62.19,
+        "unknown": 3.75
+      }
+    },
+    {
+      "filter": "MACD金叉+RSI45-75+量比1-3",
+      "totalReturnPct": 193.04,
+      "annualizedReturnPct": 42.83,
+      "maxDrawdownPct": -12.8,
+      "sharpe": 1.719,
+      "trades": 198,
+      "winRatePct": 40.4,
+      "profitFactor": 2.428,
+      "marketRegimeReturnsPct": {
+        "bull": 103.44,
+        "bear": 6.65,
+        "sideways": 35.36,
+        "unknown": -0.23
+      }
+    },
+    {
+      "filter": "MACD金叉+RSI40-65+量比1-2",
+      "totalReturnPct": 166.33,
+      "annualizedReturnPct": 38.38,
+      "maxDrawdownPct": -9.53,
+      "sharpe": 1.687,
+      "trades": 184,
+      "winRatePct": 41.85,
+      "profitFactor": 2.567,
+      "marketRegimeReturnsPct": {
+        "bull": 71.27,
+        "bear": 2.01,
+        "sideways": 50.88,
+        "unknown": 1.03
+      }
+    },
+    {
+      "filter": "MACD金叉+RSI45-75+量比1-2",
+      "totalReturnPct": 182.75,
+      "annualizedReturnPct": 41.15,
+      "maxDrawdownPct": -14.3,
+      "sharpe": 1.68,
+      "trades": 187,
+      "winRatePct": 39.04,
+      "profitFactor": 2.45,
+      "marketRegimeReturnsPct": {
+        "bull": 110.31,
+        "bear": 6.2,
+        "sideways": 24.77,
+        "unknown": 1.46
+      }
+    },
     {
       "filter": "MACD金叉",
       "totalReturnPct": 190.26,
@@ -523,6 +1931,102 @@
         "bear": 8.72,
         "sideways": 44.64,
         "unknown": -1.44
+      }
+    },
+    {
+      "filter": "RSI50-65+换手比1.2-2",
+      "totalReturnPct": 159.81,
+      "annualizedReturnPct": 37.24,
+      "maxDrawdownPct": -11.92,
+      "sharpe": 1.669,
+      "trades": 219,
+      "winRatePct": 45.66,
+      "profitFactor": 2.389,
+      "marketRegimeReturnsPct": {
+        "bull": 69.18,
+        "bear": 3.77,
+        "sideways": 40.91,
+        "unknown": 5.02
+      }
+    },
+    {
+      "filter": "MACD金叉+RSI45-75+量比1.2-2",
+      "totalReturnPct": 151.9,
+      "annualizedReturnPct": 35.84,
+      "maxDrawdownPct": -10.39,
+      "sharpe": 1.666,
+      "trades": 155,
+      "winRatePct": 42.58,
+      "profitFactor": 2.639,
+      "marketRegimeReturnsPct": {
+        "bull": 83.48,
+        "bear": 7.94,
+        "sideways": 29.7,
+        "unknown": -1.93
+      }
+    },
+    {
+      "filter": "RSI40-65+换手比1.2-2",
+      "totalReturnPct": 158.48,
+      "annualizedReturnPct": 37.01,
+      "maxDrawdownPct": -12.17,
+      "sharpe": 1.648,
+      "trades": 242,
+      "winRatePct": 43.8,
+      "profitFactor": 2.188,
+      "marketRegimeReturnsPct": {
+        "bull": 54.83,
+        "bear": 7.1,
+        "sideways": 62.77,
+        "unknown": -4.24
+      }
+    },
+    {
+      "filter": "RSI50-65+量比1.2-2",
+      "totalReturnPct": 156.61,
+      "annualizedReturnPct": 36.68,
+      "maxDrawdownPct": -11.95,
+      "sharpe": 1.639,
+      "trades": 221,
+      "winRatePct": 45.7,
+      "profitFactor": 2.355,
+      "marketRegimeReturnsPct": {
+        "bull": 65.09,
+        "bear": 2.93,
+        "sideways": 44.0,
+        "unknown": 4.87
+      }
+    },
+    {
+      "filter": "MACD金叉+RSI45-65+量比1.2-2.5",
+      "totalReturnPct": 146.97,
+      "annualizedReturnPct": 34.96,
+      "maxDrawdownPct": -9.62,
+      "sharpe": 1.582,
+      "trades": 154,
+      "winRatePct": 45.45,
+      "profitFactor": 2.783,
+      "marketRegimeReturnsPct": {
+        "bull": 35.97,
+        "bear": 4.95,
+        "sideways": 71.6,
+        "unknown": 0.85
+      }
+    },
+    {
+      "filter": "换手比1.2-2.5",
+      "totalReturnPct": 176.92,
+      "annualizedReturnPct": 40.18,
+      "maxDrawdownPct": -16.49,
+      "sharpe": 1.577,
+      "trades": 249,
+      "winRatePct": 45.38,
+      "profitFactor": 2.171,
+      "marketRegimeReturnsPct": {
+        "bull": 60.21,
+        "bear": 0.4,
+        "sideways": 69.3,
+        "unknown": 1.69
       }
     },
     {
@@ -558,6 +2062,70 @@
       }
     },
     {
+      "filter": "MACD金叉+RSI45-75+量比1.5-2.5",
+      "totalReturnPct": 121.71,
+      "annualizedReturnPct": 30.21,
+      "maxDrawdownPct": -9.07,
+      "sharpe": 1.558,
+      "trades": 112,
+      "winRatePct": 48.21,
+      "profitFactor": 2.78,
+      "marketRegimeReturnsPct": {
+        "bull": 49.57,
+        "bear": 3.97,
+        "sideways": 45.51,
+        "unknown": -2.02
+      }
+    },
+    {
+      "filter": "MACD金叉+RSI45-65+量比1-2",
+      "totalReturnPct": 148.07,
+      "annualizedReturnPct": 35.15,
+      "maxDrawdownPct": -10.23,
+      "sharpe": 1.555,
+      "trades": 177,
+      "winRatePct": 40.68,
+      "profitFactor": 2.378,
+      "marketRegimeReturnsPct": {
+        "bull": 74.93,
+        "bear": -5.09,
+        "sideways": 45.95,
+        "unknown": 2.38
+      }
+    },
+    {
+      "filter": "MACD金叉+RSI40-65+量比1.2-2.5",
+      "totalReturnPct": 119.31,
+      "annualizedReturnPct": 29.74,
+      "maxDrawdownPct": -9.67,
+      "sharpe": 1.548,
+      "trades": 164,
+      "winRatePct": 46.34,
+      "profitFactor": 2.383,
+      "marketRegimeReturnsPct": {
+        "bull": 41.21,
+        "bear": 5.43,
+        "sideways": 47.15,
+        "unknown": 0.11
+      }
+    },
+    {
+      "filter": "换手比1-2",
+      "totalReturnPct": 178.9,
+      "annualizedReturnPct": 40.51,
+      "maxDrawdownPct": -18.92,
+      "sharpe": 1.542,
+      "trades": 271,
+      "winRatePct": 41.7,
+      "profitFactor": 2.077,
+      "marketRegimeReturnsPct": {
+        "bull": 89.74,
+        "bear": 14.58,
+        "sideways": 49.58,
+        "unknown": -14.23
+      }
+    },
+    {
       "filter": "RSI45-70+换手1.2-3",
       "totalReturnPct": 159.34,
       "annualizedReturnPct": 37.16,
@@ -587,6 +2155,22 @@
         "bear": 3.88,
         "sideways": 76.54,
         "unknown": -4.57
+      }
+    },
+    {
+      "filter": "RSI45-65+换手比1.2-2.5",
+      "totalReturnPct": 148.79,
+      "annualizedReturnPct": 35.28,
+      "maxDrawdownPct": -12.74,
+      "sharpe": 1.49,
+      "trades": 238,
+      "winRatePct": 44.12,
+      "profitFactor": 2.131,
+      "marketRegimeReturnsPct": {
+        "bull": 40.94,
+        "bear": 5.47,
+        "sideways": 72.27,
+        "unknown": -2.84
       }
     },
     {
@@ -638,6 +2222,150 @@
       }
     },
     {
+      "filter": "RSI45-65+量比1.2-2.5",
+      "totalReturnPct": 144.83,
+      "annualizedReturnPct": 34.57,
+      "maxDrawdownPct": -12.33,
+      "sharpe": 1.484,
+      "trades": 243,
+      "winRatePct": 42.8,
+      "profitFactor": 2.06,
+      "marketRegimeReturnsPct": {
+        "bull": 34.22,
+        "bear": 5.88,
+        "sideways": 72.26,
+        "unknown": 0.01
+      }
+    },
+    {
+      "filter": "量比1-2",
+      "totalReturnPct": 166.8,
+      "annualizedReturnPct": 38.46,
+      "maxDrawdownPct": -18.92,
+      "sharpe": 1.474,
+      "trades": 273,
+      "winRatePct": 39.93,
+      "profitFactor": 1.988,
+      "marketRegimeReturnsPct": {
+        "bull": 90.65,
+        "bear": 10.57,
+        "sideways": 47.56,
+        "unknown": -14.23
+      }
+    },
+    {
+      "filter": "MACD金叉+RSI45-65+量比1.2-2",
+      "totalReturnPct": 130.51,
+      "annualizedReturnPct": 31.91,
+      "maxDrawdownPct": -9.48,
+      "sharpe": 1.472,
+      "trades": 143,
+      "winRatePct": 44.06,
+      "profitFactor": 2.713,
+      "marketRegimeReturnsPct": {
+        "bull": 34.18,
+        "bear": 6.76,
+        "sideways": 61.56,
+        "unknown": -0.4
+      }
+    },
+    {
+      "filter": "换手比1-3",
+      "totalReturnPct": 177.41,
+      "annualizedReturnPct": 40.26,
+      "maxDrawdownPct": -20.24,
+      "sharpe": 1.467,
+      "trades": 266,
+      "winRatePct": 41.35,
+      "profitFactor": 2.029,
+      "marketRegimeReturnsPct": {
+        "bull": 96.47,
+        "bear": 5.56,
+        "sideways": 40.86,
+        "unknown": -5.04
+      }
+    },
+    {
+      "filter": "MACD金叉+RSI50-65+量比1-3",
+      "totalReturnPct": 134.46,
+      "annualizedReturnPct": 32.65,
+      "maxDrawdownPct": -11.59,
+      "sharpe": 1.452,
+      "trades": 167,
+      "winRatePct": 43.71,
+      "profitFactor": 2.362,
+      "marketRegimeReturnsPct": {
+        "bull": 44.93,
+        "bear": -0.29,
+        "sideways": 56.76,
+        "unknown": 3.49
+      }
+    },
+    {
+      "filter": "RSI45-75+换手比1-3",
+      "totalReturnPct": 169.44,
+      "annualizedReturnPct": 38.91,
+      "maxDrawdownPct": -20.19,
+      "sharpe": 1.444,
+      "trades": 267,
+      "winRatePct": 40.45,
+      "profitFactor": 2.0,
+      "marketRegimeReturnsPct": {
+        "bull": 101.3,
+        "bear": -4.46,
+        "sideways": 44.22,
+        "unknown": -2.86
+      }
+    },
+    {
+      "filter": "量比1-3",
+      "totalReturnPct": 174.62,
+      "annualizedReturnPct": 39.79,
+      "maxDrawdownPct": -20.24,
+      "sharpe": 1.443,
+      "trades": 264,
+      "winRatePct": 40.91,
+      "profitFactor": 2.022,
+      "marketRegimeReturnsPct": {
+        "bull": 100.83,
+        "bear": 6.97,
+        "sideways": 34.61,
+        "unknown": -5.04
+      }
+    },
+    {
+      "filter": "MACD金叉+RSI40-65+量比1.2-2",
+      "totalReturnPct": 103.08,
+      "annualizedReturnPct": 26.48,
+      "maxDrawdownPct": -9.54,
+      "sharpe": 1.428,
+      "trades": 151,
+      "winRatePct": 45.03,
+      "profitFactor": 2.298,
+      "marketRegimeReturnsPct": {
+        "bull": 39.43,
+        "bear": 7.25,
+        "sideways": 37.48,
+        "unknown": -1.23
+      }
+    },
+    {
+      "filter": "MACD金叉+RSI50-65+量比1.2-2.5",
+      "totalReturnPct": 111.46,
+      "annualizedReturnPct": 28.19,
+      "maxDrawdownPct": -10.49,
+      "sharpe": 1.421,
+      "trades": 138,
+      "winRatePct": 45.65,
+      "profitFactor": 2.5,
+      "marketRegimeReturnsPct": {
+        "bull": 34.35,
+        "bear": 4.44,
+        "sideways": 52.17,
+        "unknown": -0.97
+      }
+    },
+    {
       "filter": "成交量比>=1.2",
       "totalReturnPct": 154.57,
       "annualizedReturnPct": 36.32,
@@ -651,6 +2379,310 @@
         "bear": 2.07,
         "sideways": 74.41,
         "unknown": -8.08
+      }
+    },
+    {
+      "filter": "RSI45-75+量比1-3",
+      "totalReturnPct": 161.79,
+      "annualizedReturnPct": 37.59,
+      "maxDrawdownPct": -20.19,
+      "sharpe": 1.393,
+      "trades": 267,
+      "winRatePct": 39.33,
+      "profitFactor": 1.948,
+      "marketRegimeReturnsPct": {
+        "bull": 106.6,
+        "bear": -4.84,
+        "sideways": 37.07,
+        "unknown": -2.86
+      }
+    },
+    {
+      "filter": "RSI50-65+换手比1.2-2.5",
+      "totalReturnPct": 133.61,
+      "annualizedReturnPct": 32.49,
+      "maxDrawdownPct": -15.22,
+      "sharpe": 1.389,
+      "trades": 227,
+      "winRatePct": 45.37,
+      "profitFactor": 2.043,
+      "marketRegimeReturnsPct": {
+        "bull": 37.28,
+        "bear": 0.93,
+        "sideways": 71.1,
+        "unknown": -1.46
+      }
+    },
+    {
+      "filter": "RSI50-65+量比1.2-2.5",
+      "totalReturnPct": 129.33,
+      "annualizedReturnPct": 31.68,
+      "maxDrawdownPct": -14.56,
+      "sharpe": 1.382,
+      "trades": 230,
+      "winRatePct": 44.35,
+      "profitFactor": 1.983,
+      "marketRegimeReturnsPct": {
+        "bull": 30.42,
+        "bear": 0.52,
+        "sideways": 72.74,
+        "unknown": 1.28
+      }
+    },
+    {
+      "filter": "RSI50-65+量比1-2",
+      "totalReturnPct": 125.98,
+      "annualizedReturnPct": 31.04,
+      "maxDrawdownPct": -16.34,
+      "sharpe": 1.368,
+      "trades": 256,
+      "winRatePct": 43.36,
+      "profitFactor": 1.875,
+      "marketRegimeReturnsPct": {
+        "bull": 66.65,
+        "bear": -1.85,
+        "sideways": 30.6,
+        "unknown": 5.79
+      }
+    },
+    {
+      "filter": "RSI45-75+换手比1-2",
+      "totalReturnPct": 146.53,
+      "annualizedReturnPct": 34.88,
+      "maxDrawdownPct": -15.33,
+      "sharpe": 1.368,
+      "trades": 280,
+      "winRatePct": 39.29,
+      "profitFactor": 1.803,
+      "marketRegimeReturnsPct": {
+        "bull": 84.0,
+        "bear": 2.74,
+        "sideways": 42.73,
+        "unknown": -8.63
+      }
+    },
+    {
+      "filter": "RSI45-75+换手比1.2-2.5",
+      "totalReturnPct": 132.17,
+      "annualizedReturnPct": 32.22,
+      "maxDrawdownPct": -16.0,
+      "sharpe": 1.367,
+      "trades": 245,
+      "winRatePct": 42.86,
+      "profitFactor": 1.864,
+      "marketRegimeReturnsPct": {
+        "bull": 34.35,
+        "bear": 1.68,
+        "sideways": 64.53,
+        "unknown": 3.3
+      }
+    },
+    {
+      "filter": "RSI50-65+换手比1-2",
+      "totalReturnPct": 125.08,
+      "annualizedReturnPct": 30.87,
+      "maxDrawdownPct": -15.57,
+      "sharpe": 1.363,
+      "trades": 259,
+      "winRatePct": 42.86,
+      "profitFactor": 1.874,
+      "marketRegimeReturnsPct": {
+        "bull": 67.17,
+        "bear": -0.9,
+        "sideways": 28.43,
+        "unknown": 5.79
+      }
+    },
+    {
+      "filter": "RSI45-75+量比1.2-2.5",
+      "totalReturnPct": 132.75,
+      "annualizedReturnPct": 32.33,
+      "maxDrawdownPct": -18.08,
+      "sharpe": 1.335,
+      "trades": 250,
+      "winRatePct": 42.8,
+      "profitFactor": 1.835,
+      "marketRegimeReturnsPct": {
+        "bull": 40.85,
+        "bear": 1.46,
+        "sideways": 62.86,
+        "unknown": 0.01
+      }
+    },
+    {
+      "filter": "RSI45-75+量比1-2",
+      "totalReturnPct": 137.72,
+      "annualizedReturnPct": 33.26,
+      "maxDrawdownPct": -15.47,
+      "sharpe": 1.323,
+      "trades": 275,
+      "winRatePct": 38.55,
+      "profitFactor": 1.763,
+      "marketRegimeReturnsPct": {
+        "bull": 80.47,
+        "bear": 1.42,
+        "sideways": 40.48,
+        "unknown": -7.54
+      }
+    },
+    {
+      "filter": "量比1.2-2.5",
+      "totalReturnPct": 136.5,
+      "annualizedReturnPct": 33.03,
+      "maxDrawdownPct": -18.14,
+      "sharpe": 1.318,
+      "trades": 256,
+      "winRatePct": 42.58,
+      "profitFactor": 1.83,
+      "marketRegimeReturnsPct": {
+        "bull": 54.11,
+        "bear": -0.43,
+        "sideways": 56.08,
+        "unknown": -1.25
+      }
+    },
+    {
+      "filter": "RSI40-65+量比1.2-2.5",
+      "totalReturnPct": 119.96,
+      "annualizedReturnPct": 29.87,
+      "maxDrawdownPct": -15.12,
+      "sharpe": 1.317,
+      "trades": 251,
+      "winRatePct": 41.83,
+      "profitFactor": 1.783,
+      "marketRegimeReturnsPct": {
+        "bull": 23.74,
+        "bear": 5.61,
+        "sideways": 70.26,
+        "unknown": -1.14
+      }
+    },
+    {
+      "filter": "RSI40-65+换手比1-3",
+      "totalReturnPct": 130.48,
+      "annualizedReturnPct": 31.9,
+      "maxDrawdownPct": -16.89,
+      "sharpe": 1.315,
+      "trades": 268,
+      "winRatePct": 41.79,
+      "profitFactor": 1.826,
+      "marketRegimeReturnsPct": {
+        "bull": 29.52,
+        "bear": 2.52,
+        "sideways": 78.09,
+        "unknown": -2.54
+      }
+    },
+    {
+      "filter": "RSI45-65+换手比1-3",
+      "totalReturnPct": 130.52,
+      "annualizedReturnPct": 31.91,
+      "maxDrawdownPct": -15.36,
+      "sharpe": 1.309,
+      "trades": 267,
+      "winRatePct": 41.57,
+      "profitFactor": 1.869,
+      "marketRegimeReturnsPct": {
+        "bull": 34.59,
+        "bear": 2.46,
+        "sideways": 80.69,
+        "unknown": -7.48
+      }
+    },
+    {
+      "filter": "MACD金叉+RSI50-65+量比1.2-2",
+      "totalReturnPct": 93.48,
+      "annualizedReturnPct": 24.46,
+      "maxDrawdownPct": -10.78,
+      "sharpe": 1.294,
+      "trades": 125,
+      "winRatePct": 44.0,
+      "profitFactor": 2.36,
+      "marketRegimeReturnsPct": {
+        "bull": 35.15,
+        "bear": 5.75,
+        "sideways": 40.73,
+        "unknown": -3.81
+      }
+    },
+    {
+      "filter": "RSI40-65+换手比1.2-2.5",
+      "totalReturnPct": 117.88,
+      "annualizedReturnPct": 29.46,
+      "maxDrawdownPct": -14.95,
+      "sharpe": 1.286,
+      "trades": 247,
+      "winRatePct": 41.7,
+      "profitFactor": 1.776,
+      "marketRegimeReturnsPct": {
+        "bull": 37.09,
+        "bear": 1.94,
+        "sideways": 60.47,
+        "unknown": -2.84
+      }
+    },
+    {
+      "filter": "RSI40-65+换手比1-2",
+      "totalReturnPct": 114.24,
+      "annualizedReturnPct": 28.74,
+      "maxDrawdownPct": -14.26,
+      "sharpe": 1.262,
+      "trades": 276,
+      "winRatePct": 40.58,
+      "profitFactor": 1.756,
+      "marketRegimeReturnsPct": {
+        "bull": 44.21,
+        "bear": 9.9,
+        "sideways": 49.03,
+        "unknown": -9.29
+      }
+    },
+    {
+      "filter": "MACD金叉+RSI50-65+量比1-2",
+      "totalReturnPct": 102.76,
+      "annualizedReturnPct": 26.41,
+      "maxDrawdownPct": -14.28,
+      "sharpe": 1.261,
+      "trades": 159,
+      "winRatePct": 41.51,
+      "profitFactor": 2.058,
+      "marketRegimeReturnsPct": {
+        "bull": 55.21,
+        "bear": -9.51,
+        "sideways": 43.61,
+        "unknown": 0.52
+      }
+    },
+    {
+      "filter": "RSI40-65",
+      "totalReturnPct": 124.95,
+      "annualizedReturnPct": 30.84,
+      "maxDrawdownPct": -16.08,
+      "sharpe": 1.26,
+      "trades": 290,
+      "winRatePct": 40.0,
+      "profitFactor": 1.693,
+      "marketRegimeReturnsPct": {
+        "bull": 42.43,
+        "bear": 2.23,
+        "sideways": 66.27,
+        "unknown": -7.08
+      }
+    },
+    {
+      "filter": "RSI50-65",
+      "totalReturnPct": 111.2,
+      "annualizedReturnPct": 28.13,
+      "maxDrawdownPct": -14.57,
+      "sharpe": 1.229,
+      "trades": 276,
+      "winRatePct": 39.13,
+      "profitFactor": 1.681,
+      "marketRegimeReturnsPct": {
+        "bull": 61.18,
+        "bear": -8.22,
+        "sideways": 41.29,
+        "unknown": 1.05
       }
     },
     {
@@ -670,6 +2702,22 @@
       }
     },
     {
+      "filter": "RSI50-65+换手比1-3",
+      "totalReturnPct": 116.14,
+      "annualizedReturnPct": 29.12,
+      "maxDrawdownPct": -17.28,
+      "sharpe": 1.203,
+      "trades": 257,
+      "winRatePct": 43.19,
+      "profitFactor": 1.751,
+      "marketRegimeReturnsPct": {
+        "bull": 50.66,
+        "bear": -7.67,
+        "sideways": 51.95,
+        "unknown": 2.26
+      }
+    },
+    {
       "filter": "RSI45-70+MACD正",
       "totalReturnPct": 109.29,
       "annualizedReturnPct": 27.75,
@@ -683,6 +2731,22 @@
         "bear": -5.51,
         "sideways": 51.35,
         "unknown": 4.02
+      }
+    },
+    {
+      "filter": "RSI45-65+量比1-3",
+      "totalReturnPct": 116.59,
+      "annualizedReturnPct": 29.21,
+      "maxDrawdownPct": -15.47,
+      "sharpe": 1.185,
+      "trades": 268,
+      "winRatePct": 39.93,
+      "profitFactor": 1.758,
+      "marketRegimeReturnsPct": {
+        "bull": 39.59,
+        "bear": 1.89,
+        "sideways": 64.6,
+        "unknown": -7.48
       }
     },
     {
@@ -702,6 +2766,38 @@
       }
     },
     {
+      "filter": "RSI40-65+量比1-3",
+      "totalReturnPct": 115.32,
+      "annualizedReturnPct": 28.96,
+      "maxDrawdownPct": -17.02,
+      "sharpe": 1.179,
+      "trades": 270,
+      "winRatePct": 40.0,
+      "profitFactor": 1.706,
+      "marketRegimeReturnsPct": {
+        "bull": 33.95,
+        "bear": 1.88,
+        "sideways": 61.89,
+        "unknown": -2.54
+      }
+    },
+    {
+      "filter": "MACD金叉+RSI45-65+量比1.5-2.5",
+      "totalReturnPct": 87.8,
+      "annualizedReturnPct": 23.24,
+      "maxDrawdownPct": -8.1,
+      "sharpe": 1.178,
+      "trades": 94,
+      "winRatePct": 47.87,
+      "profitFactor": 2.699,
+      "marketRegimeReturnsPct": {
+        "bull": 11.66,
+        "bear": -0.01,
+        "sideways": 71.81,
+        "unknown": -2.11
+      }
+    },
+    {
       "filter": "KDJ低位多头",
       "totalReturnPct": 101.36,
       "annualizedReturnPct": 26.12,
@@ -715,6 +2811,70 @@
         "bear": -0.7,
         "sideways": 56.04,
         "unknown": -8.1
+      }
+    },
+    {
+      "filter": "RSI45-65",
+      "totalReturnPct": 115.0,
+      "annualizedReturnPct": 28.89,
+      "maxDrawdownPct": -16.7,
+      "sharpe": 1.176,
+      "trades": 284,
+      "winRatePct": 41.55,
+      "profitFactor": 1.673,
+      "marketRegimeReturnsPct": {
+        "bull": 43.11,
+        "bear": 3.49,
+        "sideways": 58.17,
+        "unknown": -8.22
+      }
+    },
+    {
+      "filter": "MACD金叉+RSI40-65+量比1.5-2.5",
+      "totalReturnPct": 75.29,
+      "annualizedReturnPct": 20.46,
+      "maxDrawdownPct": -8.8,
+      "sharpe": 1.168,
+      "trades": 97,
+      "winRatePct": 48.45,
+      "profitFactor": 2.44,
+      "marketRegimeReturnsPct": {
+        "bull": 15.46,
+        "bear": 0.04,
+        "sideways": 55.02,
+        "unknown": -2.11
+      }
+    },
+    {
+      "filter": "RSI45-65+换手比1-2",
+      "totalReturnPct": 99.51,
+      "annualizedReturnPct": 25.74,
+      "maxDrawdownPct": -13.54,
+      "sharpe": 1.162,
+      "trades": 274,
+      "winRatePct": 40.51,
+      "profitFactor": 1.653,
+      "marketRegimeReturnsPct": {
+        "bull": 50.37,
+        "bear": 5.48,
+        "sideways": 34.82,
+        "unknown": -6.71
+      }
+    },
+    {
+      "filter": "RSI50-65+量比1-3",
+      "totalReturnPct": 111.74,
+      "annualizedReturnPct": 28.24,
+      "maxDrawdownPct": -19.22,
+      "sharpe": 1.16,
+      "trades": 256,
+      "winRatePct": 42.58,
+      "profitFactor": 1.739,
+      "marketRegimeReturnsPct": {
+        "bull": 54.13,
+        "bear": -8.96,
+        "sideways": 47.56,
+        "unknown": 2.26
       }
     },
     {
@@ -734,6 +2894,54 @@
       }
     },
     {
+      "filter": "RSI40-65+量比1-2",
+      "totalReturnPct": 101.03,
+      "annualizedReturnPct": 26.05,
+      "maxDrawdownPct": -14.26,
+      "sharpe": 1.126,
+      "trades": 276,
+      "winRatePct": 39.13,
+      "profitFactor": 1.634,
+      "marketRegimeReturnsPct": {
+        "bull": 46.01,
+        "bear": 7.57,
+        "sideways": 41.1,
+        "unknown": -9.29
+      }
+    },
+    {
+      "filter": "RSI50-75",
+      "totalReturnPct": 112.99,
+      "annualizedReturnPct": 28.49,
+      "maxDrawdownPct": -25.39,
+      "sharpe": 1.12,
+      "trades": 267,
+      "winRatePct": 38.95,
+      "profitFactor": 1.637,
+      "marketRegimeReturnsPct": {
+        "bull": 65.48,
+        "bear": -10.2,
+        "sideways": 43.06,
+        "unknown": 0.18
+      }
+    },
+    {
+      "filter": "换手比1.5-2.5",
+      "totalReturnPct": 95.48,
+      "annualizedReturnPct": 24.89,
+      "maxDrawdownPct": -14.07,
+      "sharpe": 1.11,
+      "trades": 217,
+      "winRatePct": 41.94,
+      "profitFactor": 1.68,
+      "marketRegimeReturnsPct": {
+        "bull": 41.28,
+        "bear": -0.08,
+        "sideways": 37.54,
+        "unknown": 0.67
+      }
+    },
+    {
       "filter": "RSI45-70+筹码获利30-70",
       "totalReturnPct": 99.6,
       "annualizedReturnPct": 25.75,
@@ -747,6 +2955,22 @@
         "bear": -7.04,
         "sideways": 90.78,
         "unknown": -6.51
+      }
+    },
+    {
+      "filter": "RSI45-75",
+      "totalReturnPct": 101.65,
+      "annualizedReturnPct": 26.18,
+      "maxDrawdownPct": -14.72,
+      "sharpe": 1.083,
+      "trades": 286,
+      "winRatePct": 37.76,
+      "profitFactor": 1.502,
+      "marketRegimeReturnsPct": {
+        "bull": 31.72,
+        "bear": 4.2,
+        "sideways": 52.96,
+        "unknown": -3.95
       }
     },
     {
@@ -766,6 +2990,22 @@
       }
     },
     {
+      "filter": "RSI45-65+量比1-2",
+      "totalReturnPct": 87.44,
+      "annualizedReturnPct": 23.16,
+      "maxDrawdownPct": -14.42,
+      "sharpe": 1.028,
+      "trades": 273,
+      "winRatePct": 39.19,
+      "profitFactor": 1.544,
+      "marketRegimeReturnsPct": {
+        "bull": 52.71,
+        "bear": 3.59,
+        "sideways": 27.0,
+        "unknown": -6.71
+      }
+    },
+    {
       "filter": "筹码获利比例30-70%",
       "totalReturnPct": 90.23,
       "annualizedReturnPct": 23.77,
@@ -779,6 +3019,38 @@
         "bear": -14.65,
         "sideways": 107.01,
         "unknown": -16.0
+      }
+    },
+    {
+      "filter": "RSI45-75+换手比1.5-2.5",
+      "totalReturnPct": 81.91,
+      "annualizedReturnPct": 21.95,
+      "maxDrawdownPct": -12.88,
+      "sharpe": 1.006,
+      "trades": 212,
+      "winRatePct": 41.98,
+      "profitFactor": 1.57,
+      "marketRegimeReturnsPct": {
+        "bull": 28.88,
+        "bear": -1.41,
+        "sideways": 42.21,
+        "unknown": 0.67
+      }
+    },
+    {
+      "filter": "量比1.5-2.5",
+      "totalReturnPct": 84.79,
+      "annualizedReturnPct": 22.58,
+      "maxDrawdownPct": -14.86,
+      "sharpe": 0.997,
+      "trades": 217,
+      "winRatePct": 41.47,
+      "profitFactor": 1.59,
+      "marketRegimeReturnsPct": {
+        "bull": 44.04,
+        "bear": -0.34,
+        "sideways": 27.87,
+        "unknown": 0.67
       }
     },
     {
@@ -814,6 +3086,22 @@
       }
     },
     {
+      "filter": "MACD金叉+RSI50-65+量比1.5-2.5",
+      "totalReturnPct": 52.58,
+      "annualizedReturnPct": 15.04,
+      "maxDrawdownPct": -7.9,
+      "sharpe": 0.939,
+      "trades": 84,
+      "winRatePct": 46.43,
+      "profitFactor": 2.106,
+      "marketRegimeReturnsPct": {
+        "bull": 9.54,
+        "bear": -1.01,
+        "sideways": 46.11,
+        "unknown": -3.7
+      }
+    },
+    {
       "filter": "RSI40-60",
       "totalReturnPct": 78.63,
       "annualizedReturnPct": 21.21,
@@ -846,6 +3134,38 @@
       }
     },
     {
+      "filter": "RSI50-65+换手比1.5-2.5",
+      "totalReturnPct": 64.67,
+      "annualizedReturnPct": 17.98,
+      "maxDrawdownPct": -18.5,
+      "sharpe": 0.893,
+      "trades": 194,
+      "winRatePct": 38.14,
+      "profitFactor": 1.496,
+      "marketRegimeReturnsPct": {
+        "bull": 19.64,
+        "bear": -4.9,
+        "sideways": 46.88,
+        "unknown": -1.46
+      }
+    },
+    {
+      "filter": "RSI45-75+量比1.5-2.5",
+      "totalReturnPct": 71.23,
+      "annualizedReturnPct": 19.52,
+      "maxDrawdownPct": -15.72,
+      "sharpe": 0.887,
+      "trades": 212,
+      "winRatePct": 41.51,
+      "profitFactor": 1.483,
+      "marketRegimeReturnsPct": {
+        "bull": 30.98,
+        "bear": -1.65,
+        "sideways": 32.04,
+        "unknown": 0.67
+      }
+    },
+    {
       "filter": "RSI45-70",
       "totalReturnPct": 72.68,
       "annualizedReturnPct": 19.86,
@@ -859,6 +3179,22 @@
         "bear": -1.61,
         "sideways": 51.2,
         "unknown": -9.16
+      }
+    },
+    {
+      "filter": "RSI45-65+换手比1.5-2.5",
+      "totalReturnPct": 64.01,
+      "annualizedReturnPct": 17.83,
+      "maxDrawdownPct": -19.14,
+      "sharpe": 0.853,
+      "trades": 207,
+      "winRatePct": 37.2,
+      "profitFactor": 1.452,
+      "marketRegimeReturnsPct": {
+        "bull": 22.49,
+        "bear": -3.41,
+        "sideways": 43.76,
+        "unknown": -3.57
       }
     },
     {
@@ -910,6 +3246,22 @@
       }
     },
     {
+      "filter": "RSI40-65+换手比1.5-2.5",
+      "totalReturnPct": 57.16,
+      "annualizedReturnPct": 16.17,
+      "maxDrawdownPct": -18.82,
+      "sharpe": 0.785,
+      "trades": 212,
+      "winRatePct": 36.79,
+      "profitFactor": 1.424,
+      "marketRegimeReturnsPct": {
+        "bull": 16.44,
+        "bear": -2.37,
+        "sideways": 43.36,
+        "unknown": -3.57
+      }
+    },
+    {
       "filter": "换手率比>=1.5",
       "totalReturnPct": 66.71,
       "annualizedReturnPct": 18.47,
@@ -926,6 +3278,38 @@
       }
     },
     {
+      "filter": "RSI50-65+量比1.5-2.5",
+      "totalReturnPct": 46.72,
+      "annualizedReturnPct": 13.55,
+      "maxDrawdownPct": -21.17,
+      "sharpe": 0.688,
+      "trades": 197,
+      "winRatePct": 37.06,
+      "profitFactor": 1.339,
+      "marketRegimeReturnsPct": {
+        "bull": 23.12,
+        "bear": -6.48,
+        "sideways": 29.31,
+        "unknown": -1.46
+      }
+    },
+    {
+      "filter": "RSI45-65+量比1.5-2.5",
+      "totalReturnPct": 48.06,
+      "annualizedReturnPct": 13.9,
+      "maxDrawdownPct": -20.94,
+      "sharpe": 0.68,
+      "trades": 208,
+      "winRatePct": 36.54,
+      "profitFactor": 1.328,
+      "marketRegimeReturnsPct": {
+        "bull": 26.18,
+        "bear": -3.99,
+        "sideways": 26.75,
+        "unknown": -3.57
+      }
+    },
+    {
       "filter": "成交量比>=1.5",
       "totalReturnPct": 56.22,
       "annualizedReturnPct": 15.94,
@@ -939,6 +3323,22 @@
         "bear": -9.71,
         "sideways": 48.79,
         "unknown": -6.35
+      }
+    },
+    {
+      "filter": "RSI40-65+量比1.5-2.5",
+      "totalReturnPct": 41.35,
+      "annualizedReturnPct": 12.16,
+      "maxDrawdownPct": -20.58,
+      "sharpe": 0.61,
+      "trades": 213,
+      "winRatePct": 36.15,
+      "profitFactor": 1.303,
+      "marketRegimeReturnsPct": {
+        "bull": 19.77,
+        "bear": -3.24,
+        "sideways": 26.47,
+        "unknown": -3.57
       }
     },
     {
@@ -963,6 +3363,7 @@
     "Limit-up/down and suspended-trading execution approximations remain.",
     "Gross results exclude all transaction fees and slippage.",
     "Full-history ranking is exploratory and is not independent out-of-sample validation.",
+    "Fine-grid comparisons include RSI, volume/turnover ratio bands, and MACD-cross intersections; exploratory screening only.",
     "Chip distribution is a closing-price volume proxy, not actual shareholder cost distribution.",
     "PE factor excluded because point-in-time historical PE is absent from the available dataset."
   ],
