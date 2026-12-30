@@ -10,8 +10,11 @@ on:
       - 'scripts/research_rsi_volume_turnover.py'
       - 'scripts/research_ma10_filters.py'
       - 'scripts/research_ma10_walkforward.py'
-      - 'stock-pool-data.json'
   workflow_dispatch:
+  workflow_run:
+    workflows: ["Refresh 91-stock Candidate Pool"]
+    types: [completed]
+    branches: [main]
   schedule:
     - cron: '40 8 * * 1-5'
 permissions:
@@ -21,6 +24,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   research:
+    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
