@@ -995,7 +995,7 @@ function runResearchAudit(){
  const q=window.EM_QUOTES||{},items=[["新策略参数",STRATEGY.version==="panda-active-strategy.2026.12.31.1"&&STRATEGY.stock.exit.initialStopPct===3.5&&STRATEGY.stock.exit.trailingStopPct===6.5&&STRATEGY.etf.exit.fixedStopPct===2.3],["本地行情数据",Object.keys(q).length>0],["行情时间戳",Object.values(q).some(x=>x.updateTime)],["个股/ETF历史池",!!window.STOCK_POOL_DATA?.items?.length&&!!window.ETF_RECOMMENDATION_DATA?.items?.length],["持仓数据完整",holdings.every(x=>x.code&&x.qty>0&&x.cost>0)]];
  rxDataAudit.innerHTML=items.map(x=>"<p>"+(x[1]?"✓ ":"⚠ ")+x[0]+"</p>").join("")+"<p class=warn>数据缺失或策略参数不一致时，不生成交易信号。</p>";
 }
-const APP_BUILD="2026.12.28.54";
+const APP_BUILD="2026.12.31.55";
 let pandaHadController=!!(navigator.serviceWorker&&navigator.serviceWorker.controller);
 async function registerPandaServiceWorker(){
  if(!("serviceWorker" in navigator))return null;
