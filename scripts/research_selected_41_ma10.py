@@ -586,9 +586,11 @@ def main():
             totals=[v["totalReturnPct"] for v in vals if v.get("totalReturnPct") is not None]
             dds=[v["maxDrawdownPct"] for v in vals if v.get("maxDrawdownPct") is not None]
             sh=[v["sharpe"] for v in vals if v.get("sharpe") is not None]
+            annualized=[v["annualizedReturnPct"] for v in vals if v.get("annualizedReturnPct") is not None]
             return {"stocksTested":len(vals),"positiveStocks":sum(v>0 for v in totals),
                 "medianTotalReturnPct":round(statistics.median(totals),2) if totals else None,
                 "meanTotalReturnPct":round(statistics.mean(totals),2) if totals else None,
+                "medianAnnualizedReturnPct":round(statistics.median(annualized),2) if annualized else None,
                 "medianMaxDrawdownPct":round(statistics.median(dds),2) if dds else None,
                 "medianSharpe":round(statistics.median(sh),3) if sh else None,
                 "totalTrades":sum(v["trades"] for v in vals)}
@@ -626,8 +628,13 @@ def main():
     weighted17_round_results=[]
     for ri,rd in enumerate(_V17_ROUNDS,1):
         candidates=[x for x in weighted17_rank if x["round"]==ri]
+        best=candidates[0] if candidates else None
+        baseline=summaries["MA10双日基准"]
         weighted17_round_results.append({"round":ri,"name":rd["name"],"configurationsTested":len(candidates),
-          "bestByMedianReturn":candidates[0] if candidates else None,
+          "bestByMedianReturn":best,
+          "deltaVsPureMA10":{"medianTotalReturnPct":round(best["medianTotalReturnPct"]-baseline["medianTotalReturnPct"],2) if best and best.get("medianTotalReturnPct") is not None else None,
+            "medianAnnualizedReturnPct":round(best["medianAnnualizedReturnPct"]-baseline["medianAnnualizedReturnPct"],2) if best and best.get("medianAnnualizedReturnPct") is not None else None,
+            "medianMaxDrawdownPct":round(best["medianMaxDrawdownPct"]-baseline["medianMaxDrawdownPct"],2) if best and best.get("medianMaxDrawdownPct") is not None else None},
           "top5":candidates[:5]})
     weighted17_overall_near=[x for x in weighted17_rank if weighted17_rank and
         x["medianTotalReturnPct"]>=weighted17_rank[0]["medianTotalReturnPct"]-3.0]
