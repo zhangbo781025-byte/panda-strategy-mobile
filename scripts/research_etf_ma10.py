@@ -290,9 +290,36 @@ def main():
         if i % 100 == 0:
             print(f"Fine-refined {i}/{len(fine_configs)} ETF configurations", flush=True)
     evaluated.extend(fine_evaluated)
+    # Final precision grid around both the high-return/Sharpe leader and the lower-drawdown branch.
+    # ETF-only factors and MA10x2 entry confirmation remain unchanged.
+    precision_configs=[]
+    precision_seen=set()
+    for liq in (10_000_000, 20_000_000, 50_000_000, 300_000_000, 500_000_000):
+        for amount_ratio in (0.4, 0.5, 0.7, 0.9, 1.0):
+            for vol_cap in (35, 38, 40, 42, 45):
+                for market_mode in ("ma10x2", "ma10x2_ma20"):
+                    for rsi_band in (None, [45, 75]):
+                        for score_mode in ("slow", "balanced", "fast"):
+                            cfg={"min_amount20":liq,"min_amount_ratio":amount_ratio,
+                                 "max_volatility":vol_cap,"rsi_band":rsi_band,
+                                 "market":market_mode,"score":score_mode}
+                            key=json.dumps(cfg,sort_keys=True)
+                            if key not in precision_seen:
+                                precision_seen.add(key)
+                                precision_configs.append(cfg)
+    precision_evaluated=[]
+    for i,cfg in enumerate(precision_configs,1):
+        stats=simulate(dates,features,market,cfg)
+        dd=abs(stats["maxDrawdownPct"] or 0)
+        objective=(stats["totalReturnPct"] or -999)-0.35*dd+0.10*(stats["sharpe"] or 0)
+        precision_evaluated.append({"config":cfg,**stats,"objective":round(objective,4)})
+        if i%150==0:
+            print(f"Precision-refined {i}/{len(precision_configs)} ETF configurations",flush=True)
+    evaluated.extend(precision_evaluated)
     by_objective = sorted(evaluated, key=lambda x: x["objective"], reverse=True)
     by_return = sorted(evaluated, key=lambda x: (x["totalReturnPct"], x["sharpe"] or -999), reverse=True)
     by_sharpe = sorted(evaluated, key=lambda x: (x["sharpe"] or -999, x["maxDrawdownPct"]), reverse=True)
+    risk_controlled = sorted([x for x in evaluated if abs(x["maxDrawdownPct"] or 0) <= 25], key=lambda x:(x["totalReturnPct"],x["sharpe"] or -999),reverse=True)
     # Parameter-level summaries expose whether a single threshold dominates by accident.
     parameter_summary = {}
     for key in ("min_amount20", "min_amount_ratio", "max_volatility", "market", "score", "rsi_band"):
@@ -307,7 +334,7 @@ def main():
             })
         parameter_summary[key] = values
     report = {
-        "version": "etf-ma10.2.0",
+        "version": "etf-ma10.3.0",
         "generatedAt": dt.datetime.now(dt.timezone.utc).isoformat(),
         "dataAsOf": source.get("asOf"),
         "universe": {"requested": 44, "usable": len(items), "tickers": audit},
@@ -326,7 +353,11 @@ def main():
             ]
         },
         "baselinePureMA10Top4": baseline_result,
-        "configurationsTested": len(configs) + len(fine_configs),
+        "configurationsTested": len(configs) + len(fine_configs) + len(precision_configs),
+        "precisionConfigurationsTested": len(precision_configs),
+        "precisionTop20ByObjective": sorted(precision_evaluated,key=lambda x:x["objective"],reverse=True)[:20],
+        "precisionTop20ByReturn": sorted(precision_evaluated,key=lambda x:(x["totalReturnPct"],x["sharpe"] or -999),reverse=True)[:20],
+        "riskControlledMaxDrawdown25Pct": risk_controlled[:20],
         "broadConfigurationsTested": len(configs),
         "fineConfigurationsTested": len(fine_configs),
         "rankingObjective": "full-period return - 0.35 * absolute max drawdown + 0.10 * Sharpe; research ranking only, not a validation claim",
@@ -335,13 +366,15 @@ def main():
         "top20ByReturn": by_return[:20],
         "top20BySharpe": by_sharpe[:20],
         "fineTop20ByObjective": sorted(fine_evaluated, key=lambda x: x["objective"], reverse=True)[:20],
+        "riskControlledMaxDrawdown25Pct": risk_controlled[:20],
         "parameterSummary": parameter_summary,
         "status": "RESEARCH_ONLY"
     }
     OUT.write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     print(json.dumps({
         "version": report["version"], "dataAsOf": report["dataAsOf"],
-        "usableEtfs": len(items), "configurationsTested": len(configs),
+        "usableEtfs": len(items), "configurationsTested": len(configs) + len(fine_configs) + len(precision_configs),
+        "precisionConfigurationsTested": len(precision_configs),
         "baseline": baseline_result, "bestBalancedObjective": report["bestBalancedObjective"]
     }, ensure_ascii=False), flush=True)
 
