@@ -76,7 +76,7 @@ def main():
         rows,_,_=study.build_rows(bars)
         cached.append((str(item["code"]),rows))
     # Focused local grid around prior leaders: 30 combinations.
-    variants=[(i,t) for i in (.035,.04,.045,.05,.055,.06) for t in (.06,.065,.07,.075,.08)]
+    variants=[(i,t) for i in (.03,.0325,.035,.0375,.04,.0425,.045) for t in (.0625,.065,.0675,.07,.0725)]
     result=[]
     for initial,trailing in variants:
         records=[simulate(rows,code,initial,trailing) for code,rows in cached]
@@ -89,10 +89,10 @@ def main():
             x["median"+k[0].upper()+k[1:]]=round(statistics.median(vals),3 if k=="sharpe" else 2) if vals else None
         result.append(x)
     ranked=sorted(result,key=lambda x:(x.get("medianSharpe") if x.get("medianSharpe") is not None else -999,x.get("medianMaxDrawdownPct") if x.get("medianMaxDrawdownPct") is not None else -999),reverse=True)
-    report={"version":"selected-91-stock-combined-stops.2.0","dataAsOf":raw.get("asOf"),
+    report={"version":"selected-91-stock-combined-stops.3.0","dataAsOf":raw.get("asOf"),
       "universe":{"requested":len(items),"eligible":len(cached),"excluded":len(items)-len(cached)},
       "method":"Same V20 MA10x2 entries and normal costs. Combined protective level is the tighter of entry-anchored initial hard stop and peak-close trailing stop; OHLC intraday execution approximation; per-stock median statistics.",
-      "results":result,"ranking":ranked,"status":"RESEARCH_ONLY","grid":{"initialStopPct":[3.5,4,4.5,5,5.5,6],"trailingStopPct":[6,6.5,7,7.5,8],"combinations":30}}
+      "results":result,"ranking":ranked,"status":"RESEARCH_ONLY","grid":{"initialStopPct":[3,3.25,3.5,3.75,4,4.25,4.5],"trailingStopPct":[6.25,6.5,6.75,7,7.25],"combinations":35}}
     OUT.write_text(json.dumps(report,ensure_ascii=False,indent=2)+"\\n",encoding="utf-8")
     print(json.dumps({"version":report["version"],"universe":report["universe"],"ranking":ranked},ensure_ascii=False),flush=True)
 if __name__=="__main__": main()
