@@ -261,6 +261,38 @@ def main():
         evaluated.append({"config": cfg, **stats, "objective": round(objective, 4)})
         if i % 100 == 0:
             print(f"Evaluated {i}/{len(configs)} ETF configurations", flush=True)
+    # Second-stage local refinement around the two leaders from the broad grid.
+    # This keeps the ETF-specific MA10 trigger unchanged and searches only entry filters/ranking.
+    fine_configs = []
+    fine_seen = set()
+    for anchor in (
+        {"min_amount20": 300_000_000, "min_amount_ratio": 0.5, "max_volatility": 60,
+         "rsi_band": [45, 75], "market": "ma10x2", "score": "fast"},
+        {"min_amount20": 10_000_000, "min_amount_ratio": 1.0, "max_volatility": 45,
+         "rsi_band": None, "market": "ma10x2", "score": "slow"}
+    ):
+        for liq in (10_000_000, 100_000_000, 300_000_000):
+            for amount_ratio in (0.5, 0.8, 1.0):
+                for vol_cap in (40, 50, 60):
+                    for rsi_band in (None, [45, 75]):
+                        for market_mode in ("ma10x2", "ma10x2_ma20"):
+                            for score_mode in ("fast", "slow"):
+                                cfg = {"min_amount20": liq, "min_amount_ratio": amount_ratio,
+                                       "max_volatility": vol_cap, "rsi_band": rsi_band,
+                                       "market": market_mode, "score": score_mode}
+                                key = json.dumps(cfg, sort_keys=True)
+                                if key not in fine_seen:
+                                    fine_seen.add(key)
+                                    fine_configs.append(cfg)
+    fine_evaluated = []
+    for i, cfg in enumerate(fine_configs, 1):
+        stats = simulate(dates, features, market, cfg)
+        dd = abs(stats["maxDrawdownPct"] or 0)
+        objective = (stats["totalReturnPct"] or -999) - 0.35 * dd + 0.10 * (stats["sharpe"] or 0)
+        fine_evaluated.append({"config": cfg, **stats, "objective": round(objective, 4)})
+        if i % 100 == 0:
+            print(f"Fine-refined {i}/{len(fine_configs)} ETF configurations", flush=True)
+    evaluated.extend(fine_evaluated)
     by_objective = sorted(evaluated, key=lambda x: x["objective"], reverse=True)
     by_return = sorted(evaluated, key=lambda x: (x["totalReturnPct"], x["sharpe"] or -999), reverse=True)
     by_sharpe = sorted(evaluated, key=lambda x: (x["sharpe"] or -999, x["maxDrawdownPct"]), reverse=True)
@@ -297,12 +329,15 @@ def main():
             ]
         },
         "baselinePureMA10Top4": baseline_result,
-        "configurationsTested": len(configs),
+        "configurationsTested": len(configs) + len(fine_configs),
+        "broadConfigurationsTested": len(configs),
+        "fineConfigurationsTested": len(fine_configs),
         "rankingObjective": "full-period return - 0.35 * absolute max drawdown + 0.10 * Sharpe; research ranking only, not a validation claim",
         "bestBalancedObjective": by_objective[0] if by_objective else None,
         "top20ByObjective": by_objective[:20],
         "top20ByReturn": by_return[:20],
         "top20BySharpe": by_sharpe[:20],
+        "fineTop20ByObjective": sorted(fine_evaluated, key=lambda x: x["objective"], reverse=True)[:20],
         "parameterSummary": parameter_summary,
         "status": "RESEARCH_ONLY"
     }
