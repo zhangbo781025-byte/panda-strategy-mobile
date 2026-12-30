@@ -342,7 +342,7 @@ function renderDailyTop4(){
   const isEtf=type==="etf",code=String(x.code),name=resolveSecurityName(code,x.name);
   const state=isEtf?(x.sellSignal?"卖点":x.buySignal?"买点":"观望"):(x.signalState==="sell"?"卖点":x.signalState==="buy"?"买点":"观望");
   const stateClass=state==="买点"?"buy":state==="卖点"?"sell":"watch";
-  const quote=window.EM_QUOTES?.[code],live=Number(quote?.price)>0?Number(quote.price):null,priceValue=live??(isEtf?x.close:x.last),change=isEtf?x.changePct:x.r5,date=x.asOf||etfData?.asOf||"未知";
+  const quote=window.EM_QUOTES?.[code],live=Number(quote?.price)>0?Number(quote.price):null,priceValue=live??(isEtf?x.close:x.last),change=live!==null&&Number.isFinite(Number(quote?.changePct))?Number(quote.changePct):(isEtf?x.changePct:x.r5),date=x.asOf||etfData?.asOf||"未知";
   return "<article class='recommendation-card daily-top-card' data-security-code='"+esc(code)+"' data-security-type='"+type+"'><div class='rec-head'><b>"+(i+1)+" · "+esc(code)+"</b><span class='stock-signal-tag "+stateClass+"'>"+state+"</span></div><div><b>"+esc(name)+"</b><span class='muted'> · "+(isEtf?"ETF":"股票")+"</span></div><div class='rec-score'>"+price(isEtf?x.score:x.v20Score,2)+" <span class='muted'>策略评分</span></div><div class='rec-metrics'><div class='rec-metric'><span>"+(live!==null?"实时价":"最新收盘")+"</span><b>"+price(priceValue,isEtf?3:2)+"</b></div><div class='rec-metric'><span>"+(isEtf?"当日涨跌":"5日涨幅")+"</span><b>"+pct(change)+"</b></div></div><div class='muted'>数据日期："+esc(date)+" · 点击查看完整指标</div></article>";
  };
  const section=(title,items,type,sourceDate)=>{
@@ -820,7 +820,7 @@ async function runAutoSimEngine(scope="all"){
   for(const pool of pools){
    const pos=autoSim.positions[pool],rows=pool==="stock"?(PROFESSIONAL_PICK_ROWS||[]):(window.ETF_RECOMMENDATION_DATA?.items||[]);
    if(pos){
-    const item=rows.find(x=>String(x.code)===String(pos.code)),sell=pool==="stock"?item?.signalState==="sell":!!item?.sellSignal,asOf=item?.asOf||window.ETF_RECOMMENDATION_DATA?.asOf;
+    const item=rows.find(x=>String(x.code)===String(pos.code));let sell=pool==="stock"?item?.signalState==="sell":!!item?.sellSignal,asOf=item?.asOf||window.ETF_RECOMMENDATION_DATA?.asOf;if(pool==="stock"&&!item){const raw=(window.STOCK_POOL_DATA?.items||[]).find(x=>String(x.code)===String(pos.code)),bars=raw?.history||[],closes=bars.map(x=>Number(x.close));if(closes.length>=12){const mean10=i=>closes.slice(i-9,i+1).reduce((u,v)=>u+v,0)/10,close=closes.at(-1),prev=closes.at(-2),peak=updateStockPeak(pos,close),stop=stockStopState(pos.entryPrice,peak,close);sell=(prev<mean10(closes.length-2)&&close<mean10(closes.length-1))||stop.triggered;asOf=bars.at(-1).date}}
     if(sell&&asOf&&today>String(asOf).slice(0,10)&&String(pos.buyDate)<today){
      const q=await fetchAutoSimQuote(pos.code),chg=Number(q?.changePct),price=Number(q?.price);if(q&&price>0&&Number.isFinite(chg)&&!q.halted&&!q.suspended&&q.tradingStatus!=="停牌"&&chg> -9.5){const fill=price*.999,gross=fill*pos.qty,fee=gross*.00025+gross*.001;autoSim.cash[pool]+=gross-fee;const pnl=gross-fee-Number(pos.totalCost||pos.entryPrice*pos.qty);autoSim.logs.unshift({date:new Date().toLocaleString("zh-CN",{timeZone:"Asia/Shanghai"}),pool,code:pos.code,name:pos.name,side:"sell",qty:pos.qty,price:fill,fee,reason:item?.signalReasons?.join("；")||item?.signalReason||"策略卖出信号",pnl});autoSim.positions[pool]=null;autoSim.lastAction[pool]=today+"-sell";saveAutoSim()}
     }
@@ -893,7 +893,7 @@ async function pollEastmoney(manual=false){
  if(emBusy||(!manual&&(!isChinaTradingTime()||document.hidden)))return;
  emBusy=true;const status=document.getElementById("emStatus");if(manual){status.textContent="手动刷新中…";status.className="pill warn"}
  try{
-  const codes=["588110","SH000001","399006","SH000688",...holdings.map(x=>x.code)].filter((x,i,a)=>x&&a.indexOf(x)===i),groups=[];for(let i=0;i<codes.length;i+=40)groups.push(codes.slice(i,i+40));
+  const codes=["588110","SH000001","399006","SH000688",...Object.values(autoSim.positions||{}).filter(Boolean).map(x=>x.code),...(PROFESSIONAL_PICK_ROWS||[]).slice(0,4).map(x=>x.code),...(window.ETF_RECOMMENDATION_DATA?.items||[]).filter(x=>x.strategyEligible).slice(0,4).map(x=>x.code),...holdings.map(x=>x.code)].filter((x,i,a)=>x&&a.indexOf(x)===i),groups=[];for(let i=0;i<codes.length;i+=40)groups.push(codes.slice(i,i+40));
   const responses=await Promise.all(groups.map(async group=>{const r=await fetch(EM_API+"/api/quotes?codes="+group.join(","),{cache:"no-store"});if(!r.ok)throw Error("行情接口HTTP "+r.status);const j=await r.json();if(!j.ok||!Array.isArray(j.data))throw Error(j.error||"返回数据异常");return j.data}));
   const q={};responses.flat().forEach(x=>{const price=Number(x.price),chg=Number(x.changePct);if(Number.isFinite(price)&&price>0)q[x.code]={...x,price,changePct:chg}});
   if(!Object.keys(q).length)throw Error("行情源未返回有效报价");
