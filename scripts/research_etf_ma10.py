@@ -241,11 +241,13 @@ def main():
     baseline = {"min_amount20": 0, "min_amount_ratio": 0, "max_volatility": 999,
                 "rsi_band": None, "market": "none", "score": "balanced"}
     configs = []
-    for liq in (10_000_000, 30_000_000, 100_000_000, 300_000_000):
-        for amount_ratio in (0.5, 0.8, 1.0):
-            for vol_cap in (35, 45, 60):
+    # Fine refinement around both the balanced-objective leader and the return/Sharpe leader.
+    # Expand liquidity and amount-ratio boundaries while keeping the ETF-only factor architecture.
+    for liq in (10_000_000, 30_000_000, 100_000_000, 300_000_000, 500_000_000):
+        for amount_ratio in (0.4, 0.5, 0.7, 0.9):
+            for vol_cap in (35, 45, 55):
                 for market_mode in ("none", "ma10x2", "ma10x2_ma20"):
-                    for rsi_band in (None, [45, 75]):
+                    for rsi_band in (None, [45, 75], [48, 70], [50, 70]):
                         for score_mode in ("fast", "balanced", "slow"):
                             configs.append({
                                 "min_amount20": liq, "min_amount_ratio": amount_ratio,
@@ -310,7 +312,7 @@ def main():
             })
         parameter_summary[key] = values
     report = {
-        "version": "etf-ma10.1.0",
+        "version": "etf-ma10.2.0",
         "generatedAt": dt.datetime.now(dt.timezone.utc).isoformat(),
         "dataAsOf": source.get("asOf"),
         "universe": {"requested": 44, "usable": len(items), "tickers": audit},
