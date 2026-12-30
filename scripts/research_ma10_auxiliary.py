@@ -10,6 +10,15 @@ import research_strategy_families as engine
 ROOT=Path(__file__).resolve().parents[1]
 OUT=ROOT/"ma10-auxiliary-factor-research.json"
 SLOTS=4
+# A-share normal-cost model: assumed broker commission 0.025% each side,
+# transfer fee 0.001% each side, stamp duty 0.05% sell-side, slippage 0.10% each side.
+# Minimum RMB 5 commission is not modeled because this engine uses normalized capital units.
+COMMISSION=0.00025
+TRANSFER_FEE=0.00001
+STAMP_DUTY_SELL=0.0005
+SLIPPAGE=0.001
+BUY_COST_RATE=COMMISSION+TRANSFER_FEE+SLIPPAGE
+SELL_COST_RATE=COMMISSION+TRANSFER_FEE+STAMP_DUTY_SELL+SLIPPAGE
 
 FILTERS={
  "MA10基准": lambda x: True,
@@ -141,41 +150,59 @@ def main():
  dates=sorted(d for d in dates_all if d in regimes)
  if len(dates)<500:raise RuntimeError("Insufficient aligned sessions: "+str(len(dates)))
  def run(filter_fn):
-  cash=1.;pos={};eq=[];trades=[]
+  cash=1.;pos={};eq=[];trades=[];total_buy_fees=0.;total_sell_fees=0.
   for day in dates:
+   sold_today=set()
    for code in sell_events.get(day,[]):
     if code not in pos:continue
     row=bycode[code].get(day)
     if not row:continue
     op=float(row["bar"].get("open") or row["close"]);p=pos.pop(code)
-    proceeds=p["shares"]*op
-    trades.append({"code":code,"entryDate":p["date"],"exitDate":day,"returnPct":(proceeds/p["capital"]-1)*100})
-    cash+=proceeds
-   candidates=[e for e in buy_events.get(day,[]) if e["code"] not in pos and filter_fn(e["signal"])]
+    notional=p["shares"]*op
+    sell_fee=notional*SELL_COST_RATE
+    proceeds=notional-sell_fee
+    total_sell_fees+=sell_fee
+    trades.append({"code":code,"entryDate":p["date"],"exitDate":day,
+      "returnPct":(proceeds/p["capital"]-1)*100,"entryCost":round(p["capital"],8),
+      "exitNotional":round(notional,8),"sellFees":round(sell_fee,8)})
+    cash+=proceeds;sold_today.add(code)
+   candidates=[e for e in buy_events.get(day,[]) if e["code"] not in pos and e["code"] not in sold_today and filter_fn(e["signal"])]
    candidates.sort(key=lambda e:(-e["strength"],e["code"]))
    for e in candidates:
     if len(pos)>=SLOTS or cash<=1e-9:break
     code=e["code"];row=e["row"];op=float(row["bar"].get("open") or row["close"])
     prevclose=e["signal"]["close"]
     if prevclose and op>=prevclose*1.095:continue
-    capital=min(cash,1/SLOTS);shares=capital/op;cash-=capital
-    pos[code]={"shares":shares,"capital":capital,"date":day}
-   nav=cash+sum(p["shares"]*(bycode[c].get(day,{}).get("close") or p["capital"]/p["shares"]) for c,p in pos.items())
+    capital=min(cash,1/SLOTS)
+    shares=capital/(op*(1+BUY_COST_RATE))
+    notional=shares*op;buy_fee=notional*BUY_COST_RATE
+    cash-=notional+buy_fee;total_buy_fees+=buy_fee
+    pos[code]={"shares":shares,"capital":notional+buy_fee,"date":day}
+   nav=cash+sum(p["shares"]*(bycode[c].get(day,{}).get("close") or p["capital"]/p["shares"])*(1-SELL_COST_RATE) for c,p in pos.items())
    eq.append(nav)
   if dates:
    day=dates[-1]
    for code,p in pos.items():
     row=bycode[code].get(day);px=row["close"] if row else p["capital"]/p["shares"]
-    trades.append({"code":code,"entryDate":p["date"],"exitDate":day,"returnPct":(p["shares"]*px/p["capital"]-1)*100,"reason":"期末估值"})
-  return stats(eq,trades,dates,regimes)
+    notional=p["shares"]*px;sell_fee=notional*SELL_COST_RATE
+    total_sell_fees+=sell_fee
+    trades.append({"code":code,"entryDate":p["date"],"exitDate":day,
+      "returnPct":((notional-sell_fee)/p["capital"]-1)*100,"reason":"期末按净清算价值估值",
+      "entryCost":round(p["capital"],8),"exitNotional":round(notional,8),"sellFees":round(sell_fee,8)})
+  result=stats(eq,trades,dates,regimes)
+  result["estimatedBuyFeesPctOfInitialCapital"]=round(total_buy_fees*100,4)
+  result["estimatedSellFeesPctOfInitialCapital"]=round(total_sell_fees*100,4)
+  result["estimatedTotalFeesPctOfInitialCapital"]=round((total_buy_fees+total_sell_fees)*100,4)
+  result["costModel"]="buy 0.126%; sell 0.176%; includes assumed slippage"
+  return result
  results={k:run(v) for k,v in FILTERS.items()}
  ranked=sorted([{"filter":k,**v} for k,v in results.items()],key=lambda x:x.get("sharpe") if x.get("sharpe") is not None else -999,reverse=True)
- report={"version":"ma10-auxiliary-factor-research.4","generatedAt":dt.datetime.now(dt.timezone.utc).isoformat(),
+ report={"version":"ma10-auxiliary-factor-research.5","generatedAt":dt.datetime.now(dt.timezone.utc).isoformat(),
  "dataAsOf":raw.get("asOf"),"universe":{"stocks":len(bycode),"sessions":len(dates),"start":dates[0],"end":dates[-1],"eligibleAudit":audit},
  "method":{"entry":"Only prior close <= MA10 then two consecutive closes > MA10; fill next session open.",
  "exit":"Only two consecutive closes < MA10; fill next session open. No indicator can trigger exits.",
  "auxiliary":"Filters only gate entry candidates after MA10 confirmation.",
- "costs":"Excluded by user request; results are gross returns before fees and slippage.",
+ "costs":{"model":"Net of estimated transaction costs on every entry and exit; equity is marked to net liquidation value.","commission":"0.025% each side (assumption; replace with user's actual broker rate when known)","transferFee":"0.001% each side","stampDuty":"0.05% sell side, based on current reduced A-share securities stamp duty","slippage":"0.10% each side (assumption)","buyAllIn":"0.126% per buy","sellAllIn":"0.176% per sell","minimumCommission":"RMB 5 minimum not modeled because portfolio is normalized; this may understate costs for small orders."},
  "validation":"Single full-history comparison; no train/validation/test split per user request.",
  "portfolio":"Four equal-capital slots; breakout strength ranking; idle cash retained.",
  "chipProxy":"60-session volume-weighted closing-price distribution. Approximation only; not actual exchange chip distribution.",
@@ -185,8 +212,8 @@ def main():
  "rankingByDrawdown":sorted([{"filter":k,**v} for k,v in results.items()],key=lambda x:x.get("maxDrawdownPct",0),reverse=True),
  "limitations":["Surviving-stock universe only; delisted/ST history not reconstructed.",
  "Limit-up/down and suspended-trading execution approximations remain.",
- "Gross results exclude all transaction fees and slippage.",
- "Full-history ranking is exploratory and is not independent out-of-sample validation.",
+ "Results deduct assumed commission, transfer fee, sell-side stamp duty and slippage; minimum RMB 5 commission is not modeled.",
+ "Full-history ranking is exploratory and is not independent out-of-sample validation.",\n "Normal transaction costs are assumptions; actual broker commission and minimum fees may differ.",\n "Same-day re-entry into a symbol just sold is blocked to avoid artificial churn.",
  "Fine-grid comparisons include RSI, volume/turnover ratio bands, and MACD-cross intersections; exploratory screening only.",
  "Second refinement adds narrower RSI/participation bands and MACD-cross conjunctions with volume and turnover ratios.",
  "Third refinement locally searches RSI and volume/turnover ratio thresholds around the strongest previous bands.",
