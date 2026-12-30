@@ -1,5 +1,5 @@
 {
-  "version": "selected-91-stock-combined-stops.1.0",
+  "version": "selected-91-stock-combined-stops.2.0",
   "dataAsOf": "2026-12-30",
   "universe": {
     "requested": 91,
@@ -9,6 +9,71 @@
   "method": "Same V20 MA10x2 entries and normal costs. Combined protective level is the tighter of entry-anchored initial hard stop and peak-close trailing stop; OHLC intraday execution approximation; per-stock median statistics.",
   "results": [
     {
+      "initialStopPct": 3.5000000000000004,
+      "trailingStopPct": 6.0,
+      "stocksTested": 88,
+      "positiveStocks": 59,
+      "totalTrades": 2301,
+      "stopExecutions": 1385,
+      "medianTotalReturnPct": 19.9,
+      "medianAnnualizedReturnPct": 6.21,
+      "medianMaxDrawdownPct": -24.98,
+      "medianSharpe": 0.391,
+      "medianWinRatePct": 35.59
+    },
+    {
+      "initialStopPct": 3.5000000000000004,
+      "trailingStopPct": 6.5,
+      "stocksTested": 88,
+      "positiveStocks": 59,
+      "totalTrades": 2294,
+      "stopExecutions": 1316,
+      "medianTotalReturnPct": 22.19,
+      "medianAnnualizedReturnPct": 6.88,
+      "medianMaxDrawdownPct": -25.24,
+      "medianSharpe": 0.442,
+      "medianWinRatePct": 34.7
+    },
+    {
+      "initialStopPct": 3.5000000000000004,
+      "trailingStopPct": 7.000000000000001,
+      "stocksTested": 88,
+      "positiveStocks": 59,
+      "totalTrades": 2289,
+      "stopExecutions": 1268,
+      "medianTotalReturnPct": 21.77,
+      "medianAnnualizedReturnPct": 6.76,
+      "medianMaxDrawdownPct": -25.88,
+      "medianSharpe": 0.457,
+      "medianWinRatePct": 34.62
+    },
+    {
+      "initialStopPct": 3.5000000000000004,
+      "trailingStopPct": 7.5,
+      "stocksTested": 88,
+      "positiveStocks": 59,
+      "totalTrades": 2287,
+      "stopExecutions": 1226,
+      "medianTotalReturnPct": 22.18,
+      "medianAnnualizedReturnPct": 6.88,
+      "medianMaxDrawdownPct": -26.09,
+      "medianSharpe": 0.445,
+      "medianWinRatePct": 34.55
+    },
+    {
+      "initialStopPct": 3.5000000000000004,
+      "trailingStopPct": 8.0,
+      "stocksTested": 88,
+      "positiveStocks": 59,
+      "totalTrades": 2281,
+      "stopExecutions": 1184,
+      "medianTotalReturnPct": 20.99,
+      "medianAnnualizedReturnPct": 6.53,
+      "medianMaxDrawdownPct": -26.32,
+      "medianSharpe": 0.455,
+      "medianWinRatePct": 33.91
+    },
+    {
       "initialStopPct": 4.0,
       "trailingStopPct": 6.0,
       "stocksTested": 88,
@@ -20,6 +85,19 @@
       "medianMaxDrawdownPct": -25.21,
       "medianSharpe": 0.386,
       "medianWinRatePct": 36.36
+    },
+    {
+      "initialStopPct": 4.0,
+      "trailingStopPct": 6.5,
+      "stocksTested": 88,
+      "positiveStocks": 61,
+      "totalTrades": 2280,
+      "stopExecutions": 1210,
+      "medianTotalReturnPct": 21.77,
+      "medianAnnualizedReturnPct": 6.76,
+      "medianMaxDrawdownPct": -24.94,
+      "medianSharpe": 0.42,
+      "medianWinRatePct": 36.0
     },
     {
       "initialStopPct": 4.0,
@@ -36,6 +114,19 @@
     },
     {
       "initialStopPct": 4.0,
+      "trailingStopPct": 7.5,
+      "stocksTested": 88,
+      "positiveStocks": 60,
+      "totalTrades": 2272,
+      "stopExecutions": 1110,
+      "medianTotalReturnPct": 20.84,
+      "medianAnnualizedReturnPct": 6.49,
+      "medianMaxDrawdownPct": -25.61,
+      "medianSharpe": 0.426,
+      "medianWinRatePct": 35.71
+    },
+    {
+      "initialStopPct": 4.0,
       "trailingStopPct": 8.0,
       "stocksTested": 88,
       "positiveStocks": 56,
@@ -45,6 +136,71 @@
       "medianAnnualizedReturnPct": 5.92,
       "medianMaxDrawdownPct": -25.45,
       "medianSharpe": 0.452,
+      "medianWinRatePct": 35.59
+    },
+    {
+      "initialStopPct": 4.5,
+      "trailingStopPct": 6.0,
+      "stocksTested": 88,
+      "positiveStocks": 62,
+      "totalTrades": 2277,
+      "stopExecutions": 1215,
+      "medianTotalReturnPct": 17.63,
+      "medianAnnualizedReturnPct": 5.54,
+      "medianMaxDrawdownPct": -25.49,
+      "medianSharpe": 0.407,
+      "medianWinRatePct": 36.52
+    },
+    {
+      "initialStopPct": 4.5,
+      "trailingStopPct": 6.5,
+      "stocksTested": 88,
+      "positiveStocks": 61,
+      "totalTrades": 2270,
+      "stopExecutions": 1133,
+      "medianTotalReturnPct": 20.75,
+      "medianAnnualizedReturnPct": 6.46,
+      "medianMaxDrawdownPct": -25.23,
+      "medianSharpe": 0.404,
+      "medianWinRatePct": 36.36
+    },
+    {
+      "initialStopPct": 4.5,
+      "trailingStopPct": 7.000000000000001,
+      "stocksTested": 88,
+      "positiveStocks": 59,
+      "totalTrades": 2264,
+      "stopExecutions": 1076,
+      "medianTotalReturnPct": 20.18,
+      "medianAnnualizedReturnPct": 6.29,
+      "medianMaxDrawdownPct": -25.46,
+      "medianSharpe": 0.411,
+      "medianWinRatePct": 35.86
+    },
+    {
+      "initialStopPct": 4.5,
+      "trailingStopPct": 7.5,
+      "stocksTested": 88,
+      "positiveStocks": 58,
+      "totalTrades": 2262,
+      "stopExecutions": 1026,
+      "medianTotalReturnPct": 19.48,
+      "medianAnnualizedReturnPct": 6.08,
+      "medianMaxDrawdownPct": -26.2,
+      "medianSharpe": 0.432,
+      "medianWinRatePct": 36.18
+    },
+    {
+      "initialStopPct": 4.5,
+      "trailingStopPct": 8.0,
+      "stocksTested": 88,
+      "positiveStocks": 57,
+      "totalTrades": 2257,
+      "stopExecutions": 983,
+      "medianTotalReturnPct": 23.32,
+      "medianAnnualizedReturnPct": 7.21,
+      "medianMaxDrawdownPct": -26.52,
+      "medianSharpe": 0.455,
       "medianWinRatePct": 35.59
     },
     {
@@ -62,6 +218,19 @@
     },
     {
       "initialStopPct": 5.0,
+      "trailingStopPct": 6.5,
+      "stocksTested": 88,
+      "positiveStocks": 62,
+      "totalTrades": 2267,
+      "stopExecutions": 1077,
+      "medianTotalReturnPct": 19.31,
+      "medianAnnualizedReturnPct": 6.04,
+      "medianMaxDrawdownPct": -25.92,
+      "medianSharpe": 0.399,
+      "medianWinRatePct": 37.04
+    },
+    {
+      "initialStopPct": 5.0,
       "trailingStopPct": 7.000000000000001,
       "stocksTested": 88,
       "positiveStocks": 61,
@@ -72,6 +241,19 @@
       "medianMaxDrawdownPct": -26.31,
       "medianSharpe": 0.396,
       "medianWinRatePct": 37.04
+    },
+    {
+      "initialStopPct": 5.0,
+      "trailingStopPct": 7.5,
+      "stocksTested": 88,
+      "positiveStocks": 58,
+      "totalTrades": 2259,
+      "stopExecutions": 962,
+      "medianTotalReturnPct": 18.43,
+      "medianAnnualizedReturnPct": 5.78,
+      "medianMaxDrawdownPct": -26.93,
+      "medianSharpe": 0.406,
+      "medianWinRatePct": 36.7
     },
     {
       "initialStopPct": 5.0,
@@ -87,6 +269,71 @@
       "medianWinRatePct": 36.0
     },
     {
+      "initialStopPct": 5.5,
+      "trailingStopPct": 6.0,
+      "stocksTested": 88,
+      "positiveStocks": 62,
+      "totalTrades": 2265,
+      "stopExecutions": 1127,
+      "medianTotalReturnPct": 19.29,
+      "medianAnnualizedReturnPct": 6.03,
+      "medianMaxDrawdownPct": -26.16,
+      "medianSharpe": 0.371,
+      "medianWinRatePct": 37.5
+    },
+    {
+      "initialStopPct": 5.5,
+      "trailingStopPct": 6.5,
+      "stocksTested": 88,
+      "positiveStocks": 62,
+      "totalTrades": 2257,
+      "stopExecutions": 1035,
+      "medianTotalReturnPct": 19.07,
+      "medianAnnualizedReturnPct": 5.96,
+      "medianMaxDrawdownPct": -26.4,
+      "medianSharpe": 0.437,
+      "medianWinRatePct": 37.04
+    },
+    {
+      "initialStopPct": 5.5,
+      "trailingStopPct": 7.000000000000001,
+      "stocksTested": 88,
+      "positiveStocks": 61,
+      "totalTrades": 2249,
+      "stopExecutions": 971,
+      "medianTotalReturnPct": 18.83,
+      "medianAnnualizedReturnPct": 5.89,
+      "medianMaxDrawdownPct": -26.93,
+      "medianSharpe": 0.42,
+      "medianWinRatePct": 37.04
+    },
+    {
+      "initialStopPct": 5.5,
+      "trailingStopPct": 7.5,
+      "stocksTested": 88,
+      "positiveStocks": 58,
+      "totalTrades": 2246,
+      "stopExecutions": 910,
+      "medianTotalReturnPct": 19.98,
+      "medianAnnualizedReturnPct": 6.23,
+      "medianMaxDrawdownPct": -27.46,
+      "medianSharpe": 0.441,
+      "medianWinRatePct": 36.7
+    },
+    {
+      "initialStopPct": 5.5,
+      "trailingStopPct": 8.0,
+      "stocksTested": 88,
+      "positiveStocks": 58,
+      "totalTrades": 2241,
+      "stopExecutions": 859,
+      "medianTotalReturnPct": 22.95,
+      "medianAnnualizedReturnPct": 7.1,
+      "medianMaxDrawdownPct": -27.39,
+      "medianSharpe": 0.435,
+      "medianWinRatePct": 36.7
+    },
+    {
       "initialStopPct": 6.0,
       "trailingStopPct": 6.0,
       "stocksTested": 88,
@@ -98,6 +345,19 @@
       "medianMaxDrawdownPct": -26.65,
       "medianSharpe": 0.395,
       "medianWinRatePct": 37.5
+    },
+    {
+      "initialStopPct": 6.0,
+      "trailingStopPct": 6.5,
+      "stocksTested": 88,
+      "positiveStocks": 62,
+      "totalTrades": 2251,
+      "stopExecutions": 984,
+      "medianTotalReturnPct": 20.12,
+      "medianAnnualizedReturnPct": 6.28,
+      "medianMaxDrawdownPct": -27.25,
+      "medianSharpe": 0.46,
+      "medianWinRatePct": 37.04
     },
     {
       "initialStopPct": 6.0,
@@ -114,6 +374,19 @@
     },
     {
       "initialStopPct": 6.0,
+      "trailingStopPct": 7.5,
+      "stocksTested": 88,
+      "positiveStocks": 58,
+      "totalTrades": 2238,
+      "stopExecutions": 850,
+      "medianTotalReturnPct": 20.77,
+      "medianAnnualizedReturnPct": 6.46,
+      "medianMaxDrawdownPct": -28.19,
+      "medianSharpe": 0.468,
+      "medianWinRatePct": 37.04
+    },
+    {
+      "initialStopPct": 6.0,
       "trailingStopPct": 8.0,
       "stocksTested": 88,
       "positiveStocks": 59,
@@ -124,60 +397,73 @@
       "medianMaxDrawdownPct": -27.8,
       "medianSharpe": 0.454,
       "medianWinRatePct": 37.04
-    },
-    {
-      "initialStopPct": 7.000000000000001,
-      "trailingStopPct": 6.0,
-      "stocksTested": 88,
-      "positiveStocks": 63,
-      "totalTrades": 2260,
-      "stopExecutions": 1083,
-      "medianTotalReturnPct": 20.11,
-      "medianAnnualizedReturnPct": 6.27,
-      "medianMaxDrawdownPct": -26.65,
-      "medianSharpe": 0.395,
-      "medianWinRatePct": 37.5
-    },
-    {
-      "initialStopPct": 7.000000000000001,
-      "trailingStopPct": 7.000000000000001,
-      "stocksTested": 88,
-      "positiveStocks": 59,
-      "totalTrades": 2236,
-      "stopExecutions": 862,
-      "medianTotalReturnPct": 22.83,
-      "medianAnnualizedReturnPct": 7.06,
-      "medianMaxDrawdownPct": -27.41,
-      "medianSharpe": 0.434,
-      "medianWinRatePct": 37.5
-    },
-    {
-      "initialStopPct": 7.000000000000001,
-      "trailingStopPct": 8.0,
-      "stocksTested": 88,
-      "positiveStocks": 59,
-      "totalTrades": 2227,
-      "stopExecutions": 730,
-      "medianTotalReturnPct": 25.3,
-      "medianAnnualizedReturnPct": 7.78,
-      "medianMaxDrawdownPct": -26.74,
-      "medianSharpe": 0.469,
-      "medianWinRatePct": 37.27
     }
   ],
   "ranking": [
     {
-      "initialStopPct": 7.000000000000001,
+      "initialStopPct": 6.0,
+      "trailingStopPct": 7.5,
+      "stocksTested": 88,
+      "positiveStocks": 58,
+      "totalTrades": 2238,
+      "stopExecutions": 850,
+      "medianTotalReturnPct": 20.77,
+      "medianAnnualizedReturnPct": 6.46,
+      "medianMaxDrawdownPct": -28.19,
+      "medianSharpe": 0.468,
+      "medianWinRatePct": 37.04
+    },
+    {
+      "initialStopPct": 6.0,
+      "trailingStopPct": 6.5,
+      "stocksTested": 88,
+      "positiveStocks": 62,
+      "totalTrades": 2251,
+      "stopExecutions": 984,
+      "medianTotalReturnPct": 20.12,
+      "medianAnnualizedReturnPct": 6.28,
+      "medianMaxDrawdownPct": -27.25,
+      "medianSharpe": 0.46,
+      "medianWinRatePct": 37.04
+    },
+    {
+      "initialStopPct": 3.5000000000000004,
+      "trailingStopPct": 7.000000000000001,
+      "stocksTested": 88,
+      "positiveStocks": 59,
+      "totalTrades": 2289,
+      "stopExecutions": 1268,
+      "medianTotalReturnPct": 21.77,
+      "medianAnnualizedReturnPct": 6.76,
+      "medianMaxDrawdownPct": -25.88,
+      "medianSharpe": 0.457,
+      "medianWinRatePct": 34.62
+    },
+    {
+      "initialStopPct": 3.5000000000000004,
       "trailingStopPct": 8.0,
       "stocksTested": 88,
       "positiveStocks": 59,
-      "totalTrades": 2227,
-      "stopExecutions": 730,
-      "medianTotalReturnPct": 25.3,
-      "medianAnnualizedReturnPct": 7.78,
-      "medianMaxDrawdownPct": -26.74,
-      "medianSharpe": 0.469,
-      "medianWinRatePct": 37.27
+      "totalTrades": 2281,
+      "stopExecutions": 1184,
+      "medianTotalReturnPct": 20.99,
+      "medianAnnualizedReturnPct": 6.53,
+      "medianMaxDrawdownPct": -26.32,
+      "medianSharpe": 0.455,
+      "medianWinRatePct": 33.91
+    },
+    {
+      "initialStopPct": 4.5,
+      "trailingStopPct": 8.0,
+      "stocksTested": 88,
+      "positiveStocks": 57,
+      "totalTrades": 2257,
+      "stopExecutions": 983,
+      "medianTotalReturnPct": 23.32,
+      "medianAnnualizedReturnPct": 7.21,
+      "medianMaxDrawdownPct": -26.52,
+      "medianSharpe": 0.455,
+      "medianWinRatePct": 35.59
     },
     {
       "initialStopPct": 6.0,
@@ -206,17 +492,82 @@
       "medianWinRatePct": 35.59
     },
     {
-      "initialStopPct": 7.000000000000001,
-      "trailingStopPct": 7.000000000000001,
+      "initialStopPct": 3.5000000000000004,
+      "trailingStopPct": 7.5,
       "stocksTested": 88,
       "positiveStocks": 59,
-      "totalTrades": 2236,
-      "stopExecutions": 862,
-      "medianTotalReturnPct": 22.83,
-      "medianAnnualizedReturnPct": 7.06,
-      "medianMaxDrawdownPct": -27.41,
-      "medianSharpe": 0.434,
-      "medianWinRatePct": 37.5
+      "totalTrades": 2287,
+      "stopExecutions": 1226,
+      "medianTotalReturnPct": 22.18,
+      "medianAnnualizedReturnPct": 6.88,
+      "medianMaxDrawdownPct": -26.09,
+      "medianSharpe": 0.445,
+      "medianWinRatePct": 34.55
+    },
+    {
+      "initialStopPct": 3.5000000000000004,
+      "trailingStopPct": 6.5,
+      "stocksTested": 88,
+      "positiveStocks": 59,
+      "totalTrades": 2294,
+      "stopExecutions": 1316,
+      "medianTotalReturnPct": 22.19,
+      "medianAnnualizedReturnPct": 6.88,
+      "medianMaxDrawdownPct": -25.24,
+      "medianSharpe": 0.442,
+      "medianWinRatePct": 34.7
+    },
+    {
+      "initialStopPct": 5.5,
+      "trailingStopPct": 7.5,
+      "stocksTested": 88,
+      "positiveStocks": 58,
+      "totalTrades": 2246,
+      "stopExecutions": 910,
+      "medianTotalReturnPct": 19.98,
+      "medianAnnualizedReturnPct": 6.23,
+      "medianMaxDrawdownPct": -27.46,
+      "medianSharpe": 0.441,
+      "medianWinRatePct": 36.7
+    },
+    {
+      "initialStopPct": 5.5,
+      "trailingStopPct": 6.5,
+      "stocksTested": 88,
+      "positiveStocks": 62,
+      "totalTrades": 2257,
+      "stopExecutions": 1035,
+      "medianTotalReturnPct": 19.07,
+      "medianAnnualizedReturnPct": 5.96,
+      "medianMaxDrawdownPct": -26.4,
+      "medianSharpe": 0.437,
+      "medianWinRatePct": 37.04
+    },
+    {
+      "initialStopPct": 5.5,
+      "trailingStopPct": 8.0,
+      "stocksTested": 88,
+      "positiveStocks": 58,
+      "totalTrades": 2241,
+      "stopExecutions": 859,
+      "medianTotalReturnPct": 22.95,
+      "medianAnnualizedReturnPct": 7.1,
+      "medianMaxDrawdownPct": -27.39,
+      "medianSharpe": 0.435,
+      "medianWinRatePct": 36.7
+    },
+    {
+      "initialStopPct": 4.5,
+      "trailingStopPct": 7.5,
+      "stocksTested": 88,
+      "positiveStocks": 58,
+      "totalTrades": 2262,
+      "stopExecutions": 1026,
+      "medianTotalReturnPct": 19.48,
+      "medianAnnualizedReturnPct": 6.08,
+      "medianMaxDrawdownPct": -26.2,
+      "medianSharpe": 0.432,
+      "medianWinRatePct": 36.18
     },
     {
       "initialStopPct": 6.0,
@@ -230,6 +581,19 @@
       "medianMaxDrawdownPct": -27.3,
       "medianSharpe": 0.429,
       "medianWinRatePct": 37.27
+    },
+    {
+      "initialStopPct": 4.0,
+      "trailingStopPct": 7.5,
+      "stocksTested": 88,
+      "positiveStocks": 60,
+      "totalTrades": 2272,
+      "stopExecutions": 1110,
+      "medianTotalReturnPct": 20.84,
+      "medianAnnualizedReturnPct": 6.49,
+      "medianMaxDrawdownPct": -25.61,
+      "medianSharpe": 0.426,
+      "medianWinRatePct": 35.71
     },
     {
       "initialStopPct": 5.0,
@@ -246,6 +610,32 @@
     },
     {
       "initialStopPct": 4.0,
+      "trailingStopPct": 6.5,
+      "stocksTested": 88,
+      "positiveStocks": 61,
+      "totalTrades": 2280,
+      "stopExecutions": 1210,
+      "medianTotalReturnPct": 21.77,
+      "medianAnnualizedReturnPct": 6.76,
+      "medianMaxDrawdownPct": -24.94,
+      "medianSharpe": 0.42,
+      "medianWinRatePct": 36.0
+    },
+    {
+      "initialStopPct": 5.5,
+      "trailingStopPct": 7.000000000000001,
+      "stocksTested": 88,
+      "positiveStocks": 61,
+      "totalTrades": 2249,
+      "stopExecutions": 971,
+      "medianTotalReturnPct": 18.83,
+      "medianAnnualizedReturnPct": 5.89,
+      "medianMaxDrawdownPct": -26.93,
+      "medianSharpe": 0.42,
+      "medianWinRatePct": 37.04
+    },
+    {
+      "initialStopPct": 4.0,
       "trailingStopPct": 7.000000000000001,
       "stocksTested": 88,
       "positiveStocks": 59,
@@ -256,6 +646,71 @@
       "medianMaxDrawdownPct": -25.15,
       "medianSharpe": 0.417,
       "medianWinRatePct": 35.71
+    },
+    {
+      "initialStopPct": 4.5,
+      "trailingStopPct": 7.000000000000001,
+      "stocksTested": 88,
+      "positiveStocks": 59,
+      "totalTrades": 2264,
+      "stopExecutions": 1076,
+      "medianTotalReturnPct": 20.18,
+      "medianAnnualizedReturnPct": 6.29,
+      "medianMaxDrawdownPct": -25.46,
+      "medianSharpe": 0.411,
+      "medianWinRatePct": 35.86
+    },
+    {
+      "initialStopPct": 4.5,
+      "trailingStopPct": 6.0,
+      "stocksTested": 88,
+      "positiveStocks": 62,
+      "totalTrades": 2277,
+      "stopExecutions": 1215,
+      "medianTotalReturnPct": 17.63,
+      "medianAnnualizedReturnPct": 5.54,
+      "medianMaxDrawdownPct": -25.49,
+      "medianSharpe": 0.407,
+      "medianWinRatePct": 36.52
+    },
+    {
+      "initialStopPct": 5.0,
+      "trailingStopPct": 7.5,
+      "stocksTested": 88,
+      "positiveStocks": 58,
+      "totalTrades": 2259,
+      "stopExecutions": 962,
+      "medianTotalReturnPct": 18.43,
+      "medianAnnualizedReturnPct": 5.78,
+      "medianMaxDrawdownPct": -26.93,
+      "medianSharpe": 0.406,
+      "medianWinRatePct": 36.7
+    },
+    {
+      "initialStopPct": 4.5,
+      "trailingStopPct": 6.5,
+      "stocksTested": 88,
+      "positiveStocks": 61,
+      "totalTrades": 2270,
+      "stopExecutions": 1133,
+      "medianTotalReturnPct": 20.75,
+      "medianAnnualizedReturnPct": 6.46,
+      "medianMaxDrawdownPct": -25.23,
+      "medianSharpe": 0.404,
+      "medianWinRatePct": 36.36
+    },
+    {
+      "initialStopPct": 5.0,
+      "trailingStopPct": 6.5,
+      "stocksTested": 88,
+      "positiveStocks": 62,
+      "totalTrades": 2267,
+      "stopExecutions": 1077,
+      "medianTotalReturnPct": 19.31,
+      "medianAnnualizedReturnPct": 6.04,
+      "medianMaxDrawdownPct": -25.92,
+      "medianSharpe": 0.399,
+      "medianWinRatePct": 37.04
     },
     {
       "initialStopPct": 5.0,
@@ -284,17 +739,17 @@
       "medianWinRatePct": 37.5
     },
     {
-      "initialStopPct": 7.000000000000001,
+      "initialStopPct": 3.5000000000000004,
       "trailingStopPct": 6.0,
       "stocksTested": 88,
-      "positiveStocks": 63,
-      "totalTrades": 2260,
-      "stopExecutions": 1083,
-      "medianTotalReturnPct": 20.11,
-      "medianAnnualizedReturnPct": 6.27,
-      "medianMaxDrawdownPct": -26.65,
-      "medianSharpe": 0.395,
-      "medianWinRatePct": 37.5
+      "positiveStocks": 59,
+      "totalTrades": 2301,
+      "stopExecutions": 1385,
+      "medianTotalReturnPct": 19.9,
+      "medianAnnualizedReturnPct": 6.21,
+      "medianMaxDrawdownPct": -24.98,
+      "medianSharpe": 0.391,
+      "medianWinRatePct": 35.59
     },
     {
       "initialStopPct": 5.0,
@@ -321,7 +776,38 @@
       "medianMaxDrawdownPct": -25.21,
       "medianSharpe": 0.386,
       "medianWinRatePct": 36.36
+    },
+    {
+      "initialStopPct": 5.5,
+      "trailingStopPct": 6.0,
+      "stocksTested": 88,
+      "positiveStocks": 62,
+      "totalTrades": 2265,
+      "stopExecutions": 1127,
+      "medianTotalReturnPct": 19.29,
+      "medianAnnualizedReturnPct": 6.03,
+      "medianMaxDrawdownPct": -26.16,
+      "medianSharpe": 0.371,
+      "medianWinRatePct": 37.5
     }
   ],
-  "status": "RESEARCH_ONLY"
+  "status": "RESEARCH_ONLY",
+  "grid": {
+    "initialStopPct": [
+      3.5,
+      4,
+      4.5,
+      5,
+      5.5,
+      6
+    ],
+    "trailingStopPct": [
+      6,
+      6.5,
+      7,
+      7.5,
+      8
+    ],
+    "combinations": 30
+  }
 }\n
