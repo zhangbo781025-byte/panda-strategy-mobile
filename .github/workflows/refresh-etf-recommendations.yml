@@ -22,14 +22,16 @@ jobs:
         uses: actions/setup-python@v5
         with:
           python-version: "3.12"
+      - name: Install Baostock ETF history fallback
+        run: python -m pip install --disable-pip-version-check --upgrade baostock
       - name: Validate script syntax
         run: python3 -m py_compile scripts/refresh_etf_recommendations.py
       - name: Fetch and calculate all 44 ETFs directly from GitHub runner
         run: python3 scripts/refresh_etf_recommendations.py
       - name: Require complete and current data set
         run: |
-          jq -e '.ok == true and (.items | length) == 44 and (.unavailable | length) == 0 and .coverage.valid == 44 and .coverage.total == 44' recommendations.json >/dev/null
-          echo "44/44 ETF daily series validated."
+          jq -e '.ok == true and (.items | length) == 44 and (.unavailable | length) == 0 and .coverage.valid == 44 and .coverage.total == 44 and ([.items[] | select(.adjustment == "前复权" and (.history | length) >= 61 and .backtest.available == true)] | length) == 44' recommendations.json >/dev/null
+          echo "44/44 ETF forward-adjusted daily series validated (minimum 61 bars; IPO-limited histories disclosed)."
           jq -r '.sourceSummary' recommendations.json
       - name: Commit refreshed ETF data
         run: |
