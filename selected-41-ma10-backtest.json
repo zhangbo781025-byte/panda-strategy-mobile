@@ -1,6 +1,6 @@
 {
-  "version": "selected-41-ma10.26.0",
-  "generatedAt": "2026-12-30T05:20:56.712653+00:00",
+  "version": "selected-41-ma10.27.0",
+  "generatedAt": "2026-12-30T06:02:34.728368+00:00",
   "dataAsOf": "2026-12-29",
   "requestedCount": 41,
   "testedCount": 41,
@@ -402,6 +402,50 @@
     "V9+中证全指/上证牛市环境",
     "RSI47-66+量比1.2-1.8+中证全指/上证牛市"
   ],
+  "comparisonVersion": "r864-r1-four-way.1",
+  "comparisonMethod": "All variants use the same MA10 dual-confirmation and next-open simulator with identical normal costs. r864 scoring reconstructed from the committed desktop index.html; historical market guard approximated by 588110 bullish regime plus <=3% distance from its MA10. The app's personal-holdings stop condition cannot be reproduced in this stock-universe test; exit simulation is common MA10 dual-confirmation for all four variants.",
+  "comparisonSummary": {
+    "A_r864原版桌面策略": {
+      "stocksTested": 39,
+      "positiveStocks": 0,
+      "medianTotalReturnPct": 0.0,
+      "meanTotalReturnPct": 0.0,
+      "medianAnnualizedReturnPct": 0.0,
+      "medianMaxDrawdownPct": 0.0,
+      "medianSharpe": null,
+      "totalTrades": 0
+    },
+    "B_R1原版策略": {
+      "stocksTested": 39,
+      "positiveStocks": 25,
+      "medianTotalReturnPct": 30.41,
+      "meanTotalReturnPct": 40.87,
+      "medianAnnualizedReturnPct": 9.22,
+      "medianMaxDrawdownPct": -30.94,
+      "medianSharpe": 0.455,
+      "totalTrades": 979
+    },
+    "C_r864市场风控+R1三因子评分": {
+      "stocksTested": 39,
+      "positiveStocks": 0,
+      "medianTotalReturnPct": 0.0,
+      "meanTotalReturnPct": 0.0,
+      "medianAnnualizedReturnPct": 0.0,
+      "medianMaxDrawdownPct": 0.0,
+      "medianSharpe": null,
+      "totalTrades": 0
+    },
+    "D_R1原版评分+r864市场风向过滤": {
+      "stocksTested": 39,
+      "positiveStocks": 20,
+      "medianTotalReturnPct": 0.4,
+      "meanTotalReturnPct": 12.06,
+      "medianAnnualizedReturnPct": 0.13,
+      "medianMaxDrawdownPct": -16.94,
+      "medianSharpe": 0.056,
+      "totalTrades": 249
+    }
+  },
   "executionDiagnostics": {
     "missingOpenExecutions": 0,
     "blockedLimitUpBuys": 0,
@@ -322659,6 +322703,60 @@
           "blockedLimitUpBuys": 0,
           "blockedLimitDownSells": 0
         }
+      },
+      "comparisonResults": {
+        "A_r864原版桌面策略": {
+          "totalReturnPct": 0.0,
+          "annualizedReturnPct": 0.0,
+          "maxDrawdownPct": 0.0,
+          "sharpe": null,
+          "trades": 0,
+          "winRatePct": 0,
+          "profitFactor": null,
+          "filteredSignalsSkipped": 48,
+          "missingOpenExecutions": 0,
+          "blockedLimitUpBuys": 0,
+          "blockedLimitDownSells": 0
+        },
+        "B_R1原版策略": {
+          "totalReturnPct": -2.94,
+          "annualizedReturnPct": -0.99,
+          "maxDrawdownPct": -35.69,
+          "sharpe": 0.05,
+          "trades": 24,
+          "winRatePct": 37.5,
+          "profitFactor": 1.02,
+          "filteredSignalsSkipped": 19,
+          "missingOpenExecutions": 0,
+          "blockedLimitUpBuys": 0,
+          "blockedLimitDownSells": 0
+        },
+        "C_r864市场风控+R1三因子评分": {
+          "totalReturnPct": 0.0,
+          "annualizedReturnPct": 0.0,
+          "maxDrawdownPct": 0.0,
+          "sharpe": null,
+          "trades": 0,
+          "winRatePct": 0,
+          "profitFactor": null,
+          "filteredSignalsSkipped": 48,
+          "missingOpenExecutions": 0,
+          "blockedLimitUpBuys": 0,
+          "blockedLimitDownSells": 0
+        },
+        "D_R1原版评分+r864市场风向过滤": {
+          "totalReturnPct": -7.32,
+          "annualizedReturnPct": -2.49,
+          "maxDrawdownPct": -19.3,
+          "sharpe": -0.214,
+          "trades": 8,
+          "winRatePct": 37.5,
+          "profitFactor": 0.657,
+          "filteredSignalsSkipped": 39,
+          "missingOpenExecutions": 0,
+          "blockedLimitUpBuys": 0,
+          "blockedLimitDownSells": 0
+        }
       }
     },
     {
@@ -323616,6 +323714,60 @@
           "winRatePct": 0.0,
           "profitFactor": null,
           "filteredSignalsSkipped": 43,
+          "missingOpenExecutions": 0,
+          "blockedLimitUpBuys": 0,
+          "blockedLimitDownSells": 0
+        }
+      },
+      "comparisonResults": {
+        "A_r864原版桌面策略": {
+          "totalReturnPct": 0.0,
+          "annualizedReturnPct": 0.0,
+          "maxDrawdownPct": 0.0,
+          "sharpe": null,
+          "trades": 0,
+          "winRatePct": 0,
+          "profitFactor": null,
+          "filteredSignalsSkipped": 47,
+          "missingOpenExecutions": 0,
+          "blockedLimitUpBuys": 0,
+          "blockedLimitDownSells": 0
+        },
+        "B_R1原版策略": {
+          "totalReturnPct": -0.23,
+          "annualizedReturnPct": -0.08,
+          "maxDrawdownPct": -23.23,
+          "sharpe": 0.061,
+          "trades": 29,
+          "winRatePct": 41.38,
+          "profitFactor": 1.035,
+          "filteredSignalsSkipped": 14,
+          "missingOpenExecutions": 0,
+          "blockedLimitUpBuys": 0,
+          "blockedLimitDownSells": 0
+        },
+        "C_r864市场风控+R1三因子评分": {
+          "totalReturnPct": 0.0,
+          "annualizedReturnPct": 0.0,
+          "maxDrawdownPct": 0.0,
+          "sharpe": null,
+          "trades": 0,
+          "winRatePct": 0,
+          "profitFactor": null,
+          "filteredSignalsSkipped": 47,
+          "missingOpenExecutions": 0,
+          "blockedLimitUpBuys": 0,
+          "blockedLimitDownSells": 0
+        },
+        "D_R1原版评分+r864市场风向过滤": {
+          "totalReturnPct": -6.34,
+          "annualizedReturnPct": -2.15,
+          "maxDrawdownPct": -9.64,
+          "sharpe": -0.247,
+          "trades": 8,
+          "winRatePct": 37.5,
+          "profitFactor": 0.489,
+          "filteredSignalsSkipped": 39,
           "missingOpenExecutions": 0,
           "blockedLimitUpBuys": 0,
           "blockedLimitDownSells": 0
@@ -324581,6 +324733,60 @@
           "blockedLimitUpBuys": 0,
           "blockedLimitDownSells": 0
         }
+      },
+      "comparisonResults": {
+        "A_r864原版桌面策略": {
+          "totalReturnPct": 0.0,
+          "annualizedReturnPct": 0.0,
+          "maxDrawdownPct": 0.0,
+          "sharpe": null,
+          "trades": 0,
+          "winRatePct": 0,
+          "profitFactor": null,
+          "filteredSignalsSkipped": 42,
+          "missingOpenExecutions": 0,
+          "blockedLimitUpBuys": 0,
+          "blockedLimitDownSells": 0
+        },
+        "B_R1原版策略": {
+          "totalReturnPct": -11.13,
+          "annualizedReturnPct": -3.84,
+          "maxDrawdownPct": -46.3,
+          "sharpe": 0.035,
+          "trades": 29,
+          "winRatePct": 31.03,
+          "profitFactor": 1.149,
+          "filteredSignalsSkipped": 9,
+          "missingOpenExecutions": 0,
+          "blockedLimitUpBuys": 0,
+          "blockedLimitDownSells": 0
+        },
+        "C_r864市场风控+R1三因子评分": {
+          "totalReturnPct": 0.0,
+          "annualizedReturnPct": 0.0,
+          "maxDrawdownPct": 0.0,
+          "sharpe": null,
+          "trades": 0,
+          "winRatePct": 0,
+          "profitFactor": null,
+          "filteredSignalsSkipped": 42,
+          "missingOpenExecutions": 0,
+          "blockedLimitUpBuys": 0,
+          "blockedLimitDownSells": 0
+        },
+        "D_R1原版评分+r864市场风向过滤": {
+          "totalReturnPct": -24.61,
+          "annualizedReturnPct": -8.95,
+          "maxDrawdownPct": -29.42,
+          "sharpe": -0.68,
+          "trades": 9,
+          "winRatePct": 33.33,
+          "profitFactor": 0.312,
+          "filteredSignalsSkipped": 32,
+          "missingOpenExecutions": 0,
+          "blockedLimitUpBuys": 0,
+          "blockedLimitDownSells": 0
+        }
       }
     },
     {
@@ -325538,6 +325744,60 @@
           "winRatePct": 0.0,
           "profitFactor": null,
           "filteredSignalsSkipped": 41,
+          "missingOpenExecutions": 0,
+          "blockedLimitUpBuys": 0,
+          "blockedLimitDownSells": 0
+        }
+      },
+      "comparisonResults": {
+        "A_r864原版桌面策略": {
+          "totalReturnPct": 0.0,
+          "annualizedReturnPct": 0.0,
+          "maxDrawdownPct": 0.0,
+          "sharpe": null,
+          "trades": 0,
+          "winRatePct": 0,
+          "profitFactor": null,
+          "filteredSignalsSkipped": 48,
+          "missingOpenExecutions": 0,
+          "blockedLimitUpBuys": 0,
+          "blockedLimitDownSells": 0
+        },
+        "B_R1原版策略": {
+          "totalReturnPct": -25.73,
+          "annualizedReturnPct": -9.4,
+          "maxDrawdownPct": -30.52,
+          "sharpe": -0.836,
+          "trades": 30,
+          "winRatePct": 20.0,
+          "profitFactor": 0.388,
+          "filteredSignalsSkipped": 12,
+          "missingOpenExecutions": 0,
+          "blockedLimitUpBuys": 0,
+          "blockedLimitDownSells": 0
+        },
+        "C_r864市场风控+R1三因子评分": {
+          "totalReturnPct": 0.0,
+          "annualizedReturnPct": 0.0,
+          "maxDrawdownPct": 0.0,
+          "sharpe": null,
+          "trades": 0,
+          "winRatePct": 0,
+          "profitFactor": null,
+          "filteredSignalsSkipped": 48,
+          "missingOpenExecutions": 0,
+          "blockedLimitUpBuys": 0,
+          "blockedLimitDownSells": 0
+        },
+        "D_R1原版评分+r864市场风向过滤": {
+          "totalReturnPct": -6.0,
+          "annualizedReturnPct": -2.03,
+          "maxDrawdownPct": -9.0,
+          "sharpe": -0.443,
+          "trades": 9,
+          "winRatePct": 22.22,
+          "profitFactor": 0.477,
+          "filteredSignalsSkipped": 38,
           "missingOpenExecutions": 0,
           "blockedLimitUpBuys": 0,
           "blockedLimitDownSells": 0
@@ -326503,6 +326763,60 @@
           "blockedLimitUpBuys": 0,
           "blockedLimitDownSells": 0
         }
+      },
+      "comparisonResults": {
+        "A_r864原版桌面策略": {
+          "totalReturnPct": 0.0,
+          "annualizedReturnPct": 0.0,
+          "maxDrawdownPct": 0.0,
+          "sharpe": null,
+          "trades": 0,
+          "winRatePct": 0,
+          "profitFactor": null,
+          "filteredSignalsSkipped": 51,
+          "missingOpenExecutions": 0,
+          "blockedLimitUpBuys": 0,
+          "blockedLimitDownSells": 0
+        },
+        "B_R1原版策略": {
+          "totalReturnPct": -4.07,
+          "annualizedReturnPct": -1.37,
+          "maxDrawdownPct": -32.96,
+          "sharpe": -0.005,
+          "trades": 32,
+          "winRatePct": 34.38,
+          "profitFactor": 0.964,
+          "filteredSignalsSkipped": 10,
+          "missingOpenExecutions": 0,
+          "blockedLimitUpBuys": 0,
+          "blockedLimitDownSells": 0
+        },
+        "C_r864市场风控+R1三因子评分": {
+          "totalReturnPct": 0.0,
+          "annualizedReturnPct": 0.0,
+          "maxDrawdownPct": 0.0,
+          "sharpe": null,
+          "trades": 0,
+          "winRatePct": 0,
+          "profitFactor": null,
+          "filteredSignalsSkipped": 51,
+          "missingOpenExecutions": 0,
+          "blockedLimitUpBuys": 0,
+          "blockedLimitDownSells": 0
+        },
+        "D_R1原版评分+r864市场风向过滤": {
+          "totalReturnPct": 20.46,
+          "annualizedReturnPct": 6.38,
+          "maxDrawdownPct": -11.62,
+          "sharpe": 0.678,
+          "trades": 6,
+          "winRatePct": 83.33,
+          "profitFactor": 4.51,
+          "filteredSignalsSkipped": 43,
+          "missingOpenExecutions": 0,
+          "blockedLimitUpBuys": 0,
+          "blockedLimitDownSells": 0
+        }
       }
     },
     {
@@ -327460,6 +327774,60 @@
           "winRatePct": 33.33,
           "profitFactor": 1.838,
           "filteredSignalsSkipped": 39,
+          "missingOpenExecutions": 0,
+          "blockedLimitUpBuys": 0,
+          "blockedLimitDownSells": 0
+        }
+      },
+      "comparisonResults": {
+        "A_r864原版桌面策略": {
+          "totalReturnPct": 0.0,
+          "annualizedReturnPct": 0.0,
+          "maxDrawdownPct": 0.0,
+          "sharpe": null,
+          "trades": 0,
+          "winRatePct": 0,
+          "profitFactor": null,
+          "filteredSignalsSkipped": 42,
+          "missingOpenExecutions": 0,
+          "blockedLimitUpBuys": 0,
+          "blockedLimitDownSells": 0
+        },
+        "B_R1原版策略": {
+          "totalReturnPct": 12.48,
+          "annualizedReturnPct": 3.98,
+          "maxDrawdownPct": -29.58,
+          "sharpe": 0.342,
+          "trades": 30,
+          "winRatePct": 33.33,
+          "profitFactor": 1.323,
+          "filteredSignalsSkipped": 8,
+          "missingOpenExecutions": 0,
+          "blockedLimitUpBuys": 0,
+          "blockedLimitDownSells": 0
+        },
+        "C_r864市场风控+R1三因子评分": {
+          "totalReturnPct": 0.0,
+          "annualizedReturnPct": 0.0,
+          "maxDrawdownPct": 0.0,
+          "sharpe": null,
+          "trades": 0,
+          "winRatePct": 0,
+          "profitFactor": null,
+          "filteredSignalsSkipped": 42,
+          "missingOpenExecutions": 0,
+          "blockedLimitUpBuys": 0,
+          "blockedLimitDownSells": 0
+        },
+        "D_R1原版评分+r864市场风向过滤": {
+          "totalReturnPct": 0.4,
+          "annualizedReturnPct": 0.13,
+          "maxDrawdownPct": -18.71,
+          "sharpe": 0.06,
+          "trades": 7,
+          "winRatePct": 28.57,
+          "profitFactor": 1.094,
+          "filteredSignalsSkipped": 35,
           "missingOpenExecutions": 0,
           "blockedLimitUpBuys": 0,
           "blockedLimitDownSells": 0
@@ -328425,6 +328793,60 @@
           "blockedLimitUpBuys": 0,
           "blockedLimitDownSells": 0
         }
+      },
+      "comparisonResults": {
+        "A_r864原版桌面策略": {
+          "totalReturnPct": 0.0,
+          "annualizedReturnPct": 0.0,
+          "maxDrawdownPct": 0.0,
+          "sharpe": null,
+          "trades": 0,
+          "winRatePct": 0,
+          "profitFactor": null,
+          "filteredSignalsSkipped": 49,
+          "missingOpenExecutions": 0,
+          "blockedLimitUpBuys": 0,
+          "blockedLimitDownSells": 0
+        },
+        "B_R1原版策略": {
+          "totalReturnPct": -12.05,
+          "annualizedReturnPct": -4.17,
+          "maxDrawdownPct": -38.65,
+          "sharpe": -0.129,
+          "trades": 31,
+          "winRatePct": 38.71,
+          "profitFactor": 0.802,
+          "filteredSignalsSkipped": 11,
+          "missingOpenExecutions": 0,
+          "blockedLimitUpBuys": 0,
+          "blockedLimitDownSells": 0
+        },
+        "C_r864市场风控+R1三因子评分": {
+          "totalReturnPct": 0.0,
+          "annualizedReturnPct": 0.0,
+          "maxDrawdownPct": 0.0,
+          "sharpe": null,
+          "trades": 0,
+          "winRatePct": 0,
+          "profitFactor": null,
+          "filteredSignalsSkipped": 49,
+          "missingOpenExecutions": 0,
+          "blockedLimitUpBuys": 0,
+          "blockedLimitDownSells": 0
+        },
+        "D_R1原版评分+r864市场风向过滤": {
+          "totalReturnPct": -16.85,
+          "annualizedReturnPct": -5.94,
+          "maxDrawdownPct": -18.28,
+          "sharpe": -0.82,
+          "trades": 8,
+          "winRatePct": 12.5,
+          "profitFactor": 0.116,
+          "filteredSignalsSkipped": 38,
+          "missingOpenExecutions": 0,
+          "blockedLimitUpBuys": 0,
+          "blockedLimitDownSells": 0
+        }
       }
     },
     {
@@ -329382,6 +329804,60 @@
           "winRatePct": 50.0,
           "profitFactor": 2.814,
           "filteredSignalsSkipped": 40,
+          "missingOpenExecutions": 0,
+          "blockedLimitUpBuys": 0,
+          "blockedLimitDownSells": 0
+        }
+      },
+      "comparisonResults": {
+        "A_r864原版桌面策略": {
+          "totalReturnPct": 0.0,
+          "annualizedReturnPct": 0.0,
+          "maxDrawdownPct": 0.0,
+          "sharpe": null,
+          "trades": 0,
+          "winRatePct": 0,
+          "profitFactor": null,
+          "filteredSignalsSkipped": 44,
+          "missingOpenExecutions": 0,
+          "blockedLimitUpBuys": 0,
+          "blockedLimitDownSells": 0
+        },
+        "B_R1原版策略": {
+          "totalReturnPct": -42.09,
+          "annualizedReturnPct": -16.59,
+          "maxDrawdownPct": -54.71,
+          "sharpe": -0.41,
+          "trades": 20,
+          "winRatePct": 35.0,
+          "profitFactor": 0.584,
+          "filteredSignalsSkipped": 19,
+          "missingOpenExecutions": 0,
+          "blockedLimitUpBuys": 0,
+          "blockedLimitDownSells": 0
+        },
+        "C_r864市场风控+R1三因子评分": {
+          "totalReturnPct": 0.0,
+          "annualizedReturnPct": 0.0,
+          "maxDrawdownPct": 0.0,
+          "sharpe": null,
+          "trades": 0,
+          "winRatePct": 0,
+          "profitFactor": null,
+          "filteredSignalsSkipped": 44,
+          "missingOpenExecutions": 0,
+          "blockedLimitUpBuys": 0,
+          "blockedLimitDownSells": 0
+        },
+        "D_R1原版评分+r864市场风向过滤": {
+          "totalReturnPct": 6.34,
+          "annualizedReturnPct": 2.06,
+          "maxDrawdownPct": -16.94,
+          "sharpe": 0.211,
+          "trades": 5,
+          "winRatePct": 60.0,
+          "profitFactor": 1.81,
+          "filteredSignalsSkipped": 39,
           "missingOpenExecutions": 0,
           "blockedLimitUpBuys": 0,
           "blockedLimitDownSells": 0
@@ -330347,6 +330823,60 @@
           "blockedLimitUpBuys": 0,
           "blockedLimitDownSells": 0
         }
+      },
+      "comparisonResults": {
+        "A_r864原版桌面策略": {
+          "totalReturnPct": 0.0,
+          "annualizedReturnPct": 0.0,
+          "maxDrawdownPct": 0.0,
+          "sharpe": null,
+          "trades": 0,
+          "winRatePct": 0,
+          "profitFactor": null,
+          "filteredSignalsSkipped": 48,
+          "missingOpenExecutions": 0,
+          "blockedLimitUpBuys": 0,
+          "blockedLimitDownSells": 0
+        },
+        "B_R1原版策略": {
+          "totalReturnPct": 26.61,
+          "annualizedReturnPct": 8.15,
+          "maxDrawdownPct": -11.25,
+          "sharpe": 0.812,
+          "trades": 27,
+          "winRatePct": 48.15,
+          "profitFactor": 2.017,
+          "filteredSignalsSkipped": 13,
+          "missingOpenExecutions": 0,
+          "blockedLimitUpBuys": 0,
+          "blockedLimitDownSells": 0
+        },
+        "C_r864市场风控+R1三因子评分": {
+          "totalReturnPct": 0.0,
+          "annualizedReturnPct": 0.0,
+          "maxDrawdownPct": 0.0,
+          "sharpe": null,
+          "trades": 0,
+          "winRatePct": 0,
+          "profitFactor": null,
+          "filteredSignalsSkipped": 48,
+          "missingOpenExecutions": 0,
+          "blockedLimitUpBuys": 0,
+          "blockedLimitDownSells": 0
+        },
+        "D_R1原版评分+r864市场风向过滤": {
+          "totalReturnPct": 14.63,
+          "annualizedReturnPct": 4.64,
+          "maxDrawdownPct": -7.01,
+          "sharpe": 0.788,
+          "trades": 6,
+          "winRatePct": 50.0,
+          "profitFactor": 4.171,
+          "filteredSignalsSkipped": 40,
+          "missingOpenExecutions": 0,
+          "blockedLimitUpBuys": 0,
+          "blockedLimitDownSells": 0
+        }
       }
     },
     {
@@ -331303,6 +331833,60 @@
           "trades": 4,
           "winRatePct": 50.0,
           "profitFactor": 2.826,
+          "filteredSignalsSkipped": 39,
+          "missingOpenExecutions": 0,
+          "blockedLimitUpBuys": 0,
+          "blockedLimitDownSells": 0
+        }
+      },
+      "comparisonResults": {
+        "A_r864原版桌面策略": {
+          "totalReturnPct": 0.0,
+          "annualizedReturnPct": 0.0,
+          "maxDrawdownPct": 0.0,
+          "sharpe": null,
+          "trades": 0,
+          "winRatePct": 0,
+          "profitFactor": null,
+          "filteredSignalsSkipped": 45,
+          "missingOpenExecutions": 0,
+          "blockedLimitUpBuys": 0,
+          "blockedLimitDownSells": 0
+        },
+        "B_R1原版策略": {
+          "totalReturnPct": 30.41,
+          "annualizedReturnPct": 9.22,
+          "maxDrawdownPct": -14.95,
+          "sharpe": 0.654,
+          "trades": 26,
+          "winRatePct": 42.31,
+          "profitFactor": 1.926,
+          "filteredSignalsSkipped": 10,
+          "missingOpenExecutions": 0,
+          "blockedLimitUpBuys": 0,
+          "blockedLimitDownSells": 0
+        },
+        "C_r864市场风控+R1三因子评分": {
+          "totalReturnPct": 0.0,
+          "annualizedReturnPct": 0.0,
+          "maxDrawdownPct": 0.0,
+          "sharpe": null,
+          "trades": 0,
+          "winRatePct": 0,
+          "profitFactor": null,
+          "filteredSignalsSkipped": 45,
+          "missingOpenExecutions": 0,
+          "blockedLimitUpBuys": 0,
+          "blockedLimitDownSells": 0
+        },
+        "D_R1原版评分+r864市场风向过滤": {
+          "totalReturnPct": 1.32,
+          "annualizedReturnPct": 0.44,
+          "maxDrawdownPct": -10.22,
+          "sharpe": 0.1,
+          "trades": 4,
+          "winRatePct": 25.0,
+          "profitFactor": 1.292,
           "filteredSignalsSkipped": 39,
           "missingOpenExecutions": 0,
           "blockedLimitUpBuys": 0,
@@ -332269,6 +332853,60 @@
           "blockedLimitUpBuys": 0,
           "blockedLimitDownSells": 0
         }
+      },
+      "comparisonResults": {
+        "A_r864原版桌面策略": {
+          "totalReturnPct": 0.0,
+          "annualizedReturnPct": 0.0,
+          "maxDrawdownPct": 0.0,
+          "sharpe": null,
+          "trades": 0,
+          "winRatePct": 0,
+          "profitFactor": null,
+          "filteredSignalsSkipped": 42,
+          "missingOpenExecutions": 0,
+          "blockedLimitUpBuys": 0,
+          "blockedLimitDownSells": 0
+        },
+        "B_R1原版策略": {
+          "totalReturnPct": 33.5,
+          "annualizedReturnPct": 10.07,
+          "maxDrawdownPct": -28.33,
+          "sharpe": 0.479,
+          "trades": 28,
+          "winRatePct": 32.14,
+          "profitFactor": 1.69,
+          "filteredSignalsSkipped": 5,
+          "missingOpenExecutions": 0,
+          "blockedLimitUpBuys": 0,
+          "blockedLimitDownSells": 0
+        },
+        "C_r864市场风控+R1三因子评分": {
+          "totalReturnPct": 0.0,
+          "annualizedReturnPct": 0.0,
+          "maxDrawdownPct": 0.0,
+          "sharpe": null,
+          "trades": 0,
+          "winRatePct": 0,
+          "profitFactor": null,
+          "filteredSignalsSkipped": 42,
+          "missingOpenExecutions": 0,
+          "blockedLimitUpBuys": 0,
+          "blockedLimitDownSells": 0
+        },
+        "D_R1原版评分+r864市场风向过滤": {
+          "totalReturnPct": 4.79,
+          "annualizedReturnPct": 1.57,
+          "maxDrawdownPct": -12.82,
+          "sharpe": 0.192,
+          "trades": 4,
+          "winRatePct": 25.0,
+          "profitFactor": 1.571,
+          "filteredSignalsSkipped": 36,
+          "missingOpenExecutions": 0,
+          "blockedLimitUpBuys": 0,
+          "blockedLimitDownSells": 0
+        }
       }
     },
     {
@@ -333230,6 +333868,60 @@
           "blockedLimitUpBuys": 0,
           "blockedLimitDownSells": 0
         }
+      },
+      "comparisonResults": {
+        "A_r864原版桌面策略": {
+          "totalReturnPct": 0.0,
+          "annualizedReturnPct": 0.0,
+          "maxDrawdownPct": 0.0,
+          "sharpe": null,
+          "trades": 0,
+          "winRatePct": 0,
+          "profitFactor": null,
+          "filteredSignalsSkipped": 44,
+          "missingOpenExecutions": 0,
+          "blockedLimitUpBuys": 0,
+          "blockedLimitDownSells": 0
+        },
+        "B_R1原版策略": {
+          "totalReturnPct": -12.58,
+          "annualizedReturnPct": -4.37,
+          "maxDrawdownPct": -32.1,
+          "sharpe": -0.1,
+          "trades": 25,
+          "winRatePct": 24.0,
+          "profitFactor": 0.849,
+          "filteredSignalsSkipped": 14,
+          "missingOpenExecutions": 0,
+          "blockedLimitUpBuys": 0,
+          "blockedLimitDownSells": 0
+        },
+        "C_r864市场风控+R1三因子评分": {
+          "totalReturnPct": 0.0,
+          "annualizedReturnPct": 0.0,
+          "maxDrawdownPct": 0.0,
+          "sharpe": null,
+          "trades": 0,
+          "winRatePct": 0,
+          "profitFactor": null,
+          "filteredSignalsSkipped": 44,
+          "missingOpenExecutions": 0,
+          "blockedLimitUpBuys": 0,
+          "blockedLimitDownSells": 0
+        },
+        "D_R1原版评分+r864市场风向过滤": {
+          "totalReturnPct": -19.22,
+          "annualizedReturnPct": -6.84,
+          "maxDrawdownPct": -19.7,
+          "sharpe": -1.227,
+          "trades": 5,
+          "winRatePct": 0.0,
+          "profitFactor": null,
+          "filteredSignalsSkipped": 39,
+          "missingOpenExecutions": 0,
+          "blockedLimitUpBuys": 0,
+          "blockedLimitDownSells": 0
+        }
       }
     },
     {
@@ -334186,6 +334878,60 @@
           "trades": 4,
           "winRatePct": 25.0,
           "profitFactor": 1.425,
+          "filteredSignalsSkipped": 45,
+          "missingOpenExecutions": 0,
+          "blockedLimitUpBuys": 0,
+          "blockedLimitDownSells": 0
+        }
+      },
+      "comparisonResults": {
+        "A_r864原版桌面策略": {
+          "totalReturnPct": 0.0,
+          "annualizedReturnPct": 0.0,
+          "maxDrawdownPct": 0.0,
+          "sharpe": null,
+          "trades": 0,
+          "winRatePct": 0,
+          "profitFactor": null,
+          "filteredSignalsSkipped": 51,
+          "missingOpenExecutions": 0,
+          "blockedLimitUpBuys": 0,
+          "blockedLimitDownSells": 0
+        },
+        "B_R1原版策略": {
+          "totalReturnPct": -28.22,
+          "annualizedReturnPct": -10.42,
+          "maxDrawdownPct": -49.43,
+          "sharpe": -0.476,
+          "trades": 28,
+          "winRatePct": 25.0,
+          "profitFactor": 0.728,
+          "filteredSignalsSkipped": 15,
+          "missingOpenExecutions": 0,
+          "blockedLimitUpBuys": 0,
+          "blockedLimitDownSells": 0
+        },
+        "C_r864市场风控+R1三因子评分": {
+          "totalReturnPct": 0.0,
+          "annualizedReturnPct": 0.0,
+          "maxDrawdownPct": 0.0,
+          "sharpe": null,
+          "trades": 0,
+          "winRatePct": 0,
+          "profitFactor": null,
+          "filteredSignalsSkipped": 51,
+          "missingOpenExecutions": 0,
+          "blockedLimitUpBuys": 0,
+          "blockedLimitDownSells": 0
+        },
+        "D_R1原版评分+r864市场风向过滤": {
+          "totalReturnPct": -22.03,
+          "annualizedReturnPct": -7.93,
+          "maxDrawdownPct": -22.72,
+          "sharpe": -1.36,
+          "trades": 5,
+          "winRatePct": 0.0,
+          "profitFactor": null,
           "filteredSignalsSkipped": 45,
           "missingOpenExecutions": 0,
           "blockedLimitUpBuys": 0,
@@ -335152,6 +335898,60 @@
           "blockedLimitUpBuys": 0,
           "blockedLimitDownSells": 0
         }
+      },
+      "comparisonResults": {
+        "A_r864原版桌面策略": {
+          "totalReturnPct": 0.0,
+          "annualizedReturnPct": 0.0,
+          "maxDrawdownPct": 0.0,
+          "sharpe": null,
+          "trades": 0,
+          "winRatePct": 0,
+          "profitFactor": null,
+          "filteredSignalsSkipped": 49,
+          "missingOpenExecutions": 0,
+          "blockedLimitUpBuys": 0,
+          "blockedLimitDownSells": 0
+        },
+        "B_R1原版策略": {
+          "totalReturnPct": 31.42,
+          "annualizedReturnPct": 9.5,
+          "maxDrawdownPct": -20.83,
+          "sharpe": 0.576,
+          "trades": 22,
+          "winRatePct": 50.0,
+          "profitFactor": 1.863,
+          "filteredSignalsSkipped": 21,
+          "missingOpenExecutions": 0,
+          "blockedLimitUpBuys": 0,
+          "blockedLimitDownSells": 0
+        },
+        "C_r864市场风控+R1三因子评分": {
+          "totalReturnPct": 0.0,
+          "annualizedReturnPct": 0.0,
+          "maxDrawdownPct": 0.0,
+          "sharpe": null,
+          "trades": 0,
+          "winRatePct": 0,
+          "profitFactor": null,
+          "filteredSignalsSkipped": 49,
+          "missingOpenExecutions": 0,
+          "blockedLimitUpBuys": 0,
+          "blockedLimitDownSells": 0
+        },
+        "D_R1原版评分+r864市场风向过滤": {
+          "totalReturnPct": -3.05,
+          "annualizedReturnPct": -1.02,
+          "maxDrawdownPct": -8.18,
+          "sharpe": -0.094,
+          "trades": 5,
+          "winRatePct": 40.0,
+          "profitFactor": 0.672,
+          "filteredSignalsSkipped": 43,
+          "missingOpenExecutions": 0,
+          "blockedLimitUpBuys": 0,
+          "blockedLimitDownSells": 0
+        }
       }
     },
     {
@@ -336109,6 +336909,60 @@
           "winRatePct": 57.14,
           "profitFactor": 8.508,
           "filteredSignalsSkipped": 33,
+          "missingOpenExecutions": 0,
+          "blockedLimitUpBuys": 0,
+          "blockedLimitDownSells": 0
+        }
+      },
+      "comparisonResults": {
+        "A_r864原版桌面策略": {
+          "totalReturnPct": 0.0,
+          "annualizedReturnPct": 0.0,
+          "maxDrawdownPct": 0.0,
+          "sharpe": null,
+          "trades": 0,
+          "winRatePct": 0,
+          "profitFactor": null,
+          "filteredSignalsSkipped": 46,
+          "missingOpenExecutions": 0,
+          "blockedLimitUpBuys": 0,
+          "blockedLimitDownSells": 0
+        },
+        "B_R1原版策略": {
+          "totalReturnPct": 77.07,
+          "annualizedReturnPct": 20.89,
+          "maxDrawdownPct": -20.69,
+          "sharpe": 0.828,
+          "trades": 25,
+          "winRatePct": 40.0,
+          "profitFactor": 2.367,
+          "filteredSignalsSkipped": 13,
+          "missingOpenExecutions": 0,
+          "blockedLimitUpBuys": 0,
+          "blockedLimitDownSells": 0
+        },
+        "C_r864市场风控+R1三因子评分": {
+          "totalReturnPct": 0.0,
+          "annualizedReturnPct": 0.0,
+          "maxDrawdownPct": 0.0,
+          "sharpe": null,
+          "trades": 0,
+          "winRatePct": 0,
+          "profitFactor": null,
+          "filteredSignalsSkipped": 46,
+          "missingOpenExecutions": 0,
+          "blockedLimitUpBuys": 0,
+          "blockedLimitDownSells": 0
+        },
+        "D_R1原版评分+r864市场风向过滤": {
+          "totalReturnPct": -2.06,
+          "annualizedReturnPct": -0.69,
+          "maxDrawdownPct": -8.5,
+          "sharpe": -0.065,
+          "trades": 5,
+          "winRatePct": 20.0,
+          "profitFactor": 0.793,
+          "filteredSignalsSkipped": 39,
           "missingOpenExecutions": 0,
           "blockedLimitUpBuys": 0,
           "blockedLimitDownSells": 0
@@ -337074,6 +337928,60 @@
           "blockedLimitUpBuys": 0,
           "blockedLimitDownSells": 0
         }
+      },
+      "comparisonResults": {
+        "A_r864原版桌面策略": {
+          "totalReturnPct": 0.0,
+          "annualizedReturnPct": 0.0,
+          "maxDrawdownPct": 0.0,
+          "sharpe": null,
+          "trades": 0,
+          "winRatePct": 0,
+          "profitFactor": null,
+          "filteredSignalsSkipped": 47,
+          "missingOpenExecutions": 0,
+          "blockedLimitUpBuys": 0,
+          "blockedLimitDownSells": 0
+        },
+        "B_R1原版策略": {
+          "totalReturnPct": 30.76,
+          "annualizedReturnPct": 9.31,
+          "maxDrawdownPct": -22.52,
+          "sharpe": 0.528,
+          "trades": 26,
+          "winRatePct": 42.31,
+          "profitFactor": 1.739,
+          "filteredSignalsSkipped": 16,
+          "missingOpenExecutions": 0,
+          "blockedLimitUpBuys": 0,
+          "blockedLimitDownSells": 0
+        },
+        "C_r864市场风控+R1三因子评分": {
+          "totalReturnPct": 0.0,
+          "annualizedReturnPct": 0.0,
+          "maxDrawdownPct": 0.0,
+          "sharpe": null,
+          "trades": 0,
+          "winRatePct": 0,
+          "profitFactor": null,
+          "filteredSignalsSkipped": 47,
+          "missingOpenExecutions": 0,
+          "blockedLimitUpBuys": 0,
+          "blockedLimitDownSells": 0
+        },
+        "D_R1原版评分+r864市场风向过滤": {
+          "totalReturnPct": -4.31,
+          "annualizedReturnPct": -1.45,
+          "maxDrawdownPct": -14.27,
+          "sharpe": -0.113,
+          "trades": 6,
+          "winRatePct": 33.33,
+          "profitFactor": 0.733,
+          "filteredSignalsSkipped": 38,
+          "missingOpenExecutions": 0,
+          "blockedLimitUpBuys": 0,
+          "blockedLimitDownSells": 0
+        }
       }
     },
     {
@@ -338031,6 +338939,60 @@
           "winRatePct": 100.0,
           "profitFactor": 99,
           "filteredSignalsSkipped": 43,
+          "missingOpenExecutions": 0,
+          "blockedLimitUpBuys": 0,
+          "blockedLimitDownSells": 0
+        }
+      },
+      "comparisonResults": {
+        "A_r864原版桌面策略": {
+          "totalReturnPct": 0.0,
+          "annualizedReturnPct": 0.0,
+          "maxDrawdownPct": 0.0,
+          "sharpe": null,
+          "trades": 0,
+          "winRatePct": 0,
+          "profitFactor": null,
+          "filteredSignalsSkipped": 48,
+          "missingOpenExecutions": 0,
+          "blockedLimitUpBuys": 0,
+          "blockedLimitDownSells": 0
+        },
+        "B_R1原版策略": {
+          "totalReturnPct": 109.17,
+          "annualizedReturnPct": 27.77,
+          "maxDrawdownPct": -27.4,
+          "sharpe": 0.936,
+          "trades": 26,
+          "winRatePct": 50.0,
+          "profitFactor": 2.411,
+          "filteredSignalsSkipped": 13,
+          "missingOpenExecutions": 0,
+          "blockedLimitUpBuys": 0,
+          "blockedLimitDownSells": 0
+        },
+        "C_r864市场风控+R1三因子评分": {
+          "totalReturnPct": 0.0,
+          "annualizedReturnPct": 0.0,
+          "maxDrawdownPct": 0.0,
+          "sharpe": null,
+          "trades": 0,
+          "winRatePct": 0,
+          "profitFactor": null,
+          "filteredSignalsSkipped": 48,
+          "missingOpenExecutions": 0,
+          "blockedLimitUpBuys": 0,
+          "blockedLimitDownSells": 0
+        },
+        "D_R1原版评分+r864市场风向过滤": {
+          "totalReturnPct": 1.93,
+          "annualizedReturnPct": 0.64,
+          "maxDrawdownPct": -17.22,
+          "sharpe": 0.114,
+          "trades": 9,
+          "winRatePct": 33.33,
+          "profitFactor": 1.222,
+          "filteredSignalsSkipped": 37,
           "missingOpenExecutions": 0,
           "blockedLimitUpBuys": 0,
           "blockedLimitDownSells": 0
@@ -338996,6 +339958,60 @@
           "blockedLimitUpBuys": 0,
           "blockedLimitDownSells": 0
         }
+      },
+      "comparisonResults": {
+        "A_r864原版桌面策略": {
+          "totalReturnPct": 0.0,
+          "annualizedReturnPct": 0.0,
+          "maxDrawdownPct": 0.0,
+          "sharpe": null,
+          "trades": 0,
+          "winRatePct": 0,
+          "profitFactor": null,
+          "filteredSignalsSkipped": 42,
+          "missingOpenExecutions": 0,
+          "blockedLimitUpBuys": 0,
+          "blockedLimitDownSells": 0
+        },
+        "B_R1原版策略": {
+          "totalReturnPct": 30.88,
+          "annualizedReturnPct": 9.35,
+          "maxDrawdownPct": -27.43,
+          "sharpe": 0.489,
+          "trades": 24,
+          "winRatePct": 45.83,
+          "profitFactor": 1.78,
+          "filteredSignalsSkipped": 12,
+          "missingOpenExecutions": 0,
+          "blockedLimitUpBuys": 0,
+          "blockedLimitDownSells": 0
+        },
+        "C_r864市场风控+R1三因子评分": {
+          "totalReturnPct": 0.0,
+          "annualizedReturnPct": 0.0,
+          "maxDrawdownPct": 0.0,
+          "sharpe": null,
+          "trades": 0,
+          "winRatePct": 0,
+          "profitFactor": null,
+          "filteredSignalsSkipped": 42,
+          "missingOpenExecutions": 0,
+          "blockedLimitUpBuys": 0,
+          "blockedLimitDownSells": 0
+        },
+        "D_R1原版评分+r864市场风向过滤": {
+          "totalReturnPct": -7.82,
+          "annualizedReturnPct": -2.67,
+          "maxDrawdownPct": -11.44,
+          "sharpe": -0.471,
+          "trades": 5,
+          "winRatePct": 20.0,
+          "profitFactor": 0.021,
+          "filteredSignalsSkipped": 37,
+          "missingOpenExecutions": 0,
+          "blockedLimitUpBuys": 0,
+          "blockedLimitDownSells": 0
+        }
       }
     },
     {
@@ -339953,6 +340969,60 @@
           "winRatePct": 0.0,
           "profitFactor": null,
           "filteredSignalsSkipped": 37,
+          "missingOpenExecutions": 0,
+          "blockedLimitUpBuys": 0,
+          "blockedLimitDownSells": 0
+        }
+      },
+      "comparisonResults": {
+        "A_r864原版桌面策略": {
+          "totalReturnPct": 0.0,
+          "annualizedReturnPct": 0.0,
+          "maxDrawdownPct": 0.0,
+          "sharpe": null,
+          "trades": 0,
+          "winRatePct": 0,
+          "profitFactor": null,
+          "filteredSignalsSkipped": 39,
+          "missingOpenExecutions": 0,
+          "blockedLimitUpBuys": 0,
+          "blockedLimitDownSells": 0
+        },
+        "B_R1原版策略": {
+          "totalReturnPct": -19.87,
+          "annualizedReturnPct": -7.09,
+          "maxDrawdownPct": -33.55,
+          "sharpe": -0.344,
+          "trades": 24,
+          "winRatePct": 25.0,
+          "profitFactor": 0.654,
+          "filteredSignalsSkipped": 14,
+          "missingOpenExecutions": 0,
+          "blockedLimitUpBuys": 0,
+          "blockedLimitDownSells": 0
+        },
+        "C_r864市场风控+R1三因子评分": {
+          "totalReturnPct": 0.0,
+          "annualizedReturnPct": 0.0,
+          "maxDrawdownPct": 0.0,
+          "sharpe": null,
+          "trades": 0,
+          "winRatePct": 0,
+          "profitFactor": null,
+          "filteredSignalsSkipped": 39,
+          "missingOpenExecutions": 0,
+          "blockedLimitUpBuys": 0,
+          "blockedLimitDownSells": 0
+        },
+        "D_R1原版评分+r864市场风向过滤": {
+          "totalReturnPct": 11.01,
+          "annualizedReturnPct": 3.53,
+          "maxDrawdownPct": -11.21,
+          "sharpe": 0.383,
+          "trades": 6,
+          "winRatePct": 33.33,
+          "profitFactor": 2.207,
+          "filteredSignalsSkipped": 33,
           "missingOpenExecutions": 0,
           "blockedLimitUpBuys": 0,
           "blockedLimitDownSells": 0
@@ -340918,6 +341988,60 @@
           "blockedLimitUpBuys": 0,
           "blockedLimitDownSells": 0
         }
+      },
+      "comparisonResults": {
+        "A_r864原版桌面策略": {
+          "totalReturnPct": 0.0,
+          "annualizedReturnPct": 0.0,
+          "maxDrawdownPct": 0.0,
+          "sharpe": null,
+          "trades": 0,
+          "winRatePct": 0,
+          "profitFactor": null,
+          "filteredSignalsSkipped": 41,
+          "missingOpenExecutions": 0,
+          "blockedLimitUpBuys": 0,
+          "blockedLimitDownSells": 0
+        },
+        "B_R1原版策略": {
+          "totalReturnPct": 9.2,
+          "annualizedReturnPct": 2.96,
+          "maxDrawdownPct": -25.49,
+          "sharpe": 0.254,
+          "trades": 28,
+          "winRatePct": 32.14,
+          "profitFactor": 1.286,
+          "filteredSignalsSkipped": 11,
+          "missingOpenExecutions": 0,
+          "blockedLimitUpBuys": 0,
+          "blockedLimitDownSells": 0
+        },
+        "C_r864市场风控+R1三因子评分": {
+          "totalReturnPct": 0.0,
+          "annualizedReturnPct": 0.0,
+          "maxDrawdownPct": 0.0,
+          "sharpe": null,
+          "trades": 0,
+          "winRatePct": 0,
+          "profitFactor": null,
+          "filteredSignalsSkipped": 41,
+          "missingOpenExecutions": 0,
+          "blockedLimitUpBuys": 0,
+          "blockedLimitDownSells": 0
+        },
+        "D_R1原版评分+r864市场风向过滤": {
+          "totalReturnPct": -15.37,
+          "annualizedReturnPct": -5.39,
+          "maxDrawdownPct": -16.12,
+          "sharpe": -1.01,
+          "trades": 8,
+          "winRatePct": 12.5,
+          "profitFactor": 0.167,
+          "filteredSignalsSkipped": 32,
+          "missingOpenExecutions": 0,
+          "blockedLimitUpBuys": 0,
+          "blockedLimitDownSells": 0
+        }
       }
     },
     {
@@ -341875,6 +342999,60 @@
           "winRatePct": 33.33,
           "profitFactor": 1.27,
           "filteredSignalsSkipped": 42,
+          "missingOpenExecutions": 0,
+          "blockedLimitUpBuys": 0,
+          "blockedLimitDownSells": 0
+        }
+      },
+      "comparisonResults": {
+        "A_r864原版桌面策略": {
+          "totalReturnPct": 0.0,
+          "annualizedReturnPct": 0.0,
+          "maxDrawdownPct": 0.0,
+          "sharpe": null,
+          "trades": 0,
+          "winRatePct": 0,
+          "profitFactor": null,
+          "filteredSignalsSkipped": 47,
+          "missingOpenExecutions": 0,
+          "blockedLimitUpBuys": 0,
+          "blockedLimitDownSells": 0
+        },
+        "B_R1原版策略": {
+          "totalReturnPct": 3.08,
+          "annualizedReturnPct": 1.01,
+          "maxDrawdownPct": -29.73,
+          "sharpe": 0.158,
+          "trades": 17,
+          "winRatePct": 29.41,
+          "profitFactor": 1.182,
+          "filteredSignalsSkipped": 22,
+          "missingOpenExecutions": 0,
+          "blockedLimitUpBuys": 0,
+          "blockedLimitDownSells": 0
+        },
+        "C_r864市场风控+R1三因子评分": {
+          "totalReturnPct": 0.0,
+          "annualizedReturnPct": 0.0,
+          "maxDrawdownPct": 0.0,
+          "sharpe": null,
+          "trades": 0,
+          "winRatePct": 0,
+          "profitFactor": null,
+          "filteredSignalsSkipped": 47,
+          "missingOpenExecutions": 0,
+          "blockedLimitUpBuys": 0,
+          "blockedLimitDownSells": 0
+        },
+        "D_R1原版评分+r864市场风向过滤": {
+          "totalReturnPct": -7.06,
+          "annualizedReturnPct": -2.4,
+          "maxDrawdownPct": -15.84,
+          "sharpe": -0.226,
+          "trades": 4,
+          "winRatePct": 25.0,
+          "profitFactor": 0.581,
+          "filteredSignalsSkipped": 41,
           "missingOpenExecutions": 0,
           "blockedLimitUpBuys": 0,
           "blockedLimitDownSells": 0
@@ -342840,6 +344018,60 @@
           "blockedLimitUpBuys": 0,
           "blockedLimitDownSells": 0
         }
+      },
+      "comparisonResults": {
+        "A_r864原版桌面策略": {
+          "totalReturnPct": 0.0,
+          "annualizedReturnPct": 0.0,
+          "maxDrawdownPct": 0.0,
+          "sharpe": null,
+          "trades": 0,
+          "winRatePct": 0,
+          "profitFactor": null,
+          "filteredSignalsSkipped": 20,
+          "missingOpenExecutions": 0,
+          "blockedLimitUpBuys": 0,
+          "blockedLimitDownSells": 0
+        },
+        "B_R1原版策略": {
+          "totalReturnPct": -20.92,
+          "annualizedReturnPct": -15.39,
+          "maxDrawdownPct": -28.18,
+          "sharpe": -0.917,
+          "trades": 13,
+          "winRatePct": 15.38,
+          "profitFactor": 0.231,
+          "filteredSignalsSkipped": 5,
+          "missingOpenExecutions": 0,
+          "blockedLimitUpBuys": 0,
+          "blockedLimitDownSells": 0
+        },
+        "C_r864市场风控+R1三因子评分": {
+          "totalReturnPct": 0.0,
+          "annualizedReturnPct": 0.0,
+          "maxDrawdownPct": 0.0,
+          "sharpe": null,
+          "trades": 0,
+          "winRatePct": 0,
+          "profitFactor": null,
+          "filteredSignalsSkipped": 20,
+          "missingOpenExecutions": 0,
+          "blockedLimitUpBuys": 0,
+          "blockedLimitDownSells": 0
+        },
+        "D_R1原版评分+r864市场风向过滤": {
+          "totalReturnPct": 3.05,
+          "annualizedReturnPct": 2.16,
+          "maxDrawdownPct": -14.34,
+          "sharpe": 0.223,
+          "trades": 2,
+          "winRatePct": 50.0,
+          "profitFactor": 1.982,
+          "filteredSignalsSkipped": 18,
+          "missingOpenExecutions": 0,
+          "blockedLimitUpBuys": 0,
+          "blockedLimitDownSells": 0
+        }
       }
     },
     {
@@ -343797,6 +345029,60 @@
           "winRatePct": 60.0,
           "profitFactor": 2.959,
           "filteredSignalsSkipped": 37,
+          "missingOpenExecutions": 0,
+          "blockedLimitUpBuys": 0,
+          "blockedLimitDownSells": 0
+        }
+      },
+      "comparisonResults": {
+        "A_r864原版桌面策略": {
+          "totalReturnPct": 0.0,
+          "annualizedReturnPct": 0.0,
+          "maxDrawdownPct": 0.0,
+          "sharpe": null,
+          "trades": 0,
+          "winRatePct": 0,
+          "profitFactor": null,
+          "filteredSignalsSkipped": 43,
+          "missingOpenExecutions": 0,
+          "blockedLimitUpBuys": 0,
+          "blockedLimitDownSells": 0
+        },
+        "B_R1原版策略": {
+          "totalReturnPct": 372.53,
+          "annualizedReturnPct": 67.46,
+          "maxDrawdownPct": -57.1,
+          "sharpe": 1.212,
+          "trades": 27,
+          "winRatePct": 48.15,
+          "profitFactor": 3.045,
+          "filteredSignalsSkipped": 13,
+          "missingOpenExecutions": 0,
+          "blockedLimitUpBuys": 0,
+          "blockedLimitDownSells": 0
+        },
+        "C_r864市场风控+R1三因子评分": {
+          "totalReturnPct": 0.0,
+          "annualizedReturnPct": 0.0,
+          "maxDrawdownPct": 0.0,
+          "sharpe": null,
+          "trades": 0,
+          "winRatePct": 0,
+          "profitFactor": null,
+          "filteredSignalsSkipped": 43,
+          "missingOpenExecutions": 0,
+          "blockedLimitUpBuys": 0,
+          "blockedLimitDownSells": 0
+        },
+        "D_R1原版评分+r864市场风向过滤": {
+          "totalReturnPct": 38.54,
+          "annualizedReturnPct": 11.43,
+          "maxDrawdownPct": -22.84,
+          "sharpe": 0.537,
+          "trades": 7,
+          "winRatePct": 57.14,
+          "profitFactor": 3.511,
+          "filteredSignalsSkipped": 36,
           "missingOpenExecutions": 0,
           "blockedLimitUpBuys": 0,
           "blockedLimitDownSells": 0
@@ -344762,6 +346048,60 @@
           "blockedLimitUpBuys": 0,
           "blockedLimitDownSells": 0
         }
+      },
+      "comparisonResults": {
+        "A_r864原版桌面策略": {
+          "totalReturnPct": 0.0,
+          "annualizedReturnPct": 0.0,
+          "maxDrawdownPct": 0.0,
+          "sharpe": null,
+          "trades": 0,
+          "winRatePct": 0,
+          "profitFactor": null,
+          "filteredSignalsSkipped": 51,
+          "missingOpenExecutions": 0,
+          "blockedLimitUpBuys": 0,
+          "blockedLimitDownSells": 0
+        },
+        "B_R1原版策略": {
+          "totalReturnPct": 39.81,
+          "annualizedReturnPct": 11.77,
+          "maxDrawdownPct": -22.25,
+          "sharpe": 0.627,
+          "trades": 23,
+          "winRatePct": 34.78,
+          "profitFactor": 2.528,
+          "filteredSignalsSkipped": 19,
+          "missingOpenExecutions": 0,
+          "blockedLimitUpBuys": 0,
+          "blockedLimitDownSells": 0
+        },
+        "C_r864市场风控+R1三因子评分": {
+          "totalReturnPct": 0.0,
+          "annualizedReturnPct": 0.0,
+          "maxDrawdownPct": 0.0,
+          "sharpe": null,
+          "trades": 0,
+          "winRatePct": 0,
+          "profitFactor": null,
+          "filteredSignalsSkipped": 51,
+          "missingOpenExecutions": 0,
+          "blockedLimitUpBuys": 0,
+          "blockedLimitDownSells": 0
+        },
+        "D_R1原版评分+r864市场风向过滤": {
+          "totalReturnPct": 46.52,
+          "annualizedReturnPct": 13.52,
+          "maxDrawdownPct": -16.71,
+          "sharpe": 0.826,
+          "trades": 6,
+          "winRatePct": 50.0,
+          "profitFactor": 14.492,
+          "filteredSignalsSkipped": 43,
+          "missingOpenExecutions": 0,
+          "blockedLimitUpBuys": 0,
+          "blockedLimitDownSells": 0
+        }
       }
     },
     {
@@ -345719,6 +347059,60 @@
           "winRatePct": 50.0,
           "profitFactor": 4.325,
           "filteredSignalsSkipped": 43,
+          "missingOpenExecutions": 0,
+          "blockedLimitUpBuys": 0,
+          "blockedLimitDownSells": 0
+        }
+      },
+      "comparisonResults": {
+        "A_r864原版桌面策略": {
+          "totalReturnPct": 0.0,
+          "annualizedReturnPct": 0.0,
+          "maxDrawdownPct": 0.0,
+          "sharpe": null,
+          "trades": 0,
+          "winRatePct": 0,
+          "profitFactor": null,
+          "filteredSignalsSkipped": 45,
+          "missingOpenExecutions": 0,
+          "blockedLimitUpBuys": 0,
+          "blockedLimitDownSells": 0
+        },
+        "B_R1原版策略": {
+          "totalReturnPct": 106.22,
+          "annualizedReturnPct": 27.16,
+          "maxDrawdownPct": -26.06,
+          "sharpe": 0.902,
+          "trades": 18,
+          "winRatePct": 44.44,
+          "profitFactor": 2.614,
+          "filteredSignalsSkipped": 22,
+          "missingOpenExecutions": 0,
+          "blockedLimitUpBuys": 0,
+          "blockedLimitDownSells": 0
+        },
+        "C_r864市场风控+R1三因子评分": {
+          "totalReturnPct": 0.0,
+          "annualizedReturnPct": 0.0,
+          "maxDrawdownPct": 0.0,
+          "sharpe": null,
+          "trades": 0,
+          "winRatePct": 0,
+          "profitFactor": null,
+          "filteredSignalsSkipped": 45,
+          "missingOpenExecutions": 0,
+          "blockedLimitUpBuys": 0,
+          "blockedLimitDownSells": 0
+        },
+        "D_R1原版评分+r864市场风向过滤": {
+          "totalReturnPct": -10.09,
+          "annualizedReturnPct": -3.47,
+          "maxDrawdownPct": -14.11,
+          "sharpe": -0.348,
+          "trades": 2,
+          "winRatePct": 50.0,
+          "profitFactor": 0.292,
+          "filteredSignalsSkipped": 41,
           "missingOpenExecutions": 0,
           "blockedLimitUpBuys": 0,
           "blockedLimitDownSells": 0
@@ -346684,6 +348078,60 @@
           "blockedLimitUpBuys": 0,
           "blockedLimitDownSells": 0
         }
+      },
+      "comparisonResults": {
+        "A_r864原版桌面策略": {
+          "totalReturnPct": 0.0,
+          "annualizedReturnPct": 0.0,
+          "maxDrawdownPct": 0.0,
+          "sharpe": null,
+          "trades": 0,
+          "winRatePct": 0,
+          "profitFactor": null,
+          "filteredSignalsSkipped": 44,
+          "missingOpenExecutions": 0,
+          "blockedLimitUpBuys": 0,
+          "blockedLimitDownSells": 0
+        },
+        "B_R1原版策略": {
+          "totalReturnPct": 60.86,
+          "annualizedReturnPct": 17.1,
+          "maxDrawdownPct": -43.28,
+          "sharpe": 0.617,
+          "trades": 26,
+          "winRatePct": 26.92,
+          "profitFactor": 1.942,
+          "filteredSignalsSkipped": 14,
+          "missingOpenExecutions": 0,
+          "blockedLimitUpBuys": 0,
+          "blockedLimitDownSells": 0
+        },
+        "C_r864市场风控+R1三因子评分": {
+          "totalReturnPct": 0.0,
+          "annualizedReturnPct": 0.0,
+          "maxDrawdownPct": 0.0,
+          "sharpe": null,
+          "trades": 0,
+          "winRatePct": 0,
+          "profitFactor": null,
+          "filteredSignalsSkipped": 44,
+          "missingOpenExecutions": 0,
+          "blockedLimitUpBuys": 0,
+          "blockedLimitDownSells": 0
+        },
+        "D_R1原版评分+r864市场风向过滤": {
+          "totalReturnPct": 30.87,
+          "annualizedReturnPct": 9.34,
+          "maxDrawdownPct": -31.59,
+          "sharpe": 0.539,
+          "trades": 9,
+          "winRatePct": 11.11,
+          "profitFactor": 2.399,
+          "filteredSignalsSkipped": 32,
+          "missingOpenExecutions": 0,
+          "blockedLimitUpBuys": 0,
+          "blockedLimitDownSells": 0
+        }
       }
     },
     {
@@ -347635,6 +349083,60 @@
           "blockedLimitDownSells": 0
         },
         "RSI47-66+量比1.2-1.8+中证全指/上证牛市": {
+          "totalReturnPct": 0.0,
+          "annualizedReturnPct": 0.0,
+          "maxDrawdownPct": 0.0,
+          "sharpe": null,
+          "trades": 0,
+          "winRatePct": 0,
+          "profitFactor": null,
+          "filteredSignalsSkipped": 7,
+          "missingOpenExecutions": 0,
+          "blockedLimitUpBuys": 0,
+          "blockedLimitDownSells": 0
+        }
+      },
+      "comparisonResults": {
+        "A_r864原版桌面策略": {
+          "totalReturnPct": 0.0,
+          "annualizedReturnPct": 0.0,
+          "maxDrawdownPct": 0.0,
+          "sharpe": null,
+          "trades": 0,
+          "winRatePct": 0,
+          "profitFactor": null,
+          "filteredSignalsSkipped": 7,
+          "missingOpenExecutions": 0,
+          "blockedLimitUpBuys": 0,
+          "blockedLimitDownSells": 0
+        },
+        "B_R1原版策略": {
+          "totalReturnPct": 40.66,
+          "annualizedReturnPct": 67.33,
+          "maxDrawdownPct": -17.58,
+          "sharpe": 1.381,
+          "trades": 3,
+          "winRatePct": 66.67,
+          "profitFactor": 11.729,
+          "filteredSignalsSkipped": 3,
+          "missingOpenExecutions": 0,
+          "blockedLimitUpBuys": 0,
+          "blockedLimitDownSells": 0
+        },
+        "C_r864市场风控+R1三因子评分": {
+          "totalReturnPct": 0.0,
+          "annualizedReturnPct": 0.0,
+          "maxDrawdownPct": 0.0,
+          "sharpe": null,
+          "trades": 0,
+          "winRatePct": 0,
+          "profitFactor": null,
+          "filteredSignalsSkipped": 7,
+          "missingOpenExecutions": 0,
+          "blockedLimitUpBuys": 0,
+          "blockedLimitDownSells": 0
+        },
+        "D_R1原版评分+r864市场风向过滤": {
           "totalReturnPct": 0.0,
           "annualizedReturnPct": 0.0,
           "maxDrawdownPct": 0.0,
@@ -348608,6 +350110,60 @@
           "blockedLimitUpBuys": 0,
           "blockedLimitDownSells": 0
         }
+      },
+      "comparisonResults": {
+        "A_r864原版桌面策略": {
+          "totalReturnPct": 0.0,
+          "annualizedReturnPct": 0.0,
+          "maxDrawdownPct": 0.0,
+          "sharpe": null,
+          "trades": 0,
+          "winRatePct": 0,
+          "profitFactor": null,
+          "filteredSignalsSkipped": 45,
+          "missingOpenExecutions": 0,
+          "blockedLimitUpBuys": 0,
+          "blockedLimitDownSells": 0
+        },
+        "B_R1原版策略": {
+          "totalReturnPct": 91.59,
+          "annualizedReturnPct": 24.1,
+          "maxDrawdownPct": -39.96,
+          "sharpe": 0.79,
+          "trades": 25,
+          "winRatePct": 32.0,
+          "profitFactor": 2.73,
+          "filteredSignalsSkipped": 15,
+          "missingOpenExecutions": 0,
+          "blockedLimitUpBuys": 0,
+          "blockedLimitDownSells": 0
+        },
+        "C_r864市场风控+R1三因子评分": {
+          "totalReturnPct": 0.0,
+          "annualizedReturnPct": 0.0,
+          "maxDrawdownPct": 0.0,
+          "sharpe": null,
+          "trades": 0,
+          "winRatePct": 0,
+          "profitFactor": null,
+          "filteredSignalsSkipped": 45,
+          "missingOpenExecutions": 0,
+          "blockedLimitUpBuys": 0,
+          "blockedLimitDownSells": 0
+        },
+        "D_R1原版评分+r864市场风向过滤": {
+          "totalReturnPct": 132.32,
+          "annualizedReturnPct": 32.3,
+          "maxDrawdownPct": -11.59,
+          "sharpe": 1.408,
+          "trades": 6,
+          "winRatePct": 33.33,
+          "profitFactor": 17.785,
+          "filteredSignalsSkipped": 37,
+          "missingOpenExecutions": 0,
+          "blockedLimitUpBuys": 0,
+          "blockedLimitDownSells": 0
+        }
       }
     },
     {
@@ -349565,6 +351121,60 @@
           "winRatePct": 100.0,
           "profitFactor": 99,
           "filteredSignalsSkipped": 42,
+          "missingOpenExecutions": 0,
+          "blockedLimitUpBuys": 0,
+          "blockedLimitDownSells": 0
+        }
+      },
+      "comparisonResults": {
+        "A_r864原版桌面策略": {
+          "totalReturnPct": 0.0,
+          "annualizedReturnPct": 0.0,
+          "maxDrawdownPct": 0.0,
+          "sharpe": null,
+          "trades": 0,
+          "winRatePct": 0,
+          "profitFactor": null,
+          "filteredSignalsSkipped": 44,
+          "missingOpenExecutions": 0,
+          "blockedLimitUpBuys": 0,
+          "blockedLimitDownSells": 0
+        },
+        "B_R1原版策略": {
+          "totalReturnPct": 100.89,
+          "annualizedReturnPct": 26.06,
+          "maxDrawdownPct": -56.19,
+          "sharpe": 0.769,
+          "trades": 22,
+          "winRatePct": 36.36,
+          "profitFactor": 2.023,
+          "filteredSignalsSkipped": 18,
+          "missingOpenExecutions": 0,
+          "blockedLimitUpBuys": 0,
+          "blockedLimitDownSells": 0
+        },
+        "C_r864市场风控+R1三因子评分": {
+          "totalReturnPct": 0.0,
+          "annualizedReturnPct": 0.0,
+          "maxDrawdownPct": 0.0,
+          "sharpe": null,
+          "trades": 0,
+          "winRatePct": 0,
+          "profitFactor": null,
+          "filteredSignalsSkipped": 44,
+          "missingOpenExecutions": 0,
+          "blockedLimitUpBuys": 0,
+          "blockedLimitDownSells": 0
+        },
+        "D_R1原版评分+r864市场风向过滤": {
+          "totalReturnPct": 89.08,
+          "annualizedReturnPct": 23.55,
+          "maxDrawdownPct": -17.3,
+          "sharpe": 0.979,
+          "trades": 7,
+          "winRatePct": 42.86,
+          "profitFactor": 4.596,
+          "filteredSignalsSkipped": 36,
           "missingOpenExecutions": 0,
           "blockedLimitUpBuys": 0,
           "blockedLimitDownSells": 0
@@ -350530,6 +352140,60 @@
           "blockedLimitUpBuys": 0,
           "blockedLimitDownSells": 0
         }
+      },
+      "comparisonResults": {
+        "A_r864原版桌面策略": {
+          "totalReturnPct": 0.0,
+          "annualizedReturnPct": 0.0,
+          "maxDrawdownPct": 0.0,
+          "sharpe": null,
+          "trades": 0,
+          "winRatePct": 0,
+          "profitFactor": null,
+          "filteredSignalsSkipped": 56,
+          "missingOpenExecutions": 0,
+          "blockedLimitUpBuys": 0,
+          "blockedLimitDownSells": 0
+        },
+        "B_R1原版策略": {
+          "totalReturnPct": 216.18,
+          "annualizedReturnPct": 46.55,
+          "maxDrawdownPct": -45.02,
+          "sharpe": 0.929,
+          "trades": 28,
+          "winRatePct": 46.43,
+          "profitFactor": 2.247,
+          "filteredSignalsSkipped": 18,
+          "missingOpenExecutions": 0,
+          "blockedLimitUpBuys": 0,
+          "blockedLimitDownSells": 0
+        },
+        "C_r864市场风控+R1三因子评分": {
+          "totalReturnPct": 0.0,
+          "annualizedReturnPct": 0.0,
+          "maxDrawdownPct": 0.0,
+          "sharpe": null,
+          "trades": 0,
+          "winRatePct": 0,
+          "profitFactor": null,
+          "filteredSignalsSkipped": 56,
+          "missingOpenExecutions": 0,
+          "blockedLimitUpBuys": 0,
+          "blockedLimitDownSells": 0
+        },
+        "D_R1原版评分+r864市场风向过滤": {
+          "totalReturnPct": -5.36,
+          "annualizedReturnPct": -1.81,
+          "maxDrawdownPct": -25.95,
+          "sharpe": 0.032,
+          "trades": 6,
+          "winRatePct": 33.33,
+          "profitFactor": 0.976,
+          "filteredSignalsSkipped": 48,
+          "missingOpenExecutions": 0,
+          "blockedLimitUpBuys": 0,
+          "blockedLimitDownSells": 0
+        }
       }
     },
     {
@@ -351487,6 +353151,60 @@
           "winRatePct": 50.0,
           "profitFactor": 3.381,
           "filteredSignalsSkipped": 45,
+          "missingOpenExecutions": 0,
+          "blockedLimitUpBuys": 0,
+          "blockedLimitDownSells": 0
+        }
+      },
+      "comparisonResults": {
+        "A_r864原版桌面策略": {
+          "totalReturnPct": 0.0,
+          "annualizedReturnPct": 0.0,
+          "maxDrawdownPct": 0.0,
+          "sharpe": null,
+          "trades": 0,
+          "winRatePct": 0,
+          "profitFactor": null,
+          "filteredSignalsSkipped": 49,
+          "missingOpenExecutions": 0,
+          "blockedLimitUpBuys": 0,
+          "blockedLimitDownSells": 0
+        },
+        "B_R1原版策略": {
+          "totalReturnPct": 42.88,
+          "annualizedReturnPct": 12.58,
+          "maxDrawdownPct": -39.61,
+          "sharpe": 0.481,
+          "trades": 33,
+          "winRatePct": 33.33,
+          "profitFactor": 1.562,
+          "filteredSignalsSkipped": 13,
+          "missingOpenExecutions": 0,
+          "blockedLimitUpBuys": 0,
+          "blockedLimitDownSells": 0
+        },
+        "C_r864市场风控+R1三因子评分": {
+          "totalReturnPct": 0.0,
+          "annualizedReturnPct": 0.0,
+          "maxDrawdownPct": 0.0,
+          "sharpe": null,
+          "trades": 0,
+          "winRatePct": 0,
+          "profitFactor": null,
+          "filteredSignalsSkipped": 49,
+          "missingOpenExecutions": 0,
+          "blockedLimitUpBuys": 0,
+          "blockedLimitDownSells": 0
+        },
+        "D_R1原版评分+r864市场风向过滤": {
+          "totalReturnPct": 91.91,
+          "annualizedReturnPct": 24.16,
+          "maxDrawdownPct": -19.32,
+          "sharpe": 0.945,
+          "trades": 6,
+          "winRatePct": 50.0,
+          "profitFactor": 10.217,
+          "filteredSignalsSkipped": 42,
           "missingOpenExecutions": 0,
           "blockedLimitUpBuys": 0,
           "blockedLimitDownSells": 0
@@ -352452,6 +354170,60 @@
           "blockedLimitUpBuys": 0,
           "blockedLimitDownSells": 0
         }
+      },
+      "comparisonResults": {
+        "A_r864原版桌面策略": {
+          "totalReturnPct": 0.0,
+          "annualizedReturnPct": 0.0,
+          "maxDrawdownPct": 0.0,
+          "sharpe": null,
+          "trades": 0,
+          "winRatePct": 0,
+          "profitFactor": null,
+          "filteredSignalsSkipped": 44,
+          "missingOpenExecutions": 0,
+          "blockedLimitUpBuys": 0,
+          "blockedLimitDownSells": 0
+        },
+        "B_R1原版策略": {
+          "totalReturnPct": 31.42,
+          "annualizedReturnPct": 9.5,
+          "maxDrawdownPct": -34.66,
+          "sharpe": 0.429,
+          "trades": 30,
+          "winRatePct": 30.0,
+          "profitFactor": 1.492,
+          "filteredSignalsSkipped": 10,
+          "missingOpenExecutions": 0,
+          "blockedLimitUpBuys": 0,
+          "blockedLimitDownSells": 0
+        },
+        "C_r864市场风控+R1三因子评分": {
+          "totalReturnPct": 0.0,
+          "annualizedReturnPct": 0.0,
+          "maxDrawdownPct": 0.0,
+          "sharpe": null,
+          "trades": 0,
+          "winRatePct": 0,
+          "profitFactor": null,
+          "filteredSignalsSkipped": 44,
+          "missingOpenExecutions": 0,
+          "blockedLimitUpBuys": 0,
+          "blockedLimitDownSells": 0
+        },
+        "D_R1原版评分+r864市场风向过滤": {
+          "totalReturnPct": 95.29,
+          "annualizedReturnPct": 24.88,
+          "maxDrawdownPct": -22.69,
+          "sharpe": 1.095,
+          "trades": 10,
+          "winRatePct": 50.0,
+          "profitFactor": 4.528,
+          "filteredSignalsSkipped": 32,
+          "missingOpenExecutions": 0,
+          "blockedLimitUpBuys": 0,
+          "blockedLimitDownSells": 0
+        }
       }
     },
     {
@@ -353409,6 +355181,60 @@
           "winRatePct": 40.0,
           "profitFactor": 6.103,
           "filteredSignalsSkipped": 42,
+          "missingOpenExecutions": 0,
+          "blockedLimitUpBuys": 0,
+          "blockedLimitDownSells": 0
+        }
+      },
+      "comparisonResults": {
+        "A_r864原版桌面策略": {
+          "totalReturnPct": 0.0,
+          "annualizedReturnPct": 0.0,
+          "maxDrawdownPct": 0.0,
+          "sharpe": null,
+          "trades": 0,
+          "winRatePct": 0,
+          "profitFactor": null,
+          "filteredSignalsSkipped": 47,
+          "missingOpenExecutions": 0,
+          "blockedLimitUpBuys": 0,
+          "blockedLimitDownSells": 0
+        },
+        "B_R1原版策略": {
+          "totalReturnPct": 125.08,
+          "annualizedReturnPct": 30.91,
+          "maxDrawdownPct": -30.94,
+          "sharpe": 0.869,
+          "trades": 25,
+          "winRatePct": 36.0,
+          "profitFactor": 2.703,
+          "filteredSignalsSkipped": 15,
+          "missingOpenExecutions": 0,
+          "blockedLimitUpBuys": 0,
+          "blockedLimitDownSells": 0
+        },
+        "C_r864市场风控+R1三因子评分": {
+          "totalReturnPct": 0.0,
+          "annualizedReturnPct": 0.0,
+          "maxDrawdownPct": 0.0,
+          "sharpe": null,
+          "trades": 0,
+          "winRatePct": 0,
+          "profitFactor": null,
+          "filteredSignalsSkipped": 47,
+          "missingOpenExecutions": 0,
+          "blockedLimitUpBuys": 0,
+          "blockedLimitDownSells": 0
+        },
+        "D_R1原版评分+r864市场风向过滤": {
+          "totalReturnPct": 26.46,
+          "annualizedReturnPct": 8.11,
+          "maxDrawdownPct": -23.28,
+          "sharpe": 0.492,
+          "trades": 9,
+          "winRatePct": 33.33,
+          "profitFactor": 2.618,
+          "filteredSignalsSkipped": 36,
           "missingOpenExecutions": 0,
           "blockedLimitUpBuys": 0,
           "blockedLimitDownSells": 0
@@ -354374,6 +356200,60 @@
           "blockedLimitUpBuys": 0,
           "blockedLimitDownSells": 0
         }
+      },
+      "comparisonResults": {
+        "A_r864原版桌面策略": {
+          "totalReturnPct": 0.0,
+          "annualizedReturnPct": 0.0,
+          "maxDrawdownPct": 0.0,
+          "sharpe": null,
+          "trades": 0,
+          "winRatePct": 0,
+          "profitFactor": null,
+          "filteredSignalsSkipped": 44,
+          "missingOpenExecutions": 0,
+          "blockedLimitUpBuys": 0,
+          "blockedLimitDownSells": 0
+        },
+        "B_R1原版策略": {
+          "totalReturnPct": 19.24,
+          "annualizedReturnPct": 6.02,
+          "maxDrawdownPct": -29.99,
+          "sharpe": 0.368,
+          "trades": 19,
+          "winRatePct": 42.11,
+          "profitFactor": 1.562,
+          "filteredSignalsSkipped": 22,
+          "missingOpenExecutions": 0,
+          "blockedLimitUpBuys": 0,
+          "blockedLimitDownSells": 0
+        },
+        "C_r864市场风控+R1三因子评分": {
+          "totalReturnPct": 0.0,
+          "annualizedReturnPct": 0.0,
+          "maxDrawdownPct": 0.0,
+          "sharpe": null,
+          "trades": 0,
+          "winRatePct": 0,
+          "profitFactor": null,
+          "filteredSignalsSkipped": 44,
+          "missingOpenExecutions": 0,
+          "blockedLimitUpBuys": 0,
+          "blockedLimitDownSells": 0
+        },
+        "D_R1原版评分+r864市场风向过滤": {
+          "totalReturnPct": 10.64,
+          "annualizedReturnPct": 3.41,
+          "maxDrawdownPct": -20.31,
+          "sharpe": 0.326,
+          "trades": 7,
+          "winRatePct": 42.86,
+          "profitFactor": 1.904,
+          "filteredSignalsSkipped": 37,
+          "missingOpenExecutions": 0,
+          "blockedLimitUpBuys": 0,
+          "blockedLimitDownSells": 0
+        }
       }
     },
     {
@@ -355331,6 +357211,60 @@
           "winRatePct": 25.0,
           "profitFactor": 1.056,
           "filteredSignalsSkipped": 35,
+          "missingOpenExecutions": 0,
+          "blockedLimitUpBuys": 0,
+          "blockedLimitDownSells": 0
+        }
+      },
+      "comparisonResults": {
+        "A_r864原版桌面策略": {
+          "totalReturnPct": 0.0,
+          "annualizedReturnPct": 0.0,
+          "maxDrawdownPct": 0.0,
+          "sharpe": null,
+          "trades": 0,
+          "winRatePct": 0,
+          "profitFactor": null,
+          "filteredSignalsSkipped": 39,
+          "missingOpenExecutions": 0,
+          "blockedLimitUpBuys": 0,
+          "blockedLimitDownSells": 0
+        },
+        "B_R1原版策略": {
+          "totalReturnPct": -13.78,
+          "annualizedReturnPct": -4.8,
+          "maxDrawdownPct": -25.59,
+          "sharpe": -0.149,
+          "trades": 20,
+          "winRatePct": 30.0,
+          "profitFactor": 0.79,
+          "filteredSignalsSkipped": 14,
+          "missingOpenExecutions": 0,
+          "blockedLimitUpBuys": 0,
+          "blockedLimitDownSells": 0
+        },
+        "C_r864市场风控+R1三因子评分": {
+          "totalReturnPct": 0.0,
+          "annualizedReturnPct": 0.0,
+          "maxDrawdownPct": 0.0,
+          "sharpe": null,
+          "trades": 0,
+          "winRatePct": 0,
+          "profitFactor": null,
+          "filteredSignalsSkipped": 39,
+          "missingOpenExecutions": 0,
+          "blockedLimitUpBuys": 0,
+          "blockedLimitDownSells": 0
+        },
+        "D_R1原版评分+r864市场风向过滤": {
+          "totalReturnPct": -16.65,
+          "annualizedReturnPct": -5.87,
+          "maxDrawdownPct": -19.77,
+          "sharpe": -0.505,
+          "trades": 9,
+          "winRatePct": 33.33,
+          "profitFactor": 0.326,
+          "filteredSignalsSkipped": 26,
           "missingOpenExecutions": 0,
           "blockedLimitUpBuys": 0,
           "blockedLimitDownSells": 0
@@ -356296,6 +358230,60 @@
           "blockedLimitUpBuys": 0,
           "blockedLimitDownSells": 0
         }
+      },
+      "comparisonResults": {
+        "A_r864原版桌面策略": {
+          "totalReturnPct": 0.0,
+          "annualizedReturnPct": 0.0,
+          "maxDrawdownPct": 0.0,
+          "sharpe": null,
+          "trades": 0,
+          "winRatePct": 0,
+          "profitFactor": null,
+          "filteredSignalsSkipped": 45,
+          "missingOpenExecutions": 0,
+          "blockedLimitUpBuys": 0,
+          "blockedLimitDownSells": 0
+        },
+        "B_R1原版策略": {
+          "totalReturnPct": -45.13,
+          "annualizedReturnPct": -18.07,
+          "maxDrawdownPct": -67.53,
+          "sharpe": -0.567,
+          "trades": 23,
+          "winRatePct": 21.74,
+          "profitFactor": 0.601,
+          "filteredSignalsSkipped": 21,
+          "missingOpenExecutions": 0,
+          "blockedLimitUpBuys": 0,
+          "blockedLimitDownSells": 0
+        },
+        "C_r864市场风控+R1三因子评分": {
+          "totalReturnPct": 0.0,
+          "annualizedReturnPct": 0.0,
+          "maxDrawdownPct": 0.0,
+          "sharpe": null,
+          "trades": 0,
+          "winRatePct": 0,
+          "profitFactor": null,
+          "filteredSignalsSkipped": 45,
+          "missingOpenExecutions": 0,
+          "blockedLimitUpBuys": 0,
+          "blockedLimitDownSells": 0
+        },
+        "D_R1原版评分+r864市场风向过滤": {
+          "totalReturnPct": -12.69,
+          "annualizedReturnPct": -4.41,
+          "maxDrawdownPct": -23.56,
+          "sharpe": -0.323,
+          "trades": 6,
+          "winRatePct": 16.67,
+          "profitFactor": 0.49,
+          "filteredSignalsSkipped": 38,
+          "missingOpenExecutions": 0,
+          "blockedLimitUpBuys": 0,
+          "blockedLimitDownSells": 0
+        }
       }
     },
     {
@@ -357257,6 +359245,60 @@
           "blockedLimitUpBuys": 0,
           "blockedLimitDownSells": 0
         }
+      },
+      "comparisonResults": {
+        "A_r864原版桌面策略": {
+          "totalReturnPct": 0.0,
+          "annualizedReturnPct": 0.0,
+          "maxDrawdownPct": 0.0,
+          "sharpe": null,
+          "trades": 0,
+          "winRatePct": 0,
+          "profitFactor": null,
+          "filteredSignalsSkipped": 43,
+          "missingOpenExecutions": 0,
+          "blockedLimitUpBuys": 0,
+          "blockedLimitDownSells": 0
+        },
+        "B_R1原版策略": {
+          "totalReturnPct": 35.88,
+          "annualizedReturnPct": 10.71,
+          "maxDrawdownPct": -40.61,
+          "sharpe": 0.455,
+          "trades": 25,
+          "winRatePct": 36.0,
+          "profitFactor": 1.686,
+          "filteredSignalsSkipped": 13,
+          "missingOpenExecutions": 0,
+          "blockedLimitUpBuys": 0,
+          "blockedLimitDownSells": 0
+        },
+        "C_r864市场风控+R1三因子评分": {
+          "totalReturnPct": 0.0,
+          "annualizedReturnPct": 0.0,
+          "maxDrawdownPct": 0.0,
+          "sharpe": null,
+          "trades": 0,
+          "winRatePct": 0,
+          "profitFactor": null,
+          "filteredSignalsSkipped": 43,
+          "missingOpenExecutions": 0,
+          "blockedLimitUpBuys": 0,
+          "blockedLimitDownSells": 0
+        },
+        "D_R1原版评分+r864市场风向过滤": {
+          "totalReturnPct": -11.51,
+          "annualizedReturnPct": -3.98,
+          "maxDrawdownPct": -19.99,
+          "sharpe": -0.35,
+          "trades": 4,
+          "winRatePct": 25.0,
+          "profitFactor": 0.286,
+          "filteredSignalsSkipped": 37,
+          "missingOpenExecutions": 0,
+          "blockedLimitUpBuys": 0,
+          "blockedLimitDownSells": 0
+        }
       }
     },
     {
@@ -358208,6 +360250,60 @@
           "blockedLimitDownSells": 0
         },
         "RSI47-66+量比1.2-1.8+中证全指/上证牛市": {
+          "totalReturnPct": 0.0,
+          "annualizedReturnPct": 0.0,
+          "maxDrawdownPct": 0.0,
+          "sharpe": null,
+          "trades": 0,
+          "winRatePct": 0,
+          "profitFactor": null,
+          "filteredSignalsSkipped": 6,
+          "missingOpenExecutions": 0,
+          "blockedLimitUpBuys": 0,
+          "blockedLimitDownSells": 0
+        }
+      },
+      "comparisonResults": {
+        "A_r864原版桌面策略": {
+          "totalReturnPct": 0.0,
+          "annualizedReturnPct": 0.0,
+          "maxDrawdownPct": 0.0,
+          "sharpe": null,
+          "trades": 0,
+          "winRatePct": 0,
+          "profitFactor": null,
+          "filteredSignalsSkipped": 6,
+          "missingOpenExecutions": 0,
+          "blockedLimitUpBuys": 0,
+          "blockedLimitDownSells": 0
+        },
+        "B_R1原版策略": {
+          "totalReturnPct": -13.94,
+          "annualizedReturnPct": -25.94,
+          "maxDrawdownPct": -25.37,
+          "sharpe": -1.253,
+          "trades": 5,
+          "winRatePct": 40.0,
+          "profitFactor": 0.124,
+          "filteredSignalsSkipped": 1,
+          "missingOpenExecutions": 0,
+          "blockedLimitUpBuys": 0,
+          "blockedLimitDownSells": 0
+        },
+        "C_r864市场风控+R1三因子评分": {
+          "totalReturnPct": 0.0,
+          "annualizedReturnPct": 0.0,
+          "maxDrawdownPct": 0.0,
+          "sharpe": null,
+          "trades": 0,
+          "winRatePct": 0,
+          "profitFactor": null,
+          "filteredSignalsSkipped": 6,
+          "missingOpenExecutions": 0,
+          "blockedLimitUpBuys": 0,
+          "blockedLimitDownSells": 0
+        },
+        "D_R1原版评分+r864市场风向过滤": {
           "totalReturnPct": 0.0,
           "annualizedReturnPct": 0.0,
           "maxDrawdownPct": 0.0,
@@ -359181,6 +361277,60 @@
           "blockedLimitUpBuys": 0,
           "blockedLimitDownSells": 0
         }
+      },
+      "comparisonResults": {
+        "A_r864原版桌面策略": {
+          "totalReturnPct": 0.0,
+          "annualizedReturnPct": 0.0,
+          "maxDrawdownPct": 0.0,
+          "sharpe": null,
+          "trades": 0,
+          "winRatePct": 0,
+          "profitFactor": null,
+          "filteredSignalsSkipped": 51,
+          "missingOpenExecutions": 0,
+          "blockedLimitUpBuys": 0,
+          "blockedLimitDownSells": 0
+        },
+        "B_R1原版策略": {
+          "totalReturnPct": -5.57,
+          "annualizedReturnPct": -1.89,
+          "maxDrawdownPct": -27.05,
+          "sharpe": 0.011,
+          "trades": 24,
+          "winRatePct": 45.83,
+          "profitFactor": 0.871,
+          "filteredSignalsSkipped": 20,
+          "missingOpenExecutions": 0,
+          "blockedLimitUpBuys": 0,
+          "blockedLimitDownSells": 0
+        },
+        "C_r864市场风控+R1三因子评分": {
+          "totalReturnPct": 0.0,
+          "annualizedReturnPct": 0.0,
+          "maxDrawdownPct": 0.0,
+          "sharpe": null,
+          "trades": 0,
+          "winRatePct": 0,
+          "profitFactor": null,
+          "filteredSignalsSkipped": 51,
+          "missingOpenExecutions": 0,
+          "blockedLimitUpBuys": 0,
+          "blockedLimitDownSells": 0
+        },
+        "D_R1原版评分+r864市场风向过滤": {
+          "totalReturnPct": -4.6,
+          "annualizedReturnPct": -1.55,
+          "maxDrawdownPct": -12.76,
+          "sharpe": -0.07,
+          "trades": 8,
+          "winRatePct": 37.5,
+          "profitFactor": 0.666,
+          "filteredSignalsSkipped": 42,
+          "missingOpenExecutions": 0,
+          "blockedLimitUpBuys": 0,
+          "blockedLimitDownSells": 0
+        }
       }
     },
     {
@@ -360142,6 +362292,60 @@
           "blockedLimitUpBuys": 0,
           "blockedLimitDownSells": 0
         }
+      },
+      "comparisonResults": {
+        "A_r864原版桌面策略": {
+          "totalReturnPct": 0.0,
+          "annualizedReturnPct": 0.0,
+          "maxDrawdownPct": 0.0,
+          "sharpe": null,
+          "trades": 0,
+          "winRatePct": 0,
+          "profitFactor": null,
+          "filteredSignalsSkipped": 53,
+          "missingOpenExecutions": 0,
+          "blockedLimitUpBuys": 0,
+          "blockedLimitDownSells": 0
+        },
+        "B_R1原版策略": {
+          "totalReturnPct": 31.45,
+          "annualizedReturnPct": 9.5,
+          "maxDrawdownPct": -31.08,
+          "sharpe": 0.483,
+          "trades": 25,
+          "winRatePct": 36.0,
+          "profitFactor": 1.756,
+          "filteredSignalsSkipped": 20,
+          "missingOpenExecutions": 0,
+          "blockedLimitUpBuys": 0,
+          "blockedLimitDownSells": 0
+        },
+        "C_r864市场风控+R1三因子评分": {
+          "totalReturnPct": 0.0,
+          "annualizedReturnPct": 0.0,
+          "maxDrawdownPct": 0.0,
+          "sharpe": null,
+          "trades": 0,
+          "winRatePct": 0,
+          "profitFactor": null,
+          "filteredSignalsSkipped": 53,
+          "missingOpenExecutions": 0,
+          "blockedLimitUpBuys": 0,
+          "blockedLimitDownSells": 0
+        },
+        "D_R1原版评分+r864市场风向过滤": {
+          "totalReturnPct": 0.41,
+          "annualizedReturnPct": 0.14,
+          "maxDrawdownPct": -7.86,
+          "sharpe": 0.056,
+          "trades": 6,
+          "winRatePct": 33.33,
+          "profitFactor": 1.092,
+          "filteredSignalsSkipped": 47,
+          "missingOpenExecutions": 0,
+          "blockedLimitUpBuys": 0,
+          "blockedLimitDownSells": 0
+        }
       }
     },
     {
@@ -361099,6 +363303,60 @@
           "winRatePct": 66.67,
           "profitFactor": 4.857,
           "filteredSignalsSkipped": 38,
+          "missingOpenExecutions": 0,
+          "blockedLimitUpBuys": 0,
+          "blockedLimitDownSells": 0
+        }
+      },
+      "comparisonResults": {
+        "A_r864原版桌面策略": {
+          "totalReturnPct": 0.0,
+          "annualizedReturnPct": 0.0,
+          "maxDrawdownPct": 0.0,
+          "sharpe": null,
+          "trades": 0,
+          "winRatePct": 0,
+          "profitFactor": null,
+          "filteredSignalsSkipped": 45,
+          "missingOpenExecutions": 0,
+          "blockedLimitUpBuys": 0,
+          "blockedLimitDownSells": 0
+        },
+        "B_R1原版策略": {
+          "totalReturnPct": 169.6,
+          "annualizedReturnPct": 39.0,
+          "maxDrawdownPct": -40.47,
+          "sharpe": 0.993,
+          "trades": 22,
+          "winRatePct": 45.45,
+          "profitFactor": 2.711,
+          "filteredSignalsSkipped": 13,
+          "missingOpenExecutions": 0,
+          "blockedLimitUpBuys": 0,
+          "blockedLimitDownSells": 0
+        },
+        "C_r864市场风控+R1三因子评分": {
+          "totalReturnPct": 0.0,
+          "annualizedReturnPct": 0.0,
+          "maxDrawdownPct": 0.0,
+          "sharpe": null,
+          "trades": 0,
+          "winRatePct": 0,
+          "profitFactor": null,
+          "filteredSignalsSkipped": 45,
+          "missingOpenExecutions": 0,
+          "blockedLimitUpBuys": 0,
+          "blockedLimitDownSells": 0
+        },
+        "D_R1原版评分+r864市场风向过滤": {
+          "totalReturnPct": 47.42,
+          "annualizedReturnPct": 13.75,
+          "maxDrawdownPct": -18.66,
+          "sharpe": 0.641,
+          "trades": 7,
+          "winRatePct": 57.14,
+          "profitFactor": 3.857,
+          "filteredSignalsSkipped": 36,
           "missingOpenExecutions": 0,
           "blockedLimitUpBuys": 0,
           "blockedLimitDownSells": 0
