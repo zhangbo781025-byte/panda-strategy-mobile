@@ -34,6 +34,19 @@ FILTERS={
  "RSI48-67+量比及换手比1.2-1.8+KDJ多头": lambda x: x["rsi"] is not None and 48<=x["rsi"]<=67 and x["vr"] is not None and 1.2<=x["vr"]<=1.8 and x["tr"] is not None and 1.2<=x["tr"]<=1.8 and x["k"] is not None and x["d"] is not None and x["k"]>x["d"],
 }
 
+# Dense local grid: 6 RSI bands x 7 volume bands x 7 turnover bands, with/without MACD histogram improvement = 588 variants.
+GRID_FILTERS={}
+for rlo,rhi in [(47,66),(47,67),(48,66),(48,67),(49,66),(49,67)]:
+    for vlo,vhi in [(1.10,1.70),(1.15,1.75),(1.20,1.75),(1.20,1.80),(1.25,1.75),(1.25,1.80),(1.30,1.80)]:
+        for tlo,thi in [(1.10,1.70),(1.15,1.75),(1.20,1.75),(1.20,1.80),(1.25,1.75),(1.25,1.80),(1.30,1.80)]:
+            base=f"RSI{rlo}-{rhi}+量比{vlo:g}-{vhi:g}+换手比{tlo:g}-{thi:g}"
+            def base_filter(x,rlo=rlo,rhi=rhi,vlo=vlo,vhi=vhi,tlo=tlo,thi=thi):
+                return (x["rsi"] is not None and rlo<=x["rsi"]<=rhi and
+                    x["vr"] is not None and vlo<=x["vr"]<=vhi and
+                    x["tr"] is not None and tlo<=x["tr"]<=thi)
+            GRID_FILTERS[base]=base_filter
+            GRID_FILTERS[base+"+MACD柱改善"]=lambda x,fn=base_filter: fn(x) and x["macd_rising"]
+
 def calc_stats(eq,trades,n):
     if not eq: return {"trades":0,"totalReturnPct":None}
     rets=[eq[i]/eq[i-1]-1 for i in range(1,len(eq)) if eq[i-1]>0]
@@ -97,7 +110,7 @@ def run_one(rows, filt, code):
 def main():
     raw=json.loads((ROOT/"stock-pool-data.json").read_text(encoding="utf-8"))
     source={str(x.get("code")):x for x in (raw.get("items") or [])}
-    result=[]; missing=[]; audit=[]
+    result=[]; missing=[]; audit=[]; grid_records={k:[] for k in GRID_FILTERS}
     for code,name in WATCHLIST:
         item=source.get(code)
         if not item:
@@ -131,6 +144,8 @@ def main():
                 status="LIMITED_HISTORY" if len(bars)<260 and not any(x in reasons for x in ("非前复权","数据源标记异常/缓存降级","日期重复或未排序")) else "EXCLUDED"
             else: status="ELIGIBLE"
             runs={k:run_one(rows,fn,code) for k,fn in FILTERS.items()}
+            for grid_name,grid_fn in GRID_FILTERS.items():
+                grid_records[grid_name].append((len(bars),run_one(rows,grid_fn,code)))
             result.append({"code":code,"name":name,"bars":len(bars),"start":dates[0],"end":latest,
                 "turnoverCoveragePct":round(valid_turn/total_turn*100,2) if total_turn else 0,
                 "status":status,"qualityNotes":reasons,"results":runs})
@@ -152,8 +167,29 @@ def main():
           "medianSharpe":round(statistics.median(sharpes),3) if sharpes else None,
           "totalTrades":sum(v["trades"] for v in vals)
         }
+    def summarize_grid(records):
+        def one_set(pairs):
+            vals=[m for _,m in pairs]
+            totals=[v["totalReturnPct"] for v in vals if v.get("totalReturnPct") is not None]
+            dds=[v["maxDrawdownPct"] for v in vals if v.get("maxDrawdownPct") is not None]
+            sh=[v["sharpe"] for v in vals if v.get("sharpe") is not None]
+            return {"stocksTested":len(vals),"positiveStocks":sum(v>0 for v in totals),
+                "medianTotalReturnPct":round(statistics.median(totals),2) if totals else None,
+                "meanTotalReturnPct":round(statistics.mean(totals),2) if totals else None,
+                "medianMaxDrawdownPct":round(statistics.median(dds),2) if dds else None,
+                "medianSharpe":round(statistics.median(sh),3) if sh else None,
+                "totalTrades":sum(v["trades"] for v in vals)}
+        full=[pair for pair in records if pair[0]>=260]
+        return {"allRequested":one_set(records),"fullHistoryOnly":one_set(full)}
+    grid_summaries={name:summarize_grid(records) for name,records in grid_records.items()}
+    grid_return=sorted([{"filter":name,**value["fullHistoryOnly"]} for name,value in grid_summaries.items()],
+        key=lambda x:(x["medianTotalReturnPct"] if x["medianTotalReturnPct"] is not None else -999,
+                      x["medianSharpe"] if x["medianSharpe"] is not None else -999),reverse=True)
+    grid_sharpe=sorted([{"filter":name,**value["fullHistoryOnly"]} for name,value in grid_summaries.items()],
+        key=lambda x:(x["medianSharpe"] if x["medianSharpe"] is not None else -999,
+                      x["medianMaxDrawdownPct"] if x["medianMaxDrawdownPct"] is not None else -999),reverse=True)
     report={
-      "version":"selected-41-ma10.1.0","generatedAt":dt.datetime.now(dt.timezone.utc).isoformat(),
+      "version":"selected-41-ma10.2.0","generatedAt":dt.datetime.now(dt.timezone.utc).isoformat(),
       "dataAsOf":raw.get("asOf"),"requestedCount":len(WATCHLIST),"testedCount":len(result),
       "missing":missing,"dataQualityAudit":audit,
       "method":{"core":"MA10 only: prior close at/below MA10, then two consecutive closes above MA10; buy next session open. Sell after two consecutive closes below MA10; sell next session open.",
@@ -163,7 +199,7 @@ def main():
         "execution":"Next-session open; opening-gap filter uses 19.5% for ChiNext/STAR and 9.5% for main-board stocks; per-stock independent 100%-capital normalized simulation, idle cash otherwise. Each stock is a separate standalone backtest, not a combined portfolio.",
         "data":"Forward-adjusted daily OHLCV and turnover from repository stock-pool-data.json; actual turnover ratio requires adequate valid daily turnover observations.",
         "limitations":["The 41 names are a user-selected current watchlist, not a point-in-time historical universe; survivorship bias remains.","No historical delisted/ST constituents are added.","Limit-up/down queues, suspensions, market impact and minimum RMB 5 commission are not fully modeled.","Short histories are retained and flagged; they are not silently treated as full-length comparisons.","Returns are historical simulations, not forecasts or guarantees."]},
-      "filters":list(FILTERS),"summaryByFilter":summaries,"stocks":result,
+      "filters":list(FILTERS),"summaryByFilter":summaries,"fineGrid":{"filtersTested":len(GRID_FILTERS),"summaryByFilter":grid_summaries,"rankingByMedianReturnFullHistory":grid_return[:20],"rankingByMedianSharpeFullHistory":grid_sharpe[:20]},"stocks":result,
       "status":"RESEARCH_ONLY"
     }
     OUT.write_text(json.dumps(report,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
