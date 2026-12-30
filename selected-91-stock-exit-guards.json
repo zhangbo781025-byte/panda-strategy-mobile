@@ -1,0 +1,582 @@
+{
+  "version": "selected-91-stock-exit-guards.1.0",
+  "dataAsOf": "2026-12-30",
+  "universe": {
+    "requested": 91,
+    "eligible": 88,
+    "excluded": 3
+  },
+  "method": "Identical V20 dual-MA10 confirmed entries, normal costs, and same per-stock simulator. Compare intraday trailing stops plus point-in-time market/stock protective exits; normal MA10 dual-close exit remains active. OHLC stop fills are approximations; per-stock medians, not combined portfolio returns.",
+  "results": {
+    "盘中移动止损5%无额外保护": {
+      "stocksTested": 88,
+      "positiveStocks": 60,
+      "totalTrades": 2297,
+      "riskExitExecutions": 0,
+      "stopExecutions": 1391,
+      "medianTotalReturnPct": 18.45,
+      "medianAnnualizedReturnPct": 5.79,
+      "medianMaxDrawdownPct": -25.34,
+      "medianSharpe": 0.376,
+      "medianWinRatePct": 37.27
+    },
+    "盘中移动止损5%|market_bear": {
+      "stocksTested": 88,
+      "positiveStocks": 53,
+      "totalTrades": 2359,
+      "riskExitExecutions": 662,
+      "stopExecutions": 1007,
+      "medianTotalReturnPct": 4.39,
+      "medianAnnualizedReturnPct": 1.44,
+      "medianMaxDrawdownPct": -23.34,
+      "medianSharpe": 0.177,
+      "medianWinRatePct": 38.71
+    },
+    "盘中移动止损5%|stock_below_ma20": {
+      "stocksTested": 88,
+      "positiveStocks": 58,
+      "totalTrades": 2363,
+      "riskExitExecutions": 517,
+      "stopExecutions": 1228,
+      "medianTotalReturnPct": 13.14,
+      "medianAnnualizedReturnPct": 4.19,
+      "medianMaxDrawdownPct": -22.96,
+      "medianSharpe": 0.317,
+      "medianWinRatePct": 35.74
+    },
+    "盘中移动止损5%|stock_below_ma60": {
+      "stocksTested": 88,
+      "positiveStocks": 51,
+      "totalTrades": 2409,
+      "riskExitExecutions": 974,
+      "stopExecutions": 958,
+      "medianTotalReturnPct": 4.0,
+      "medianAnnualizedReturnPct": 1.31,
+      "medianMaxDrawdownPct": -20.97,
+      "medianSharpe": 0.166,
+      "medianWinRatePct": 37.44
+    },
+    "盘中移动止损5%|market_bear_or_stock_below_ma20": {
+      "stocksTested": 88,
+      "positiveStocks": 49,
+      "totalTrades": 2409,
+      "riskExitExecutions": 1036,
+      "stopExecutions": 901,
+      "medianTotalReturnPct": 2.35,
+      "medianAnnualizedReturnPct": 0.78,
+      "medianMaxDrawdownPct": -21.98,
+      "medianSharpe": 0.126,
+      "medianWinRatePct": 38.46
+    },
+    "盘中移动止损5%|market_bear_or_stock_below_ma60": {
+      "stocksTested": 88,
+      "positiveStocks": 50,
+      "totalTrades": 2449,
+      "riskExitExecutions": 1363,
+      "stopExecutions": 730,
+      "medianTotalReturnPct": 2.23,
+      "medianAnnualizedReturnPct": 0.73,
+      "medianMaxDrawdownPct": -20.08,
+      "medianSharpe": 0.12,
+      "medianWinRatePct": 39.21
+    },
+    "盘中移动止损5%|market_bear_and_stock_below_ma20": {
+      "stocksTested": 88,
+      "positiveStocks": 62,
+      "totalTrades": 2313,
+      "riskExitExecutions": 138,
+      "stopExecutions": 1334,
+      "medianTotalReturnPct": 14.92,
+      "medianAnnualizedReturnPct": 4.72,
+      "medianMaxDrawdownPct": -24.15,
+      "medianSharpe": 0.344,
+      "medianWinRatePct": 36.86
+    },
+    "盘中移动止损7%无额外保护": {
+      "stocksTested": 88,
+      "positiveStocks": 59,
+      "totalTrades": 2236,
+      "riskExitExecutions": 0,
+      "stopExecutions": 862,
+      "medianTotalReturnPct": 22.83,
+      "medianAnnualizedReturnPct": 7.06,
+      "medianMaxDrawdownPct": -27.41,
+      "medianSharpe": 0.434,
+      "medianWinRatePct": 37.5
+    },
+    "盘中移动止损7%|market_bear": {
+      "stocksTested": 88,
+      "positiveStocks": 51,
+      "totalTrades": 2322,
+      "riskExitExecutions": 698,
+      "stopExecutions": 614,
+      "medianTotalReturnPct": 9.72,
+      "medianAnnualizedReturnPct": 3.13,
+      "medianMaxDrawdownPct": -24.57,
+      "medianSharpe": 0.299,
+      "medianWinRatePct": 40.0
+    },
+    "盘中移动止损7%|stock_below_ma20": {
+      "stocksTested": 88,
+      "positiveStocks": 59,
+      "totalTrades": 2320,
+      "riskExitExecutions": 595,
+      "stopExecutions": 755,
+      "medianTotalReturnPct": 13.11,
+      "medianAnnualizedReturnPct": 4.17,
+      "medianMaxDrawdownPct": -25.69,
+      "medianSharpe": 0.32,
+      "medianWinRatePct": 35.86
+    },
+    "盘中移动止损7%|stock_below_ma60": {
+      "stocksTested": 88,
+      "positiveStocks": 51,
+      "totalTrades": 2378,
+      "riskExitExecutions": 1043,
+      "stopExecutions": 587,
+      "medianTotalReturnPct": 8.08,
+      "medianAnnualizedReturnPct": 2.61,
+      "medianMaxDrawdownPct": -24.26,
+      "medianSharpe": 0.261,
+      "medianWinRatePct": 37.89
+    },
+    "盘中移动止损7%|market_bear_or_stock_below_ma20": {
+      "stocksTested": 88,
+      "positiveStocks": 48,
+      "totalTrades": 2386,
+      "riskExitExecutions": 1126,
+      "stopExecutions": 552,
+      "medianTotalReturnPct": 2.47,
+      "medianAnnualizedReturnPct": 0.81,
+      "medianMaxDrawdownPct": -24.52,
+      "medianSharpe": 0.139,
+      "medianWinRatePct": 38.02
+    },
+    "盘中移动止损7%|market_bear_or_stock_below_ma60": {
+      "stocksTested": 88,
+      "positiveStocks": 47,
+      "totalTrades": 2433,
+      "riskExitExecutions": 1442,
+      "stopExecutions": 458,
+      "medianTotalReturnPct": 1.77,
+      "medianAnnualizedReturnPct": 0.58,
+      "medianMaxDrawdownPct": -23.6,
+      "medianSharpe": 0.131,
+      "medianWinRatePct": 40.0
+    },
+    "盘中移动止损7%|market_bear_and_stock_below_ma20": {
+      "stocksTested": 88,
+      "positiveStocks": 58,
+      "totalTrades": 2256,
+      "riskExitExecutions": 162,
+      "stopExecutions": 818,
+      "medianTotalReturnPct": 18.25,
+      "medianAnnualizedReturnPct": 5.72,
+      "medianMaxDrawdownPct": -25.11,
+      "medianSharpe": 0.408,
+      "medianWinRatePct": 36.18
+    },
+    "盘中移动止损8%无额外保护": {
+      "stocksTested": 88,
+      "positiveStocks": 59,
+      "totalTrades": 2221,
+      "riskExitExecutions": 0,
+      "stopExecutions": 683,
+      "medianTotalReturnPct": 24.48,
+      "medianAnnualizedReturnPct": 7.54,
+      "medianMaxDrawdownPct": -27.82,
+      "medianSharpe": 0.436,
+      "medianWinRatePct": 37.27
+    },
+    "盘中移动止损8%|market_bear": {
+      "stocksTested": 88,
+      "positiveStocks": 50,
+      "totalTrades": 2311,
+      "riskExitExecutions": 714,
+      "stopExecutions": 480,
+      "medianTotalReturnPct": 12.73,
+      "medianAnnualizedReturnPct": 4.06,
+      "medianMaxDrawdownPct": -24.86,
+      "medianSharpe": 0.339,
+      "medianWinRatePct": 39.21
+    },
+    "盘中移动止损8%|stock_below_ma20": {
+      "stocksTested": 88,
+      "positiveStocks": 59,
+      "totalTrades": 2309,
+      "riskExitExecutions": 622,
+      "stopExecutions": 596,
+      "medianTotalReturnPct": 12.15,
+      "medianAnnualizedReturnPct": 3.88,
+      "medianMaxDrawdownPct": -26.2,
+      "medianSharpe": 0.303,
+      "medianWinRatePct": 34.78
+    },
+    "盘中移动止损8%|stock_below_ma60": {
+      "stocksTested": 88,
+      "positiveStocks": 49,
+      "totalTrades": 2370,
+      "riskExitExecutions": 1061,
+      "stopExecutions": 466,
+      "medianTotalReturnPct": 7.11,
+      "medianAnnualizedReturnPct": 2.3,
+      "medianMaxDrawdownPct": -26.09,
+      "medianSharpe": 0.215,
+      "medianWinRatePct": 36.76
+    },
+    "盘中移动止损8%|market_bear_or_stock_below_ma20": {
+      "stocksTested": 88,
+      "positiveStocks": 49,
+      "totalTrades": 2378,
+      "riskExitExecutions": 1159,
+      "stopExecutions": 433,
+      "medianTotalReturnPct": 4.89,
+      "medianAnnualizedReturnPct": 1.6,
+      "medianMaxDrawdownPct": -24.99,
+      "medianSharpe": 0.193,
+      "medianWinRatePct": 37.93
+    },
+    "盘中移动止损8%|market_bear_or_stock_below_ma60": {
+      "stocksTested": 88,
+      "positiveStocks": 46,
+      "totalTrades": 2427,
+      "riskExitExecutions": 1465,
+      "stopExecutions": 366,
+      "medianTotalReturnPct": 1.4,
+      "medianAnnualizedReturnPct": 0.47,
+      "medianMaxDrawdownPct": -24.39,
+      "medianSharpe": 0.112,
+      "medianWinRatePct": 40.0
+    },
+    "盘中移动止损8%|market_bear_and_stock_below_ma20": {
+      "stocksTested": 88,
+      "positiveStocks": 58,
+      "totalTrades": 2242,
+      "riskExitExecutions": 170,
+      "stopExecutions": 644,
+      "medianTotalReturnPct": 17.84,
+      "medianAnnualizedReturnPct": 5.6,
+      "medianMaxDrawdownPct": -25.93,
+      "medianSharpe": 0.395,
+      "medianWinRatePct": 36.0
+    }
+  },
+  "ranking": [
+    [
+      "盘中移动止损8%无额外保护",
+      {
+        "stocksTested": 88,
+        "positiveStocks": 59,
+        "totalTrades": 2221,
+        "riskExitExecutions": 0,
+        "stopExecutions": 683,
+        "medianTotalReturnPct": 24.48,
+        "medianAnnualizedReturnPct": 7.54,
+        "medianMaxDrawdownPct": -27.82,
+        "medianSharpe": 0.436,
+        "medianWinRatePct": 37.27
+      }
+    ],
+    [
+      "盘中移动止损7%无额外保护",
+      {
+        "stocksTested": 88,
+        "positiveStocks": 59,
+        "totalTrades": 2236,
+        "riskExitExecutions": 0,
+        "stopExecutions": 862,
+        "medianTotalReturnPct": 22.83,
+        "medianAnnualizedReturnPct": 7.06,
+        "medianMaxDrawdownPct": -27.41,
+        "medianSharpe": 0.434,
+        "medianWinRatePct": 37.5
+      }
+    ],
+    [
+      "盘中移动止损7%|market_bear_and_stock_below_ma20",
+      {
+        "stocksTested": 88,
+        "positiveStocks": 58,
+        "totalTrades": 2256,
+        "riskExitExecutions": 162,
+        "stopExecutions": 818,
+        "medianTotalReturnPct": 18.25,
+        "medianAnnualizedReturnPct": 5.72,
+        "medianMaxDrawdownPct": -25.11,
+        "medianSharpe": 0.408,
+        "medianWinRatePct": 36.18
+      }
+    ],
+    [
+      "盘中移动止损8%|market_bear_and_stock_below_ma20",
+      {
+        "stocksTested": 88,
+        "positiveStocks": 58,
+        "totalTrades": 2242,
+        "riskExitExecutions": 170,
+        "stopExecutions": 644,
+        "medianTotalReturnPct": 17.84,
+        "medianAnnualizedReturnPct": 5.6,
+        "medianMaxDrawdownPct": -25.93,
+        "medianSharpe": 0.395,
+        "medianWinRatePct": 36.0
+      }
+    ],
+    [
+      "盘中移动止损5%无额外保护",
+      {
+        "stocksTested": 88,
+        "positiveStocks": 60,
+        "totalTrades": 2297,
+        "riskExitExecutions": 0,
+        "stopExecutions": 1391,
+        "medianTotalReturnPct": 18.45,
+        "medianAnnualizedReturnPct": 5.79,
+        "medianMaxDrawdownPct": -25.34,
+        "medianSharpe": 0.376,
+        "medianWinRatePct": 37.27
+      }
+    ],
+    [
+      "盘中移动止损5%|market_bear_and_stock_below_ma20",
+      {
+        "stocksTested": 88,
+        "positiveStocks": 62,
+        "totalTrades": 2313,
+        "riskExitExecutions": 138,
+        "stopExecutions": 1334,
+        "medianTotalReturnPct": 14.92,
+        "medianAnnualizedReturnPct": 4.72,
+        "medianMaxDrawdownPct": -24.15,
+        "medianSharpe": 0.344,
+        "medianWinRatePct": 36.86
+      }
+    ],
+    [
+      "盘中移动止损8%|market_bear",
+      {
+        "stocksTested": 88,
+        "positiveStocks": 50,
+        "totalTrades": 2311,
+        "riskExitExecutions": 714,
+        "stopExecutions": 480,
+        "medianTotalReturnPct": 12.73,
+        "medianAnnualizedReturnPct": 4.06,
+        "medianMaxDrawdownPct": -24.86,
+        "medianSharpe": 0.339,
+        "medianWinRatePct": 39.21
+      }
+    ],
+    [
+      "盘中移动止损7%|stock_below_ma20",
+      {
+        "stocksTested": 88,
+        "positiveStocks": 59,
+        "totalTrades": 2320,
+        "riskExitExecutions": 595,
+        "stopExecutions": 755,
+        "medianTotalReturnPct": 13.11,
+        "medianAnnualizedReturnPct": 4.17,
+        "medianMaxDrawdownPct": -25.69,
+        "medianSharpe": 0.32,
+        "medianWinRatePct": 35.86
+      }
+    ],
+    [
+      "盘中移动止损5%|stock_below_ma20",
+      {
+        "stocksTested": 88,
+        "positiveStocks": 58,
+        "totalTrades": 2363,
+        "riskExitExecutions": 517,
+        "stopExecutions": 1228,
+        "medianTotalReturnPct": 13.14,
+        "medianAnnualizedReturnPct": 4.19,
+        "medianMaxDrawdownPct": -22.96,
+        "medianSharpe": 0.317,
+        "medianWinRatePct": 35.74
+      }
+    ],
+    [
+      "盘中移动止损8%|stock_below_ma20",
+      {
+        "stocksTested": 88,
+        "positiveStocks": 59,
+        "totalTrades": 2309,
+        "riskExitExecutions": 622,
+        "stopExecutions": 596,
+        "medianTotalReturnPct": 12.15,
+        "medianAnnualizedReturnPct": 3.88,
+        "medianMaxDrawdownPct": -26.2,
+        "medianSharpe": 0.303,
+        "medianWinRatePct": 34.78
+      }
+    ],
+    [
+      "盘中移动止损7%|market_bear",
+      {
+        "stocksTested": 88,
+        "positiveStocks": 51,
+        "totalTrades": 2322,
+        "riskExitExecutions": 698,
+        "stopExecutions": 614,
+        "medianTotalReturnPct": 9.72,
+        "medianAnnualizedReturnPct": 3.13,
+        "medianMaxDrawdownPct": -24.57,
+        "medianSharpe": 0.299,
+        "medianWinRatePct": 40.0
+      }
+    ],
+    [
+      "盘中移动止损7%|stock_below_ma60",
+      {
+        "stocksTested": 88,
+        "positiveStocks": 51,
+        "totalTrades": 2378,
+        "riskExitExecutions": 1043,
+        "stopExecutions": 587,
+        "medianTotalReturnPct": 8.08,
+        "medianAnnualizedReturnPct": 2.61,
+        "medianMaxDrawdownPct": -24.26,
+        "medianSharpe": 0.261,
+        "medianWinRatePct": 37.89
+      }
+    ],
+    [
+      "盘中移动止损8%|stock_below_ma60",
+      {
+        "stocksTested": 88,
+        "positiveStocks": 49,
+        "totalTrades": 2370,
+        "riskExitExecutions": 1061,
+        "stopExecutions": 466,
+        "medianTotalReturnPct": 7.11,
+        "medianAnnualizedReturnPct": 2.3,
+        "medianMaxDrawdownPct": -26.09,
+        "medianSharpe": 0.215,
+        "medianWinRatePct": 36.76
+      }
+    ],
+    [
+      "盘中移动止损8%|market_bear_or_stock_below_ma20",
+      {
+        "stocksTested": 88,
+        "positiveStocks": 49,
+        "totalTrades": 2378,
+        "riskExitExecutions": 1159,
+        "stopExecutions": 433,
+        "medianTotalReturnPct": 4.89,
+        "medianAnnualizedReturnPct": 1.6,
+        "medianMaxDrawdownPct": -24.99,
+        "medianSharpe": 0.193,
+        "medianWinRatePct": 37.93
+      }
+    ],
+    [
+      "盘中移动止损5%|market_bear",
+      {
+        "stocksTested": 88,
+        "positiveStocks": 53,
+        "totalTrades": 2359,
+        "riskExitExecutions": 662,
+        "stopExecutions": 1007,
+        "medianTotalReturnPct": 4.39,
+        "medianAnnualizedReturnPct": 1.44,
+        "medianMaxDrawdownPct": -23.34,
+        "medianSharpe": 0.177,
+        "medianWinRatePct": 38.71
+      }
+    ],
+    [
+      "盘中移动止损5%|stock_below_ma60",
+      {
+        "stocksTested": 88,
+        "positiveStocks": 51,
+        "totalTrades": 2409,
+        "riskExitExecutions": 974,
+        "stopExecutions": 958,
+        "medianTotalReturnPct": 4.0,
+        "medianAnnualizedReturnPct": 1.31,
+        "medianMaxDrawdownPct": -20.97,
+        "medianSharpe": 0.166,
+        "medianWinRatePct": 37.44
+      }
+    ],
+    [
+      "盘中移动止损7%|market_bear_or_stock_below_ma20",
+      {
+        "stocksTested": 88,
+        "positiveStocks": 48,
+        "totalTrades": 2386,
+        "riskExitExecutions": 1126,
+        "stopExecutions": 552,
+        "medianTotalReturnPct": 2.47,
+        "medianAnnualizedReturnPct": 0.81,
+        "medianMaxDrawdownPct": -24.52,
+        "medianSharpe": 0.139,
+        "medianWinRatePct": 38.02
+      }
+    ],
+    [
+      "盘中移动止损7%|market_bear_or_stock_below_ma60",
+      {
+        "stocksTested": 88,
+        "positiveStocks": 47,
+        "totalTrades": 2433,
+        "riskExitExecutions": 1442,
+        "stopExecutions": 458,
+        "medianTotalReturnPct": 1.77,
+        "medianAnnualizedReturnPct": 0.58,
+        "medianMaxDrawdownPct": -23.6,
+        "medianSharpe": 0.131,
+        "medianWinRatePct": 40.0
+      }
+    ],
+    [
+      "盘中移动止损5%|market_bear_or_stock_below_ma20",
+      {
+        "stocksTested": 88,
+        "positiveStocks": 49,
+        "totalTrades": 2409,
+        "riskExitExecutions": 1036,
+        "stopExecutions": 901,
+        "medianTotalReturnPct": 2.35,
+        "medianAnnualizedReturnPct": 0.78,
+        "medianMaxDrawdownPct": -21.98,
+        "medianSharpe": 0.126,
+        "medianWinRatePct": 38.46
+      }
+    ],
+    [
+      "盘中移动止损5%|market_bear_or_stock_below_ma60",
+      {
+        "stocksTested": 88,
+        "positiveStocks": 50,
+        "totalTrades": 2449,
+        "riskExitExecutions": 1363,
+        "stopExecutions": 730,
+        "medianTotalReturnPct": 2.23,
+        "medianAnnualizedReturnPct": 0.73,
+        "medianMaxDrawdownPct": -20.08,
+        "medianSharpe": 0.12,
+        "medianWinRatePct": 39.21
+      }
+    ],
+    [
+      "盘中移动止损8%|market_bear_or_stock_below_ma60",
+      {
+        "stocksTested": 88,
+        "positiveStocks": 46,
+        "totalTrades": 2427,
+        "riskExitExecutions": 1465,
+        "stopExecutions": 366,
+        "medianTotalReturnPct": 1.4,
+        "medianAnnualizedReturnPct": 0.47,
+        "medianMaxDrawdownPct": -24.39,
+        "medianSharpe": 0.112,
+        "medianWinRatePct": 40.0
+      }
+    ]
+  ],
+  "status": "RESEARCH_ONLY"
+}\n
