@@ -1,13 +1,6 @@
 name: Research WorldQuant Alpha101 Subset
 on:
-  push:
-    paths:
-      - "scripts/research_worldquant_alpha101.py"
-      - "stock-pool-data.json"
-      - ".github/workflows/research-worldquant-alpha101.yml"
   workflow_dispatch:
-  schedule:
-    - cron: '30 9 * * 5'
 permissions:
   contents: write
 concurrency:

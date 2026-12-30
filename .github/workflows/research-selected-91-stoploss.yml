@@ -1,10 +1,5 @@
 name: Selected 91 stock stop-loss comparison
 on:
-  push:
-    paths:
-      - "stock-pool-data.json"
-      - "scripts/research_selected_91_stoploss.py"
-      - ".github/workflows/research-selected-91-stoploss.yml"
   workflow_dispatch:
 permissions:
   contents: write

@@ -1,10 +1,5 @@
 name: Selected 91 stock stop mode comparison
 on:
-  push:
-    paths:
-      - "scripts/research_selected_91_stop_modes.py"
-      - ".github/workflows/research-selected-91-stop-modes.yml"
-      - "stock-pool-data.json"
   workflow_dispatch:
 permissions:
   contents: write
