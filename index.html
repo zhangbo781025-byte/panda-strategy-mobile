@@ -893,9 +893,9 @@ async function pollEastmoney(manual=false){
  if(emBusy||(!manual&&(!isChinaTradingTime()||document.hidden)))return;
  emBusy=true;const status=document.getElementById("emStatus");if(manual){status.textContent="手动刷新中…";status.className="pill warn"}
  try{
-  const codes=["588110","SH000001","399006","SH000688",...holdings.map(x=>x.code)].filter((x,i,a)=>x&&a.indexOf(x)===i).slice(0,40);
-  const r=await fetch(EM_API+"/api/quotes?codes="+codes.join(","),{cache:"no-store"});if(!r.ok)throw Error("行情接口HTTP "+r.status);const j=await r.json();if(!j.ok||!Array.isArray(j.data))throw Error(j.error||"返回数据异常");
-  const q={};j.data.forEach(x=>{const price=Number(x.price),chg=Number(x.changePct);if(Number.isFinite(price)&&price>0)q[x.code]={...x,price,changePct:chg}});
+  const codes=["588110","SH000001","399006","SH000688",...holdings.map(x=>x.code)].filter((x,i,a)=>x&&a.indexOf(x)===i),groups=[];for(let i=0;i<codes.length;i+=40)groups.push(codes.slice(i,i+40));
+  const responses=await Promise.all(groups.map(async group=>{const r=await fetch(EM_API+"/api/quotes?codes="+group.join(","),{cache:"no-store"});if(!r.ok)throw Error("行情接口HTTP "+r.status);const j=await r.json();if(!j.ok||!Array.isArray(j.data))throw Error(j.error||"返回数据异常");return j.data}));
+  const q={};responses.flat().forEach(x=>{const price=Number(x.price),chg=Number(x.changePct);if(Number.isFinite(price)&&price>0)q[x.code]={...x,price,changePct:chg}});
   if(!Object.keys(q).length)throw Error("行情源未返回有效报价");
   window.EM_QUOTES=q;emLastOk=Date.now();save("panda_eastmoney_quotes",{quotes:q,at:emLastOk});paintIndexCards(q);renderHold();holdingSignalAnalysis();renderResearch();collectStrategyAlerts();runAutoSimEngine("all");renderAutoSim();
   const live=isChinaTradingTime();status.textContent=live?"实时行情已更新":"已获取最新可用行情（非盘中）";status.className="pill ok";
