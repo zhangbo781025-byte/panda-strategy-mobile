@@ -216,12 +216,19 @@ def simulate(dates, features, market, cfg):
     }
 
 
+def read_json_compat(path):
+    raw = Path(path).read_text(encoding="utf-8")
+    if raw.endswith("\\\\n"):
+        raw = raw[:-2]
+    return json.loads(raw)
+
+
 def main():
-    source = json.loads(Path("recommendations.json").read_text(encoding="utf-8"))
+    source = read_json_compat("recommendations.json")
     items = [x for x in source.get("items", []) if x.get("adjustment") == "前复权" and len(x.get("history") or []) >= 180]
     if len(items) < 30:
         raise RuntimeError(f"Adjusted ETF histories insufficient: {len(items)}")
-    stock = json.loads(Path("stock-pool-data.json").read_text(encoding="utf-8"))
+    stock = read_json_compat("stock-pool-data.json")
     vane = stock.get("marketVane") or []
     if len(vane) < 180:
         raise RuntimeError(f"588110 market vane insufficient: {len(vane)}")
