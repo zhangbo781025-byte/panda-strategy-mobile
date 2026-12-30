@@ -54,7 +54,7 @@ def calc_stats(eq,trades,n):
       "profitFactor":round(sum(wins)/abs(sum(losses)),3) if losses and wins else (99 if wins and not losses else None)
     }
 
-def run_one(rows, filt):
+def run_one(rows, filt, code):
     bars=[x["bar"] for x in rows]
     buy_exec={}; sell_exec={}
     for i in range(2,len(rows)-1):
@@ -78,7 +78,8 @@ def run_one(rows, filt):
                 sig=candidates[0]
                 if filt(sig):
                     op=float(row["bar"].get("open") or row["close"])
-                    if op>0 and op < sig["close"]*1.095:
+                    limit_pct=0.195 if str(code).startswith(("300","688")) else 0.095
+                    if op>0 and op < sig["close"]*(1+limit_pct):
                         shares=cash/(op*(1+BUY_COST))
                         active={"entryCapital":cash,"entryDate":day,"entryPrice":op}
                         cash=0.0
@@ -129,7 +130,7 @@ def main():
             if reasons:
                 status="LIMITED_HISTORY" if len(bars)<260 and not any(x in reasons for x in ("非前复权","数据源标记异常/缓存降级","日期重复或未排序")) else "EXCLUDED"
             else: status="ELIGIBLE"
-            runs={k:run_one(rows,fn) for k,fn in FILTERS.items()}
+            runs={k:run_one(rows,fn,code) for k,fn in FILTERS.items()}
             result.append({"code":code,"name":name,"bars":len(bars),"start":dates[0],"end":latest,
                 "turnoverCoveragePct":round(valid_turn/total_turn*100,2) if total_turn else 0,
                 "status":status,"qualityNotes":reasons,"results":runs})
@@ -159,7 +160,7 @@ def main():
         "filters":"Auxiliary indicators only filter confirmed MA10 buy signals; no auxiliary indicator independently triggers an entry or exit.",
         "candidate":"RSI 48-67 + volume ratio 1.2-1.8 + turnover ratio 1.2-1.8; based on broad-universe V9 candidate, not yet promoted as final.",
         "costs":{"buy":BUY_COST,"sell":SELL_COST,"commissionEachSide":0.00025,"transferEachSide":0.00001,"stampDutySell":0.0005,"slippageEachSide":0.001},
-        "execution":"Next-session open, with simple limit-up opening guard; per-stock independent 100%-capital normalized simulation, idle cash otherwise. Each stock is a separate standalone backtest, not a combined portfolio.",
+        "execution":"Next-session open; opening-gap filter uses 19.5% for ChiNext/STAR and 9.5% for main-board stocks; per-stock independent 100%-capital normalized simulation, idle cash otherwise. Each stock is a separate standalone backtest, not a combined portfolio.",
         "data":"Forward-adjusted daily OHLCV and turnover from repository stock-pool-data.json; actual turnover ratio requires adequate valid daily turnover observations.",
         "limitations":["The 41 names are a user-selected current watchlist, not a point-in-time historical universe; survivorship bias remains.","No historical delisted/ST constituents are added.","Limit-up/down queues, suspensions, market impact and minimum RMB 5 commission are not fully modeled.","Short histories are retained and flagged; they are not silently treated as full-length comparisons.","Returns are historical simulations, not forecasts or guarantees."]},
       "filters":list(FILTERS),"summaryByFilter":summaries,"stocks":result,
