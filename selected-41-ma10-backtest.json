@@ -1,6 +1,6 @@
 {
-  "version": "selected-41-ma10.33.0",
-  "generatedAt": "2026-12-30T11:35:04.423535+00:00",
+  "version": "selected-41-ma10.34.0",
+  "generatedAt": "2026-12-30T12:13:57.869290+00:00",
   "dataAsOf": "2026-12-30",
   "requestedCount": 41,
   "testedCount": 41,
@@ -174558,6 +174558,3287 @@
         }
       }
     }
+  },
+  "r1SoftScoreTenRoundOptimization": {
+    "roundsTested": 10,
+    "configurationsTested": 50,
+    "factors": [
+      "rsi",
+      "volume",
+      "turnover",
+      "clv",
+      "ma10_gap",
+      "macd_rising"
+    ],
+    "scoreMethod": "Continuous 0-1 component scores for RSI, volume ratio, turnover ratio, CLV, MA10 gap and MACD histogram improvement; available components are weight-normalized; no mandatory volume/turnover pass gates; MA10 remains sole trigger.",
+    "roundResults": [
+      {
+        "round": 1,
+        "name": "balanced",
+        "configurationsTested": 5,
+        "bestByMedianReturn": {
+          "round": 1,
+          "name": "balanced",
+          "filter": "V19_R01_balanced_S0.50",
+          "weights": {
+            "rsi": 0.2,
+            "volume": 0.2,
+            "turnover": 0.2,
+            "clv": 0.2,
+            "ma10_gap": 0.1,
+            "macd_rising": 0.1
+          },
+          "scoreCutoff": 0.5,
+          "stocksTested": 0,
+          "positiveStocks": 0,
+          "medianTotalReturnPct": null,
+          "meanTotalReturnPct": null,
+          "medianAnnualizedReturnPct": null,
+          "medianMaxDrawdownPct": null,
+          "medianSharpe": null,
+          "totalTrades": 0
+        },
+        "top5": [
+          {
+            "round": 1,
+            "name": "balanced",
+            "filter": "V19_R01_balanced_S0.50",
+            "weights": {
+              "rsi": 0.2,
+              "volume": 0.2,
+              "turnover": 0.2,
+              "clv": 0.2,
+              "ma10_gap": 0.1,
+              "macd_rising": 0.1
+            },
+            "scoreCutoff": 0.5,
+            "stocksTested": 0,
+            "positiveStocks": 0,
+            "medianTotalReturnPct": null,
+            "meanTotalReturnPct": null,
+            "medianAnnualizedReturnPct": null,
+            "medianMaxDrawdownPct": null,
+            "medianSharpe": null,
+            "totalTrades": 0
+          },
+          {
+            "round": 1,
+            "name": "balanced",
+            "filter": "V19_R01_balanced_S0.55",
+            "weights": {
+              "rsi": 0.2,
+              "volume": 0.2,
+              "turnover": 0.2,
+              "clv": 0.2,
+              "ma10_gap": 0.1,
+              "macd_rising": 0.1
+            },
+            "scoreCutoff": 0.55,
+            "stocksTested": 0,
+            "positiveStocks": 0,
+            "medianTotalReturnPct": null,
+            "meanTotalReturnPct": null,
+            "medianAnnualizedReturnPct": null,
+            "medianMaxDrawdownPct": null,
+            "medianSharpe": null,
+            "totalTrades": 0
+          },
+          {
+            "round": 1,
+            "name": "balanced",
+            "filter": "V19_R01_balanced_S0.60",
+            "weights": {
+              "rsi": 0.2,
+              "volume": 0.2,
+              "turnover": 0.2,
+              "clv": 0.2,
+              "ma10_gap": 0.1,
+              "macd_rising": 0.1
+            },
+            "scoreCutoff": 0.6,
+            "stocksTested": 0,
+            "positiveStocks": 0,
+            "medianTotalReturnPct": null,
+            "meanTotalReturnPct": null,
+            "medianAnnualizedReturnPct": null,
+            "medianMaxDrawdownPct": null,
+            "medianSharpe": null,
+            "totalTrades": 0
+          },
+          {
+            "round": 1,
+            "name": "balanced",
+            "filter": "V19_R01_balanced_S0.65",
+            "weights": {
+              "rsi": 0.2,
+              "volume": 0.2,
+              "turnover": 0.2,
+              "clv": 0.2,
+              "ma10_gap": 0.1,
+              "macd_rising": 0.1
+            },
+            "scoreCutoff": 0.65,
+            "stocksTested": 0,
+            "positiveStocks": 0,
+            "medianTotalReturnPct": null,
+            "meanTotalReturnPct": null,
+            "medianAnnualizedReturnPct": null,
+            "medianMaxDrawdownPct": null,
+            "medianSharpe": null,
+            "totalTrades": 0
+          },
+          {
+            "round": 1,
+            "name": "balanced",
+            "filter": "V19_R01_balanced_S0.70",
+            "weights": {
+              "rsi": 0.2,
+              "volume": 0.2,
+              "turnover": 0.2,
+              "clv": 0.2,
+              "ma10_gap": 0.1,
+              "macd_rising": 0.1
+            },
+            "scoreCutoff": 0.7,
+            "stocksTested": 0,
+            "positiveStocks": 0,
+            "medianTotalReturnPct": null,
+            "meanTotalReturnPct": null,
+            "medianAnnualizedReturnPct": null,
+            "medianMaxDrawdownPct": null,
+            "medianSharpe": null,
+            "totalTrades": 0
+          }
+        ]
+      },
+      {
+        "round": 2,
+        "name": "volume_emphasis",
+        "configurationsTested": 5,
+        "bestByMedianReturn": {
+          "round": 2,
+          "name": "volume_emphasis",
+          "filter": "V19_R02_volume_emphasis_S0.50",
+          "weights": {
+            "rsi": 0.15,
+            "volume": 0.3,
+            "turnover": 0.15,
+            "clv": 0.2,
+            "ma10_gap": 0.1,
+            "macd_rising": 0.1
+          },
+          "scoreCutoff": 0.5,
+          "stocksTested": 0,
+          "positiveStocks": 0,
+          "medianTotalReturnPct": null,
+          "meanTotalReturnPct": null,
+          "medianAnnualizedReturnPct": null,
+          "medianMaxDrawdownPct": null,
+          "medianSharpe": null,
+          "totalTrades": 0
+        },
+        "top5": [
+          {
+            "round": 2,
+            "name": "volume_emphasis",
+            "filter": "V19_R02_volume_emphasis_S0.50",
+            "weights": {
+              "rsi": 0.15,
+              "volume": 0.3,
+              "turnover": 0.15,
+              "clv": 0.2,
+              "ma10_gap": 0.1,
+              "macd_rising": 0.1
+            },
+            "scoreCutoff": 0.5,
+            "stocksTested": 0,
+            "positiveStocks": 0,
+            "medianTotalReturnPct": null,
+            "meanTotalReturnPct": null,
+            "medianAnnualizedReturnPct": null,
+            "medianMaxDrawdownPct": null,
+            "medianSharpe": null,
+            "totalTrades": 0
+          },
+          {
+            "round": 2,
+            "name": "volume_emphasis",
+            "filter": "V19_R02_volume_emphasis_S0.55",
+            "weights": {
+              "rsi": 0.15,
+              "volume": 0.3,
+              "turnover": 0.15,
+              "clv": 0.2,
+              "ma10_gap": 0.1,
+              "macd_rising": 0.1
+            },
+            "scoreCutoff": 0.55,
+            "stocksTested": 0,
+            "positiveStocks": 0,
+            "medianTotalReturnPct": null,
+            "meanTotalReturnPct": null,
+            "medianAnnualizedReturnPct": null,
+            "medianMaxDrawdownPct": null,
+            "medianSharpe": null,
+            "totalTrades": 0
+          },
+          {
+            "round": 2,
+            "name": "volume_emphasis",
+            "filter": "V19_R02_volume_emphasis_S0.60",
+            "weights": {
+              "rsi": 0.15,
+              "volume": 0.3,
+              "turnover": 0.15,
+              "clv": 0.2,
+              "ma10_gap": 0.1,
+              "macd_rising": 0.1
+            },
+            "scoreCutoff": 0.6,
+            "stocksTested": 0,
+            "positiveStocks": 0,
+            "medianTotalReturnPct": null,
+            "meanTotalReturnPct": null,
+            "medianAnnualizedReturnPct": null,
+            "medianMaxDrawdownPct": null,
+            "medianSharpe": null,
+            "totalTrades": 0
+          },
+          {
+            "round": 2,
+            "name": "volume_emphasis",
+            "filter": "V19_R02_volume_emphasis_S0.65",
+            "weights": {
+              "rsi": 0.15,
+              "volume": 0.3,
+              "turnover": 0.15,
+              "clv": 0.2,
+              "ma10_gap": 0.1,
+              "macd_rising": 0.1
+            },
+            "scoreCutoff": 0.65,
+            "stocksTested": 0,
+            "positiveStocks": 0,
+            "medianTotalReturnPct": null,
+            "meanTotalReturnPct": null,
+            "medianAnnualizedReturnPct": null,
+            "medianMaxDrawdownPct": null,
+            "medianSharpe": null,
+            "totalTrades": 0
+          },
+          {
+            "round": 2,
+            "name": "volume_emphasis",
+            "filter": "V19_R02_volume_emphasis_S0.70",
+            "weights": {
+              "rsi": 0.15,
+              "volume": 0.3,
+              "turnover": 0.15,
+              "clv": 0.2,
+              "ma10_gap": 0.1,
+              "macd_rising": 0.1
+            },
+            "scoreCutoff": 0.7,
+            "stocksTested": 0,
+            "positiveStocks": 0,
+            "medianTotalReturnPct": null,
+            "meanTotalReturnPct": null,
+            "medianAnnualizedReturnPct": null,
+            "medianMaxDrawdownPct": null,
+            "medianSharpe": null,
+            "totalTrades": 0
+          }
+        ]
+      },
+      {
+        "round": 3,
+        "name": "turnover_emphasis",
+        "configurationsTested": 5,
+        "bestByMedianReturn": {
+          "round": 3,
+          "name": "turnover_emphasis",
+          "filter": "V19_R03_turnover_emphasis_S0.50",
+          "weights": {
+            "rsi": 0.15,
+            "volume": 0.15,
+            "turnover": 0.3,
+            "clv": 0.2,
+            "ma10_gap": 0.1,
+            "macd_rising": 0.1
+          },
+          "scoreCutoff": 0.5,
+          "stocksTested": 0,
+          "positiveStocks": 0,
+          "medianTotalReturnPct": null,
+          "meanTotalReturnPct": null,
+          "medianAnnualizedReturnPct": null,
+          "medianMaxDrawdownPct": null,
+          "medianSharpe": null,
+          "totalTrades": 0
+        },
+        "top5": [
+          {
+            "round": 3,
+            "name": "turnover_emphasis",
+            "filter": "V19_R03_turnover_emphasis_S0.50",
+            "weights": {
+              "rsi": 0.15,
+              "volume": 0.15,
+              "turnover": 0.3,
+              "clv": 0.2,
+              "ma10_gap": 0.1,
+              "macd_rising": 0.1
+            },
+            "scoreCutoff": 0.5,
+            "stocksTested": 0,
+            "positiveStocks": 0,
+            "medianTotalReturnPct": null,
+            "meanTotalReturnPct": null,
+            "medianAnnualizedReturnPct": null,
+            "medianMaxDrawdownPct": null,
+            "medianSharpe": null,
+            "totalTrades": 0
+          },
+          {
+            "round": 3,
+            "name": "turnover_emphasis",
+            "filter": "V19_R03_turnover_emphasis_S0.55",
+            "weights": {
+              "rsi": 0.15,
+              "volume": 0.15,
+              "turnover": 0.3,
+              "clv": 0.2,
+              "ma10_gap": 0.1,
+              "macd_rising": 0.1
+            },
+            "scoreCutoff": 0.55,
+            "stocksTested": 0,
+            "positiveStocks": 0,
+            "medianTotalReturnPct": null,
+            "meanTotalReturnPct": null,
+            "medianAnnualizedReturnPct": null,
+            "medianMaxDrawdownPct": null,
+            "medianSharpe": null,
+            "totalTrades": 0
+          },
+          {
+            "round": 3,
+            "name": "turnover_emphasis",
+            "filter": "V19_R03_turnover_emphasis_S0.60",
+            "weights": {
+              "rsi": 0.15,
+              "volume": 0.15,
+              "turnover": 0.3,
+              "clv": 0.2,
+              "ma10_gap": 0.1,
+              "macd_rising": 0.1
+            },
+            "scoreCutoff": 0.6,
+            "stocksTested": 0,
+            "positiveStocks": 0,
+            "medianTotalReturnPct": null,
+            "meanTotalReturnPct": null,
+            "medianAnnualizedReturnPct": null,
+            "medianMaxDrawdownPct": null,
+            "medianSharpe": null,
+            "totalTrades": 0
+          },
+          {
+            "round": 3,
+            "name": "turnover_emphasis",
+            "filter": "V19_R03_turnover_emphasis_S0.65",
+            "weights": {
+              "rsi": 0.15,
+              "volume": 0.15,
+              "turnover": 0.3,
+              "clv": 0.2,
+              "ma10_gap": 0.1,
+              "macd_rising": 0.1
+            },
+            "scoreCutoff": 0.65,
+            "stocksTested": 0,
+            "positiveStocks": 0,
+            "medianTotalReturnPct": null,
+            "meanTotalReturnPct": null,
+            "medianAnnualizedReturnPct": null,
+            "medianMaxDrawdownPct": null,
+            "medianSharpe": null,
+            "totalTrades": 0
+          },
+          {
+            "round": 3,
+            "name": "turnover_emphasis",
+            "filter": "V19_R03_turnover_emphasis_S0.70",
+            "weights": {
+              "rsi": 0.15,
+              "volume": 0.15,
+              "turnover": 0.3,
+              "clv": 0.2,
+              "ma10_gap": 0.1,
+              "macd_rising": 0.1
+            },
+            "scoreCutoff": 0.7,
+            "stocksTested": 0,
+            "positiveStocks": 0,
+            "medianTotalReturnPct": null,
+            "meanTotalReturnPct": null,
+            "medianAnnualizedReturnPct": null,
+            "medianMaxDrawdownPct": null,
+            "medianSharpe": null,
+            "totalTrades": 0
+          }
+        ]
+      },
+      {
+        "round": 4,
+        "name": "price_action_emphasis",
+        "configurationsTested": 5,
+        "bestByMedianReturn": {
+          "round": 4,
+          "name": "price_action_emphasis",
+          "filter": "V19_R04_price_action_emphasis_S0.50",
+          "weights": {
+            "rsi": 0.15,
+            "volume": 0.15,
+            "turnover": 0.15,
+            "clv": 0.3,
+            "ma10_gap": 0.15,
+            "macd_rising": 0.1
+          },
+          "scoreCutoff": 0.5,
+          "stocksTested": 0,
+          "positiveStocks": 0,
+          "medianTotalReturnPct": null,
+          "meanTotalReturnPct": null,
+          "medianAnnualizedReturnPct": null,
+          "medianMaxDrawdownPct": null,
+          "medianSharpe": null,
+          "totalTrades": 0
+        },
+        "top5": [
+          {
+            "round": 4,
+            "name": "price_action_emphasis",
+            "filter": "V19_R04_price_action_emphasis_S0.50",
+            "weights": {
+              "rsi": 0.15,
+              "volume": 0.15,
+              "turnover": 0.15,
+              "clv": 0.3,
+              "ma10_gap": 0.15,
+              "macd_rising": 0.1
+            },
+            "scoreCutoff": 0.5,
+            "stocksTested": 0,
+            "positiveStocks": 0,
+            "medianTotalReturnPct": null,
+            "meanTotalReturnPct": null,
+            "medianAnnualizedReturnPct": null,
+            "medianMaxDrawdownPct": null,
+            "medianSharpe": null,
+            "totalTrades": 0
+          },
+          {
+            "round": 4,
+            "name": "price_action_emphasis",
+            "filter": "V19_R04_price_action_emphasis_S0.55",
+            "weights": {
+              "rsi": 0.15,
+              "volume": 0.15,
+              "turnover": 0.15,
+              "clv": 0.3,
+              "ma10_gap": 0.15,
+              "macd_rising": 0.1
+            },
+            "scoreCutoff": 0.55,
+            "stocksTested": 0,
+            "positiveStocks": 0,
+            "medianTotalReturnPct": null,
+            "meanTotalReturnPct": null,
+            "medianAnnualizedReturnPct": null,
+            "medianMaxDrawdownPct": null,
+            "medianSharpe": null,
+            "totalTrades": 0
+          },
+          {
+            "round": 4,
+            "name": "price_action_emphasis",
+            "filter": "V19_R04_price_action_emphasis_S0.60",
+            "weights": {
+              "rsi": 0.15,
+              "volume": 0.15,
+              "turnover": 0.15,
+              "clv": 0.3,
+              "ma10_gap": 0.15,
+              "macd_rising": 0.1
+            },
+            "scoreCutoff": 0.6,
+            "stocksTested": 0,
+            "positiveStocks": 0,
+            "medianTotalReturnPct": null,
+            "meanTotalReturnPct": null,
+            "medianAnnualizedReturnPct": null,
+            "medianMaxDrawdownPct": null,
+            "medianSharpe": null,
+            "totalTrades": 0
+          },
+          {
+            "round": 4,
+            "name": "price_action_emphasis",
+            "filter": "V19_R04_price_action_emphasis_S0.65",
+            "weights": {
+              "rsi": 0.15,
+              "volume": 0.15,
+              "turnover": 0.15,
+              "clv": 0.3,
+              "ma10_gap": 0.15,
+              "macd_rising": 0.1
+            },
+            "scoreCutoff": 0.65,
+            "stocksTested": 0,
+            "positiveStocks": 0,
+            "medianTotalReturnPct": null,
+            "meanTotalReturnPct": null,
+            "medianAnnualizedReturnPct": null,
+            "medianMaxDrawdownPct": null,
+            "medianSharpe": null,
+            "totalTrades": 0
+          },
+          {
+            "round": 4,
+            "name": "price_action_emphasis",
+            "filter": "V19_R04_price_action_emphasis_S0.70",
+            "weights": {
+              "rsi": 0.15,
+              "volume": 0.15,
+              "turnover": 0.15,
+              "clv": 0.3,
+              "ma10_gap": 0.15,
+              "macd_rising": 0.1
+            },
+            "scoreCutoff": 0.7,
+            "stocksTested": 0,
+            "positiveStocks": 0,
+            "medianTotalReturnPct": null,
+            "meanTotalReturnPct": null,
+            "medianAnnualizedReturnPct": null,
+            "medianMaxDrawdownPct": null,
+            "medianSharpe": null,
+            "totalTrades": 0
+          }
+        ]
+      },
+      {
+        "round": 5,
+        "name": "momentum_emphasis",
+        "configurationsTested": 5,
+        "bestByMedianReturn": {
+          "round": 5,
+          "name": "momentum_emphasis",
+          "filter": "V19_R05_momentum_emphasis_S0.50",
+          "weights": {
+            "rsi": 0.3,
+            "volume": 0.15,
+            "turnover": 0.15,
+            "clv": 0.15,
+            "ma10_gap": 0.1,
+            "macd_rising": 0.15
+          },
+          "scoreCutoff": 0.5,
+          "stocksTested": 0,
+          "positiveStocks": 0,
+          "medianTotalReturnPct": null,
+          "meanTotalReturnPct": null,
+          "medianAnnualizedReturnPct": null,
+          "medianMaxDrawdownPct": null,
+          "medianSharpe": null,
+          "totalTrades": 0
+        },
+        "top5": [
+          {
+            "round": 5,
+            "name": "momentum_emphasis",
+            "filter": "V19_R05_momentum_emphasis_S0.50",
+            "weights": {
+              "rsi": 0.3,
+              "volume": 0.15,
+              "turnover": 0.15,
+              "clv": 0.15,
+              "ma10_gap": 0.1,
+              "macd_rising": 0.15
+            },
+            "scoreCutoff": 0.5,
+            "stocksTested": 0,
+            "positiveStocks": 0,
+            "medianTotalReturnPct": null,
+            "meanTotalReturnPct": null,
+            "medianAnnualizedReturnPct": null,
+            "medianMaxDrawdownPct": null,
+            "medianSharpe": null,
+            "totalTrades": 0
+          },
+          {
+            "round": 5,
+            "name": "momentum_emphasis",
+            "filter": "V19_R05_momentum_emphasis_S0.55",
+            "weights": {
+              "rsi": 0.3,
+              "volume": 0.15,
+              "turnover": 0.15,
+              "clv": 0.15,
+              "ma10_gap": 0.1,
+              "macd_rising": 0.15
+            },
+            "scoreCutoff": 0.55,
+            "stocksTested": 0,
+            "positiveStocks": 0,
+            "medianTotalReturnPct": null,
+            "meanTotalReturnPct": null,
+            "medianAnnualizedReturnPct": null,
+            "medianMaxDrawdownPct": null,
+            "medianSharpe": null,
+            "totalTrades": 0
+          },
+          {
+            "round": 5,
+            "name": "momentum_emphasis",
+            "filter": "V19_R05_momentum_emphasis_S0.60",
+            "weights": {
+              "rsi": 0.3,
+              "volume": 0.15,
+              "turnover": 0.15,
+              "clv": 0.15,
+              "ma10_gap": 0.1,
+              "macd_rising": 0.15
+            },
+            "scoreCutoff": 0.6,
+            "stocksTested": 0,
+            "positiveStocks": 0,
+            "medianTotalReturnPct": null,
+            "meanTotalReturnPct": null,
+            "medianAnnualizedReturnPct": null,
+            "medianMaxDrawdownPct": null,
+            "medianSharpe": null,
+            "totalTrades": 0
+          },
+          {
+            "round": 5,
+            "name": "momentum_emphasis",
+            "filter": "V19_R05_momentum_emphasis_S0.65",
+            "weights": {
+              "rsi": 0.3,
+              "volume": 0.15,
+              "turnover": 0.15,
+              "clv": 0.15,
+              "ma10_gap": 0.1,
+              "macd_rising": 0.15
+            },
+            "scoreCutoff": 0.65,
+            "stocksTested": 0,
+            "positiveStocks": 0,
+            "medianTotalReturnPct": null,
+            "meanTotalReturnPct": null,
+            "medianAnnualizedReturnPct": null,
+            "medianMaxDrawdownPct": null,
+            "medianSharpe": null,
+            "totalTrades": 0
+          },
+          {
+            "round": 5,
+            "name": "momentum_emphasis",
+            "filter": "V19_R05_momentum_emphasis_S0.70",
+            "weights": {
+              "rsi": 0.3,
+              "volume": 0.15,
+              "turnover": 0.15,
+              "clv": 0.15,
+              "ma10_gap": 0.1,
+              "macd_rising": 0.15
+            },
+            "scoreCutoff": 0.7,
+            "stocksTested": 0,
+            "positiveStocks": 0,
+            "medianTotalReturnPct": null,
+            "meanTotalReturnPct": null,
+            "medianAnnualizedReturnPct": null,
+            "medianMaxDrawdownPct": null,
+            "medianSharpe": null,
+            "totalTrades": 0
+          }
+        ]
+      },
+      {
+        "round": 6,
+        "name": "balanced_low_turnover",
+        "configurationsTested": 5,
+        "bestByMedianReturn": {
+          "round": 6,
+          "name": "balanced_low_turnover",
+          "filter": "V19_R06_balanced_low_turnover_S0.50",
+          "weights": {
+            "rsi": 0.2,
+            "volume": 0.2,
+            "turnover": 0.1,
+            "clv": 0.2,
+            "ma10_gap": 0.15,
+            "macd_rising": 0.15
+          },
+          "scoreCutoff": 0.5,
+          "stocksTested": 0,
+          "positiveStocks": 0,
+          "medianTotalReturnPct": null,
+          "meanTotalReturnPct": null,
+          "medianAnnualizedReturnPct": null,
+          "medianMaxDrawdownPct": null,
+          "medianSharpe": null,
+          "totalTrades": 0
+        },
+        "top5": [
+          {
+            "round": 6,
+            "name": "balanced_low_turnover",
+            "filter": "V19_R06_balanced_low_turnover_S0.50",
+            "weights": {
+              "rsi": 0.2,
+              "volume": 0.2,
+              "turnover": 0.1,
+              "clv": 0.2,
+              "ma10_gap": 0.15,
+              "macd_rising": 0.15
+            },
+            "scoreCutoff": 0.5,
+            "stocksTested": 0,
+            "positiveStocks": 0,
+            "medianTotalReturnPct": null,
+            "meanTotalReturnPct": null,
+            "medianAnnualizedReturnPct": null,
+            "medianMaxDrawdownPct": null,
+            "medianSharpe": null,
+            "totalTrades": 0
+          },
+          {
+            "round": 6,
+            "name": "balanced_low_turnover",
+            "filter": "V19_R06_balanced_low_turnover_S0.55",
+            "weights": {
+              "rsi": 0.2,
+              "volume": 0.2,
+              "turnover": 0.1,
+              "clv": 0.2,
+              "ma10_gap": 0.15,
+              "macd_rising": 0.15
+            },
+            "scoreCutoff": 0.55,
+            "stocksTested": 0,
+            "positiveStocks": 0,
+            "medianTotalReturnPct": null,
+            "meanTotalReturnPct": null,
+            "medianAnnualizedReturnPct": null,
+            "medianMaxDrawdownPct": null,
+            "medianSharpe": null,
+            "totalTrades": 0
+          },
+          {
+            "round": 6,
+            "name": "balanced_low_turnover",
+            "filter": "V19_R06_balanced_low_turnover_S0.60",
+            "weights": {
+              "rsi": 0.2,
+              "volume": 0.2,
+              "turnover": 0.1,
+              "clv": 0.2,
+              "ma10_gap": 0.15,
+              "macd_rising": 0.15
+            },
+            "scoreCutoff": 0.6,
+            "stocksTested": 0,
+            "positiveStocks": 0,
+            "medianTotalReturnPct": null,
+            "meanTotalReturnPct": null,
+            "medianAnnualizedReturnPct": null,
+            "medianMaxDrawdownPct": null,
+            "medianSharpe": null,
+            "totalTrades": 0
+          },
+          {
+            "round": 6,
+            "name": "balanced_low_turnover",
+            "filter": "V19_R06_balanced_low_turnover_S0.65",
+            "weights": {
+              "rsi": 0.2,
+              "volume": 0.2,
+              "turnover": 0.1,
+              "clv": 0.2,
+              "ma10_gap": 0.15,
+              "macd_rising": 0.15
+            },
+            "scoreCutoff": 0.65,
+            "stocksTested": 0,
+            "positiveStocks": 0,
+            "medianTotalReturnPct": null,
+            "meanTotalReturnPct": null,
+            "medianAnnualizedReturnPct": null,
+            "medianMaxDrawdownPct": null,
+            "medianSharpe": null,
+            "totalTrades": 0
+          },
+          {
+            "round": 6,
+            "name": "balanced_low_turnover",
+            "filter": "V19_R06_balanced_low_turnover_S0.70",
+            "weights": {
+              "rsi": 0.2,
+              "volume": 0.2,
+              "turnover": 0.1,
+              "clv": 0.2,
+              "ma10_gap": 0.15,
+              "macd_rising": 0.15
+            },
+            "scoreCutoff": 0.7,
+            "stocksTested": 0,
+            "positiveStocks": 0,
+            "medianTotalReturnPct": null,
+            "meanTotalReturnPct": null,
+            "medianAnnualizedReturnPct": null,
+            "medianMaxDrawdownPct": null,
+            "medianSharpe": null,
+            "totalTrades": 0
+          }
+        ]
+      },
+      {
+        "round": 7,
+        "name": "liquidity_confirmation",
+        "configurationsTested": 5,
+        "bestByMedianReturn": {
+          "round": 7,
+          "name": "liquidity_confirmation",
+          "filter": "V19_R07_liquidity_confirmation_S0.50",
+          "weights": {
+            "rsi": 0.15,
+            "volume": 0.25,
+            "turnover": 0.25,
+            "clv": 0.15,
+            "ma10_gap": 0.1,
+            "macd_rising": 0.1
+          },
+          "scoreCutoff": 0.5,
+          "stocksTested": 0,
+          "positiveStocks": 0,
+          "medianTotalReturnPct": null,
+          "meanTotalReturnPct": null,
+          "medianAnnualizedReturnPct": null,
+          "medianMaxDrawdownPct": null,
+          "medianSharpe": null,
+          "totalTrades": 0
+        },
+        "top5": [
+          {
+            "round": 7,
+            "name": "liquidity_confirmation",
+            "filter": "V19_R07_liquidity_confirmation_S0.50",
+            "weights": {
+              "rsi": 0.15,
+              "volume": 0.25,
+              "turnover": 0.25,
+              "clv": 0.15,
+              "ma10_gap": 0.1,
+              "macd_rising": 0.1
+            },
+            "scoreCutoff": 0.5,
+            "stocksTested": 0,
+            "positiveStocks": 0,
+            "medianTotalReturnPct": null,
+            "meanTotalReturnPct": null,
+            "medianAnnualizedReturnPct": null,
+            "medianMaxDrawdownPct": null,
+            "medianSharpe": null,
+            "totalTrades": 0
+          },
+          {
+            "round": 7,
+            "name": "liquidity_confirmation",
+            "filter": "V19_R07_liquidity_confirmation_S0.55",
+            "weights": {
+              "rsi": 0.15,
+              "volume": 0.25,
+              "turnover": 0.25,
+              "clv": 0.15,
+              "ma10_gap": 0.1,
+              "macd_rising": 0.1
+            },
+            "scoreCutoff": 0.55,
+            "stocksTested": 0,
+            "positiveStocks": 0,
+            "medianTotalReturnPct": null,
+            "meanTotalReturnPct": null,
+            "medianAnnualizedReturnPct": null,
+            "medianMaxDrawdownPct": null,
+            "medianSharpe": null,
+            "totalTrades": 0
+          },
+          {
+            "round": 7,
+            "name": "liquidity_confirmation",
+            "filter": "V19_R07_liquidity_confirmation_S0.60",
+            "weights": {
+              "rsi": 0.15,
+              "volume": 0.25,
+              "turnover": 0.25,
+              "clv": 0.15,
+              "ma10_gap": 0.1,
+              "macd_rising": 0.1
+            },
+            "scoreCutoff": 0.6,
+            "stocksTested": 0,
+            "positiveStocks": 0,
+            "medianTotalReturnPct": null,
+            "meanTotalReturnPct": null,
+            "medianAnnualizedReturnPct": null,
+            "medianMaxDrawdownPct": null,
+            "medianSharpe": null,
+            "totalTrades": 0
+          },
+          {
+            "round": 7,
+            "name": "liquidity_confirmation",
+            "filter": "V19_R07_liquidity_confirmation_S0.65",
+            "weights": {
+              "rsi": 0.15,
+              "volume": 0.25,
+              "turnover": 0.25,
+              "clv": 0.15,
+              "ma10_gap": 0.1,
+              "macd_rising": 0.1
+            },
+            "scoreCutoff": 0.65,
+            "stocksTested": 0,
+            "positiveStocks": 0,
+            "medianTotalReturnPct": null,
+            "meanTotalReturnPct": null,
+            "medianAnnualizedReturnPct": null,
+            "medianMaxDrawdownPct": null,
+            "medianSharpe": null,
+            "totalTrades": 0
+          },
+          {
+            "round": 7,
+            "name": "liquidity_confirmation",
+            "filter": "V19_R07_liquidity_confirmation_S0.70",
+            "weights": {
+              "rsi": 0.15,
+              "volume": 0.25,
+              "turnover": 0.25,
+              "clv": 0.15,
+              "ma10_gap": 0.1,
+              "macd_rising": 0.1
+            },
+            "scoreCutoff": 0.7,
+            "stocksTested": 0,
+            "positiveStocks": 0,
+            "medianTotalReturnPct": null,
+            "meanTotalReturnPct": null,
+            "medianAnnualizedReturnPct": null,
+            "medianMaxDrawdownPct": null,
+            "medianSharpe": null,
+            "totalTrades": 0
+          }
+        ]
+      },
+      {
+        "round": 8,
+        "name": "trend_confirmation",
+        "configurationsTested": 5,
+        "bestByMedianReturn": {
+          "round": 8,
+          "name": "trend_confirmation",
+          "filter": "V19_R08_trend_confirmation_S0.50",
+          "weights": {
+            "rsi": 0.15,
+            "volume": 0.15,
+            "turnover": 0.15,
+            "clv": 0.15,
+            "ma10_gap": 0.2,
+            "macd_rising": 0.2
+          },
+          "scoreCutoff": 0.5,
+          "stocksTested": 0,
+          "positiveStocks": 0,
+          "medianTotalReturnPct": null,
+          "meanTotalReturnPct": null,
+          "medianAnnualizedReturnPct": null,
+          "medianMaxDrawdownPct": null,
+          "medianSharpe": null,
+          "totalTrades": 0
+        },
+        "top5": [
+          {
+            "round": 8,
+            "name": "trend_confirmation",
+            "filter": "V19_R08_trend_confirmation_S0.50",
+            "weights": {
+              "rsi": 0.15,
+              "volume": 0.15,
+              "turnover": 0.15,
+              "clv": 0.15,
+              "ma10_gap": 0.2,
+              "macd_rising": 0.2
+            },
+            "scoreCutoff": 0.5,
+            "stocksTested": 0,
+            "positiveStocks": 0,
+            "medianTotalReturnPct": null,
+            "meanTotalReturnPct": null,
+            "medianAnnualizedReturnPct": null,
+            "medianMaxDrawdownPct": null,
+            "medianSharpe": null,
+            "totalTrades": 0
+          },
+          {
+            "round": 8,
+            "name": "trend_confirmation",
+            "filter": "V19_R08_trend_confirmation_S0.55",
+            "weights": {
+              "rsi": 0.15,
+              "volume": 0.15,
+              "turnover": 0.15,
+              "clv": 0.15,
+              "ma10_gap": 0.2,
+              "macd_rising": 0.2
+            },
+            "scoreCutoff": 0.55,
+            "stocksTested": 0,
+            "positiveStocks": 0,
+            "medianTotalReturnPct": null,
+            "meanTotalReturnPct": null,
+            "medianAnnualizedReturnPct": null,
+            "medianMaxDrawdownPct": null,
+            "medianSharpe": null,
+            "totalTrades": 0
+          },
+          {
+            "round": 8,
+            "name": "trend_confirmation",
+            "filter": "V19_R08_trend_confirmation_S0.60",
+            "weights": {
+              "rsi": 0.15,
+              "volume": 0.15,
+              "turnover": 0.15,
+              "clv": 0.15,
+              "ma10_gap": 0.2,
+              "macd_rising": 0.2
+            },
+            "scoreCutoff": 0.6,
+            "stocksTested": 0,
+            "positiveStocks": 0,
+            "medianTotalReturnPct": null,
+            "meanTotalReturnPct": null,
+            "medianAnnualizedReturnPct": null,
+            "medianMaxDrawdownPct": null,
+            "medianSharpe": null,
+            "totalTrades": 0
+          },
+          {
+            "round": 8,
+            "name": "trend_confirmation",
+            "filter": "V19_R08_trend_confirmation_S0.65",
+            "weights": {
+              "rsi": 0.15,
+              "volume": 0.15,
+              "turnover": 0.15,
+              "clv": 0.15,
+              "ma10_gap": 0.2,
+              "macd_rising": 0.2
+            },
+            "scoreCutoff": 0.65,
+            "stocksTested": 0,
+            "positiveStocks": 0,
+            "medianTotalReturnPct": null,
+            "meanTotalReturnPct": null,
+            "medianAnnualizedReturnPct": null,
+            "medianMaxDrawdownPct": null,
+            "medianSharpe": null,
+            "totalTrades": 0
+          },
+          {
+            "round": 8,
+            "name": "trend_confirmation",
+            "filter": "V19_R08_trend_confirmation_S0.70",
+            "weights": {
+              "rsi": 0.15,
+              "volume": 0.15,
+              "turnover": 0.15,
+              "clv": 0.15,
+              "ma10_gap": 0.2,
+              "macd_rising": 0.2
+            },
+            "scoreCutoff": 0.7,
+            "stocksTested": 0,
+            "positiveStocks": 0,
+            "medianTotalReturnPct": null,
+            "meanTotalReturnPct": null,
+            "medianAnnualizedReturnPct": null,
+            "medianMaxDrawdownPct": null,
+            "medianSharpe": null,
+            "totalTrades": 0
+          }
+        ]
+      },
+      {
+        "round": 9,
+        "name": "volume_turnover_pair",
+        "configurationsTested": 5,
+        "bestByMedianReturn": {
+          "round": 9,
+          "name": "volume_turnover_pair",
+          "filter": "V19_R09_volume_turnover_pair_S0.50",
+          "weights": {
+            "rsi": 0.1,
+            "volume": 0.25,
+            "turnover": 0.25,
+            "clv": 0.2,
+            "ma10_gap": 0.1,
+            "macd_rising": 0.1
+          },
+          "scoreCutoff": 0.5,
+          "stocksTested": 0,
+          "positiveStocks": 0,
+          "medianTotalReturnPct": null,
+          "meanTotalReturnPct": null,
+          "medianAnnualizedReturnPct": null,
+          "medianMaxDrawdownPct": null,
+          "medianSharpe": null,
+          "totalTrades": 0
+        },
+        "top5": [
+          {
+            "round": 9,
+            "name": "volume_turnover_pair",
+            "filter": "V19_R09_volume_turnover_pair_S0.50",
+            "weights": {
+              "rsi": 0.1,
+              "volume": 0.25,
+              "turnover": 0.25,
+              "clv": 0.2,
+              "ma10_gap": 0.1,
+              "macd_rising": 0.1
+            },
+            "scoreCutoff": 0.5,
+            "stocksTested": 0,
+            "positiveStocks": 0,
+            "medianTotalReturnPct": null,
+            "meanTotalReturnPct": null,
+            "medianAnnualizedReturnPct": null,
+            "medianMaxDrawdownPct": null,
+            "medianSharpe": null,
+            "totalTrades": 0
+          },
+          {
+            "round": 9,
+            "name": "volume_turnover_pair",
+            "filter": "V19_R09_volume_turnover_pair_S0.55",
+            "weights": {
+              "rsi": 0.1,
+              "volume": 0.25,
+              "turnover": 0.25,
+              "clv": 0.2,
+              "ma10_gap": 0.1,
+              "macd_rising": 0.1
+            },
+            "scoreCutoff": 0.55,
+            "stocksTested": 0,
+            "positiveStocks": 0,
+            "medianTotalReturnPct": null,
+            "meanTotalReturnPct": null,
+            "medianAnnualizedReturnPct": null,
+            "medianMaxDrawdownPct": null,
+            "medianSharpe": null,
+            "totalTrades": 0
+          },
+          {
+            "round": 9,
+            "name": "volume_turnover_pair",
+            "filter": "V19_R09_volume_turnover_pair_S0.60",
+            "weights": {
+              "rsi": 0.1,
+              "volume": 0.25,
+              "turnover": 0.25,
+              "clv": 0.2,
+              "ma10_gap": 0.1,
+              "macd_rising": 0.1
+            },
+            "scoreCutoff": 0.6,
+            "stocksTested": 0,
+            "positiveStocks": 0,
+            "medianTotalReturnPct": null,
+            "meanTotalReturnPct": null,
+            "medianAnnualizedReturnPct": null,
+            "medianMaxDrawdownPct": null,
+            "medianSharpe": null,
+            "totalTrades": 0
+          },
+          {
+            "round": 9,
+            "name": "volume_turnover_pair",
+            "filter": "V19_R09_volume_turnover_pair_S0.65",
+            "weights": {
+              "rsi": 0.1,
+              "volume": 0.25,
+              "turnover": 0.25,
+              "clv": 0.2,
+              "ma10_gap": 0.1,
+              "macd_rising": 0.1
+            },
+            "scoreCutoff": 0.65,
+            "stocksTested": 0,
+            "positiveStocks": 0,
+            "medianTotalReturnPct": null,
+            "meanTotalReturnPct": null,
+            "medianAnnualizedReturnPct": null,
+            "medianMaxDrawdownPct": null,
+            "medianSharpe": null,
+            "totalTrades": 0
+          },
+          {
+            "round": 9,
+            "name": "volume_turnover_pair",
+            "filter": "V19_R09_volume_turnover_pair_S0.70",
+            "weights": {
+              "rsi": 0.1,
+              "volume": 0.25,
+              "turnover": 0.25,
+              "clv": 0.2,
+              "ma10_gap": 0.1,
+              "macd_rising": 0.1
+            },
+            "scoreCutoff": 0.7,
+            "stocksTested": 0,
+            "positiveStocks": 0,
+            "medianTotalReturnPct": null,
+            "meanTotalReturnPct": null,
+            "medianAnnualizedReturnPct": null,
+            "medianMaxDrawdownPct": null,
+            "medianSharpe": null,
+            "totalTrades": 0
+          }
+        ]
+      },
+      {
+        "round": 10,
+        "name": "rsi_price_action",
+        "configurationsTested": 5,
+        "bestByMedianReturn": {
+          "round": 10,
+          "name": "rsi_price_action",
+          "filter": "V19_R10_rsi_price_action_S0.50",
+          "weights": {
+            "rsi": 0.25,
+            "volume": 0.15,
+            "turnover": 0.15,
+            "clv": 0.25,
+            "ma10_gap": 0.1,
+            "macd_rising": 0.1
+          },
+          "scoreCutoff": 0.5,
+          "stocksTested": 0,
+          "positiveStocks": 0,
+          "medianTotalReturnPct": null,
+          "meanTotalReturnPct": null,
+          "medianAnnualizedReturnPct": null,
+          "medianMaxDrawdownPct": null,
+          "medianSharpe": null,
+          "totalTrades": 0
+        },
+        "top5": [
+          {
+            "round": 10,
+            "name": "rsi_price_action",
+            "filter": "V19_R10_rsi_price_action_S0.50",
+            "weights": {
+              "rsi": 0.25,
+              "volume": 0.15,
+              "turnover": 0.15,
+              "clv": 0.25,
+              "ma10_gap": 0.1,
+              "macd_rising": 0.1
+            },
+            "scoreCutoff": 0.5,
+            "stocksTested": 0,
+            "positiveStocks": 0,
+            "medianTotalReturnPct": null,
+            "meanTotalReturnPct": null,
+            "medianAnnualizedReturnPct": null,
+            "medianMaxDrawdownPct": null,
+            "medianSharpe": null,
+            "totalTrades": 0
+          },
+          {
+            "round": 10,
+            "name": "rsi_price_action",
+            "filter": "V19_R10_rsi_price_action_S0.55",
+            "weights": {
+              "rsi": 0.25,
+              "volume": 0.15,
+              "turnover": 0.15,
+              "clv": 0.25,
+              "ma10_gap": 0.1,
+              "macd_rising": 0.1
+            },
+            "scoreCutoff": 0.55,
+            "stocksTested": 0,
+            "positiveStocks": 0,
+            "medianTotalReturnPct": null,
+            "meanTotalReturnPct": null,
+            "medianAnnualizedReturnPct": null,
+            "medianMaxDrawdownPct": null,
+            "medianSharpe": null,
+            "totalTrades": 0
+          },
+          {
+            "round": 10,
+            "name": "rsi_price_action",
+            "filter": "V19_R10_rsi_price_action_S0.60",
+            "weights": {
+              "rsi": 0.25,
+              "volume": 0.15,
+              "turnover": 0.15,
+              "clv": 0.25,
+              "ma10_gap": 0.1,
+              "macd_rising": 0.1
+            },
+            "scoreCutoff": 0.6,
+            "stocksTested": 0,
+            "positiveStocks": 0,
+            "medianTotalReturnPct": null,
+            "meanTotalReturnPct": null,
+            "medianAnnualizedReturnPct": null,
+            "medianMaxDrawdownPct": null,
+            "medianSharpe": null,
+            "totalTrades": 0
+          },
+          {
+            "round": 10,
+            "name": "rsi_price_action",
+            "filter": "V19_R10_rsi_price_action_S0.65",
+            "weights": {
+              "rsi": 0.25,
+              "volume": 0.15,
+              "turnover": 0.15,
+              "clv": 0.25,
+              "ma10_gap": 0.1,
+              "macd_rising": 0.1
+            },
+            "scoreCutoff": 0.65,
+            "stocksTested": 0,
+            "positiveStocks": 0,
+            "medianTotalReturnPct": null,
+            "meanTotalReturnPct": null,
+            "medianAnnualizedReturnPct": null,
+            "medianMaxDrawdownPct": null,
+            "medianSharpe": null,
+            "totalTrades": 0
+          },
+          {
+            "round": 10,
+            "name": "rsi_price_action",
+            "filter": "V19_R10_rsi_price_action_S0.70",
+            "weights": {
+              "rsi": 0.25,
+              "volume": 0.15,
+              "turnover": 0.15,
+              "clv": 0.25,
+              "ma10_gap": 0.1,
+              "macd_rising": 0.1
+            },
+            "scoreCutoff": 0.7,
+            "stocksTested": 0,
+            "positiveStocks": 0,
+            "medianTotalReturnPct": null,
+            "meanTotalReturnPct": null,
+            "medianAnnualizedReturnPct": null,
+            "medianMaxDrawdownPct": null,
+            "medianSharpe": null,
+            "totalTrades": 0
+          }
+        ]
+      }
+    ],
+    "overallTop30": [
+      {
+        "round": 1,
+        "name": "balanced",
+        "filter": "V19_R01_balanced_S0.50",
+        "weights": {
+          "rsi": 0.2,
+          "volume": 0.2,
+          "turnover": 0.2,
+          "clv": 0.2,
+          "ma10_gap": 0.1,
+          "macd_rising": 0.1
+        },
+        "scoreCutoff": 0.5,
+        "stocksTested": 0,
+        "positiveStocks": 0,
+        "medianTotalReturnPct": null,
+        "meanTotalReturnPct": null,
+        "medianAnnualizedReturnPct": null,
+        "medianMaxDrawdownPct": null,
+        "medianSharpe": null,
+        "totalTrades": 0
+      },
+      {
+        "round": 1,
+        "name": "balanced",
+        "filter": "V19_R01_balanced_S0.55",
+        "weights": {
+          "rsi": 0.2,
+          "volume": 0.2,
+          "turnover": 0.2,
+          "clv": 0.2,
+          "ma10_gap": 0.1,
+          "macd_rising": 0.1
+        },
+        "scoreCutoff": 0.55,
+        "stocksTested": 0,
+        "positiveStocks": 0,
+        "medianTotalReturnPct": null,
+        "meanTotalReturnPct": null,
+        "medianAnnualizedReturnPct": null,
+        "medianMaxDrawdownPct": null,
+        "medianSharpe": null,
+        "totalTrades": 0
+      },
+      {
+        "round": 1,
+        "name": "balanced",
+        "filter": "V19_R01_balanced_S0.60",
+        "weights": {
+          "rsi": 0.2,
+          "volume": 0.2,
+          "turnover": 0.2,
+          "clv": 0.2,
+          "ma10_gap": 0.1,
+          "macd_rising": 0.1
+        },
+        "scoreCutoff": 0.6,
+        "stocksTested": 0,
+        "positiveStocks": 0,
+        "medianTotalReturnPct": null,
+        "meanTotalReturnPct": null,
+        "medianAnnualizedReturnPct": null,
+        "medianMaxDrawdownPct": null,
+        "medianSharpe": null,
+        "totalTrades": 0
+      },
+      {
+        "round": 1,
+        "name": "balanced",
+        "filter": "V19_R01_balanced_S0.65",
+        "weights": {
+          "rsi": 0.2,
+          "volume": 0.2,
+          "turnover": 0.2,
+          "clv": 0.2,
+          "ma10_gap": 0.1,
+          "macd_rising": 0.1
+        },
+        "scoreCutoff": 0.65,
+        "stocksTested": 0,
+        "positiveStocks": 0,
+        "medianTotalReturnPct": null,
+        "meanTotalReturnPct": null,
+        "medianAnnualizedReturnPct": null,
+        "medianMaxDrawdownPct": null,
+        "medianSharpe": null,
+        "totalTrades": 0
+      },
+      {
+        "round": 1,
+        "name": "balanced",
+        "filter": "V19_R01_balanced_S0.70",
+        "weights": {
+          "rsi": 0.2,
+          "volume": 0.2,
+          "turnover": 0.2,
+          "clv": 0.2,
+          "ma10_gap": 0.1,
+          "macd_rising": 0.1
+        },
+        "scoreCutoff": 0.7,
+        "stocksTested": 0,
+        "positiveStocks": 0,
+        "medianTotalReturnPct": null,
+        "meanTotalReturnPct": null,
+        "medianAnnualizedReturnPct": null,
+        "medianMaxDrawdownPct": null,
+        "medianSharpe": null,
+        "totalTrades": 0
+      },
+      {
+        "round": 2,
+        "name": "volume_emphasis",
+        "filter": "V19_R02_volume_emphasis_S0.50",
+        "weights": {
+          "rsi": 0.15,
+          "volume": 0.3,
+          "turnover": 0.15,
+          "clv": 0.2,
+          "ma10_gap": 0.1,
+          "macd_rising": 0.1
+        },
+        "scoreCutoff": 0.5,
+        "stocksTested": 0,
+        "positiveStocks": 0,
+        "medianTotalReturnPct": null,
+        "meanTotalReturnPct": null,
+        "medianAnnualizedReturnPct": null,
+        "medianMaxDrawdownPct": null,
+        "medianSharpe": null,
+        "totalTrades": 0
+      },
+      {
+        "round": 2,
+        "name": "volume_emphasis",
+        "filter": "V19_R02_volume_emphasis_S0.55",
+        "weights": {
+          "rsi": 0.15,
+          "volume": 0.3,
+          "turnover": 0.15,
+          "clv": 0.2,
+          "ma10_gap": 0.1,
+          "macd_rising": 0.1
+        },
+        "scoreCutoff": 0.55,
+        "stocksTested": 0,
+        "positiveStocks": 0,
+        "medianTotalReturnPct": null,
+        "meanTotalReturnPct": null,
+        "medianAnnualizedReturnPct": null,
+        "medianMaxDrawdownPct": null,
+        "medianSharpe": null,
+        "totalTrades": 0
+      },
+      {
+        "round": 2,
+        "name": "volume_emphasis",
+        "filter": "V19_R02_volume_emphasis_S0.60",
+        "weights": {
+          "rsi": 0.15,
+          "volume": 0.3,
+          "turnover": 0.15,
+          "clv": 0.2,
+          "ma10_gap": 0.1,
+          "macd_rising": 0.1
+        },
+        "scoreCutoff": 0.6,
+        "stocksTested": 0,
+        "positiveStocks": 0,
+        "medianTotalReturnPct": null,
+        "meanTotalReturnPct": null,
+        "medianAnnualizedReturnPct": null,
+        "medianMaxDrawdownPct": null,
+        "medianSharpe": null,
+        "totalTrades": 0
+      },
+      {
+        "round": 2,
+        "name": "volume_emphasis",
+        "filter": "V19_R02_volume_emphasis_S0.65",
+        "weights": {
+          "rsi": 0.15,
+          "volume": 0.3,
+          "turnover": 0.15,
+          "clv": 0.2,
+          "ma10_gap": 0.1,
+          "macd_rising": 0.1
+        },
+        "scoreCutoff": 0.65,
+        "stocksTested": 0,
+        "positiveStocks": 0,
+        "medianTotalReturnPct": null,
+        "meanTotalReturnPct": null,
+        "medianAnnualizedReturnPct": null,
+        "medianMaxDrawdownPct": null,
+        "medianSharpe": null,
+        "totalTrades": 0
+      },
+      {
+        "round": 2,
+        "name": "volume_emphasis",
+        "filter": "V19_R02_volume_emphasis_S0.70",
+        "weights": {
+          "rsi": 0.15,
+          "volume": 0.3,
+          "turnover": 0.15,
+          "clv": 0.2,
+          "ma10_gap": 0.1,
+          "macd_rising": 0.1
+        },
+        "scoreCutoff": 0.7,
+        "stocksTested": 0,
+        "positiveStocks": 0,
+        "medianTotalReturnPct": null,
+        "meanTotalReturnPct": null,
+        "medianAnnualizedReturnPct": null,
+        "medianMaxDrawdownPct": null,
+        "medianSharpe": null,
+        "totalTrades": 0
+      },
+      {
+        "round": 3,
+        "name": "turnover_emphasis",
+        "filter": "V19_R03_turnover_emphasis_S0.50",
+        "weights": {
+          "rsi": 0.15,
+          "volume": 0.15,
+          "turnover": 0.3,
+          "clv": 0.2,
+          "ma10_gap": 0.1,
+          "macd_rising": 0.1
+        },
+        "scoreCutoff": 0.5,
+        "stocksTested": 0,
+        "positiveStocks": 0,
+        "medianTotalReturnPct": null,
+        "meanTotalReturnPct": null,
+        "medianAnnualizedReturnPct": null,
+        "medianMaxDrawdownPct": null,
+        "medianSharpe": null,
+        "totalTrades": 0
+      },
+      {
+        "round": 3,
+        "name": "turnover_emphasis",
+        "filter": "V19_R03_turnover_emphasis_S0.55",
+        "weights": {
+          "rsi": 0.15,
+          "volume": 0.15,
+          "turnover": 0.3,
+          "clv": 0.2,
+          "ma10_gap": 0.1,
+          "macd_rising": 0.1
+        },
+        "scoreCutoff": 0.55,
+        "stocksTested": 0,
+        "positiveStocks": 0,
+        "medianTotalReturnPct": null,
+        "meanTotalReturnPct": null,
+        "medianAnnualizedReturnPct": null,
+        "medianMaxDrawdownPct": null,
+        "medianSharpe": null,
+        "totalTrades": 0
+      },
+      {
+        "round": 3,
+        "name": "turnover_emphasis",
+        "filter": "V19_R03_turnover_emphasis_S0.60",
+        "weights": {
+          "rsi": 0.15,
+          "volume": 0.15,
+          "turnover": 0.3,
+          "clv": 0.2,
+          "ma10_gap": 0.1,
+          "macd_rising": 0.1
+        },
+        "scoreCutoff": 0.6,
+        "stocksTested": 0,
+        "positiveStocks": 0,
+        "medianTotalReturnPct": null,
+        "meanTotalReturnPct": null,
+        "medianAnnualizedReturnPct": null,
+        "medianMaxDrawdownPct": null,
+        "medianSharpe": null,
+        "totalTrades": 0
+      },
+      {
+        "round": 3,
+        "name": "turnover_emphasis",
+        "filter": "V19_R03_turnover_emphasis_S0.65",
+        "weights": {
+          "rsi": 0.15,
+          "volume": 0.15,
+          "turnover": 0.3,
+          "clv": 0.2,
+          "ma10_gap": 0.1,
+          "macd_rising": 0.1
+        },
+        "scoreCutoff": 0.65,
+        "stocksTested": 0,
+        "positiveStocks": 0,
+        "medianTotalReturnPct": null,
+        "meanTotalReturnPct": null,
+        "medianAnnualizedReturnPct": null,
+        "medianMaxDrawdownPct": null,
+        "medianSharpe": null,
+        "totalTrades": 0
+      },
+      {
+        "round": 3,
+        "name": "turnover_emphasis",
+        "filter": "V19_R03_turnover_emphasis_S0.70",
+        "weights": {
+          "rsi": 0.15,
+          "volume": 0.15,
+          "turnover": 0.3,
+          "clv": 0.2,
+          "ma10_gap": 0.1,
+          "macd_rising": 0.1
+        },
+        "scoreCutoff": 0.7,
+        "stocksTested": 0,
+        "positiveStocks": 0,
+        "medianTotalReturnPct": null,
+        "meanTotalReturnPct": null,
+        "medianAnnualizedReturnPct": null,
+        "medianMaxDrawdownPct": null,
+        "medianSharpe": null,
+        "totalTrades": 0
+      },
+      {
+        "round": 4,
+        "name": "price_action_emphasis",
+        "filter": "V19_R04_price_action_emphasis_S0.50",
+        "weights": {
+          "rsi": 0.15,
+          "volume": 0.15,
+          "turnover": 0.15,
+          "clv": 0.3,
+          "ma10_gap": 0.15,
+          "macd_rising": 0.1
+        },
+        "scoreCutoff": 0.5,
+        "stocksTested": 0,
+        "positiveStocks": 0,
+        "medianTotalReturnPct": null,
+        "meanTotalReturnPct": null,
+        "medianAnnualizedReturnPct": null,
+        "medianMaxDrawdownPct": null,
+        "medianSharpe": null,
+        "totalTrades": 0
+      },
+      {
+        "round": 4,
+        "name": "price_action_emphasis",
+        "filter": "V19_R04_price_action_emphasis_S0.55",
+        "weights": {
+          "rsi": 0.15,
+          "volume": 0.15,
+          "turnover": 0.15,
+          "clv": 0.3,
+          "ma10_gap": 0.15,
+          "macd_rising": 0.1
+        },
+        "scoreCutoff": 0.55,
+        "stocksTested": 0,
+        "positiveStocks": 0,
+        "medianTotalReturnPct": null,
+        "meanTotalReturnPct": null,
+        "medianAnnualizedReturnPct": null,
+        "medianMaxDrawdownPct": null,
+        "medianSharpe": null,
+        "totalTrades": 0
+      },
+      {
+        "round": 4,
+        "name": "price_action_emphasis",
+        "filter": "V19_R04_price_action_emphasis_S0.60",
+        "weights": {
+          "rsi": 0.15,
+          "volume": 0.15,
+          "turnover": 0.15,
+          "clv": 0.3,
+          "ma10_gap": 0.15,
+          "macd_rising": 0.1
+        },
+        "scoreCutoff": 0.6,
+        "stocksTested": 0,
+        "positiveStocks": 0,
+        "medianTotalReturnPct": null,
+        "meanTotalReturnPct": null,
+        "medianAnnualizedReturnPct": null,
+        "medianMaxDrawdownPct": null,
+        "medianSharpe": null,
+        "totalTrades": 0
+      },
+      {
+        "round": 4,
+        "name": "price_action_emphasis",
+        "filter": "V19_R04_price_action_emphasis_S0.65",
+        "weights": {
+          "rsi": 0.15,
+          "volume": 0.15,
+          "turnover": 0.15,
+          "clv": 0.3,
+          "ma10_gap": 0.15,
+          "macd_rising": 0.1
+        },
+        "scoreCutoff": 0.65,
+        "stocksTested": 0,
+        "positiveStocks": 0,
+        "medianTotalReturnPct": null,
+        "meanTotalReturnPct": null,
+        "medianAnnualizedReturnPct": null,
+        "medianMaxDrawdownPct": null,
+        "medianSharpe": null,
+        "totalTrades": 0
+      },
+      {
+        "round": 4,
+        "name": "price_action_emphasis",
+        "filter": "V19_R04_price_action_emphasis_S0.70",
+        "weights": {
+          "rsi": 0.15,
+          "volume": 0.15,
+          "turnover": 0.15,
+          "clv": 0.3,
+          "ma10_gap": 0.15,
+          "macd_rising": 0.1
+        },
+        "scoreCutoff": 0.7,
+        "stocksTested": 0,
+        "positiveStocks": 0,
+        "medianTotalReturnPct": null,
+        "meanTotalReturnPct": null,
+        "medianAnnualizedReturnPct": null,
+        "medianMaxDrawdownPct": null,
+        "medianSharpe": null,
+        "totalTrades": 0
+      },
+      {
+        "round": 5,
+        "name": "momentum_emphasis",
+        "filter": "V19_R05_momentum_emphasis_S0.50",
+        "weights": {
+          "rsi": 0.3,
+          "volume": 0.15,
+          "turnover": 0.15,
+          "clv": 0.15,
+          "ma10_gap": 0.1,
+          "macd_rising": 0.15
+        },
+        "scoreCutoff": 0.5,
+        "stocksTested": 0,
+        "positiveStocks": 0,
+        "medianTotalReturnPct": null,
+        "meanTotalReturnPct": null,
+        "medianAnnualizedReturnPct": null,
+        "medianMaxDrawdownPct": null,
+        "medianSharpe": null,
+        "totalTrades": 0
+      },
+      {
+        "round": 5,
+        "name": "momentum_emphasis",
+        "filter": "V19_R05_momentum_emphasis_S0.55",
+        "weights": {
+          "rsi": 0.3,
+          "volume": 0.15,
+          "turnover": 0.15,
+          "clv": 0.15,
+          "ma10_gap": 0.1,
+          "macd_rising": 0.15
+        },
+        "scoreCutoff": 0.55,
+        "stocksTested": 0,
+        "positiveStocks": 0,
+        "medianTotalReturnPct": null,
+        "meanTotalReturnPct": null,
+        "medianAnnualizedReturnPct": null,
+        "medianMaxDrawdownPct": null,
+        "medianSharpe": null,
+        "totalTrades": 0
+      },
+      {
+        "round": 5,
+        "name": "momentum_emphasis",
+        "filter": "V19_R05_momentum_emphasis_S0.60",
+        "weights": {
+          "rsi": 0.3,
+          "volume": 0.15,
+          "turnover": 0.15,
+          "clv": 0.15,
+          "ma10_gap": 0.1,
+          "macd_rising": 0.15
+        },
+        "scoreCutoff": 0.6,
+        "stocksTested": 0,
+        "positiveStocks": 0,
+        "medianTotalReturnPct": null,
+        "meanTotalReturnPct": null,
+        "medianAnnualizedReturnPct": null,
+        "medianMaxDrawdownPct": null,
+        "medianSharpe": null,
+        "totalTrades": 0
+      },
+      {
+        "round": 5,
+        "name": "momentum_emphasis",
+        "filter": "V19_R05_momentum_emphasis_S0.65",
+        "weights": {
+          "rsi": 0.3,
+          "volume": 0.15,
+          "turnover": 0.15,
+          "clv": 0.15,
+          "ma10_gap": 0.1,
+          "macd_rising": 0.15
+        },
+        "scoreCutoff": 0.65,
+        "stocksTested": 0,
+        "positiveStocks": 0,
+        "medianTotalReturnPct": null,
+        "meanTotalReturnPct": null,
+        "medianAnnualizedReturnPct": null,
+        "medianMaxDrawdownPct": null,
+        "medianSharpe": null,
+        "totalTrades": 0
+      },
+      {
+        "round": 5,
+        "name": "momentum_emphasis",
+        "filter": "V19_R05_momentum_emphasis_S0.70",
+        "weights": {
+          "rsi": 0.3,
+          "volume": 0.15,
+          "turnover": 0.15,
+          "clv": 0.15,
+          "ma10_gap": 0.1,
+          "macd_rising": 0.15
+        },
+        "scoreCutoff": 0.7,
+        "stocksTested": 0,
+        "positiveStocks": 0,
+        "medianTotalReturnPct": null,
+        "meanTotalReturnPct": null,
+        "medianAnnualizedReturnPct": null,
+        "medianMaxDrawdownPct": null,
+        "medianSharpe": null,
+        "totalTrades": 0
+      },
+      {
+        "round": 6,
+        "name": "balanced_low_turnover",
+        "filter": "V19_R06_balanced_low_turnover_S0.50",
+        "weights": {
+          "rsi": 0.2,
+          "volume": 0.2,
+          "turnover": 0.1,
+          "clv": 0.2,
+          "ma10_gap": 0.15,
+          "macd_rising": 0.15
+        },
+        "scoreCutoff": 0.5,
+        "stocksTested": 0,
+        "positiveStocks": 0,
+        "medianTotalReturnPct": null,
+        "meanTotalReturnPct": null,
+        "medianAnnualizedReturnPct": null,
+        "medianMaxDrawdownPct": null,
+        "medianSharpe": null,
+        "totalTrades": 0
+      },
+      {
+        "round": 6,
+        "name": "balanced_low_turnover",
+        "filter": "V19_R06_balanced_low_turnover_S0.55",
+        "weights": {
+          "rsi": 0.2,
+          "volume": 0.2,
+          "turnover": 0.1,
+          "clv": 0.2,
+          "ma10_gap": 0.15,
+          "macd_rising": 0.15
+        },
+        "scoreCutoff": 0.55,
+        "stocksTested": 0,
+        "positiveStocks": 0,
+        "medianTotalReturnPct": null,
+        "meanTotalReturnPct": null,
+        "medianAnnualizedReturnPct": null,
+        "medianMaxDrawdownPct": null,
+        "medianSharpe": null,
+        "totalTrades": 0
+      },
+      {
+        "round": 6,
+        "name": "balanced_low_turnover",
+        "filter": "V19_R06_balanced_low_turnover_S0.60",
+        "weights": {
+          "rsi": 0.2,
+          "volume": 0.2,
+          "turnover": 0.1,
+          "clv": 0.2,
+          "ma10_gap": 0.15,
+          "macd_rising": 0.15
+        },
+        "scoreCutoff": 0.6,
+        "stocksTested": 0,
+        "positiveStocks": 0,
+        "medianTotalReturnPct": null,
+        "meanTotalReturnPct": null,
+        "medianAnnualizedReturnPct": null,
+        "medianMaxDrawdownPct": null,
+        "medianSharpe": null,
+        "totalTrades": 0
+      },
+      {
+        "round": 6,
+        "name": "balanced_low_turnover",
+        "filter": "V19_R06_balanced_low_turnover_S0.65",
+        "weights": {
+          "rsi": 0.2,
+          "volume": 0.2,
+          "turnover": 0.1,
+          "clv": 0.2,
+          "ma10_gap": 0.15,
+          "macd_rising": 0.15
+        },
+        "scoreCutoff": 0.65,
+        "stocksTested": 0,
+        "positiveStocks": 0,
+        "medianTotalReturnPct": null,
+        "meanTotalReturnPct": null,
+        "medianAnnualizedReturnPct": null,
+        "medianMaxDrawdownPct": null,
+        "medianSharpe": null,
+        "totalTrades": 0
+      },
+      {
+        "round": 6,
+        "name": "balanced_low_turnover",
+        "filter": "V19_R06_balanced_low_turnover_S0.70",
+        "weights": {
+          "rsi": 0.2,
+          "volume": 0.2,
+          "turnover": 0.1,
+          "clv": 0.2,
+          "ma10_gap": 0.15,
+          "macd_rising": 0.15
+        },
+        "scoreCutoff": 0.7,
+        "stocksTested": 0,
+        "positiveStocks": 0,
+        "medianTotalReturnPct": null,
+        "meanTotalReturnPct": null,
+        "medianAnnualizedReturnPct": null,
+        "medianMaxDrawdownPct": null,
+        "medianSharpe": null,
+        "totalTrades": 0
+      }
+    ],
+    "summaryByFilter": {
+      "V19_R01_balanced_S0.50": {
+        "allRequested": {
+          "stocksTested": 0,
+          "positiveStocks": 0,
+          "medianTotalReturnPct": null,
+          "meanTotalReturnPct": null,
+          "medianAnnualizedReturnPct": null,
+          "medianMaxDrawdownPct": null,
+          "medianSharpe": null,
+          "totalTrades": 0
+        },
+        "fullHistoryOnly": {
+          "stocksTested": 0,
+          "positiveStocks": 0,
+          "medianTotalReturnPct": null,
+          "meanTotalReturnPct": null,
+          "medianAnnualizedReturnPct": null,
+          "medianMaxDrawdownPct": null,
+          "medianSharpe": null,
+          "totalTrades": 0
+        }
+      },
+      "V19_R01_balanced_S0.55": {
+        "allRequested": {
+          "stocksTested": 0,
+          "positiveStocks": 0,
+          "medianTotalReturnPct": null,
+          "meanTotalReturnPct": null,
+          "medianAnnualizedReturnPct": null,
+          "medianMaxDrawdownPct": null,
+          "medianSharpe": null,
+          "totalTrades": 0
+        },
+        "fullHistoryOnly": {
+          "stocksTested": 0,
+          "positiveStocks": 0,
+          "medianTotalReturnPct": null,
+          "meanTotalReturnPct": null,
+          "medianAnnualizedReturnPct": null,
+          "medianMaxDrawdownPct": null,
+          "medianSharpe": null,
+          "totalTrades": 0
+        }
+      },
+      "V19_R01_balanced_S0.60": {
+        "allRequested": {
+          "stocksTested": 0,
+          "positiveStocks": 0,
+          "medianTotalReturnPct": null,
+          "meanTotalReturnPct": null,
+          "medianAnnualizedReturnPct": null,
+          "medianMaxDrawdownPct": null,
+          "medianSharpe": null,
+          "totalTrades": 0
+        },
+        "fullHistoryOnly": {
+          "stocksTested": 0,
+          "positiveStocks": 0,
+          "medianTotalReturnPct": null,
+          "meanTotalReturnPct": null,
+          "medianAnnualizedReturnPct": null,
+          "medianMaxDrawdownPct": null,
+          "medianSharpe": null,
+          "totalTrades": 0
+        }
+      },
+      "V19_R01_balanced_S0.65": {
+        "allRequested": {
+          "stocksTested": 0,
+          "positiveStocks": 0,
+          "medianTotalReturnPct": null,
+          "meanTotalReturnPct": null,
+          "medianAnnualizedReturnPct": null,
+          "medianMaxDrawdownPct": null,
+          "medianSharpe": null,
+          "totalTrades": 0
+        },
+        "fullHistoryOnly": {
+          "stocksTested": 0,
+          "positiveStocks": 0,
+          "medianTotalReturnPct": null,
+          "meanTotalReturnPct": null,
+          "medianAnnualizedReturnPct": null,
+          "medianMaxDrawdownPct": null,
+          "medianSharpe": null,
+          "totalTrades": 0
+        }
+      },
+      "V19_R01_balanced_S0.70": {
+        "allRequested": {
+          "stocksTested": 0,
+          "positiveStocks": 0,
+          "medianTotalReturnPct": null,
+          "meanTotalReturnPct": null,
+          "medianAnnualizedReturnPct": null,
+          "medianMaxDrawdownPct": null,
+          "medianSharpe": null,
+          "totalTrades": 0
+        },
+        "fullHistoryOnly": {
+          "stocksTested": 0,
+          "positiveStocks": 0,
+          "medianTotalReturnPct": null,
+          "meanTotalReturnPct": null,
+          "medianAnnualizedReturnPct": null,
+          "medianMaxDrawdownPct": null,
+          "medianSharpe": null,
+          "totalTrades": 0
+        }
+      },
+      "V19_R02_volume_emphasis_S0.50": {
+        "allRequested": {
+          "stocksTested": 0,
+          "positiveStocks": 0,
+          "medianTotalReturnPct": null,
+          "meanTotalReturnPct": null,
+          "medianAnnualizedReturnPct": null,
+          "medianMaxDrawdownPct": null,
+          "medianSharpe": null,
+          "totalTrades": 0
+        },
+        "fullHistoryOnly": {
+          "stocksTested": 0,
+          "positiveStocks": 0,
+          "medianTotalReturnPct": null,
+          "meanTotalReturnPct": null,
+          "medianAnnualizedReturnPct": null,
+          "medianMaxDrawdownPct": null,
+          "medianSharpe": null,
+          "totalTrades": 0
+        }
+      },
+      "V19_R02_volume_emphasis_S0.55": {
+        "allRequested": {
+          "stocksTested": 0,
+          "positiveStocks": 0,
+          "medianTotalReturnPct": null,
+          "meanTotalReturnPct": null,
+          "medianAnnualizedReturnPct": null,
+          "medianMaxDrawdownPct": null,
+          "medianSharpe": null,
+          "totalTrades": 0
+        },
+        "fullHistoryOnly": {
+          "stocksTested": 0,
+          "positiveStocks": 0,
+          "medianTotalReturnPct": null,
+          "meanTotalReturnPct": null,
+          "medianAnnualizedReturnPct": null,
+          "medianMaxDrawdownPct": null,
+          "medianSharpe": null,
+          "totalTrades": 0
+        }
+      },
+      "V19_R02_volume_emphasis_S0.60": {
+        "allRequested": {
+          "stocksTested": 0,
+          "positiveStocks": 0,
+          "medianTotalReturnPct": null,
+          "meanTotalReturnPct": null,
+          "medianAnnualizedReturnPct": null,
+          "medianMaxDrawdownPct": null,
+          "medianSharpe": null,
+          "totalTrades": 0
+        },
+        "fullHistoryOnly": {
+          "stocksTested": 0,
+          "positiveStocks": 0,
+          "medianTotalReturnPct": null,
+          "meanTotalReturnPct": null,
+          "medianAnnualizedReturnPct": null,
+          "medianMaxDrawdownPct": null,
+          "medianSharpe": null,
+          "totalTrades": 0
+        }
+      },
+      "V19_R02_volume_emphasis_S0.65": {
+        "allRequested": {
+          "stocksTested": 0,
+          "positiveStocks": 0,
+          "medianTotalReturnPct": null,
+          "meanTotalReturnPct": null,
+          "medianAnnualizedReturnPct": null,
+          "medianMaxDrawdownPct": null,
+          "medianSharpe": null,
+          "totalTrades": 0
+        },
+        "fullHistoryOnly": {
+          "stocksTested": 0,
+          "positiveStocks": 0,
+          "medianTotalReturnPct": null,
+          "meanTotalReturnPct": null,
+          "medianAnnualizedReturnPct": null,
+          "medianMaxDrawdownPct": null,
+          "medianSharpe": null,
+          "totalTrades": 0
+        }
+      },
+      "V19_R02_volume_emphasis_S0.70": {
+        "allRequested": {
+          "stocksTested": 0,
+          "positiveStocks": 0,
+          "medianTotalReturnPct": null,
+          "meanTotalReturnPct": null,
+          "medianAnnualizedReturnPct": null,
+          "medianMaxDrawdownPct": null,
+          "medianSharpe": null,
+          "totalTrades": 0
+        },
+        "fullHistoryOnly": {
+          "stocksTested": 0,
+          "positiveStocks": 0,
+          "medianTotalReturnPct": null,
+          "meanTotalReturnPct": null,
+          "medianAnnualizedReturnPct": null,
+          "medianMaxDrawdownPct": null,
+          "medianSharpe": null,
+          "totalTrades": 0
+        }
+      },
+      "V19_R03_turnover_emphasis_S0.50": {
+        "allRequested": {
+          "stocksTested": 0,
+          "positiveStocks": 0,
+          "medianTotalReturnPct": null,
+          "meanTotalReturnPct": null,
+          "medianAnnualizedReturnPct": null,
+          "medianMaxDrawdownPct": null,
+          "medianSharpe": null,
+          "totalTrades": 0
+        },
+        "fullHistoryOnly": {
+          "stocksTested": 0,
+          "positiveStocks": 0,
+          "medianTotalReturnPct": null,
+          "meanTotalReturnPct": null,
+          "medianAnnualizedReturnPct": null,
+          "medianMaxDrawdownPct": null,
+          "medianSharpe": null,
+          "totalTrades": 0
+        }
+      },
+      "V19_R03_turnover_emphasis_S0.55": {
+        "allRequested": {
+          "stocksTested": 0,
+          "positiveStocks": 0,
+          "medianTotalReturnPct": null,
+          "meanTotalReturnPct": null,
+          "medianAnnualizedReturnPct": null,
+          "medianMaxDrawdownPct": null,
+          "medianSharpe": null,
+          "totalTrades": 0
+        },
+        "fullHistoryOnly": {
+          "stocksTested": 0,
+          "positiveStocks": 0,
+          "medianTotalReturnPct": null,
+          "meanTotalReturnPct": null,
+          "medianAnnualizedReturnPct": null,
+          "medianMaxDrawdownPct": null,
+          "medianSharpe": null,
+          "totalTrades": 0
+        }
+      },
+      "V19_R03_turnover_emphasis_S0.60": {
+        "allRequested": {
+          "stocksTested": 0,
+          "positiveStocks": 0,
+          "medianTotalReturnPct": null,
+          "meanTotalReturnPct": null,
+          "medianAnnualizedReturnPct": null,
+          "medianMaxDrawdownPct": null,
+          "medianSharpe": null,
+          "totalTrades": 0
+        },
+        "fullHistoryOnly": {
+          "stocksTested": 0,
+          "positiveStocks": 0,
+          "medianTotalReturnPct": null,
+          "meanTotalReturnPct": null,
+          "medianAnnualizedReturnPct": null,
+          "medianMaxDrawdownPct": null,
+          "medianSharpe": null,
+          "totalTrades": 0
+        }
+      },
+      "V19_R03_turnover_emphasis_S0.65": {
+        "allRequested": {
+          "stocksTested": 0,
+          "positiveStocks": 0,
+          "medianTotalReturnPct": null,
+          "meanTotalReturnPct": null,
+          "medianAnnualizedReturnPct": null,
+          "medianMaxDrawdownPct": null,
+          "medianSharpe": null,
+          "totalTrades": 0
+        },
+        "fullHistoryOnly": {
+          "stocksTested": 0,
+          "positiveStocks": 0,
+          "medianTotalReturnPct": null,
+          "meanTotalReturnPct": null,
+          "medianAnnualizedReturnPct": null,
+          "medianMaxDrawdownPct": null,
+          "medianSharpe": null,
+          "totalTrades": 0
+        }
+      },
+      "V19_R03_turnover_emphasis_S0.70": {
+        "allRequested": {
+          "stocksTested": 0,
+          "positiveStocks": 0,
+          "medianTotalReturnPct": null,
+          "meanTotalReturnPct": null,
+          "medianAnnualizedReturnPct": null,
+          "medianMaxDrawdownPct": null,
+          "medianSharpe": null,
+          "totalTrades": 0
+        },
+        "fullHistoryOnly": {
+          "stocksTested": 0,
+          "positiveStocks": 0,
+          "medianTotalReturnPct": null,
+          "meanTotalReturnPct": null,
+          "medianAnnualizedReturnPct": null,
+          "medianMaxDrawdownPct": null,
+          "medianSharpe": null,
+          "totalTrades": 0
+        }
+      },
+      "V19_R04_price_action_emphasis_S0.50": {
+        "allRequested": {
+          "stocksTested": 0,
+          "positiveStocks": 0,
+          "medianTotalReturnPct": null,
+          "meanTotalReturnPct": null,
+          "medianAnnualizedReturnPct": null,
+          "medianMaxDrawdownPct": null,
+          "medianSharpe": null,
+          "totalTrades": 0
+        },
+        "fullHistoryOnly": {
+          "stocksTested": 0,
+          "positiveStocks": 0,
+          "medianTotalReturnPct": null,
+          "meanTotalReturnPct": null,
+          "medianAnnualizedReturnPct": null,
+          "medianMaxDrawdownPct": null,
+          "medianSharpe": null,
+          "totalTrades": 0
+        }
+      },
+      "V19_R04_price_action_emphasis_S0.55": {
+        "allRequested": {
+          "stocksTested": 0,
+          "positiveStocks": 0,
+          "medianTotalReturnPct": null,
+          "meanTotalReturnPct": null,
+          "medianAnnualizedReturnPct": null,
+          "medianMaxDrawdownPct": null,
+          "medianSharpe": null,
+          "totalTrades": 0
+        },
+        "fullHistoryOnly": {
+          "stocksTested": 0,
+          "positiveStocks": 0,
+          "medianTotalReturnPct": null,
+          "meanTotalReturnPct": null,
+          "medianAnnualizedReturnPct": null,
+          "medianMaxDrawdownPct": null,
+          "medianSharpe": null,
+          "totalTrades": 0
+        }
+      },
+      "V19_R04_price_action_emphasis_S0.60": {
+        "allRequested": {
+          "stocksTested": 0,
+          "positiveStocks": 0,
+          "medianTotalReturnPct": null,
+          "meanTotalReturnPct": null,
+          "medianAnnualizedReturnPct": null,
+          "medianMaxDrawdownPct": null,
+          "medianSharpe": null,
+          "totalTrades": 0
+        },
+        "fullHistoryOnly": {
+          "stocksTested": 0,
+          "positiveStocks": 0,
+          "medianTotalReturnPct": null,
+          "meanTotalReturnPct": null,
+          "medianAnnualizedReturnPct": null,
+          "medianMaxDrawdownPct": null,
+          "medianSharpe": null,
+          "totalTrades": 0
+        }
+      },
+      "V19_R04_price_action_emphasis_S0.65": {
+        "allRequested": {
+          "stocksTested": 0,
+          "positiveStocks": 0,
+          "medianTotalReturnPct": null,
+          "meanTotalReturnPct": null,
+          "medianAnnualizedReturnPct": null,
+          "medianMaxDrawdownPct": null,
+          "medianSharpe": null,
+          "totalTrades": 0
+        },
+        "fullHistoryOnly": {
+          "stocksTested": 0,
+          "positiveStocks": 0,
+          "medianTotalReturnPct": null,
+          "meanTotalReturnPct": null,
+          "medianAnnualizedReturnPct": null,
+          "medianMaxDrawdownPct": null,
+          "medianSharpe": null,
+          "totalTrades": 0
+        }
+      },
+      "V19_R04_price_action_emphasis_S0.70": {
+        "allRequested": {
+          "stocksTested": 0,
+          "positiveStocks": 0,
+          "medianTotalReturnPct": null,
+          "meanTotalReturnPct": null,
+          "medianAnnualizedReturnPct": null,
+          "medianMaxDrawdownPct": null,
+          "medianSharpe": null,
+          "totalTrades": 0
+        },
+        "fullHistoryOnly": {
+          "stocksTested": 0,
+          "positiveStocks": 0,
+          "medianTotalReturnPct": null,
+          "meanTotalReturnPct": null,
+          "medianAnnualizedReturnPct": null,
+          "medianMaxDrawdownPct": null,
+          "medianSharpe": null,
+          "totalTrades": 0
+        }
+      },
+      "V19_R05_momentum_emphasis_S0.50": {
+        "allRequested": {
+          "stocksTested": 0,
+          "positiveStocks": 0,
+          "medianTotalReturnPct": null,
+          "meanTotalReturnPct": null,
+          "medianAnnualizedReturnPct": null,
+          "medianMaxDrawdownPct": null,
+          "medianSharpe": null,
+          "totalTrades": 0
+        },
+        "fullHistoryOnly": {
+          "stocksTested": 0,
+          "positiveStocks": 0,
+          "medianTotalReturnPct": null,
+          "meanTotalReturnPct": null,
+          "medianAnnualizedReturnPct": null,
+          "medianMaxDrawdownPct": null,
+          "medianSharpe": null,
+          "totalTrades": 0
+        }
+      },
+      "V19_R05_momentum_emphasis_S0.55": {
+        "allRequested": {
+          "stocksTested": 0,
+          "positiveStocks": 0,
+          "medianTotalReturnPct": null,
+          "meanTotalReturnPct": null,
+          "medianAnnualizedReturnPct": null,
+          "medianMaxDrawdownPct": null,
+          "medianSharpe": null,
+          "totalTrades": 0
+        },
+        "fullHistoryOnly": {
+          "stocksTested": 0,
+          "positiveStocks": 0,
+          "medianTotalReturnPct": null,
+          "meanTotalReturnPct": null,
+          "medianAnnualizedReturnPct": null,
+          "medianMaxDrawdownPct": null,
+          "medianSharpe": null,
+          "totalTrades": 0
+        }
+      },
+      "V19_R05_momentum_emphasis_S0.60": {
+        "allRequested": {
+          "stocksTested": 0,
+          "positiveStocks": 0,
+          "medianTotalReturnPct": null,
+          "meanTotalReturnPct": null,
+          "medianAnnualizedReturnPct": null,
+          "medianMaxDrawdownPct": null,
+          "medianSharpe": null,
+          "totalTrades": 0
+        },
+        "fullHistoryOnly": {
+          "stocksTested": 0,
+          "positiveStocks": 0,
+          "medianTotalReturnPct": null,
+          "meanTotalReturnPct": null,
+          "medianAnnualizedReturnPct": null,
+          "medianMaxDrawdownPct": null,
+          "medianSharpe": null,
+          "totalTrades": 0
+        }
+      },
+      "V19_R05_momentum_emphasis_S0.65": {
+        "allRequested": {
+          "stocksTested": 0,
+          "positiveStocks": 0,
+          "medianTotalReturnPct": null,
+          "meanTotalReturnPct": null,
+          "medianAnnualizedReturnPct": null,
+          "medianMaxDrawdownPct": null,
+          "medianSharpe": null,
+          "totalTrades": 0
+        },
+        "fullHistoryOnly": {
+          "stocksTested": 0,
+          "positiveStocks": 0,
+          "medianTotalReturnPct": null,
+          "meanTotalReturnPct": null,
+          "medianAnnualizedReturnPct": null,
+          "medianMaxDrawdownPct": null,
+          "medianSharpe": null,
+          "totalTrades": 0
+        }
+      },
+      "V19_R05_momentum_emphasis_S0.70": {
+        "allRequested": {
+          "stocksTested": 0,
+          "positiveStocks": 0,
+          "medianTotalReturnPct": null,
+          "meanTotalReturnPct": null,
+          "medianAnnualizedReturnPct": null,
+          "medianMaxDrawdownPct": null,
+          "medianSharpe": null,
+          "totalTrades": 0
+        },
+        "fullHistoryOnly": {
+          "stocksTested": 0,
+          "positiveStocks": 0,
+          "medianTotalReturnPct": null,
+          "meanTotalReturnPct": null,
+          "medianAnnualizedReturnPct": null,
+          "medianMaxDrawdownPct": null,
+          "medianSharpe": null,
+          "totalTrades": 0
+        }
+      },
+      "V19_R06_balanced_low_turnover_S0.50": {
+        "allRequested": {
+          "stocksTested": 0,
+          "positiveStocks": 0,
+          "medianTotalReturnPct": null,
+          "meanTotalReturnPct": null,
+          "medianAnnualizedReturnPct": null,
+          "medianMaxDrawdownPct": null,
+          "medianSharpe": null,
+          "totalTrades": 0
+        },
+        "fullHistoryOnly": {
+          "stocksTested": 0,
+          "positiveStocks": 0,
+          "medianTotalReturnPct": null,
+          "meanTotalReturnPct": null,
+          "medianAnnualizedReturnPct": null,
+          "medianMaxDrawdownPct": null,
+          "medianSharpe": null,
+          "totalTrades": 0
+        }
+      },
+      "V19_R06_balanced_low_turnover_S0.55": {
+        "allRequested": {
+          "stocksTested": 0,
+          "positiveStocks": 0,
+          "medianTotalReturnPct": null,
+          "meanTotalReturnPct": null,
+          "medianAnnualizedReturnPct": null,
+          "medianMaxDrawdownPct": null,
+          "medianSharpe": null,
+          "totalTrades": 0
+        },
+        "fullHistoryOnly": {
+          "stocksTested": 0,
+          "positiveStocks": 0,
+          "medianTotalReturnPct": null,
+          "meanTotalReturnPct": null,
+          "medianAnnualizedReturnPct": null,
+          "medianMaxDrawdownPct": null,
+          "medianSharpe": null,
+          "totalTrades": 0
+        }
+      },
+      "V19_R06_balanced_low_turnover_S0.60": {
+        "allRequested": {
+          "stocksTested": 0,
+          "positiveStocks": 0,
+          "medianTotalReturnPct": null,
+          "meanTotalReturnPct": null,
+          "medianAnnualizedReturnPct": null,
+          "medianMaxDrawdownPct": null,
+          "medianSharpe": null,
+          "totalTrades": 0
+        },
+        "fullHistoryOnly": {
+          "stocksTested": 0,
+          "positiveStocks": 0,
+          "medianTotalReturnPct": null,
+          "meanTotalReturnPct": null,
+          "medianAnnualizedReturnPct": null,
+          "medianMaxDrawdownPct": null,
+          "medianSharpe": null,
+          "totalTrades": 0
+        }
+      },
+      "V19_R06_balanced_low_turnover_S0.65": {
+        "allRequested": {
+          "stocksTested": 0,
+          "positiveStocks": 0,
+          "medianTotalReturnPct": null,
+          "meanTotalReturnPct": null,
+          "medianAnnualizedReturnPct": null,
+          "medianMaxDrawdownPct": null,
+          "medianSharpe": null,
+          "totalTrades": 0
+        },
+        "fullHistoryOnly": {
+          "stocksTested": 0,
+          "positiveStocks": 0,
+          "medianTotalReturnPct": null,
+          "meanTotalReturnPct": null,
+          "medianAnnualizedReturnPct": null,
+          "medianMaxDrawdownPct": null,
+          "medianSharpe": null,
+          "totalTrades": 0
+        }
+      },
+      "V19_R06_balanced_low_turnover_S0.70": {
+        "allRequested": {
+          "stocksTested": 0,
+          "positiveStocks": 0,
+          "medianTotalReturnPct": null,
+          "meanTotalReturnPct": null,
+          "medianAnnualizedReturnPct": null,
+          "medianMaxDrawdownPct": null,
+          "medianSharpe": null,
+          "totalTrades": 0
+        },
+        "fullHistoryOnly": {
+          "stocksTested": 0,
+          "positiveStocks": 0,
+          "medianTotalReturnPct": null,
+          "meanTotalReturnPct": null,
+          "medianAnnualizedReturnPct": null,
+          "medianMaxDrawdownPct": null,
+          "medianSharpe": null,
+          "totalTrades": 0
+        }
+      },
+      "V19_R07_liquidity_confirmation_S0.50": {
+        "allRequested": {
+          "stocksTested": 0,
+          "positiveStocks": 0,
+          "medianTotalReturnPct": null,
+          "meanTotalReturnPct": null,
+          "medianAnnualizedReturnPct": null,
+          "medianMaxDrawdownPct": null,
+          "medianSharpe": null,
+          "totalTrades": 0
+        },
+        "fullHistoryOnly": {
+          "stocksTested": 0,
+          "positiveStocks": 0,
+          "medianTotalReturnPct": null,
+          "meanTotalReturnPct": null,
+          "medianAnnualizedReturnPct": null,
+          "medianMaxDrawdownPct": null,
+          "medianSharpe": null,
+          "totalTrades": 0
+        }
+      },
+      "V19_R07_liquidity_confirmation_S0.55": {
+        "allRequested": {
+          "stocksTested": 0,
+          "positiveStocks": 0,
+          "medianTotalReturnPct": null,
+          "meanTotalReturnPct": null,
+          "medianAnnualizedReturnPct": null,
+          "medianMaxDrawdownPct": null,
+          "medianSharpe": null,
+          "totalTrades": 0
+        },
+        "fullHistoryOnly": {
+          "stocksTested": 0,
+          "positiveStocks": 0,
+          "medianTotalReturnPct": null,
+          "meanTotalReturnPct": null,
+          "medianAnnualizedReturnPct": null,
+          "medianMaxDrawdownPct": null,
+          "medianSharpe": null,
+          "totalTrades": 0
+        }
+      },
+      "V19_R07_liquidity_confirmation_S0.60": {
+        "allRequested": {
+          "stocksTested": 0,
+          "positiveStocks": 0,
+          "medianTotalReturnPct": null,
+          "meanTotalReturnPct": null,
+          "medianAnnualizedReturnPct": null,
+          "medianMaxDrawdownPct": null,
+          "medianSharpe": null,
+          "totalTrades": 0
+        },
+        "fullHistoryOnly": {
+          "stocksTested": 0,
+          "positiveStocks": 0,
+          "medianTotalReturnPct": null,
+          "meanTotalReturnPct": null,
+          "medianAnnualizedReturnPct": null,
+          "medianMaxDrawdownPct": null,
+          "medianSharpe": null,
+          "totalTrades": 0
+        }
+      },
+      "V19_R07_liquidity_confirmation_S0.65": {
+        "allRequested": {
+          "stocksTested": 0,
+          "positiveStocks": 0,
+          "medianTotalReturnPct": null,
+          "meanTotalReturnPct": null,
+          "medianAnnualizedReturnPct": null,
+          "medianMaxDrawdownPct": null,
+          "medianSharpe": null,
+          "totalTrades": 0
+        },
+        "fullHistoryOnly": {
+          "stocksTested": 0,
+          "positiveStocks": 0,
+          "medianTotalReturnPct": null,
+          "meanTotalReturnPct": null,
+          "medianAnnualizedReturnPct": null,
+          "medianMaxDrawdownPct": null,
+          "medianSharpe": null,
+          "totalTrades": 0
+        }
+      },
+      "V19_R07_liquidity_confirmation_S0.70": {
+        "allRequested": {
+          "stocksTested": 0,
+          "positiveStocks": 0,
+          "medianTotalReturnPct": null,
+          "meanTotalReturnPct": null,
+          "medianAnnualizedReturnPct": null,
+          "medianMaxDrawdownPct": null,
+          "medianSharpe": null,
+          "totalTrades": 0
+        },
+        "fullHistoryOnly": {
+          "stocksTested": 0,
+          "positiveStocks": 0,
+          "medianTotalReturnPct": null,
+          "meanTotalReturnPct": null,
+          "medianAnnualizedReturnPct": null,
+          "medianMaxDrawdownPct": null,
+          "medianSharpe": null,
+          "totalTrades": 0
+        }
+      },
+      "V19_R08_trend_confirmation_S0.50": {
+        "allRequested": {
+          "stocksTested": 0,
+          "positiveStocks": 0,
+          "medianTotalReturnPct": null,
+          "meanTotalReturnPct": null,
+          "medianAnnualizedReturnPct": null,
+          "medianMaxDrawdownPct": null,
+          "medianSharpe": null,
+          "totalTrades": 0
+        },
+        "fullHistoryOnly": {
+          "stocksTested": 0,
+          "positiveStocks": 0,
+          "medianTotalReturnPct": null,
+          "meanTotalReturnPct": null,
+          "medianAnnualizedReturnPct": null,
+          "medianMaxDrawdownPct": null,
+          "medianSharpe": null,
+          "totalTrades": 0
+        }
+      },
+      "V19_R08_trend_confirmation_S0.55": {
+        "allRequested": {
+          "stocksTested": 0,
+          "positiveStocks": 0,
+          "medianTotalReturnPct": null,
+          "meanTotalReturnPct": null,
+          "medianAnnualizedReturnPct": null,
+          "medianMaxDrawdownPct": null,
+          "medianSharpe": null,
+          "totalTrades": 0
+        },
+        "fullHistoryOnly": {
+          "stocksTested": 0,
+          "positiveStocks": 0,
+          "medianTotalReturnPct": null,
+          "meanTotalReturnPct": null,
+          "medianAnnualizedReturnPct": null,
+          "medianMaxDrawdownPct": null,
+          "medianSharpe": null,
+          "totalTrades": 0
+        }
+      },
+      "V19_R08_trend_confirmation_S0.60": {
+        "allRequested": {
+          "stocksTested": 0,
+          "positiveStocks": 0,
+          "medianTotalReturnPct": null,
+          "meanTotalReturnPct": null,
+          "medianAnnualizedReturnPct": null,
+          "medianMaxDrawdownPct": null,
+          "medianSharpe": null,
+          "totalTrades": 0
+        },
+        "fullHistoryOnly": {
+          "stocksTested": 0,
+          "positiveStocks": 0,
+          "medianTotalReturnPct": null,
+          "meanTotalReturnPct": null,
+          "medianAnnualizedReturnPct": null,
+          "medianMaxDrawdownPct": null,
+          "medianSharpe": null,
+          "totalTrades": 0
+        }
+      },
+      "V19_R08_trend_confirmation_S0.65": {
+        "allRequested": {
+          "stocksTested": 0,
+          "positiveStocks": 0,
+          "medianTotalReturnPct": null,
+          "meanTotalReturnPct": null,
+          "medianAnnualizedReturnPct": null,
+          "medianMaxDrawdownPct": null,
+          "medianSharpe": null,
+          "totalTrades": 0
+        },
+        "fullHistoryOnly": {
+          "stocksTested": 0,
+          "positiveStocks": 0,
+          "medianTotalReturnPct": null,
+          "meanTotalReturnPct": null,
+          "medianAnnualizedReturnPct": null,
+          "medianMaxDrawdownPct": null,
+          "medianSharpe": null,
+          "totalTrades": 0
+        }
+      },
+      "V19_R08_trend_confirmation_S0.70": {
+        "allRequested": {
+          "stocksTested": 0,
+          "positiveStocks": 0,
+          "medianTotalReturnPct": null,
+          "meanTotalReturnPct": null,
+          "medianAnnualizedReturnPct": null,
+          "medianMaxDrawdownPct": null,
+          "medianSharpe": null,
+          "totalTrades": 0
+        },
+        "fullHistoryOnly": {
+          "stocksTested": 0,
+          "positiveStocks": 0,
+          "medianTotalReturnPct": null,
+          "meanTotalReturnPct": null,
+          "medianAnnualizedReturnPct": null,
+          "medianMaxDrawdownPct": null,
+          "medianSharpe": null,
+          "totalTrades": 0
+        }
+      },
+      "V19_R09_volume_turnover_pair_S0.50": {
+        "allRequested": {
+          "stocksTested": 0,
+          "positiveStocks": 0,
+          "medianTotalReturnPct": null,
+          "meanTotalReturnPct": null,
+          "medianAnnualizedReturnPct": null,
+          "medianMaxDrawdownPct": null,
+          "medianSharpe": null,
+          "totalTrades": 0
+        },
+        "fullHistoryOnly": {
+          "stocksTested": 0,
+          "positiveStocks": 0,
+          "medianTotalReturnPct": null,
+          "meanTotalReturnPct": null,
+          "medianAnnualizedReturnPct": null,
+          "medianMaxDrawdownPct": null,
+          "medianSharpe": null,
+          "totalTrades": 0
+        }
+      },
+      "V19_R09_volume_turnover_pair_S0.55": {
+        "allRequested": {
+          "stocksTested": 0,
+          "positiveStocks": 0,
+          "medianTotalReturnPct": null,
+          "meanTotalReturnPct": null,
+          "medianAnnualizedReturnPct": null,
+          "medianMaxDrawdownPct": null,
+          "medianSharpe": null,
+          "totalTrades": 0
+        },
+        "fullHistoryOnly": {
+          "stocksTested": 0,
+          "positiveStocks": 0,
+          "medianTotalReturnPct": null,
+          "meanTotalReturnPct": null,
+          "medianAnnualizedReturnPct": null,
+          "medianMaxDrawdownPct": null,
+          "medianSharpe": null,
+          "totalTrades": 0
+        }
+      },
+      "V19_R09_volume_turnover_pair_S0.60": {
+        "allRequested": {
+          "stocksTested": 0,
+          "positiveStocks": 0,
+          "medianTotalReturnPct": null,
+          "meanTotalReturnPct": null,
+          "medianAnnualizedReturnPct": null,
+          "medianMaxDrawdownPct": null,
+          "medianSharpe": null,
+          "totalTrades": 0
+        },
+        "fullHistoryOnly": {
+          "stocksTested": 0,
+          "positiveStocks": 0,
+          "medianTotalReturnPct": null,
+          "meanTotalReturnPct": null,
+          "medianAnnualizedReturnPct": null,
+          "medianMaxDrawdownPct": null,
+          "medianSharpe": null,
+          "totalTrades": 0
+        }
+      },
+      "V19_R09_volume_turnover_pair_S0.65": {
+        "allRequested": {
+          "stocksTested": 0,
+          "positiveStocks": 0,
+          "medianTotalReturnPct": null,
+          "meanTotalReturnPct": null,
+          "medianAnnualizedReturnPct": null,
+          "medianMaxDrawdownPct": null,
+          "medianSharpe": null,
+          "totalTrades": 0
+        },
+        "fullHistoryOnly": {
+          "stocksTested": 0,
+          "positiveStocks": 0,
+          "medianTotalReturnPct": null,
+          "meanTotalReturnPct": null,
+          "medianAnnualizedReturnPct": null,
+          "medianMaxDrawdownPct": null,
+          "medianSharpe": null,
+          "totalTrades": 0
+        }
+      },
+      "V19_R09_volume_turnover_pair_S0.70": {
+        "allRequested": {
+          "stocksTested": 0,
+          "positiveStocks": 0,
+          "medianTotalReturnPct": null,
+          "meanTotalReturnPct": null,
+          "medianAnnualizedReturnPct": null,
+          "medianMaxDrawdownPct": null,
+          "medianSharpe": null,
+          "totalTrades": 0
+        },
+        "fullHistoryOnly": {
+          "stocksTested": 0,
+          "positiveStocks": 0,
+          "medianTotalReturnPct": null,
+          "meanTotalReturnPct": null,
+          "medianAnnualizedReturnPct": null,
+          "medianMaxDrawdownPct": null,
+          "medianSharpe": null,
+          "totalTrades": 0
+        }
+      },
+      "V19_R10_rsi_price_action_S0.50": {
+        "allRequested": {
+          "stocksTested": 0,
+          "positiveStocks": 0,
+          "medianTotalReturnPct": null,
+          "meanTotalReturnPct": null,
+          "medianAnnualizedReturnPct": null,
+          "medianMaxDrawdownPct": null,
+          "medianSharpe": null,
+          "totalTrades": 0
+        },
+        "fullHistoryOnly": {
+          "stocksTested": 0,
+          "positiveStocks": 0,
+          "medianTotalReturnPct": null,
+          "meanTotalReturnPct": null,
+          "medianAnnualizedReturnPct": null,
+          "medianMaxDrawdownPct": null,
+          "medianSharpe": null,
+          "totalTrades": 0
+        }
+      },
+      "V19_R10_rsi_price_action_S0.55": {
+        "allRequested": {
+          "stocksTested": 0,
+          "positiveStocks": 0,
+          "medianTotalReturnPct": null,
+          "meanTotalReturnPct": null,
+          "medianAnnualizedReturnPct": null,
+          "medianMaxDrawdownPct": null,
+          "medianSharpe": null,
+          "totalTrades": 0
+        },
+        "fullHistoryOnly": {
+          "stocksTested": 0,
+          "positiveStocks": 0,
+          "medianTotalReturnPct": null,
+          "meanTotalReturnPct": null,
+          "medianAnnualizedReturnPct": null,
+          "medianMaxDrawdownPct": null,
+          "medianSharpe": null,
+          "totalTrades": 0
+        }
+      },
+      "V19_R10_rsi_price_action_S0.60": {
+        "allRequested": {
+          "stocksTested": 0,
+          "positiveStocks": 0,
+          "medianTotalReturnPct": null,
+          "meanTotalReturnPct": null,
+          "medianAnnualizedReturnPct": null,
+          "medianMaxDrawdownPct": null,
+          "medianSharpe": null,
+          "totalTrades": 0
+        },
+        "fullHistoryOnly": {
+          "stocksTested": 0,
+          "positiveStocks": 0,
+          "medianTotalReturnPct": null,
+          "meanTotalReturnPct": null,
+          "medianAnnualizedReturnPct": null,
+          "medianMaxDrawdownPct": null,
+          "medianSharpe": null,
+          "totalTrades": 0
+        }
+      },
+      "V19_R10_rsi_price_action_S0.65": {
+        "allRequested": {
+          "stocksTested": 0,
+          "positiveStocks": 0,
+          "medianTotalReturnPct": null,
+          "meanTotalReturnPct": null,
+          "medianAnnualizedReturnPct": null,
+          "medianMaxDrawdownPct": null,
+          "medianSharpe": null,
+          "totalTrades": 0
+        },
+        "fullHistoryOnly": {
+          "stocksTested": 0,
+          "positiveStocks": 0,
+          "medianTotalReturnPct": null,
+          "meanTotalReturnPct": null,
+          "medianAnnualizedReturnPct": null,
+          "medianMaxDrawdownPct": null,
+          "medianSharpe": null,
+          "totalTrades": 0
+        }
+      },
+      "V19_R10_rsi_price_action_S0.70": {
+        "allRequested": {
+          "stocksTested": 0,
+          "positiveStocks": 0,
+          "medianTotalReturnPct": null,
+          "meanTotalReturnPct": null,
+          "medianAnnualizedReturnPct": null,
+          "medianMaxDrawdownPct": null,
+          "medianSharpe": null,
+          "totalTrades": 0
+        },
+        "fullHistoryOnly": {
+          "stocksTested": 0,
+          "positiveStocks": 0,
+          "medianTotalReturnPct": null,
+          "meanTotalReturnPct": null,
+          "medianAnnualizedReturnPct": null,
+          "medianMaxDrawdownPct": null,
+          "medianSharpe": null,
+          "totalTrades": 0
+        }
+      }
+    },
+    "design": [
+      {
+        "name": "balanced",
+        "weights": [
+          0.2,
+          0.2,
+          0.2,
+          0.2,
+          0.1,
+          0.1
+        ]
+      },
+      {
+        "name": "volume_emphasis",
+        "weights": [
+          0.15,
+          0.3,
+          0.15,
+          0.2,
+          0.1,
+          0.1
+        ]
+      },
+      {
+        "name": "turnover_emphasis",
+        "weights": [
+          0.15,
+          0.15,
+          0.3,
+          0.2,
+          0.1,
+          0.1
+        ]
+      },
+      {
+        "name": "price_action_emphasis",
+        "weights": [
+          0.15,
+          0.15,
+          0.15,
+          0.3,
+          0.15,
+          0.1
+        ]
+      },
+      {
+        "name": "momentum_emphasis",
+        "weights": [
+          0.3,
+          0.15,
+          0.15,
+          0.15,
+          0.1,
+          0.15
+        ]
+      },
+      {
+        "name": "balanced_low_turnover",
+        "weights": [
+          0.2,
+          0.2,
+          0.1,
+          0.2,
+          0.15,
+          0.15
+        ]
+      },
+      {
+        "name": "liquidity_confirmation",
+        "weights": [
+          0.15,
+          0.25,
+          0.25,
+          0.15,
+          0.1,
+          0.1
+        ]
+      },
+      {
+        "name": "trend_confirmation",
+        "weights": [
+          0.15,
+          0.15,
+          0.15,
+          0.15,
+          0.2,
+          0.2
+        ]
+      },
+      {
+        "name": "volume_turnover_pair",
+        "weights": [
+          0.1,
+          0.25,
+          0.25,
+          0.2,
+          0.1,
+          0.1
+        ]
+      },
+      {
+        "name": "rsi_price_action",
+        "weights": [
+          0.25,
+          0.15,
+          0.15,
+          0.25,
+          0.1,
+          0.1
+        ]
+      }
+    ]
   },
   "r1VolumeTurnoverTenRoundOptimization": {
     "roundsTested": 10,
