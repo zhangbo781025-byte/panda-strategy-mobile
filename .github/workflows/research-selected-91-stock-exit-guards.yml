@@ -1,10 +1,5 @@
 name: Selected 91 stock protective exit guard research
 on:
-  push:
-    paths:
-      - "scripts/research_selected_91_stock_exit_guards.py"
-      - ".github/workflows/research-selected-91-stock-exit-guards.yml"
-      - "stock-pool-data.json"
   workflow_dispatch:
 permissions:
   contents: write

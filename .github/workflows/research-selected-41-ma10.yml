@@ -1,10 +1,5 @@
 name: Selected 91 stock MA10 backtest
 on:
-  push:
-    paths:
-      - "scripts/research_selected_41_ma10.py"
-      - ".github/workflows/research-selected-41-ma10.yml"
-      - "stock-pool-data.json"
   workflow_dispatch:
 permissions:
   contents: write

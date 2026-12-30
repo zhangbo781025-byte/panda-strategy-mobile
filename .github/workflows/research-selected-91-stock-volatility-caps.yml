@@ -1,10 +1,5 @@
 name: Selected 91 stock volatility cap research
 on:
-  push:
-    paths:
-      - "scripts/research_selected_91_stock_volatility_caps.py"
-      - ".github/workflows/research-selected-91-stock-volatility-caps.yml"
-      - "stock-pool-data.json"
   workflow_dispatch:
 permissions:
   contents: write
