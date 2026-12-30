@@ -635,6 +635,16 @@ def main():
             rows0,valid_turn,total_turn=ind.build_features(bars)
             rows=[]
             closes=[float(x["close"]) for x in bars]
+            # Turnover ratio = today's observed turnover rate / mean of the
+            # preceding 20 trading days. Use only the actual turnover field;
+            # never infer it from volume or amount.
+            turnover_values=[]
+            for bar in bars:
+                try:
+                    tv=float(bar.get("turnover") or 0)
+                    turnover_values.append(tv if tv>0 else None)
+                except (TypeError,ValueError):
+                    turnover_values.append(None)
             for i,f in enumerate(rows0):
                 ma10=sum(closes[i-9:i+1])/10 if i>=9 else None
                 ma20=sum(closes[i-19:i+1])/20 if i>=19 else None
@@ -665,8 +675,11 @@ def main():
                 trend_score=sum([f["close"]>ma5 if ma5 else False,ma5>ma10 if ma5 and ma10 else False,ma10>ma20 if ma10 and ma20 else False,ma20>ma60 if ma20 and ma60 else False,f["close"]>ma10 if ma10 else False])*20
                 kdj_score=max(0,min(100,(55 if k>d else 30)+(25 if k<25 and k>d else 0)+(20 if 20<=3*k-2*d<=90 else -20 if 3*k-2*d>100 else -15 if 3*k-2*d<0 else 0))) if k is not None and d is not None else None
                 vr=f.get("volume_ratio20")
+                prior_turnover=[v for v in turnover_values[max(0,i-20):i] if v is not None]
+                current_turnover=turnover_values[i] if i<len(turnover_values) else None
+                turnover_ratio=(current_turnover/(sum(prior_turnover)/len(prior_turnover))) if current_turnover is not None and len(prior_turnover)==20 and sum(prior_turnover)>0 else None
                 rows.append({"date":f["date"],"bar":f["bar"],"close":f["close"],"ma10":ma10,"ma20":ma20,"ma60":ma60,
-                    "rsi":f.get("rsi14"),"vr":vr,"tr":f.get("turnover_ratio20"),
+                    "rsi":f.get("rsi14"),"vr":vr,"tr":turnover_ratio,
                     "macd_rising":hist is not None and prev.get("hist") is not None and hist>prev["hist"],
                     "macd_bull":dif is not None and dea is not None and dif>dea,
                     "macd_hist_positive":hist is not None and hist>0,
