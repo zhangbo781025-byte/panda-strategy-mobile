@@ -107,6 +107,7 @@ def main():
         if item.get("adjustment")!="前复权": reasons.append("非前复权")
         if item.get("dataStatus"): reasons.append("数据源标记异常/缓存降级")
         if len(bars)<60: reasons.append("历史K线少于60根")
+        if len(bars)<260: reasons.append("历史K线少于260根，属于短样本")
         dates=[engine.normalize_market_date(x.get("date")) for x in bars]
         if len(set(dates))!=len(dates) or dates!=sorted(dates): reasons.append("日期重复或未排序")
         if not bars:
