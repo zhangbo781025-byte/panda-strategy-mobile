@@ -68,6 +68,15 @@ FILTERS={
  "仅RSI47-66": lambda x: x["rsi"] is not None and 47<=x["rsi"]<=66,
  "RSI47-66+量比1.2-1.8": lambda x: x["rsi"] is not None and 47<=x["rsi"]<=66 and x["vr"] is not None and 1.2<=x["vr"]<=1.8,
  "RSI47-66+换手比1.3-1.8": lambda x: x["rsi"] is not None and 47<=x["rsi"]<=66 and x["tr"] is not None and 1.3<=x["tr"]<=1.8,
+ "RSI47-66+量比单独(排除换手率通过)": lambda x: x["rsi"] is not None and 47<=x["rsi"]<=66 and x["vr"] is not None and 1.2<=x["vr"]<=1.8 and not (x["tr"] is not None and 1.3<=x["tr"]<=1.8),
+ "RSI47-66+换手率单独(排除量比通过)": lambda x: x["rsi"] is not None and 47<=x["rsi"]<=66 and x["tr"] is not None and 1.3<=x["tr"]<=1.8 and not (x["vr"] is not None and 1.2<=x["vr"]<=1.8),
+ "RSI47-66+量比或换手率至少一项通过": lambda x: x["rsi"] is not None and 47<=x["rsi"]<=66 and ((x["vr"] is not None and 1.2<=x["vr"]<=1.8) or (x["tr"] is not None and 1.3<=x["tr"]<=1.8)),
+ "RSI47-66+MACD柱为正": lambda x: x["rsi"] is not None and 47<=x["rsi"]<=66 and x["macd_hist_positive"],
+ "RSI47-66+RSI连续改善": lambda x: x["rsi"] is not None and 47<=x["rsi"]<=66 and x["rsi_rising"],
+ "RSI47-66+KDJ多头": lambda x: x["rsi"] is not None and 47<=x["rsi"]<=66 and x["kdj_bull"],
+ "RSI47-66+ATR波动率<=4%": lambda x: x["rsi"] is not None and 47<=x["rsi"]<=66 and x["atr_pct"] is not None and x["atr_pct"]<=4,
+ "RSI47-66+ATR波动率<=6%": lambda x: x["rsi"] is not None and 47<=x["rsi"]<=66 and x["atr_pct"] is not None and x["atr_pct"]<=6,
+ "RSI47-66+ATR波动率<=8%": lambda x: x["rsi"] is not None and 47<=x["rsi"]<=66 and x["atr_pct"] is not None and x["atr_pct"]<=8,
  "量比1.2-1.8+MACD柱改善": lambda x: x["vr"] is not None and 1.2<=x["vr"]<=1.8 and x["macd_rising"],
  "换手比1.3-1.8+MACD柱改善": lambda x: x["tr"] is not None and 1.3<=x["tr"]<=1.8 and x["macd_rising"],
  "RSI47-66+MACD柱改善": lambda x: x["rsi"] is not None and 47<=x["rsi"]<=66 and x["macd_rising"],
@@ -140,7 +149,7 @@ def run_one(rows, filt, code):
     for row in rows:
         day=row["date"]; sold=False
         if active and sell_exec.get(day):
-            op=float(row["bar"].get("open") or row["close"])
+            op=float(row["bar"]["open"])
             proceeds=shares*op*(1-SELL_COST)
             trades.append((proceeds/active["entryCapital"]-1)*100)
             cash+=proceeds; shares=0.0; active=None; sold=True
@@ -226,6 +235,15 @@ def main():
         if len(bars)<60: reasons.append("历史K线少于60根")
         if len(bars)<260: reasons.append("历史K线少于260根，属于短样本")
         dates=[engine.normalize_market_date(x.get("date")) for x in bars]
+        bad_ohlc=[]
+        for bi,bar in enumerate(bars):
+            try:
+                op=float(bar["open"]); hi=float(bar["high"]); lo=float(bar["low"]); cl=float(bar["close"])
+                if min(op,hi,lo,cl)<=0 or hi<max(op,cl) or lo>min(op,cl) or hi<lo:
+                    bad_ohlc.append(bi)
+            except (KeyError,TypeError,ValueError):
+                bad_ohlc.append(bi)
+        if bad_ohlc: reasons.append(f"OHLC缺失或不一致({len(bad_ohlc)}根)")
         if len(set(dates))!=len(dates) or dates!=sorted(dates): reasons.append("日期重复或未排序")
         if not bars:
             audit.append({"code":code,"name":name,"bars":0,"status":"EXCLUDED","reasons":reasons or ["无历史数据"]})
@@ -261,7 +279,7 @@ def main():
                     "kdj_bull":k is not None and d is not None and k>d,
                     "trend_bull":ma20 is not None and ma60 is not None and f["close"]>ma20 and ma20>ma60,
                     "bullish_volume":vr is not None and vr>=1.2 and f["close"]>op,
-                    "clv":clv,"body_atr":body_atr,"ma10_gap":ma10_gap,"ret5":ret5,
+                    "clv":clv,"body_atr":body_atr,"atr_pct":(atr/f["close"]*100) if atr and f["close"]>0 else None,"ma10_gap":ma10_gap,"ret5":ret5,
                     "broad_market_bull":broad_state.get(f["date"],{}).get("bull",False),
                     "broad_market_above_ma60":broad_state.get(f["date"],{}).get("above_ma60",False),
                     "market_bull":vane_state.get(f["date"],{}).get("bull",False),
@@ -271,7 +289,7 @@ def main():
             latest=dates[-1] if dates else None
             if latest!=engine.normalize_market_date(raw.get("asOf")): reasons.append("非统一最新交易日")
             if reasons:
-                status="LIMITED_HISTORY" if len(bars)<260 and not any(x in reasons for x in ("非前复权","数据源标记异常/缓存降级","日期重复或未排序")) else "EXCLUDED"
+                status="LIMITED_HISTORY" if len(bars)<260 and not any(x in reasons for x in ("非前复权","数据源标记异常/缓存降级","日期重复或未排序","OHLC缺失或不一致")) else "EXCLUDED"
             else: status="ELIGIBLE"
             runs={k:run_one(rows,fn,code) for k,fn in FILTERS.items()}
             for grid_name,grid_fn in GRID_FILTERS.items():
@@ -362,14 +380,14 @@ def main():
         return out
     entry_event_summary=combine_event_audits(entry_event_audits)
     report={
-      "version":"selected-41-ma10.8.0","generatedAt":dt.datetime.now(dt.timezone.utc).isoformat(),
+      "version":"selected-41-ma10.9.0","generatedAt":dt.datetime.now(dt.timezone.utc).isoformat(),
       "dataAsOf":raw.get("asOf"),"requestedCount":len(WATCHLIST),"testedCount":len(result),
       "missing":missing,"dataQualityAudit":audit,
       "method":{"core":"MA10 only: prior close at/below MA10, then two consecutive closes above MA10; buy next session open. Sell after two consecutive closes below MA10; sell next session open.",
         "filters":"Auxiliary indicators only filter confirmed MA10 buy signals; no auxiliary indicator independently triggers an entry or exit.",
         "candidate":"RSI 48-67 + volume ratio 1.2-1.8 + turnover ratio 1.2-1.8; based on broad-universe V9 candidate, not yet promoted as final.",
         "costs":{"buy":BUY_COST,"sell":SELL_COST,"commissionEachSide":0.00025,"transferEachSide":0.00001,"stampDutySell":0.0005,"slippageEachSide":0.001},
-        "execution":"Next-session open; opening-gap filter uses 19.5% for ChiNext/STAR and 9.5% for main-board stocks; per-stock independent 100%-capital normalized simulation, idle cash otherwise. Each stock is a separate standalone backtest, not a combined portfolio.",
+        "execution":"Next-session open only; missing or invalid OHLC rows fail the quality gate rather than silently substituting close for open. Opening-gap filter uses 19.5% for ChiNext/STAR and 9.5% for main-board stocks; per-stock independent 100%-capital normalized simulation, idle cash otherwise. Each stock is a separate standalone backtest, not a combined portfolio.",
         "data":"Forward-adjusted daily OHLCV and turnover from repository stock-pool-data.json; actual turnover ratio requires adequate valid daily turnover observations. 588110 marketVane tests are kept separate from broad-market tests. Broad-market reference is validated CSI All Share (000985), falling back to Shanghai Composite (000001), aligned to stock dates; bull regime requires close>MA60, MA20>MA60, and MA20 above its 5-session-prior MA20.",
         "limitations":["The 41 names are a user-selected current watchlist, not a point-in-time historical universe; survivorship bias remains.","No historical delisted/ST constituents are added.","Limit-up/down queues, suspensions, market impact and minimum RMB 5 commission are not fully modeled.","Short histories are retained and flagged; they are not silently treated as full-length comparisons.","Returns are historical simulations, not forecasts or guarantees."]},
       "broadMarketReference":{"code":broad_code,"source":broad_source,"bars":len(broad_bars),"firstDate":broad_bars[0].get("date") if broad_bars else None,"lastDate":broad_bars[-1].get("date") if broad_bars else None},
