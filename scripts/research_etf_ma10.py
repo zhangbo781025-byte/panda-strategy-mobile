@@ -595,7 +595,8 @@ def main():
                 "The 588110 market regime is an optional broad technology-market filter, not a universal ETF benchmark."
             ]
         },
-        "baselinePureMA10Top4": baseline_result,\n        "stopLossResearch": {"method": "Same ETF-specific MA10x2 entry filters, matched config and transaction costs; close-based stop confirmation and next-session-open execution.", "rounds": [{"round": x["round"], "tested": x["tested"]} for x in stop_rounds], "variantsTested": len(stop_all), "top30BySharpe": stop_ranked[:30], "allResults": stop_all},
+        "baselinePureMA10Top4": baseline_result,
+        "stopLossResearch": {"method": "Same ETF-specific MA10x2 entry filters, matched config and transaction costs; close-based stop confirmation and next-session-open execution.", "rounds": [{"round": x["round"], "tested": x["tested"]} for x in stop_rounds], "variantsTested": len(stop_all), "top30BySharpe": stop_ranked[:30], "allResults": stop_all},
         "configurationsTested": len(configs) + len(fine_configs) + len(precision_configs) + len(local_configs) + len(v32_configs) + len(v33_configs) + len(v34_configs),
         "precisionConfigurationsTested": len(precision_configs),
         "localRefinementConfigurationsTested": len(local_configs),
