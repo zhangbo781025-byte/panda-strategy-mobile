@@ -1,10 +1,5 @@
 name: Walk-forward Optimize Panda Top4 Strategy
 on:
-  push:
-    paths:
-      - "stock-pool-data.json"
-      - "scripts/optimize_stock_pool.py"
-      - ".github/workflows/optimize-stock-pool.yml"
   workflow_dispatch:
 permissions:
   contents: write

@@ -1,14 +1,6 @@
 name: MA10 Walk-Forward Research
 on:
-  push:
-    branches: [main]
-    paths:
-      - 'scripts/research_ma10_walkforward.py'
-      - '.github/workflows/ma10-walkforward.yml'
-      - 'stock-pool-data.json'
   workflow_dispatch:
-  schedule:
-    - cron: '30 16 * * 1-5'
 permissions:
   contents: write
 concurrency:
