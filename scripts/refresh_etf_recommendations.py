@@ -6,6 +6,7 @@ unadjusted fallback data is clearly marked and cannot emit formal MA10 trade sig
 """
 import concurrent.futures
 import datetime as dt
+import statistics
 import json
 import math
 import sys
@@ -503,6 +504,72 @@ def calculate(item, bars):
             "dataSource": bars[-1].get("source", "未知"), "adjustment": bars[-1].get("adjustment", "未知"), "history": bars}
 
 
+def add_active_strategy_signals(results):
+    """Apply the selected ETF-only filters and 2.3% close-confirmed stop metadata."""
+    market = next((x for x in results if str(x.get("code")) == "588110"), None)
+    market_gate = False
+    if market and market.get("adjustment") == "前复权":
+        c = [float(x["close"]) for x in market.get("history", [])]
+        if len(c) >= 21:
+            ma10 = sum(c[-10:]) / 10
+            prev_ma10 = sum(c[-11:-1]) / 10
+            ma20 = sum(c[-20:]) / 20
+            market_gate = c[-1] > ma10 and c[-2] > prev_ma10 and c[-1] > ma20
+    for item in results:
+        bars = item.get("history") or []
+        c = [float(x["close"]) for x in bars]
+        v = [float(x.get("volume") or 0) for x in bars]
+        a = [float(x.get("amount") or 0) for x in bars]
+        if len(c) < 61:
+            item.update({"strategyEligible": False, "buySignal": False, "sellSignal": False,
+                         "strategyReason": "有效历史不足61根"})
+            continue
+        ma10 = sum(c[-10:]) / 10
+        prev_ma10 = sum(c[-11:-1]) / 10
+        ma20 = sum(c[-20:]) / 20
+        amount20 = sum(a[-21:-1]) / 20
+        amount_ratio = a[-1] / amount20 if amount20 > 0 else None
+        volume20 = sum(v[-21:-1]) / 20
+        volume_ratio = v[-1] / volume20 if volume20 > 0 else None
+        returns = [c[i] / c[i-1] - 1 for i in range(len(c)-20, len(c)) if c[i-1] > 0]
+        vol = statistics.pstdev(returns) * math.sqrt(250) * 100 if len(returns) == 20 else None
+        bar = bars[-1]
+        high, low = float(bar.get("high") or c[-1]), float(bar.get("low") or c[-1])
+        clv = (c[-1] - low) / (high - low) if high > low else 0.5
+        r10 = (c[-1] / c[-11] - 1) * 100
+        score = 0.10 * item["r5"] + 0.25 * r10 + 0.65 * item["r20"]
+        adjusted = item.get("adjustment") == "前复权"
+        filters = {
+            "adjusted": adjusted,
+            "amount20": amount20 >= 25_000_000,
+            "amountRatio": amount_ratio is not None and amount_ratio >= 0.9,
+            "volatility": vol is not None and vol <= 43,
+            "aboveMA20": c[-1] > ma20,
+            "volumeRatio": volume_ratio is not None and volume_ratio >= 1.1,
+            "clv": clv >= 0.55,
+        }
+        eligible = all(filters.values())
+        above_two = c[-2] > prev_ma10 and c[-1] > ma10
+        below_two = c[-2] < prev_ma10 and c[-1] < ma10
+        buy = eligible and above_two and market_gate
+        sell = adjusted and below_two
+        reasons = [key for key, passed in filters.items() if not passed]
+        if not above_two:
+            reasons.append("MA10双日未确认")
+        if not market_gate:
+            reasons.append("588110市场准入未通过")
+        item.update({
+            "r10": r10, "strategyScore": round(score, 4), "score": round(score, 4),
+            "amount20Cny": amount20, "amountRatio": amount_ratio,
+            "volumeRatio": volume_ratio, "volatility": vol, "clv": clv,
+            "strategyEligible": eligible, "marketGate": market_gate,
+            "buySignal": buy, "sellSignal": sell,
+            "signal": "买入信号" if buy else ("卖出信号" if sell else ("筛选通过·等待确认" if eligible else "策略筛选未通过")),
+            "signalReason": "ETF MA10双日确认、MA20、量价筛选及588110准入全部通过" if buy else ("连续两日收盘跌破MA10，次日开盘退出" if sell else ("；".join(reasons) or "等待MA10双日确认")),
+            "stopLossPct": 2.3
+        })
+    return market_gate
+
 def main():
     results, failures = [], []
     with concurrent.futures.ThreadPoolExecutor(max_workers=4) as pool:
@@ -520,7 +587,8 @@ def main():
         for failure in failures:
             print(f"{failure['code']} {failure['name']}: {failure['error']}", file=sys.stderr)
         return 1
-    results.sort(key=lambda x: x["score"], reverse=True)
+    market_gate = add_active_strategy_signals(results)
+    results.sort(key=lambda x: (bool(x.get("strategyEligible")), float(x.get("score") or -999)), reverse=True)
     dates = sorted(x["asOf"] for x in results)
     source_counts = {}
     for item in results:
@@ -528,7 +596,9 @@ def main():
     payload = {
         "ok": True, "asOf": dates[0], "generatedAt": dt.datetime.now(dt.timezone.utc).isoformat(),
         "basis": "GitHub Actions直连行情源；优先东方财富前复权日线，备用源明确标记",
-        "method": "45%动量 + 30%趋势 + 15%近20日成交额流动性 - 波动惩罚；只作候选排序，不等于买入信号",
+        "method": "当前ETF策略：MA10双日确认+MA20+588110市场准入；5/10/20日收益权重10/25/65；20日均额≥2500万元、成交额比≥0.9、年化波动≤43%、量比≥1.1、CLV≥0.55；固定2.3%收盘确认止损",
+        "activeStrategyVersion": "panda-active-strategy.2026.12.31.1",
+        "marketGate": market_gate,
         "items": results, "unavailable": [], "sourceSummary": source_counts,
         "coverage": {"valid": len(results), "total": 44}
     }
