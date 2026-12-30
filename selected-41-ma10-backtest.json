@@ -1,6 +1,6 @@
 {
-  "version": "selected-41-ma10.7.0",
-  "generatedAt": "2026-12-30T01:19:41.190335+00:00",
+  "version": "selected-41-ma10.8.0",
+  "generatedAt": "2026-12-30T01:29:09.077886+00:00",
   "dataAsOf": "2026-12-29",
   "requestedCount": 41,
   "testedCount": 41,
@@ -311,7 +311,7 @@
       "slippageEachSide": 0.001
     },
     "execution": "Next-session open; opening-gap filter uses 19.5% for ChiNext/STAR and 9.5% for main-board stocks; per-stock independent 100%-capital normalized simulation, idle cash otherwise. Each stock is a separate standalone backtest, not a combined portfolio.",
-    "data": "Forward-adjusted daily OHLCV and turnover from repository stock-pool-data.json; actual turnover ratio requires adequate valid daily turnover observations. Market regime gates use the repository 588110 marketVane daily series and its point-in-time MA20/MA60.",
+    "data": "Forward-adjusted daily OHLCV and turnover from repository stock-pool-data.json; actual turnover ratio requires adequate valid daily turnover observations. 588110 marketVane tests are kept separate from broad-market tests. Broad-market reference is validated CSI All Share (000985), falling back to Shanghai Composite (000001), aligned to stock dates; bull regime requires close>MA60, MA20>MA60, and MA20 above its 5-session-prior MA20.",
     "limitations": [
       "The 41 names are a user-selected current watchlist, not a point-in-time historical universe; survivorship bias remains.",
       "No historical delisted/ST constituents are added.",
@@ -319,6 +319,13 @@
       "Short histories are retained and flagged; they are not silently treated as full-length comparisons.",
       "Returns are historical simulations, not forecasts or guarantees."
     ]
+  },
+  "broadMarketReference": {
+    "code": "000001",
+    "source": "东方财富",
+    "bars": 760,
+    "firstDate": "2023-11-14",
+    "lastDate": "2026-12-30"
   },
   "filters": [
     "MA10双日基准",
@@ -361,7 +368,19 @@
     "RSI47-66+阳线放量",
     "量比1.2-1.8+MACD多头",
     "RSI47-66+量比1.2-1.8+MACD柱改善",
-    "RSI47-66+换手比1.3-1.8+MACD柱改善"
+    "RSI47-66+换手比1.3-1.8+MACD柱改善",
+    "RSI47-66+收盘位置>=0.70",
+    "RSI47-66+收盘位置>=0.80",
+    "RSI47-66+阳线实体>=0.5ATR",
+    "RSI47-66+MA10乖离0-3%",
+    "RSI47-66+5日涨幅0-8%",
+    "RSI47-66+收盘位置>=0.70+量比1.2-1.8",
+    "RSI47-66+收盘位置>=0.70+换手比1.3-1.8",
+    "RSI47-66+阳线实体>=0.5ATR+量比1.2-1.8",
+    "RSI47-66+个股趋势+收盘位置>=0.70",
+    "仅中证全指/上证牛市环境+MA10",
+    "V9+中证全指/上证牛市环境",
+    "RSI47-66+量比1.2-1.8+中证全指/上证牛市"
   ],
   "independentFactorTests": [
     "仅量比1.2-1.8",
@@ -377,7 +396,17 @@
     "RSI47-66+阳线放量",
     "量比1.2-1.8+MACD多头",
     "RSI47-66+量比1.2-1.8+MACD柱改善",
-    "RSI47-66+换手比1.3-1.8+MACD柱改善"
+    "RSI47-66+换手比1.3-1.8+MACD柱改善",
+    "RSI47-66+收盘位置>=0.70",
+    "RSI47-66+收盘位置>=0.80",
+    "RSI47-66+阳线实体>=0.5ATR",
+    "RSI47-66+MA10乖离0-3%",
+    "RSI47-66+5日涨幅0-8%",
+    "RSI47-66+收盘位置>=0.70+量比1.2-1.8",
+    "RSI47-66+收盘位置>=0.70+换手比1.3-1.8",
+    "RSI47-66+阳线实体>=0.5ATR+量比1.2-1.8",
+    "RSI47-66+个股趋势+收盘位置>=0.70",
+    "RSI47-66+量比1.2-1.8+中证全指/上证牛市"
   ],
   "summaryByFilter": {
     "MA10双日基准": {
@@ -789,6 +818,126 @@
       "medianMaxDrawdownPct": -15.02,
       "medianSharpe": 0.362,
       "totalTrades": 218
+    },
+    "RSI47-66+收盘位置>=0.70": {
+      "stocksTested": 41,
+      "positiveStocks": 17,
+      "medianTotalReturnPct": -5.0,
+      "meanTotalReturnPct": 9.3,
+      "medianAnnualizedReturnPct": -1.69,
+      "medianMaxDrawdownPct": -20.65,
+      "medianSharpe": -0.051,
+      "totalTrades": 479
+    },
+    "RSI47-66+收盘位置>=0.80": {
+      "stocksTested": 41,
+      "positiveStocks": 19,
+      "medianTotalReturnPct": -0.81,
+      "meanTotalReturnPct": 3.03,
+      "medianAnnualizedReturnPct": -0.27,
+      "medianMaxDrawdownPct": -19.83,
+      "medianSharpe": -0.007,
+      "totalTrades": 324
+    },
+    "RSI47-66+阳线实体>=0.5ATR": {
+      "stocksTested": 41,
+      "positiveStocks": 17,
+      "medianTotalReturnPct": -2.2,
+      "meanTotalReturnPct": 3.98,
+      "medianAnnualizedReturnPct": -0.74,
+      "medianMaxDrawdownPct": -20.95,
+      "medianSharpe": 0.022,
+      "totalTrades": 368
+    },
+    "RSI47-66+MA10乖离0-3%": {
+      "stocksTested": 41,
+      "positiveStocks": 20,
+      "medianTotalReturnPct": 0.0,
+      "meanTotalReturnPct": 7.22,
+      "medianAnnualizedReturnPct": 0.0,
+      "medianMaxDrawdownPct": -25.86,
+      "medianSharpe": 0.078,
+      "totalTrades": 779
+    },
+    "RSI47-66+5日涨幅0-8%": {
+      "stocksTested": 41,
+      "positiveStocks": 22,
+      "medianTotalReturnPct": 2.4,
+      "meanTotalReturnPct": 26.61,
+      "medianAnnualizedReturnPct": 0.79,
+      "medianMaxDrawdownPct": -28.72,
+      "medianSharpe": 0.167,
+      "totalTrades": 903
+    },
+    "RSI47-66+收盘位置>=0.70+量比1.2-1.8": {
+      "stocksTested": 41,
+      "positiveStocks": 19,
+      "medianTotalReturnPct": -0.12,
+      "meanTotalReturnPct": 4.97,
+      "medianAnnualizedReturnPct": -0.04,
+      "medianMaxDrawdownPct": -13.3,
+      "medianSharpe": 0.029,
+      "totalTrades": 156
+    },
+    "RSI47-66+收盘位置>=0.70+换手比1.3-1.8": {
+      "stocksTested": 41,
+      "positiveStocks": 17,
+      "medianTotalReturnPct": -0.06,
+      "meanTotalReturnPct": 4.44,
+      "medianAnnualizedReturnPct": -0.02,
+      "medianMaxDrawdownPct": -9.39,
+      "medianSharpe": 0.022,
+      "totalTrades": 110
+    },
+    "RSI47-66+阳线实体>=0.5ATR+量比1.2-1.8": {
+      "stocksTested": 41,
+      "positiveStocks": 20,
+      "medianTotalReturnPct": 0.0,
+      "meanTotalReturnPct": 7.06,
+      "medianAnnualizedReturnPct": 0.0,
+      "medianMaxDrawdownPct": -13.14,
+      "medianSharpe": 0.074,
+      "totalTrades": 167
+    },
+    "RSI47-66+个股趋势+收盘位置>=0.70": {
+      "stocksTested": 41,
+      "positiveStocks": 15,
+      "medianTotalReturnPct": -4.04,
+      "meanTotalReturnPct": 2.86,
+      "medianAnnualizedReturnPct": -1.36,
+      "medianMaxDrawdownPct": -13.3,
+      "medianSharpe": -0.163,
+      "totalTrades": 192
+    },
+    "仅中证全指/上证牛市环境+MA10": {
+      "stocksTested": 41,
+      "positiveStocks": 22,
+      "medianTotalReturnPct": 0.74,
+      "meanTotalReturnPct": 8.9,
+      "medianAnnualizedReturnPct": 0.25,
+      "medianMaxDrawdownPct": -24.18,
+      "medianSharpe": 0.137,
+      "totalTrades": 607
+    },
+    "V9+中证全指/上证牛市环境": {
+      "stocksTested": 41,
+      "positiveStocks": 23,
+      "medianTotalReturnPct": 2.25,
+      "meanTotalReturnPct": 11.5,
+      "medianAnnualizedReturnPct": 0.74,
+      "medianMaxDrawdownPct": -11.38,
+      "medianSharpe": 0.136,
+      "totalTrades": 144
+    },
+    "RSI47-66+量比1.2-1.8+中证全指/上证牛市": {
+      "stocksTested": 41,
+      "positiveStocks": 26,
+      "medianTotalReturnPct": 3.76,
+      "meanTotalReturnPct": 10.41,
+      "medianAnnualizedReturnPct": 1.23,
+      "medianMaxDrawdownPct": -11.33,
+      "medianSharpe": 0.245,
+      "totalTrades": 144
     }
   },
   "summaryByFilterFullHistoryOnly": {
@@ -1160,6 +1309,114 @@
       "medianMaxDrawdownPct": -16.07,
       "medianSharpe": 0.358,
       "totalTrades": 217
+    },
+    "RSI47-66+收盘位置>=0.70": {
+      "stocksTested": 39,
+      "positiveStocks": 16,
+      "medianTotalReturnPct": -5.31,
+      "meanTotalReturnPct": 9.26,
+      "medianMaxDrawdownPct": -22.99,
+      "medianSharpe": -0.056,
+      "totalTrades": 478
+    },
+    "RSI47-66+收盘位置>=0.80": {
+      "stocksTested": 39,
+      "positiveStocks": 18,
+      "medianTotalReturnPct": -3.87,
+      "meanTotalReturnPct": 2.67,
+      "medianMaxDrawdownPct": -20.76,
+      "medianSharpe": -0.043,
+      "totalTrades": 323
+    },
+    "RSI47-66+阳线实体>=0.5ATR": {
+      "stocksTested": 39,
+      "positiveStocks": 16,
+      "medianTotalReturnPct": -3.61,
+      "meanTotalReturnPct": 3.66,
+      "medianMaxDrawdownPct": -22.51,
+      "medianSharpe": 0.002,
+      "totalTrades": 367
+    },
+    "RSI47-66+MA10乖离0-3%": {
+      "stocksTested": 39,
+      "positiveStocks": 20,
+      "medianTotalReturnPct": 1.14,
+      "meanTotalReturnPct": 7.81,
+      "medianMaxDrawdownPct": -26.0,
+      "medianSharpe": 0.113,
+      "totalTrades": 778
+    },
+    "RSI47-66+5日涨幅0-8%": {
+      "stocksTested": 39,
+      "positiveStocks": 22,
+      "medianTotalReturnPct": 4.57,
+      "meanTotalReturnPct": 28.52,
+      "medianMaxDrawdownPct": -28.76,
+      "medianSharpe": 0.171,
+      "totalTrades": 902
+    },
+    "RSI47-66+收盘位置>=0.70+量比1.2-1.8": {
+      "stocksTested": 39,
+      "positiveStocks": 18,
+      "medianTotalReturnPct": -0.47,
+      "meanTotalReturnPct": 4.71,
+      "medianMaxDrawdownPct": -15.04,
+      "medianSharpe": 0.025,
+      "totalTrades": 155
+    },
+    "RSI47-66+收盘位置>=0.70+换手比1.3-1.8": {
+      "stocksTested": 39,
+      "positiveStocks": 16,
+      "medianTotalReturnPct": -0.27,
+      "meanTotalReturnPct": 4.15,
+      "medianMaxDrawdownPct": -9.54,
+      "medianSharpe": 0.019,
+      "totalTrades": 109
+    },
+    "RSI47-66+阳线实体>=0.5ATR+量比1.2-1.8": {
+      "stocksTested": 39,
+      "positiveStocks": 19,
+      "medianTotalReturnPct": 0.0,
+      "meanTotalReturnPct": 6.9,
+      "medianMaxDrawdownPct": -14.07,
+      "medianSharpe": 0.066,
+      "totalTrades": 166
+    },
+    "RSI47-66+个股趋势+收盘位置>=0.70": {
+      "stocksTested": 39,
+      "positiveStocks": 15,
+      "medianTotalReturnPct": -4.09,
+      "meanTotalReturnPct": 3.0,
+      "medianMaxDrawdownPct": -13.89,
+      "medianSharpe": -0.163,
+      "totalTrades": 192
+    },
+    "仅中证全指/上证牛市环境+MA10": {
+      "stocksTested": 39,
+      "positiveStocks": 22,
+      "medianTotalReturnPct": 1.86,
+      "meanTotalReturnPct": 9.36,
+      "medianMaxDrawdownPct": -24.31,
+      "medianSharpe": 0.137,
+      "totalTrades": 607
+    },
+    "V9+中证全指/上证牛市环境": {
+      "stocksTested": 39,
+      "positiveStocks": 23,
+      "medianTotalReturnPct": 2.33,
+      "meanTotalReturnPct": 12.09,
+      "medianMaxDrawdownPct": -11.67,
+      "medianSharpe": 0.136,
+      "totalTrades": 144
+    },
+    "RSI47-66+量比1.2-1.8+中证全指/上证牛市": {
+      "stocksTested": 39,
+      "positiveStocks": 26,
+      "medianTotalReturnPct": 4.64,
+      "meanTotalReturnPct": 10.94,
+      "medianMaxDrawdownPct": -11.67,
+      "medianSharpe": 0.245,
+      "totalTrades": 144
     }
   },
   "fullHistoryStockCount": 39,
@@ -14612,6 +14869,126 @@
           "winRatePct": 25.0,
           "profitFactor": 1.405,
           "filteredSignalsSkipped": 41
+        },
+        "RSI47-66+收盘位置>=0.70": {
+          "totalReturnPct": -5.0,
+          "annualizedReturnPct": -1.69,
+          "maxDrawdownPct": -13.44,
+          "sharpe": -0.102,
+          "trades": 11,
+          "winRatePct": 45.45,
+          "profitFactor": 0.759,
+          "filteredSignalsSkipped": 36
+        },
+        "RSI47-66+收盘位置>=0.80": {
+          "totalReturnPct": 1.3,
+          "annualizedReturnPct": 0.43,
+          "maxDrawdownPct": -9.57,
+          "sharpe": 0.095,
+          "trades": 7,
+          "winRatePct": 57.14,
+          "profitFactor": 1.165,
+          "filteredSignalsSkipped": 41
+        },
+        "RSI47-66+阳线实体>=0.5ATR": {
+          "totalReturnPct": 0.87,
+          "annualizedReturnPct": 0.29,
+          "maxDrawdownPct": -13.11,
+          "sharpe": 0.077,
+          "trades": 8,
+          "winRatePct": 50.0,
+          "profitFactor": 1.104,
+          "filteredSignalsSkipped": 40
+        },
+        "RSI47-66+MA10乖离0-3%": {
+          "totalReturnPct": -11.66,
+          "annualizedReturnPct": -4.03,
+          "maxDrawdownPct": -27.9,
+          "sharpe": -0.143,
+          "trades": 28,
+          "winRatePct": 32.14,
+          "profitFactor": 0.836,
+          "filteredSignalsSkipped": 15
+        },
+        "RSI47-66+5日涨幅0-8%": {
+          "totalReturnPct": -17.06,
+          "annualizedReturnPct": -6.02,
+          "maxDrawdownPct": -28.69,
+          "sharpe": -0.231,
+          "trades": 31,
+          "winRatePct": 32.26,
+          "profitFactor": 0.78,
+          "filteredSignalsSkipped": 11
+        },
+        "RSI47-66+收盘位置>=0.70+量比1.2-1.8": {
+          "totalReturnPct": 2.67,
+          "annualizedReturnPct": 0.88,
+          "maxDrawdownPct": -8.27,
+          "sharpe": 0.16,
+          "trades": 3,
+          "winRatePct": 66.67,
+          "profitFactor": 1.751,
+          "filteredSignalsSkipped": 45
+        },
+        "RSI47-66+收盘位置>=0.70+换手比1.3-1.8": {
+          "totalReturnPct": 0.0,
+          "annualizedReturnPct": 0.0,
+          "maxDrawdownPct": 0.0,
+          "sharpe": null,
+          "trades": 0,
+          "winRatePct": 0,
+          "profitFactor": null,
+          "filteredSignalsSkipped": 48
+        },
+        "RSI47-66+阳线实体>=0.5ATR+量比1.2-1.8": {
+          "totalReturnPct": 0.75,
+          "annualizedReturnPct": 0.25,
+          "maxDrawdownPct": -7.48,
+          "sharpe": 0.074,
+          "trades": 2,
+          "winRatePct": 50.0,
+          "profitFactor": 1.247,
+          "filteredSignalsSkipped": 46
+        },
+        "RSI47-66+个股趋势+收盘位置>=0.70": {
+          "totalReturnPct": -5.82,
+          "annualizedReturnPct": -1.97,
+          "maxDrawdownPct": -11.42,
+          "sharpe": -0.196,
+          "trades": 5,
+          "winRatePct": 40.0,
+          "profitFactor": 0.536,
+          "filteredSignalsSkipped": 42
+        },
+        "仅中证全指/上证牛市环境+MA10": {
+          "totalReturnPct": 3.72,
+          "annualizedReturnPct": 1.22,
+          "maxDrawdownPct": -26.99,
+          "sharpe": 0.157,
+          "trades": 15,
+          "winRatePct": 40.0,
+          "profitFactor": 1.197,
+          "filteredSignalsSkipped": 29
+        },
+        "V9+中证全指/上证牛市环境": {
+          "totalReturnPct": 12.95,
+          "annualizedReturnPct": 4.12,
+          "maxDrawdownPct": -7.14,
+          "sharpe": 0.598,
+          "trades": 3,
+          "winRatePct": 66.67,
+          "profitFactor": 4.654,
+          "filteredSignalsSkipped": 43
+        },
+        "RSI47-66+量比1.2-1.8+中证全指/上证牛市": {
+          "totalReturnPct": 15.09,
+          "annualizedReturnPct": 4.78,
+          "maxDrawdownPct": -7.93,
+          "sharpe": 0.59,
+          "trades": 4,
+          "winRatePct": 75.0,
+          "profitFactor": 5.188,
+          "filteredSignalsSkipped": 42
         }
       }
     },
@@ -15034,6 +15411,126 @@
           "winRatePct": 20.0,
           "profitFactor": 0.51,
           "filteredSignalsSkipped": 41
+        },
+        "RSI47-66+收盘位置>=0.70": {
+          "totalReturnPct": -24.19,
+          "annualizedReturnPct": -8.79,
+          "maxDrawdownPct": -24.96,
+          "sharpe": -1.213,
+          "trades": 17,
+          "winRatePct": 5.88,
+          "profitFactor": 0.02,
+          "filteredSignalsSkipped": 28
+        },
+        "RSI47-66+收盘位置>=0.80": {
+          "totalReturnPct": -21.34,
+          "annualizedReturnPct": -7.66,
+          "maxDrawdownPct": -22.48,
+          "sharpe": -1.093,
+          "trades": 15,
+          "winRatePct": 6.67,
+          "profitFactor": 0.023,
+          "filteredSignalsSkipped": 30
+        },
+        "RSI47-66+阳线实体>=0.5ATR": {
+          "totalReturnPct": -21.04,
+          "annualizedReturnPct": -7.54,
+          "maxDrawdownPct": -22.51,
+          "sharpe": -0.989,
+          "trades": 15,
+          "winRatePct": 13.33,
+          "profitFactor": 0.109,
+          "filteredSignalsSkipped": 30
+        },
+        "RSI47-66+MA10乖离0-3%": {
+          "totalReturnPct": 6.5,
+          "annualizedReturnPct": 2.11,
+          "maxDrawdownPct": -19.96,
+          "sharpe": 0.226,
+          "trades": 31,
+          "winRatePct": 38.71,
+          "profitFactor": 1.241,
+          "filteredSignalsSkipped": 11
+        },
+        "RSI47-66+5日涨幅0-8%": {
+          "totalReturnPct": -3.15,
+          "annualizedReturnPct": -1.06,
+          "maxDrawdownPct": -22.84,
+          "sharpe": -0.014,
+          "trades": 30,
+          "winRatePct": 33.33,
+          "profitFactor": 0.957,
+          "filteredSignalsSkipped": 12
+        },
+        "RSI47-66+收盘位置>=0.70+量比1.2-1.8": {
+          "totalReturnPct": -7.34,
+          "annualizedReturnPct": -2.5,
+          "maxDrawdownPct": -8.8,
+          "sharpe": -0.774,
+          "trades": 5,
+          "winRatePct": 0.0,
+          "profitFactor": null,
+          "filteredSignalsSkipped": 41
+        },
+        "RSI47-66+收盘位置>=0.70+换手比1.3-1.8": {
+          "totalReturnPct": -5.37,
+          "annualizedReturnPct": -1.81,
+          "maxDrawdownPct": -6.12,
+          "sharpe": -0.598,
+          "trades": 4,
+          "winRatePct": 0.0,
+          "profitFactor": null,
+          "filteredSignalsSkipped": 42
+        },
+        "RSI47-66+阳线实体>=0.5ATR+量比1.2-1.8": {
+          "totalReturnPct": -3.0,
+          "annualizedReturnPct": -1.01,
+          "maxDrawdownPct": -6.59,
+          "sharpe": -0.275,
+          "trades": 4,
+          "winRatePct": 25.0,
+          "profitFactor": 0.433,
+          "filteredSignalsSkipped": 42
+        },
+        "RSI47-66+个股趋势+收盘位置>=0.70": {
+          "totalReturnPct": -15.26,
+          "annualizedReturnPct": -5.35,
+          "maxDrawdownPct": -16.12,
+          "sharpe": -0.945,
+          "trades": 10,
+          "winRatePct": 10.0,
+          "profitFactor": 0.034,
+          "filteredSignalsSkipped": 36
+        },
+        "仅中证全指/上证牛市环境+MA10": {
+          "totalReturnPct": -6.81,
+          "annualizedReturnPct": -2.31,
+          "maxDrawdownPct": -13.62,
+          "sharpe": -0.278,
+          "trades": 13,
+          "winRatePct": 30.77,
+          "profitFactor": 0.571,
+          "filteredSignalsSkipped": 31
+        },
+        "V9+中证全指/上证牛市环境": {
+          "totalReturnPct": -2.81,
+          "annualizedReturnPct": -0.94,
+          "maxDrawdownPct": -4.34,
+          "sharpe": -0.348,
+          "trades": 3,
+          "winRatePct": 0.0,
+          "profitFactor": null,
+          "filteredSignalsSkipped": 43
+        },
+        "RSI47-66+量比1.2-1.8+中证全指/上证牛市": {
+          "totalReturnPct": -2.81,
+          "annualizedReturnPct": -0.94,
+          "maxDrawdownPct": -4.34,
+          "sharpe": -0.348,
+          "trades": 3,
+          "winRatePct": 0.0,
+          "profitFactor": null,
+          "filteredSignalsSkipped": 43
         }
       }
     },
@@ -15456,6 +15953,126 @@
           "winRatePct": 25.0,
           "profitFactor": 0.294,
           "filteredSignalsSkipped": 34
+        },
+        "RSI47-66+收盘位置>=0.70": {
+          "totalReturnPct": -36.49,
+          "annualizedReturnPct": -13.99,
+          "maxDrawdownPct": -36.77,
+          "sharpe": -0.857,
+          "trades": 17,
+          "winRatePct": 23.53,
+          "profitFactor": 0.241,
+          "filteredSignalsSkipped": 24
+        },
+        "RSI47-66+收盘位置>=0.80": {
+          "totalReturnPct": -30.39,
+          "annualizedReturnPct": -11.33,
+          "maxDrawdownPct": -30.7,
+          "sharpe": -0.748,
+          "trades": 12,
+          "winRatePct": 25.0,
+          "profitFactor": 0.249,
+          "filteredSignalsSkipped": 29
+        },
+        "RSI47-66+阳线实体>=0.5ATR": {
+          "totalReturnPct": -27.77,
+          "annualizedReturnPct": -10.24,
+          "maxDrawdownPct": -30.24,
+          "sharpe": -0.668,
+          "trades": 13,
+          "winRatePct": 30.77,
+          "profitFactor": 0.31,
+          "filteredSignalsSkipped": 28
+        },
+        "RSI47-66+MA10乖离0-3%": {
+          "totalReturnPct": -3.23,
+          "annualizedReturnPct": -1.08,
+          "maxDrawdownPct": -25.86,
+          "sharpe": 0.031,
+          "trades": 18,
+          "winRatePct": 33.33,
+          "profitFactor": 1.011,
+          "filteredSignalsSkipped": 22
+        },
+        "RSI47-66+5日涨幅0-8%": {
+          "totalReturnPct": -10.81,
+          "annualizedReturnPct": -3.73,
+          "maxDrawdownPct": -30.74,
+          "sharpe": -0.072,
+          "trades": 24,
+          "winRatePct": 33.33,
+          "profitFactor": 0.893,
+          "filteredSignalsSkipped": 14
+        },
+        "RSI47-66+收盘位置>=0.70+量比1.2-1.8": {
+          "totalReturnPct": -9.23,
+          "annualizedReturnPct": -3.17,
+          "maxDrawdownPct": -15.05,
+          "sharpe": -0.253,
+          "trades": 7,
+          "winRatePct": 42.86,
+          "profitFactor": 0.529,
+          "filteredSignalsSkipped": 35
+        },
+        "RSI47-66+收盘位置>=0.70+换手比1.3-1.8": {
+          "totalReturnPct": -9.48,
+          "annualizedReturnPct": -3.25,
+          "maxDrawdownPct": -13.26,
+          "sharpe": -0.299,
+          "trades": 5,
+          "winRatePct": 40.0,
+          "profitFactor": 0.452,
+          "filteredSignalsSkipped": 37
+        },
+        "RSI47-66+阳线实体>=0.5ATR+量比1.2-1.8": {
+          "totalReturnPct": -15.94,
+          "annualizedReturnPct": -5.6,
+          "maxDrawdownPct": -18.26,
+          "sharpe": -0.393,
+          "trades": 9,
+          "winRatePct": 33.33,
+          "profitFactor": 0.38,
+          "filteredSignalsSkipped": 33
+        },
+        "RSI47-66+个股趋势+收盘位置>=0.70": {
+          "totalReturnPct": -4.12,
+          "annualizedReturnPct": -1.39,
+          "maxDrawdownPct": -13.89,
+          "sharpe": -0.165,
+          "trades": 4,
+          "winRatePct": 50.0,
+          "profitFactor": 0.616,
+          "filteredSignalsSkipped": 38
+        },
+        "仅中证全指/上证牛市环境+MA10": {
+          "totalReturnPct": -25.19,
+          "annualizedReturnPct": -9.19,
+          "maxDrawdownPct": -36.82,
+          "sharpe": -0.35,
+          "trades": 18,
+          "winRatePct": 38.89,
+          "profitFactor": 0.54,
+          "filteredSignalsSkipped": 24
+        },
+        "V9+中证全指/上证牛市环境": {
+          "totalReturnPct": -11.31,
+          "annualizedReturnPct": -3.91,
+          "maxDrawdownPct": -15.99,
+          "sharpe": -0.375,
+          "trades": 7,
+          "winRatePct": 28.57,
+          "profitFactor": 0.276,
+          "filteredSignalsSkipped": 35
+        },
+        "RSI47-66+量比1.2-1.8+中证全指/上证牛市": {
+          "totalReturnPct": -11.31,
+          "annualizedReturnPct": -3.91,
+          "maxDrawdownPct": -15.99,
+          "sharpe": -0.375,
+          "trades": 7,
+          "winRatePct": 28.57,
+          "profitFactor": 0.276,
+          "filteredSignalsSkipped": 35
         }
       }
     },
@@ -15878,6 +16495,126 @@
           "winRatePct": 14.29,
           "profitFactor": 0.244,
           "filteredSignalsSkipped": 39
+        },
+        "RSI47-66+收盘位置>=0.70": {
+          "totalReturnPct": -14.44,
+          "annualizedReturnPct": -5.05,
+          "maxDrawdownPct": -18.03,
+          "sharpe": -0.787,
+          "trades": 18,
+          "winRatePct": 16.67,
+          "profitFactor": 0.355,
+          "filteredSignalsSkipped": 26
+        },
+        "RSI47-66+收盘位置>=0.80": {
+          "totalReturnPct": -8.09,
+          "annualizedReturnPct": -2.76,
+          "maxDrawdownPct": -14.26,
+          "sharpe": -0.462,
+          "trades": 12,
+          "winRatePct": 16.67,
+          "profitFactor": 0.504,
+          "filteredSignalsSkipped": 34
+        },
+        "RSI47-66+阳线实体>=0.5ATR": {
+          "totalReturnPct": -7.5,
+          "annualizedReturnPct": -2.56,
+          "maxDrawdownPct": -15.02,
+          "sharpe": -0.403,
+          "trades": 12,
+          "winRatePct": 16.67,
+          "profitFactor": 0.524,
+          "filteredSignalsSkipped": 34
+        },
+        "RSI47-66+MA10乖离0-3%": {
+          "totalReturnPct": -24.5,
+          "annualizedReturnPct": -8.91,
+          "maxDrawdownPct": -26.87,
+          "sharpe": -1.273,
+          "trades": 23,
+          "winRatePct": 13.04,
+          "profitFactor": 0.183,
+          "filteredSignalsSkipped": 20
+        },
+        "RSI47-66+5日涨幅0-8%": {
+          "totalReturnPct": -24.51,
+          "annualizedReturnPct": -8.91,
+          "maxDrawdownPct": -28.99,
+          "sharpe": -1.134,
+          "trades": 25,
+          "winRatePct": 16.0,
+          "profitFactor": 0.25,
+          "filteredSignalsSkipped": 17
+        },
+        "RSI47-66+收盘位置>=0.70+量比1.2-1.8": {
+          "totalReturnPct": -6.98,
+          "annualizedReturnPct": -2.37,
+          "maxDrawdownPct": -10.88,
+          "sharpe": -0.522,
+          "trades": 7,
+          "winRatePct": 14.29,
+          "profitFactor": 0.297,
+          "filteredSignalsSkipped": 39
+        },
+        "RSI47-66+收盘位置>=0.70+换手比1.3-1.8": {
+          "totalReturnPct": -5.3,
+          "annualizedReturnPct": -1.79,
+          "maxDrawdownPct": -9.27,
+          "sharpe": -0.413,
+          "trades": 5,
+          "winRatePct": 20.0,
+          "profitFactor": 0.361,
+          "filteredSignalsSkipped": 41
+        },
+        "RSI47-66+阳线实体>=0.5ATR+量比1.2-1.8": {
+          "totalReturnPct": -3.26,
+          "annualizedReturnPct": -1.09,
+          "maxDrawdownPct": -7.75,
+          "sharpe": -0.217,
+          "trades": 6,
+          "winRatePct": 16.67,
+          "profitFactor": 0.483,
+          "filteredSignalsSkipped": 41
+        },
+        "RSI47-66+个股趋势+收盘位置>=0.70": {
+          "totalReturnPct": -6.4,
+          "annualizedReturnPct": -2.17,
+          "maxDrawdownPct": -7.9,
+          "sharpe": -0.789,
+          "trades": 7,
+          "winRatePct": 14.29,
+          "profitFactor": 0.025,
+          "filteredSignalsSkipped": 39
+        },
+        "仅中证全指/上证牛市环境+MA10": {
+          "totalReturnPct": -14.28,
+          "annualizedReturnPct": -4.99,
+          "maxDrawdownPct": -17.21,
+          "sharpe": -0.769,
+          "trades": 16,
+          "winRatePct": 12.5,
+          "profitFactor": 0.255,
+          "filteredSignalsSkipped": 30
+        },
+        "V9+中证全指/上证牛市环境": {
+          "totalReturnPct": -7.1,
+          "annualizedReturnPct": -2.42,
+          "maxDrawdownPct": -7.1,
+          "sharpe": -0.576,
+          "trades": 5,
+          "winRatePct": 0.0,
+          "profitFactor": null,
+          "filteredSignalsSkipped": 42
+        },
+        "RSI47-66+量比1.2-1.8+中证全指/上证牛市": {
+          "totalReturnPct": -7.61,
+          "annualizedReturnPct": -2.59,
+          "maxDrawdownPct": -7.61,
+          "sharpe": -0.562,
+          "trades": 6,
+          "winRatePct": 0.0,
+          "profitFactor": null,
+          "filteredSignalsSkipped": 41
         }
       }
     },
@@ -16300,6 +17037,126 @@
           "winRatePct": 0.0,
           "profitFactor": null,
           "filteredSignalsSkipped": 45
+        },
+        "RSI47-66+收盘位置>=0.70": {
+          "totalReturnPct": -2.27,
+          "annualizedReturnPct": -0.76,
+          "maxDrawdownPct": -29.96,
+          "sharpe": 0.005,
+          "trades": 21,
+          "winRatePct": 28.57,
+          "profitFactor": 0.976,
+          "filteredSignalsSkipped": 25
+        },
+        "RSI47-66+收盘位置>=0.80": {
+          "totalReturnPct": 4.53,
+          "annualizedReturnPct": 1.48,
+          "maxDrawdownPct": -27.12,
+          "sharpe": 0.189,
+          "trades": 15,
+          "winRatePct": 33.33,
+          "profitFactor": 1.271,
+          "filteredSignalsSkipped": 34
+        },
+        "RSI47-66+阳线实体>=0.5ATR": {
+          "totalReturnPct": -11.91,
+          "annualizedReturnPct": -4.12,
+          "maxDrawdownPct": -28.88,
+          "sharpe": -0.381,
+          "trades": 17,
+          "winRatePct": 23.53,
+          "profitFactor": 0.634,
+          "filteredSignalsSkipped": 31
+        },
+        "RSI47-66+MA10乖离0-3%": {
+          "totalReturnPct": -3.67,
+          "annualizedReturnPct": -1.23,
+          "maxDrawdownPct": -37.76,
+          "sharpe": -0.0,
+          "trades": 31,
+          "winRatePct": 32.26,
+          "profitFactor": 0.972,
+          "filteredSignalsSkipped": 14
+        },
+        "RSI47-66+5日涨幅0-8%": {
+          "totalReturnPct": -9.36,
+          "annualizedReturnPct": -3.21,
+          "maxDrawdownPct": -33.05,
+          "sharpe": -0.155,
+          "trades": 29,
+          "winRatePct": 31.03,
+          "profitFactor": 0.828,
+          "filteredSignalsSkipped": 16
+        },
+        "RSI47-66+收盘位置>=0.70+量比1.2-1.8": {
+          "totalReturnPct": -6.72,
+          "annualizedReturnPct": -2.28,
+          "maxDrawdownPct": -16.89,
+          "sharpe": -0.372,
+          "trades": 7,
+          "winRatePct": 14.29,
+          "profitFactor": 0.641,
+          "filteredSignalsSkipped": 44
+        },
+        "RSI47-66+收盘位置>=0.70+换手比1.3-1.8": {
+          "totalReturnPct": -5.22,
+          "annualizedReturnPct": -1.77,
+          "maxDrawdownPct": -15.56,
+          "sharpe": -0.282,
+          "trades": 6,
+          "winRatePct": 16.67,
+          "profitFactor": 0.707,
+          "filteredSignalsSkipped": 45
+        },
+        "RSI47-66+阳线实体>=0.5ATR+量比1.2-1.8": {
+          "totalReturnPct": -6.34,
+          "annualizedReturnPct": -2.15,
+          "maxDrawdownPct": -16.55,
+          "sharpe": -0.383,
+          "trades": 7,
+          "winRatePct": 14.29,
+          "profitFactor": 0.656,
+          "filteredSignalsSkipped": 44
+        },
+        "RSI47-66+个股趋势+收盘位置>=0.70": {
+          "totalReturnPct": 2.23,
+          "annualizedReturnPct": 0.73,
+          "maxDrawdownPct": -20.97,
+          "sharpe": 0.124,
+          "trades": 9,
+          "winRatePct": 22.22,
+          "profitFactor": 1.231,
+          "filteredSignalsSkipped": 40
+        },
+        "仅中证全指/上证牛市环境+MA10": {
+          "totalReturnPct": -16.99,
+          "annualizedReturnPct": -6.0,
+          "maxDrawdownPct": -28.1,
+          "sharpe": -0.454,
+          "trades": 17,
+          "winRatePct": 29.41,
+          "profitFactor": 0.515,
+          "filteredSignalsSkipped": 32
+        },
+        "V9+中证全指/上证牛市环境": {
+          "totalReturnPct": -12.69,
+          "annualizedReturnPct": -4.41,
+          "maxDrawdownPct": -16.44,
+          "sharpe": -0.729,
+          "trades": 4,
+          "winRatePct": 0.0,
+          "profitFactor": null,
+          "filteredSignalsSkipped": 46
+        },
+        "RSI47-66+量比1.2-1.8+中证全指/上证牛市": {
+          "totalReturnPct": -12.69,
+          "annualizedReturnPct": -4.41,
+          "maxDrawdownPct": -16.44,
+          "sharpe": -0.729,
+          "trades": 4,
+          "winRatePct": 0.0,
+          "profitFactor": null,
+          "filteredSignalsSkipped": 46
         }
       }
     },
@@ -16722,6 +17579,126 @@
           "winRatePct": 40.0,
           "profitFactor": 1.861,
           "filteredSignalsSkipped": 37
+        },
+        "RSI47-66+收盘位置>=0.70": {
+          "totalReturnPct": 12.71,
+          "annualizedReturnPct": 4.05,
+          "maxDrawdownPct": -15.1,
+          "sharpe": 0.445,
+          "trades": 15,
+          "winRatePct": 33.33,
+          "profitFactor": 1.641,
+          "filteredSignalsSkipped": 24
+        },
+        "RSI47-66+收盘位置>=0.80": {
+          "totalReturnPct": 5.5,
+          "annualizedReturnPct": 1.79,
+          "maxDrawdownPct": -17.97,
+          "sharpe": 0.254,
+          "trades": 10,
+          "winRatePct": 30.0,
+          "profitFactor": 1.452,
+          "filteredSignalsSkipped": 30
+        },
+        "RSI47-66+阳线实体>=0.5ATR": {
+          "totalReturnPct": 10.36,
+          "annualizedReturnPct": 3.33,
+          "maxDrawdownPct": -16.25,
+          "sharpe": 0.397,
+          "trades": 12,
+          "winRatePct": 41.67,
+          "profitFactor": 1.614,
+          "filteredSignalsSkipped": 28
+        },
+        "RSI47-66+MA10乖离0-3%": {
+          "totalReturnPct": 29.22,
+          "annualizedReturnPct": 8.88,
+          "maxDrawdownPct": -12.97,
+          "sharpe": 0.725,
+          "trades": 27,
+          "winRatePct": 37.04,
+          "profitFactor": 1.784,
+          "filteredSignalsSkipped": 11
+        },
+        "RSI47-66+5日涨幅0-8%": {
+          "totalReturnPct": 13.45,
+          "annualizedReturnPct": 4.28,
+          "maxDrawdownPct": -12.97,
+          "sharpe": 0.413,
+          "trades": 24,
+          "winRatePct": 33.33,
+          "profitFactor": 1.42,
+          "filteredSignalsSkipped": 17
+        },
+        "RSI47-66+收盘位置>=0.70+量比1.2-1.8": {
+          "totalReturnPct": 16.04,
+          "annualizedReturnPct": 5.06,
+          "maxDrawdownPct": -7.25,
+          "sharpe": 0.8,
+          "trades": 6,
+          "winRatePct": 50.0,
+          "profitFactor": 3.185,
+          "filteredSignalsSkipped": 34
+        },
+        "RSI47-66+收盘位置>=0.70+换手比1.3-1.8": {
+          "totalReturnPct": 5.79,
+          "annualizedReturnPct": 1.89,
+          "maxDrawdownPct": -5.04,
+          "sharpe": 0.539,
+          "trades": 2,
+          "winRatePct": 50.0,
+          "profitFactor": 3.006,
+          "filteredSignalsSkipped": 40
+        },
+        "RSI47-66+阳线实体>=0.5ATR+量比1.2-1.8": {
+          "totalReturnPct": 23.22,
+          "annualizedReturnPct": 7.18,
+          "maxDrawdownPct": -7.55,
+          "sharpe": 0.97,
+          "trades": 6,
+          "winRatePct": 66.67,
+          "profitFactor": 6.114,
+          "filteredSignalsSkipped": 34
+        },
+        "RSI47-66+个股趋势+收盘位置>=0.70": {
+          "totalReturnPct": -1.9,
+          "annualizedReturnPct": -0.63,
+          "maxDrawdownPct": -11.61,
+          "sharpe": -0.103,
+          "trades": 6,
+          "winRatePct": 16.67,
+          "profitFactor": 0.894,
+          "filteredSignalsSkipped": 34
+        },
+        "仅中证全指/上证牛市环境+MA10": {
+          "totalReturnPct": 5.12,
+          "annualizedReturnPct": 1.67,
+          "maxDrawdownPct": -14.28,
+          "sharpe": 0.227,
+          "trades": 16,
+          "winRatePct": 25.0,
+          "profitFactor": 1.275,
+          "filteredSignalsSkipped": 23
+        },
+        "V9+中证全指/上证牛市环境": {
+          "totalReturnPct": 6.1,
+          "annualizedReturnPct": 1.99,
+          "maxDrawdownPct": -2.74,
+          "sharpe": 0.573,
+          "trades": 2,
+          "winRatePct": 50.0,
+          "profitFactor": 3.316,
+          "filteredSignalsSkipped": 40
+        },
+        "RSI47-66+量比1.2-1.8+中证全指/上证牛市": {
+          "totalReturnPct": 3.76,
+          "annualizedReturnPct": 1.23,
+          "maxDrawdownPct": -3.84,
+          "sharpe": 0.357,
+          "trades": 3,
+          "winRatePct": 33.33,
+          "profitFactor": 1.838,
+          "filteredSignalsSkipped": 39
         }
       }
     },
@@ -17144,6 +18121,126 @@
           "winRatePct": 20.0,
           "profitFactor": 0.481,
           "filteredSignalsSkipped": 44
+        },
+        "RSI47-66+收盘位置>=0.70": {
+          "totalReturnPct": -20.17,
+          "annualizedReturnPct": -7.21,
+          "maxDrawdownPct": -36.49,
+          "sharpe": -0.556,
+          "trades": 17,
+          "winRatePct": 29.41,
+          "profitFactor": 0.39,
+          "filteredSignalsSkipped": 28
+        },
+        "RSI47-66+收盘位置>=0.80": {
+          "totalReturnPct": -16.9,
+          "annualizedReturnPct": -5.96,
+          "maxDrawdownPct": -25.97,
+          "sharpe": -0.839,
+          "trades": 8,
+          "winRatePct": 25.0,
+          "profitFactor": 0.234,
+          "filteredSignalsSkipped": 39
+        },
+        "RSI47-66+阳线实体>=0.5ATR": {
+          "totalReturnPct": -1.54,
+          "annualizedReturnPct": -0.51,
+          "maxDrawdownPct": -25.28,
+          "sharpe": 0.002,
+          "trades": 10,
+          "winRatePct": 40.0,
+          "profitFactor": 0.945,
+          "filteredSignalsSkipped": 38
+        },
+        "RSI47-66+MA10乖离0-3%": {
+          "totalReturnPct": -43.32,
+          "annualizedReturnPct": -17.18,
+          "maxDrawdownPct": -51.19,
+          "sharpe": -1.314,
+          "trades": 28,
+          "winRatePct": 17.86,
+          "profitFactor": 0.212,
+          "filteredSignalsSkipped": 18
+        },
+        "RSI47-66+5日涨幅0-8%": {
+          "totalReturnPct": -32.42,
+          "annualizedReturnPct": -12.2,
+          "maxDrawdownPct": -45.64,
+          "sharpe": -0.809,
+          "trades": 30,
+          "winRatePct": 26.67,
+          "profitFactor": 0.435,
+          "filteredSignalsSkipped": 15
+        },
+        "RSI47-66+收盘位置>=0.70+量比1.2-1.8": {
+          "totalReturnPct": -0.12,
+          "annualizedReturnPct": -0.04,
+          "maxDrawdownPct": -16.59,
+          "sharpe": 0.032,
+          "trades": 3,
+          "winRatePct": 33.33,
+          "profitFactor": 1.021,
+          "filteredSignalsSkipped": 46
+        },
+        "RSI47-66+收盘位置>=0.70+换手比1.3-1.8": {
+          "totalReturnPct": -5.43,
+          "annualizedReturnPct": -1.84,
+          "maxDrawdownPct": -5.93,
+          "sharpe": -0.821,
+          "trades": 2,
+          "winRatePct": 0.0,
+          "profitFactor": null,
+          "filteredSignalsSkipped": 47
+        },
+        "RSI47-66+阳线实体>=0.5ATR+量比1.2-1.8": {
+          "totalReturnPct": -0.42,
+          "annualizedReturnPct": -0.14,
+          "maxDrawdownPct": -16.84,
+          "sharpe": 0.02,
+          "trades": 4,
+          "winRatePct": 25.0,
+          "profitFactor": 0.968,
+          "filteredSignalsSkipped": 45
+        },
+        "RSI47-66+个股趋势+收盘位置>=0.70": {
+          "totalReturnPct": 4.03,
+          "annualizedReturnPct": 1.32,
+          "maxDrawdownPct": -15.07,
+          "sharpe": 0.187,
+          "trades": 5,
+          "winRatePct": 60.0,
+          "profitFactor": 2.071,
+          "filteredSignalsSkipped": 44
+        },
+        "仅中证全指/上证牛市环境+MA10": {
+          "totalReturnPct": -31.73,
+          "annualizedReturnPct": -11.9,
+          "maxDrawdownPct": -37.16,
+          "sharpe": -0.992,
+          "trades": 22,
+          "winRatePct": 18.18,
+          "profitFactor": 0.334,
+          "filteredSignalsSkipped": 25
+        },
+        "V9+中证全指/上证牛市环境": {
+          "totalReturnPct": -13.05,
+          "annualizedReturnPct": -4.53,
+          "maxDrawdownPct": -16.46,
+          "sharpe": -0.751,
+          "trades": 7,
+          "winRatePct": 14.29,
+          "profitFactor": 0.306,
+          "filteredSignalsSkipped": 42
+        },
+        "RSI47-66+量比1.2-1.8+中证全指/上证牛市": {
+          "totalReturnPct": -8.87,
+          "annualizedReturnPct": -3.04,
+          "maxDrawdownPct": -12.45,
+          "sharpe": -0.524,
+          "trades": 6,
+          "winRatePct": 16.67,
+          "profitFactor": 0.401,
+          "filteredSignalsSkipped": 43
         }
       }
     },
@@ -17566,6 +18663,126 @@
           "winRatePct": 60.0,
           "profitFactor": 5.032,
           "filteredSignalsSkipped": 39
+        },
+        "RSI47-66+收盘位置>=0.70": {
+          "totalReturnPct": -40.95,
+          "annualizedReturnPct": -16.05,
+          "maxDrawdownPct": -46.87,
+          "sharpe": -0.677,
+          "trades": 9,
+          "winRatePct": 33.33,
+          "profitFactor": 0.099,
+          "filteredSignalsSkipped": 32
+        },
+        "RSI47-66+收盘位置>=0.80": {
+          "totalReturnPct": -35.41,
+          "annualizedReturnPct": -13.51,
+          "maxDrawdownPct": -41.88,
+          "sharpe": -0.6,
+          "trades": 7,
+          "winRatePct": 42.86,
+          "profitFactor": 0.12,
+          "filteredSignalsSkipped": 35
+        },
+        "RSI47-66+阳线实体>=0.5ATR": {
+          "totalReturnPct": -44.0,
+          "annualizedReturnPct": -17.51,
+          "maxDrawdownPct": -48.05,
+          "sharpe": -0.802,
+          "trades": 7,
+          "winRatePct": 57.14,
+          "profitFactor": 0.1,
+          "filteredSignalsSkipped": 34
+        },
+        "RSI47-66+MA10乖离0-3%": {
+          "totalReturnPct": -19.41,
+          "annualizedReturnPct": -6.92,
+          "maxDrawdownPct": -34.52,
+          "sharpe": -0.385,
+          "trades": 13,
+          "winRatePct": 38.46,
+          "profitFactor": 0.464,
+          "filteredSignalsSkipped": 29
+        },
+        "RSI47-66+5日涨幅0-8%": {
+          "totalReturnPct": -28.05,
+          "annualizedReturnPct": -10.36,
+          "maxDrawdownPct": -48.89,
+          "sharpe": -0.425,
+          "trades": 15,
+          "winRatePct": 40.0,
+          "profitFactor": 0.498,
+          "filteredSignalsSkipped": 26
+        },
+        "RSI47-66+收盘位置>=0.70+量比1.2-1.8": {
+          "totalReturnPct": 0.04,
+          "annualizedReturnPct": 0.01,
+          "maxDrawdownPct": -4.24,
+          "sharpe": 0.019,
+          "trades": 2,
+          "winRatePct": 50.0,
+          "profitFactor": 1.039,
+          "filteredSignalsSkipped": 42
+        },
+        "RSI47-66+收盘位置>=0.70+换手比1.3-1.8": {
+          "totalReturnPct": 0.04,
+          "annualizedReturnPct": 0.01,
+          "maxDrawdownPct": -4.24,
+          "sharpe": 0.019,
+          "trades": 2,
+          "winRatePct": 50.0,
+          "profitFactor": 1.039,
+          "filteredSignalsSkipped": 42
+        },
+        "RSI47-66+阳线实体>=0.5ATR+量比1.2-1.8": {
+          "totalReturnPct": 0.04,
+          "annualizedReturnPct": 0.01,
+          "maxDrawdownPct": -4.24,
+          "sharpe": 0.019,
+          "trades": 2,
+          "winRatePct": 50.0,
+          "profitFactor": 1.039,
+          "filteredSignalsSkipped": 42
+        },
+        "RSI47-66+个股趋势+收盘位置>=0.70": {
+          "totalReturnPct": -4.09,
+          "annualizedReturnPct": -1.38,
+          "maxDrawdownPct": -8.86,
+          "sharpe": -0.117,
+          "trades": 4,
+          "winRatePct": 25.0,
+          "profitFactor": 0.381,
+          "filteredSignalsSkipped": 39
+        },
+        "仅中证全指/上证牛市环境+MA10": {
+          "totalReturnPct": -37.15,
+          "annualizedReturnPct": -14.29,
+          "maxDrawdownPct": -48.57,
+          "sharpe": -0.438,
+          "trades": 19,
+          "winRatePct": 31.58,
+          "profitFactor": 0.403,
+          "filteredSignalsSkipped": 20
+        },
+        "V9+中证全指/上证牛市环境": {
+          "totalReturnPct": 9.13,
+          "annualizedReturnPct": 2.94,
+          "maxDrawdownPct": -16.94,
+          "sharpe": 0.273,
+          "trades": 4,
+          "winRatePct": 50.0,
+          "profitFactor": 2.814,
+          "filteredSignalsSkipped": 40
+        },
+        "RSI47-66+量比1.2-1.8+中证全指/上证牛市": {
+          "totalReturnPct": 9.13,
+          "annualizedReturnPct": 2.94,
+          "maxDrawdownPct": -16.94,
+          "sharpe": 0.273,
+          "trades": 4,
+          "winRatePct": 50.0,
+          "profitFactor": 2.814,
+          "filteredSignalsSkipped": 40
         }
       }
     },
@@ -17988,6 +19205,126 @@
           "winRatePct": 0.0,
           "profitFactor": null,
           "filteredSignalsSkipped": 45
+        },
+        "RSI47-66+收盘位置>=0.70": {
+          "totalReturnPct": 1.39,
+          "annualizedReturnPct": 0.46,
+          "maxDrawdownPct": -9.13,
+          "sharpe": 0.104,
+          "trades": 16,
+          "winRatePct": 43.75,
+          "profitFactor": 1.127,
+          "filteredSignalsSkipped": 27
+        },
+        "RSI47-66+收盘位置>=0.80": {
+          "totalReturnPct": 0.08,
+          "annualizedReturnPct": 0.03,
+          "maxDrawdownPct": -8.56,
+          "sharpe": 0.028,
+          "trades": 9,
+          "winRatePct": 44.44,
+          "profitFactor": 1.032,
+          "filteredSignalsSkipped": 36
+        },
+        "RSI47-66+阳线实体>=0.5ATR": {
+          "totalReturnPct": 8.19,
+          "annualizedReturnPct": 2.65,
+          "maxDrawdownPct": -11.78,
+          "sharpe": 0.422,
+          "trades": 12,
+          "winRatePct": 50.0,
+          "profitFactor": 1.796,
+          "filteredSignalsSkipped": 33
+        },
+        "RSI47-66+MA10乖离0-3%": {
+          "totalReturnPct": 13.92,
+          "annualizedReturnPct": 4.42,
+          "maxDrawdownPct": -12.55,
+          "sharpe": 0.449,
+          "trades": 32,
+          "winRatePct": 40.62,
+          "profitFactor": 1.485,
+          "filteredSignalsSkipped": 7
+        },
+        "RSI47-66+5日涨幅0-8%": {
+          "totalReturnPct": 13.92,
+          "annualizedReturnPct": 4.42,
+          "maxDrawdownPct": -12.55,
+          "sharpe": 0.449,
+          "trades": 32,
+          "winRatePct": 40.62,
+          "profitFactor": 1.485,
+          "filteredSignalsSkipped": 7
+        },
+        "RSI47-66+收盘位置>=0.70+量比1.2-1.8": {
+          "totalReturnPct": 7.32,
+          "annualizedReturnPct": 2.37,
+          "maxDrawdownPct": -6.27,
+          "sharpe": 0.486,
+          "trades": 5,
+          "winRatePct": 80.0,
+          "profitFactor": 3.329,
+          "filteredSignalsSkipped": 41
+        },
+        "RSI47-66+收盘位置>=0.70+换手比1.3-1.8": {
+          "totalReturnPct": -0.27,
+          "annualizedReturnPct": -0.09,
+          "maxDrawdownPct": -5.06,
+          "sharpe": -0.024,
+          "trades": 2,
+          "winRatePct": 50.0,
+          "profitFactor": 0.942,
+          "filteredSignalsSkipped": 46
+        },
+        "RSI47-66+阳线实体>=0.5ATR+量比1.2-1.8": {
+          "totalReturnPct": 14.94,
+          "annualizedReturnPct": 4.73,
+          "maxDrawdownPct": -6.27,
+          "sharpe": 0.796,
+          "trades": 6,
+          "winRatePct": 83.33,
+          "profitFactor": 5.604,
+          "filteredSignalsSkipped": 40
+        },
+        "RSI47-66+个股趋势+收盘位置>=0.70": {
+          "totalReturnPct": -5.78,
+          "annualizedReturnPct": -1.96,
+          "maxDrawdownPct": -8.52,
+          "sharpe": -0.406,
+          "trades": 8,
+          "winRatePct": 25.0,
+          "profitFactor": 0.365,
+          "filteredSignalsSkipped": 37
+        },
+        "仅中证全指/上证牛市环境+MA10": {
+          "totalReturnPct": 7.92,
+          "annualizedReturnPct": 2.56,
+          "maxDrawdownPct": -9.41,
+          "sharpe": 0.37,
+          "trades": 17,
+          "winRatePct": 35.29,
+          "profitFactor": 1.542,
+          "filteredSignalsSkipped": 26
+        },
+        "V9+中证全指/上证牛市环境": {
+          "totalReturnPct": 11.5,
+          "annualizedReturnPct": 3.68,
+          "maxDrawdownPct": -3.58,
+          "sharpe": 0.867,
+          "trades": 2,
+          "winRatePct": 100.0,
+          "profitFactor": 99,
+          "filteredSignalsSkipped": 46
+        },
+        "RSI47-66+量比1.2-1.8+中证全指/上证牛市": {
+          "totalReturnPct": 11.5,
+          "annualizedReturnPct": 3.68,
+          "maxDrawdownPct": -3.58,
+          "sharpe": 0.867,
+          "trades": 2,
+          "winRatePct": 100.0,
+          "profitFactor": 99,
+          "filteredSignalsSkipped": 46
         }
       }
     },
@@ -18410,6 +19747,126 @@
           "winRatePct": 42.86,
           "profitFactor": 1.139,
           "filteredSignalsSkipped": 35
+        },
+        "RSI47-66+收盘位置>=0.70": {
+          "totalReturnPct": 20.51,
+          "annualizedReturnPct": 6.39,
+          "maxDrawdownPct": -11.03,
+          "sharpe": 0.596,
+          "trades": 14,
+          "winRatePct": 42.86,
+          "profitFactor": 2.699,
+          "filteredSignalsSkipped": 26
+        },
+        "RSI47-66+收盘位置>=0.80": {
+          "totalReturnPct": 9.63,
+          "annualizedReturnPct": 3.1,
+          "maxDrawdownPct": -8.48,
+          "sharpe": 0.354,
+          "trades": 9,
+          "winRatePct": 33.33,
+          "profitFactor": 2.022,
+          "filteredSignalsSkipped": 31
+        },
+        "RSI47-66+阳线实体>=0.5ATR": {
+          "totalReturnPct": 5.93,
+          "annualizedReturnPct": 1.93,
+          "maxDrawdownPct": -11.03,
+          "sharpe": 0.239,
+          "trades": 10,
+          "winRatePct": 40.0,
+          "profitFactor": 1.638,
+          "filteredSignalsSkipped": 32
+        },
+        "RSI47-66+MA10乖离0-3%": {
+          "totalReturnPct": 19.49,
+          "annualizedReturnPct": 6.09,
+          "maxDrawdownPct": -16.37,
+          "sharpe": 0.534,
+          "trades": 22,
+          "winRatePct": 40.91,
+          "profitFactor": 1.743,
+          "filteredSignalsSkipped": 17
+        },
+        "RSI47-66+5日涨幅0-8%": {
+          "totalReturnPct": 18.67,
+          "annualizedReturnPct": 5.85,
+          "maxDrawdownPct": -14.02,
+          "sharpe": 0.474,
+          "trades": 23,
+          "winRatePct": 39.13,
+          "profitFactor": 1.73,
+          "filteredSignalsSkipped": 15
+        },
+        "RSI47-66+收盘位置>=0.70+量比1.2-1.8": {
+          "totalReturnPct": -0.47,
+          "annualizedReturnPct": -0.16,
+          "maxDrawdownPct": -9.36,
+          "sharpe": 0.025,
+          "trades": 7,
+          "winRatePct": 28.57,
+          "profitFactor": 0.973,
+          "filteredSignalsSkipped": 35
+        },
+        "RSI47-66+收盘位置>=0.70+换手比1.3-1.8": {
+          "totalReturnPct": -0.45,
+          "annualizedReturnPct": -0.15,
+          "maxDrawdownPct": -8.89,
+          "sharpe": 0.025,
+          "trades": 6,
+          "winRatePct": 33.33,
+          "profitFactor": 0.975,
+          "filteredSignalsSkipped": 36
+        },
+        "RSI47-66+阳线实体>=0.5ATR+量比1.2-1.8": {
+          "totalReturnPct": -4.65,
+          "annualizedReturnPct": -1.57,
+          "maxDrawdownPct": -9.36,
+          "sharpe": -0.146,
+          "trades": 6,
+          "winRatePct": 16.67,
+          "profitFactor": 0.43,
+          "filteredSignalsSkipped": 36
+        },
+        "RSI47-66+个股趋势+收盘位置>=0.70": {
+          "totalReturnPct": 20.4,
+          "annualizedReturnPct": 6.36,
+          "maxDrawdownPct": -4.49,
+          "sharpe": 0.948,
+          "trades": 6,
+          "winRatePct": 66.67,
+          "profitFactor": 16.835,
+          "filteredSignalsSkipped": 38
+        },
+        "仅中证全指/上证牛市环境+MA10": {
+          "totalReturnPct": 7.2,
+          "annualizedReturnPct": 2.34,
+          "maxDrawdownPct": -11.15,
+          "sharpe": 0.267,
+          "trades": 17,
+          "winRatePct": 29.41,
+          "profitFactor": 1.399,
+          "filteredSignalsSkipped": 23
+        },
+        "V9+中证全指/上证牛市环境": {
+          "totalReturnPct": -2.39,
+          "annualizedReturnPct": -0.8,
+          "maxDrawdownPct": -7.76,
+          "sharpe": -0.097,
+          "trades": 4,
+          "winRatePct": 25.0,
+          "profitFactor": 0.664,
+          "filteredSignalsSkipped": 39
+        },
+        "RSI47-66+量比1.2-1.8+中证全指/上证牛市": {
+          "totalReturnPct": 5.01,
+          "annualizedReturnPct": 1.64,
+          "maxDrawdownPct": -7.0,
+          "sharpe": 0.278,
+          "trades": 4,
+          "winRatePct": 50.0,
+          "profitFactor": 2.826,
+          "filteredSignalsSkipped": 39
         }
       }
     },
@@ -18832,6 +20289,126 @@
           "winRatePct": 25.0,
           "profitFactor": 0.231,
           "filteredSignalsSkipped": 37
+        },
+        "RSI47-66+收盘位置>=0.70": {
+          "totalReturnPct": -11.79,
+          "annualizedReturnPct": -4.08,
+          "maxDrawdownPct": -34.45,
+          "sharpe": -0.15,
+          "trades": 14,
+          "winRatePct": 28.57,
+          "profitFactor": 0.717,
+          "filteredSignalsSkipped": 24
+        },
+        "RSI47-66+收盘位置>=0.80": {
+          "totalReturnPct": 5.48,
+          "annualizedReturnPct": 1.79,
+          "maxDrawdownPct": -24.74,
+          "sharpe": 0.188,
+          "trades": 9,
+          "winRatePct": 44.44,
+          "profitFactor": 1.338,
+          "filteredSignalsSkipped": 29
+        },
+        "RSI47-66+阳线实体>=0.5ATR": {
+          "totalReturnPct": -6.19,
+          "annualizedReturnPct": -2.1,
+          "maxDrawdownPct": -32.81,
+          "sharpe": -0.018,
+          "trades": 11,
+          "winRatePct": 36.36,
+          "profitFactor": 0.887,
+          "filteredSignalsSkipped": 27
+        },
+        "RSI47-66+MA10乖离0-3%": {
+          "totalReturnPct": 7.04,
+          "annualizedReturnPct": 2.29,
+          "maxDrawdownPct": -32.34,
+          "sharpe": 0.212,
+          "trades": 19,
+          "winRatePct": 31.58,
+          "profitFactor": 1.296,
+          "filteredSignalsSkipped": 18
+        },
+        "RSI47-66+5日涨幅0-8%": {
+          "totalReturnPct": -4.9,
+          "annualizedReturnPct": -1.66,
+          "maxDrawdownPct": -31.8,
+          "sharpe": 0.026,
+          "trades": 19,
+          "winRatePct": 36.84,
+          "profitFactor": 0.913,
+          "filteredSignalsSkipped": 16
+        },
+        "RSI47-66+收盘位置>=0.70+量比1.2-1.8": {
+          "totalReturnPct": -1.98,
+          "annualizedReturnPct": -0.66,
+          "maxDrawdownPct": -21.8,
+          "sharpe": 0.003,
+          "trades": 4,
+          "winRatePct": 50.0,
+          "profitFactor": 0.866,
+          "filteredSignalsSkipped": 36
+        },
+        "RSI47-66+收盘位置>=0.70+换手比1.3-1.8": {
+          "totalReturnPct": -7.26,
+          "annualizedReturnPct": -2.47,
+          "maxDrawdownPct": -11.65,
+          "sharpe": -0.291,
+          "trades": 3,
+          "winRatePct": 33.33,
+          "profitFactor": 0.341,
+          "filteredSignalsSkipped": 38
+        },
+        "RSI47-66+阳线实体>=0.5ATR+量比1.2-1.8": {
+          "totalReturnPct": -1.98,
+          "annualizedReturnPct": -0.66,
+          "maxDrawdownPct": -21.8,
+          "sharpe": 0.003,
+          "trades": 4,
+          "winRatePct": 50.0,
+          "profitFactor": 0.866,
+          "filteredSignalsSkipped": 36
+        },
+        "RSI47-66+个股趋势+收盘位置>=0.70": {
+          "totalReturnPct": -4.88,
+          "annualizedReturnPct": -1.65,
+          "maxDrawdownPct": -10.02,
+          "sharpe": -0.225,
+          "trades": 3,
+          "winRatePct": 33.33,
+          "profitFactor": 0.441,
+          "filteredSignalsSkipped": 39
+        },
+        "仅中证全指/上证牛市环境+MA10": {
+          "totalReturnPct": 12.09,
+          "annualizedReturnPct": 3.86,
+          "maxDrawdownPct": -22.32,
+          "sharpe": 0.285,
+          "trades": 19,
+          "winRatePct": 31.58,
+          "profitFactor": 1.392,
+          "filteredSignalsSkipped": 16
+        },
+        "V9+中证全指/上证牛市环境": {
+          "totalReturnPct": -4.82,
+          "annualizedReturnPct": -1.63,
+          "maxDrawdownPct": -12.32,
+          "sharpe": -0.089,
+          "trades": 7,
+          "winRatePct": 42.86,
+          "profitFactor": 0.804,
+          "filteredSignalsSkipped": 32
+        },
+        "RSI47-66+量比1.2-1.8+中证全指/上证牛市": {
+          "totalReturnPct": -4.82,
+          "annualizedReturnPct": -1.63,
+          "maxDrawdownPct": -12.32,
+          "sharpe": -0.089,
+          "trades": 7,
+          "winRatePct": 42.86,
+          "profitFactor": 0.804,
+          "filteredSignalsSkipped": 32
         }
       }
     },
@@ -19254,6 +20831,126 @@
           "winRatePct": 40.0,
           "profitFactor": 4.717,
           "filteredSignalsSkipped": 38
+        },
+        "RSI47-66+收盘位置>=0.70": {
+          "totalReturnPct": -19.32,
+          "annualizedReturnPct": -6.88,
+          "maxDrawdownPct": -31.66,
+          "sharpe": -0.53,
+          "trades": 11,
+          "winRatePct": 9.09,
+          "profitFactor": 0.281,
+          "filteredSignalsSkipped": 31
+        },
+        "RSI47-66+收盘位置>=0.80": {
+          "totalReturnPct": -15.7,
+          "annualizedReturnPct": -5.51,
+          "maxDrawdownPct": -28.6,
+          "sharpe": -0.424,
+          "trades": 10,
+          "winRatePct": 10.0,
+          "profitFactor": 0.331,
+          "filteredSignalsSkipped": 32
+        },
+        "RSI47-66+阳线实体>=0.5ATR": {
+          "totalReturnPct": 2.45,
+          "annualizedReturnPct": 0.81,
+          "maxDrawdownPct": -19.46,
+          "sharpe": 0.128,
+          "trades": 11,
+          "winRatePct": 27.27,
+          "profitFactor": 1.245,
+          "filteredSignalsSkipped": 32
+        },
+        "RSI47-66+MA10乖离0-3%": {
+          "totalReturnPct": -11.45,
+          "annualizedReturnPct": -3.96,
+          "maxDrawdownPct": -31.13,
+          "sharpe": -0.094,
+          "trades": 21,
+          "winRatePct": 28.57,
+          "profitFactor": 0.91,
+          "filteredSignalsSkipped": 21
+        },
+        "RSI47-66+5日涨幅0-8%": {
+          "totalReturnPct": 21.2,
+          "annualizedReturnPct": 6.59,
+          "maxDrawdownPct": -23.54,
+          "sharpe": 0.378,
+          "trades": 27,
+          "winRatePct": 25.93,
+          "profitFactor": 1.484,
+          "filteredSignalsSkipped": 13
+        },
+        "RSI47-66+收盘位置>=0.70+量比1.2-1.8": {
+          "totalReturnPct": -4.39,
+          "annualizedReturnPct": -1.48,
+          "maxDrawdownPct": -7.96,
+          "sharpe": -0.321,
+          "trades": 2,
+          "winRatePct": 0.0,
+          "profitFactor": null,
+          "filteredSignalsSkipped": 41
+        },
+        "RSI47-66+收盘位置>=0.70+换手比1.3-1.8": {
+          "totalReturnPct": -4.39,
+          "annualizedReturnPct": -1.48,
+          "maxDrawdownPct": -7.96,
+          "sharpe": -0.321,
+          "trades": 2,
+          "winRatePct": 0.0,
+          "profitFactor": null,
+          "filteredSignalsSkipped": 41
+        },
+        "RSI47-66+阳线实体>=0.5ATR+量比1.2-1.8": {
+          "totalReturnPct": 22.53,
+          "annualizedReturnPct": 6.98,
+          "maxDrawdownPct": -6.11,
+          "sharpe": 0.761,
+          "trades": 3,
+          "winRatePct": 66.67,
+          "profitFactor": 7.784,
+          "filteredSignalsSkipped": 40
+        },
+        "RSI47-66+个股趋势+收盘位置>=0.70": {
+          "totalReturnPct": -15.46,
+          "annualizedReturnPct": -5.42,
+          "maxDrawdownPct": -22.48,
+          "sharpe": -0.642,
+          "trades": 5,
+          "winRatePct": 0.0,
+          "profitFactor": null,
+          "filteredSignalsSkipped": 38
+        },
+        "仅中证全指/上证牛市环境+MA10": {
+          "totalReturnPct": 3.32,
+          "annualizedReturnPct": 1.09,
+          "maxDrawdownPct": -28.54,
+          "sharpe": 0.154,
+          "trades": 18,
+          "winRatePct": 16.67,
+          "profitFactor": 1.252,
+          "filteredSignalsSkipped": 22
+        },
+        "V9+中证全指/上证牛市环境": {
+          "totalReturnPct": 25.05,
+          "annualizedReturnPct": 7.71,
+          "maxDrawdownPct": -5.9,
+          "sharpe": 0.901,
+          "trades": 2,
+          "winRatePct": 50.0,
+          "profitFactor": 26.59,
+          "filteredSignalsSkipped": 42
+        },
+        "RSI47-66+量比1.2-1.8+中证全指/上证牛市": {
+          "totalReturnPct": 25.05,
+          "annualizedReturnPct": 7.71,
+          "maxDrawdownPct": -5.9,
+          "sharpe": 0.901,
+          "trades": 2,
+          "winRatePct": 50.0,
+          "profitFactor": 26.59,
+          "filteredSignalsSkipped": 42
         }
       }
     },
@@ -19675,6 +21372,126 @@
           "trades": 4,
           "winRatePct": 50.0,
           "profitFactor": 1.945,
+          "filteredSignalsSkipped": 45
+        },
+        "RSI47-66+收盘位置>=0.70": {
+          "totalReturnPct": -11.74,
+          "annualizedReturnPct": -4.06,
+          "maxDrawdownPct": -41.03,
+          "sharpe": -0.237,
+          "trades": 15,
+          "winRatePct": 20.0,
+          "profitFactor": 0.873,
+          "filteredSignalsSkipped": 32
+        },
+        "RSI47-66+收盘位置>=0.80": {
+          "totalReturnPct": 3.69,
+          "annualizedReturnPct": 1.21,
+          "maxDrawdownPct": -29.98,
+          "sharpe": 0.16,
+          "trades": 9,
+          "winRatePct": 22.22,
+          "profitFactor": 1.358,
+          "filteredSignalsSkipped": 39
+        },
+        "RSI47-66+阳线实体>=0.5ATR": {
+          "totalReturnPct": -7.71,
+          "annualizedReturnPct": -2.63,
+          "maxDrawdownPct": -20.14,
+          "sharpe": -0.176,
+          "trades": 10,
+          "winRatePct": 30.0,
+          "profitFactor": 0.77,
+          "filteredSignalsSkipped": 39
+        },
+        "RSI47-66+MA10乖离0-3%": {
+          "totalReturnPct": 13.48,
+          "annualizedReturnPct": 4.29,
+          "maxDrawdownPct": -33.47,
+          "sharpe": 0.315,
+          "trades": 23,
+          "winRatePct": 39.13,
+          "profitFactor": 1.385,
+          "filteredSignalsSkipped": 21
+        },
+        "RSI47-66+5日涨幅0-8%": {
+          "totalReturnPct": -39.05,
+          "annualizedReturnPct": -15.16,
+          "maxDrawdownPct": -40.03,
+          "sharpe": -0.906,
+          "trades": 23,
+          "winRatePct": 30.43,
+          "profitFactor": 0.358,
+          "filteredSignalsSkipped": 23
+        },
+        "RSI47-66+收盘位置>=0.70+量比1.2-1.8": {
+          "totalReturnPct": -13.85,
+          "annualizedReturnPct": -4.83,
+          "maxDrawdownPct": -15.04,
+          "sharpe": -0.907,
+          "trades": 4,
+          "winRatePct": 0.0,
+          "profitFactor": null,
+          "filteredSignalsSkipped": 46
+        },
+        "RSI47-66+收盘位置>=0.70+换手比1.3-1.8": {
+          "totalReturnPct": -9.59,
+          "annualizedReturnPct": -3.29,
+          "maxDrawdownPct": -10.81,
+          "sharpe": -0.813,
+          "trades": 2,
+          "winRatePct": 0.0,
+          "profitFactor": null,
+          "filteredSignalsSkipped": 48
+        },
+        "RSI47-66+阳线实体>=0.5ATR+量比1.2-1.8": {
+          "totalReturnPct": 9.73,
+          "annualizedReturnPct": 3.13,
+          "maxDrawdownPct": -7.42,
+          "sharpe": 0.417,
+          "trades": 4,
+          "winRatePct": 50.0,
+          "profitFactor": 2.314,
+          "filteredSignalsSkipped": 45
+        },
+        "RSI47-66+个股趋势+收盘位置>=0.70": {
+          "totalReturnPct": -23.85,
+          "annualizedReturnPct": -8.65,
+          "maxDrawdownPct": -30.01,
+          "sharpe": -1.014,
+          "trades": 9,
+          "winRatePct": 11.11,
+          "profitFactor": 0.035,
+          "filteredSignalsSkipped": 42
+        },
+        "仅中证全指/上证牛市环境+MA10": {
+          "totalReturnPct": -18.07,
+          "annualizedReturnPct": -6.4,
+          "maxDrawdownPct": -37.97,
+          "sharpe": -0.292,
+          "trades": 21,
+          "winRatePct": 28.57,
+          "profitFactor": 0.757,
+          "filteredSignalsSkipped": 25
+        },
+        "V9+中证全指/上证牛市环境": {
+          "totalReturnPct": 3.56,
+          "annualizedReturnPct": 1.17,
+          "maxDrawdownPct": -9.61,
+          "sharpe": 0.199,
+          "trades": 4,
+          "winRatePct": 25.0,
+          "profitFactor": 1.425,
+          "filteredSignalsSkipped": 45
+        },
+        "RSI47-66+量比1.2-1.8+中证全指/上证牛市": {
+          "totalReturnPct": 3.56,
+          "annualizedReturnPct": 1.17,
+          "maxDrawdownPct": -9.61,
+          "sharpe": 0.199,
+          "trades": 4,
+          "winRatePct": 25.0,
+          "profitFactor": 1.425,
           "filteredSignalsSkipped": 45
         }
       }
@@ -20098,6 +21915,126 @@
           "winRatePct": 50.0,
           "profitFactor": 1.23,
           "filteredSignalsSkipped": 43
+        },
+        "RSI47-66+收盘位置>=0.70": {
+          "totalReturnPct": 13.26,
+          "annualizedReturnPct": 4.22,
+          "maxDrawdownPct": -15.97,
+          "sharpe": 0.372,
+          "trades": 14,
+          "winRatePct": 50.0,
+          "profitFactor": 1.641,
+          "filteredSignalsSkipped": 32
+        },
+        "RSI47-66+收盘位置>=0.80": {
+          "totalReturnPct": 10.5,
+          "annualizedReturnPct": 3.37,
+          "maxDrawdownPct": -16.92,
+          "sharpe": 0.33,
+          "trades": 11,
+          "winRatePct": 54.55,
+          "profitFactor": 1.731,
+          "filteredSignalsSkipped": 36
+        },
+        "RSI47-66+阳线实体>=0.5ATR": {
+          "totalReturnPct": -3.61,
+          "annualizedReturnPct": -1.21,
+          "maxDrawdownPct": -20.53,
+          "sharpe": -0.051,
+          "trades": 8,
+          "winRatePct": 50.0,
+          "profitFactor": 0.83,
+          "filteredSignalsSkipped": 38
+        },
+        "RSI47-66+MA10乖离0-3%": {
+          "totalReturnPct": -7.28,
+          "annualizedReturnPct": -2.48,
+          "maxDrawdownPct": -24.38,
+          "sharpe": -0.074,
+          "trades": 29,
+          "winRatePct": 41.38,
+          "profitFactor": 0.894,
+          "filteredSignalsSkipped": 14
+        },
+        "RSI47-66+5日涨幅0-8%": {
+          "totalReturnPct": -12.65,
+          "annualizedReturnPct": -4.39,
+          "maxDrawdownPct": -28.76,
+          "sharpe": -0.166,
+          "trades": 32,
+          "winRatePct": 40.62,
+          "profitFactor": 0.815,
+          "filteredSignalsSkipped": 10
+        },
+        "RSI47-66+收盘位置>=0.70+量比1.2-1.8": {
+          "totalReturnPct": 5.54,
+          "annualizedReturnPct": 1.81,
+          "maxDrawdownPct": -9.1,
+          "sharpe": 0.298,
+          "trades": 4,
+          "winRatePct": 50.0,
+          "profitFactor": 1.803,
+          "filteredSignalsSkipped": 44
+        },
+        "RSI47-66+收盘位置>=0.70+换手比1.3-1.8": {
+          "totalReturnPct": -7.44,
+          "annualizedReturnPct": -2.53,
+          "maxDrawdownPct": -7.56,
+          "sharpe": -0.732,
+          "trades": 2,
+          "winRatePct": 0.0,
+          "profitFactor": null,
+          "filteredSignalsSkipped": 47
+        },
+        "RSI47-66+阳线实体>=0.5ATR+量比1.2-1.8": {
+          "totalReturnPct": -1.79,
+          "annualizedReturnPct": -0.6,
+          "maxDrawdownPct": -13.14,
+          "sharpe": -0.043,
+          "trades": 4,
+          "winRatePct": 50.0,
+          "profitFactor": 0.762,
+          "filteredSignalsSkipped": 44
+        },
+        "RSI47-66+个股趋势+收盘位置>=0.70": {
+          "totalReturnPct": 9.91,
+          "annualizedReturnPct": 3.19,
+          "maxDrawdownPct": -9.89,
+          "sharpe": 0.375,
+          "trades": 6,
+          "winRatePct": 50.0,
+          "profitFactor": 2.136,
+          "filteredSignalsSkipped": 40
+        },
+        "仅中证全指/上证牛市环境+MA10": {
+          "totalReturnPct": 5.28,
+          "annualizedReturnPct": 1.72,
+          "maxDrawdownPct": -16.63,
+          "sharpe": 0.187,
+          "trades": 22,
+          "winRatePct": 45.45,
+          "profitFactor": 1.202,
+          "filteredSignalsSkipped": 21
+        },
+        "V9+中证全指/上证牛市环境": {
+          "totalReturnPct": -0.67,
+          "annualizedReturnPct": -0.22,
+          "maxDrawdownPct": -8.52,
+          "sharpe": 0.003,
+          "trades": 5,
+          "winRatePct": 40.0,
+          "profitFactor": 1.003,
+          "filteredSignalsSkipped": 42
+        },
+        "RSI47-66+量比1.2-1.8+中证全指/上证牛市": {
+          "totalReturnPct": -0.67,
+          "annualizedReturnPct": -0.22,
+          "maxDrawdownPct": -8.52,
+          "sharpe": 0.003,
+          "trades": 5,
+          "winRatePct": 40.0,
+          "profitFactor": 1.003,
+          "filteredSignalsSkipped": 42
         }
       }
     },
@@ -20520,6 +22457,126 @@
           "winRatePct": 57.14,
           "profitFactor": 15.442,
           "filteredSignalsSkipped": 34
+        },
+        "RSI47-66+收盘位置>=0.70": {
+          "totalReturnPct": -20.14,
+          "annualizedReturnPct": -7.2,
+          "maxDrawdownPct": -22.99,
+          "sharpe": -0.517,
+          "trades": 13,
+          "winRatePct": 23.08,
+          "profitFactor": 0.432,
+          "filteredSignalsSkipped": 27
+        },
+        "RSI47-66+收盘位置>=0.80": {
+          "totalReturnPct": -9.3,
+          "annualizedReturnPct": -3.19,
+          "maxDrawdownPct": -16.52,
+          "sharpe": -0.265,
+          "trades": 8,
+          "winRatePct": 25.0,
+          "profitFactor": 0.481,
+          "filteredSignalsSkipped": 35
+        },
+        "RSI47-66+阳线实体>=0.5ATR": {
+          "totalReturnPct": -29.33,
+          "annualizedReturnPct": -10.89,
+          "maxDrawdownPct": -31.85,
+          "sharpe": -0.932,
+          "trades": 13,
+          "winRatePct": 15.38,
+          "profitFactor": 0.201,
+          "filteredSignalsSkipped": 28
+        },
+        "RSI47-66+MA10乖离0-3%": {
+          "totalReturnPct": -9.2,
+          "annualizedReturnPct": -3.15,
+          "maxDrawdownPct": -28.73,
+          "sharpe": -0.096,
+          "trades": 24,
+          "winRatePct": 33.33,
+          "profitFactor": 0.907,
+          "filteredSignalsSkipped": 16
+        },
+        "RSI47-66+5日涨幅0-8%": {
+          "totalReturnPct": -6.23,
+          "annualizedReturnPct": -2.11,
+          "maxDrawdownPct": -21.32,
+          "sharpe": -0.04,
+          "trades": 20,
+          "winRatePct": 25.0,
+          "profitFactor": 0.967,
+          "filteredSignalsSkipped": 18
+        },
+        "RSI47-66+收盘位置>=0.70+量比1.2-1.8": {
+          "totalReturnPct": -8.63,
+          "annualizedReturnPct": -2.95,
+          "maxDrawdownPct": -16.52,
+          "sharpe": -0.261,
+          "trades": 6,
+          "winRatePct": 33.33,
+          "profitFactor": 0.503,
+          "filteredSignalsSkipped": 38
+        },
+        "RSI47-66+收盘位置>=0.70+换手比1.3-1.8": {
+          "totalReturnPct": 4.18,
+          "annualizedReturnPct": 1.37,
+          "maxDrawdownPct": -11.51,
+          "sharpe": 0.234,
+          "trades": 4,
+          "winRatePct": 50.0,
+          "profitFactor": 2.102,
+          "filteredSignalsSkipped": 41
+        },
+        "RSI47-66+阳线实体>=0.5ATR+量比1.2-1.8": {
+          "totalReturnPct": -8.98,
+          "annualizedReturnPct": -3.07,
+          "maxDrawdownPct": -16.52,
+          "sharpe": -0.273,
+          "trades": 7,
+          "winRatePct": 28.57,
+          "profitFactor": 0.492,
+          "filteredSignalsSkipped": 36
+        },
+        "RSI47-66+个股趋势+收盘位置>=0.70": {
+          "totalReturnPct": -13.25,
+          "annualizedReturnPct": -4.61,
+          "maxDrawdownPct": -19.14,
+          "sharpe": -0.384,
+          "trades": 8,
+          "winRatePct": 12.5,
+          "profitFactor": 0.359,
+          "filteredSignalsSkipped": 33
+        },
+        "仅中证全指/上证牛市环境+MA10": {
+          "totalReturnPct": 32.39,
+          "annualizedReturnPct": 9.76,
+          "maxDrawdownPct": -11.02,
+          "sharpe": 0.687,
+          "trades": 15,
+          "winRatePct": 46.67,
+          "profitFactor": 2.514,
+          "filteredSignalsSkipped": 23
+        },
+        "V9+中证全指/上证牛市环境": {
+          "totalReturnPct": 40.42,
+          "annualizedReturnPct": 11.93,
+          "maxDrawdownPct": -8.79,
+          "sharpe": 0.926,
+          "trades": 7,
+          "winRatePct": 57.14,
+          "profitFactor": 8.508,
+          "filteredSignalsSkipped": 33
+        },
+        "RSI47-66+量比1.2-1.8+中证全指/上证牛市": {
+          "totalReturnPct": 40.42,
+          "annualizedReturnPct": 11.93,
+          "maxDrawdownPct": -8.79,
+          "sharpe": 0.926,
+          "trades": 7,
+          "winRatePct": 57.14,
+          "profitFactor": 8.508,
+          "filteredSignalsSkipped": 33
         }
       }
     },
@@ -20942,6 +22999,126 @@
           "winRatePct": 33.33,
           "profitFactor": 1.191,
           "filteredSignalsSkipped": 39
+        },
+        "RSI47-66+收盘位置>=0.70": {
+          "totalReturnPct": -2.95,
+          "annualizedReturnPct": -0.99,
+          "maxDrawdownPct": -18.56,
+          "sharpe": -0.014,
+          "trades": 10,
+          "winRatePct": 40.0,
+          "profitFactor": 0.894,
+          "filteredSignalsSkipped": 35
+        },
+        "RSI47-66+收盘位置>=0.80": {
+          "totalReturnPct": -0.81,
+          "annualizedReturnPct": -0.27,
+          "maxDrawdownPct": -16.76,
+          "sharpe": 0.04,
+          "trades": 9,
+          "winRatePct": 44.44,
+          "profitFactor": 1.005,
+          "filteredSignalsSkipped": 36
+        },
+        "RSI47-66+阳线实体>=0.5ATR": {
+          "totalReturnPct": 3.75,
+          "annualizedReturnPct": 1.23,
+          "maxDrawdownPct": -17.42,
+          "sharpe": 0.16,
+          "trades": 9,
+          "winRatePct": 33.33,
+          "profitFactor": 1.34,
+          "filteredSignalsSkipped": 36
+        },
+        "RSI47-66+MA10乖离0-3%": {
+          "totalReturnPct": -7.27,
+          "annualizedReturnPct": -2.48,
+          "maxDrawdownPct": -23.78,
+          "sharpe": -0.078,
+          "trades": 22,
+          "winRatePct": 36.36,
+          "profitFactor": 0.889,
+          "filteredSignalsSkipped": 16
+        },
+        "RSI47-66+5日涨幅0-8%": {
+          "totalReturnPct": 14.17,
+          "annualizedReturnPct": 4.5,
+          "maxDrawdownPct": -20.08,
+          "sharpe": 0.335,
+          "trades": 24,
+          "winRatePct": 41.67,
+          "profitFactor": 1.449,
+          "filteredSignalsSkipped": 13
+        },
+        "RSI47-66+收盘位置>=0.70+量比1.2-1.8": {
+          "totalReturnPct": -7.7,
+          "annualizedReturnPct": -2.63,
+          "maxDrawdownPct": -9.69,
+          "sharpe": -0.513,
+          "trades": 3,
+          "winRatePct": 0.0,
+          "profitFactor": null,
+          "filteredSignalsSkipped": 43
+        },
+        "RSI47-66+收盘位置>=0.70+换手比1.3-1.8": {
+          "totalReturnPct": -5.67,
+          "annualizedReturnPct": -1.92,
+          "maxDrawdownPct": -6.62,
+          "sharpe": -0.506,
+          "trades": 2,
+          "winRatePct": 0.0,
+          "profitFactor": null,
+          "filteredSignalsSkipped": 44
+        },
+        "RSI47-66+阳线实体>=0.5ATR+量比1.2-1.8": {
+          "totalReturnPct": -7.11,
+          "annualizedReturnPct": -2.42,
+          "maxDrawdownPct": -12.21,
+          "sharpe": -0.501,
+          "trades": 3,
+          "winRatePct": 0.0,
+          "profitFactor": null,
+          "filteredSignalsSkipped": 43
+        },
+        "RSI47-66+个股趋势+收盘位置>=0.70": {
+          "totalReturnPct": 4.42,
+          "annualizedReturnPct": 1.45,
+          "maxDrawdownPct": -11.48,
+          "sharpe": 0.207,
+          "trades": 4,
+          "winRatePct": 75.0,
+          "profitFactor": 1.742,
+          "filteredSignalsSkipped": 43
+        },
+        "仅中证全指/上证牛市环境+MA10": {
+          "totalReturnPct": -10.49,
+          "annualizedReturnPct": -3.61,
+          "maxDrawdownPct": -18.38,
+          "sharpe": -0.189,
+          "trades": 15,
+          "winRatePct": 33.33,
+          "profitFactor": 0.679,
+          "filteredSignalsSkipped": 27
+        },
+        "V9+中证全指/上证牛市环境": {
+          "totalReturnPct": -5.42,
+          "annualizedReturnPct": -1.83,
+          "maxDrawdownPct": -9.85,
+          "sharpe": -0.45,
+          "trades": 2,
+          "winRatePct": 0.0,
+          "profitFactor": null,
+          "filteredSignalsSkipped": 44
+        },
+        "RSI47-66+量比1.2-1.8+中证全指/上证牛市": {
+          "totalReturnPct": -5.42,
+          "annualizedReturnPct": -1.83,
+          "maxDrawdownPct": -9.85,
+          "sharpe": -0.45,
+          "trades": 2,
+          "winRatePct": 0.0,
+          "profitFactor": null,
+          "filteredSignalsSkipped": 44
         }
       }
     },
@@ -21364,6 +23541,126 @@
           "winRatePct": 87.5,
           "profitFactor": 20.546,
           "filteredSignalsSkipped": 38
+        },
+        "RSI47-66+收盘位置>=0.70": {
+          "totalReturnPct": 97.17,
+          "annualizedReturnPct": 25.28,
+          "maxDrawdownPct": -14.07,
+          "sharpe": 1.25,
+          "trades": 11,
+          "winRatePct": 72.73,
+          "profitFactor": 12.18,
+          "filteredSignalsSkipped": 31
+        },
+        "RSI47-66+收盘位置>=0.80": {
+          "totalReturnPct": 55.49,
+          "annualizedReturnPct": 15.79,
+          "maxDrawdownPct": -12.18,
+          "sharpe": 1.047,
+          "trades": 7,
+          "winRatePct": 71.43,
+          "profitFactor": 11.763,
+          "filteredSignalsSkipped": 37
+        },
+        "RSI47-66+阳线实体>=0.5ATR": {
+          "totalReturnPct": 88.18,
+          "annualizedReturnPct": 23.36,
+          "maxDrawdownPct": -10.0,
+          "sharpe": 1.103,
+          "trades": 10,
+          "winRatePct": 80.0,
+          "profitFactor": 16.17,
+          "filteredSignalsSkipped": 35
+        },
+        "RSI47-66+MA10乖离0-3%": {
+          "totalReturnPct": 17.8,
+          "annualizedReturnPct": 5.59,
+          "maxDrawdownPct": -28.99,
+          "sharpe": 0.367,
+          "trades": 20,
+          "winRatePct": 45.0,
+          "profitFactor": 1.446,
+          "filteredSignalsSkipped": 21
+        },
+        "RSI47-66+5日涨幅0-8%": {
+          "totalReturnPct": 68.96,
+          "annualizedReturnPct": 19.02,
+          "maxDrawdownPct": -21.6,
+          "sharpe": 0.789,
+          "trades": 24,
+          "winRatePct": 50.0,
+          "profitFactor": 2.111,
+          "filteredSignalsSkipped": 14
+        },
+        "RSI47-66+收盘位置>=0.70+量比1.2-1.8": {
+          "totalReturnPct": 21.69,
+          "annualizedReturnPct": 6.74,
+          "maxDrawdownPct": -6.53,
+          "sharpe": 0.643,
+          "trades": 3,
+          "winRatePct": 100.0,
+          "profitFactor": 99,
+          "filteredSignalsSkipped": 45
+        },
+        "RSI47-66+收盘位置>=0.70+换手比1.3-1.8": {
+          "totalReturnPct": 21.69,
+          "annualizedReturnPct": 6.74,
+          "maxDrawdownPct": -6.53,
+          "sharpe": 0.643,
+          "trades": 3,
+          "winRatePct": 100.0,
+          "profitFactor": 99,
+          "filteredSignalsSkipped": 45
+        },
+        "RSI47-66+阳线实体>=0.5ATR+量比1.2-1.8": {
+          "totalReturnPct": 88.49,
+          "annualizedReturnPct": 23.42,
+          "maxDrawdownPct": -9.6,
+          "sharpe": 1.167,
+          "trades": 7,
+          "winRatePct": 100.0,
+          "profitFactor": 99,
+          "filteredSignalsSkipped": 39
+        },
+        "RSI47-66+个股趋势+收盘位置>=0.70": {
+          "totalReturnPct": 9.63,
+          "annualizedReturnPct": 3.1,
+          "maxDrawdownPct": -8.58,
+          "sharpe": 0.39,
+          "trades": 4,
+          "winRatePct": 75.0,
+          "profitFactor": 4.223,
+          "filteredSignalsSkipped": 43
+        },
+        "仅中证全指/上证牛市环境+MA10": {
+          "totalReturnPct": 45.08,
+          "annualizedReturnPct": 13.15,
+          "maxDrawdownPct": -19.53,
+          "sharpe": 0.675,
+          "trades": 16,
+          "winRatePct": 43.75,
+          "profitFactor": 2.073,
+          "filteredSignalsSkipped": 24
+        },
+        "V9+中证全指/上证牛市环境": {
+          "totalReturnPct": 12.81,
+          "annualizedReturnPct": 4.08,
+          "maxDrawdownPct": -9.6,
+          "sharpe": 0.494,
+          "trades": 3,
+          "winRatePct": 100.0,
+          "profitFactor": 99,
+          "filteredSignalsSkipped": 43
+        },
+        "RSI47-66+量比1.2-1.8+中证全指/上证牛市": {
+          "totalReturnPct": 12.81,
+          "annualizedReturnPct": 4.08,
+          "maxDrawdownPct": -9.6,
+          "sharpe": 0.494,
+          "trades": 3,
+          "winRatePct": 100.0,
+          "profitFactor": 99,
+          "filteredSignalsSkipped": 43
         }
       }
     },
@@ -21786,6 +24083,126 @@
           "winRatePct": 66.67,
           "profitFactor": 3.404,
           "filteredSignalsSkipped": 38
+        },
+        "RSI47-66+收盘位置>=0.70": {
+          "totalReturnPct": -16.37,
+          "annualizedReturnPct": -5.76,
+          "maxDrawdownPct": -19.98,
+          "sharpe": -0.424,
+          "trades": 12,
+          "winRatePct": 33.33,
+          "profitFactor": 0.51,
+          "filteredSignalsSkipped": 28
+        },
+        "RSI47-66+收盘位置>=0.80": {
+          "totalReturnPct": -13.25,
+          "annualizedReturnPct": -4.61,
+          "maxDrawdownPct": -16.94,
+          "sharpe": -0.349,
+          "trades": 10,
+          "winRatePct": 30.0,
+          "profitFactor": 0.571,
+          "filteredSignalsSkipped": 30
+        },
+        "RSI47-66+阳线实体>=0.5ATR": {
+          "totalReturnPct": -6.15,
+          "annualizedReturnPct": -2.08,
+          "maxDrawdownPct": -16.55,
+          "sharpe": -0.14,
+          "trades": 9,
+          "winRatePct": 44.44,
+          "profitFactor": 0.763,
+          "filteredSignalsSkipped": 32
+        },
+        "RSI47-66+MA10乖离0-3%": {
+          "totalReturnPct": -7.13,
+          "annualizedReturnPct": -2.42,
+          "maxDrawdownPct": -22.42,
+          "sharpe": -0.073,
+          "trades": 20,
+          "winRatePct": 35.0,
+          "profitFactor": 0.895,
+          "filteredSignalsSkipped": 19
+        },
+        "RSI47-66+5日涨幅0-8%": {
+          "totalReturnPct": -10.94,
+          "annualizedReturnPct": -3.78,
+          "maxDrawdownPct": -20.96,
+          "sharpe": -0.112,
+          "trades": 25,
+          "winRatePct": 40.0,
+          "profitFactor": 0.833,
+          "filteredSignalsSkipped": 12
+        },
+        "RSI47-66+收盘位置>=0.70+量比1.2-1.8": {
+          "totalReturnPct": -8.9,
+          "annualizedReturnPct": -3.05,
+          "maxDrawdownPct": -9.52,
+          "sharpe": -0.486,
+          "trades": 1,
+          "winRatePct": 0.0,
+          "profitFactor": null,
+          "filteredSignalsSkipped": 40
+        },
+        "RSI47-66+收盘位置>=0.70+换手比1.3-1.8": {
+          "totalReturnPct": 0.0,
+          "annualizedReturnPct": 0.0,
+          "maxDrawdownPct": 0.0,
+          "sharpe": null,
+          "trades": 0,
+          "winRatePct": 0,
+          "profitFactor": null,
+          "filteredSignalsSkipped": 42
+        },
+        "RSI47-66+阳线实体>=0.5ATR+量比1.2-1.8": {
+          "totalReturnPct": 2.33,
+          "annualizedReturnPct": 0.77,
+          "maxDrawdownPct": -9.52,
+          "sharpe": 0.136,
+          "trades": 2,
+          "winRatePct": 50.0,
+          "profitFactor": 1.385,
+          "filteredSignalsSkipped": 39
+        },
+        "RSI47-66+个股趋势+收盘位置>=0.70": {
+          "totalReturnPct": -4.04,
+          "annualizedReturnPct": -1.36,
+          "maxDrawdownPct": -5.72,
+          "sharpe": -0.56,
+          "trades": 2,
+          "winRatePct": 0.0,
+          "profitFactor": null,
+          "filteredSignalsSkipped": 40
+        },
+        "仅中证全指/上证牛市环境+MA10": {
+          "totalReturnPct": -6.67,
+          "annualizedReturnPct": -2.26,
+          "maxDrawdownPct": -20.87,
+          "sharpe": -0.09,
+          "trades": 14,
+          "winRatePct": 57.14,
+          "profitFactor": 0.851,
+          "filteredSignalsSkipped": 25
+        },
+        "V9+中证全指/上证牛市环境": {
+          "totalReturnPct": 2.33,
+          "annualizedReturnPct": 0.77,
+          "maxDrawdownPct": -9.52,
+          "sharpe": 0.136,
+          "trades": 2,
+          "winRatePct": 50.0,
+          "profitFactor": 1.385,
+          "filteredSignalsSkipped": 39
+        },
+        "RSI47-66+量比1.2-1.8+中证全指/上证牛市": {
+          "totalReturnPct": 2.33,
+          "annualizedReturnPct": 0.77,
+          "maxDrawdownPct": -9.52,
+          "sharpe": 0.136,
+          "trades": 2,
+          "winRatePct": 50.0,
+          "profitFactor": 1.385,
+          "filteredSignalsSkipped": 39
         }
       }
     },
@@ -22208,6 +24625,126 @@
           "winRatePct": 33.33,
           "profitFactor": 0.71,
           "filteredSignalsSkipped": 36
+        },
+        "RSI47-66+收盘位置>=0.70": {
+          "totalReturnPct": 1.6,
+          "annualizedReturnPct": 0.53,
+          "maxDrawdownPct": -17.32,
+          "sharpe": 0.108,
+          "trades": 12,
+          "winRatePct": 33.33,
+          "profitFactor": 1.132,
+          "filteredSignalsSkipped": 27
+        },
+        "RSI47-66+收盘位置>=0.80": {
+          "totalReturnPct": -15.4,
+          "annualizedReturnPct": -5.4,
+          "maxDrawdownPct": -20.76,
+          "sharpe": -0.685,
+          "trades": 7,
+          "winRatePct": 14.29,
+          "profitFactor": 0.049,
+          "filteredSignalsSkipped": 32
+        },
+        "RSI47-66+阳线实体>=0.5ATR": {
+          "totalReturnPct": -3.72,
+          "annualizedReturnPct": -1.25,
+          "maxDrawdownPct": -20.95,
+          "sharpe": -0.065,
+          "trades": 6,
+          "winRatePct": 33.33,
+          "profitFactor": 0.788,
+          "filteredSignalsSkipped": 33
+        },
+        "RSI47-66+MA10乖离0-3%": {
+          "totalReturnPct": -13.75,
+          "annualizedReturnPct": -4.79,
+          "maxDrawdownPct": -21.1,
+          "sharpe": -0.259,
+          "trades": 13,
+          "winRatePct": 30.77,
+          "profitFactor": 0.663,
+          "filteredSignalsSkipped": 25
+        },
+        "RSI47-66+5日涨幅0-8%": {
+          "totalReturnPct": 4.57,
+          "annualizedReturnPct": 1.5,
+          "maxDrawdownPct": -24.13,
+          "sharpe": 0.171,
+          "trades": 18,
+          "winRatePct": 38.89,
+          "profitFactor": 1.186,
+          "filteredSignalsSkipped": 20
+        },
+        "RSI47-66+收盘位置>=0.70+量比1.2-1.8": {
+          "totalReturnPct": 2.83,
+          "annualizedReturnPct": 0.93,
+          "maxDrawdownPct": -9.39,
+          "sharpe": 0.179,
+          "trades": 2,
+          "winRatePct": 50.0,
+          "profitFactor": 1.729,
+          "filteredSignalsSkipped": 37
+        },
+        "RSI47-66+收盘位置>=0.70+换手比1.3-1.8": {
+          "totalReturnPct": 2.83,
+          "annualizedReturnPct": 0.93,
+          "maxDrawdownPct": -9.39,
+          "sharpe": 0.179,
+          "trades": 2,
+          "winRatePct": 50.0,
+          "profitFactor": 1.729,
+          "filteredSignalsSkipped": 37
+        },
+        "RSI47-66+阳线实体>=0.5ATR+量比1.2-1.8": {
+          "totalReturnPct": 0.0,
+          "annualizedReturnPct": 0.0,
+          "maxDrawdownPct": 0.0,
+          "sharpe": null,
+          "trades": 0,
+          "winRatePct": 0,
+          "profitFactor": null,
+          "filteredSignalsSkipped": 39
+        },
+        "RSI47-66+个股趋势+收盘位置>=0.70": {
+          "totalReturnPct": -10.36,
+          "annualizedReturnPct": -3.57,
+          "maxDrawdownPct": -18.02,
+          "sharpe": -0.397,
+          "trades": 6,
+          "winRatePct": 16.67,
+          "profitFactor": 0.53,
+          "filteredSignalsSkipped": 33
+        },
+        "仅中证全指/上证牛市环境+MA10": {
+          "totalReturnPct": -16.47,
+          "annualizedReturnPct": -5.8,
+          "maxDrawdownPct": -22.49,
+          "sharpe": -0.355,
+          "trades": 14,
+          "winRatePct": 28.57,
+          "profitFactor": 0.606,
+          "filteredSignalsSkipped": 24
+        },
+        "V9+中证全指/上证牛市环境": {
+          "totalReturnPct": -10.28,
+          "annualizedReturnPct": -3.54,
+          "maxDrawdownPct": -10.28,
+          "sharpe": -1.218,
+          "trades": 2,
+          "winRatePct": 0.0,
+          "profitFactor": null,
+          "filteredSignalsSkipped": 37
+        },
+        "RSI47-66+量比1.2-1.8+中证全指/上证牛市": {
+          "totalReturnPct": -10.28,
+          "annualizedReturnPct": -3.54,
+          "maxDrawdownPct": -10.28,
+          "sharpe": -1.218,
+          "trades": 2,
+          "winRatePct": 0.0,
+          "profitFactor": null,
+          "filteredSignalsSkipped": 37
         }
       }
     },
@@ -22630,6 +25167,126 @@
           "winRatePct": 60.0,
           "profitFactor": 4.47,
           "filteredSignalsSkipped": 35
+        },
+        "RSI47-66+收盘位置>=0.70": {
+          "totalReturnPct": -8.43,
+          "annualizedReturnPct": -2.88,
+          "maxDrawdownPct": -17.27,
+          "sharpe": -0.32,
+          "trades": 14,
+          "winRatePct": 28.57,
+          "profitFactor": 0.666,
+          "filteredSignalsSkipped": 26
+        },
+        "RSI47-66+收盘位置>=0.80": {
+          "totalReturnPct": -14.6,
+          "annualizedReturnPct": -5.11,
+          "maxDrawdownPct": -18.03,
+          "sharpe": -0.749,
+          "trades": 12,
+          "winRatePct": 25.0,
+          "profitFactor": 0.325,
+          "filteredSignalsSkipped": 28
+        },
+        "RSI47-66+阳线实体>=0.5ATR": {
+          "totalReturnPct": -10.88,
+          "annualizedReturnPct": -3.75,
+          "maxDrawdownPct": -15.84,
+          "sharpe": -0.597,
+          "trades": 10,
+          "winRatePct": 30.0,
+          "profitFactor": 0.297,
+          "filteredSignalsSkipped": 31
+        },
+        "RSI47-66+MA10乖离0-3%": {
+          "totalReturnPct": -16.03,
+          "annualizedReturnPct": -5.64,
+          "maxDrawdownPct": -24.93,
+          "sharpe": -0.441,
+          "trades": 26,
+          "winRatePct": 26.92,
+          "profitFactor": 0.625,
+          "filteredSignalsSkipped": 13
+        },
+        "RSI47-66+5日涨幅0-8%": {
+          "totalReturnPct": -16.03,
+          "annualizedReturnPct": -5.64,
+          "maxDrawdownPct": -24.93,
+          "sharpe": -0.441,
+          "trades": 26,
+          "winRatePct": 26.92,
+          "profitFactor": 0.625,
+          "filteredSignalsSkipped": 13
+        },
+        "RSI47-66+收盘位置>=0.70+量比1.2-1.8": {
+          "totalReturnPct": -2.36,
+          "annualizedReturnPct": -0.79,
+          "maxDrawdownPct": -6.65,
+          "sharpe": -0.188,
+          "trades": 4,
+          "winRatePct": 25.0,
+          "profitFactor": 0.594,
+          "filteredSignalsSkipped": 37
+        },
+        "RSI47-66+收盘位置>=0.70+换手比1.3-1.8": {
+          "totalReturnPct": -0.06,
+          "annualizedReturnPct": -0.02,
+          "maxDrawdownPct": -4.76,
+          "sharpe": 0.011,
+          "trades": 3,
+          "winRatePct": 33.33,
+          "profitFactor": 1.006,
+          "filteredSignalsSkipped": 38
+        },
+        "RSI47-66+阳线实体>=0.5ATR+量比1.2-1.8": {
+          "totalReturnPct": -2.33,
+          "annualizedReturnPct": -0.78,
+          "maxDrawdownPct": -7.06,
+          "sharpe": -0.158,
+          "trades": 5,
+          "winRatePct": 40.0,
+          "profitFactor": 0.64,
+          "filteredSignalsSkipped": 36
+        },
+        "RSI47-66+个股趋势+收盘位置>=0.70": {
+          "totalReturnPct": 4.63,
+          "annualizedReturnPct": 1.51,
+          "maxDrawdownPct": -10.07,
+          "sharpe": 0.263,
+          "trades": 7,
+          "winRatePct": 42.86,
+          "profitFactor": 1.659,
+          "filteredSignalsSkipped": 33
+        },
+        "仅中证全指/上证牛市环境+MA10": {
+          "totalReturnPct": -18.35,
+          "annualizedReturnPct": -6.51,
+          "maxDrawdownPct": -22.26,
+          "sharpe": -0.88,
+          "trades": 14,
+          "winRatePct": 14.29,
+          "profitFactor": 0.165,
+          "filteredSignalsSkipped": 25
+        },
+        "V9+中证全指/上证牛市环境": {
+          "totalReturnPct": -1.52,
+          "annualizedReturnPct": -0.51,
+          "maxDrawdownPct": -4.66,
+          "sharpe": -0.257,
+          "trades": 2,
+          "winRatePct": 50.0,
+          "profitFactor": 0.299,
+          "filteredSignalsSkipped": 39
+        },
+        "RSI47-66+量比1.2-1.8+中证全指/上证牛市": {
+          "totalReturnPct": -1.52,
+          "annualizedReturnPct": -0.51,
+          "maxDrawdownPct": -4.66,
+          "sharpe": -0.257,
+          "trades": 2,
+          "winRatePct": 50.0,
+          "profitFactor": 0.299,
+          "filteredSignalsSkipped": 39
         }
       }
     },
@@ -23052,6 +25709,126 @@
           "winRatePct": 40.0,
           "profitFactor": 2.459,
           "filteredSignalsSkipped": 39
+        },
+        "RSI47-66+收盘位置>=0.70": {
+          "totalReturnPct": -5.59,
+          "annualizedReturnPct": -1.89,
+          "maxDrawdownPct": -24.26,
+          "sharpe": -0.045,
+          "trades": 8,
+          "winRatePct": 25.0,
+          "profitFactor": 0.871,
+          "filteredSignalsSkipped": 35
+        },
+        "RSI47-66+收盘位置>=0.80": {
+          "totalReturnPct": 1.38,
+          "annualizedReturnPct": 0.46,
+          "maxDrawdownPct": -16.95,
+          "sharpe": 0.1,
+          "trades": 6,
+          "winRatePct": 33.33,
+          "profitFactor": 1.212,
+          "filteredSignalsSkipped": 37
+        },
+        "RSI47-66+阳线实体>=0.5ATR": {
+          "totalReturnPct": 4.07,
+          "annualizedReturnPct": 1.33,
+          "maxDrawdownPct": -16.95,
+          "sharpe": 0.167,
+          "trades": 5,
+          "winRatePct": 40.0,
+          "profitFactor": 1.418,
+          "filteredSignalsSkipped": 39
+        },
+        "RSI47-66+MA10乖离0-3%": {
+          "totalReturnPct": 1.14,
+          "annualizedReturnPct": 0.38,
+          "maxDrawdownPct": -22.35,
+          "sharpe": 0.113,
+          "trades": 14,
+          "winRatePct": 35.71,
+          "profitFactor": 1.124,
+          "filteredSignalsSkipped": 28
+        },
+        "RSI47-66+5日涨幅0-8%": {
+          "totalReturnPct": 2.4,
+          "annualizedReturnPct": 0.79,
+          "maxDrawdownPct": -29.03,
+          "sharpe": 0.163,
+          "trades": 23,
+          "winRatePct": 34.78,
+          "profitFactor": 1.175,
+          "filteredSignalsSkipped": 18
+        },
+        "RSI47-66+收盘位置>=0.70+量比1.2-1.8": {
+          "totalReturnPct": 9.85,
+          "annualizedReturnPct": 3.17,
+          "maxDrawdownPct": -16.95,
+          "sharpe": 0.329,
+          "trades": 3,
+          "winRatePct": 33.33,
+          "profitFactor": 2.293,
+          "filteredSignalsSkipped": 41
+        },
+        "RSI47-66+收盘位置>=0.70+换手比1.3-1.8": {
+          "totalReturnPct": 18.55,
+          "annualizedReturnPct": 5.81,
+          "maxDrawdownPct": -9.22,
+          "sharpe": 0.578,
+          "trades": 2,
+          "winRatePct": 50.0,
+          "profitFactor": 12.953,
+          "filteredSignalsSkipped": 42
+        },
+        "RSI47-66+阳线实体>=0.5ATR+量比1.2-1.8": {
+          "totalReturnPct": 9.85,
+          "annualizedReturnPct": 3.17,
+          "maxDrawdownPct": -16.95,
+          "sharpe": 0.329,
+          "trades": 3,
+          "winRatePct": 33.33,
+          "profitFactor": 2.293,
+          "filteredSignalsSkipped": 41
+        },
+        "RSI47-66+个股趋势+收盘位置>=0.70": {
+          "totalReturnPct": -6.87,
+          "annualizedReturnPct": -2.34,
+          "maxDrawdownPct": -20.73,
+          "sharpe": -0.238,
+          "trades": 2,
+          "winRatePct": 0.0,
+          "profitFactor": null,
+          "filteredSignalsSkipped": 45
+        },
+        "仅中证全指/上证牛市环境+MA10": {
+          "totalReturnPct": -21.67,
+          "annualizedReturnPct": -7.79,
+          "maxDrawdownPct": -29.28,
+          "sharpe": -0.388,
+          "trades": 13,
+          "winRatePct": 15.38,
+          "profitFactor": 0.557,
+          "filteredSignalsSkipped": 31
+        },
+        "V9+中证全指/上证牛市环境": {
+          "totalReturnPct": -15.46,
+          "annualizedReturnPct": -5.42,
+          "maxDrawdownPct": -15.72,
+          "sharpe": -0.838,
+          "trades": 2,
+          "winRatePct": 0.0,
+          "profitFactor": null,
+          "filteredSignalsSkipped": 45
+        },
+        "RSI47-66+量比1.2-1.8+中证全指/上证牛市": {
+          "totalReturnPct": 1.83,
+          "annualizedReturnPct": 0.6,
+          "maxDrawdownPct": -23.14,
+          "sharpe": 0.11,
+          "trades": 3,
+          "winRatePct": 33.33,
+          "profitFactor": 1.27,
+          "filteredSignalsSkipped": 42
         }
       }
     },
@@ -23474,6 +26251,126 @@
           "winRatePct": 25.0,
           "profitFactor": 0.019,
           "filteredSignalsSkipped": 15
+        },
+        "RSI47-66+收盘位置>=0.70": {
+          "totalReturnPct": -6.74,
+          "annualizedReturnPct": -4.85,
+          "maxDrawdownPct": -7.49,
+          "sharpe": -0.823,
+          "trades": 3,
+          "winRatePct": 0.0,
+          "profitFactor": null,
+          "filteredSignalsSkipped": 17
+        },
+        "RSI47-66+收盘位置>=0.80": {
+          "totalReturnPct": -6.31,
+          "annualizedReturnPct": -4.54,
+          "maxDrawdownPct": -7.49,
+          "sharpe": -0.77,
+          "trades": 2,
+          "winRatePct": 0.0,
+          "profitFactor": null,
+          "filteredSignalsSkipped": 18
+        },
+        "RSI47-66+阳线实体>=0.5ATR": {
+          "totalReturnPct": -7.99,
+          "annualizedReturnPct": -5.76,
+          "maxDrawdownPct": -9.46,
+          "sharpe": -0.861,
+          "trades": 3,
+          "winRatePct": 0.0,
+          "profitFactor": null,
+          "filteredSignalsSkipped": 17
+        },
+        "RSI47-66+MA10乖离0-3%": {
+          "totalReturnPct": -10.39,
+          "annualizedReturnPct": -7.51,
+          "maxDrawdownPct": -12.22,
+          "sharpe": -0.907,
+          "trades": 9,
+          "winRatePct": 11.11,
+          "profitFactor": 0.019,
+          "filteredSignalsSkipped": 10
+        },
+        "RSI47-66+5日涨幅0-8%": {
+          "totalReturnPct": -19.4,
+          "annualizedReturnPct": -14.23,
+          "maxDrawdownPct": -19.59,
+          "sharpe": -1.709,
+          "trades": 11,
+          "winRatePct": 9.09,
+          "profitFactor": 0.01,
+          "filteredSignalsSkipped": 8
+        },
+        "RSI47-66+收盘位置>=0.70+量比1.2-1.8": {
+          "totalReturnPct": -2.97,
+          "annualizedReturnPct": -2.12,
+          "maxDrawdownPct": -7.49,
+          "sharpe": -0.359,
+          "trades": 1,
+          "winRatePct": 0.0,
+          "profitFactor": null,
+          "filteredSignalsSkipped": 19
+        },
+        "RSI47-66+收盘位置>=0.70+换手比1.3-1.8": {
+          "totalReturnPct": -2.97,
+          "annualizedReturnPct": -2.12,
+          "maxDrawdownPct": -7.49,
+          "sharpe": -0.359,
+          "trades": 1,
+          "winRatePct": 0.0,
+          "profitFactor": null,
+          "filteredSignalsSkipped": 19
+        },
+        "RSI47-66+阳线实体>=0.5ATR+量比1.2-1.8": {
+          "totalReturnPct": -2.97,
+          "annualizedReturnPct": -2.12,
+          "maxDrawdownPct": -7.49,
+          "sharpe": -0.359,
+          "trades": 1,
+          "winRatePct": 0.0,
+          "profitFactor": null,
+          "filteredSignalsSkipped": 19
+        },
+        "RSI47-66+个股趋势+收盘位置>=0.70": {
+          "totalReturnPct": 0.0,
+          "annualizedReturnPct": 0.0,
+          "maxDrawdownPct": 0.0,
+          "sharpe": null,
+          "trades": 0,
+          "winRatePct": 0,
+          "profitFactor": null,
+          "filteredSignalsSkipped": 20
+        },
+        "仅中证全指/上证牛市环境+MA10": {
+          "totalReturnPct": -14.33,
+          "annualizedReturnPct": -10.43,
+          "maxDrawdownPct": -22.57,
+          "sharpe": -0.641,
+          "trades": 10,
+          "winRatePct": 10.0,
+          "profitFactor": 0.309,
+          "filteredSignalsSkipped": 10
+        },
+        "V9+中证全指/上证牛市环境": {
+          "totalReturnPct": -10.44,
+          "annualizedReturnPct": -7.55,
+          "maxDrawdownPct": -13.68,
+          "sharpe": -1.227,
+          "trades": 3,
+          "winRatePct": 0.0,
+          "profitFactor": null,
+          "filteredSignalsSkipped": 17
+        },
+        "RSI47-66+量比1.2-1.8+中证全指/上证牛市": {
+          "totalReturnPct": -10.44,
+          "annualizedReturnPct": -7.55,
+          "maxDrawdownPct": -13.68,
+          "sharpe": -1.227,
+          "trades": 3,
+          "winRatePct": 0.0,
+          "profitFactor": null,
+          "filteredSignalsSkipped": 17
         }
       }
     },
@@ -23896,6 +26793,126 @@
           "winRatePct": 57.14,
           "profitFactor": 3.059,
           "filteredSignalsSkipped": 36
+        },
+        "RSI47-66+收盘位置>=0.70": {
+          "totalReturnPct": 44.44,
+          "annualizedReturnPct": 12.98,
+          "maxDrawdownPct": -26.51,
+          "sharpe": 0.548,
+          "trades": 10,
+          "winRatePct": 50.0,
+          "profitFactor": 2.531,
+          "filteredSignalsSkipped": 31
+        },
+        "RSI47-66+收盘位置>=0.80": {
+          "totalReturnPct": -23.01,
+          "annualizedReturnPct": -8.32,
+          "maxDrawdownPct": -24.78,
+          "sharpe": -0.353,
+          "trades": 6,
+          "winRatePct": 50.0,
+          "profitFactor": 0.409,
+          "filteredSignalsSkipped": 36
+        },
+        "RSI47-66+阳线实体>=0.5ATR": {
+          "totalReturnPct": -36.66,
+          "annualizedReturnPct": -14.07,
+          "maxDrawdownPct": -39.5,
+          "sharpe": -0.439,
+          "trades": 11,
+          "winRatePct": 36.36,
+          "profitFactor": 0.308,
+          "filteredSignalsSkipped": 31
+        },
+        "RSI47-66+MA10乖离0-3%": {
+          "totalReturnPct": 66.99,
+          "annualizedReturnPct": 18.56,
+          "maxDrawdownPct": -26.0,
+          "sharpe": 0.779,
+          "trades": 10,
+          "winRatePct": 30.0,
+          "profitFactor": 3.63,
+          "filteredSignalsSkipped": 31
+        },
+        "RSI47-66+5日涨幅0-8%": {
+          "totalReturnPct": 60.54,
+          "annualizedReturnPct": 17.02,
+          "maxDrawdownPct": -47.92,
+          "sharpe": 0.66,
+          "trades": 13,
+          "winRatePct": 30.77,
+          "profitFactor": 2.521,
+          "filteredSignalsSkipped": 28
+        },
+        "RSI47-66+收盘位置>=0.70+量比1.2-1.8": {
+          "totalReturnPct": -1.46,
+          "annualizedReturnPct": -0.49,
+          "maxDrawdownPct": -23.48,
+          "sharpe": 0.058,
+          "trades": 3,
+          "winRatePct": 66.67,
+          "profitFactor": 0.693,
+          "filteredSignalsSkipped": 40
+        },
+        "RSI47-66+收盘位置>=0.70+换手比1.3-1.8": {
+          "totalReturnPct": -1.46,
+          "annualizedReturnPct": -0.49,
+          "maxDrawdownPct": -23.48,
+          "sharpe": 0.058,
+          "trades": 3,
+          "winRatePct": 66.67,
+          "profitFactor": 0.693,
+          "filteredSignalsSkipped": 40
+        },
+        "RSI47-66+阳线实体>=0.5ATR+量比1.2-1.8": {
+          "totalReturnPct": -1.46,
+          "annualizedReturnPct": -0.49,
+          "maxDrawdownPct": -23.48,
+          "sharpe": 0.058,
+          "trades": 3,
+          "winRatePct": 66.67,
+          "profitFactor": 0.693,
+          "filteredSignalsSkipped": 40
+        },
+        "RSI47-66+个股趋势+收盘位置>=0.70": {
+          "totalReturnPct": 82.83,
+          "annualizedReturnPct": 22.18,
+          "maxDrawdownPct": -26.51,
+          "sharpe": 0.841,
+          "trades": 7,
+          "winRatePct": 57.14,
+          "profitFactor": 5.399,
+          "filteredSignalsSkipped": 34
+        },
+        "仅中证全指/上证牛市环境+MA10": {
+          "totalReturnPct": 97.05,
+          "annualizedReturnPct": 25.26,
+          "maxDrawdownPct": -40.02,
+          "sharpe": 0.79,
+          "trades": 14,
+          "winRatePct": 42.86,
+          "profitFactor": 2.585,
+          "filteredSignalsSkipped": 26
+        },
+        "V9+中证全指/上证牛市环境": {
+          "totalReturnPct": 37.21,
+          "annualizedReturnPct": 11.07,
+          "maxDrawdownPct": -30.28,
+          "sharpe": 0.588,
+          "trades": 5,
+          "winRatePct": 60.0,
+          "profitFactor": 2.959,
+          "filteredSignalsSkipped": 37
+        },
+        "RSI47-66+量比1.2-1.8+中证全指/上证牛市": {
+          "totalReturnPct": 37.21,
+          "annualizedReturnPct": 11.07,
+          "maxDrawdownPct": -30.28,
+          "sharpe": 0.588,
+          "trades": 5,
+          "winRatePct": 60.0,
+          "profitFactor": 2.959,
+          "filteredSignalsSkipped": 37
         }
       }
     },
@@ -24318,6 +27335,126 @@
           "winRatePct": 37.5,
           "profitFactor": 4.301,
           "filteredSignalsSkipped": 41
+        },
+        "RSI47-66+收盘位置>=0.70": {
+          "totalReturnPct": -11.74,
+          "annualizedReturnPct": -4.06,
+          "maxDrawdownPct": -15.88,
+          "sharpe": -0.669,
+          "trades": 10,
+          "winRatePct": 30.0,
+          "profitFactor": 0.211,
+          "filteredSignalsSkipped": 39
+        },
+        "RSI47-66+收盘位置>=0.80": {
+          "totalReturnPct": -3.87,
+          "annualizedReturnPct": -1.3,
+          "maxDrawdownPct": -6.37,
+          "sharpe": -0.434,
+          "trades": 3,
+          "winRatePct": 33.33,
+          "profitFactor": 0.405,
+          "filteredSignalsSkipped": 47
+        },
+        "RSI47-66+阳线实体>=0.5ATR": {
+          "totalReturnPct": 32.8,
+          "annualizedReturnPct": 9.88,
+          "maxDrawdownPct": -16.71,
+          "sharpe": 0.657,
+          "trades": 6,
+          "winRatePct": 50.0,
+          "profitFactor": 4.864,
+          "filteredSignalsSkipped": 44
+        },
+        "RSI47-66+MA10乖离0-3%": {
+          "totalReturnPct": 12.55,
+          "annualizedReturnPct": 4.0,
+          "maxDrawdownPct": -25.23,
+          "sharpe": 0.298,
+          "trades": 32,
+          "winRatePct": 34.38,
+          "profitFactor": 1.461,
+          "filteredSignalsSkipped": 10
+        },
+        "RSI47-66+5日涨幅0-8%": {
+          "totalReturnPct": 23.6,
+          "annualizedReturnPct": 7.29,
+          "maxDrawdownPct": -25.23,
+          "sharpe": 0.433,
+          "trades": 33,
+          "winRatePct": 33.33,
+          "profitFactor": 1.709,
+          "filteredSignalsSkipped": 10
+        },
+        "RSI47-66+收盘位置>=0.70+量比1.2-1.8": {
+          "totalReturnPct": -11.78,
+          "annualizedReturnPct": -4.08,
+          "maxDrawdownPct": -12.17,
+          "sharpe": -1.518,
+          "trades": 4,
+          "winRatePct": 0.0,
+          "profitFactor": null,
+          "filteredSignalsSkipped": 47
+        },
+        "RSI47-66+收盘位置>=0.70+换手比1.3-1.8": {
+          "totalReturnPct": -9.17,
+          "annualizedReturnPct": -3.14,
+          "maxDrawdownPct": -9.58,
+          "sharpe": -1.205,
+          "trades": 3,
+          "winRatePct": 0.0,
+          "profitFactor": null,
+          "filteredSignalsSkipped": 48
+        },
+        "RSI47-66+阳线实体>=0.5ATR+量比1.2-1.8": {
+          "totalReturnPct": 19.55,
+          "annualizedReturnPct": 6.11,
+          "maxDrawdownPct": -16.71,
+          "sharpe": 0.517,
+          "trades": 4,
+          "winRatePct": 25.0,
+          "profitFactor": 3.549,
+          "filteredSignalsSkipped": 47
+        },
+        "RSI47-66+个股趋势+收盘位置>=0.70": {
+          "totalReturnPct": -6.16,
+          "annualizedReturnPct": -2.09,
+          "maxDrawdownPct": -10.32,
+          "sharpe": -0.499,
+          "trades": 3,
+          "winRatePct": 33.33,
+          "profitFactor": 0.019,
+          "filteredSignalsSkipped": 48
+        },
+        "仅中证全指/上证牛市环境+MA10": {
+          "totalReturnPct": 30.64,
+          "annualizedReturnPct": 9.28,
+          "maxDrawdownPct": -23.08,
+          "sharpe": 0.549,
+          "trades": 17,
+          "winRatePct": 41.18,
+          "profitFactor": 2.63,
+          "filteredSignalsSkipped": 29
+        },
+        "V9+中证全指/上证牛市环境": {
+          "totalReturnPct": 44.03,
+          "annualizedReturnPct": 12.88,
+          "maxDrawdownPct": -19.43,
+          "sharpe": 0.784,
+          "trades": 5,
+          "winRatePct": 60.0,
+          "profitFactor": 8.807,
+          "filteredSignalsSkipped": 44
+        },
+        "RSI47-66+量比1.2-1.8+中证全指/上证牛市": {
+          "totalReturnPct": 44.03,
+          "annualizedReturnPct": 12.88,
+          "maxDrawdownPct": -19.43,
+          "sharpe": 0.784,
+          "trades": 5,
+          "winRatePct": 60.0,
+          "profitFactor": 8.807,
+          "filteredSignalsSkipped": 44
         }
       }
     },
@@ -24740,6 +27877,126 @@
           "winRatePct": 75.0,
           "profitFactor": 3.137,
           "filteredSignalsSkipped": 40
+        },
+        "RSI47-66+收盘位置>=0.70": {
+          "totalReturnPct": 31.69,
+          "annualizedReturnPct": 9.57,
+          "maxDrawdownPct": -17.86,
+          "sharpe": 0.683,
+          "trades": 7,
+          "winRatePct": 42.86,
+          "profitFactor": 2.765,
+          "filteredSignalsSkipped": 38
+        },
+        "RSI47-66+收盘位置>=0.80": {
+          "totalReturnPct": -14.29,
+          "annualizedReturnPct": -4.99,
+          "maxDrawdownPct": -17.7,
+          "sharpe": -0.582,
+          "trades": 4,
+          "winRatePct": 25.0,
+          "profitFactor": 0.221,
+          "filteredSignalsSkipped": 41
+        },
+        "RSI47-66+阳线实体>=0.5ATR": {
+          "totalReturnPct": -5.51,
+          "annualizedReturnPct": -1.86,
+          "maxDrawdownPct": -13.85,
+          "sharpe": -0.096,
+          "trades": 6,
+          "winRatePct": 50.0,
+          "profitFactor": 0.786,
+          "filteredSignalsSkipped": 38
+        },
+        "RSI47-66+MA10乖离0-3%": {
+          "totalReturnPct": -30.92,
+          "annualizedReturnPct": -11.56,
+          "maxDrawdownPct": -38.48,
+          "sharpe": -0.641,
+          "trades": 14,
+          "winRatePct": 21.43,
+          "profitFactor": 0.337,
+          "filteredSignalsSkipped": 31
+        },
+        "RSI47-66+5日涨幅0-8%": {
+          "totalReturnPct": 0.44,
+          "annualizedReturnPct": 0.15,
+          "maxDrawdownPct": -32.56,
+          "sharpe": 0.125,
+          "trades": 20,
+          "winRatePct": 35.0,
+          "profitFactor": 1.183,
+          "filteredSignalsSkipped": 24
+        },
+        "RSI47-66+收盘位置>=0.70+量比1.2-1.8": {
+          "totalReturnPct": -3.0,
+          "annualizedReturnPct": -1.01,
+          "maxDrawdownPct": -10.07,
+          "sharpe": -0.125,
+          "trades": 2,
+          "winRatePct": 50.0,
+          "profitFactor": 0.604,
+          "filteredSignalsSkipped": 43
+        },
+        "RSI47-66+收盘位置>=0.70+换手比1.3-1.8": {
+          "totalReturnPct": -3.0,
+          "annualizedReturnPct": -1.01,
+          "maxDrawdownPct": -10.07,
+          "sharpe": -0.125,
+          "trades": 2,
+          "winRatePct": 50.0,
+          "profitFactor": 0.604,
+          "filteredSignalsSkipped": 43
+        },
+        "RSI47-66+阳线实体>=0.5ATR+量比1.2-1.8": {
+          "totalReturnPct": 0.82,
+          "annualizedReturnPct": 0.27,
+          "maxDrawdownPct": -11.57,
+          "sharpe": 0.075,
+          "trades": 3,
+          "winRatePct": 66.67,
+          "profitFactor": 1.178,
+          "filteredSignalsSkipped": 41
+        },
+        "RSI47-66+个股趋势+收盘位置>=0.70": {
+          "totalReturnPct": -8.99,
+          "annualizedReturnPct": -3.08,
+          "maxDrawdownPct": -10.07,
+          "sharpe": -0.549,
+          "trades": 2,
+          "winRatePct": 0.0,
+          "profitFactor": null,
+          "filteredSignalsSkipped": 43
+        },
+        "仅中证全指/上证牛市环境+MA10": {
+          "totalReturnPct": 1.86,
+          "annualizedReturnPct": 0.61,
+          "maxDrawdownPct": -30.23,
+          "sharpe": 0.137,
+          "trades": 13,
+          "winRatePct": 23.08,
+          "profitFactor": 1.172,
+          "filteredSignalsSkipped": 32
+        },
+        "V9+中证全指/上证牛市环境": {
+          "totalReturnPct": 9.92,
+          "annualizedReturnPct": 3.19,
+          "maxDrawdownPct": -17.16,
+          "sharpe": 0.323,
+          "trades": 2,
+          "winRatePct": 50.0,
+          "profitFactor": 4.325,
+          "filteredSignalsSkipped": 43
+        },
+        "RSI47-66+量比1.2-1.8+中证全指/上证牛市": {
+          "totalReturnPct": 9.92,
+          "annualizedReturnPct": 3.19,
+          "maxDrawdownPct": -17.16,
+          "sharpe": 0.323,
+          "trades": 2,
+          "winRatePct": 50.0,
+          "profitFactor": 4.325,
+          "filteredSignalsSkipped": 43
         }
       }
     },
@@ -25162,6 +28419,126 @@
           "winRatePct": 50.0,
           "profitFactor": 7.784,
           "filteredSignalsSkipped": 40
+        },
+        "RSI47-66+收盘位置>=0.70": {
+          "totalReturnPct": 22.51,
+          "annualizedReturnPct": 6.97,
+          "maxDrawdownPct": -35.81,
+          "sharpe": 0.392,
+          "trades": 11,
+          "winRatePct": 27.27,
+          "profitFactor": 1.801,
+          "filteredSignalsSkipped": 33
+        },
+        "RSI47-66+收盘位置>=0.80": {
+          "totalReturnPct": -20.74,
+          "annualizedReturnPct": -7.43,
+          "maxDrawdownPct": -25.87,
+          "sharpe": -0.404,
+          "trades": 8,
+          "winRatePct": 12.5,
+          "profitFactor": 0.529,
+          "filteredSignalsSkipped": 36
+        },
+        "RSI47-66+阳线实体>=0.5ATR": {
+          "totalReturnPct": -3.84,
+          "annualizedReturnPct": -1.29,
+          "maxDrawdownPct": -33.83,
+          "sharpe": 0.042,
+          "trades": 8,
+          "winRatePct": 12.5,
+          "profitFactor": 1.25,
+          "filteredSignalsSkipped": 36
+        },
+        "RSI47-66+MA10乖离0-3%": {
+          "totalReturnPct": 139.1,
+          "annualizedReturnPct": 33.57,
+          "maxDrawdownPct": -20.76,
+          "sharpe": 1.281,
+          "trades": 10,
+          "winRatePct": 50.0,
+          "profitFactor": 7.593,
+          "filteredSignalsSkipped": 32
+        },
+        "RSI47-66+5日涨幅0-8%": {
+          "totalReturnPct": 66.01,
+          "annualizedReturnPct": 18.33,
+          "maxDrawdownPct": -29.61,
+          "sharpe": 0.736,
+          "trades": 17,
+          "winRatePct": 29.41,
+          "profitFactor": 2.449,
+          "filteredSignalsSkipped": 23
+        },
+        "RSI47-66+收盘位置>=0.70+量比1.2-1.8": {
+          "totalReturnPct": 88.55,
+          "annualizedReturnPct": 23.44,
+          "maxDrawdownPct": -15.29,
+          "sharpe": 1.162,
+          "trades": 3,
+          "winRatePct": 66.67,
+          "profitFactor": 19.251,
+          "filteredSignalsSkipped": 41
+        },
+        "RSI47-66+收盘位置>=0.70+换手比1.3-1.8": {
+          "totalReturnPct": 97.12,
+          "annualizedReturnPct": 25.27,
+          "maxDrawdownPct": -12.57,
+          "sharpe": 1.243,
+          "trades": 2,
+          "winRatePct": 100.0,
+          "profitFactor": 99,
+          "filteredSignalsSkipped": 42
+        },
+        "RSI47-66+阳线实体>=0.5ATR+量比1.2-1.8": {
+          "totalReturnPct": 62.1,
+          "annualizedReturnPct": 17.39,
+          "maxDrawdownPct": -12.57,
+          "sharpe": 1.023,
+          "trades": 1,
+          "winRatePct": 100.0,
+          "profitFactor": 99,
+          "filteredSignalsSkipped": 43
+        },
+        "RSI47-66+个股趋势+收盘位置>=0.70": {
+          "totalReturnPct": -28.95,
+          "annualizedReturnPct": -10.73,
+          "maxDrawdownPct": -28.95,
+          "sharpe": -0.771,
+          "trades": 5,
+          "winRatePct": 20.0,
+          "profitFactor": 0.078,
+          "filteredSignalsSkipped": 39
+        },
+        "仅中证全指/上证牛市环境+MA10": {
+          "totalReturnPct": 42.84,
+          "annualizedReturnPct": 12.57,
+          "maxDrawdownPct": -36.56,
+          "sharpe": 0.563,
+          "trades": 16,
+          "winRatePct": 25.0,
+          "profitFactor": 2.266,
+          "filteredSignalsSkipped": 27
+        },
+        "V9+中证全指/上证牛市环境": {
+          "totalReturnPct": 91.61,
+          "annualizedReturnPct": 24.1,
+          "maxDrawdownPct": -18.25,
+          "sharpe": 1.244,
+          "trades": 4,
+          "winRatePct": 25.0,
+          "profitFactor": 8.207,
+          "filteredSignalsSkipped": 39
+        },
+        "RSI47-66+量比1.2-1.8+中证全指/上证牛市": {
+          "totalReturnPct": 91.61,
+          "annualizedReturnPct": 24.1,
+          "maxDrawdownPct": -18.25,
+          "sharpe": 1.244,
+          "trades": 4,
+          "winRatePct": 25.0,
+          "profitFactor": 8.207,
+          "filteredSignalsSkipped": 39
         }
       }
     },
@@ -25586,6 +28963,126 @@
           "winRatePct": 100.0,
           "profitFactor": 99,
           "filteredSignalsSkipped": 6
+        },
+        "RSI47-66+收盘位置>=0.70": {
+          "totalReturnPct": 20.24,
+          "annualizedReturnPct": 32.06,
+          "maxDrawdownPct": -7.12,
+          "sharpe": 1.389,
+          "trades": 1,
+          "winRatePct": 100.0,
+          "profitFactor": 99,
+          "filteredSignalsSkipped": 6
+        },
+        "RSI47-66+收盘位置>=0.80": {
+          "totalReturnPct": 20.24,
+          "annualizedReturnPct": 32.06,
+          "maxDrawdownPct": -7.12,
+          "sharpe": 1.389,
+          "trades": 1,
+          "winRatePct": 100.0,
+          "profitFactor": 99,
+          "filteredSignalsSkipped": 6
+        },
+        "RSI47-66+阳线实体>=0.5ATR": {
+          "totalReturnPct": 20.24,
+          "annualizedReturnPct": 32.06,
+          "maxDrawdownPct": -7.12,
+          "sharpe": 1.389,
+          "trades": 1,
+          "winRatePct": 100.0,
+          "profitFactor": 99,
+          "filteredSignalsSkipped": 6
+        },
+        "RSI47-66+MA10乖离0-3%": {
+          "totalReturnPct": -8.39,
+          "annualizedReturnPct": -12.39,
+          "maxDrawdownPct": -18.85,
+          "sharpe": -0.431,
+          "trades": 1,
+          "winRatePct": 0.0,
+          "profitFactor": null,
+          "filteredSignalsSkipped": 6
+        },
+        "RSI47-66+5日涨幅0-8%": {
+          "totalReturnPct": -21.26,
+          "annualizedReturnPct": -30.28,
+          "maxDrawdownPct": -21.34,
+          "sharpe": -1.846,
+          "trades": 1,
+          "winRatePct": 0.0,
+          "profitFactor": null,
+          "filteredSignalsSkipped": 6
+        },
+        "RSI47-66+收盘位置>=0.70+量比1.2-1.8": {
+          "totalReturnPct": 20.24,
+          "annualizedReturnPct": 32.06,
+          "maxDrawdownPct": -7.12,
+          "sharpe": 1.389,
+          "trades": 1,
+          "winRatePct": 100.0,
+          "profitFactor": 99,
+          "filteredSignalsSkipped": 6
+        },
+        "RSI47-66+收盘位置>=0.70+换手比1.3-1.8": {
+          "totalReturnPct": 20.24,
+          "annualizedReturnPct": 32.06,
+          "maxDrawdownPct": -7.12,
+          "sharpe": 1.389,
+          "trades": 1,
+          "winRatePct": 100.0,
+          "profitFactor": 99,
+          "filteredSignalsSkipped": 6
+        },
+        "RSI47-66+阳线实体>=0.5ATR+量比1.2-1.8": {
+          "totalReturnPct": 20.24,
+          "annualizedReturnPct": 32.06,
+          "maxDrawdownPct": -7.12,
+          "sharpe": 1.389,
+          "trades": 1,
+          "winRatePct": 100.0,
+          "profitFactor": 99,
+          "filteredSignalsSkipped": 6
+        },
+        "RSI47-66+个股趋势+收盘位置>=0.70": {
+          "totalReturnPct": 0.0,
+          "annualizedReturnPct": 0.0,
+          "maxDrawdownPct": 0.0,
+          "sharpe": null,
+          "trades": 0,
+          "winRatePct": 0,
+          "profitFactor": null,
+          "filteredSignalsSkipped": 7
+        },
+        "仅中证全指/上证牛市环境+MA10": {
+          "totalReturnPct": 0.0,
+          "annualizedReturnPct": 0.0,
+          "maxDrawdownPct": 0.0,
+          "sharpe": null,
+          "trades": 0,
+          "winRatePct": 0,
+          "profitFactor": null,
+          "filteredSignalsSkipped": 7
+        },
+        "V9+中证全指/上证牛市环境": {
+          "totalReturnPct": 0.0,
+          "annualizedReturnPct": 0.0,
+          "maxDrawdownPct": 0.0,
+          "sharpe": null,
+          "trades": 0,
+          "winRatePct": 0,
+          "profitFactor": null,
+          "filteredSignalsSkipped": 7
+        },
+        "RSI47-66+量比1.2-1.8+中证全指/上证牛市": {
+          "totalReturnPct": 0.0,
+          "annualizedReturnPct": 0.0,
+          "maxDrawdownPct": 0.0,
+          "sharpe": null,
+          "trades": 0,
+          "winRatePct": 0,
+          "profitFactor": null,
+          "filteredSignalsSkipped": 7
         }
       }
     },
@@ -26008,6 +29505,126 @@
           "winRatePct": 25.0,
           "profitFactor": 0.482,
           "filteredSignalsSkipped": 35
+        },
+        "RSI47-66+收盘位置>=0.70": {
+          "totalReturnPct": 95.15,
+          "annualizedReturnPct": 24.86,
+          "maxDrawdownPct": -32.19,
+          "sharpe": 0.942,
+          "trades": 12,
+          "winRatePct": 33.33,
+          "profitFactor": 4.132,
+          "filteredSignalsSkipped": 29
+        },
+        "RSI47-66+收盘位置>=0.80": {
+          "totalReturnPct": 114.66,
+          "annualizedReturnPct": 28.87,
+          "maxDrawdownPct": -25.41,
+          "sharpe": 1.11,
+          "trades": 9,
+          "winRatePct": 33.33,
+          "profitFactor": 5.932,
+          "filteredSignalsSkipped": 34
+        },
+        "RSI47-66+阳线实体>=0.5ATR": {
+          "totalReturnPct": 98.87,
+          "annualizedReturnPct": 25.64,
+          "maxDrawdownPct": -31.93,
+          "sharpe": 1.01,
+          "trades": 10,
+          "winRatePct": 40.0,
+          "profitFactor": 4.267,
+          "filteredSignalsSkipped": 32
+        },
+        "RSI47-66+MA10乖离0-3%": {
+          "totalReturnPct": 35.5,
+          "annualizedReturnPct": 10.61,
+          "maxDrawdownPct": -28.49,
+          "sharpe": 0.524,
+          "trades": 20,
+          "winRatePct": 45.0,
+          "profitFactor": 1.963,
+          "filteredSignalsSkipped": 19
+        },
+        "RSI47-66+5日涨幅0-8%": {
+          "totalReturnPct": 272.36,
+          "annualizedReturnPct": 54.73,
+          "maxDrawdownPct": -32.76,
+          "sharpe": 1.432,
+          "trades": 24,
+          "winRatePct": 45.83,
+          "profitFactor": 5.68,
+          "filteredSignalsSkipped": 14
+        },
+        "RSI47-66+收盘位置>=0.70+量比1.2-1.8": {
+          "totalReturnPct": -13.05,
+          "annualizedReturnPct": -4.54,
+          "maxDrawdownPct": -34.46,
+          "sharpe": -0.234,
+          "trades": 6,
+          "winRatePct": 16.67,
+          "profitFactor": 0.493,
+          "filteredSignalsSkipped": 39
+        },
+        "RSI47-66+收盘位置>=0.70+换手比1.3-1.8": {
+          "totalReturnPct": -12.06,
+          "annualizedReturnPct": -4.18,
+          "maxDrawdownPct": -33.71,
+          "sharpe": -0.214,
+          "trades": 5,
+          "winRatePct": 20.0,
+          "profitFactor": 0.517,
+          "filteredSignalsSkipped": 40
+        },
+        "RSI47-66+阳线实体>=0.5ATR+量比1.2-1.8": {
+          "totalReturnPct": -12.76,
+          "annualizedReturnPct": -4.43,
+          "maxDrawdownPct": -32.98,
+          "sharpe": -0.215,
+          "trades": 6,
+          "winRatePct": 33.33,
+          "profitFactor": 0.553,
+          "filteredSignalsSkipped": 37
+        },
+        "RSI47-66+个股趋势+收盘位置>=0.70": {
+          "totalReturnPct": 113.76,
+          "annualizedReturnPct": 28.69,
+          "maxDrawdownPct": -21.17,
+          "sharpe": 1.191,
+          "trades": 7,
+          "winRatePct": 42.86,
+          "profitFactor": 7.725,
+          "filteredSignalsSkipped": 35
+        },
+        "仅中证全指/上证牛市环境+MA10": {
+          "totalReturnPct": 56.2,
+          "annualizedReturnPct": 15.96,
+          "maxDrawdownPct": -24.31,
+          "sharpe": 0.661,
+          "trades": 17,
+          "winRatePct": 41.18,
+          "profitFactor": 2.416,
+          "filteredSignalsSkipped": 23
+        },
+        "V9+中证全指/上证牛市环境": {
+          "totalReturnPct": 7.57,
+          "annualizedReturnPct": 2.45,
+          "maxDrawdownPct": -11.67,
+          "sharpe": 0.245,
+          "trades": 4,
+          "winRatePct": 25.0,
+          "profitFactor": 1.874,
+          "filteredSignalsSkipped": 41
+        },
+        "RSI47-66+量比1.2-1.8+中证全指/上证牛市": {
+          "totalReturnPct": 7.57,
+          "annualizedReturnPct": 2.45,
+          "maxDrawdownPct": -11.67,
+          "sharpe": 0.245,
+          "trades": 4,
+          "winRatePct": 25.0,
+          "profitFactor": 1.874,
+          "filteredSignalsSkipped": 41
         }
       }
     },
@@ -26430,6 +30047,126 @@
           "winRatePct": 33.33,
           "profitFactor": 1.798,
           "filteredSignalsSkipped": 37
+        },
+        "RSI47-66+收盘位置>=0.70": {
+          "totalReturnPct": -45.77,
+          "annualizedReturnPct": -18.38,
+          "maxDrawdownPct": -46.58,
+          "sharpe": -1.189,
+          "trades": 8,
+          "winRatePct": 0.0,
+          "profitFactor": null,
+          "filteredSignalsSkipped": 36
+        },
+        "RSI47-66+收盘位置>=0.80": {
+          "totalReturnPct": -37.84,
+          "annualizedReturnPct": -14.6,
+          "maxDrawdownPct": -38.77,
+          "sharpe": -0.943,
+          "trades": 5,
+          "winRatePct": 0.0,
+          "profitFactor": null,
+          "filteredSignalsSkipped": 39
+        },
+        "RSI47-66+阳线实体>=0.5ATR": {
+          "totalReturnPct": -53.42,
+          "annualizedReturnPct": -22.41,
+          "maxDrawdownPct": -53.63,
+          "sharpe": -1.213,
+          "trades": 7,
+          "winRatePct": 0.0,
+          "profitFactor": null,
+          "filteredSignalsSkipped": 37
+        },
+        "RSI47-66+MA10乖离0-3%": {
+          "totalReturnPct": -37.18,
+          "annualizedReturnPct": -14.3,
+          "maxDrawdownPct": -48.92,
+          "sharpe": -0.584,
+          "trades": 15,
+          "winRatePct": 20.0,
+          "profitFactor": 0.381,
+          "filteredSignalsSkipped": 24
+        },
+        "RSI47-66+5日涨幅0-8%": {
+          "totalReturnPct": 34.88,
+          "annualizedReturnPct": 10.45,
+          "maxDrawdownPct": -40.82,
+          "sharpe": 0.46,
+          "trades": 21,
+          "winRatePct": 23.81,
+          "profitFactor": 1.655,
+          "filteredSignalsSkipped": 18
+        },
+        "RSI47-66+收盘位置>=0.70+量比1.2-1.8": {
+          "totalReturnPct": -23.92,
+          "annualizedReturnPct": -8.68,
+          "maxDrawdownPct": -25.06,
+          "sharpe": -0.996,
+          "trades": 2,
+          "winRatePct": 0.0,
+          "profitFactor": null,
+          "filteredSignalsSkipped": 42
+        },
+        "RSI47-66+收盘位置>=0.70+换手比1.3-1.8": {
+          "totalReturnPct": -9.54,
+          "annualizedReturnPct": -3.27,
+          "maxDrawdownPct": -9.54,
+          "sharpe": -0.971,
+          "trades": 1,
+          "winRatePct": 0.0,
+          "profitFactor": null,
+          "filteredSignalsSkipped": 43
+        },
+        "RSI47-66+阳线实体>=0.5ATR+量比1.2-1.8": {
+          "totalReturnPct": -41.62,
+          "annualizedReturnPct": -16.36,
+          "maxDrawdownPct": -41.88,
+          "sharpe": -1.276,
+          "trades": 4,
+          "winRatePct": 0.0,
+          "profitFactor": null,
+          "filteredSignalsSkipped": 40
+        },
+        "RSI47-66+个股趋势+收盘位置>=0.70": {
+          "totalReturnPct": -26.05,
+          "annualizedReturnPct": -9.53,
+          "maxDrawdownPct": -26.7,
+          "sharpe": -0.771,
+          "trades": 4,
+          "winRatePct": 0.0,
+          "profitFactor": null,
+          "filteredSignalsSkipped": 40
+        },
+        "仅中证全指/上证牛市环境+MA10": {
+          "totalReturnPct": 118.46,
+          "annualizedReturnPct": 29.62,
+          "maxDrawdownPct": -33.18,
+          "sharpe": 0.969,
+          "trades": 13,
+          "winRatePct": 46.15,
+          "profitFactor": 3.584,
+          "filteredSignalsSkipped": 28
+        },
+        "V9+中证全指/上证牛市环境": {
+          "totalReturnPct": 139.95,
+          "annualizedReturnPct": 33.72,
+          "maxDrawdownPct": -12.93,
+          "sharpe": 1.406,
+          "trades": 3,
+          "winRatePct": 100.0,
+          "profitFactor": 99,
+          "filteredSignalsSkipped": 41
+        },
+        "RSI47-66+量比1.2-1.8+中证全指/上证牛市": {
+          "totalReturnPct": 37.69,
+          "annualizedReturnPct": 11.2,
+          "maxDrawdownPct": -12.93,
+          "sharpe": 0.79,
+          "trades": 2,
+          "winRatePct": 100.0,
+          "profitFactor": 99,
+          "filteredSignalsSkipped": 42
         }
       }
     },
@@ -26852,6 +30589,126 @@
           "winRatePct": 28.57,
           "profitFactor": 1.639,
           "filteredSignalsSkipped": 47
+        },
+        "RSI47-66+收盘位置>=0.70": {
+          "totalReturnPct": -44.22,
+          "annualizedReturnPct": -17.62,
+          "maxDrawdownPct": -50.64,
+          "sharpe": -0.482,
+          "trades": 15,
+          "winRatePct": 33.33,
+          "profitFactor": 0.557,
+          "filteredSignalsSkipped": 38
+        },
+        "RSI47-66+收盘位置>=0.80": {
+          "totalReturnPct": -12.98,
+          "annualizedReturnPct": -4.51,
+          "maxDrawdownPct": -36.87,
+          "sharpe": -0.043,
+          "trades": 10,
+          "winRatePct": 50.0,
+          "profitFactor": 0.945,
+          "filteredSignalsSkipped": 43
+        },
+        "RSI47-66+阳线实体>=0.5ATR": {
+          "totalReturnPct": -2.2,
+          "annualizedReturnPct": -0.74,
+          "maxDrawdownPct": -35.39,
+          "sharpe": 0.154,
+          "trades": 15,
+          "winRatePct": 40.0,
+          "profitFactor": 1.22,
+          "filteredSignalsSkipped": 40
+        },
+        "RSI47-66+MA10乖离0-3%": {
+          "totalReturnPct": -5.48,
+          "annualizedReturnPct": -1.85,
+          "maxDrawdownPct": -23.19,
+          "sharpe": 0.043,
+          "trades": 10,
+          "winRatePct": 20.0,
+          "profitFactor": 1.06,
+          "filteredSignalsSkipped": 42
+        },
+        "RSI47-66+5日涨幅0-8%": {
+          "totalReturnPct": -26.05,
+          "annualizedReturnPct": -9.53,
+          "maxDrawdownPct": -53.1,
+          "sharpe": -0.049,
+          "trades": 21,
+          "winRatePct": 33.33,
+          "profitFactor": 0.926,
+          "filteredSignalsSkipped": 29
+        },
+        "RSI47-66+收盘位置>=0.70+量比1.2-1.8": {
+          "totalReturnPct": -46.44,
+          "annualizedReturnPct": -18.72,
+          "maxDrawdownPct": -51.06,
+          "sharpe": -1.17,
+          "trades": 5,
+          "winRatePct": 0.0,
+          "profitFactor": null,
+          "filteredSignalsSkipped": 50
+        },
+        "RSI47-66+收盘位置>=0.70+换手比1.3-1.8": {
+          "totalReturnPct": -32.51,
+          "annualizedReturnPct": -12.24,
+          "maxDrawdownPct": -43.14,
+          "sharpe": -0.837,
+          "trades": 3,
+          "winRatePct": 0.0,
+          "profitFactor": null,
+          "filteredSignalsSkipped": 52
+        },
+        "RSI47-66+阳线实体>=0.5ATR+量比1.2-1.8": {
+          "totalReturnPct": -2.45,
+          "annualizedReturnPct": -0.82,
+          "maxDrawdownPct": -30.63,
+          "sharpe": 0.088,
+          "trades": 6,
+          "winRatePct": 16.67,
+          "profitFactor": 1.251,
+          "filteredSignalsSkipped": 50
+        },
+        "RSI47-66+个股趋势+收盘位置>=0.70": {
+          "totalReturnPct": -39.22,
+          "annualizedReturnPct": -15.24,
+          "maxDrawdownPct": -39.22,
+          "sharpe": -0.892,
+          "trades": 5,
+          "winRatePct": 20.0,
+          "profitFactor": 0.089,
+          "filteredSignalsSkipped": 49
+        },
+        "仅中证全指/上证牛市环境+MA10": {
+          "totalReturnPct": 76.74,
+          "annualizedReturnPct": 20.81,
+          "maxDrawdownPct": -44.43,
+          "sharpe": 0.652,
+          "trades": 18,
+          "winRatePct": 38.89,
+          "profitFactor": 2.125,
+          "filteredSignalsSkipped": 31
+        },
+        "V9+中证全指/上证牛市环境": {
+          "totalReturnPct": 12.01,
+          "annualizedReturnPct": 3.84,
+          "maxDrawdownPct": -36.0,
+          "sharpe": 0.272,
+          "trades": 4,
+          "winRatePct": 25.0,
+          "profitFactor": 1.829,
+          "filteredSignalsSkipped": 51
+        },
+        "RSI47-66+量比1.2-1.8+中证全指/上证牛市": {
+          "totalReturnPct": 12.01,
+          "annualizedReturnPct": 3.84,
+          "maxDrawdownPct": -36.0,
+          "sharpe": 0.272,
+          "trades": 4,
+          "winRatePct": 25.0,
+          "profitFactor": 1.829,
+          "filteredSignalsSkipped": 51
         }
       }
     },
@@ -27274,6 +31131,126 @@
           "winRatePct": 60.0,
           "profitFactor": 23.819,
           "filteredSignalsSkipped": 43
+        },
+        "RSI47-66+收盘位置>=0.70": {
+          "totalReturnPct": -39.92,
+          "annualizedReturnPct": -15.56,
+          "maxDrawdownPct": -50.47,
+          "sharpe": -0.735,
+          "trades": 12,
+          "winRatePct": 16.67,
+          "profitFactor": 0.273,
+          "filteredSignalsSkipped": 35
+        },
+        "RSI47-66+收盘位置>=0.80": {
+          "totalReturnPct": -35.13,
+          "annualizedReturnPct": -13.38,
+          "maxDrawdownPct": -45.13,
+          "sharpe": -0.949,
+          "trades": 8,
+          "winRatePct": 12.5,
+          "profitFactor": 0.098,
+          "filteredSignalsSkipped": 41
+        },
+        "RSI47-66+阳线实体>=0.5ATR": {
+          "totalReturnPct": -14.86,
+          "annualizedReturnPct": -5.2,
+          "maxDrawdownPct": -28.66,
+          "sharpe": -0.151,
+          "trades": 10,
+          "winRatePct": 30.0,
+          "profitFactor": 0.682,
+          "filteredSignalsSkipped": 37
+        },
+        "RSI47-66+MA10乖离0-3%": {
+          "totalReturnPct": 46.46,
+          "annualizedReturnPct": 13.51,
+          "maxDrawdownPct": -28.51,
+          "sharpe": 0.551,
+          "trades": 16,
+          "winRatePct": 25.0,
+          "profitFactor": 2.271,
+          "filteredSignalsSkipped": 29
+        },
+        "RSI47-66+5日涨幅0-8%": {
+          "totalReturnPct": 35.08,
+          "annualizedReturnPct": 10.5,
+          "maxDrawdownPct": -33.02,
+          "sharpe": 0.453,
+          "trades": 20,
+          "winRatePct": 30.0,
+          "profitFactor": 1.768,
+          "filteredSignalsSkipped": 25
+        },
+        "RSI47-66+收盘位置>=0.70+量比1.2-1.8": {
+          "totalReturnPct": -16.64,
+          "annualizedReturnPct": -5.86,
+          "maxDrawdownPct": -29.49,
+          "sharpe": -0.452,
+          "trades": 5,
+          "winRatePct": 20.0,
+          "profitFactor": 0.208,
+          "filteredSignalsSkipped": 44
+        },
+        "RSI47-66+收盘位置>=0.70+换手比1.3-1.8": {
+          "totalReturnPct": 4.28,
+          "annualizedReturnPct": 1.4,
+          "maxDrawdownPct": -11.79,
+          "sharpe": 0.187,
+          "trades": 2,
+          "winRatePct": 50.0,
+          "profitFactor": 39.331,
+          "filteredSignalsSkipped": 47
+        },
+        "RSI47-66+阳线实体>=0.5ATR+量比1.2-1.8": {
+          "totalReturnPct": 0.59,
+          "annualizedReturnPct": 0.2,
+          "maxDrawdownPct": -20.22,
+          "sharpe": 0.085,
+          "trades": 5,
+          "winRatePct": 40.0,
+          "profitFactor": 1.121,
+          "filteredSignalsSkipped": 44
+        },
+        "RSI47-66+个股趋势+收盘位置>=0.70": {
+          "totalReturnPct": -27.82,
+          "annualizedReturnPct": -10.26,
+          "maxDrawdownPct": -29.65,
+          "sharpe": -1.053,
+          "trades": 4,
+          "winRatePct": 0.0,
+          "profitFactor": null,
+          "filteredSignalsSkipped": 44
+        },
+        "仅中证全指/上证牛市环境+MA10": {
+          "totalReturnPct": -9.48,
+          "annualizedReturnPct": -3.25,
+          "maxDrawdownPct": -29.48,
+          "sharpe": -0.002,
+          "trades": 14,
+          "winRatePct": 21.43,
+          "profitFactor": 0.886,
+          "filteredSignalsSkipped": 34
+        },
+        "V9+中证全指/上证牛市环境": {
+          "totalReturnPct": 0.99,
+          "annualizedReturnPct": 0.33,
+          "maxDrawdownPct": -14.85,
+          "sharpe": 0.093,
+          "trades": 4,
+          "winRatePct": 50.0,
+          "profitFactor": 1.163,
+          "filteredSignalsSkipped": 45
+        },
+        "RSI47-66+量比1.2-1.8+中证全指/上证牛市": {
+          "totalReturnPct": 20.45,
+          "annualizedReturnPct": 6.37,
+          "maxDrawdownPct": -21.0,
+          "sharpe": 0.396,
+          "trades": 4,
+          "winRatePct": 50.0,
+          "profitFactor": 3.381,
+          "filteredSignalsSkipped": 45
         }
       }
     },
@@ -27696,6 +31673,126 @@
           "winRatePct": 50.0,
           "profitFactor": 2.823,
           "filteredSignalsSkipped": 37
+        },
+        "RSI47-66+收盘位置>=0.70": {
+          "totalReturnPct": 66.85,
+          "annualizedReturnPct": 18.53,
+          "maxDrawdownPct": -28.61,
+          "sharpe": 0.68,
+          "trades": 17,
+          "winRatePct": 35.29,
+          "profitFactor": 2.367,
+          "filteredSignalsSkipped": 23
+        },
+        "RSI47-66+收盘位置>=0.80": {
+          "totalReturnPct": 30.77,
+          "annualizedReturnPct": 9.31,
+          "maxDrawdownPct": -22.7,
+          "sharpe": 0.501,
+          "trades": 11,
+          "winRatePct": 36.36,
+          "profitFactor": 2.11,
+          "filteredSignalsSkipped": 32
+        },
+        "RSI47-66+阳线实体>=0.5ATR": {
+          "totalReturnPct": -0.36,
+          "annualizedReturnPct": -0.12,
+          "maxDrawdownPct": -30.23,
+          "sharpe": 0.109,
+          "trades": 9,
+          "winRatePct": 33.33,
+          "profitFactor": 1.147,
+          "filteredSignalsSkipped": 34
+        },
+        "RSI47-66+MA10乖离0-3%": {
+          "totalReturnPct": 24.67,
+          "annualizedReturnPct": 7.6,
+          "maxDrawdownPct": -23.07,
+          "sharpe": 0.449,
+          "trades": 16,
+          "winRatePct": 25.0,
+          "profitFactor": 1.815,
+          "filteredSignalsSkipped": 25
+        },
+        "RSI47-66+5日涨幅0-8%": {
+          "totalReturnPct": 16.49,
+          "annualizedReturnPct": 5.2,
+          "maxDrawdownPct": -32.82,
+          "sharpe": 0.318,
+          "trades": 23,
+          "winRatePct": 26.09,
+          "profitFactor": 1.415,
+          "filteredSignalsSkipped": 17
+        },
+        "RSI47-66+收盘位置>=0.70+量比1.2-1.8": {
+          "totalReturnPct": 3.82,
+          "annualizedReturnPct": 1.25,
+          "maxDrawdownPct": -23.83,
+          "sharpe": 0.153,
+          "trades": 4,
+          "winRatePct": 50.0,
+          "profitFactor": 1.382,
+          "filteredSignalsSkipped": 40
+        },
+        "RSI47-66+收盘位置>=0.70+换手比1.3-1.8": {
+          "totalReturnPct": -2.23,
+          "annualizedReturnPct": -0.75,
+          "maxDrawdownPct": -28.27,
+          "sharpe": 0.031,
+          "trades": 3,
+          "winRatePct": 33.33,
+          "profitFactor": 0.924,
+          "filteredSignalsSkipped": 41
+        },
+        "RSI47-66+阳线实体>=0.5ATR+量比1.2-1.8": {
+          "totalReturnPct": -5.95,
+          "annualizedReturnPct": -2.02,
+          "maxDrawdownPct": -31.0,
+          "sharpe": -0.045,
+          "trades": 4,
+          "winRatePct": 25.0,
+          "profitFactor": 0.721,
+          "filteredSignalsSkipped": 40
+        },
+        "RSI47-66+个股趋势+收盘位置>=0.70": {
+          "totalReturnPct": 19.32,
+          "annualizedReturnPct": 6.04,
+          "maxDrawdownPct": -27.71,
+          "sharpe": 0.419,
+          "trades": 7,
+          "winRatePct": 28.57,
+          "profitFactor": 2.369,
+          "filteredSignalsSkipped": 37
+        },
+        "仅中证全指/上证牛市环境+MA10": {
+          "totalReturnPct": -7.65,
+          "annualizedReturnPct": -2.61,
+          "maxDrawdownPct": -34.34,
+          "sharpe": -0.009,
+          "trades": 14,
+          "winRatePct": 21.43,
+          "profitFactor": 0.947,
+          "filteredSignalsSkipped": 29
+        },
+        "V9+中证全指/上证牛市环境": {
+          "totalReturnPct": 0.83,
+          "annualizedReturnPct": 0.28,
+          "maxDrawdownPct": -10.27,
+          "sharpe": 0.078,
+          "trades": 2,
+          "winRatePct": 50.0,
+          "profitFactor": 1.227,
+          "filteredSignalsSkipped": 42
+        },
+        "RSI47-66+量比1.2-1.8+中证全指/上证牛市": {
+          "totalReturnPct": 0.83,
+          "annualizedReturnPct": 0.28,
+          "maxDrawdownPct": -10.27,
+          "sharpe": 0.078,
+          "trades": 2,
+          "winRatePct": 50.0,
+          "profitFactor": 1.227,
+          "filteredSignalsSkipped": 42
         }
       }
     },
@@ -28118,6 +32215,126 @@
           "winRatePct": 28.57,
           "profitFactor": 2.036,
           "filteredSignalsSkipped": 37
+        },
+        "RSI47-66+收盘位置>=0.70": {
+          "totalReturnPct": 4.54,
+          "annualizedReturnPct": 1.48,
+          "maxDrawdownPct": -17.06,
+          "sharpe": 0.171,
+          "trades": 12,
+          "winRatePct": 25.0,
+          "profitFactor": 1.259,
+          "filteredSignalsSkipped": 31
+        },
+        "RSI47-66+收盘位置>=0.80": {
+          "totalReturnPct": 2.13,
+          "annualizedReturnPct": 0.7,
+          "maxDrawdownPct": -20.79,
+          "sharpe": 0.121,
+          "trades": 9,
+          "winRatePct": 22.22,
+          "profitFactor": 1.21,
+          "filteredSignalsSkipped": 37
+        },
+        "RSI47-66+阳线实体>=0.5ATR": {
+          "totalReturnPct": 19.54,
+          "annualizedReturnPct": 6.11,
+          "maxDrawdownPct": -25.11,
+          "sharpe": 0.367,
+          "trades": 9,
+          "winRatePct": 33.33,
+          "profitFactor": 2.203,
+          "filteredSignalsSkipped": 34
+        },
+        "RSI47-66+MA10乖离0-3%": {
+          "totalReturnPct": 32.39,
+          "annualizedReturnPct": 9.76,
+          "maxDrawdownPct": -31.86,
+          "sharpe": 0.462,
+          "trades": 18,
+          "winRatePct": 38.89,
+          "profitFactor": 1.841,
+          "filteredSignalsSkipped": 24
+        },
+        "RSI47-66+5日涨幅0-8%": {
+          "totalReturnPct": 107.2,
+          "annualizedReturnPct": 27.36,
+          "maxDrawdownPct": -28.72,
+          "sharpe": 0.857,
+          "trades": 22,
+          "winRatePct": 36.36,
+          "profitFactor": 2.65,
+          "filteredSignalsSkipped": 18
+        },
+        "RSI47-66+收盘位置>=0.70+量比1.2-1.8": {
+          "totalReturnPct": 17.16,
+          "annualizedReturnPct": 5.4,
+          "maxDrawdownPct": -17.06,
+          "sharpe": 0.402,
+          "trades": 6,
+          "winRatePct": 33.33,
+          "profitFactor": 2.439,
+          "filteredSignalsSkipped": 38
+        },
+        "RSI47-66+收盘位置>=0.70+换手比1.3-1.8": {
+          "totalReturnPct": 17.16,
+          "annualizedReturnPct": 5.4,
+          "maxDrawdownPct": -17.06,
+          "sharpe": 0.402,
+          "trades": 6,
+          "winRatePct": 33.33,
+          "profitFactor": 2.439,
+          "filteredSignalsSkipped": 38
+        },
+        "RSI47-66+阳线实体>=0.5ATR+量比1.2-1.8": {
+          "totalReturnPct": 18.97,
+          "annualizedReturnPct": 5.94,
+          "maxDrawdownPct": -17.06,
+          "sharpe": 0.434,
+          "trades": 5,
+          "winRatePct": 40.0,
+          "profitFactor": 2.762,
+          "filteredSignalsSkipped": 39
+        },
+        "RSI47-66+个股趋势+收盘位置>=0.70": {
+          "totalReturnPct": 21.46,
+          "annualizedReturnPct": 6.67,
+          "maxDrawdownPct": -20.4,
+          "sharpe": 0.537,
+          "trades": 5,
+          "winRatePct": 40.0,
+          "profitFactor": 4.151,
+          "filteredSignalsSkipped": 41
+        },
+        "仅中证全指/上证牛市环境+MA10": {
+          "totalReturnPct": -4.94,
+          "annualizedReturnPct": -1.67,
+          "maxDrawdownPct": -34.83,
+          "sharpe": 0.047,
+          "trades": 15,
+          "winRatePct": 26.67,
+          "profitFactor": 1.019,
+          "filteredSignalsSkipped": 28
+        },
+        "V9+中证全指/上证牛市环境": {
+          "totalReturnPct": 35.78,
+          "annualizedReturnPct": 10.69,
+          "maxDrawdownPct": -19.02,
+          "sharpe": 0.688,
+          "trades": 5,
+          "winRatePct": 40.0,
+          "profitFactor": 6.103,
+          "filteredSignalsSkipped": 42
+        },
+        "RSI47-66+量比1.2-1.8+中证全指/上证牛市": {
+          "totalReturnPct": 35.78,
+          "annualizedReturnPct": 10.69,
+          "maxDrawdownPct": -19.02,
+          "sharpe": 0.688,
+          "trades": 5,
+          "winRatePct": 40.0,
+          "profitFactor": 6.103,
+          "filteredSignalsSkipped": 42
         }
       }
     },
@@ -28540,6 +32757,126 @@
           "winRatePct": 60.0,
           "profitFactor": 3.771,
           "filteredSignalsSkipped": 37
+        },
+        "RSI47-66+收盘位置>=0.70": {
+          "totalReturnPct": 8.6,
+          "annualizedReturnPct": 2.78,
+          "maxDrawdownPct": -18.75,
+          "sharpe": 0.258,
+          "trades": 9,
+          "winRatePct": 44.44,
+          "profitFactor": 1.558,
+          "filteredSignalsSkipped": 34
+        },
+        "RSI47-66+收盘位置>=0.80": {
+          "totalReturnPct": 4.8,
+          "annualizedReturnPct": 1.57,
+          "maxDrawdownPct": -6.89,
+          "sharpe": 0.265,
+          "trades": 3,
+          "winRatePct": 66.67,
+          "profitFactor": 2.538,
+          "filteredSignalsSkipped": 41
+        },
+        "RSI47-66+阳线实体>=0.5ATR": {
+          "totalReturnPct": 13.19,
+          "annualizedReturnPct": 4.2,
+          "maxDrawdownPct": -16.07,
+          "sharpe": 0.335,
+          "trades": 7,
+          "winRatePct": 57.14,
+          "profitFactor": 2.091,
+          "filteredSignalsSkipped": 36
+        },
+        "RSI47-66+MA10乖离0-3%": {
+          "totalReturnPct": -4.41,
+          "annualizedReturnPct": -1.49,
+          "maxDrawdownPct": -32.4,
+          "sharpe": 0.04,
+          "trades": 21,
+          "winRatePct": 38.1,
+          "profitFactor": 1.023,
+          "filteredSignalsSkipped": 21
+        },
+        "RSI47-66+5日涨幅0-8%": {
+          "totalReturnPct": -5.48,
+          "annualizedReturnPct": -1.85,
+          "maxDrawdownPct": -31.55,
+          "sharpe": 0.052,
+          "trades": 27,
+          "winRatePct": 37.04,
+          "profitFactor": 1.027,
+          "filteredSignalsSkipped": 14
+        },
+        "RSI47-66+收盘位置>=0.70+量比1.2-1.8": {
+          "totalReturnPct": 11.1,
+          "annualizedReturnPct": 3.56,
+          "maxDrawdownPct": -16.07,
+          "sharpe": 0.338,
+          "trades": 4,
+          "winRatePct": 25.0,
+          "profitFactor": 2.304,
+          "filteredSignalsSkipped": 39
+        },
+        "RSI47-66+收盘位置>=0.70+换手比1.3-1.8": {
+          "totalReturnPct": 12.8,
+          "annualizedReturnPct": 4.08,
+          "maxDrawdownPct": -16.07,
+          "sharpe": 0.39,
+          "trades": 3,
+          "winRatePct": 33.33,
+          "profitFactor": 2.71,
+          "filteredSignalsSkipped": 40
+        },
+        "RSI47-66+阳线实体>=0.5ATR+量比1.2-1.8": {
+          "totalReturnPct": 6.77,
+          "annualizedReturnPct": 2.2,
+          "maxDrawdownPct": -17.99,
+          "sharpe": 0.233,
+          "trades": 4,
+          "winRatePct": 25.0,
+          "profitFactor": 1.665,
+          "filteredSignalsSkipped": 39
+        },
+        "RSI47-66+个股趋势+收盘位置>=0.70": {
+          "totalReturnPct": -10.76,
+          "annualizedReturnPct": -3.71,
+          "maxDrawdownPct": -15.98,
+          "sharpe": -0.71,
+          "trades": 3,
+          "winRatePct": 0.0,
+          "profitFactor": null,
+          "filteredSignalsSkipped": 41
+        },
+        "仅中证全指/上证牛市环境+MA10": {
+          "totalReturnPct": 0.74,
+          "annualizedReturnPct": 0.25,
+          "maxDrawdownPct": -24.18,
+          "sharpe": 0.103,
+          "trades": 14,
+          "winRatePct": 50.0,
+          "profitFactor": 1.097,
+          "filteredSignalsSkipped": 27
+        },
+        "V9+中证全指/上证牛市环境": {
+          "totalReturnPct": -5.02,
+          "annualizedReturnPct": -1.69,
+          "maxDrawdownPct": -13.42,
+          "sharpe": -0.198,
+          "trades": 3,
+          "winRatePct": 33.33,
+          "profitFactor": 0.43,
+          "filteredSignalsSkipped": 40
+        },
+        "RSI47-66+量比1.2-1.8+中证全指/上证牛市": {
+          "totalReturnPct": -5.02,
+          "annualizedReturnPct": -1.69,
+          "maxDrawdownPct": -13.42,
+          "sharpe": -0.198,
+          "trades": 3,
+          "winRatePct": 33.33,
+          "profitFactor": 0.43,
+          "filteredSignalsSkipped": 40
         }
       }
     },
@@ -28962,6 +33299,126 @@
           "winRatePct": 30.0,
           "profitFactor": 1.217,
           "filteredSignalsSkipped": 29
+        },
+        "RSI47-66+收盘位置>=0.70": {
+          "totalReturnPct": -9.23,
+          "annualizedReturnPct": -3.16,
+          "maxDrawdownPct": -29.05,
+          "sharpe": -0.157,
+          "trades": 9,
+          "winRatePct": 33.33,
+          "profitFactor": 0.65,
+          "filteredSignalsSkipped": 28
+        },
+        "RSI47-66+收盘位置>=0.80": {
+          "totalReturnPct": -9.23,
+          "annualizedReturnPct": -3.16,
+          "maxDrawdownPct": -29.05,
+          "sharpe": -0.157,
+          "trades": 9,
+          "winRatePct": 33.33,
+          "profitFactor": 0.65,
+          "filteredSignalsSkipped": 28
+        },
+        "RSI47-66+阳线实体>=0.5ATR": {
+          "totalReturnPct": -17.8,
+          "annualizedReturnPct": -6.3,
+          "maxDrawdownPct": -37.43,
+          "sharpe": -0.364,
+          "trades": 9,
+          "winRatePct": 33.33,
+          "profitFactor": 0.461,
+          "filteredSignalsSkipped": 28
+        },
+        "RSI47-66+MA10乖离0-3%": {
+          "totalReturnPct": 18.71,
+          "annualizedReturnPct": 5.86,
+          "maxDrawdownPct": -18.04,
+          "sharpe": 0.44,
+          "trades": 12,
+          "winRatePct": 41.67,
+          "profitFactor": 1.892,
+          "filteredSignalsSkipped": 25
+        },
+        "RSI47-66+5日涨幅0-8%": {
+          "totalReturnPct": 25.09,
+          "annualizedReturnPct": 7.72,
+          "maxDrawdownPct": -23.42,
+          "sharpe": 0.449,
+          "trades": 19,
+          "winRatePct": 36.84,
+          "profitFactor": 1.721,
+          "filteredSignalsSkipped": 19
+        },
+        "RSI47-66+收盘位置>=0.70+量比1.2-1.8": {
+          "totalReturnPct": 4.66,
+          "annualizedReturnPct": 1.52,
+          "maxDrawdownPct": -18.8,
+          "sharpe": 0.189,
+          "trades": 4,
+          "winRatePct": 25.0,
+          "profitFactor": 1.756,
+          "filteredSignalsSkipped": 35
+        },
+        "RSI47-66+收盘位置>=0.70+换手比1.3-1.8": {
+          "totalReturnPct": 4.66,
+          "annualizedReturnPct": 1.52,
+          "maxDrawdownPct": -18.8,
+          "sharpe": 0.189,
+          "trades": 4,
+          "winRatePct": 25.0,
+          "profitFactor": 1.756,
+          "filteredSignalsSkipped": 35
+        },
+        "RSI47-66+阳线实体>=0.5ATR+量比1.2-1.8": {
+          "totalReturnPct": -9.1,
+          "annualizedReturnPct": -3.12,
+          "maxDrawdownPct": -29.25,
+          "sharpe": -0.191,
+          "trades": 6,
+          "winRatePct": 16.67,
+          "profitFactor": 0.61,
+          "filteredSignalsSkipped": 33
+        },
+        "RSI47-66+个股趋势+收盘位置>=0.70": {
+          "totalReturnPct": -2.45,
+          "annualizedReturnPct": -0.82,
+          "maxDrawdownPct": -7.28,
+          "sharpe": -0.16,
+          "trades": 2,
+          "winRatePct": 0.0,
+          "profitFactor": null,
+          "filteredSignalsSkipped": 37
+        },
+        "仅中证全指/上证牛市环境+MA10": {
+          "totalReturnPct": -29.84,
+          "annualizedReturnPct": -11.1,
+          "maxDrawdownPct": -29.84,
+          "sharpe": -0.859,
+          "trades": 14,
+          "winRatePct": 14.29,
+          "profitFactor": 0.254,
+          "filteredSignalsSkipped": 25
+        },
+        "V9+中证全指/上证牛市环境": {
+          "totalReturnPct": -0.19,
+          "annualizedReturnPct": -0.06,
+          "maxDrawdownPct": -11.33,
+          "sharpe": 0.032,
+          "trades": 4,
+          "winRatePct": 25.0,
+          "profitFactor": 1.056,
+          "filteredSignalsSkipped": 35
+        },
+        "RSI47-66+量比1.2-1.8+中证全指/上证牛市": {
+          "totalReturnPct": -0.19,
+          "annualizedReturnPct": -0.06,
+          "maxDrawdownPct": -11.33,
+          "sharpe": 0.032,
+          "trades": 4,
+          "winRatePct": 25.0,
+          "profitFactor": 1.056,
+          "filteredSignalsSkipped": 35
         }
       }
     },
@@ -29384,6 +33841,126 @@
           "winRatePct": 60.0,
           "profitFactor": 2.006,
           "filteredSignalsSkipped": 40
+        },
+        "RSI47-66+收盘位置>=0.70": {
+          "totalReturnPct": -12.69,
+          "annualizedReturnPct": -4.41,
+          "maxDrawdownPct": -44.61,
+          "sharpe": -0.118,
+          "trades": 11,
+          "winRatePct": 27.27,
+          "profitFactor": 0.842,
+          "filteredSignalsSkipped": 33
+        },
+        "RSI47-66+收盘位置>=0.80": {
+          "totalReturnPct": -25.41,
+          "annualizedReturnPct": -9.28,
+          "maxDrawdownPct": -36.86,
+          "sharpe": -0.609,
+          "trades": 7,
+          "winRatePct": 14.29,
+          "profitFactor": 0.302,
+          "filteredSignalsSkipped": 37
+        },
+        "RSI47-66+阳线实体>=0.5ATR": {
+          "totalReturnPct": -11.69,
+          "annualizedReturnPct": -4.04,
+          "maxDrawdownPct": -38.85,
+          "sharpe": -0.097,
+          "trades": 10,
+          "winRatePct": 40.0,
+          "profitFactor": 0.764,
+          "filteredSignalsSkipped": 34
+        },
+        "RSI47-66+MA10乖离0-3%": {
+          "totalReturnPct": 18.29,
+          "annualizedReturnPct": 5.74,
+          "maxDrawdownPct": -19.37,
+          "sharpe": 0.356,
+          "trades": 14,
+          "winRatePct": 28.57,
+          "profitFactor": 1.636,
+          "filteredSignalsSkipped": 29
+        },
+        "RSI47-66+5日涨幅0-8%": {
+          "totalReturnPct": 19.67,
+          "annualizedReturnPct": 6.14,
+          "maxDrawdownPct": -36.16,
+          "sharpe": 0.346,
+          "trades": 23,
+          "winRatePct": 34.78,
+          "profitFactor": 1.38,
+          "filteredSignalsSkipped": 19
+        },
+        "RSI47-66+收盘位置>=0.70+量比1.2-1.8": {
+          "totalReturnPct": 8.7,
+          "annualizedReturnPct": 2.81,
+          "maxDrawdownPct": -18.47,
+          "sharpe": 0.278,
+          "trades": 3,
+          "winRatePct": 33.33,
+          "profitFactor": 1.972,
+          "filteredSignalsSkipped": 42
+        },
+        "RSI47-66+收盘位置>=0.70+换手比1.3-1.8": {
+          "totalReturnPct": 15.38,
+          "annualizedReturnPct": 4.87,
+          "maxDrawdownPct": -13.46,
+          "sharpe": 0.441,
+          "trades": 2,
+          "winRatePct": 50.0,
+          "profitFactor": 4.139,
+          "filteredSignalsSkipped": 43
+        },
+        "RSI47-66+阳线实体>=0.5ATR+量比1.2-1.8": {
+          "totalReturnPct": -3.13,
+          "annualizedReturnPct": -1.05,
+          "maxDrawdownPct": -20.45,
+          "sharpe": -0.001,
+          "trades": 4,
+          "winRatePct": 50.0,
+          "profitFactor": 0.756,
+          "filteredSignalsSkipped": 41
+        },
+        "RSI47-66+个股趋势+收盘位置>=0.70": {
+          "totalReturnPct": 11.77,
+          "annualizedReturnPct": 3.76,
+          "maxDrawdownPct": -7.99,
+          "sharpe": 0.415,
+          "trades": 1,
+          "winRatePct": 100.0,
+          "profitFactor": 99,
+          "filteredSignalsSkipped": 43
+        },
+        "仅中证全指/上证牛市环境+MA10": {
+          "totalReturnPct": 3.93,
+          "annualizedReturnPct": 1.29,
+          "maxDrawdownPct": -18.68,
+          "sharpe": 0.167,
+          "trades": 12,
+          "winRatePct": 41.67,
+          "profitFactor": 1.208,
+          "filteredSignalsSkipped": 32
+        },
+        "V9+中证全指/上证牛市环境": {
+          "totalReturnPct": 2.25,
+          "annualizedReturnPct": 0.74,
+          "maxDrawdownPct": -14.81,
+          "sharpe": 0.122,
+          "trades": 3,
+          "winRatePct": 66.67,
+          "profitFactor": 1.444,
+          "filteredSignalsSkipped": 42
+        },
+        "RSI47-66+量比1.2-1.8+中证全指/上证牛市": {
+          "totalReturnPct": 2.25,
+          "annualizedReturnPct": 0.74,
+          "maxDrawdownPct": -14.81,
+          "sharpe": 0.122,
+          "trades": 3,
+          "winRatePct": 66.67,
+          "profitFactor": 1.444,
+          "filteredSignalsSkipped": 42
         }
       }
     },
@@ -29806,6 +34383,126 @@
           "winRatePct": 100.0,
           "profitFactor": 99,
           "filteredSignalsSkipped": 42
+        },
+        "RSI47-66+收盘位置>=0.70": {
+          "totalReturnPct": 227.63,
+          "annualizedReturnPct": 48.29,
+          "maxDrawdownPct": -19.83,
+          "sharpe": 1.51,
+          "trades": 8,
+          "winRatePct": 62.5,
+          "profitFactor": 7.067,
+          "filteredSignalsSkipped": 31
+        },
+        "RSI47-66+收盘位置>=0.80": {
+          "totalReturnPct": 59.69,
+          "annualizedReturnPct": 16.81,
+          "maxDrawdownPct": -19.83,
+          "sharpe": 0.835,
+          "trades": 4,
+          "winRatePct": 50.0,
+          "profitFactor": 4.712,
+          "filteredSignalsSkipped": 36
+        },
+        "RSI47-66+阳线实体>=0.5ATR": {
+          "totalReturnPct": 157.04,
+          "annualizedReturnPct": 36.81,
+          "maxDrawdownPct": -24.79,
+          "sharpe": 1.302,
+          "trades": 7,
+          "winRatePct": 42.86,
+          "profitFactor": 4.841,
+          "filteredSignalsSkipped": 34
+        },
+        "RSI47-66+MA10乖离0-3%": {
+          "totalReturnPct": 59.24,
+          "annualizedReturnPct": 16.7,
+          "maxDrawdownPct": -22.18,
+          "sharpe": 0.794,
+          "trades": 11,
+          "winRatePct": 45.45,
+          "profitFactor": 3.453,
+          "filteredSignalsSkipped": 28
+        },
+        "RSI47-66+5日涨幅0-8%": {
+          "totalReturnPct": 439.0,
+          "annualizedReturnPct": 74.94,
+          "maxDrawdownPct": -17.53,
+          "sharpe": 1.749,
+          "trades": 16,
+          "winRatePct": 50.0,
+          "profitFactor": 9.049,
+          "filteredSignalsSkipped": 20
+        },
+        "RSI47-66+收盘位置>=0.70+量比1.2-1.8": {
+          "totalReturnPct": 106.22,
+          "annualizedReturnPct": 27.16,
+          "maxDrawdownPct": -19.83,
+          "sharpe": 1.188,
+          "trades": 4,
+          "winRatePct": 75.0,
+          "profitFactor": 10.482,
+          "filteredSignalsSkipped": 37
+        },
+        "RSI47-66+收盘位置>=0.70+换手比1.3-1.8": {
+          "totalReturnPct": 17.39,
+          "annualizedReturnPct": 5.47,
+          "maxDrawdownPct": -6.63,
+          "sharpe": 0.766,
+          "trades": 1,
+          "winRatePct": 100.0,
+          "profitFactor": 99,
+          "filteredSignalsSkipped": 42
+        },
+        "RSI47-66+阳线实体>=0.5ATR+量比1.2-1.8": {
+          "totalReturnPct": 89.07,
+          "annualizedReturnPct": 23.55,
+          "maxDrawdownPct": -19.83,
+          "sharpe": 1.12,
+          "trades": 4,
+          "winRatePct": 50.0,
+          "profitFactor": 7.226,
+          "filteredSignalsSkipped": 38
+        },
+        "RSI47-66+个股趋势+收盘位置>=0.70": {
+          "totalReturnPct": -4.55,
+          "annualizedReturnPct": -1.53,
+          "maxDrawdownPct": -14.6,
+          "sharpe": -0.058,
+          "trades": 4,
+          "winRatePct": 50.0,
+          "profitFactor": 0.822,
+          "filteredSignalsSkipped": 37
+        },
+        "仅中证全指/上证牛市环境+MA10": {
+          "totalReturnPct": 38.34,
+          "annualizedReturnPct": 11.38,
+          "maxDrawdownPct": -23.37,
+          "sharpe": 0.547,
+          "trades": 10,
+          "winRatePct": 50.0,
+          "profitFactor": 2.702,
+          "filteredSignalsSkipped": 30
+        },
+        "V9+中证全指/上证牛市环境": {
+          "totalReturnPct": -1.77,
+          "annualizedReturnPct": -0.59,
+          "maxDrawdownPct": -11.38,
+          "sharpe": -0.02,
+          "trades": 2,
+          "winRatePct": 50.0,
+          "profitFactor": 0.757,
+          "filteredSignalsSkipped": 40
+        },
+        "RSI47-66+量比1.2-1.8+中证全指/上证牛市": {
+          "totalReturnPct": 4.64,
+          "annualizedReturnPct": 1.52,
+          "maxDrawdownPct": -6.37,
+          "sharpe": 0.219,
+          "trades": 1,
+          "winRatePct": 100.0,
+          "profitFactor": 99,
+          "filteredSignalsSkipped": 41
         }
       }
     },
@@ -30222,6 +34919,126 @@
           "filteredSignalsSkipped": 6
         },
         "RSI47-66+换手比1.3-1.8+MACD柱改善": {
+          "totalReturnPct": 0.0,
+          "annualizedReturnPct": 0.0,
+          "maxDrawdownPct": 0.0,
+          "sharpe": null,
+          "trades": 0,
+          "winRatePct": 0,
+          "profitFactor": null,
+          "filteredSignalsSkipped": 6
+        },
+        "RSI47-66+收盘位置>=0.70": {
+          "totalReturnPct": 0.0,
+          "annualizedReturnPct": 0.0,
+          "maxDrawdownPct": 0.0,
+          "sharpe": null,
+          "trades": 0,
+          "winRatePct": 0,
+          "profitFactor": null,
+          "filteredSignalsSkipped": 6
+        },
+        "RSI47-66+收盘位置>=0.80": {
+          "totalReturnPct": 0.0,
+          "annualizedReturnPct": 0.0,
+          "maxDrawdownPct": 0.0,
+          "sharpe": null,
+          "trades": 0,
+          "winRatePct": 0,
+          "profitFactor": null,
+          "filteredSignalsSkipped": 6
+        },
+        "RSI47-66+阳线实体>=0.5ATR": {
+          "totalReturnPct": 0.0,
+          "annualizedReturnPct": 0.0,
+          "maxDrawdownPct": 0.0,
+          "sharpe": null,
+          "trades": 0,
+          "winRatePct": 0,
+          "profitFactor": null,
+          "filteredSignalsSkipped": 6
+        },
+        "RSI47-66+MA10乖离0-3%": {
+          "totalReturnPct": 0.0,
+          "annualizedReturnPct": 0.0,
+          "maxDrawdownPct": 0.0,
+          "sharpe": null,
+          "trades": 0,
+          "winRatePct": 0,
+          "profitFactor": null,
+          "filteredSignalsSkipped": 6
+        },
+        "RSI47-66+5日涨幅0-8%": {
+          "totalReturnPct": 0.0,
+          "annualizedReturnPct": 0.0,
+          "maxDrawdownPct": 0.0,
+          "sharpe": null,
+          "trades": 0,
+          "winRatePct": 0,
+          "profitFactor": null,
+          "filteredSignalsSkipped": 6
+        },
+        "RSI47-66+收盘位置>=0.70+量比1.2-1.8": {
+          "totalReturnPct": 0.0,
+          "annualizedReturnPct": 0.0,
+          "maxDrawdownPct": 0.0,
+          "sharpe": null,
+          "trades": 0,
+          "winRatePct": 0,
+          "profitFactor": null,
+          "filteredSignalsSkipped": 6
+        },
+        "RSI47-66+收盘位置>=0.70+换手比1.3-1.8": {
+          "totalReturnPct": 0.0,
+          "annualizedReturnPct": 0.0,
+          "maxDrawdownPct": 0.0,
+          "sharpe": null,
+          "trades": 0,
+          "winRatePct": 0,
+          "profitFactor": null,
+          "filteredSignalsSkipped": 6
+        },
+        "RSI47-66+阳线实体>=0.5ATR+量比1.2-1.8": {
+          "totalReturnPct": 0.0,
+          "annualizedReturnPct": 0.0,
+          "maxDrawdownPct": 0.0,
+          "sharpe": null,
+          "trades": 0,
+          "winRatePct": 0,
+          "profitFactor": null,
+          "filteredSignalsSkipped": 6
+        },
+        "RSI47-66+个股趋势+收盘位置>=0.70": {
+          "totalReturnPct": 0.0,
+          "annualizedReturnPct": 0.0,
+          "maxDrawdownPct": 0.0,
+          "sharpe": null,
+          "trades": 0,
+          "winRatePct": 0,
+          "profitFactor": null,
+          "filteredSignalsSkipped": 6
+        },
+        "仅中证全指/上证牛市环境+MA10": {
+          "totalReturnPct": 0.0,
+          "annualizedReturnPct": 0.0,
+          "maxDrawdownPct": 0.0,
+          "sharpe": null,
+          "trades": 0,
+          "winRatePct": 0,
+          "profitFactor": null,
+          "filteredSignalsSkipped": 6
+        },
+        "V9+中证全指/上证牛市环境": {
+          "totalReturnPct": 0.0,
+          "annualizedReturnPct": 0.0,
+          "maxDrawdownPct": 0.0,
+          "sharpe": null,
+          "trades": 0,
+          "winRatePct": 0,
+          "profitFactor": null,
+          "filteredSignalsSkipped": 6
+        },
+        "RSI47-66+量比1.2-1.8+中证全指/上证牛市": {
           "totalReturnPct": 0.0,
           "annualizedReturnPct": 0.0,
           "maxDrawdownPct": 0.0,
@@ -30652,6 +35469,126 @@
           "winRatePct": 60.0,
           "profitFactor": 3.159,
           "filteredSignalsSkipped": 43
+        },
+        "RSI47-66+收盘位置>=0.70": {
+          "totalReturnPct": -5.31,
+          "annualizedReturnPct": -1.8,
+          "maxDrawdownPct": -20.65,
+          "sharpe": -0.056,
+          "trades": 15,
+          "winRatePct": 46.67,
+          "profitFactor": 0.78,
+          "filteredSignalsSkipped": 33
+        },
+        "RSI47-66+收盘位置>=0.80": {
+          "totalReturnPct": 3.11,
+          "annualizedReturnPct": 1.02,
+          "maxDrawdownPct": -18.5,
+          "sharpe": 0.144,
+          "trades": 9,
+          "winRatePct": 55.56,
+          "profitFactor": 1.313,
+          "filteredSignalsSkipped": 39
+        },
+        "RSI47-66+阳线实体>=0.5ATR": {
+          "totalReturnPct": 7.04,
+          "annualizedReturnPct": 2.29,
+          "maxDrawdownPct": -18.39,
+          "sharpe": 0.242,
+          "trades": 6,
+          "winRatePct": 66.67,
+          "profitFactor": 3.65,
+          "filteredSignalsSkipped": 43
+        },
+        "RSI47-66+MA10乖离0-3%": {
+          "totalReturnPct": -22.95,
+          "annualizedReturnPct": -8.29,
+          "maxDrawdownPct": -27.39,
+          "sharpe": -0.452,
+          "trades": 26,
+          "winRatePct": 30.77,
+          "profitFactor": 0.452,
+          "filteredSignalsSkipped": 21
+        },
+        "RSI47-66+5日涨幅0-8%": {
+          "totalReturnPct": -12.04,
+          "annualizedReturnPct": -4.17,
+          "maxDrawdownPct": -21.44,
+          "sharpe": -0.129,
+          "trades": 25,
+          "winRatePct": 32.0,
+          "profitFactor": 0.733,
+          "filteredSignalsSkipped": 21
+        },
+        "RSI47-66+收盘位置>=0.70+量比1.2-1.8": {
+          "totalReturnPct": 0.85,
+          "annualizedReturnPct": 0.28,
+          "maxDrawdownPct": -8.65,
+          "sharpe": 0.075,
+          "trades": 4,
+          "winRatePct": 75.0,
+          "profitFactor": 1.26,
+          "filteredSignalsSkipped": 45
+        },
+        "RSI47-66+收盘位置>=0.70+换手比1.3-1.8": {
+          "totalReturnPct": 4.35,
+          "annualizedReturnPct": 1.42,
+          "maxDrawdownPct": -7.92,
+          "sharpe": 0.28,
+          "trades": 2,
+          "winRatePct": 100.0,
+          "profitFactor": 99,
+          "filteredSignalsSkipped": 47
+        },
+        "RSI47-66+阳线实体>=0.5ATR+量比1.2-1.8": {
+          "totalReturnPct": 2.28,
+          "annualizedReturnPct": 0.75,
+          "maxDrawdownPct": -10.79,
+          "sharpe": 0.143,
+          "trades": 4,
+          "winRatePct": 75.0,
+          "profitFactor": 1.995,
+          "filteredSignalsSkipped": 45
+        },
+        "RSI47-66+个股趋势+收盘位置>=0.70": {
+          "totalReturnPct": 6.67,
+          "annualizedReturnPct": 2.17,
+          "maxDrawdownPct": -12.4,
+          "sharpe": 0.254,
+          "trades": 5,
+          "winRatePct": 80.0,
+          "profitFactor": 3.655,
+          "filteredSignalsSkipped": 44
+        },
+        "仅中证全指/上证牛市环境+MA10": {
+          "totalReturnPct": 0.03,
+          "annualizedReturnPct": 0.01,
+          "maxDrawdownPct": -21.31,
+          "sharpe": 0.075,
+          "trades": 14,
+          "winRatePct": 35.71,
+          "profitFactor": 1.064,
+          "filteredSignalsSkipped": 35
+        },
+        "V9+中证全指/上证牛市环境": {
+          "totalReturnPct": 16.24,
+          "annualizedReturnPct": 5.12,
+          "maxDrawdownPct": -10.82,
+          "sharpe": 0.494,
+          "trades": 3,
+          "winRatePct": 100.0,
+          "profitFactor": 99,
+          "filteredSignalsSkipped": 47
+        },
+        "RSI47-66+量比1.2-1.8+中证全指/上证牛市": {
+          "totalReturnPct": 16.24,
+          "annualizedReturnPct": 5.12,
+          "maxDrawdownPct": -10.82,
+          "sharpe": 0.494,
+          "trades": 3,
+          "winRatePct": 100.0,
+          "profitFactor": 99,
+          "filteredSignalsSkipped": 47
         }
       }
     },
@@ -31074,6 +36011,126 @@
           "winRatePct": 42.86,
           "profitFactor": 2.945,
           "filteredSignalsSkipped": 45
+        },
+        "RSI47-66+收盘位置>=0.70": {
+          "totalReturnPct": 26.23,
+          "annualizedReturnPct": 8.04,
+          "maxDrawdownPct": -23.0,
+          "sharpe": 0.5,
+          "trades": 12,
+          "winRatePct": 41.67,
+          "profitFactor": 2.2,
+          "filteredSignalsSkipped": 40
+        },
+        "RSI47-66+收盘位置>=0.80": {
+          "totalReturnPct": 18.83,
+          "annualizedReturnPct": 5.89,
+          "maxDrawdownPct": -23.0,
+          "sharpe": 0.423,
+          "trades": 9,
+          "winRatePct": 33.33,
+          "profitFactor": 2.135,
+          "filteredSignalsSkipped": 43
+        },
+        "RSI47-66+阳线实体>=0.5ATR": {
+          "totalReturnPct": 9.53,
+          "annualizedReturnPct": 3.07,
+          "maxDrawdownPct": -23.0,
+          "sharpe": 0.257,
+          "trades": 10,
+          "winRatePct": 20.0,
+          "profitFactor": 1.568,
+          "filteredSignalsSkipped": 40
+        },
+        "RSI47-66+MA10乖离0-3%": {
+          "totalReturnPct": 17.98,
+          "annualizedReturnPct": 5.64,
+          "maxDrawdownPct": -26.87,
+          "sharpe": 0.358,
+          "trades": 28,
+          "winRatePct": 35.71,
+          "profitFactor": 1.525,
+          "filteredSignalsSkipped": 16
+        },
+        "RSI47-66+5日涨幅0-8%": {
+          "totalReturnPct": 27.33,
+          "annualizedReturnPct": 8.35,
+          "maxDrawdownPct": -21.83,
+          "sharpe": 0.475,
+          "trades": 25,
+          "winRatePct": 36.0,
+          "profitFactor": 1.835,
+          "filteredSignalsSkipped": 21
+        },
+        "RSI47-66+收盘位置>=0.70+量比1.2-1.8": {
+          "totalReturnPct": 26.1,
+          "annualizedReturnPct": 8.0,
+          "maxDrawdownPct": -18.84,
+          "sharpe": 0.564,
+          "trades": 4,
+          "winRatePct": 50.0,
+          "profitFactor": 3.886,
+          "filteredSignalsSkipped": 48
+        },
+        "RSI47-66+收盘位置>=0.70+换手比1.3-1.8": {
+          "totalReturnPct": 26.1,
+          "annualizedReturnPct": 8.0,
+          "maxDrawdownPct": -18.84,
+          "sharpe": 0.564,
+          "trades": 4,
+          "winRatePct": 50.0,
+          "profitFactor": 3.886,
+          "filteredSignalsSkipped": 48
+        },
+        "RSI47-66+阳线实体>=0.5ATR+量比1.2-1.8": {
+          "totalReturnPct": 14.93,
+          "annualizedReturnPct": 4.73,
+          "maxDrawdownPct": -18.84,
+          "sharpe": 0.364,
+          "trades": 5,
+          "winRatePct": 20.0,
+          "profitFactor": 2.28,
+          "filteredSignalsSkipped": 48
+        },
+        "RSI47-66+个股趋势+收盘位置>=0.70": {
+          "totalReturnPct": 29.44,
+          "annualizedReturnPct": 8.94,
+          "maxDrawdownPct": -14.71,
+          "sharpe": 0.619,
+          "trades": 5,
+          "winRatePct": 40.0,
+          "profitFactor": 5.018,
+          "filteredSignalsSkipped": 48
+        },
+        "仅中证全指/上证牛市环境+MA10": {
+          "totalReturnPct": 15.83,
+          "annualizedReturnPct": 5.0,
+          "maxDrawdownPct": -26.45,
+          "sharpe": 0.359,
+          "trades": 16,
+          "winRatePct": 31.25,
+          "profitFactor": 1.728,
+          "filteredSignalsSkipped": 31
+        },
+        "V9+中证全指/上证牛市环境": {
+          "totalReturnPct": 25.94,
+          "annualizedReturnPct": 7.96,
+          "maxDrawdownPct": -14.71,
+          "sharpe": 0.549,
+          "trades": 6,
+          "winRatePct": 33.33,
+          "profitFactor": 3.466,
+          "filteredSignalsSkipped": 47
+        },
+        "RSI47-66+量比1.2-1.8+中证全指/上证牛市": {
+          "totalReturnPct": 29.56,
+          "annualizedReturnPct": 8.98,
+          "maxDrawdownPct": -14.71,
+          "sharpe": 0.608,
+          "trades": 5,
+          "winRatePct": 40.0,
+          "profitFactor": 4.595,
+          "filteredSignalsSkipped": 48
         }
       }
     },
@@ -31496,6 +36553,126 @@
           "winRatePct": 50.0,
           "profitFactor": 2.875,
           "filteredSignalsSkipped": 29
+        },
+        "RSI47-66+收盘位置>=0.70": {
+          "totalReturnPct": 102.29,
+          "annualizedReturnPct": 26.35,
+          "maxDrawdownPct": -18.66,
+          "sharpe": 1.065,
+          "trades": 8,
+          "winRatePct": 50.0,
+          "profitFactor": 4.231,
+          "filteredSignalsSkipped": 32
+        },
+        "RSI47-66+收盘位置>=0.80": {
+          "totalReturnPct": 142.47,
+          "annualizedReturnPct": 34.19,
+          "maxDrawdownPct": -14.62,
+          "sharpe": 1.328,
+          "trades": 5,
+          "winRatePct": 80.0,
+          "profitFactor": 11.128,
+          "filteredSignalsSkipped": 35
+        },
+        "RSI47-66+阳线实体>=0.5ATR": {
+          "totalReturnPct": 16.71,
+          "annualizedReturnPct": 5.26,
+          "maxDrawdownPct": -23.15,
+          "sharpe": 0.343,
+          "trades": 6,
+          "winRatePct": 33.33,
+          "profitFactor": 1.774,
+          "filteredSignalsSkipped": 36
+        },
+        "RSI47-66+MA10乖离0-3%": {
+          "totalReturnPct": 13.36,
+          "annualizedReturnPct": 4.25,
+          "maxDrawdownPct": -31.54,
+          "sharpe": 0.304,
+          "trades": 12,
+          "winRatePct": 33.33,
+          "profitFactor": 1.504,
+          "filteredSignalsSkipped": 27
+        },
+        "RSI47-66+5日涨幅0-8%": {
+          "totalReturnPct": 105.35,
+          "annualizedReturnPct": 26.99,
+          "maxDrawdownPct": -31.08,
+          "sharpe": 0.922,
+          "trades": 18,
+          "winRatePct": 33.33,
+          "profitFactor": 2.48,
+          "filteredSignalsSkipped": 19
+        },
+        "RSI47-66+收盘位置>=0.70+量比1.2-1.8": {
+          "totalReturnPct": 48.45,
+          "annualizedReturnPct": 14.02,
+          "maxDrawdownPct": -13.3,
+          "sharpe": 0.857,
+          "trades": 3,
+          "winRatePct": 66.67,
+          "profitFactor": 7.377,
+          "filteredSignalsSkipped": 40
+        },
+        "RSI47-66+收盘位置>=0.70+换手比1.3-1.8": {
+          "totalReturnPct": 48.45,
+          "annualizedReturnPct": 14.02,
+          "maxDrawdownPct": -13.3,
+          "sharpe": 0.857,
+          "trades": 3,
+          "winRatePct": 66.67,
+          "profitFactor": 7.377,
+          "filteredSignalsSkipped": 40
+        },
+        "RSI47-66+阳线实体>=0.5ATR+量比1.2-1.8": {
+          "totalReturnPct": 17.57,
+          "annualizedReturnPct": 5.52,
+          "maxDrawdownPct": -14.07,
+          "sharpe": 0.481,
+          "trades": 3,
+          "winRatePct": 33.33,
+          "profitFactor": 2.851,
+          "filteredSignalsSkipped": 40
+        },
+        "RSI47-66+个股趋势+收盘位置>=0.70": {
+          "totalReturnPct": 53.71,
+          "annualizedReturnPct": 15.34,
+          "maxDrawdownPct": -13.3,
+          "sharpe": 0.917,
+          "trades": 3,
+          "winRatePct": 66.67,
+          "profitFactor": 13.564,
+          "filteredSignalsSkipped": 40
+        },
+        "仅中证全指/上证牛市环境+MA10": {
+          "totalReturnPct": 50.31,
+          "annualizedReturnPct": 14.49,
+          "maxDrawdownPct": -33.48,
+          "sharpe": 0.639,
+          "trades": 15,
+          "winRatePct": 40.0,
+          "profitFactor": 1.996,
+          "filteredSignalsSkipped": 22
+        },
+        "V9+中证全指/上证牛市环境": {
+          "totalReturnPct": 28.21,
+          "annualizedReturnPct": 8.6,
+          "maxDrawdownPct": -13.45,
+          "sharpe": 0.644,
+          "trades": 3,
+          "winRatePct": 66.67,
+          "profitFactor": 4.857,
+          "filteredSignalsSkipped": 38
+        },
+        "RSI47-66+量比1.2-1.8+中证全指/上证牛市": {
+          "totalReturnPct": 28.21,
+          "annualizedReturnPct": 8.6,
+          "maxDrawdownPct": -13.45,
+          "sharpe": 0.644,
+          "trades": 3,
+          "winRatePct": 66.67,
+          "profitFactor": 4.857,
+          "filteredSignalsSkipped": 38
         }
       }
     }
