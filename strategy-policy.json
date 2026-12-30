@@ -5,7 +5,7 @@
   "description": "Two independent operating rules. Stock and ETF stop logic must never be shared.",
   "stock": {
     "name": "个股策略",
-    "entryLogic": "沿用个股MA10双日确认及当前个股评分/市场准入条件；本次替换的是风险退出规则，不改动原买入触发。",
+    "entryLogic": "V20_R01_T01_W01_S0.40：前一交易日收盘由MA10下方/附近上穿后，连续两日收盘站上各自MA10；四因子加权筛选通过才列为买点。",
     "initialStopPct": 3.5,
     "trailingStopPct": 6.5,
     "trailingReference": "持仓后观察到的最高有效价格；实际运行以已观察行情更新高点，历史模拟以日线收盘高点为准。",
@@ -35,11 +35,37 @@
         "medianSharpeChange": 0.008
       },
       "method": "88只有效股票分别回测；统计为单股结果中位数，不是组合资金加权收益。沿用V20的MA10双日确认入场，正常交易成本，OHLC止损触发近似，次日开盘执行。"
-    }
+    },
+    "entryFilter": {
+      "rsi14": {
+        "min": 46,
+        "max": 66,
+        "weight": 0.2
+      },
+      "volumeRatio20": {
+        "min": 1.15,
+        "max": 1.75,
+        "weight": 0.25
+      },
+      "clv": {
+        "min": 0.6,
+        "weight": 0.45
+      },
+      "ma10DeviationPct": {
+        "min": 0,
+        "max": 5,
+        "weight": 0.1
+      },
+      "weightedScoreMin": 0.4
+    },
+    "exitLogic": [
+      "连续两日收盘低于各自MA10，次日开盘执行",
+      "初始止损3.5%或观察高点回撤6.5%，按较高止损线收盘确认，次日开盘执行"
+    ]
   },
   "etf": {
     "name": "ETF策略",
-    "entryLogic": "沿用ETF独立MA10双日确认、MA20趋势过滤及ETF评分/成交额/波动过滤。",
+    "entryLogic": "ETF独立MA10双日站上且收盘高于MA20；同时满足588110市场MA10双日站上并高于MA20、20日成交额≥2500万元、20日成交额比≥0.90、年化波动≤43%、量比≥1.10、CLV≥0.55；按10%/25%/65%权重计算5/10/20日动量排名。",
     "fixedStopPct": 2.3,
     "execution": "收盘价确认固定止损，按回测口径下一交易日开盘执行；跳空可能扩大实际亏损。",
     "backtest": {
@@ -88,7 +114,25 @@
         }
       },
       "method": "44只ETF全部有效，700根交易日日线；使用ETF独立MA10策略配置，正常ETF交易成本（单边佣金0.025%及滑点0.1%，ETF不计印花税），收盘确认止损、下一交易日开盘执行。"
-    }
+    },
+    "entryFilter": {
+      "market": "588110 MA10双日站上且收盘高于MA20",
+      "amount20MinCny": 25000000,
+      "amountRatioMin": 0.9,
+      "annualizedVolatilityMaxPct": 43,
+      "volumeRatio20Min": 1.1,
+      "clvMin": 0.55,
+      "trend": "close > MA20",
+      "scoreWeights": {
+        "return5d": 0.1,
+        "return10d": 0.25,
+        "return20d": 0.65
+      }
+    },
+    "exitLogic": [
+      "连续两日收盘低于各自MA10，次日开盘执行",
+      "固定止损2.3%，收盘确认，次日开盘执行"
+    ]
   },
   "retiredRules": [
     "r864固定10%移动止损",
