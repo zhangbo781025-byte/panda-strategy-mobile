@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# Re-run against refreshed stock-pool data dated 2026-12-30.
 """Per-stock MA10 dual-confirmation comparison on the user's 41-stock watchlist."""
 import datetime as dt, json, math, statistics
 from pathlib import Path
