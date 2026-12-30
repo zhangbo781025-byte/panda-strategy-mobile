@@ -837,7 +837,8 @@ def main():
     weighted15_summaries={name:summarize_grid(records) for name,records in weighted15_records.items()}
     weighted16_summaries={name:summarize_grid(records) for name,records in weighted16_records.items()}
     weighted17_summaries={name:summarize_grid(records) for name,records in weighted17_records.items()}
-    weighted18_summaries={name:summarize_grid(records) for name,records in weighted18_records.items()}\n    v19_summaries={name:summarize_grid(records) for name,records in v19_records.items()}
+    weighted18_summaries={name:summarize_grid(records) for name,records in weighted18_records.items()}
+    v19_summaries={name:summarize_grid(records) for name,records in v19_records.items()}
     weighted_rank=sorted([{"filter":name,"weights":next(c["weights"] for c in WEIGHTED_CONFIGS if c["filter"]==name),
         "cutoff":next(c["cutoff"] for c in WEIGHTED_CONFIGS if c["filter"]==name),**value["fullHistoryOnly"]}
         for name,value in weighted_summaries.items()],
