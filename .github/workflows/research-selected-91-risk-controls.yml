@@ -1,10 +1,5 @@
 name: Selected 91 stock risk control research
 on:
-  push:
-    paths:
-      - "scripts/research_selected_91_risk_controls.py"
-      - ".github/workflows/research-selected-91-risk-controls.yml"
-      - "stock-pool-data.json"
   workflow_dispatch:
 permissions:
   contents: write
