@@ -1,29 +1,17 @@
 #!/usr/bin/env python3
 # Re-run against refreshed stock-pool data dated 2026-12-30.
 # 2026-12-30 rerun: execute full V20/V24 refinement grids on current committed pool data.
-"""Per-stock MA10 dual-confirmation comparison on the user's 41-stock watchlist."""
+"""Per-stock MA10 dual-confirmation research on the desktop tool's 91-stock pool."""
 import datetime as dt, json, math, statistics, traceback
 from pathlib import Path
 import research_indicator_regimes as ind
 import research_strategy_families as engine
 
 ROOT=Path(__file__).resolve().parents[1]
-OUT=ROOT/"selected-41-ma10-backtest.json"
+OUT=ROOT/"selected-91-ma10-backtest.json"
 BUY_COST=0.00126
 SELL_COST=0.00176
-WATCHLIST=[
-("601187","厦门银行"),("600036","招商银行"),("601991","大唐发电"),("600905","三峡能源"),
-("601985","中国核电"),("600025","华能水电"),("003816","中国广核"),("001376","百通能源"),
-("600900","长江电力"),("600886","国投电力"),("601699","潞安环能"),("601898","中煤能源"),
-("601225","陕西煤业"),("601088","中国神华"),("600938","中国海油"),("000157","中联重科"),
-("600066","宇通客车"),("600039","四川路桥"),("000568","泸州老窖"),("601668","中国建筑"),
-("002049","紫光国微"),("600930","华电新能"),("300476","胜宏科技"),("601868","中国能建"),
-("603019","中科曙光"),("601138","工业富联"),("688808","联讯仪器"),("300408","三环集团"),
-("002384","东山精密"),("300394","天孚通信"),("688041","海光信息"),("688012","中微公司"),
-("688008","澜起科技"),("002371","北方华创"),("603501","豪威集团"),("603296","华勤技术"),
-("002938","鹏鼎控股"),("001399","惠科股份"),("000100","TCL科技"),("000725","京东方A"),
-("300433","蓝思科技")
-]
+WATCHLIST=[]
 # Manual broad-sector buckets based on each company's principal business; used only for subgroup diagnostics.
 SECTOR_GROUPS={
  "银行":["601187","600036"],
@@ -951,7 +939,11 @@ def main():
     if pool_text.endswith("\\n"):
         pool_text=pool_text[:-2]
     raw=json.loads(pool_text)
-    source={str(x.get("code")):x for x in (raw.get("items") or [])}
+    source={str(x.get("code")):x for x in (raw.get("items") or []) if x.get("type")=="stock" and x.get("pool")=="user"}
+    global WATCHLIST
+    WATCHLIST=[(str(x.get("code")),str(x.get("name") or x.get("code"))) for x in (raw.get("items") or []) if x.get("type")=="stock" and x.get("pool")=="user"]
+    if len(WATCHLIST)!=91:
+        raise RuntimeError(f"Expected exactly 91 desktop-tool stocks, found {len(WATCHLIST)}")
     result=[]; missing=[]; audit=[]; vol_turnover_records={k:[] for k in VOL_TURNOVER_FILTERS}; grid_records={k:[] for k in GRID_FILTERS}; weighted_records={k:[] for k in WEIGHTED_FILTERS}; weighted15_records={k:[] for k in WEIGHTED15_FILTERS}; weighted16_records={k:[] for k in WEIGHTED16_FILTERS}; weighted17_records={k:[] for k in WEIGHTED17_FILTERS}; weighted18_records={k:[] for k in WEIGHTED18_FILTERS}; v19_records={k:[] for k in V19_FILTERS}; v20_records={k:[] for k in V20_FILTERS}; v21_records={k:[] for k in V21_FILTERS}; v22_records={k:[] for k in V22_FILTERS}; v23_records={k:[] for k in V23_FILTERS}; v24_records={k:[] for k in V24_FILTERS}; entry_event_audits=[]
     vane=raw.get("marketVane") or []
     # Independent broad-market reference; never substitute the 588110 series for this diagnostic.
@@ -1316,7 +1308,7 @@ def main():
         candidates=[x for x in vol_turnover_rank if x["round"]==ri]
         vol_turnover_round_results.append({"round":ri,"configurationsTested":len(candidates),"top5":candidates[:5],"bestByMedianReturn":candidates[0] if candidates else None})
     report={
-      "version":"selected-41-ma10.38.0","generatedAt":dt.datetime.now(dt.timezone.utc).isoformat(),
+      "version":"selected-91-ma10.1.0","generatedAt":dt.datetime.now(dt.timezone.utc).isoformat(),
       "dataAsOf":raw.get("asOf"),"requestedCount":len(WATCHLIST),"testedCount":len(result),
       "missing":missing,"dataQualityAudit":audit,
       "method":{"core":"MA10 only: prior close at/below MA10, then two consecutive closes above MA10; buy next session open. Sell after two consecutive closes below MA10; sell next session open.",
