@@ -1,13 +1,6 @@
 name: Track Residual Momentum Paper Strategy
 on:
-  push:
-    paths:
-      - "scripts/track_residual_paper.py"
-      - "stock-pool-data.json"
-      - ".github/workflows/track-residual-paper.yml"
   workflow_dispatch:
-  schedule:
-    - cron: '15 8 * * 1-5'
 permissions:
   contents: write
 concurrency:
