@@ -768,16 +768,16 @@ async function applyOcrHoldings(){
  alert("已"+action+"账户“"+account+"”持仓："+imported.length+"条。"+(replace?"":"原有未识别记录已保留。"));
 }
 function renderHold(){
- const q=window.EM_QUOTES||{},priced=holdings.map(x=>{const z=q[x.code],price=z&&Number(z.price)>0?Number(z.price):null,qty=Number(x.qty)||0,cost=Number(x.cost)||0,value=price===null?null:price*qty,costValue=cost*qty,pnl=value===null?null:value-costValue,day=value===null||!Number(z.preClose)?null:(price-Number(z.preClose))*qty;return {...x,name:String(x.name||resolveSecurityName(x.code,z?.name)),price,value,costValue,pnl,day}});
+ const q=window.EM_QUOTES||{},priced=holdings.map(x=>{const z=q[x.code],price=z&&Number(z.price)>0?Number(z.price):null,qty=Number(x.qty)||0,cost=Number(x.cost)||0,value=price===null?null:price*qty,costValue=cost*qty,pnl=value===null?null:value-costValue,day=value===null||!Number(z.preClose)?null:(price-Number(z.preClose))*qty,stop=holdingStopState(x);return {...x,name:String(x.name||resolveSecurityName(x.code,z?.name)),price,value,costValue,pnl,day,stop}});
  const fmt=n=>Number(n).toLocaleString("zh-CN",{minimumFractionDigits:2,maximumFractionDigits:2}),signed=n=>(n>0?"+":"")+fmt(n),color=n=>n>0?"up":n<0?"down":"flat";
  const stats=acc=>{const a=priced.filter(x=>x.account===acc),quoted=a.filter(x=>x.value!==null),value=quoted.reduce((s,x)=>s+x.value,0),day=quoted.reduce((s,x)=>s+(x.day||0),0),pnl=quoted.reduce((s,x)=>s+(x.pnl||0),0);return {count:a.length,value,day,pnl,quoted:quoted.length}};
  const all=ACCOUNTS.map(stats),sum=all.reduce((a,x)=>({count:a.count+x.count,value:a.value+x.value,day:a.day+x.day,pnl:a.pnl+x.pnl,quoted:a.quoted+x.quoted}),{count:0,value:0,day:0,pnl:0,quoted:0});
  document.getElementById("accountCards").innerHTML=all.map((s,i)=>"<div class=card><b>"+ACCOUNTS[i]+"</b><div class=muted>持仓 "+s.count+" 只 · 行情覆盖 "+s.quoted+"/"+s.count+"</div><div class=metric>"+(s.quoted?fmt(s.value):"待行情")+"</div><div class=muted>持仓总市值</div><p>当日盈亏：<b class='"+color(s.day)+"'>"+(s.quoted?signed(s.day):"待行情")+"</b></p><p>总盈亏：<b class='"+color(s.pnl)+"'>"+(s.quoted?signed(s.pnl):"待行情")+"</b></p></div>").join("");
  document.getElementById("allAccountTotals").innerHTML="<div class=card><div class=muted>今日盈亏</div><div class=metric><span class='"+color(sum.day)+"'>"+(sum.quoted?signed(sum.day):"待行情")+"</span></div></div><div class=card><div class=muted>总盈亏</div><div class=metric><span class='"+color(sum.pnl)+"'>"+(sum.quoted?signed(sum.pnl):"待行情")+"</span></div></div>";
- const covered=priced.filter(x=>x.value!==null).length,maxWeight=Math.max(0,...priced.map(x=>sum.value>0&&x.value!==null?x.value/sum.value*100:0)),risk=priced.some(x=>{const h=holdings.find(v=>String(v.code)===String(x.code)&&v.account===x.account);return h&&holdingStopState(h).triggered})?"个股/ETF策略止损触发":"按双策略规则观察";
- document.getElementById("portfolioSummary").innerHTML="<div class=card><div class=muted>持仓风险提示</div><div class=metric style='font-size:16px'>"+esc(risk)+"</div></div>";
- document.getElementById("holdQuoteStatus").textContent="东方财富已报价 "+covered+"/"+holdings.length+" 条持仓；未报价账户/标的暂不估算盈亏。";
- document.getElementById("holdings").innerHTML=priced.length?"<div class='holdings-scroll' role='region' aria-label='持仓股票信息，可左右滑动查看' tabindex='0'><div class='holdings-scroll-hint'>← 左右滑动查看完整持仓信息 →</div><table class='holdings-table'><thead><tr><th>账户</th><th>股票代码</th><th>股票名称</th><th>持仓数量</th><th>买入成本</th><th>最新现价</th><th>持仓市值</th><th>累计盈亏</th><th>当日盈亏</th><th>操作</th></tr></thead><tbody>"+priced.map((x,i)=>{const c=color(x.pnl||0);return "<tr class='sd-click' data-security-code='"+esc(x.code)+"' data-security-type='stock'><td>"+esc(x.account)+"</td><td class='hold-code'>"+esc(x.code)+"</td><td class='hold-name'>"+esc(x.name)+"</td><td>"+fmt(x.qty)+"</td><td>"+fmt(x.cost)+"</td><td>"+(x.price===null?"—":fmt(x.price))+"</td><td>"+(x.value===null?"—":fmt(x.value))+"</td><td class='"+c+"'>"+(x.pnl===null?"—":signed(x.pnl))+"</td><td class='"+color(x.day||0)+"'>"+(x.day===null?"—":signed(x.day))+"</td><td><button class=secondary onclick=editHolding("+i+")>编辑</button></td></tr>"}).join("")+"</tbody></table></div>":"<p class=muted>暂无持仓记录</p>";
+ const covered=priced.filter(x=>x.value!==null).length,triggered=priced.filter(x=>x.stop?.triggered).length,unknown=priced.filter(x=>!x.stop?.valid).length,risk=triggered?"新策略止损收盘触发："+triggered+"只":unknown?"策略风控数据待补齐："+unknown+"只":"未触发新策略止损";
+ document.getElementById("portfolioSummary").innerHTML="<div class=card><div class=muted>双策略风控提示</div><div class=metric style='font-size:16px'>"+esc(risk)+"</div></div>";
+ document.getElementById("holdQuoteStatus").textContent="东方财富已报价 "+covered+"/"+holdings.length+" 条持仓；止损状态按各自策略的日线收盘价计算。";
+ document.getElementById("holdings").innerHTML=priced.length?"<div class='holdings-scroll' role='region' aria-label='持仓信息，可左右滑动查看' tabindex='0'><div class=holdings-scroll-hint>← 左右滑动查看完整持仓信息 →</div><table class=holdings-table><thead><tr><th>账户</th><th>证券代码</th><th>证券名称</th><th>数量</th><th>成本</th><th>现价</th><th>市值</th><th>累计盈亏</th><th>当日盈亏</th><th>新策略保护价</th><th>风控状态</th><th>操作</th></tr></thead><tbody>"+priced.map((x,i)=>{const c=color(x.pnl||0),etf=/^(15|16|18|50|51|52|56|58)/.test(String(x.code)),st=x.stop;return "<tr class='sd-click' data-security-code='"+esc(x.code)+"' data-security-type='"+(etf?"etf":"stock")+"'><td>"+esc(x.account)+"</td><td class=hold-code>"+esc(x.code)+"</td><td class=hold-name>"+esc(x.name)+"</td><td>"+fmt(x.qty)+"</td><td>"+fmt(x.cost)+"</td><td>"+(x.price===null?"—":fmt(x.price))+"</td><td>"+(x.value===null?"—":fmt(x.value))+"</td><td class='"+c+"'>"+(x.pnl===null?"—":signed(x.pnl))+"</td><td class='"+color(x.day||0)+"'>"+(x.day===null?"—":signed(x.day))+"</td><td>"+(st?.valid?fmt(st.line):"待日K")+"</td><td>"+(st?.triggered?"收盘触发·次日开盘":st?.valid?"未触发":"数据不足")+"</td><td><button class=secondary onclick=editHolding("+i+")>编辑</button></td></tr>"}).join("")+"</tbody></table></div>":"<p class=muted>暂无持仓记录</p>";
 }
 function parseHoldingsCsvText(text){
  const rows=[];let row=[],cell="",quoted=false;
@@ -921,21 +921,31 @@ async function etfDailyScheduler(){const p=cnParts(),today=p.year+"-"+p.month+"-
 function holdingSignalAnalysis(){
  const box=document.getElementById("holdingWarnings"),time=document.getElementById("warningUpdated");if(!box)return;
  if(!holdings.length){box.textContent="当前没有录入持仓。";return}
- const list=holdings.map(x=>{const z=(window.EM_QUOTES||{})[x.code],p=Number(z?.price),stop=holdingStopState(x),ret=stop.valid?stop.returnPct:null;let cls="signal-watch",tag="持有观察",msg=stop.assetType==="ETF"?"ETF固定止损2.3%（按日线收盘确认）":"个股初始止损3.5% / 观察高点移动止损6.5%（按日线收盘确认）";if(!stop.valid)msg=stop.reason||"历史日线不足，不生成成本止损判断";else if(stop.triggered){cls="signal-sell";tag=stop.assetType+"止损触发";msg=stop.assetType==="ETF"?"收盘价触及成本下方2.3%固定止损":"收盘价触及3.5%初始止损或观察高点回撤6.5%移动止损"}else if(!z||!(p>0)){msg+="；实时行情暂缺"}return {x,z,p,stop,cls,tag,msg,ret}}).sort((a,b)=>(a.ret??0)-(b.ret??0));
+ const q=window.EM_QUOTES||{},list=holdings.map(x=>{
+  const z=q[x.code],p=Number(z?.price),etf=/^(15|16|18|50|51|52|56|58)/.test(String(x.code)),etfItem=(window.ETF_RECOMMENDATION_DATA?.items||[]).find(v=>String(v.code)===String(x.code)),stockItem=PROFESSIONAL_PICK_ROWS.find(v=>String(v.code)===String(x.code)),bars=etf?(etfItem?.history||[]):(stockItem?.bars||[]);
+  const stop=holdingStopState(x),closes=bars.map(b=>Number(b.close)),ma10=i=>closes.slice(i-9,i+1).reduce((a,b)=>a+b,0)/10,trendExit=closes.length>=11&&closes.at(-2)<ma10(closes.length-2)&&closes.at(-1)<ma10(closes.length-1);
+  let cls="signal-watch",tag="持有观察",msg=etf?"ETF固定止损2.3%（收盘确认）":"个股初始3.5% + 最高收盘价移动6.5%（收盘确认）";
+  if(!stop.valid)msg=stop.reason||"缺少有效日线收盘，暂不生成止损判断";
+  else if(stop.triggered){cls="signal-sell";tag=(etf?"ETF":"个股")+"止损触发";msg=etf?"收盘价触及成本下方2.3%固定止损，次日开盘执行":"收盘价触及3.5%初始止损或观察高点回撤6.5%移动止损，次日开盘执行"}
+  else if(trendExit){cls="signal-sell";tag="MA10趋势退出";msg="连续两日收盘低于各自MA10，下一交易日开盘退出"}
+  return {x,z,p,stop,cls,tag,msg,etf,trendExit};
+ }).sort((a,b)=>(b.stop.triggered?2:b.trendExit?1:0)-(a.stop.triggered?2:a.trendExit?1:0));
  save("panda_manual_holdings",holdings);
- box.innerHTML=list.map(o=>"<div class='signal-item "+o.cls+"'><strong>"+esc(o.tag)+"</strong><b>"+esc(o.x.code)+" "+esc(String(o.x.name||resolveSecurityName(o.x.code)))+"</b><p>"+esc(o.msg)+"</p><p class=muted>"+(o.stop.valid?"日线收盘 "+o.stop.referenceClose.toFixed(3)+" · 成本收益 "+o.ret.toFixed(2)+"% · 止损线 "+o.stop.line.toFixed(3)+" · 日期 "+esc(o.stop.asOf||"—"):"无有效止损数据")+" · 最新报价 "+(o.p>0?o.p.toFixed(3):"—")+"</p></div>").join("");
- if(time)time.textContent="风险检查："+new Date().toLocaleString()+" · 个股3.5%/6.5%，ETF2.3%";
+ box.innerHTML=list.map(o=>"<div class='signal-item "+o.cls+"'><strong>"+esc(o.tag)+"</strong><b>"+esc(o.x.code)+" "+esc(String(o.x.name||resolveSecurityName(o.x.code,o.z?.name)))+"</b><p>"+esc(o.msg)+"</p><p class=muted>"+(o.stop.valid?"日线收盘 "+Number(o.stop.referenceClose).toFixed(3)+" · 成本收益 "+Number(o.stop.returnPct).toFixed(2)+"% · 策略保护线 "+Number(o.stop.line).toFixed(3)+" · 日期 "+esc(o.stop.asOf||"—"):"无有效止损数据")+" · 最新报价 "+(o.p>0?o.p.toFixed(3):"—")+"</p></div>").join("");
+ if(time)time.textContent="风险检查："+new Date().toLocaleString()+" · 个股3.5%/6.5%，ETF2.3%；MA10双日退出";
 }
 function makeCloseSummary(){
- const q=window.EM_QUOTES||{},v=q["588110"],market=document.getElementById("marketState")?.textContent||"待确认",rows=holdings.map(x=>({x,z:q[x.code],p:Number(q[x.code]?.price),ret:Number(q[x.code]?.price)>0&&Number(x.cost)>0?(Number(q[x.code].price)/Number(x.cost)-1)*100:null})),valid=rows.filter(x=>x.z&&x.p>0),risk=rows.filter(x=>x.ret!==null&&x.ret<=-8),strong=rows.filter(x=>Number(x.z?.changePct)>=1.5),weak=rows.filter(x=>Number(x.z?.changePct)<=-2);
+ const q=window.EM_QUOTES||{},v=q["588110"],market=document.getElementById("marketState")?.textContent||"待确认";
+ const rows=holdings.map(x=>{const etf=/^(15|16|18|50|51|52|56|58)/.test(String(x.code)),item=etf?(window.ETF_RECOMMENDATION_DATA?.items||[]).find(z=>String(z.code)===String(x.code)):PROFESSIONAL_PICK_ROWS.find(z=>String(z.code)===String(x.code)),bars=etf?(item?.history||[]):(item?.bars||[]),closes=bars.map(b=>Number(b.close)),ma10=i=>closes.slice(i-9,i+1).reduce((a,b)=>a+b,0)/10,trendExit=closes.length>=11&&closes.at(-2)<ma10(closes.length-2)&&closes.at(-1)<ma10(closes.length-1);return {x,etf,status:holdingStopState(x),trendExit,p:Number(q[x.code]?.price)}}),valid=rows.filter(x=>x.p>0),risk=rows.filter(x=>x.status.triggered||x.trendExit),touch=rows.filter(x=>x.status.valid&&!x.status.triggered&&x.p>0&&x.p<=x.status.line),strong=rows.filter(x=>Number(q[x.x.code]?.changePct)>=1.5),weak=rows.filter(x=>Number(q[x.x.code]?.changePct)<=-2);
  const bits=["市场："+market+(v?"，588110 "+(Number(v.changePct)>0?"+":"")+Number(v.changePct).toFixed(2)+"%":"，风向标行情缺失")];
- if(valid.length)bits.push("持仓行情覆盖"+valid.length+"/"+rows.length+"只");
- if(risk.length)bits.push("风险优先："+risk.slice(0,3).map(x=>x.x.code+"回撤"+x.ret.toFixed(1)+"%").join("、")+"，按纪律复核止损");
- if(weak.length)bits.push("偏弱："+weak.slice(0,3).map(x=>x.x.code).join("、")+"，不盲目补仓");
- if(strong.length)bits.push("偏强："+strong.slice(0,3).map(x=>x.x.code).join("、")+"，关注是否站稳MA10");
- if(!risk.length&&!weak.length)bits.push("暂未见持仓极端波动，保持仓位纪律，等待下一交易日信号");
+ if(valid.length)bits.push("持仓有效报价 "+valid.length+"/"+rows.length+"只");
+ if(risk.length)bits.push("新策略退出优先："+risk.slice(0,3).map(x=>x.x.code+(x.status.triggered?"止损触发":"MA10连续两日退出")).join("、"));
+ if(touch.length)bits.push("盘中触及保护价但须等待收盘确认："+touch.slice(0,3).map(x=>x.x.code).join("、"));
+ if(weak.length)bits.push("盘中偏弱观察："+weak.slice(0,3).map(x=>x.x.code).join("、"));
+ if(strong.length)bits.push("盘中偏强观察："+strong.slice(0,3).map(x=>x.x.code).join("、"));
+ if(!risk.length&&!touch.length&&!weak.length)bits.push("当前未见新策略收盘退出条件，按各自策略继续观察");
  if(valid.length<rows.length)bits.push("未报价标的不作判断");
- return bits.join("；").slice(0,180);
+ return bits.join("；").slice(0,220);
 }
 function renderCloseAnalysis(){const box=document.getElementById("closeAnalysisText");if(!box)return;const item=closeHistory[closeIndex];box.textContent=item?item.text:"暂无收盘分析记录。请在交易日11:20或14:50保持页面打开，或手动生成。";document.getElementById("closeAnalysisTime").textContent=item?item.time:"等待生成";document.getElementById("closeAnalysisPage").textContent=(closeHistory.length?closeIndex+1:0)+" / "+closeHistory.length}
 function browseCloseAnalysis(step){if(!closeHistory.length)return;closeIndex=Math.max(0,Math.min(closeHistory.length-1,closeIndex+step));renderCloseAnalysis()}
