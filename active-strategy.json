@@ -1,0 +1,141 @@
+{
+  "version": "panda-active-strategy.2026.12.31.1",
+  "effectiveDate": "2026-12-31",
+  "dataAsOf": "2026-12-30",
+  "status": "ACTIVE_OPERATIONAL_RULESET",
+  "stock": {
+    "name": "个股V20+组合止损",
+    "universe": {
+      "requested": 91,
+      "eligible": 88,
+      "excluded": 3
+    },
+    "entry": {
+      "filter": "V20_R01_T01_W01_S0.40",
+      "rsi14": [
+        46,
+        66
+      ],
+      "volumeRatio": [
+        1.15,
+        1.75
+      ],
+      "clvMin": 0.6,
+      "ma10GapPct": [
+        0,
+        5
+      ],
+      "weights": {
+        "rsi14": 0.2,
+        "volumeRatio": 0.25,
+        "clv": 0.45,
+        "ma10Gap": 0.1
+      },
+      "scoreThreshold": 0.4,
+      "trigger": "MA10突破双日确认"
+    },
+    "exit": {
+      "initialStopPct": 3.5,
+      "trailingStopPct": 6.5,
+      "trailingReference": "持仓期间最高收盘价",
+      "stopLevel": "max(成本价×96.5%,最高收盘价×93.5%)",
+      "trend": "连续两日收盘低于各自MA10",
+      "execution": "收盘确认，次日开盘执行"
+    },
+    "costs": {
+      "buyPct": 0.126,
+      "sellPct": 0.176
+    },
+    "backtest": {
+      "stocksTested": 88,
+      "positiveStocks": 59,
+      "totalTrades": 2294,
+      "stopExecutions": 1316,
+      "medianTotalReturnPct": 22.19,
+      "medianAnnualizedReturnPct": 6.88,
+      "medianMaxDrawdownPct": -25.24,
+      "medianSharpe": 0.442,
+      "medianWinRatePct": 34.7,
+      "method": "88只逐只回测的中位数统计；同一V20 MA10双日信号及正常交易成本；OHLC日内触发近似。不是组合资金加权收益。"
+    },
+    "comparison": {
+      "baseline": "原V20+7%移动止损",
+      "medianTotalReturnPct": 22.83,
+      "medianMaxDrawdownPct": -27.41,
+      "medianSharpe": 0.434
+    }
+  },
+  "etf": {
+    "name": "ETF MA10双确认+固定止损",
+    "universe": {
+      "requested": 44,
+      "usable": 44,
+      "tradingDays": 700
+    },
+    "entry": {
+      "marketGate": "588110连续两日站上MA10且收盘高于MA20",
+      "filters": {
+        "minAmount20Cny": 25000000,
+        "minAmountRatio": 0.9,
+        "maxAnnualizedVolatilityPct": 43,
+        "minVolumeRatio": 1.1,
+        "minCLV": 0.55,
+        "closeAboveMA20": true
+      },
+      "scoreWeights": {
+        "return5d": 0.1,
+        "return10d": 0.25,
+        "return20d": 0.65
+      },
+      "rsiFilter": null
+    },
+    "exit": {
+      "fixedStopPct": 2.3,
+      "trend": "连续两日收盘低于各自MA10",
+      "execution": "收盘确认，次日开盘执行"
+    },
+    "costs": {
+      "buyPct": 0.125,
+      "sellPct": 0.125
+    },
+    "backtest": {
+      "totalReturnPct": 86.94,
+      "annualizedReturnPct": 25.04,
+      "maxDrawdownPct": -21.83,
+      "sharpe": 1.126,
+      "trades": 124,
+      "winRatePct": 38.71,
+      "positiveTrades": 48,
+      "stopLossExecutions": 46,
+      "method": "44只ETF、700个交易日独立ETF策略回测，正常交易成本。"
+    },
+    "comparison": {
+      "baseline": "同一ETF策略不设止损",
+      "totalReturnPct": 62.21,
+      "annualizedReturnPct": 18.86,
+      "maxDrawdownPct": -26.14,
+      "sharpe": 0.877
+    },
+    "testedStopRangePct": [
+      2.25,
+      2.275,
+      2.3,
+      2.3125,
+      2.325,
+      2.3375,
+      2.35,
+      2.375,
+      2.4
+    ],
+    "selectedStopPlateauPct": [
+      2.275,
+      2.3
+    ]
+  },
+  "caveats": [
+    "历史回测不代表未来收益或最大亏损保证。",
+    "止损收盘确认、次日开盘执行；跳空、跌停及流动性可能扩大实际损失。",
+    "个股统计为逐只回测中位数，不是组合资金加权收益。",
+    "现有持仓缺少原始买入日期和完整持仓最高收盘价；首次启用移动止损，以成本价和当前最新有效收盘价中的较高者建立追踪基准，之后在本设备持续记录。"
+  ]
+}
