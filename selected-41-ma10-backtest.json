@@ -1,6 +1,6 @@
 {
-  "version": "selected-41-ma10.4.0",
-  "generatedAt": "2026-12-30T01:12:39.538722+00:00",
+  "version": "selected-41-ma10.5.0",
+  "generatedAt": "2026-12-30T01:14:49.548225+00:00",
   "dataAsOf": "2026-12-29",
   "requestedCount": 41,
   "testedCount": 41,
@@ -311,7 +311,7 @@
       "slippageEachSide": 0.001
     },
     "execution": "Next-session open; opening-gap filter uses 19.5% for ChiNext/STAR and 9.5% for main-board stocks; per-stock independent 100%-capital normalized simulation, idle cash otherwise. Each stock is a separate standalone backtest, not a combined portfolio.",
-    "data": "Forward-adjusted daily OHLCV and turnover from repository stock-pool-data.json; actual turnover ratio requires adequate valid daily turnover observations.",
+    "data": "Forward-adjusted daily OHLCV and turnover from repository stock-pool-data.json; actual turnover ratio requires adequate valid daily turnover observations. Market regime gates use the repository 588110 marketVane daily series and its point-in-time MA20/MA60.",
     "limitations": [
       "The 41 names are a user-selected current watchlist, not a point-in-time historical universe; survivorship bias remains.",
       "No historical delisted/ST constituents are added.",
@@ -342,7 +342,12 @@
     "RSI45-70+MACD多头+量比1.2-1.8",
     "RSI45-70+MACD柱改善+量比1.2-1.8",
     "RSI45-70+KDJ多头+量比1.2-1.8",
-    "RSI45-70+趋势过滤+量比1.2-1.8"
+    "RSI45-70+趋势过滤+量比1.2-1.8",
+    "仅588110牛市环境+MA10",
+    "V9+588110牛市环境",
+    "V9+588110收盘站上MA60",
+    "RSI45-70+量比1.2-1.8+588110牛市",
+    "RSI45-70+量比1.2-1.8+588110站上MA60"
   ],
   "summaryByFilter": {
     "MA10双日基准": {
@@ -564,6 +569,56 @@
       "medianMaxDrawdownPct": -11.21,
       "medianSharpe": 0.357,
       "totalTrades": 148
+    },
+    "仅588110牛市环境+MA10": {
+      "stocksTested": 41,
+      "positiveStocks": 21,
+      "medianTotalReturnPct": 0.23,
+      "meanTotalReturnPct": 8.87,
+      "medianAnnualizedReturnPct": 0.08,
+      "medianMaxDrawdownPct": -22.85,
+      "medianSharpe": 0.141,
+      "totalTrades": 533
+    },
+    "V9+588110牛市环境": {
+      "stocksTested": 41,
+      "positiveStocks": 22,
+      "medianTotalReturnPct": 0.86,
+      "meanTotalReturnPct": 7.56,
+      "medianAnnualizedReturnPct": 0.28,
+      "medianMaxDrawdownPct": -11.33,
+      "medianSharpe": 0.186,
+      "totalTrades": 123
+    },
+    "V9+588110收盘站上MA60": {
+      "stocksTested": 41,
+      "positiveStocks": 23,
+      "medianTotalReturnPct": 2.1,
+      "meanTotalReturnPct": 15.99,
+      "medianAnnualizedReturnPct": 0.69,
+      "medianMaxDrawdownPct": -14.43,
+      "medianSharpe": 0.131,
+      "totalTrades": 185
+    },
+    "RSI45-70+量比1.2-1.8+588110牛市": {
+      "stocksTested": 41,
+      "positiveStocks": 23,
+      "medianTotalReturnPct": 2.77,
+      "meanTotalReturnPct": 8.15,
+      "medianAnnualizedReturnPct": 0.91,
+      "medianMaxDrawdownPct": -12.93,
+      "medianSharpe": 0.186,
+      "totalTrades": 140
+    },
+    "RSI45-70+量比1.2-1.8+588110站上MA60": {
+      "stocksTested": 41,
+      "positiveStocks": 25,
+      "medianTotalReturnPct": 2.1,
+      "meanTotalReturnPct": 15.26,
+      "medianAnnualizedReturnPct": 0.69,
+      "medianMaxDrawdownPct": -14.43,
+      "medianSharpe": 0.136,
+      "totalTrades": 210
     }
   },
   "summaryByFilterFullHistoryOnly": {
@@ -764,6 +819,51 @@
       "medianMaxDrawdownPct": -13.3,
       "medianSharpe": 0.357,
       "totalTrades": 148
+    },
+    "仅588110牛市环境+MA10": {
+      "stocksTested": 39,
+      "positiveStocks": 20,
+      "medianTotalReturnPct": 0.23,
+      "meanTotalReturnPct": 8.78,
+      "medianMaxDrawdownPct": -23.14,
+      "medianSharpe": 0.133,
+      "totalTrades": 532
+    },
+    "V9+588110牛市环境": {
+      "stocksTested": 39,
+      "positiveStocks": 22,
+      "medianTotalReturnPct": 2.23,
+      "meanTotalReturnPct": 7.95,
+      "medianMaxDrawdownPct": -11.73,
+      "medianSharpe": 0.186,
+      "totalTrades": 123
+    },
+    "V9+588110收盘站上MA60": {
+      "stocksTested": 39,
+      "positiveStocks": 23,
+      "medianTotalReturnPct": 2.33,
+      "meanTotalReturnPct": 16.81,
+      "medianMaxDrawdownPct": -14.68,
+      "medianSharpe": 0.131,
+      "totalTrades": 185
+    },
+    "RSI45-70+量比1.2-1.8+588110牛市": {
+      "stocksTested": 39,
+      "positiveStocks": 23,
+      "medianTotalReturnPct": 3.76,
+      "meanTotalReturnPct": 8.57,
+      "medianMaxDrawdownPct": -13.45,
+      "medianSharpe": 0.186,
+      "totalTrades": 140
+    },
+    "RSI45-70+量比1.2-1.8+588110站上MA60": {
+      "stocksTested": 39,
+      "positiveStocks": 25,
+      "medianTotalReturnPct": 2.33,
+      "meanTotalReturnPct": 16.04,
+      "medianMaxDrawdownPct": -14.71,
+      "medianSharpe": 0.136,
+      "totalTrades": 210
     }
   },
   "fullHistoryStockCount": 39,
@@ -13166,6 +13266,56 @@
           "winRatePct": 66.67,
           "profitFactor": 11.443,
           "filteredSignalsSkipped": 43
+        },
+        "仅588110牛市环境+MA10": {
+          "totalReturnPct": 5.16,
+          "annualizedReturnPct": 1.68,
+          "maxDrawdownPct": -22.81,
+          "sharpe": 0.188,
+          "trades": 12,
+          "winRatePct": 41.67,
+          "profitFactor": 1.296,
+          "filteredSignalsSkipped": 32
+        },
+        "V9+588110牛市环境": {
+          "totalReturnPct": 0.86,
+          "annualizedReturnPct": 0.28,
+          "maxDrawdownPct": -10.34,
+          "sharpe": 0.077,
+          "trades": 2,
+          "winRatePct": 50.0,
+          "profitFactor": 1.28,
+          "filteredSignalsSkipped": 45
+        },
+        "V9+588110收盘站上MA60": {
+          "totalReturnPct": 8.8,
+          "annualizedReturnPct": 2.84,
+          "maxDrawdownPct": -11.68,
+          "sharpe": 0.333,
+          "trades": 4,
+          "winRatePct": 50.0,
+          "profitFactor": 2.289,
+          "filteredSignalsSkipped": 41
+        },
+        "RSI45-70+量比1.2-1.8+588110牛市": {
+          "totalReturnPct": 2.77,
+          "annualizedReturnPct": 0.91,
+          "maxDrawdownPct": -10.34,
+          "sharpe": 0.143,
+          "trades": 3,
+          "winRatePct": 66.67,
+          "profitFactor": 1.797,
+          "filteredSignalsSkipped": 44
+        },
+        "RSI45-70+量比1.2-1.8+588110站上MA60": {
+          "totalReturnPct": 10.86,
+          "annualizedReturnPct": 3.48,
+          "maxDrawdownPct": -12.44,
+          "sharpe": 0.369,
+          "trades": 5,
+          "winRatePct": 60.0,
+          "profitFactor": 2.552,
+          "filteredSignalsSkipped": 40
         }
       }
     },
@@ -13398,6 +13548,56 @@
           "winRatePct": 66.67,
           "profitFactor": 5.065,
           "filteredSignalsSkipped": 44
+        },
+        "仅588110牛市环境+MA10": {
+          "totalReturnPct": -5.08,
+          "annualizedReturnPct": -1.72,
+          "maxDrawdownPct": -16.54,
+          "sharpe": -0.166,
+          "trades": 11,
+          "winRatePct": 27.27,
+          "profitFactor": 0.728,
+          "filteredSignalsSkipped": 36
+        },
+        "V9+588110牛市环境": {
+          "totalReturnPct": -1.16,
+          "annualizedReturnPct": -0.39,
+          "maxDrawdownPct": -8.94,
+          "sharpe": -0.044,
+          "trades": 3,
+          "winRatePct": 33.33,
+          "profitFactor": 0.72,
+          "filteredSignalsSkipped": 44
+        },
+        "V9+588110收盘站上MA60": {
+          "totalReturnPct": -2.73,
+          "annualizedReturnPct": -0.91,
+          "maxDrawdownPct": -10.39,
+          "sharpe": -0.129,
+          "trades": 5,
+          "winRatePct": 20.0,
+          "profitFactor": 0.51,
+          "filteredSignalsSkipped": 41
+        },
+        "RSI45-70+量比1.2-1.8+588110牛市": {
+          "totalReturnPct": -1.16,
+          "annualizedReturnPct": -0.39,
+          "maxDrawdownPct": -8.94,
+          "sharpe": -0.044,
+          "trades": 3,
+          "winRatePct": 33.33,
+          "profitFactor": 0.72,
+          "filteredSignalsSkipped": 44
+        },
+        "RSI45-70+量比1.2-1.8+588110站上MA60": {
+          "totalReturnPct": -0.52,
+          "annualizedReturnPct": -0.17,
+          "maxDrawdownPct": -8.35,
+          "sharpe": 0.003,
+          "trades": 6,
+          "winRatePct": 33.33,
+          "profitFactor": 0.925,
+          "filteredSignalsSkipped": 40
         }
       }
     },
@@ -13630,6 +13830,56 @@
           "winRatePct": 22.22,
           "profitFactor": 0.415,
           "filteredSignalsSkipped": 33
+        },
+        "仅588110牛市环境+MA10": {
+          "totalReturnPct": -41.45,
+          "annualizedReturnPct": -16.28,
+          "maxDrawdownPct": -44.36,
+          "sharpe": -0.859,
+          "trades": 12,
+          "winRatePct": 33.33,
+          "profitFactor": 0.223,
+          "filteredSignalsSkipped": 30
+        },
+        "V9+588110牛市环境": {
+          "totalReturnPct": -3.94,
+          "annualizedReturnPct": -1.33,
+          "maxDrawdownPct": -9.13,
+          "sharpe": -0.171,
+          "trades": 2,
+          "winRatePct": 50.0,
+          "profitFactor": 0.387,
+          "filteredSignalsSkipped": 40
+        },
+        "V9+588110收盘站上MA60": {
+          "totalReturnPct": -8.45,
+          "annualizedReturnPct": -2.89,
+          "maxDrawdownPct": -13.43,
+          "sharpe": -0.269,
+          "trades": 6,
+          "winRatePct": 33.33,
+          "profitFactor": 0.343,
+          "filteredSignalsSkipped": 36
+        },
+        "RSI45-70+量比1.2-1.8+588110牛市": {
+          "totalReturnPct": -12.67,
+          "annualizedReturnPct": -4.4,
+          "maxDrawdownPct": -21.95,
+          "sharpe": -0.279,
+          "trades": 3,
+          "winRatePct": 33.33,
+          "profitFactor": 0.157,
+          "filteredSignalsSkipped": 39
+        },
+        "RSI45-70+量比1.2-1.8+588110站上MA60": {
+          "totalReturnPct": -16.76,
+          "annualizedReturnPct": -5.91,
+          "maxDrawdownPct": -21.95,
+          "sharpe": -0.344,
+          "trades": 7,
+          "winRatePct": 28.57,
+          "profitFactor": 0.201,
+          "filteredSignalsSkipped": 35
         }
       }
     },
@@ -13862,6 +14112,56 @@
           "winRatePct": 0.0,
           "profitFactor": null,
           "filteredSignalsSkipped": 45
+        },
+        "仅588110牛市环境+MA10": {
+          "totalReturnPct": -13.28,
+          "annualizedReturnPct": -4.62,
+          "maxDrawdownPct": -15.1,
+          "sharpe": -0.756,
+          "trades": 15,
+          "winRatePct": 13.33,
+          "profitFactor": 0.246,
+          "filteredSignalsSkipped": 30
+        },
+        "V9+588110牛市环境": {
+          "totalReturnPct": -4.52,
+          "annualizedReturnPct": -1.52,
+          "maxDrawdownPct": -6.25,
+          "sharpe": -0.368,
+          "trades": 4,
+          "winRatePct": 0.0,
+          "profitFactor": null,
+          "filteredSignalsSkipped": 43
+        },
+        "V9+588110收盘站上MA60": {
+          "totalReturnPct": -4.52,
+          "annualizedReturnPct": -1.52,
+          "maxDrawdownPct": -6.25,
+          "sharpe": -0.368,
+          "trades": 4,
+          "winRatePct": 0.0,
+          "profitFactor": null,
+          "filteredSignalsSkipped": 43
+        },
+        "RSI45-70+量比1.2-1.8+588110牛市": {
+          "totalReturnPct": -5.09,
+          "annualizedReturnPct": -1.72,
+          "maxDrawdownPct": -6.81,
+          "sharpe": -0.368,
+          "trades": 6,
+          "winRatePct": 0.0,
+          "profitFactor": null,
+          "filteredSignalsSkipped": 41
+        },
+        "RSI45-70+量比1.2-1.8+588110站上MA60": {
+          "totalReturnPct": -9.16,
+          "annualizedReturnPct": -3.14,
+          "maxDrawdownPct": -9.16,
+          "sharpe": -0.622,
+          "trades": 7,
+          "winRatePct": 0.0,
+          "profitFactor": null,
+          "filteredSignalsSkipped": 39
         }
       }
     },
@@ -14094,6 +14394,56 @@
           "winRatePct": 0.0,
           "profitFactor": null,
           "filteredSignalsSkipped": 49
+        },
+        "仅588110牛市环境+MA10": {
+          "totalReturnPct": -25.08,
+          "annualizedReturnPct": -9.14,
+          "maxDrawdownPct": -25.36,
+          "sharpe": -1.262,
+          "trades": 14,
+          "winRatePct": 7.14,
+          "profitFactor": 0.051,
+          "filteredSignalsSkipped": 35
+        },
+        "V9+588110牛市环境": {
+          "totalReturnPct": -16.14,
+          "annualizedReturnPct": -5.68,
+          "maxDrawdownPct": -16.64,
+          "sharpe": -1.251,
+          "trades": 5,
+          "winRatePct": 0.0,
+          "profitFactor": null,
+          "filteredSignalsSkipped": 46
+        },
+        "V9+588110收盘站上MA60": {
+          "totalReturnPct": -17.28,
+          "annualizedReturnPct": -6.1,
+          "maxDrawdownPct": -19.75,
+          "sharpe": -0.972,
+          "trades": 7,
+          "winRatePct": 0.0,
+          "profitFactor": null,
+          "filteredSignalsSkipped": 43
+        },
+        "RSI45-70+量比1.2-1.8+588110牛市": {
+          "totalReturnPct": -16.14,
+          "annualizedReturnPct": -5.68,
+          "maxDrawdownPct": -16.64,
+          "sharpe": -1.251,
+          "trades": 5,
+          "winRatePct": 0.0,
+          "profitFactor": null,
+          "filteredSignalsSkipped": 46
+        },
+        "RSI45-70+量比1.2-1.8+588110站上MA60": {
+          "totalReturnPct": -17.28,
+          "annualizedReturnPct": -6.1,
+          "maxDrawdownPct": -19.75,
+          "sharpe": -0.972,
+          "trades": 7,
+          "winRatePct": 0.0,
+          "profitFactor": null,
+          "filteredSignalsSkipped": 43
         }
       }
     },
@@ -14326,6 +14676,56 @@
           "winRatePct": 40.0,
           "profitFactor": 2.32,
           "filteredSignalsSkipped": 35
+        },
+        "仅588110牛市环境+MA10": {
+          "totalReturnPct": -4.94,
+          "annualizedReturnPct": -1.67,
+          "maxDrawdownPct": -13.5,
+          "sharpe": -0.172,
+          "trades": 13,
+          "winRatePct": 23.08,
+          "profitFactor": 0.813,
+          "filteredSignalsSkipped": 27
+        },
+        "V9+588110牛市环境": {
+          "totalReturnPct": 0.0,
+          "annualizedReturnPct": 0.0,
+          "maxDrawdownPct": 0.0,
+          "sharpe": null,
+          "trades": 0,
+          "winRatePct": 0,
+          "profitFactor": null,
+          "filteredSignalsSkipped": 42
+        },
+        "V9+588110收盘站上MA60": {
+          "totalReturnPct": 0.0,
+          "annualizedReturnPct": 0.0,
+          "maxDrawdownPct": 0.0,
+          "sharpe": null,
+          "trades": 0,
+          "winRatePct": 0,
+          "profitFactor": null,
+          "filteredSignalsSkipped": 42
+        },
+        "RSI45-70+量比1.2-1.8+588110牛市": {
+          "totalReturnPct": -4.1,
+          "annualizedReturnPct": -1.38,
+          "maxDrawdownPct": -4.15,
+          "sharpe": -1.268,
+          "trades": 2,
+          "winRatePct": 0.0,
+          "profitFactor": null,
+          "filteredSignalsSkipped": 40
+        },
+        "RSI45-70+量比1.2-1.8+588110站上MA60": {
+          "totalReturnPct": -4.1,
+          "annualizedReturnPct": -1.38,
+          "maxDrawdownPct": -4.15,
+          "sharpe": -1.268,
+          "trades": 2,
+          "winRatePct": 0.0,
+          "profitFactor": null,
+          "filteredSignalsSkipped": 40
         }
       }
     },
@@ -14558,6 +14958,56 @@
           "winRatePct": 50.0,
           "profitFactor": 1.827,
           "filteredSignalsSkipped": 43
+        },
+        "仅588110牛市环境+MA10": {
+          "totalReturnPct": -33.69,
+          "annualizedReturnPct": -12.75,
+          "maxDrawdownPct": -34.66,
+          "sharpe": -1.39,
+          "trades": 16,
+          "winRatePct": 12.5,
+          "profitFactor": 0.137,
+          "filteredSignalsSkipped": 32
+        },
+        "V9+588110牛市环境": {
+          "totalReturnPct": -4.28,
+          "annualizedReturnPct": -1.44,
+          "maxDrawdownPct": -8.59,
+          "sharpe": -0.266,
+          "trades": 5,
+          "winRatePct": 20.0,
+          "profitFactor": 0.595,
+          "filteredSignalsSkipped": 44
+        },
+        "V9+588110收盘站上MA60": {
+          "totalReturnPct": -15.61,
+          "annualizedReturnPct": -5.48,
+          "maxDrawdownPct": -16.64,
+          "sharpe": -0.901,
+          "trades": 8,
+          "winRatePct": 12.5,
+          "profitFactor": 0.266,
+          "filteredSignalsSkipped": 41
+        },
+        "RSI45-70+量比1.2-1.8+588110牛市": {
+          "totalReturnPct": -4.28,
+          "annualizedReturnPct": -1.44,
+          "maxDrawdownPct": -8.59,
+          "sharpe": -0.266,
+          "trades": 5,
+          "winRatePct": 20.0,
+          "profitFactor": 0.595,
+          "filteredSignalsSkipped": 44
+        },
+        "RSI45-70+量比1.2-1.8+588110站上MA60": {
+          "totalReturnPct": -15.61,
+          "annualizedReturnPct": -5.48,
+          "maxDrawdownPct": -16.64,
+          "sharpe": -0.901,
+          "trades": 8,
+          "winRatePct": 12.5,
+          "profitFactor": 0.266,
+          "filteredSignalsSkipped": 41
         }
       }
     },
@@ -14790,6 +15240,56 @@
           "winRatePct": 50.0,
           "profitFactor": 4.735,
           "filteredSignalsSkipped": 40
+        },
+        "仅588110牛市环境+MA10": {
+          "totalReturnPct": -21.0,
+          "annualizedReturnPct": -7.53,
+          "maxDrawdownPct": -37.13,
+          "sharpe": -0.314,
+          "trades": 13,
+          "winRatePct": 38.46,
+          "profitFactor": 0.469,
+          "filteredSignalsSkipped": 28
+        },
+        "V9+588110牛市环境": {
+          "totalReturnPct": 13.44,
+          "annualizedReturnPct": 4.27,
+          "maxDrawdownPct": -16.94,
+          "sharpe": 0.368,
+          "trades": 3,
+          "winRatePct": 66.67,
+          "profitFactor": 9.838,
+          "filteredSignalsSkipped": 41
+        },
+        "V9+588110收盘站上MA60": {
+          "totalReturnPct": 13.44,
+          "annualizedReturnPct": 4.27,
+          "maxDrawdownPct": -16.94,
+          "sharpe": 0.368,
+          "trades": 3,
+          "winRatePct": 66.67,
+          "profitFactor": 9.838,
+          "filteredSignalsSkipped": 41
+        },
+        "RSI45-70+量比1.2-1.8+588110牛市": {
+          "totalReturnPct": 13.44,
+          "annualizedReturnPct": 4.27,
+          "maxDrawdownPct": -16.94,
+          "sharpe": 0.368,
+          "trades": 3,
+          "winRatePct": 66.67,
+          "profitFactor": 9.838,
+          "filteredSignalsSkipped": 41
+        },
+        "RSI45-70+量比1.2-1.8+588110站上MA60": {
+          "totalReturnPct": 13.44,
+          "annualizedReturnPct": 4.27,
+          "maxDrawdownPct": -16.94,
+          "sharpe": 0.368,
+          "trades": 3,
+          "winRatePct": 66.67,
+          "profitFactor": 9.838,
+          "filteredSignalsSkipped": 41
         }
       }
     },
@@ -15022,6 +15522,56 @@
           "winRatePct": 75.0,
           "profitFactor": 3.347,
           "filteredSignalsSkipped": 42
+        },
+        "仅588110牛市环境+MA10": {
+          "totalReturnPct": 0.23,
+          "annualizedReturnPct": 0.08,
+          "maxDrawdownPct": -9.97,
+          "sharpe": 0.046,
+          "trades": 11,
+          "winRatePct": 27.27,
+          "profitFactor": 1.054,
+          "filteredSignalsSkipped": 33
+        },
+        "V9+588110牛市环境": {
+          "totalReturnPct": 4.11,
+          "annualizedReturnPct": 1.35,
+          "maxDrawdownPct": -2.91,
+          "sharpe": 0.494,
+          "trades": 1,
+          "winRatePct": 100.0,
+          "profitFactor": 99,
+          "filteredSignalsSkipped": 47
+        },
+        "V9+588110收盘站上MA60": {
+          "totalReturnPct": 4.11,
+          "annualizedReturnPct": 1.35,
+          "maxDrawdownPct": -2.91,
+          "sharpe": 0.494,
+          "trades": 1,
+          "winRatePct": 100.0,
+          "profitFactor": 99,
+          "filteredSignalsSkipped": 47
+        },
+        "RSI45-70+量比1.2-1.8+588110牛市": {
+          "totalReturnPct": 4.11,
+          "annualizedReturnPct": 1.35,
+          "maxDrawdownPct": -2.91,
+          "sharpe": 0.494,
+          "trades": 1,
+          "winRatePct": 100.0,
+          "profitFactor": 99,
+          "filteredSignalsSkipped": 47
+        },
+        "RSI45-70+量比1.2-1.8+588110站上MA60": {
+          "totalReturnPct": 4.11,
+          "annualizedReturnPct": 1.35,
+          "maxDrawdownPct": -2.91,
+          "sharpe": 0.494,
+          "trades": 1,
+          "winRatePct": 100.0,
+          "profitFactor": 99,
+          "filteredSignalsSkipped": 47
         }
       }
     },
@@ -15254,6 +15804,56 @@
           "winRatePct": 60.0,
           "profitFactor": 3.121,
           "filteredSignalsSkipped": 40
+        },
+        "仅588110牛市环境+MA10": {
+          "totalReturnPct": 3.01,
+          "annualizedReturnPct": 0.99,
+          "maxDrawdownPct": -13.35,
+          "sharpe": 0.149,
+          "trades": 14,
+          "winRatePct": 21.43,
+          "profitFactor": 1.221,
+          "filteredSignalsSkipped": 27
+        },
+        "V9+588110牛市环境": {
+          "totalReturnPct": -5.56,
+          "annualizedReturnPct": -1.88,
+          "maxDrawdownPct": -10.41,
+          "sharpe": -0.302,
+          "trades": 3,
+          "winRatePct": 0.0,
+          "profitFactor": null,
+          "filteredSignalsSkipped": 39
+        },
+        "V9+588110收盘站上MA60": {
+          "totalReturnPct": -9.17,
+          "annualizedReturnPct": -3.14,
+          "maxDrawdownPct": -10.41,
+          "sharpe": -0.5,
+          "trades": 4,
+          "winRatePct": 0.0,
+          "profitFactor": null,
+          "filteredSignalsSkipped": 38
+        },
+        "RSI45-70+量比1.2-1.8+588110牛市": {
+          "totalReturnPct": -2.29,
+          "annualizedReturnPct": -0.77,
+          "maxDrawdownPct": -7.68,
+          "sharpe": -0.088,
+          "trades": 4,
+          "winRatePct": 25.0,
+          "profitFactor": 0.613,
+          "filteredSignalsSkipped": 38
+        },
+        "RSI45-70+量比1.2-1.8+588110站上MA60": {
+          "totalReturnPct": -6.02,
+          "annualizedReturnPct": -2.04,
+          "maxDrawdownPct": -7.68,
+          "sharpe": -0.277,
+          "trades": 5,
+          "winRatePct": 20.0,
+          "profitFactor": 0.366,
+          "filteredSignalsSkipped": 37
         }
       }
     },
@@ -15486,6 +16086,56 @@
           "winRatePct": 50.0,
           "profitFactor": 1.512,
           "filteredSignalsSkipped": 36
+        },
+        "仅588110牛市环境+MA10": {
+          "totalReturnPct": 31.14,
+          "annualizedReturnPct": 9.42,
+          "maxDrawdownPct": -18.53,
+          "sharpe": 0.584,
+          "trades": 12,
+          "winRatePct": 41.67,
+          "profitFactor": 3.1,
+          "filteredSignalsSkipped": 25
+        },
+        "V9+588110牛市环境": {
+          "totalReturnPct": 0.78,
+          "annualizedReturnPct": 0.26,
+          "maxDrawdownPct": -10.51,
+          "sharpe": 0.071,
+          "trades": 3,
+          "winRatePct": 66.67,
+          "profitFactor": 1.282,
+          "filteredSignalsSkipped": 38
+        },
+        "V9+588110收盘站上MA60": {
+          "totalReturnPct": 2.1,
+          "annualizedReturnPct": 0.69,
+          "maxDrawdownPct": -12.32,
+          "sharpe": 0.117,
+          "trades": 6,
+          "winRatePct": 50.0,
+          "profitFactor": 1.244,
+          "filteredSignalsSkipped": 33
+        },
+        "RSI45-70+量比1.2-1.8+588110牛市": {
+          "totalReturnPct": 0.78,
+          "annualizedReturnPct": 0.26,
+          "maxDrawdownPct": -10.51,
+          "sharpe": 0.071,
+          "trades": 3,
+          "winRatePct": 66.67,
+          "profitFactor": 1.282,
+          "filteredSignalsSkipped": 38
+        },
+        "RSI45-70+量比1.2-1.8+588110站上MA60": {
+          "totalReturnPct": 2.1,
+          "annualizedReturnPct": 0.69,
+          "maxDrawdownPct": -12.32,
+          "sharpe": 0.117,
+          "trades": 6,
+          "winRatePct": 50.0,
+          "profitFactor": 1.244,
+          "filteredSignalsSkipped": 33
         }
       }
     },
@@ -15718,6 +16368,56 @@
           "winRatePct": 33.33,
           "profitFactor": 0.106,
           "filteredSignalsSkipped": 40
+        },
+        "仅588110牛市环境+MA10": {
+          "totalReturnPct": -14.53,
+          "annualizedReturnPct": -5.08,
+          "maxDrawdownPct": -24.83,
+          "sharpe": -0.261,
+          "trades": 13,
+          "winRatePct": 15.38,
+          "profitFactor": 0.709,
+          "filteredSignalsSkipped": 29
+        },
+        "V9+588110牛市环境": {
+          "totalReturnPct": 23.49,
+          "annualizedReturnPct": 7.26,
+          "maxDrawdownPct": -8.1,
+          "sharpe": 0.758,
+          "trades": 3,
+          "winRatePct": 33.33,
+          "profitFactor": 11.759,
+          "filteredSignalsSkipped": 41
+        },
+        "V9+588110收盘站上MA60": {
+          "totalReturnPct": 23.49,
+          "annualizedReturnPct": 7.26,
+          "maxDrawdownPct": -8.1,
+          "sharpe": 0.758,
+          "trades": 3,
+          "winRatePct": 33.33,
+          "profitFactor": 11.759,
+          "filteredSignalsSkipped": 41
+        },
+        "RSI45-70+量比1.2-1.8+588110牛市": {
+          "totalReturnPct": 23.49,
+          "annualizedReturnPct": 7.26,
+          "maxDrawdownPct": -8.1,
+          "sharpe": 0.758,
+          "trades": 3,
+          "winRatePct": 33.33,
+          "profitFactor": 11.759,
+          "filteredSignalsSkipped": 41
+        },
+        "RSI45-70+量比1.2-1.8+588110站上MA60": {
+          "totalReturnPct": 18.88,
+          "annualizedReturnPct": 5.91,
+          "maxDrawdownPct": -8.1,
+          "sharpe": 0.614,
+          "trades": 4,
+          "winRatePct": 25.0,
+          "profitFactor": 4.404,
+          "filteredSignalsSkipped": 39
         }
       }
     },
@@ -15950,6 +16650,56 @@
           "winRatePct": 0.0,
           "profitFactor": null,
           "filteredSignalsSkipped": 46
+        },
+        "仅588110牛市环境+MA10": {
+          "totalReturnPct": -7.9,
+          "annualizedReturnPct": -2.69,
+          "maxDrawdownPct": -29.07,
+          "sharpe": -0.087,
+          "trades": 16,
+          "winRatePct": 31.25,
+          "profitFactor": 0.891,
+          "filteredSignalsSkipped": 32
+        },
+        "V9+588110牛市环境": {
+          "totalReturnPct": 4.2,
+          "annualizedReturnPct": 1.38,
+          "maxDrawdownPct": -13.89,
+          "sharpe": 0.211,
+          "trades": 4,
+          "winRatePct": 25.0,
+          "profitFactor": 1.497,
+          "filteredSignalsSkipped": 46
+        },
+        "V9+588110收盘站上MA60": {
+          "totalReturnPct": -2.21,
+          "annualizedReturnPct": -0.74,
+          "maxDrawdownPct": -13.89,
+          "sharpe": -0.039,
+          "trades": 5,
+          "winRatePct": 20.0,
+          "profitFactor": 0.974,
+          "filteredSignalsSkipped": 44
+        },
+        "RSI45-70+量比1.2-1.8+588110牛市": {
+          "totalReturnPct": 4.2,
+          "annualizedReturnPct": 1.38,
+          "maxDrawdownPct": -13.89,
+          "sharpe": 0.211,
+          "trades": 4,
+          "winRatePct": 25.0,
+          "profitFactor": 1.497,
+          "filteredSignalsSkipped": 46
+        },
+        "RSI45-70+量比1.2-1.8+588110站上MA60": {
+          "totalReturnPct": -2.21,
+          "annualizedReturnPct": -0.74,
+          "maxDrawdownPct": -13.89,
+          "sharpe": -0.039,
+          "trades": 5,
+          "winRatePct": 20.0,
+          "profitFactor": 0.974,
+          "filteredSignalsSkipped": 44
         }
       }
     },
@@ -16182,6 +16932,56 @@
           "winRatePct": 33.33,
           "profitFactor": 1.477,
           "filteredSignalsSkipped": 45
+        },
+        "仅588110牛市环境+MA10": {
+          "totalReturnPct": 25.9,
+          "annualizedReturnPct": 7.95,
+          "maxDrawdownPct": -10.89,
+          "sharpe": 0.585,
+          "trades": 15,
+          "winRatePct": 46.67,
+          "profitFactor": 2.375,
+          "filteredSignalsSkipped": 29
+        },
+        "V9+588110牛市环境": {
+          "totalReturnPct": 2.23,
+          "annualizedReturnPct": 0.74,
+          "maxDrawdownPct": -6.89,
+          "sharpe": 0.18,
+          "trades": 3,
+          "winRatePct": 33.33,
+          "profitFactor": 1.393,
+          "filteredSignalsSkipped": 45
+        },
+        "V9+588110收盘站上MA60": {
+          "totalReturnPct": -0.67,
+          "annualizedReturnPct": -0.22,
+          "maxDrawdownPct": -8.52,
+          "sharpe": 0.003,
+          "trades": 5,
+          "winRatePct": 40.0,
+          "profitFactor": 1.003,
+          "filteredSignalsSkipped": 42
+        },
+        "RSI45-70+量比1.2-1.8+588110牛市": {
+          "totalReturnPct": 2.23,
+          "annualizedReturnPct": 0.74,
+          "maxDrawdownPct": -6.89,
+          "sharpe": 0.18,
+          "trades": 3,
+          "winRatePct": 33.33,
+          "profitFactor": 1.393,
+          "filteredSignalsSkipped": 45
+        },
+        "RSI45-70+量比1.2-1.8+588110站上MA60": {
+          "totalReturnPct": -0.67,
+          "annualizedReturnPct": -0.22,
+          "maxDrawdownPct": -8.52,
+          "sharpe": 0.003,
+          "trades": 5,
+          "winRatePct": 40.0,
+          "profitFactor": 1.003,
+          "filteredSignalsSkipped": 42
         }
       }
     },
@@ -16414,6 +17214,56 @@
           "winRatePct": 33.33,
           "profitFactor": 5.881,
           "filteredSignalsSkipped": 35
+        },
+        "仅588110牛市环境+MA10": {
+          "totalReturnPct": -13.55,
+          "annualizedReturnPct": -4.72,
+          "maxDrawdownPct": -18.56,
+          "sharpe": -0.333,
+          "trades": 12,
+          "winRatePct": 16.67,
+          "profitFactor": 0.575,
+          "filteredSignalsSkipped": 29
+        },
+        "V9+588110牛市环境": {
+          "totalReturnPct": 13.6,
+          "annualizedReturnPct": 4.33,
+          "maxDrawdownPct": -8.23,
+          "sharpe": 0.501,
+          "trades": 4,
+          "winRatePct": 25.0,
+          "profitFactor": 6.206,
+          "filteredSignalsSkipped": 39
+        },
+        "V9+588110收盘站上MA60": {
+          "totalReturnPct": 20.87,
+          "annualizedReturnPct": 6.5,
+          "maxDrawdownPct": -8.23,
+          "sharpe": 0.67,
+          "trades": 5,
+          "winRatePct": 40.0,
+          "profitFactor": 8.582,
+          "filteredSignalsSkipped": 37
+        },
+        "RSI45-70+量比1.2-1.8+588110牛市": {
+          "totalReturnPct": 13.6,
+          "annualizedReturnPct": 4.33,
+          "maxDrawdownPct": -8.23,
+          "sharpe": 0.501,
+          "trades": 4,
+          "winRatePct": 25.0,
+          "profitFactor": 6.206,
+          "filteredSignalsSkipped": 39
+        },
+        "RSI45-70+量比1.2-1.8+588110站上MA60": {
+          "totalReturnPct": 20.87,
+          "annualizedReturnPct": 6.5,
+          "maxDrawdownPct": -8.23,
+          "sharpe": 0.67,
+          "trades": 5,
+          "winRatePct": 40.0,
+          "profitFactor": 8.582,
+          "filteredSignalsSkipped": 37
         }
       }
     },
@@ -16646,6 +17496,56 @@
           "winRatePct": 33.33,
           "profitFactor": 2.669,
           "filteredSignalsSkipped": 44
+        },
+        "仅588110牛市环境+MA10": {
+          "totalReturnPct": 2.72,
+          "annualizedReturnPct": 0.89,
+          "maxDrawdownPct": -15.48,
+          "sharpe": 0.133,
+          "trades": 13,
+          "winRatePct": 38.46,
+          "profitFactor": 1.176,
+          "filteredSignalsSkipped": 27
+        },
+        "V9+588110牛市环境": {
+          "totalReturnPct": 3.76,
+          "annualizedReturnPct": 1.23,
+          "maxDrawdownPct": -12.78,
+          "sharpe": 0.186,
+          "trades": 4,
+          "winRatePct": 25.0,
+          "profitFactor": 1.55,
+          "filteredSignalsSkipped": 40
+        },
+        "V9+588110收盘站上MA60": {
+          "totalReturnPct": -4.12,
+          "annualizedReturnPct": -1.39,
+          "maxDrawdownPct": -15.67,
+          "sharpe": -0.103,
+          "trades": 7,
+          "winRatePct": 14.29,
+          "profitFactor": 0.805,
+          "filteredSignalsSkipped": 37
+        },
+        "RSI45-70+量比1.2-1.8+588110牛市": {
+          "totalReturnPct": 3.76,
+          "annualizedReturnPct": 1.23,
+          "maxDrawdownPct": -12.78,
+          "sharpe": 0.186,
+          "trades": 4,
+          "winRatePct": 25.0,
+          "profitFactor": 1.55,
+          "filteredSignalsSkipped": 40
+        },
+        "RSI45-70+量比1.2-1.8+588110站上MA60": {
+          "totalReturnPct": -4.12,
+          "annualizedReturnPct": -1.39,
+          "maxDrawdownPct": -15.67,
+          "sharpe": -0.103,
+          "trades": 7,
+          "winRatePct": 14.29,
+          "profitFactor": 0.805,
+          "filteredSignalsSkipped": 37
         }
       }
     },
@@ -16878,6 +17778,56 @@
           "winRatePct": 50.0,
           "profitFactor": 0.917,
           "filteredSignalsSkipped": 43
+        },
+        "仅588110牛市环境+MA10": {
+          "totalReturnPct": 15.24,
+          "annualizedReturnPct": 4.82,
+          "maxDrawdownPct": -21.24,
+          "sharpe": 0.351,
+          "trades": 15,
+          "winRatePct": 40.0,
+          "profitFactor": 1.476,
+          "filteredSignalsSkipped": 27
+        },
+        "V9+588110牛市环境": {
+          "totalReturnPct": 9.06,
+          "annualizedReturnPct": 2.92,
+          "maxDrawdownPct": -9.6,
+          "sharpe": 0.364,
+          "trades": 4,
+          "winRatePct": 75.0,
+          "profitFactor": 3.725,
+          "filteredSignalsSkipped": 42
+        },
+        "V9+588110收盘站上MA60": {
+          "totalReturnPct": 1.89,
+          "annualizedReturnPct": 0.62,
+          "maxDrawdownPct": -10.59,
+          "sharpe": 0.112,
+          "trades": 5,
+          "winRatePct": 60.0,
+          "profitFactor": 1.249,
+          "filteredSignalsSkipped": 41
+        },
+        "RSI45-70+量比1.2-1.8+588110牛市": {
+          "totalReturnPct": 9.06,
+          "annualizedReturnPct": 2.92,
+          "maxDrawdownPct": -9.6,
+          "sharpe": 0.364,
+          "trades": 4,
+          "winRatePct": 75.0,
+          "profitFactor": 3.725,
+          "filteredSignalsSkipped": 42
+        },
+        "RSI45-70+量比1.2-1.8+588110站上MA60": {
+          "totalReturnPct": 1.89,
+          "annualizedReturnPct": 0.62,
+          "maxDrawdownPct": -10.59,
+          "sharpe": 0.112,
+          "trades": 5,
+          "winRatePct": 60.0,
+          "profitFactor": 1.249,
+          "filteredSignalsSkipped": 41
         }
       }
     },
@@ -17110,6 +18060,56 @@
           "winRatePct": 0,
           "profitFactor": null,
           "filteredSignalsSkipped": 42
+        },
+        "仅588110牛市环境+MA10": {
+          "totalReturnPct": -6.86,
+          "annualizedReturnPct": -2.33,
+          "maxDrawdownPct": -17.42,
+          "sharpe": -0.159,
+          "trades": 11,
+          "winRatePct": 36.36,
+          "profitFactor": 0.75,
+          "filteredSignalsSkipped": 28
+        },
+        "V9+588110牛市环境": {
+          "totalReturnPct": 0.0,
+          "annualizedReturnPct": 0.0,
+          "maxDrawdownPct": 0.0,
+          "sharpe": null,
+          "trades": 0,
+          "winRatePct": 0,
+          "profitFactor": null,
+          "filteredSignalsSkipped": 42
+        },
+        "V9+588110收盘站上MA60": {
+          "totalReturnPct": 2.33,
+          "annualizedReturnPct": 0.77,
+          "maxDrawdownPct": -9.52,
+          "sharpe": 0.136,
+          "trades": 2,
+          "winRatePct": 50.0,
+          "profitFactor": 1.385,
+          "filteredSignalsSkipped": 39
+        },
+        "RSI45-70+量比1.2-1.8+588110牛市": {
+          "totalReturnPct": 0.0,
+          "annualizedReturnPct": 0.0,
+          "maxDrawdownPct": 0.0,
+          "sharpe": null,
+          "trades": 0,
+          "winRatePct": 0,
+          "profitFactor": null,
+          "filteredSignalsSkipped": 42
+        },
+        "RSI45-70+量比1.2-1.8+588110站上MA60": {
+          "totalReturnPct": 2.33,
+          "annualizedReturnPct": 0.77,
+          "maxDrawdownPct": -9.52,
+          "sharpe": 0.136,
+          "trades": 2,
+          "winRatePct": 50.0,
+          "profitFactor": 1.385,
+          "filteredSignalsSkipped": 39
         }
       }
     },
@@ -17342,6 +18342,56 @@
           "winRatePct": 0.0,
           "profitFactor": null,
           "filteredSignalsSkipped": 37
+        },
+        "仅588110牛市环境+MA10": {
+          "totalReturnPct": -5.94,
+          "annualizedReturnPct": -2.01,
+          "maxDrawdownPct": -22.09,
+          "sharpe": -0.066,
+          "trades": 10,
+          "winRatePct": 40.0,
+          "profitFactor": 0.864,
+          "filteredSignalsSkipped": 28
+        },
+        "V9+588110牛市环境": {
+          "totalReturnPct": 0.0,
+          "annualizedReturnPct": 0.0,
+          "maxDrawdownPct": 0.0,
+          "sharpe": null,
+          "trades": 0,
+          "winRatePct": 0,
+          "profitFactor": null,
+          "filteredSignalsSkipped": 39
+        },
+        "V9+588110收盘站上MA60": {
+          "totalReturnPct": -4.33,
+          "annualizedReturnPct": -1.46,
+          "maxDrawdownPct": -5.32,
+          "sharpe": -0.705,
+          "trades": 1,
+          "winRatePct": 0.0,
+          "profitFactor": null,
+          "filteredSignalsSkipped": 38
+        },
+        "RSI45-70+量比1.2-1.8+588110牛市": {
+          "totalReturnPct": 0.0,
+          "annualizedReturnPct": 0.0,
+          "maxDrawdownPct": 0.0,
+          "sharpe": null,
+          "trades": 0,
+          "winRatePct": 0,
+          "profitFactor": null,
+          "filteredSignalsSkipped": 39
+        },
+        "RSI45-70+量比1.2-1.8+588110站上MA60": {
+          "totalReturnPct": -4.33,
+          "annualizedReturnPct": -1.46,
+          "maxDrawdownPct": -5.32,
+          "sharpe": -0.705,
+          "trades": 1,
+          "winRatePct": 0.0,
+          "profitFactor": null,
+          "filteredSignalsSkipped": 38
         }
       }
     },
@@ -17574,6 +18624,56 @@
           "winRatePct": 50.0,
           "profitFactor": 6.135,
           "filteredSignalsSkipped": 38
+        },
+        "仅588110牛市环境+MA10": {
+          "totalReturnPct": -12.68,
+          "annualizedReturnPct": -4.4,
+          "maxDrawdownPct": -24.32,
+          "sharpe": -0.504,
+          "trades": 15,
+          "winRatePct": 20.0,
+          "profitFactor": 0.462,
+          "filteredSignalsSkipped": 24
+        },
+        "V9+588110牛市环境": {
+          "totalReturnPct": -1.52,
+          "annualizedReturnPct": -0.51,
+          "maxDrawdownPct": -4.66,
+          "sharpe": -0.257,
+          "trades": 2,
+          "winRatePct": 50.0,
+          "profitFactor": 0.299,
+          "filteredSignalsSkipped": 39
+        },
+        "V9+588110收盘站上MA60": {
+          "totalReturnPct": -1.52,
+          "annualizedReturnPct": -0.51,
+          "maxDrawdownPct": -4.66,
+          "sharpe": -0.257,
+          "trades": 2,
+          "winRatePct": 50.0,
+          "profitFactor": 0.299,
+          "filteredSignalsSkipped": 39
+        },
+        "RSI45-70+量比1.2-1.8+588110牛市": {
+          "totalReturnPct": -4.14,
+          "annualizedReturnPct": -1.4,
+          "maxDrawdownPct": -7.19,
+          "sharpe": -0.565,
+          "trades": 4,
+          "winRatePct": 25.0,
+          "profitFactor": 0.133,
+          "filteredSignalsSkipped": 36
+        },
+        "RSI45-70+量比1.2-1.8+588110站上MA60": {
+          "totalReturnPct": -4.14,
+          "annualizedReturnPct": -1.4,
+          "maxDrawdownPct": -7.19,
+          "sharpe": -0.565,
+          "trades": 4,
+          "winRatePct": 25.0,
+          "profitFactor": 0.133,
+          "filteredSignalsSkipped": 36
         }
       }
     },
@@ -17806,6 +18906,56 @@
           "winRatePct": 0.0,
           "profitFactor": null,
           "filteredSignalsSkipped": 45
+        },
+        "仅588110牛市环境+MA10": {
+          "totalReturnPct": 10.08,
+          "annualizedReturnPct": 3.24,
+          "maxDrawdownPct": -27.86,
+          "sharpe": 0.257,
+          "trades": 13,
+          "winRatePct": 38.46,
+          "profitFactor": 1.365,
+          "filteredSignalsSkipped": 30
+        },
+        "V9+588110牛市环境": {
+          "totalReturnPct": -12.37,
+          "annualizedReturnPct": -4.29,
+          "maxDrawdownPct": -14.89,
+          "sharpe": -0.425,
+          "trades": 4,
+          "winRatePct": 25.0,
+          "profitFactor": 0.426,
+          "filteredSignalsSkipped": 42
+        },
+        "V9+588110收盘站上MA60": {
+          "totalReturnPct": -15.71,
+          "annualizedReturnPct": -5.52,
+          "maxDrawdownPct": -16.8,
+          "sharpe": -0.462,
+          "trades": 5,
+          "winRatePct": 20.0,
+          "profitFactor": 0.362,
+          "filteredSignalsSkipped": 40
+        },
+        "RSI45-70+量比1.2-1.8+588110牛市": {
+          "totalReturnPct": 5.55,
+          "annualizedReturnPct": 1.81,
+          "maxDrawdownPct": -16.79,
+          "sharpe": 0.203,
+          "trades": 5,
+          "winRatePct": 40.0,
+          "profitFactor": 1.402,
+          "filteredSignalsSkipped": 39
+        },
+        "RSI45-70+量比1.2-1.8+588110站上MA60": {
+          "totalReturnPct": 1.53,
+          "annualizedReturnPct": 0.5,
+          "maxDrawdownPct": -16.79,
+          "sharpe": 0.107,
+          "trades": 6,
+          "winRatePct": 33.33,
+          "profitFactor": 1.19,
+          "filteredSignalsSkipped": 37
         }
       }
     },
@@ -18038,6 +19188,56 @@
           "winRatePct": 0,
           "profitFactor": null,
           "filteredSignalsSkipped": 20
+        },
+        "仅588110牛市环境+MA10": {
+          "totalReturnPct": -15.8,
+          "annualizedReturnPct": -11.52,
+          "maxDrawdownPct": -16.07,
+          "sharpe": -1.272,
+          "trades": 9,
+          "winRatePct": 11.11,
+          "profitFactor": 0.091,
+          "filteredSignalsSkipped": 10
+        },
+        "V9+588110牛市环境": {
+          "totalReturnPct": -10.44,
+          "annualizedReturnPct": -7.55,
+          "maxDrawdownPct": -13.68,
+          "sharpe": -1.227,
+          "trades": 3,
+          "winRatePct": 0.0,
+          "profitFactor": null,
+          "filteredSignalsSkipped": 17
+        },
+        "V9+588110收盘站上MA60": {
+          "totalReturnPct": -10.44,
+          "annualizedReturnPct": -7.55,
+          "maxDrawdownPct": -13.68,
+          "sharpe": -1.227,
+          "trades": 3,
+          "winRatePct": 0.0,
+          "profitFactor": null,
+          "filteredSignalsSkipped": 17
+        },
+        "RSI45-70+量比1.2-1.8+588110牛市": {
+          "totalReturnPct": -10.44,
+          "annualizedReturnPct": -7.55,
+          "maxDrawdownPct": -13.68,
+          "sharpe": -1.227,
+          "trades": 3,
+          "winRatePct": 0.0,
+          "profitFactor": null,
+          "filteredSignalsSkipped": 17
+        },
+        "RSI45-70+量比1.2-1.8+588110站上MA60": {
+          "totalReturnPct": -10.44,
+          "annualizedReturnPct": -7.55,
+          "maxDrawdownPct": -13.68,
+          "sharpe": -1.227,
+          "trades": 3,
+          "winRatePct": 0.0,
+          "profitFactor": null,
+          "filteredSignalsSkipped": 17
         }
       }
     },
@@ -18270,6 +19470,56 @@
           "winRatePct": 57.14,
           "profitFactor": 3.373,
           "filteredSignalsSkipped": 35
+        },
+        "仅588110牛市环境+MA10": {
+          "totalReturnPct": 12.21,
+          "annualizedReturnPct": 3.9,
+          "maxDrawdownPct": -32.12,
+          "sharpe": 0.273,
+          "trades": 13,
+          "winRatePct": 46.15,
+          "profitFactor": 1.436,
+          "filteredSignalsSkipped": 27
+        },
+        "V9+588110牛市环境": {
+          "totalReturnPct": 57.41,
+          "annualizedReturnPct": 16.26,
+          "maxDrawdownPct": -21.37,
+          "sharpe": 0.819,
+          "trades": 4,
+          "winRatePct": 75.0,
+          "profitFactor": 7.472,
+          "filteredSignalsSkipped": 38
+        },
+        "V9+588110收盘站上MA60": {
+          "totalReturnPct": 37.21,
+          "annualizedReturnPct": 11.07,
+          "maxDrawdownPct": -30.28,
+          "sharpe": 0.588,
+          "trades": 5,
+          "winRatePct": 60.0,
+          "profitFactor": 2.959,
+          "filteredSignalsSkipped": 37
+        },
+        "RSI45-70+量比1.2-1.8+588110牛市": {
+          "totalReturnPct": 48.08,
+          "annualizedReturnPct": 13.92,
+          "maxDrawdownPct": -26.04,
+          "sharpe": 0.701,
+          "trades": 5,
+          "winRatePct": 60.0,
+          "profitFactor": 4.383,
+          "filteredSignalsSkipped": 37
+        },
+        "RSI45-70+量比1.2-1.8+588110站上MA60": {
+          "totalReturnPct": 29.07,
+          "annualizedReturnPct": 8.84,
+          "maxDrawdownPct": -34.42,
+          "sharpe": 0.484,
+          "trades": 6,
+          "winRatePct": 50.0,
+          "profitFactor": 2.313,
+          "filteredSignalsSkipped": 36
         }
       }
     },
@@ -18502,6 +19752,56 @@
           "winRatePct": 66.67,
           "profitFactor": 6.745,
           "filteredSignalsSkipped": 47
+        },
+        "仅588110牛市环境+MA10": {
+          "totalReturnPct": -2.47,
+          "annualizedReturnPct": -0.83,
+          "maxDrawdownPct": -26.55,
+          "sharpe": 0.015,
+          "trades": 14,
+          "winRatePct": 21.43,
+          "profitFactor": 0.955,
+          "filteredSignalsSkipped": 33
+        },
+        "V9+588110牛市环境": {
+          "totalReturnPct": 8.83,
+          "annualizedReturnPct": 2.85,
+          "maxDrawdownPct": -19.43,
+          "sharpe": 0.304,
+          "trades": 4,
+          "winRatePct": 25.0,
+          "profitFactor": 2.596,
+          "filteredSignalsSkipped": 46
+        },
+        "V9+588110收盘站上MA60": {
+          "totalReturnPct": 41.87,
+          "annualizedReturnPct": 12.31,
+          "maxDrawdownPct": -19.43,
+          "sharpe": 0.752,
+          "trades": 7,
+          "winRatePct": 42.86,
+          "profitFactor": 6.869,
+          "filteredSignalsSkipped": 42
+        },
+        "RSI45-70+量比1.2-1.8+588110牛市": {
+          "totalReturnPct": 8.83,
+          "annualizedReturnPct": 2.85,
+          "maxDrawdownPct": -19.43,
+          "sharpe": 0.304,
+          "trades": 4,
+          "winRatePct": 25.0,
+          "profitFactor": 2.596,
+          "filteredSignalsSkipped": 46
+        },
+        "RSI45-70+量比1.2-1.8+588110站上MA60": {
+          "totalReturnPct": 41.87,
+          "annualizedReturnPct": 12.31,
+          "maxDrawdownPct": -19.43,
+          "sharpe": 0.752,
+          "trades": 7,
+          "winRatePct": 42.86,
+          "profitFactor": 6.869,
+          "filteredSignalsSkipped": 42
         }
       }
     },
@@ -18734,6 +20034,56 @@
           "winRatePct": 66.67,
           "profitFactor": 4.051,
           "filteredSignalsSkipped": 42
+        },
+        "仅588110牛市环境+MA10": {
+          "totalReturnPct": 12.54,
+          "annualizedReturnPct": 4.0,
+          "maxDrawdownPct": -32.07,
+          "sharpe": 0.278,
+          "trades": 15,
+          "winRatePct": 33.33,
+          "profitFactor": 1.37,
+          "filteredSignalsSkipped": 28
+        },
+        "V9+588110牛市环境": {
+          "totalReturnPct": -6.52,
+          "annualizedReturnPct": -2.21,
+          "maxDrawdownPct": -22.42,
+          "sharpe": -0.102,
+          "trades": 4,
+          "winRatePct": 25.0,
+          "profitFactor": 0.72,
+          "filteredSignalsSkipped": 41
+        },
+        "V9+588110收盘站上MA60": {
+          "totalReturnPct": -6.52,
+          "annualizedReturnPct": -2.21,
+          "maxDrawdownPct": -22.42,
+          "sharpe": -0.102,
+          "trades": 4,
+          "winRatePct": 25.0,
+          "profitFactor": 0.72,
+          "filteredSignalsSkipped": 41
+        },
+        "RSI45-70+量比1.2-1.8+588110牛市": {
+          "totalReturnPct": 14.67,
+          "annualizedReturnPct": 4.65,
+          "maxDrawdownPct": -14.15,
+          "sharpe": 0.339,
+          "trades": 5,
+          "winRatePct": 60.0,
+          "profitFactor": 2.041,
+          "filteredSignalsSkipped": 39
+        },
+        "RSI45-70+量比1.2-1.8+588110站上MA60": {
+          "totalReturnPct": 14.67,
+          "annualizedReturnPct": 4.65,
+          "maxDrawdownPct": -14.15,
+          "sharpe": 0.339,
+          "trades": 5,
+          "winRatePct": 60.0,
+          "profitFactor": 2.041,
+          "filteredSignalsSkipped": 39
         }
       }
     },
@@ -18966,6 +20316,56 @@
           "winRatePct": 25.0,
           "profitFactor": 7.437,
           "filteredSignalsSkipped": 39
+        },
+        "仅588110牛市环境+MA10": {
+          "totalReturnPct": 9.0,
+          "annualizedReturnPct": 2.9,
+          "maxDrawdownPct": -40.7,
+          "sharpe": 0.241,
+          "trades": 16,
+          "winRatePct": 18.75,
+          "profitFactor": 1.69,
+          "filteredSignalsSkipped": 26
+        },
+        "V9+588110牛市环境": {
+          "totalReturnPct": 91.61,
+          "annualizedReturnPct": 24.1,
+          "maxDrawdownPct": -18.25,
+          "sharpe": 1.244,
+          "trades": 4,
+          "winRatePct": 25.0,
+          "profitFactor": 8.207,
+          "filteredSignalsSkipped": 39
+        },
+        "V9+588110收盘站上MA60": {
+          "totalReturnPct": 91.61,
+          "annualizedReturnPct": 24.1,
+          "maxDrawdownPct": -18.25,
+          "sharpe": 1.244,
+          "trades": 4,
+          "winRatePct": 25.0,
+          "profitFactor": 8.207,
+          "filteredSignalsSkipped": 39
+        },
+        "RSI45-70+量比1.2-1.8+588110牛市": {
+          "totalReturnPct": 80.28,
+          "annualizedReturnPct": 21.61,
+          "maxDrawdownPct": -18.25,
+          "sharpe": 1.129,
+          "trades": 5,
+          "winRatePct": 20.0,
+          "profitFactor": 5.898,
+          "filteredSignalsSkipped": 38
+        },
+        "RSI45-70+量比1.2-1.8+588110站上MA60": {
+          "totalReturnPct": 80.28,
+          "annualizedReturnPct": 21.61,
+          "maxDrawdownPct": -18.25,
+          "sharpe": 1.129,
+          "trades": 5,
+          "winRatePct": 20.0,
+          "profitFactor": 5.898,
+          "filteredSignalsSkipped": 38
         }
       }
     },
@@ -19192,6 +20592,56 @@
           "filteredSignalsSkipped": 6
         },
         "RSI45-70+趋势过滤+量比1.2-1.8": {
+          "totalReturnPct": 0.0,
+          "annualizedReturnPct": 0.0,
+          "maxDrawdownPct": 0.0,
+          "sharpe": null,
+          "trades": 0,
+          "winRatePct": 0,
+          "profitFactor": null,
+          "filteredSignalsSkipped": 7
+        },
+        "仅588110牛市环境+MA10": {
+          "totalReturnPct": 21.28,
+          "annualizedReturnPct": 33.79,
+          "maxDrawdownPct": -14.81,
+          "sharpe": 1.085,
+          "trades": 1,
+          "winRatePct": 100.0,
+          "profitFactor": 99,
+          "filteredSignalsSkipped": 5
+        },
+        "V9+588110牛市环境": {
+          "totalReturnPct": 0.0,
+          "annualizedReturnPct": 0.0,
+          "maxDrawdownPct": 0.0,
+          "sharpe": null,
+          "trades": 0,
+          "winRatePct": 0,
+          "profitFactor": null,
+          "filteredSignalsSkipped": 7
+        },
+        "V9+588110收盘站上MA60": {
+          "totalReturnPct": 0.0,
+          "annualizedReturnPct": 0.0,
+          "maxDrawdownPct": 0.0,
+          "sharpe": null,
+          "trades": 0,
+          "winRatePct": 0,
+          "profitFactor": null,
+          "filteredSignalsSkipped": 7
+        },
+        "RSI45-70+量比1.2-1.8+588110牛市": {
+          "totalReturnPct": 0.0,
+          "annualizedReturnPct": 0.0,
+          "maxDrawdownPct": 0.0,
+          "sharpe": null,
+          "trades": 0,
+          "winRatePct": 0,
+          "profitFactor": null,
+          "filteredSignalsSkipped": 7
+        },
+        "RSI45-70+量比1.2-1.8+588110站上MA60": {
           "totalReturnPct": 0.0,
           "annualizedReturnPct": 0.0,
           "maxDrawdownPct": 0.0,
@@ -19432,6 +20882,56 @@
           "winRatePct": 16.67,
           "profitFactor": 1.602,
           "filteredSignalsSkipped": 39
+        },
+        "仅588110牛市环境+MA10": {
+          "totalReturnPct": 77.93,
+          "annualizedReturnPct": 21.08,
+          "maxDrawdownPct": -16.88,
+          "sharpe": 0.827,
+          "trades": 15,
+          "winRatePct": 40.0,
+          "profitFactor": 4.744,
+          "filteredSignalsSkipped": 26
+        },
+        "V9+588110牛市环境": {
+          "totalReturnPct": -6.45,
+          "annualizedReturnPct": -2.19,
+          "maxDrawdownPct": -7.86,
+          "sharpe": -0.385,
+          "trades": 4,
+          "winRatePct": 0.0,
+          "profitFactor": null,
+          "filteredSignalsSkipped": 41
+        },
+        "V9+588110收盘站上MA60": {
+          "totalReturnPct": 2.47,
+          "annualizedReturnPct": 0.81,
+          "maxDrawdownPct": -15.38,
+          "sharpe": 0.125,
+          "trades": 7,
+          "winRatePct": 14.29,
+          "profitFactor": 1.292,
+          "filteredSignalsSkipped": 38
+        },
+        "RSI45-70+量比1.2-1.8+588110牛市": {
+          "totalReturnPct": -7.66,
+          "annualizedReturnPct": -2.61,
+          "maxDrawdownPct": -15.0,
+          "sharpe": -0.136,
+          "trades": 5,
+          "winRatePct": 0.0,
+          "profitFactor": null,
+          "filteredSignalsSkipped": 40
+        },
+        "RSI45-70+量比1.2-1.8+588110站上MA60": {
+          "totalReturnPct": 1.14,
+          "annualizedReturnPct": 0.38,
+          "maxDrawdownPct": -15.38,
+          "sharpe": 0.112,
+          "trades": 8,
+          "winRatePct": 12.5,
+          "profitFactor": 1.192,
+          "filteredSignalsSkipped": 37
         }
       }
     },
@@ -19664,6 +21164,56 @@
           "winRatePct": 50.0,
           "profitFactor": 3.538,
           "filteredSignalsSkipped": 40
+        },
+        "仅588110牛市环境+MA10": {
+          "totalReturnPct": -7.12,
+          "annualizedReturnPct": -2.42,
+          "maxDrawdownPct": -40.74,
+          "sharpe": 0.063,
+          "trades": 13,
+          "winRatePct": 30.77,
+          "profitFactor": 1.044,
+          "filteredSignalsSkipped": 28
+        },
+        "V9+588110牛市环境": {
+          "totalReturnPct": 37.69,
+          "annualizedReturnPct": 11.2,
+          "maxDrawdownPct": -12.93,
+          "sharpe": 0.79,
+          "trades": 2,
+          "winRatePct": 100.0,
+          "profitFactor": 99,
+          "filteredSignalsSkipped": 42
+        },
+        "V9+588110收盘站上MA60": {
+          "totalReturnPct": 218.3,
+          "annualizedReturnPct": 46.88,
+          "maxDrawdownPct": -23.4,
+          "sharpe": 1.461,
+          "trades": 6,
+          "winRatePct": 66.67,
+          "profitFactor": 11.797,
+          "filteredSignalsSkipped": 37
+        },
+        "RSI45-70+量比1.2-1.8+588110牛市": {
+          "totalReturnPct": 37.69,
+          "annualizedReturnPct": 11.2,
+          "maxDrawdownPct": -12.93,
+          "sharpe": 0.79,
+          "trades": 2,
+          "winRatePct": 100.0,
+          "profitFactor": 99,
+          "filteredSignalsSkipped": 42
+        },
+        "RSI45-70+量比1.2-1.8+588110站上MA60": {
+          "totalReturnPct": 218.3,
+          "annualizedReturnPct": 46.88,
+          "maxDrawdownPct": -23.4,
+          "sharpe": 1.461,
+          "trades": 6,
+          "winRatePct": 66.67,
+          "profitFactor": 11.797,
+          "filteredSignalsSkipped": 37
         }
       }
     },
@@ -19896,6 +21446,56 @@
           "winRatePct": 25.0,
           "profitFactor": 1.487,
           "filteredSignalsSkipped": 50
+        },
+        "仅588110牛市环境+MA10": {
+          "totalReturnPct": -7.14,
+          "annualizedReturnPct": -2.43,
+          "maxDrawdownPct": -54.54,
+          "sharpe": 0.154,
+          "trades": 16,
+          "winRatePct": 37.5,
+          "profitFactor": 1.27,
+          "filteredSignalsSkipped": 33
+        },
+        "V9+588110牛市环境": {
+          "totalReturnPct": -4.17,
+          "annualizedReturnPct": -1.41,
+          "maxDrawdownPct": -30.63,
+          "sharpe": 0.046,
+          "trades": 4,
+          "winRatePct": 25.0,
+          "profitFactor": 1.242,
+          "filteredSignalsSkipped": 51
+        },
+        "V9+588110收盘站上MA60": {
+          "totalReturnPct": -2.45,
+          "annualizedReturnPct": -0.82,
+          "maxDrawdownPct": -36.0,
+          "sharpe": 0.097,
+          "trades": 5,
+          "winRatePct": 20.0,
+          "profitFactor": 1.274,
+          "filteredSignalsSkipped": 49
+        },
+        "RSI45-70+量比1.2-1.8+588110牛市": {
+          "totalReturnPct": -4.17,
+          "annualizedReturnPct": -1.41,
+          "maxDrawdownPct": -30.63,
+          "sharpe": 0.046,
+          "trades": 4,
+          "winRatePct": 25.0,
+          "profitFactor": 1.242,
+          "filteredSignalsSkipped": 51
+        },
+        "RSI45-70+量比1.2-1.8+588110站上MA60": {
+          "totalReturnPct": -16.51,
+          "annualizedReturnPct": -5.81,
+          "maxDrawdownPct": -39.51,
+          "sharpe": -0.072,
+          "trades": 6,
+          "winRatePct": 16.67,
+          "profitFactor": 0.954,
+          "filteredSignalsSkipped": 47
         }
       }
     },
@@ -20127,6 +21727,56 @@
           "trades": 9,
           "winRatePct": 44.44,
           "profitFactor": 8.437,
+          "filteredSignalsSkipped": 39
+        },
+        "仅588110牛市环境+MA10": {
+          "totalReturnPct": 22.6,
+          "annualizedReturnPct": 7.0,
+          "maxDrawdownPct": -29.7,
+          "sharpe": 0.369,
+          "trades": 16,
+          "winRatePct": 31.25,
+          "profitFactor": 1.666,
+          "filteredSignalsSkipped": 32
+        },
+        "V9+588110牛市环境": {
+          "totalReturnPct": 6.42,
+          "annualizedReturnPct": 2.09,
+          "maxDrawdownPct": -15.06,
+          "sharpe": 0.21,
+          "trades": 4,
+          "winRatePct": 50.0,
+          "profitFactor": 2.571,
+          "filteredSignalsSkipped": 45
+        },
+        "V9+588110收盘站上MA60": {
+          "totalReturnPct": 11.47,
+          "annualizedReturnPct": 3.67,
+          "maxDrawdownPct": -26.28,
+          "sharpe": 0.271,
+          "trades": 9,
+          "winRatePct": 33.33,
+          "profitFactor": 1.629,
+          "filteredSignalsSkipped": 40
+        },
+        "RSI45-70+量比1.2-1.8+588110牛市": {
+          "totalReturnPct": 35.58,
+          "annualizedReturnPct": 10.63,
+          "maxDrawdownPct": -17.55,
+          "sharpe": 0.54,
+          "trades": 5,
+          "winRatePct": 60.0,
+          "profitFactor": 9.102,
+          "filteredSignalsSkipped": 44
+        },
+        "RSI45-70+量比1.2-1.8+588110站上MA60": {
+          "totalReturnPct": 42.02,
+          "annualizedReturnPct": 12.35,
+          "maxDrawdownPct": -26.28,
+          "sharpe": 0.546,
+          "trades": 10,
+          "winRatePct": 40.0,
+          "profitFactor": 2.615,
           "filteredSignalsSkipped": 39
         }
       }
@@ -20360,6 +22010,56 @@
           "winRatePct": 50.0,
           "profitFactor": 1.227,
           "filteredSignalsSkipped": 42
+        },
+        "仅588110牛市环境+MA10": {
+          "totalReturnPct": 110.67,
+          "annualizedReturnPct": 28.07,
+          "maxDrawdownPct": -31.21,
+          "sharpe": 1.016,
+          "trades": 13,
+          "winRatePct": 46.15,
+          "profitFactor": 4.122,
+          "filteredSignalsSkipped": 30
+        },
+        "V9+588110牛市环境": {
+          "totalReturnPct": 6.19,
+          "annualizedReturnPct": 2.01,
+          "maxDrawdownPct": -6.73,
+          "sharpe": 0.441,
+          "trades": 1,
+          "winRatePct": 100.0,
+          "profitFactor": 99,
+          "filteredSignalsSkipped": 43
+        },
+        "V9+588110收盘站上MA60": {
+          "totalReturnPct": 49.79,
+          "annualizedReturnPct": 14.36,
+          "maxDrawdownPct": -19.81,
+          "sharpe": 0.733,
+          "trades": 6,
+          "winRatePct": 66.67,
+          "profitFactor": 6.219,
+          "filteredSignalsSkipped": 37
+        },
+        "RSI45-70+量比1.2-1.8+588110牛市": {
+          "totalReturnPct": -2.86,
+          "annualizedReturnPct": -0.96,
+          "maxDrawdownPct": -8.67,
+          "sharpe": -0.131,
+          "trades": 2,
+          "winRatePct": 50.0,
+          "profitFactor": 0.726,
+          "filteredSignalsSkipped": 42
+        },
+        "RSI45-70+量比1.2-1.8+588110站上MA60": {
+          "totalReturnPct": 37.02,
+          "annualizedReturnPct": 11.02,
+          "maxDrawdownPct": -26.64,
+          "sharpe": 0.588,
+          "trades": 7,
+          "winRatePct": 57.14,
+          "profitFactor": 3.169,
+          "filteredSignalsSkipped": 36
         }
       }
     },
@@ -20592,6 +22292,56 @@
           "winRatePct": 60.0,
           "profitFactor": 8.904,
           "filteredSignalsSkipped": 40
+        },
+        "仅588110牛市环境+MA10": {
+          "totalReturnPct": 113.51,
+          "annualizedReturnPct": 28.64,
+          "maxDrawdownPct": -19.15,
+          "sharpe": 0.958,
+          "trades": 12,
+          "winRatePct": 50.0,
+          "profitFactor": 4.81,
+          "filteredSignalsSkipped": 27
+        },
+        "V9+588110牛市环境": {
+          "totalReturnPct": 45.31,
+          "annualizedReturnPct": 13.21,
+          "maxDrawdownPct": -18.11,
+          "sharpe": 0.766,
+          "trades": 5,
+          "winRatePct": 60.0,
+          "profitFactor": 8.904,
+          "filteredSignalsSkipped": 40
+        },
+        "V9+588110收盘站上MA60": {
+          "totalReturnPct": 49.23,
+          "annualizedReturnPct": 14.22,
+          "maxDrawdownPct": -17.31,
+          "sharpe": 0.798,
+          "trades": 6,
+          "winRatePct": 50.0,
+          "profitFactor": 7.571,
+          "filteredSignalsSkipped": 38
+        },
+        "RSI45-70+量比1.2-1.8+588110牛市": {
+          "totalReturnPct": 45.31,
+          "annualizedReturnPct": 13.21,
+          "maxDrawdownPct": -18.11,
+          "sharpe": 0.766,
+          "trades": 5,
+          "winRatePct": 60.0,
+          "profitFactor": 8.904,
+          "filteredSignalsSkipped": 40
+        },
+        "RSI45-70+量比1.2-1.8+588110站上MA60": {
+          "totalReturnPct": 49.23,
+          "annualizedReturnPct": 14.22,
+          "maxDrawdownPct": -17.31,
+          "sharpe": 0.798,
+          "trades": 6,
+          "winRatePct": 50.0,
+          "profitFactor": 7.571,
+          "filteredSignalsSkipped": 38
         }
       }
     },
@@ -20824,6 +22574,56 @@
           "winRatePct": 25.0,
           "profitFactor": 0.506,
           "filteredSignalsSkipped": 39
+        },
+        "仅588110牛市环境+MA10": {
+          "totalReturnPct": 54.66,
+          "annualizedReturnPct": 15.58,
+          "maxDrawdownPct": -22.85,
+          "sharpe": 0.756,
+          "trades": 15,
+          "winRatePct": 53.33,
+          "profitFactor": 2.75,
+          "filteredSignalsSkipped": 27
+        },
+        "V9+588110牛市环境": {
+          "totalReturnPct": -8.39,
+          "annualizedReturnPct": -2.87,
+          "maxDrawdownPct": -11.73,
+          "sharpe": -0.542,
+          "trades": 2,
+          "winRatePct": 0.0,
+          "profitFactor": null,
+          "filteredSignalsSkipped": 42
+        },
+        "V9+588110收盘站上MA60": {
+          "totalReturnPct": 18.74,
+          "annualizedReturnPct": 5.87,
+          "maxDrawdownPct": -16.07,
+          "sharpe": 0.48,
+          "trades": 4,
+          "winRatePct": 50.0,
+          "profitFactor": 3.314,
+          "filteredSignalsSkipped": 39
+        },
+        "RSI45-70+量比1.2-1.8+588110牛市": {
+          "totalReturnPct": -10.73,
+          "annualizedReturnPct": -3.7,
+          "maxDrawdownPct": -17.16,
+          "sharpe": -0.623,
+          "trades": 3,
+          "winRatePct": 0.0,
+          "profitFactor": null,
+          "filteredSignalsSkipped": 41
+        },
+        "RSI45-70+量比1.2-1.8+588110站上MA60": {
+          "totalReturnPct": 15.7,
+          "annualizedReturnPct": 4.96,
+          "maxDrawdownPct": -17.75,
+          "sharpe": 0.413,
+          "trades": 5,
+          "winRatePct": 40.0,
+          "profitFactor": 2.553,
+          "filteredSignalsSkipped": 38
         }
       }
     },
@@ -21056,6 +22856,56 @@
           "winRatePct": 0.0,
           "profitFactor": null,
           "filteredSignalsSkipped": 37
+        },
+        "仅588110牛市环境+MA10": {
+          "totalReturnPct": 8.6,
+          "annualizedReturnPct": 2.78,
+          "maxDrawdownPct": -23.14,
+          "sharpe": 0.236,
+          "trades": 15,
+          "winRatePct": 33.33,
+          "profitFactor": 1.373,
+          "filteredSignalsSkipped": 21
+        },
+        "V9+588110牛市环境": {
+          "totalReturnPct": 5.75,
+          "annualizedReturnPct": 1.87,
+          "maxDrawdownPct": -11.33,
+          "sharpe": 0.215,
+          "trades": 6,
+          "winRatePct": 33.33,
+          "profitFactor": 1.49,
+          "filteredSignalsSkipped": 33
+        },
+        "V9+588110收盘站上MA60": {
+          "totalReturnPct": 2.05,
+          "annualizedReturnPct": 0.68,
+          "maxDrawdownPct": -14.43,
+          "sharpe": 0.116,
+          "trades": 7,
+          "winRatePct": 28.57,
+          "profitFactor": 1.193,
+          "filteredSignalsSkipped": 32
+        },
+        "RSI45-70+量比1.2-1.8+588110牛市": {
+          "totalReturnPct": 5.75,
+          "annualizedReturnPct": 1.87,
+          "maxDrawdownPct": -11.33,
+          "sharpe": 0.215,
+          "trades": 6,
+          "winRatePct": 33.33,
+          "profitFactor": 1.49,
+          "filteredSignalsSkipped": 33
+        },
+        "RSI45-70+量比1.2-1.8+588110站上MA60": {
+          "totalReturnPct": 2.05,
+          "annualizedReturnPct": 0.68,
+          "maxDrawdownPct": -14.43,
+          "sharpe": 0.116,
+          "trades": 7,
+          "winRatePct": 28.57,
+          "profitFactor": 1.193,
+          "filteredSignalsSkipped": 32
         }
       }
     },
@@ -21280,6 +23130,56 @@
           "filteredSignalsSkipped": 39
         },
         "RSI45-70+趋势过滤+量比1.2-1.8": {
+          "totalReturnPct": 5.16,
+          "annualizedReturnPct": 1.68,
+          "maxDrawdownPct": -14.41,
+          "sharpe": 0.186,
+          "trades": 3,
+          "winRatePct": 66.67,
+          "profitFactor": 2.687,
+          "filteredSignalsSkipped": 42
+        },
+        "仅588110牛市环境+MA10": {
+          "totalReturnPct": -6.73,
+          "annualizedReturnPct": -2.29,
+          "maxDrawdownPct": -46.95,
+          "sharpe": 0.049,
+          "trades": 14,
+          "winRatePct": 42.86,
+          "profitFactor": 1.0,
+          "filteredSignalsSkipped": 29
+        },
+        "V9+588110牛市环境": {
+          "totalReturnPct": 5.16,
+          "annualizedReturnPct": 1.68,
+          "maxDrawdownPct": -14.41,
+          "sharpe": 0.186,
+          "trades": 3,
+          "winRatePct": 66.67,
+          "profitFactor": 2.687,
+          "filteredSignalsSkipped": 42
+        },
+        "V9+588110收盘站上MA60": {
+          "totalReturnPct": 5.16,
+          "annualizedReturnPct": 1.68,
+          "maxDrawdownPct": -14.41,
+          "sharpe": 0.186,
+          "trades": 3,
+          "winRatePct": 66.67,
+          "profitFactor": 2.687,
+          "filteredSignalsSkipped": 42
+        },
+        "RSI45-70+量比1.2-1.8+588110牛市": {
+          "totalReturnPct": 5.16,
+          "annualizedReturnPct": 1.68,
+          "maxDrawdownPct": -14.41,
+          "sharpe": 0.186,
+          "trades": 3,
+          "winRatePct": 66.67,
+          "profitFactor": 2.687,
+          "filteredSignalsSkipped": 42
+        },
+        "RSI45-70+量比1.2-1.8+588110站上MA60": {
           "totalReturnPct": 5.16,
           "annualizedReturnPct": 1.68,
           "maxDrawdownPct": -14.41,
@@ -21520,6 +23420,56 @@
           "winRatePct": 25.0,
           "profitFactor": 0.225,
           "filteredSignalsSkipped": 38
+        },
+        "仅588110牛市环境+MA10": {
+          "totalReturnPct": -28.35,
+          "annualizedReturnPct": -10.48,
+          "maxDrawdownPct": -35.9,
+          "sharpe": -0.419,
+          "trades": 13,
+          "winRatePct": 38.46,
+          "profitFactor": 0.407,
+          "filteredSignalsSkipped": 26
+        },
+        "V9+588110牛市环境": {
+          "totalReturnPct": -10.1,
+          "annualizedReturnPct": -3.47,
+          "maxDrawdownPct": -14.6,
+          "sharpe": -0.31,
+          "trades": 3,
+          "winRatePct": 33.33,
+          "profitFactor": 0.319,
+          "filteredSignalsSkipped": 39
+        },
+        "V9+588110收盘站上MA60": {
+          "totalReturnPct": 58.21,
+          "annualizedReturnPct": 16.45,
+          "maxDrawdownPct": -19.83,
+          "sharpe": 0.813,
+          "trades": 5,
+          "winRatePct": 40.0,
+          "profitFactor": 4.463,
+          "filteredSignalsSkipped": 36
+        },
+        "RSI45-70+量比1.2-1.8+588110牛市": {
+          "totalReturnPct": -10.1,
+          "annualizedReturnPct": -3.47,
+          "maxDrawdownPct": -14.6,
+          "sharpe": -0.31,
+          "trades": 3,
+          "winRatePct": 33.33,
+          "profitFactor": 0.319,
+          "filteredSignalsSkipped": 39
+        },
+        "RSI45-70+量比1.2-1.8+588110站上MA60": {
+          "totalReturnPct": 53.42,
+          "annualizedReturnPct": 15.27,
+          "maxDrawdownPct": -19.83,
+          "sharpe": 0.754,
+          "trades": 6,
+          "winRatePct": 33.33,
+          "profitFactor": 3.893,
+          "filteredSignalsSkipped": 34
         }
       }
     },
@@ -21746,6 +23696,56 @@
           "filteredSignalsSkipped": 6
         },
         "RSI45-70+趋势过滤+量比1.2-1.8": {
+          "totalReturnPct": 0.0,
+          "annualizedReturnPct": 0.0,
+          "maxDrawdownPct": 0.0,
+          "sharpe": null,
+          "trades": 0,
+          "winRatePct": 0,
+          "profitFactor": null,
+          "filteredSignalsSkipped": 6
+        },
+        "仅588110牛市环境+MA10": {
+          "totalReturnPct": 0.0,
+          "annualizedReturnPct": 0.0,
+          "maxDrawdownPct": 0.0,
+          "sharpe": null,
+          "trades": 0,
+          "winRatePct": 0,
+          "profitFactor": null,
+          "filteredSignalsSkipped": 6
+        },
+        "V9+588110牛市环境": {
+          "totalReturnPct": 0.0,
+          "annualizedReturnPct": 0.0,
+          "maxDrawdownPct": 0.0,
+          "sharpe": null,
+          "trades": 0,
+          "winRatePct": 0,
+          "profitFactor": null,
+          "filteredSignalsSkipped": 6
+        },
+        "V9+588110收盘站上MA60": {
+          "totalReturnPct": 0.0,
+          "annualizedReturnPct": 0.0,
+          "maxDrawdownPct": 0.0,
+          "sharpe": null,
+          "trades": 0,
+          "winRatePct": 0,
+          "profitFactor": null,
+          "filteredSignalsSkipped": 6
+        },
+        "RSI45-70+量比1.2-1.8+588110牛市": {
+          "totalReturnPct": 0.0,
+          "annualizedReturnPct": 0.0,
+          "maxDrawdownPct": 0.0,
+          "sharpe": null,
+          "trades": 0,
+          "winRatePct": 0,
+          "profitFactor": null,
+          "filteredSignalsSkipped": 6
+        },
+        "RSI45-70+量比1.2-1.8+588110站上MA60": {
           "totalReturnPct": 0.0,
           "annualizedReturnPct": 0.0,
           "maxDrawdownPct": 0.0,
@@ -21986,6 +23986,56 @@
           "winRatePct": 100.0,
           "profitFactor": 99,
           "filteredSignalsSkipped": 45
+        },
+        "仅588110牛市环境+MA10": {
+          "totalReturnPct": 7.04,
+          "annualizedReturnPct": 2.28,
+          "maxDrawdownPct": -19.31,
+          "sharpe": 0.211,
+          "trades": 16,
+          "winRatePct": 43.75,
+          "profitFactor": 1.483,
+          "filteredSignalsSkipped": 33
+        },
+        "V9+588110牛市环境": {
+          "totalReturnPct": 15.78,
+          "annualizedReturnPct": 4.98,
+          "maxDrawdownPct": -15.2,
+          "sharpe": 0.389,
+          "trades": 4,
+          "winRatePct": 100.0,
+          "profitFactor": 99,
+          "filteredSignalsSkipped": 47
+        },
+        "V9+588110收盘站上MA60": {
+          "totalReturnPct": 19.35,
+          "annualizedReturnPct": 6.05,
+          "maxDrawdownPct": -15.2,
+          "sharpe": 0.45,
+          "trades": 5,
+          "winRatePct": 100.0,
+          "profitFactor": 99,
+          "filteredSignalsSkipped": 45
+        },
+        "RSI45-70+量比1.2-1.8+588110牛市": {
+          "totalReturnPct": 15.78,
+          "annualizedReturnPct": 4.98,
+          "maxDrawdownPct": -15.2,
+          "sharpe": 0.389,
+          "trades": 4,
+          "winRatePct": 100.0,
+          "profitFactor": 99,
+          "filteredSignalsSkipped": 47
+        },
+        "RSI45-70+量比1.2-1.8+588110站上MA60": {
+          "totalReturnPct": 22.24,
+          "annualizedReturnPct": 6.9,
+          "maxDrawdownPct": -15.2,
+          "sharpe": 0.492,
+          "trades": 6,
+          "winRatePct": 100.0,
+          "profitFactor": 99,
+          "filteredSignalsSkipped": 43
         }
       }
     },
@@ -22218,6 +24268,56 @@
           "winRatePct": 60.0,
           "profitFactor": 7.87,
           "filteredSignalsSkipped": 48
+        },
+        "仅588110牛市环境+MA10": {
+          "totalReturnPct": 40.11,
+          "annualizedReturnPct": 11.85,
+          "maxDrawdownPct": -17.61,
+          "sharpe": 0.628,
+          "trades": 16,
+          "winRatePct": 43.75,
+          "profitFactor": 2.61,
+          "filteredSignalsSkipped": 30
+        },
+        "V9+588110牛市环境": {
+          "totalReturnPct": 34.33,
+          "annualizedReturnPct": 10.3,
+          "maxDrawdownPct": -14.71,
+          "sharpe": 0.687,
+          "trades": 4,
+          "winRatePct": 50.0,
+          "profitFactor": 7.79,
+          "filteredSignalsSkipped": 49
+        },
+        "V9+588110收盘站上MA60": {
+          "totalReturnPct": 26.44,
+          "annualizedReturnPct": 8.1,
+          "maxDrawdownPct": -14.71,
+          "sharpe": 0.557,
+          "trades": 7,
+          "winRatePct": 42.86,
+          "profitFactor": 3.501,
+          "filteredSignalsSkipped": 46
+        },
+        "RSI45-70+量比1.2-1.8+588110牛市": {
+          "totalReturnPct": 34.33,
+          "annualizedReturnPct": 10.3,
+          "maxDrawdownPct": -14.71,
+          "sharpe": 0.687,
+          "trades": 4,
+          "winRatePct": 50.0,
+          "profitFactor": 7.79,
+          "filteredSignalsSkipped": 49
+        },
+        "RSI45-70+量比1.2-1.8+588110站上MA60": {
+          "totalReturnPct": 26.44,
+          "annualizedReturnPct": 8.1,
+          "maxDrawdownPct": -14.71,
+          "sharpe": 0.557,
+          "trades": 7,
+          "winRatePct": 42.86,
+          "profitFactor": 3.501,
+          "filteredSignalsSkipped": 46
         }
       }
     },
@@ -22450,6 +24550,56 @@
           "winRatePct": 100.0,
           "profitFactor": 99,
           "filteredSignalsSkipped": 39
+        },
+        "仅588110牛市环境+MA10": {
+          "totalReturnPct": 53.72,
+          "annualizedReturnPct": 15.34,
+          "maxDrawdownPct": -28.92,
+          "sharpe": 0.641,
+          "trades": 15,
+          "winRatePct": 46.67,
+          "profitFactor": 2.092,
+          "filteredSignalsSkipped": 26
+        },
+        "V9+588110牛市环境": {
+          "totalReturnPct": 15.49,
+          "annualizedReturnPct": 4.9,
+          "maxDrawdownPct": -13.45,
+          "sharpe": 0.39,
+          "trades": 3,
+          "winRatePct": 66.67,
+          "profitFactor": 3.185,
+          "filteredSignalsSkipped": 41
+        },
+        "V9+588110收盘站上MA60": {
+          "totalReturnPct": 52.47,
+          "annualizedReturnPct": 15.03,
+          "maxDrawdownPct": -14.68,
+          "sharpe": 0.835,
+          "trades": 4,
+          "winRatePct": 75.0,
+          "profitFactor": 7.367,
+          "filteredSignalsSkipped": 38
+        },
+        "RSI45-70+量比1.2-1.8+588110牛市": {
+          "totalReturnPct": 15.49,
+          "annualizedReturnPct": 4.9,
+          "maxDrawdownPct": -13.45,
+          "sharpe": 0.39,
+          "trades": 3,
+          "winRatePct": 66.67,
+          "profitFactor": 3.185,
+          "filteredSignalsSkipped": 41
+        },
+        "RSI45-70+量比1.2-1.8+588110站上MA60": {
+          "totalReturnPct": 22.74,
+          "annualizedReturnPct": 7.04,
+          "maxDrawdownPct": -30.03,
+          "sharpe": 0.429,
+          "trades": 6,
+          "winRatePct": 50.0,
+          "profitFactor": 2.0,
+          "filteredSignalsSkipped": 36
         }
       }
     }
