@@ -1,6 +1,6 @@
 {
   "version": "selected-41-ma10.1.0",
-  "generatedAt": "2026-12-30T01:00:21.506042+00:00",
+  "generatedAt": "2026-12-30T01:01:05.339646+00:00",
   "dataAsOf": "2026-12-29",
   "requestedCount": 41,
   "testedCount": 41,
@@ -192,8 +192,10 @@
       "code": "688808",
       "name": "联讯仪器",
       "bars": 168,
-      "status": "ELIGIBLE",
-      "reasons": []
+      "status": "LIMITED_HISTORY",
+      "reasons": [
+        "历史K线少于260根，属于短样本"
+      ]
     },
     {
       "code": "300408",
@@ -269,8 +271,10 @@
       "code": "001399",
       "name": "惠科股份",
       "bars": 127,
-      "status": "ELIGIBLE",
-      "reasons": []
+      "status": "LIMITED_HISTORY",
+      "reasons": [
+        "历史K线少于260根，属于短样本"
+      ]
     },
     {
       "code": "000100",
@@ -3079,8 +3083,10 @@
       "start": "2026-04-24",
       "end": "2026-12-29",
       "turnoverCoveragePct": 100.0,
-      "status": "ELIGIBLE",
-      "qualityNotes": [],
+      "status": "LIMITED_HISTORY",
+      "qualityNotes": [
+        "历史K线少于260根，属于短样本"
+      ],
       "results": {
         "MA10双日基准": {
           "totalReturnPct": 2.86,
@@ -4201,8 +4207,10 @@
       "start": "2026-06-26",
       "end": "2026-12-29",
       "turnoverCoveragePct": 100.0,
-      "status": "ELIGIBLE",
-      "qualityNotes": [],
+      "status": "LIMITED_HISTORY",
+      "qualityNotes": [
+        "历史K线少于260根，属于短样本"
+      ],
       "results": {
         "MA10双日基准": {
           "totalReturnPct": -18.51,
