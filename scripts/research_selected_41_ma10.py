@@ -32,6 +32,9 @@ FILTERS={
  "RSI47-67+量比1.3-1.8+换手比1.2-1.8+MACD柱改善": lambda x: x["rsi"] is not None and 47<=x["rsi"]<=67 and x["vr"] is not None and 1.3<=x["vr"]<=1.8 and x["tr"] is not None and 1.2<=x["tr"]<=1.8 and x["macd_rising"],
  "RSI48-67+量比及换手比1.2-1.8+MACD柱改善": lambda x: x["rsi"] is not None and 48<=x["rsi"]<=67 and x["vr"] is not None and 1.2<=x["vr"]<=1.8 and x["tr"] is not None and 1.2<=x["tr"]<=1.8 and x["macd_rising"],
  "RSI48-67+量比及换手比1.2-1.8+KDJ多头": lambda x: x["rsi"] is not None and 48<=x["rsi"]<=67 and x["vr"] is not None and 1.2<=x["vr"]<=1.8 and x["tr"] is not None and 1.2<=x["tr"]<=1.8 and x["k"] is not None and x["d"] is not None and x["k"]>x["d"],
+ "精细网格最佳收益候选_RSI47-66+量比1.2-1.8+换手比1.3-1.8": lambda x: x["rsi"] is not None and 47<=x["rsi"]<=66 and x["vr"] is not None and 1.2<=x["vr"]<=1.8 and x["tr"] is not None and 1.3<=x["tr"]<=1.8,
+ "精细网格最佳收益候选+MACD柱改善": lambda x: x["rsi"] is not None and 47<=x["rsi"]<=66 and x["vr"] is not None and 1.2<=x["vr"]<=1.8 and x["tr"] is not None and 1.3<=x["tr"]<=1.8 and x["macd_rising"],
+ "精细网格低回撤候选_RSI47-67+量比1.2-1.8+换手比1.3-1.8+MACD柱改善": lambda x: x["rsi"] is not None and 47<=x["rsi"]<=67 and x["vr"] is not None and 1.2<=x["vr"]<=1.8 and x["tr"] is not None and 1.3<=x["tr"]<=1.8 and x["macd_rising"],
 }
 
 # Dense local grid: 6 RSI bands x 7 volume bands x 7 turnover bands, with/without MACD histogram improvement = 588 variants.
@@ -189,7 +192,7 @@ def main():
         key=lambda x:(x["medianSharpe"] if x["medianSharpe"] is not None else -999,
                       x["medianMaxDrawdownPct"] if x["medianMaxDrawdownPct"] is not None else -999),reverse=True)
     report={
-      "version":"selected-41-ma10.2.0","generatedAt":dt.datetime.now(dt.timezone.utc).isoformat(),
+      "version":"selected-41-ma10.3.0","generatedAt":dt.datetime.now(dt.timezone.utc).isoformat(),
       "dataAsOf":raw.get("asOf"),"requestedCount":len(WATCHLIST),"testedCount":len(result),
       "missing":missing,"dataQualityAudit":audit,
       "method":{"core":"MA10 only: prior close at/below MA10, then two consecutive closes above MA10; buy next session open. Sell after two consecutive closes below MA10; sell next session open.",
