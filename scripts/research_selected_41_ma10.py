@@ -400,15 +400,21 @@ def calc_stats(eq,trades,n):
       "profitFactor":round(sum(wins)/abs(sum(losses)),3) if losses and wins else (99 if wins and not losses else None)
     }
 
-def run_one(rows, filt, code):
-    buy_exec={}; sell_exec={}
+def build_trade_signals(rows):
+    """Build MA10-confirmation execution calendar once per stock, shared by all filters."""
+    buy_exec={}; sell_exec=set()
     for i in range(2,len(rows)-1):
         a,b,c,nxt=rows[i-2],rows[i-1],rows[i],rows[i+1]
-        if any(z["ma10"] is None for z in (a,b,c)): continue
+        if a["ma10"] is None or b["ma10"] is None or c["ma10"] is None: continue
         if a["close"]<=a["ma10"] and b["close"]>b["ma10"] and c["close"]>c["ma10"]:
             buy_exec.setdefault(nxt["date"],[]).append(c)
         if b["close"]<b["ma10"] and c["close"]<c["ma10"]:
-            sell_exec[nxt["date"]]=True
+            sell_exec.add(nxt["date"])
+    return buy_exec,sell_exec
+
+def run_one(rows, filt, code, signals=None):
+    buy_exec,sell_exec=signals if signals is not None else build_trade_signals(rows)
+    limit_pct=0.195 if str(code).startswith(("300","688")) else 0.095
     cash=1.0; shares=0.0; active=None; eq=[]; trades=[]; skipped=0
     missing_open=0; blocked_limit_up=0; blocked_limit_down=0; pending_exit=False
     for i,row in enumerate(rows):
@@ -416,8 +422,7 @@ def run_one(rows, filt, code):
         try: op=float(row["bar"].get("open"))
         except (TypeError,ValueError): op=0.0
         prev_close=rows[i-1]["close"] if i else None
-        limit_pct=0.195 if str(code).startswith(("300","688")) else 0.095
-        if active and (sell_exec.get(day) or pending_exit):
+        if active and (day in sell_exec or pending_exit):
             if op<=0 or prev_close is None:
                 missing_open+=1; pending_exit=True
             else:
@@ -769,24 +774,25 @@ def main():
             if reasons:
                 status="LIMITED_HISTORY" if len(bars)<260 and not any(x in reasons for x in ("非前复权","数据源标记异常/缓存降级","日期重复或未排序","OHLC缺失或不一致")) else "EXCLUDED"
             else: status="ELIGIBLE"
-            runs={k:run_one(rows,fn,code) for k,fn in FILTERS.items()}
+            signals=build_trade_signals(rows)
+            runs={k:run_one(rows,fn,code,signals) for k,fn in FILTERS.items()}
             for vt_name,vt_fn in VOL_TURNOVER_FILTERS.items():
-                vol_turnover_records[vt_name].append((len(bars),run_one(rows,vt_fn,code)))
-            comparison_runs={k:run_one(rows,fn,code) for k,fn in COMPARISON_FILTERS.items()}
+                vol_turnover_records[vt_name].append((len(bars),run_one(rows,vt_fn,code,signals)))
+            comparison_runs={k:run_one(rows,fn,code,signals) for k,fn in COMPARISON_FILTERS.items()}
             for grid_name,grid_fn in GRID_FILTERS.items():
-                grid_records[grid_name].append((len(bars),run_one(rows,grid_fn,code)))
+                grid_records[grid_name].append((len(bars),run_one(rows,grid_fn,code,signals)))
             for weighted_name,weighted_fn in WEIGHTED_FILTERS.items():
-                weighted_records[weighted_name].append((len(bars),run_one(rows,weighted_fn,code)))
+                weighted_records[weighted_name].append((len(bars),run_one(rows,weighted_fn,code,signals)))
             for weighted_name,weighted_fn in WEIGHTED15_FILTERS.items():
-                weighted15_records[weighted_name].append((len(bars),run_one(rows,weighted_fn,code)))
+                weighted15_records[weighted_name].append((len(bars),run_one(rows,weighted_fn,code,signals)))
             for weighted_name,weighted_fn in WEIGHTED16_FILTERS.items():
-                weighted16_records[weighted_name].append((len(bars),run_one(rows,weighted_fn,code)))
+                weighted16_records[weighted_name].append((len(bars),run_one(rows,weighted_fn,code,signals)))
             for weighted_name,weighted_fn in WEIGHTED17_FILTERS.items():
-                weighted17_records[weighted_name].append((len(bars),run_one(rows,weighted_fn,code)))
+                weighted17_records[weighted_name].append((len(bars),run_one(rows,weighted_fn,code,signals)))
             for weighted_name,weighted_fn in WEIGHTED18_FILTERS.items():
-                weighted18_records[weighted_name].append((len(bars),run_one(rows,weighted_fn,code)))
+                weighted18_records[weighted_name].append((len(bars),run_one(rows,weighted_fn,code,signals)))
             for v19_name,v19_fn in V19_FILTERS.items():
-                v19_records[v19_name].append((len(bars),run_one(rows,v19_fn,code)))
+                v19_records[v19_name].append((len(bars),run_one(rows,v19_fn,code,signals)))
             result.append({"code":code,"name":name,"bars":len(bars),"start":dates[0],"end":latest,
                 "turnoverCoveragePct":round(valid_turn/total_turn*100,2) if total_turn else 0,
                 "status":status,"qualityNotes":reasons,"results":runs,"comparisonResults":comparison_runs})
