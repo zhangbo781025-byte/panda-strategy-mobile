@@ -278,32 +278,24 @@ function render(){
  runProfessionalScreener();
  document.getElementById("plan").textContent="个股：V20四因子筛选+MA10上穿后三日确认+3.5%初始/6.5%移动止损；ETF：独立量价筛选+588110准入+2.3%固定止损。止损收盘确认，次日开盘执行。";
 }
-const FACTOR_WEIGHTS={shortMomentum:30,trend:20,volume:15,turnover:10,liquidity:5,kdj:10,risk:10};
-function clampScore(x){return Math.max(0,Math.min(100,x))}
-function bandScore(v,steps){if(!Number.isFinite(v))return null;for(const [max,score] of steps)if(v<=max)return score;return steps.at(-1)[1]}
+
 function calcKDJ(bars){if(bars.length<9)return null;let K=50,D=50,J=50;for(let i=8;i<bars.length;i++){const w=bars.slice(i-8,i+1),hh=Math.max(...w.map(x=>x.high)),ll=Math.min(...w.map(x=>x.low)),c=bars[i].close,rsv=hh===ll?50:(c-ll)/(hh-ll)*100;K=2/3*K+1/3*rsv;D=2/3*D+1/3*K;J=3*K-2*D}return {K,D,J}}
 const SECURITY_NAME_FIXED={"588110":"科创成长ETF","399006":"创业板指","510300":"沪深300ETF","510500":"中证500ETF","512100":"中证1000ETF","159915":"创业板ETF","588060":"科创50ETF","510050":"上证50ETF","563360":"中证A500ETF","512480":"半导体ETF","518880":"黄金ETF","511020":"国债ETF"};let SECURITY_NAME_DIRECTORY={};
 function cleanSecurityName(value,code){if(SECURITY_NAME_FIXED[String(code||"")])return SECURITY_NAME_FIXED[String(code)];const n=String(value??"").replace(/[\p{Cc}\p{Cf}]/gu,"").trim();if(!n||n==="undefined"||n==="null"||n.length>24||/[�]|锟斤拷|Ã|Â|æ|å|ä|ç|è/.test(n)||!/[\p{Script=Han}]/u.test(n))return "";return n;}
 function resolveSecurityName(code,...values){const key=String(code||""),fixed=SECURITY_NAME_FIXED[key];if(fixed)return fixed;const directory=cleanSecurityName(SECURITY_NAME_DIRECTORY[key],key);if(directory)return directory;for(const value of values){const n=cleanSecurityName(value,key);if(n)return n}return String(code||"未知证券");}
 function calcStockRSI14(closes){if(!Array.isArray(closes)||closes.length<=14)return null;let gains=0,losses=0;for(let i=1;i<=14;i++){const d=closes[i]-closes[i-1];gains+=Math.max(d,0);losses+=Math.max(-d,0)}let ag=gains/14,al=losses/14;for(let i=15;i<closes.length;i++){const d=closes[i]-closes[i-1];ag=(ag*13+Math.max(d,0))/14;al=(al*13+Math.max(-d,0))/14}return al===0?(ag>0?100:50):100-100/(1+ag/al)}
 function scoreStockFactors(stock,bars,quote){
- if(!bars||bars.length<60)return null;
- const closes=bars.map(x=>x.close),last=closes.at(-1),prev=closes.at(-2),avg=n=>closes.slice(-n).reduce((a,b)=>a+b,0)/n;
+ if(!Array.isArray(bars)||bars.length<260)return null;
+ const closes=bars.map(x=>Number(x.close)),last=closes.at(-1),prev=closes.at(-2),avg=n=>closes.slice(-n).reduce((a,b)=>a+b,0)/n;
  const ma5=avg(5),ma10=avg(10),ma20=avg(20),ma60=avg(60),r3=(last/closes.at(-4)-1)*100,r5=(last/closes.at(-6)-1)*100,r7=(last/closes.at(-8)-1)*100,r20=(last/closes.at(-21)-1)*100,r60=(last/closes.at(-61)-1)*100;
- const vols=bars.map(x=>x.volume),priorVols=vols.slice(-21,-1),vAvg=priorVols.reduce((a,b)=>a+b,0)/Math.max(1,priorVols.length),volumeRatio=vAvg>0?vols.at(-1)/vAvg:null;
- const amountValues=bars.slice(-20).map(x=>x.amount).filter(x=>Number.isFinite(x)&&x>0),amount20=amountValues.length?amountValues.reduce((a,b)=>a+b,0)/amountValues.length:null;
- const turns=bars.map(x=>x.turnover).filter(x=>Number.isFinite(x)&&x>0),turnover=Number(quote?.turnover)>0?Number(quote.turnover):(turns.length?turns.at(-1):null);
- const ret=closes.slice(-21).slice(1).map((v,i)=>v/closes.slice(-21)[i]-1),volatility=ret.length>1?Math.sqrt(ret.reduce((a,b)=>a+b*b,0)/ret.length)*Math.sqrt(250)*100:null;
- const kdj=calcKDJ(bars),metrics={},rsi14=calcStockRSI14(closes),lastBar=bars.at(-1),clv=Number(lastBar.high)>Number(lastBar.low)?(last-Number(lastBar.low))/(Number(lastBar.high)-Number(lastBar.low)):.5,ma10GapPct=(last/ma10-1)*100,v20Flags={rsi:rsi14!==null&&rsi14>=46&&rsi14<=66,volume:volumeRatio!==null&&volumeRatio>=1.15&&volumeRatio<=1.75,clv:clv>=.60,ma10Gap:ma10GapPct>=0&&ma10GapPct<=5},v20Weights={rsi:.20,volume:.25,clv:.45,ma10Gap:.10},v20Score=Object.keys(v20Flags).reduce((sum,k)=>sum+(v20Flags[k]?v20Weights[k]:0),0),v20Eligible=stock.adjustment==="前复权"&&!stock.dataStatus&&bars.length>=260,v20Pass=v20Eligible&&v20Score>=.40;metrics.shortMomentum=clampScore(50+r3*3+r5*2.5+r7*1.8);
- const trend=(last>ma5?1:0)+(ma5>ma10?1:0)+(ma10>ma20?1:0)+(ma20>ma60?1:0)+(last>ma10?1:0);metrics.trend=trend*20;
- if(volumeRatio!==null){const base=bandScore(volumeRatio,[[.5,20],[.8,45],[1.2,70],[2.5,100],[4,65],[Infinity,30]]);metrics.volume=clampScore(base+(last>prev&&volumeRatio>1.2?10:0)-(last<prev&&volumeRatio>1.8?20:0))}
- if(turnover!==null)metrics.turnover=bandScore(turnover,[[.2,20],[.5,40],[1,65],[3,90],[8,100],[15,65],[Infinity,20]]);
- if(amount20!==null)metrics.liquidity=bandScore(amount20/1e8,[[.1,20],[.3,40],[.8,60],[2,80],[5,100],[Infinity,100]]);
- if(kdj)metrics.kdj=clampScore((kdj.K>kdj.D?55:30)+(kdj.K<25&&kdj.K>kdj.D?25:0)+(kdj.J>=20&&kdj.J<=90?20:kdj.J>100?-20:kdj.J<0?-15:0));
- if(volatility!==null)metrics.risk=bandScore(volatility,[[15,100],[25,85],[35,65],[50,40],[70,20],[Infinity,5]]);
- const present=Object.keys(metrics),weight=present.reduce((a,k)=>a+FACTOR_WEIGHTS[k],0),score=weight?present.reduce((a,k)=>a+metrics[k]*FACTOR_WEIGHTS[k],0)/weight:0;
- const pe=Number(quote?.pe??stock.pe),pb=Number(quote?.pb??stock.pb),consecutive=Number(stock.consecutiveAbove)||0;
- return {...stock,name:resolveSecurityName(stock.code,quote?.name,stock.name),last,prev,ma5,ma10,ma20,ma60,r3,r5,r7,r20,r60,volumeRatio,amount20,turnover,volatility,kdj,rsi14,clv,ma10GapPct,v20Flags,v20Score:Math.round(v20Score*100)/100,v20Eligible,v20Pass,metrics,score:Math.round(score*10)/10,coverage:weight,tradeConfirmed:consecutive>=2&&last>ma10,pe:Number.isFinite(pe)&&pe>0?pe:null,pb:Number.isFinite(pb)&&pb>0?pb:null,asOf:bars.at(-1).date,quoteTime:quote?.updateTime||null};
+ const vols=bars.map(x=>Number(x.volume)||0),priorVols=vols.slice(-21,-1),vAvg=priorVols.reduce((a,b)=>a+b,0)/20,volumeRatio=vAvg>0?vols.at(-1)/vAvg:null;
+ const amounts=bars.slice(-20).map(x=>Number(x.amount)||0),amount20=amounts.reduce((a,b)=>a+b,0)/amounts.length,turnover=Number(quote?.turnover)>0?Number(quote.turnover):(Number(bars.at(-1).turnover)>0?Number(bars.at(-1).turnover):null);
+ const rsi14=calcStockRSI14(closes),bar=bars.at(-1),clv=Number(bar.high)>Number(bar.low)?(last-Number(bar.low))/(Number(bar.high)-Number(bar.low)):.5,ma10GapPct=(last/ma10-1)*100;
+ const v20Flags={rsi:rsi14!==null&&rsi14>=46&&rsi14<=66,volume:volumeRatio!==null&&volumeRatio>=1.15&&volumeRatio<=1.75,clv:clv>=.60,ma10Gap:ma10GapPct>=0&&ma10GapPct<=5},v20Weights={rsi:.20,volume:.25,clv:.45,ma10Gap:.10};
+ const v20Score=Object.keys(v20Flags).reduce((sum,k)=>sum+(v20Flags[k]?v20Weights[k]:0),0),v20Eligible=stock.adjustment==="前复权"&&!stock.dataStatus&&bars.length>=260,v20Pass=v20Eligible&&v20Score>=.40;
+ const kdj=calcKDJ(bars),metrics={rsi:v20Flags.rsi?20:0,volume:v20Flags.volume?25:0,clv:v20Flags.clv?45:0,ma10Gap:v20Flags.ma10Gap?10:0};
+ const pe=Number(quote?.pe??stock.pe),pb=Number(quote?.pb??stock.pb);
+ return {...stock,name:resolveSecurityName(stock.code,quote?.name,stock.name),last,prev,ma5,ma10,ma20,ma60,r3,r5,r7,r20,r60,volumeRatio,amount20,turnover,kdj,rsi14,clv,ma10GapPct,v20Flags,v20Score:Math.round(v20Score*100)/100,v20Eligible,v20Pass,metrics,score:Math.round(v20Score*1000)/10,coverage:100,tradeConfirmed:false,pe:Number.isFinite(pe)&&pe>0?pe:null,pb:Number.isFinite(pb)&&pb>0?pb:null,asOf:bars.at(-1).date,quoteTime:quote?.updateTime||null};
 }
 let PROFESSIONAL_PICK_ROWS=[];
 
