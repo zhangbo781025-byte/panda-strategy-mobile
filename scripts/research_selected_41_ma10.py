@@ -353,9 +353,26 @@ def r1_original(x):
     return (x.get('rsi') is not None and 45<=x['rsi']<=70 and x.get('vr') is not None and 1.10<=x['vr']<=1.70 and x.get('clv') is not None and x['clv']>=0.60 and x.get('ma10_gap') is not None and 0<=x['ma10_gap']<=5)
 def market_guard(x):
     return bool(x.get('market_bull')) and x.get('market_gap') is not None and abs(x['market_gap'])<=3
-COMPARISON_FILTERS={'A_r864原版桌面信号规则':lambda x: x.get('ma10') is not None and x.get('ma20') is not None and x['ma10']>x['ma20'] and (x.get('ret5') or 0)>0 and (x.get('ret20') or 0)>0 and market_guard(x),
+def desktop_score(x):
+    def band(v,steps):
+        if v is None: return None
+        for upper,score in steps:
+            if v<=upper: return score
+        return steps[-1][1]
+    r3=x.get('ret3') or 0; r5=x.get('ret5') or 0; r7=x.get('ret7') or 0
+    vals={'momentum':max(0,min(100,50+r3*3+r5*2.5+r7*1.8)),
+      'trend':x.get('trend_score'),
+      'volume':band(x.get('vr'),[(.5,20),(.8,45),(1.2,70),(2.5,100),(4,65),(float('inf'),30)]),
+      'turnover':band(x.get('turnover_raw'),[(.2,20),(.5,40),(1,65),(3,90),(8,100),(15,65),(float('inf'),20)]),
+      'liquidity':band(x.get('amount20'),[(1e7,20),(3e7,40),(8e7,60),(2e8,80),(5e8,100),(float('inf'),100)]),
+      'kdj':x.get('kdj_score'),'risk':band(x.get('volatility'),[(15,100),(25,85),(35,65),(50,40),(70,20),(float('inf'),5)])}
+    weights={'momentum':30,'trend':20,'volume':15,'turnover':10,'liquidity':5,'kdj':10,'risk':10}
+    keys=[k for k,v in vals.items() if v is not None]
+    return sum(vals[k]*weights[k] for k in keys)/sum(weights[k] for k in keys) if keys else 0
+
+COMPARISON_FILTERS={'A_r864原版桌面信号规则':lambda x: x.get('ma10') is not None and x.get('ma20') is not None and x['ma10']>x['ma20'] and (x.get('ret5') or 0)>0 and (x.get('ret20') or 0)>0 and desktop_score(x)>=60 and market_guard(x),
  'B_R1原版':r1_original,
- 'C_r864市场风控加R1评分':lambda x: market_guard(x) and x.get('ma10') is not None and x.get('ma20') is not None and x['ma10']>x['ma20'] and (x.get('ret5') or 0)>0 and (x.get('ret20') or 0)>0 and r1_original(x),
+ 'C_r864市场风控加R1评分':lambda x: market_guard(x) and x.get('ma10') is not None and x.get('ma20') is not None and x['ma10']>x['ma20'] and (x.get('ret5') or 0)>0 and (x.get('ret20') or 0)>0 and desktop_score(x)>=60 and r1_original(x),
  'D_R1加r864市场风向过滤':lambda x: r1_original(x) and market_guard(x)}
 def calc_stats(eq,trades,n):
     if not eq: return {"trades":0,"totalReturnPct":None}
@@ -534,6 +551,18 @@ def main():
                 body_atr=(f["close"]-op)/atr if atr and atr>0 else None
                 ma10_gap=(f["close"]/ma10-1)*100 if ma10 else None
                 ret5=(f["close"]/closes[i-5]-1)*100 if i>=5 and closes[i-5]>0 else None
+                ret3=(f["close"]/closes[i-3]-1)*100 if i>=3 and closes[i-3]>0 else None
+                ret7=(f["close"]/closes[i-7]-1)*100 if i>=7 and closes[i-7]>0 else None
+                ret20=(f["close"]/closes[i-20]-1)*100 if i>=20 and closes[i-20]>0 else None
+                ma5=sum(closes[i-4:i+1])/5 if i>=4 else None
+                amount_vals=[float(bars[j].get("amount") or 0) for j in range(max(0,i-19),i+1) if float(bars[j].get("amount") or 0)>0]
+                amount20=sum(amount_vals)/len(amount_vals) if amount_vals else None
+                daily_returns=[closes[j]/closes[j-1]-1 for j in range(max(1,i-20),i+1) if closes[j-1]>0]
+                volatility=statistics.pstdev(daily_returns)*math.sqrt(250)*100 if len(daily_returns)>1 else None
+                vi=next((q for q,vb in enumerate(vane) if engine.normalize_market_date(vb.get("date"))==f["date"]),None)
+                market_gap=(vane_close[vi]/(sum(vane_close[max(0,vi-9):vi+1])/min(10,vi+1))-1)*100 if vi is not None and vi>=9 else None
+                trend_score=sum([f["close"]>ma5 if ma5 else False,ma5>ma10 if ma5 and ma10 else False,ma10>ma20 if ma10 and ma20 else False,ma20>ma60 if ma20 and ma60 else False,f["close"]>ma10 if ma10 else False])*20
+                kdj_score=max(0,min(100,(55 if k>d else 30)+(25 if k<25 and k>d else 0)+(20 if 20<=3*k-2*d<=90 else -20 if 3*k-2*d>100 else -15 if 3*k-2*d<0 else 0))) if k is not None and d is not None else None
                 vr=f.get("volume_ratio20")
                 rows.append({"date":f["date"],"bar":f["bar"],"close":f["close"],"ma10":ma10,
                     "rsi":f.get("rsi14"),"vr":vr,"tr":f.get("turnover_ratio20"),
@@ -546,7 +575,7 @@ def main():
                     "kdj_bull":k is not None and d is not None and k>d,
                     "trend_bull":ma20 is not None and ma60 is not None and f["close"]>ma20 and ma20>ma60,
                     "bullish_volume":vr is not None and vr>=1.2 and f["close"]>op,
-                    "clv":clv,"body_atr":body_atr,"atr_pct":(atr/f["close"]*100) if atr and f["close"]>0 else None,"ma10_gap":ma10_gap,"ret5":ret5,
+                    "clv":clv,"body_atr":body_atr,"atr_pct":(atr/f["close"]*100) if atr and f["close"]>0 else None,"ma10_gap":ma10_gap,"ret5":ret5,"ret3":ret3,"ret7":ret7,"ret20":ret20,"ma5":ma5,"amount20":amount20,"volatility":volatility,"market_gap":market_gap,"trend_score":trend_score,"turnover_raw":float(f["bar"].get("turnover") or 0) or None,"kdj_score":kdj_score,
                     "broad_market_bull":broad_state.get(f["date"],{}).get("bull",False),
                     "broad_market_above_ma60":broad_state.get(f["date"],{}).get("above_ma60",False),
                     "market_bull":vane_state.get(f["date"],{}).get("bull",False),
