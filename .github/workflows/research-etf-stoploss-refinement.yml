@@ -1,11 +1,5 @@
 name: ETF stop-loss precision refinement
 on:
-  push:
-    paths:
-      - "scripts/research_etf_stoploss_refinement.py"
-      - ".github/workflows/research-etf-stoploss-refinement.yml"
-      - "recommendations.json"
-      - "stock-pool-data.json"
   workflow_dispatch:
 permissions:
   contents: write

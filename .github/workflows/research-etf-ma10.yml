@@ -1,11 +1,5 @@
 name: Independent ETF MA10 Strategy Research
 on:
-  push:
-    paths:
-      - "recommendations.json"
-      - "stock-pool-data.json"
-      - "scripts/research_etf_ma10.py"
-      - ".github/workflows/research-etf-ma10.yml"
   workflow_dispatch:
 permissions:
   contents: write
