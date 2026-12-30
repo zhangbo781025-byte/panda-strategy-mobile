@@ -8,6 +8,7 @@ import concurrent.futures
 import datetime as dt
 import json
 import math
+import statistics
 import sys
 import time
 import threading
@@ -412,52 +413,6 @@ def mean(values):
     return sum(values) / len(values) if values else 0.0
 
 
-def backtest(bars):
-    n, warmup, fee = len(bars), 60, 0.00125
-    if n <= warmup + 10:
-        return {"available": False, "reason": "有效日线不足以完成回测", "bars": n}
-    equity = peak = 1.0
-    max_dd = 0.0
-    in_position = False
-    entry_price = 0.0
-    closed = []
-    position_days = 0
-    closes = [x["close"] for x in bars]
-    for i in range(warmup, n):
-        close, prev = closes[i], closes[i - 1]
-        ma10 = mean(closes[i - 9:i + 1])
-        prev_ma10 = mean(closes[i - 10:i])
-        ma20 = mean(closes[i - 19:i + 1])
-        buy = prev > prev_ma10 and close > ma10 and close > ma20
-        sell = prev < prev_ma10 and close < ma10
-        if in_position:
-            position_days += 1
-            equity *= close / prev
-            if sell:
-                equity *= 1 - fee
-                closed.append((close / entry_price) * (1 - fee) * (1 - fee) - 1)
-                in_position, entry_price = False, 0.0
-        elif buy:
-            equity *= 1 - fee
-            in_position, entry_price = True, close
-        peak = max(peak, equity)
-        max_dd = max(max_dd, (peak - equity) / peak)
-    open_return = (closes[-1] / entry_price) * (1 - fee) * (1 - fee) - 1 if in_position and entry_price > 0 else None
-    final_equity = equity * (1 - fee) if in_position else equity
-    days = max(1, n - warmup)
-    total_return = (final_equity - 1) * 100
-    annualized = (pow(max(0.000001, final_equity), 250 / days) - 1) * 100
-    buy_hold = (closes[-1] / closes[warmup - 1] - 1) * 100
-    return {"available": True, "bars": n, "testBars": days, "warmupBars": warmup,
-            "totalReturn": total_return, "annualizedReturn": annualized,
-            "maxDrawdown": max_dd * 100, "trades": len(closed),
-            "winRate": mean([1.0 if x > 0 else 0.0 for x in closed]) * 100 if closed else None,
-            "buyHoldReturn": buy_hold, "excessReturn": total_return - buy_hold,
-            "exposurePct": position_days / days * 100, "openPosition": in_position,
-            "openTradeReturnPct": open_return * 100 if open_return is not None else None,
-            "feePerSidePct": fee * 100,
-            "method": "MA10连续两日站上且收盘高于MA20买入；连续两日跌破MA10卖出；单边成本按佣金0.025%+滑点0.1%估算，ETF不计印花税"}
-
 
 def calculate(item, bars):
     if len(bars) < 61:
@@ -491,16 +446,75 @@ def calculate(item, bars):
     else:
         signal = "站上MA10·观察" if last > ma10 else ("跌破MA10·观察" if last < ma10 else "MA10附近·观察")
         reason = "尚未满足连续两日买卖确认"
-    backtest_result = backtest(bars) if adjusted else {
-        "available": False, "reason": "备用日线未复权，不纳入正式历史回测", "bars": len(bars)
-    }
     return {**item, "asOf": bars[-1]["date"], "close": last,
             "changePct": (last / prev - 1) * 100, "ma10": ma10, "prevMa10": prev_ma10,
             "prevClose": prev, "ma20": ma20, "ma60": ma60, "r5": r5, "r20": r20, "r60": r60,
             "amount20": amount20, "volatility": vol, "score": score, "trend": trend,
             "signal": signal, "signalReason": reason, "buySignal": buy, "sellSignal": sell,
-            "backtest": backtest_result, "bars": len(bars),
+            "bars": len(bars),
             "dataSource": bars[-1].get("source", "未知"), "adjustment": bars[-1].get("adjustment", "未知"), "history": bars}
+
+
+def apply_active_strategy(results):
+    market = next((x for x in results if str(x.get("code")) == "588110"), None)
+    market_gate = False
+    if market and market.get("adjustment") == "前复权":
+        c = [float(x["close"]) for x in market.get("history", [])]
+        if len(c) >= 21:
+            ma10 = mean(c[-10:])
+            prev_ma10 = mean(c[-11:-1])
+            ma20 = mean(c[-20:])
+            market_gate = c[-1] > ma10 and c[-2] > prev_ma10 and c[-1] > ma20
+    for item in results:
+        bars = item.get("history") or []
+        c = [float(x["close"]) for x in bars]
+        v = [float(x.get("volume") or 0) for x in bars]
+        a = [float(x.get("amount") or 0) for x in bars]
+        if len(c) < 61:
+            item.update({"strategyEligible": False, "buySignal": False, "sellSignal": False,
+                         "signalReason": "有效历史不足61根"})
+            continue
+        ma10, prev_ma10, ma20 = mean(c[-10:]), mean(c[-11:-1]), mean(c[-20:])
+        amount20 = mean(a[-21:-1])
+        amount_ratio = a[-1] / amount20 if amount20 > 0 else None
+        volume20 = mean(v[-21:-1])
+        volume_ratio = v[-1] / volume20 if volume20 > 0 else None
+        returns = [c[i] / c[i-1] - 1 for i in range(len(c)-20, len(c)) if c[i-1] > 0]
+        volatility = statistics.pstdev(returns) * math.sqrt(250) * 100 if len(returns) == 20 else None
+        bar = bars[-1]
+        high, low = float(bar.get("high") or c[-1]), float(bar.get("low") or c[-1])
+        clv = (c[-1] - low) / (high - low) if high > low else .5
+        r10 = (c[-1] / c[-11] - 1) * 100
+        score = .10 * item["r5"] + .25 * r10 + .65 * item["r20"]
+        adjusted = item.get("adjustment") == "前复权"
+        filters = {
+            "amount20": amount20 >= 25_000_000,
+            "amountRatio": amount_ratio is not None and amount_ratio >= .9,
+            "volatility": volatility is not None and volatility <= 43,
+            "aboveMA20": c[-1] > ma20,
+            "volumeRatio": volume_ratio is not None and volume_ratio >= 1.1,
+            "clv": clv >= .55
+        }
+        eligible = adjusted and all(filters.values())
+        above_two = c[-2] > prev_ma10 and c[-1] > ma10
+        below_two = c[-2] < prev_ma10 and c[-1] < ma10
+        buy = eligible and above_two and market_gate
+        sell = adjusted and below_two
+        reasons = [key for key, ok in filters.items() if not ok]
+        if not above_two: reasons.append("MA10双日未确认")
+        if not market_gate: reasons.append("588110市场准入未通过")
+        item.update({
+            "r10": r10, "score": score, "strategyScore": score,
+            "amount20": amount20 / 1e8, "amount20Cny": amount20,
+            "amountRatio": amount_ratio, "volumeRatio": volume_ratio,
+            "volatility": volatility, "clv": clv,
+            "strategyEligible": eligible, "marketGate": market_gate,
+            "buySignal": buy, "sellSignal": sell,
+            "signal": "买入信号" if buy else ("卖出信号" if sell else ("筛选通过·等待确认" if eligible else "策略筛选未通过")),
+            "signalReason": "MA10双日确认、MA20、量价筛选及588110准入通过" if buy else ("连续两日收盘低于MA10，次日开盘退出" if sell else "；".join(reasons)),
+            "stopLossPct": 2.3
+        })
+    return market_gate
 
 
 def main():
@@ -520,7 +534,8 @@ def main():
         for failure in failures:
             print(f"{failure['code']} {failure['name']}: {failure['error']}", file=sys.stderr)
         return 1
-    results.sort(key=lambda x: x["score"], reverse=True)
+    market_gate = apply_active_strategy(results)
+    results.sort(key=lambda x: (bool(x.get("strategyEligible")), float(x.get("score") or -999)), reverse=True)
     dates = sorted(x["asOf"] for x in results)
     source_counts = {}
     for item in results:
@@ -528,7 +543,9 @@ def main():
     payload = {
         "ok": True, "asOf": dates[0], "generatedAt": dt.datetime.now(dt.timezone.utc).isoformat(),
         "basis": "GitHub Actions直连行情源；优先东方财富前复权日线，备用源明确标记",
-        "method": "45%动量 + 30%趋势 + 15%近20日成交额流动性 - 波动惩罚；只作候选排序，不等于买入信号",
+        "activeStrategyVersion": "2026.12.31.6",
+        "marketGate": market_gate,
+        "method": "ETF独立策略：MA10双日站上+MA20；588110连续两日站上MA10且高于MA20；20日均额≥2500万元、成交额比≥0.9、年化波动≤43%、量比≥1.1、CLV≥0.55；评分=5/10/20日收益10/25/65；固定止损2.3%。仅刷新行情和信号，不运行历史回测",
         "items": results, "unavailable": [], "sourceSummary": source_counts,
         "coverage": {"valid": len(results), "total": 44}
     }
