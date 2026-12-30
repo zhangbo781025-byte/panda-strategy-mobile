@@ -6,7 +6,6 @@ on:
       - 'scripts/research_indicator_regimes.py'
       - 'scripts/research_indicator_portfolios.py'
       - 'scripts/research_strategy_families.py'
-      - 'scripts/research_rsi_volume_turnover.py'
       - 'scripts/research_ma10_filters.py'
       - 'scripts/research_ma10_walkforward.py'
   workflow_dispatch:
@@ -36,10 +35,9 @@ jobs:
           git reset --hard origin/main
       - name: Validate and run event and portfolio research
         run: |
-          python3 -m py_compile scripts/research_strategy_families.py scripts/research_indicator_regimes.py scripts/research_indicator_portfolios.py scripts/research_rsi_volume_turnover.py scripts/research_ma10_filters.py scripts/research_ma10_walkforward.py
+          python3 -m py_compile scripts/research_strategy_families.py scripts/research_indicator_regimes.py scripts/research_indicator_portfolios.py scripts/research_ma10_filters.py scripts/research_ma10_walkforward.py
           python3 scripts/research_indicator_regimes.py
           python3 scripts/research_indicator_portfolios.py
-          python3 scripts/research_rsi_volume_turnover.py
           python3 scripts/research_ma10_filters.py
           python3 scripts/research_ma10_walkforward.py
       - name: Publish indicator research reports
