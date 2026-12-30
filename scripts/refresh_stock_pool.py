@@ -87,57 +87,52 @@ def fetch(item):
 def avg(a):return sum(a)/len(a) if a else 0.0
 
 def metrics(bars):
-    c=[x["close"] for x in bars];n=len(c)
-    if n<60:raise ValueError("有效日线不足60根")
-    last,prev=c[-1],c[-2]
+    c=[float(x["close"]) for x in bars];n=len(c)
+    if n<260:raise ValueError("前复权有效日线不足260根")
     ma=lambda i,k:avg(c[i-k+1:i+1])
-    ma5,ma10,ma20,ma60=ma(n-1,5),ma(n-1,10),ma(n-1,20),ma(n-1,60)
-    prev10=ma(n-2,10)
-    r=lambda k:(last/c[-k-1]-1)*100 if n>k else None
-    vols=[x["volume"] for x in bars]
-    vavg=avg(vols[-21:-1])
-    amount20=avg([x["amount"] for x in bars[-20:]])/1e8
-    rets=[c[i]/c[i-1]-1 for i in range(max(1,n-20),n)]
-    volat=math.sqrt(avg([x*x for x in rets]))*math.sqrt(250)*100 if rets else None
-    trend=int(last>ma10)+int(last>ma20)+int(ma20>ma60)
-    momentum=max(0,min(100,50+(r(5) or 0)*4+(r(20) or 0)*1.6+(r(60) or 0)*.55))
-    liquidity=max(0,min(100,amount20/10*100))
-    volq=max(0,min(100,100-(volat or 0)*2))
-    score=round(max(0,min(100,momentum*.45+trend/3*30+liquidity*.15+volq*.10)))
-    above2=prev>prev10 and last>ma10
-    below2=prev<prev10 and last<ma10
-    return {"asOf":bars[-1]["date"],"close":last,"changePct":(last/prev-1)*100,"ma5":ma5,"ma10":ma10,"prevMa10":prev10,"ma20":ma20,"ma60":ma60,"r3":r(3),"r5":r(5),"r7":r(7),"r20":r(20),"r60":r(60),"volumeRatio":(vols[-1]/vavg if vavg else None),"amount20":amount20,"volatility":volat,"trend":trend,"score":score,"buySignal":above2 and last>ma20 and score>=55,"sellSignal":below2,"historyBars":n}
+    last,prev=c[-1],c[-2]
+    ma10,prev10,ma10_two=ma(n-1,10),ma(n-2,10),ma(n-3,10)
+    ma5,ma20,ma60=ma(n-1,5),ma(n-1,20),ma(n-1,60)
+    gains=[max(c[i]-c[i-1],0) for i in range(1,15)]
+    losses=[max(c[i-1]-c[i],0) for i in range(1,15)]
+    ag,al=avg(gains),avg(losses)
+    for i in range(15,n):
+        change=c[i]-c[i-1]
+        ag=(ag*13+max(change,0))/14
+        al=(al*13+max(-change,0))/14
+    rsi=100 if al==0 and ag>0 else (50 if al==0 else 100-100/(1+ag/al))
+    vols=[float(x.get("volume") or 0) for x in bars]
+    prior_volume=avg(vols[-21:-1])
+    volume_ratio=vols[-1]/prior_volume if prior_volume>0 else None
+    bar=bars[-1];high=float(bar.get("high") or last);low=float(bar.get("low") or last)
+    clv=(last-low)/(high-low) if high>low else .5
+    ma10_gap=(last/ma10-1)*100
+    flags={
+        "rsi14":46<=rsi<=66,
+        "volumeRatio":volume_ratio is not None and 1.15<=volume_ratio<=1.75,
+        "clv":clv>=.60,
+        "ma10Gap":0<=ma10_gap<=5
+    }
+    score=(.20 if flags["rsi14"] else 0)+(.25 if flags["volumeRatio"] else 0)+(.45 if flags["clv"] else 0)+(.10 if flags["ma10Gap"] else 0)
+    entry= c[-3]<=ma10_two and prev>prev10 and last>ma10
+    exit_signal=prev<prev10 and last<ma10
+    r=lambda k:(last/c[-k-1]-1)*100
+    amounts=[float(x.get("amount") or 0) for x in bars[-20:]]
+    vol_returns=[c[i]/c[i-1]-1 for i in range(n-20,n) if c[i-1]>0]
+    volatility=(math.sqrt(sum((x-avg(vol_returns))**2 for x in vol_returns)/len(vol_returns))*math.sqrt(250)*100) if len(vol_returns)==20 else None
+    eligible=score>=.40
+    return {
+        "asOf":bars[-1]["date"],"close":last,"changePct":(last/prev-1)*100,
+        "ma5":ma5,"ma10":ma10,"prevMa10":prev10,"ma20":ma20,"ma60":ma60,
+        "r3":r(3),"r5":r(5),"r7":r(7),"r20":r(20),"r60":r(60),
+        "rsi14":rsi,"volumeRatio":volume_ratio,"clv":clv,"ma10Gap":ma10_gap,
+        "strategyScore":score,"strategyEligible":eligible,"strategyFactors":flags,
+        "score":round(score*100,1),"buySignal":entry and eligible,"sellSignal":exit_signal,
+        "signalReason":"MA10突破双日确认+V20评分通过" if entry and eligible else ("连续两日收盘跌破MA10" if exit_signal else "等待V20筛选/MA10确认"),
+        "stopLossPlan":"成本初始止损3.5% + 持仓最高收盘价移动止损6.5%",
+        "amount20":avg(amounts)/1e8,"volatility":volatility,"historyBars":n
+    }
 
-def backtest(bars):
-    n=len(bars);warm=60
-    if n<warm+10:return {"available":False,"reason":"有效前复权日线不足70根","bars":n}
-    c=[x["close"] for x in bars]; fee_buy=.00125;fee_sell=.00175 # commission .025% + slippage .1%; sell stamp tax .05%
-    equity=peak=1.;mdd=0.;in_pos=False;entry=0.;high=0.;hold=0;closed=[];days_in=0
-    for i in range(warm,n):
-        price,prev=c[i],c[i-1]
-        ma=avg(c[i-9:i+1]);pma=avg(c[i-10:i])
-        ma20=avg(c[i-19:i+1])
-        buy=(prev>pma and price>ma and price>ma20)
-        sell=(prev<pma and price<ma)
-        if in_pos:
-            hold+=1;days_in+=1;high=max(high,price)
-            equity*=price/prev
-            stop=price<=entry*.90 or price<=high*.90
-            if stop or (sell and hold>=5):
-                equity*=1-fee_sell
-                closed.append((price/entry)*(1-fee_buy)*(1-fee_sell)-1)
-                in_pos=False;entry=0.;high=0.;hold=0
-        elif buy:
-            equity*=1-fee_buy;in_pos=True;entry=price;high=price;hold=0
-        peak=max(peak,equity);mdd=max(mdd,(peak-equity)/peak)
-    openret=(c[-1]/entry)*(1-fee_buy)*(1-fee_sell)-1 if in_pos and entry else None
-    final=equity*(1-fee_sell) if in_pos else equity
-    test=n-warm
-    total=(final-1)*100
-    annual=(max(.000001,final)**(250/test)-1)*100
-    bh=(c[-1]/c[warm-1]-1)*100
-    wins=sum(1 for x in closed if x>0)
-    return {"available":True,"bars":n,"testBars":test,"warmupBars":warm,"totalReturn":total,"annualizedReturn":annual,"maxDrawdown":mdd*100,"trades":len(closed),"winRate":wins/len(closed)*100 if closed else None,"buyHoldReturn":bh,"excessReturn":total-bh,"exposurePct":days_in/test*100,"openPosition":in_pos,"openTradeReturnPct":openret*100 if openret is not None else None,"feeBuyPct":fee_buy*100,"feeSellPct":fee_sell*100,"method":"前复权日线；前60根预热；MA10连续两日站上且收盘高于MA20买入，连续两日跌破MA10卖出；持有至少5日，10%硬止损/移动止损优先；佣金万2.5、滑点0.1%，卖出印花税0.05%；收盘信号按收盘价模拟，未计涨跌停成交约束"}
 
 def main():
     results=[];fails=[]
@@ -153,17 +148,11 @@ def main():
             try:
                 it,bars=f.result()
                 m=metrics(bars)
-                results.append({**it,**m,"backtest":backtest(bars),"dataSource":bars[-1]["source"],"adjustment":bars[-1]["adjustment"],"history":bars})
+                results.append({**it,**m,"dataSource":bars[-1]["source"],"adjustment":bars[-1]["adjustment"],"history":bars})
                 print("[OK]",it["code"],len(bars),bars[-1]["date"],flush=True)
             except Exception as e:
                 fails.append({**item,"error":str(e)})
                 print("[FAIL]",item["code"],str(e),file=sys.stderr,flush=True)
-    market_vane=[]
-    try:
-        _,market_vane=fetch({"code":"588110","name":"科创成长ETF"})
-        print("[OK] 588110 market regime history",len(market_vane),flush=True)
-    except Exception as e:
-        print("[WARN] 588110 market history unavailable:",str(e),file=sys.stderr,flush=True)
     cached_count=0
     for failed in fails:
         old=previous_by_code.get(failed["code"])
@@ -174,17 +163,13 @@ def main():
             results.append(cached)
             cached_count+=1
     fresh_count=len(results)-cached_count
-    results.sort(key=lambda x:x["score"],reverse=True)
+    results.sort(key=lambda x:(bool(x.get("strategyEligible")),float(x.get("score") or -999)),reverse=True)
     dates=[x["asOf"] for x in results]
     src={}
     for x in results:src[x["dataSource"]]=src.get(x["dataSource"],0)+1
-    bt=[x for x in results if x["backtest"]["available"]]
-    summary={}
-    if bt:
-        summary={"tested":len(bt),"avgTotalReturn":avg([x["backtest"]["totalReturn"] for x in bt]),"medianTotalReturn":sorted(x["backtest"]["totalReturn"] for x in bt)[len(bt)//2],"avgAnnualizedReturn":avg([x["backtest"]["annualizedReturn"] for x in bt]),"avgMaxDrawdown":avg([x["backtest"]["maxDrawdown"] for x in bt]),"avgBuyHoldReturn":avg([x["backtest"]["buyHoldReturn"] for x in bt]),"avgExcessReturn":avg([x["backtest"]["excessReturn"] for x in bt]),"avgWinRate":avg([x["backtest"]["winRate"] for x in bt if x["backtest"]["winRate"] is not None]),"totalTrades":sum(x["backtest"]["trades"] for x in bt)}
-    payload={"ok":len(results)==len(POOL) and len(fails)==0,"version":"2026.12.28.47","asOf":min(dates) if dates else None,"generatedAt":dt.datetime.now(dt.timezone.utc).isoformat(),"poolCount":len(POOL),"valid":len(results),"fresh":fresh_count,"cached":cached_count,"unavailable":fails,"sourceSummary":src,"backtestSummary":summary,"method":"用户指定91只个股候选池；每只最多760根前复权日线；按熊猫策略MA10双日确认+MA20过滤、5日最短持有、10%止损/移动止损做单股历史模拟；未复权/不足70根不纳入正式回测；回测为逐只独立模拟，不代表组合收益。","marketVane":market_vane,"items":results}
+    payload={"ok":len(results)==len(POOL) and len(fails)==0,"version":"2026.12.31.55","activeStrategyVersion":"panda-active-strategy.2026.12.31.1","asOf":min(dates) if dates else None,"generatedAt":dt.datetime.now(dt.timezone.utc).isoformat(),"poolCount":len(POOL),"valid":len(results),"fresh":fresh_count,"cached":cached_count,"unavailable":fails,"sourceSummary":src,"strategyEligible":sum(1 for x in results if x.get("strategyEligible")),"buySignals":sum(1 for x in results if x.get("buySignal")),"sellSignals":sum(1 for x in results if x.get("sellSignal")),"method":"个股V20策略：MA10突破双日确认；RSI14 46–66、量比1.15–1.75、CLV≥0.60、MA10偏离0–5%，权重20/25/45/10，评分≥0.40；成本初始止损3.5%+持仓最高收盘价移动止损6.5%；收盘确认、次日开盘执行。只生成信号，不执行历史回测。","items":results}
     Path("stock-pool-data.json").write_text(json.dumps(payload,ensure_ascii=False,separators=(",",":"))+"\n",encoding="utf-8")
-    print(json.dumps({"pool":len(POOL),"valid":len(results),"unavailable":len(fails),"asOf":payload["asOf"],"sources":src,"backtest":summary},ensure_ascii=False),flush=True)
+    print(json.dumps({"pool":len(POOL),"valid":len(results),"unavailable":len(fails),"asOf":payload["asOf"],"sources":src,"eligible":payload["strategyEligible"],"buySignals":payload["buySignals"],"sellSignals":payload["sellSignals"]},ensure_ascii=False),flush=True)
     return 0 if len(results)==len(POOL) else 1
 
 if __name__=="__main__":raise SystemExit(main())
