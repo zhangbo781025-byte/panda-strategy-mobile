@@ -1,6 +1,6 @@
 {
   "version": "selected-41-ma10.1.0",
-  "generatedAt": "2026-12-30T01:01:05.339646+00:00",
+  "generatedAt": "2026-12-30T01:01:25.225392+00:00",
   "dataAsOf": "2026-12-29",
   "requestedCount": 41,
   "testedCount": 41,
@@ -310,7 +310,7 @@
       "stampDutySell": 0.0005,
       "slippageEachSide": 0.001
     },
-    "execution": "Next-session open, with simple limit-up opening guard; per-stock independent 100%-capital normalized simulation, idle cash otherwise. Each stock is a separate standalone backtest, not a combined portfolio.",
+    "execution": "Next-session open; opening-gap filter uses 19.5% for ChiNext/STAR and 9.5% for main-board stocks; per-stock independent 100%-capital normalized simulation, idle cash otherwise. Each stock is a separate standalone backtest, not a combined portfolio.",
     "data": "Forward-adjusted daily OHLCV and turnover from repository stock-pool-data.json; actual turnover ratio requires adequate valid daily turnover observations.",
     "limitations": [
       "The 41 names are a user-selected current watchlist, not a point-in-time historical universe; survivorship bias remains.",
@@ -336,11 +336,11 @@
       "stocksTested": 41,
       "positiveStocks": 27,
       "medianTotalReturnPct": 16.28,
-      "meanTotalReturnPct": 25.1,
+      "meanTotalReturnPct": 24.61,
       "medianAnnualizedReturnPct": 5.13,
       "medianMaxDrawdownPct": -34.52,
       "medianSharpe": 0.359,
-      "totalTrades": 1463
+      "totalTrades": 1464
     },
     "RSI48-67": {
       "stocksTested": 41,
@@ -3191,13 +3191,13 @@
       "qualityNotes": [],
       "results": {
         "MA10双日基准": {
-          "totalReturnPct": 128.57,
-          "annualizedReturnPct": 31.58,
-          "maxDrawdownPct": -41.45,
-          "sharpe": 0.893,
-          "trades": 35,
-          "winRatePct": 42.86,
-          "profitFactor": 2.557,
+          "totalReturnPct": 108.49,
+          "annualizedReturnPct": 27.63,
+          "maxDrawdownPct": -46.6,
+          "sharpe": 0.802,
+          "trades": 36,
+          "winRatePct": 41.67,
+          "profitFactor": 2.334,
           "filteredSignalsSkipped": 0
         },
         "RSI48-67": {
