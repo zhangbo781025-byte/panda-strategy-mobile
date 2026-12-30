@@ -1,0 +1,4607 @@
+{
+  "version": "selected-41-ma10.1.0",
+  "generatedAt": "2026-12-30T01:00:21.506042+00:00",
+  "dataAsOf": "2026-12-29",
+  "requestedCount": 41,
+  "testedCount": 41,
+  "missing": [],
+  "dataQualityAudit": [
+    {
+      "code": "601187",
+      "name": "厦门银行",
+      "bars": 760,
+      "status": "ELIGIBLE",
+      "reasons": []
+    },
+    {
+      "code": "600036",
+      "name": "招商银行",
+      "bars": 760,
+      "status": "ELIGIBLE",
+      "reasons": []
+    },
+    {
+      "code": "601991",
+      "name": "大唐发电",
+      "bars": 760,
+      "status": "ELIGIBLE",
+      "reasons": []
+    },
+    {
+      "code": "600905",
+      "name": "三峡能源",
+      "bars": 760,
+      "status": "ELIGIBLE",
+      "reasons": []
+    },
+    {
+      "code": "601985",
+      "name": "中国核电",
+      "bars": 760,
+      "status": "ELIGIBLE",
+      "reasons": []
+    },
+    {
+      "code": "600025",
+      "name": "华能水电",
+      "bars": 760,
+      "status": "ELIGIBLE",
+      "reasons": []
+    },
+    {
+      "code": "003816",
+      "name": "中国广核",
+      "bars": 760,
+      "status": "ELIGIBLE",
+      "reasons": []
+    },
+    {
+      "code": "001376",
+      "name": "百通能源",
+      "bars": 760,
+      "status": "ELIGIBLE",
+      "reasons": []
+    },
+    {
+      "code": "600900",
+      "name": "长江电力",
+      "bars": 760,
+      "status": "ELIGIBLE",
+      "reasons": []
+    },
+    {
+      "code": "600886",
+      "name": "国投电力",
+      "bars": 760,
+      "status": "ELIGIBLE",
+      "reasons": []
+    },
+    {
+      "code": "601699",
+      "name": "潞安环能",
+      "bars": 760,
+      "status": "ELIGIBLE",
+      "reasons": []
+    },
+    {
+      "code": "601898",
+      "name": "中煤能源",
+      "bars": 760,
+      "status": "ELIGIBLE",
+      "reasons": []
+    },
+    {
+      "code": "601225",
+      "name": "陕西煤业",
+      "bars": 760,
+      "status": "ELIGIBLE",
+      "reasons": []
+    },
+    {
+      "code": "601088",
+      "name": "中国神华",
+      "bars": 760,
+      "status": "ELIGIBLE",
+      "reasons": []
+    },
+    {
+      "code": "600938",
+      "name": "中国海油",
+      "bars": 760,
+      "status": "ELIGIBLE",
+      "reasons": []
+    },
+    {
+      "code": "000157",
+      "name": "中联重科",
+      "bars": 760,
+      "status": "ELIGIBLE",
+      "reasons": []
+    },
+    {
+      "code": "600066",
+      "name": "宇通客车",
+      "bars": 760,
+      "status": "ELIGIBLE",
+      "reasons": []
+    },
+    {
+      "code": "600039",
+      "name": "四川路桥",
+      "bars": 760,
+      "status": "ELIGIBLE",
+      "reasons": []
+    },
+    {
+      "code": "000568",
+      "name": "泸州老窖",
+      "bars": 760,
+      "status": "ELIGIBLE",
+      "reasons": []
+    },
+    {
+      "code": "601668",
+      "name": "中国建筑",
+      "bars": 760,
+      "status": "ELIGIBLE",
+      "reasons": []
+    },
+    {
+      "code": "002049",
+      "name": "紫光国微",
+      "bars": 760,
+      "status": "ELIGIBLE",
+      "reasons": []
+    },
+    {
+      "code": "600930",
+      "name": "华电新能",
+      "bars": 355,
+      "status": "ELIGIBLE",
+      "reasons": []
+    },
+    {
+      "code": "300476",
+      "name": "胜宏科技",
+      "bars": 760,
+      "status": "ELIGIBLE",
+      "reasons": []
+    },
+    {
+      "code": "601868",
+      "name": "中国能建",
+      "bars": 760,
+      "status": "ELIGIBLE",
+      "reasons": []
+    },
+    {
+      "code": "603019",
+      "name": "中科曙光",
+      "bars": 760,
+      "status": "ELIGIBLE",
+      "reasons": []
+    },
+    {
+      "code": "601138",
+      "name": "工业富联",
+      "bars": 760,
+      "status": "ELIGIBLE",
+      "reasons": []
+    },
+    {
+      "code": "688808",
+      "name": "联讯仪器",
+      "bars": 168,
+      "status": "ELIGIBLE",
+      "reasons": []
+    },
+    {
+      "code": "300408",
+      "name": "三环集团",
+      "bars": 760,
+      "status": "ELIGIBLE",
+      "reasons": []
+    },
+    {
+      "code": "002384",
+      "name": "东山精密",
+      "bars": 760,
+      "status": "ELIGIBLE",
+      "reasons": []
+    },
+    {
+      "code": "300394",
+      "name": "天孚通信",
+      "bars": 760,
+      "status": "ELIGIBLE",
+      "reasons": []
+    },
+    {
+      "code": "688041",
+      "name": "海光信息",
+      "bars": 760,
+      "status": "ELIGIBLE",
+      "reasons": []
+    },
+    {
+      "code": "688012",
+      "name": "中微公司",
+      "bars": 760,
+      "status": "ELIGIBLE",
+      "reasons": []
+    },
+    {
+      "code": "688008",
+      "name": "澜起科技",
+      "bars": 760,
+      "status": "ELIGIBLE",
+      "reasons": []
+    },
+    {
+      "code": "002371",
+      "name": "北方华创",
+      "bars": 760,
+      "status": "ELIGIBLE",
+      "reasons": []
+    },
+    {
+      "code": "603501",
+      "name": "豪威集团",
+      "bars": 760,
+      "status": "ELIGIBLE",
+      "reasons": []
+    },
+    {
+      "code": "603296",
+      "name": "华勤技术",
+      "bars": 760,
+      "status": "ELIGIBLE",
+      "reasons": []
+    },
+    {
+      "code": "002938",
+      "name": "鹏鼎控股",
+      "bars": 760,
+      "status": "ELIGIBLE",
+      "reasons": []
+    },
+    {
+      "code": "001399",
+      "name": "惠科股份",
+      "bars": 127,
+      "status": "ELIGIBLE",
+      "reasons": []
+    },
+    {
+      "code": "000100",
+      "name": "TCL科技",
+      "bars": 760,
+      "status": "ELIGIBLE",
+      "reasons": []
+    },
+    {
+      "code": "000725",
+      "name": "京东方A",
+      "bars": 760,
+      "status": "ELIGIBLE",
+      "reasons": []
+    },
+    {
+      "code": "300433",
+      "name": "蓝思科技",
+      "bars": 760,
+      "status": "ELIGIBLE",
+      "reasons": []
+    }
+  ],
+  "method": {
+    "core": "MA10 only: prior close at/below MA10, then two consecutive closes above MA10; buy next session open. Sell after two consecutive closes below MA10; sell next session open.",
+    "filters": "Auxiliary indicators only filter confirmed MA10 buy signals; no auxiliary indicator independently triggers an entry or exit.",
+    "candidate": "RSI 48-67 + volume ratio 1.2-1.8 + turnover ratio 1.2-1.8; based on broad-universe V9 candidate, not yet promoted as final.",
+    "costs": {
+      "buy": 0.00126,
+      "sell": 0.00176,
+      "commissionEachSide": 0.00025,
+      "transferEachSide": 1e-05,
+      "stampDutySell": 0.0005,
+      "slippageEachSide": 0.001
+    },
+    "execution": "Next-session open, with simple limit-up opening guard; per-stock independent 100%-capital normalized simulation, idle cash otherwise. Each stock is a separate standalone backtest, not a combined portfolio.",
+    "data": "Forward-adjusted daily OHLCV and turnover from repository stock-pool-data.json; actual turnover ratio requires adequate valid daily turnover observations.",
+    "limitations": [
+      "The 41 names are a user-selected current watchlist, not a point-in-time historical universe; survivorship bias remains.",
+      "No historical delisted/ST constituents are added.",
+      "Limit-up/down queues, suspensions, market impact and minimum RMB 5 commission are not fully modeled.",
+      "Short histories are retained and flagged; they are not silently treated as full-length comparisons.",
+      "Returns are historical simulations, not forecasts or guarantees."
+    ]
+  },
+  "filters": [
+    "MA10双日基准",
+    "RSI48-67",
+    "RSI48-67+量比1.2-1.8",
+    "RSI48-67+换手比1.2-1.8",
+    "RSI48-67+量比及换手比1.2-1.8",
+    "RSI48-66+量比及换手比1.2-1.8",
+    "RSI47-67+量比1.3-1.8+换手比1.2-1.8+MACD柱改善",
+    "RSI48-67+量比及换手比1.2-1.8+MACD柱改善",
+    "RSI48-67+量比及换手比1.2-1.8+KDJ多头"
+  ],
+  "summaryByFilter": {
+    "MA10双日基准": {
+      "stocksTested": 41,
+      "positiveStocks": 27,
+      "medianTotalReturnPct": 16.28,
+      "meanTotalReturnPct": 25.1,
+      "medianAnnualizedReturnPct": 5.13,
+      "medianMaxDrawdownPct": -34.52,
+      "medianSharpe": 0.359,
+      "totalTrades": 1463
+    },
+    "RSI48-67": {
+      "stocksTested": 41,
+      "positiveStocks": 21,
+      "medianTotalReturnPct": 0.3,
+      "meanTotalReturnPct": 26.4,
+      "medianAnnualizedReturnPct": 0.1,
+      "medianMaxDrawdownPct": -29.17,
+      "medianSharpe": 0.115,
+      "totalTrades": 1050
+    },
+    "RSI48-67+量比1.2-1.8": {
+      "stocksTested": 41,
+      "positiveStocks": 28,
+      "medianTotalReturnPct": 10.78,
+      "meanTotalReturnPct": 28.43,
+      "medianAnnualizedReturnPct": 3.46,
+      "medianMaxDrawdownPct": -17.31,
+      "medianSharpe": 0.324,
+      "totalTrades": 312
+    },
+    "RSI48-67+换手比1.2-1.8": {
+      "stocksTested": 41,
+      "positiveStocks": 28,
+      "medianTotalReturnPct": 10.78,
+      "meanTotalReturnPct": 27.17,
+      "medianAnnualizedReturnPct": 3.46,
+      "medianMaxDrawdownPct": -17.0,
+      "medianSharpe": 0.331,
+      "totalTrades": 310
+    },
+    "RSI48-67+量比及换手比1.2-1.8": {
+      "stocksTested": 41,
+      "positiveStocks": 28,
+      "medianTotalReturnPct": 10.78,
+      "meanTotalReturnPct": 27.19,
+      "medianAnnualizedReturnPct": 3.46,
+      "medianMaxDrawdownPct": -17.0,
+      "medianSharpe": 0.331,
+      "totalTrades": 307
+    },
+    "RSI48-66+量比及换手比1.2-1.8": {
+      "stocksTested": 41,
+      "positiveStocks": 28,
+      "medianTotalReturnPct": 10.78,
+      "meanTotalReturnPct": 25.32,
+      "medianAnnualizedReturnPct": 3.46,
+      "medianMaxDrawdownPct": -17.0,
+      "medianSharpe": 0.331,
+      "totalTrades": 298
+    },
+    "RSI47-67+量比1.3-1.8+换手比1.2-1.8+MACD柱改善": {
+      "stocksTested": 41,
+      "positiveStocks": 29,
+      "medianTotalReturnPct": 10.2,
+      "meanTotalReturnPct": 18.56,
+      "medianAnnualizedReturnPct": 3.28,
+      "medianMaxDrawdownPct": -14.85,
+      "medianSharpe": 0.362,
+      "totalTrades": 223
+    },
+    "RSI48-67+量比及换手比1.2-1.8+MACD柱改善": {
+      "stocksTested": 41,
+      "positiveStocks": 27,
+      "medianTotalReturnPct": 9.53,
+      "meanTotalReturnPct": 26.1,
+      "medianAnnualizedReturnPct": 3.07,
+      "medianMaxDrawdownPct": -17.06,
+      "medianSharpe": 0.314,
+      "totalTrades": 291
+    },
+    "RSI48-67+量比及换手比1.2-1.8+KDJ多头": {
+      "stocksTested": 41,
+      "positiveStocks": 28,
+      "medianTotalReturnPct": 9.53,
+      "meanTotalReturnPct": 26.87,
+      "medianAnnualizedReturnPct": 3.07,
+      "medianMaxDrawdownPct": -16.94,
+      "medianSharpe": 0.339,
+      "totalTrades": 285
+    }
+  },
+  "stocks": [
+    {
+      "code": "601187",
+      "name": "厦门银行",
+      "bars": 760,
+      "start": "2023-11-13",
+      "end": "2026-12-29",
+      "turnoverCoveragePct": 100.0,
+      "status": "ELIGIBLE",
+      "qualityNotes": [],
+      "results": {
+        "MA10双日基准": {
+          "totalReturnPct": -17.8,
+          "annualizedReturnPct": -6.3,
+          "maxDrawdownPct": -37.53,
+          "sharpe": -0.178,
+          "trades": 39,
+          "winRatePct": 30.77,
+          "profitFactor": 0.831,
+          "filteredSignalsSkipped": 0
+        },
+        "RSI48-67": {
+          "totalReturnPct": -6.52,
+          "annualizedReturnPct": -2.21,
+          "maxDrawdownPct": -28.23,
+          "sharpe": -0.031,
+          "trades": 29,
+          "winRatePct": 34.48,
+          "profitFactor": 0.939,
+          "filteredSignalsSkipped": 13
+        },
+        "RSI48-67+量比1.2-1.8": {
+          "totalReturnPct": 5.4,
+          "annualizedReturnPct": 1.76,
+          "maxDrawdownPct": -14.78,
+          "sharpe": 0.211,
+          "trades": 7,
+          "winRatePct": 42.86,
+          "profitFactor": 1.512,
+          "filteredSignalsSkipped": 38
+        },
+        "RSI48-67+换手比1.2-1.8": {
+          "totalReturnPct": 3.43,
+          "annualizedReturnPct": 1.13,
+          "maxDrawdownPct": -14.05,
+          "sharpe": 0.161,
+          "trades": 6,
+          "winRatePct": 33.33,
+          "profitFactor": 1.356,
+          "filteredSignalsSkipped": 39
+        },
+        "RSI48-67+量比及换手比1.2-1.8": {
+          "totalReturnPct": 3.43,
+          "annualizedReturnPct": 1.13,
+          "maxDrawdownPct": -14.05,
+          "sharpe": 0.161,
+          "trades": 6,
+          "winRatePct": 33.33,
+          "profitFactor": 1.356,
+          "filteredSignalsSkipped": 39
+        },
+        "RSI48-66+量比及换手比1.2-1.8": {
+          "totalReturnPct": 3.43,
+          "annualizedReturnPct": 1.13,
+          "maxDrawdownPct": -14.05,
+          "sharpe": 0.161,
+          "trades": 6,
+          "winRatePct": 33.33,
+          "profitFactor": 1.356,
+          "filteredSignalsSkipped": 39
+        },
+        "RSI47-67+量比1.3-1.8+换手比1.2-1.8+MACD柱改善": {
+          "totalReturnPct": 2.66,
+          "annualizedReturnPct": 0.88,
+          "maxDrawdownPct": -11.65,
+          "sharpe": 0.143,
+          "trades": 4,
+          "winRatePct": 25.0,
+          "profitFactor": 1.405,
+          "filteredSignalsSkipped": 41
+        },
+        "RSI48-67+量比及换手比1.2-1.8+MACD柱改善": {
+          "totalReturnPct": 3.43,
+          "annualizedReturnPct": 1.13,
+          "maxDrawdownPct": -14.05,
+          "sharpe": 0.161,
+          "trades": 6,
+          "winRatePct": 33.33,
+          "profitFactor": 1.356,
+          "filteredSignalsSkipped": 39
+        },
+        "RSI48-67+量比及换手比1.2-1.8+KDJ多头": {
+          "totalReturnPct": 3.43,
+          "annualizedReturnPct": 1.13,
+          "maxDrawdownPct": -14.05,
+          "sharpe": 0.161,
+          "trades": 6,
+          "winRatePct": 33.33,
+          "profitFactor": 1.356,
+          "filteredSignalsSkipped": 39
+        }
+      }
+    },
+    {
+      "code": "600036",
+      "name": "招商银行",
+      "bars": 760,
+      "start": "2023-11-13",
+      "end": "2026-12-29",
+      "turnoverCoveragePct": 100.0,
+      "status": "ELIGIBLE",
+      "qualityNotes": [],
+      "results": {
+        "MA10双日基准": {
+          "totalReturnPct": 41.66,
+          "annualizedReturnPct": 12.26,
+          "maxDrawdownPct": -16.94,
+          "sharpe": 0.725,
+          "trades": 40,
+          "winRatePct": 42.5,
+          "profitFactor": 1.932,
+          "filteredSignalsSkipped": 0
+        },
+        "RSI48-67": {
+          "totalReturnPct": -8.32,
+          "annualizedReturnPct": -2.84,
+          "maxDrawdownPct": -23.39,
+          "sharpe": -0.16,
+          "trades": 32,
+          "winRatePct": 34.38,
+          "profitFactor": 0.804,
+          "filteredSignalsSkipped": 9
+        },
+        "RSI48-67+量比1.2-1.8": {
+          "totalReturnPct": 4.97,
+          "annualizedReturnPct": 1.62,
+          "maxDrawdownPct": -10.97,
+          "sharpe": 0.24,
+          "trades": 8,
+          "winRatePct": 37.5,
+          "profitFactor": 1.699,
+          "filteredSignalsSkipped": 38
+        },
+        "RSI48-67+换手比1.2-1.8": {
+          "totalReturnPct": 2.64,
+          "annualizedReturnPct": 0.87,
+          "maxDrawdownPct": -12.95,
+          "sharpe": 0.15,
+          "trades": 7,
+          "winRatePct": 28.57,
+          "profitFactor": 1.398,
+          "filteredSignalsSkipped": 39
+        },
+        "RSI48-67+量比及换手比1.2-1.8": {
+          "totalReturnPct": 2.64,
+          "annualizedReturnPct": 0.87,
+          "maxDrawdownPct": -12.95,
+          "sharpe": 0.15,
+          "trades": 7,
+          "winRatePct": 28.57,
+          "profitFactor": 1.398,
+          "filteredSignalsSkipped": 39
+        },
+        "RSI48-66+量比及换手比1.2-1.8": {
+          "totalReturnPct": 2.64,
+          "annualizedReturnPct": 0.87,
+          "maxDrawdownPct": -12.95,
+          "sharpe": 0.15,
+          "trades": 7,
+          "winRatePct": 28.57,
+          "profitFactor": 1.398,
+          "filteredSignalsSkipped": 39
+        },
+        "RSI47-67+量比1.3-1.8+换手比1.2-1.8+MACD柱改善": {
+          "totalReturnPct": -2.51,
+          "annualizedReturnPct": -0.84,
+          "maxDrawdownPct": -10.18,
+          "sharpe": -0.121,
+          "trades": 4,
+          "winRatePct": 25.0,
+          "profitFactor": 0.532,
+          "filteredSignalsSkipped": 42
+        },
+        "RSI48-67+量比及换手比1.2-1.8+MACD柱改善": {
+          "totalReturnPct": 2.64,
+          "annualizedReturnPct": 0.87,
+          "maxDrawdownPct": -12.95,
+          "sharpe": 0.15,
+          "trades": 7,
+          "winRatePct": 28.57,
+          "profitFactor": 1.398,
+          "filteredSignalsSkipped": 39
+        },
+        "RSI48-67+量比及换手比1.2-1.8+KDJ多头": {
+          "totalReturnPct": 2.64,
+          "annualizedReturnPct": 0.87,
+          "maxDrawdownPct": -12.95,
+          "sharpe": 0.15,
+          "trades": 7,
+          "winRatePct": 28.57,
+          "profitFactor": 1.398,
+          "filteredSignalsSkipped": 39
+        }
+      }
+    },
+    {
+      "code": "601991",
+      "name": "大唐发电",
+      "bars": 760,
+      "start": "2023-11-13",
+      "end": "2026-12-29",
+      "turnoverCoveragePct": 100.0,
+      "status": "ELIGIBLE",
+      "qualityNotes": [],
+      "results": {
+        "MA10双日基准": {
+          "totalReturnPct": -28.75,
+          "annualizedReturnPct": -10.64,
+          "maxDrawdownPct": -57.54,
+          "sharpe": -0.149,
+          "trades": 37,
+          "winRatePct": 32.43,
+          "profitFactor": 0.976,
+          "filteredSignalsSkipped": 0
+        },
+        "RSI48-67": {
+          "totalReturnPct": -33.92,
+          "annualizedReturnPct": -12.85,
+          "maxDrawdownPct": -48.22,
+          "sharpe": -0.43,
+          "trades": 28,
+          "winRatePct": 32.14,
+          "profitFactor": 0.641,
+          "filteredSignalsSkipped": 10
+        },
+        "RSI48-67+量比1.2-1.8": {
+          "totalReturnPct": 7.73,
+          "annualizedReturnPct": 2.5,
+          "maxDrawdownPct": -20.27,
+          "sharpe": 0.237,
+          "trades": 13,
+          "winRatePct": 38.46,
+          "profitFactor": 1.353,
+          "filteredSignalsSkipped": 27
+        },
+        "RSI48-67+换手比1.2-1.8": {
+          "totalReturnPct": 7.73,
+          "annualizedReturnPct": 2.5,
+          "maxDrawdownPct": -20.27,
+          "sharpe": 0.237,
+          "trades": 13,
+          "winRatePct": 38.46,
+          "profitFactor": 1.353,
+          "filteredSignalsSkipped": 27
+        },
+        "RSI48-67+量比及换手比1.2-1.8": {
+          "totalReturnPct": 7.73,
+          "annualizedReturnPct": 2.5,
+          "maxDrawdownPct": -20.27,
+          "sharpe": 0.237,
+          "trades": 13,
+          "winRatePct": 38.46,
+          "profitFactor": 1.353,
+          "filteredSignalsSkipped": 27
+        },
+        "RSI48-66+量比及换手比1.2-1.8": {
+          "totalReturnPct": 7.73,
+          "annualizedReturnPct": 2.5,
+          "maxDrawdownPct": -20.27,
+          "sharpe": 0.237,
+          "trades": 13,
+          "winRatePct": 38.46,
+          "profitFactor": 1.353,
+          "filteredSignalsSkipped": 27
+        },
+        "RSI47-67+量比1.3-1.8+换手比1.2-1.8+MACD柱改善": {
+          "totalReturnPct": -17.54,
+          "annualizedReturnPct": -6.2,
+          "maxDrawdownPct": -20.78,
+          "sharpe": -0.474,
+          "trades": 8,
+          "winRatePct": 25.0,
+          "profitFactor": 0.294,
+          "filteredSignalsSkipped": 34
+        },
+        "RSI48-67+量比及换手比1.2-1.8+MACD柱改善": {
+          "totalReturnPct": 7.73,
+          "annualizedReturnPct": 2.5,
+          "maxDrawdownPct": -20.27,
+          "sharpe": 0.237,
+          "trades": 13,
+          "winRatePct": 38.46,
+          "profitFactor": 1.353,
+          "filteredSignalsSkipped": 27
+        },
+        "RSI48-67+量比及换手比1.2-1.8+KDJ多头": {
+          "totalReturnPct": 14.84,
+          "annualizedReturnPct": 4.7,
+          "maxDrawdownPct": -19.51,
+          "sharpe": 0.388,
+          "trades": 12,
+          "winRatePct": 41.67,
+          "profitFactor": 1.688,
+          "filteredSignalsSkipped": 28
+        }
+      }
+    },
+    {
+      "code": "600905",
+      "name": "三峡能源",
+      "bars": 760,
+      "start": "2023-11-13",
+      "end": "2026-12-29",
+      "turnoverCoveragePct": 100.0,
+      "status": "ELIGIBLE",
+      "qualityNotes": [],
+      "results": {
+        "MA10双日基准": {
+          "totalReturnPct": -29.86,
+          "annualizedReturnPct": -11.11,
+          "maxDrawdownPct": -34.24,
+          "sharpe": -0.91,
+          "trades": 41,
+          "winRatePct": 21.95,
+          "profitFactor": 0.412,
+          "filteredSignalsSkipped": 0
+        },
+        "RSI48-67": {
+          "totalReturnPct": -25.25,
+          "annualizedReturnPct": -9.21,
+          "maxDrawdownPct": -30.3,
+          "sharpe": -1.143,
+          "trades": 26,
+          "winRatePct": 19.23,
+          "profitFactor": 0.255,
+          "filteredSignalsSkipped": 16
+        },
+        "RSI48-67+量比1.2-1.8": {
+          "totalReturnPct": -14.86,
+          "annualizedReturnPct": -5.2,
+          "maxDrawdownPct": -18.43,
+          "sharpe": -0.936,
+          "trades": 10,
+          "winRatePct": 10.0,
+          "profitFactor": 0.159,
+          "filteredSignalsSkipped": 35
+        },
+        "RSI48-67+换手比1.2-1.8": {
+          "totalReturnPct": -11.11,
+          "annualizedReturnPct": -3.84,
+          "maxDrawdownPct": -14.84,
+          "sharpe": -0.729,
+          "trades": 10,
+          "winRatePct": 10.0,
+          "profitFactor": 0.205,
+          "filteredSignalsSkipped": 36
+        },
+        "RSI48-67+量比及换手比1.2-1.8": {
+          "totalReturnPct": -11.05,
+          "annualizedReturnPct": -3.81,
+          "maxDrawdownPct": -14.78,
+          "sharpe": -0.734,
+          "trades": 9,
+          "winRatePct": 11.11,
+          "profitFactor": 0.206,
+          "filteredSignalsSkipped": 37
+        },
+        "RSI48-66+量比及换手比1.2-1.8": {
+          "totalReturnPct": -11.05,
+          "annualizedReturnPct": -3.81,
+          "maxDrawdownPct": -14.78,
+          "sharpe": -0.734,
+          "trades": 9,
+          "winRatePct": 11.11,
+          "profitFactor": 0.206,
+          "filteredSignalsSkipped": 37
+        },
+        "RSI47-67+量比1.3-1.8+换手比1.2-1.8+MACD柱改善": {
+          "totalReturnPct": -9.0,
+          "annualizedReturnPct": -3.08,
+          "maxDrawdownPct": -12.81,
+          "sharpe": -0.575,
+          "trades": 7,
+          "winRatePct": 14.29,
+          "profitFactor": 0.244,
+          "filteredSignalsSkipped": 39
+        },
+        "RSI48-67+量比及换手比1.2-1.8+MACD柱改善": {
+          "totalReturnPct": -10.13,
+          "annualizedReturnPct": -3.48,
+          "maxDrawdownPct": -13.9,
+          "sharpe": -0.671,
+          "trades": 8,
+          "winRatePct": 12.5,
+          "profitFactor": 0.222,
+          "filteredSignalsSkipped": 38
+        },
+        "RSI48-67+量比及换手比1.2-1.8+KDJ多头": {
+          "totalReturnPct": -10.13,
+          "annualizedReturnPct": -3.48,
+          "maxDrawdownPct": -13.9,
+          "sharpe": -0.671,
+          "trades": 8,
+          "winRatePct": 12.5,
+          "profitFactor": 0.222,
+          "filteredSignalsSkipped": 38
+        }
+      }
+    },
+    {
+      "code": "601985",
+      "name": "中国核电",
+      "bars": 760,
+      "start": "2023-11-13",
+      "end": "2026-12-29",
+      "turnoverCoveragePct": 100.0,
+      "status": "ELIGIBLE",
+      "qualityNotes": [],
+      "results": {
+        "MA10双日基准": {
+          "totalReturnPct": -8.07,
+          "annualizedReturnPct": -2.75,
+          "maxDrawdownPct": -33.8,
+          "sharpe": -0.063,
+          "trades": 40,
+          "winRatePct": 35.0,
+          "profitFactor": 0.909,
+          "filteredSignalsSkipped": 0
+        },
+        "RSI48-67": {
+          "totalReturnPct": -4.43,
+          "annualizedReturnPct": -1.49,
+          "maxDrawdownPct": -38.25,
+          "sharpe": -0.016,
+          "trades": 31,
+          "winRatePct": 32.26,
+          "profitFactor": 0.956,
+          "filteredSignalsSkipped": 14
+        },
+        "RSI48-67+量比1.2-1.8": {
+          "totalReturnPct": -10.58,
+          "annualizedReturnPct": -3.65,
+          "maxDrawdownPct": -21.76,
+          "sharpe": -0.455,
+          "trades": 9,
+          "winRatePct": 11.11,
+          "profitFactor": 0.514,
+          "filteredSignalsSkipped": 41
+        },
+        "RSI48-67+换手比1.2-1.8": {
+          "totalReturnPct": -10.58,
+          "annualizedReturnPct": -3.65,
+          "maxDrawdownPct": -21.76,
+          "sharpe": -0.455,
+          "trades": 9,
+          "winRatePct": 11.11,
+          "profitFactor": 0.514,
+          "filteredSignalsSkipped": 41
+        },
+        "RSI48-67+量比及换手比1.2-1.8": {
+          "totalReturnPct": -10.58,
+          "annualizedReturnPct": -3.65,
+          "maxDrawdownPct": -21.76,
+          "sharpe": -0.455,
+          "trades": 9,
+          "winRatePct": 11.11,
+          "profitFactor": 0.514,
+          "filteredSignalsSkipped": 41
+        },
+        "RSI48-66+量比及换手比1.2-1.8": {
+          "totalReturnPct": -10.58,
+          "annualizedReturnPct": -3.65,
+          "maxDrawdownPct": -21.76,
+          "sharpe": -0.455,
+          "trades": 9,
+          "winRatePct": 11.11,
+          "profitFactor": 0.514,
+          "filteredSignalsSkipped": 41
+        },
+        "RSI47-67+量比1.3-1.8+换手比1.2-1.8+MACD柱改善": {
+          "totalReturnPct": -17.18,
+          "annualizedReturnPct": -6.07,
+          "maxDrawdownPct": -17.67,
+          "sharpe": -1.413,
+          "trades": 6,
+          "winRatePct": 0.0,
+          "profitFactor": null,
+          "filteredSignalsSkipped": 45
+        },
+        "RSI48-67+量比及换手比1.2-1.8+MACD柱改善": {
+          "totalReturnPct": -19.36,
+          "annualizedReturnPct": -6.89,
+          "maxDrawdownPct": -21.76,
+          "sharpe": -1.074,
+          "trades": 8,
+          "winRatePct": 0.0,
+          "profitFactor": null,
+          "filteredSignalsSkipped": 42
+        },
+        "RSI48-67+量比及换手比1.2-1.8+KDJ多头": {
+          "totalReturnPct": -10.58,
+          "annualizedReturnPct": -3.65,
+          "maxDrawdownPct": -21.76,
+          "sharpe": -0.455,
+          "trades": 9,
+          "winRatePct": 11.11,
+          "profitFactor": 0.514,
+          "filteredSignalsSkipped": 41
+        }
+      }
+    },
+    {
+      "code": "600025",
+      "name": "华能水电",
+      "bars": 760,
+      "start": "2023-11-13",
+      "end": "2026-12-29",
+      "turnoverCoveragePct": 100.0,
+      "status": "ELIGIBLE",
+      "qualityNotes": [],
+      "results": {
+        "MA10双日基准": {
+          "totalReturnPct": 23.8,
+          "annualizedReturnPct": 7.35,
+          "maxDrawdownPct": -20.59,
+          "sharpe": 0.535,
+          "trades": 37,
+          "winRatePct": 32.43,
+          "profitFactor": 1.457,
+          "filteredSignalsSkipped": 0
+        },
+        "RSI48-67": {
+          "totalReturnPct": 18.35,
+          "annualizedReturnPct": 5.75,
+          "maxDrawdownPct": -18.66,
+          "sharpe": 0.514,
+          "trades": 27,
+          "winRatePct": 33.33,
+          "profitFactor": 1.495,
+          "filteredSignalsSkipped": 12
+        },
+        "RSI48-67+量比1.2-1.8": {
+          "totalReturnPct": 18.0,
+          "annualizedReturnPct": 5.65,
+          "maxDrawdownPct": -8.97,
+          "sharpe": 0.763,
+          "trades": 8,
+          "winRatePct": 50.0,
+          "profitFactor": 3.063,
+          "filteredSignalsSkipped": 32
+        },
+        "RSI48-67+换手比1.2-1.8": {
+          "totalReturnPct": 15.92,
+          "annualizedReturnPct": 5.03,
+          "maxDrawdownPct": -10.58,
+          "sharpe": 0.666,
+          "trades": 9,
+          "winRatePct": 44.44,
+          "profitFactor": 2.539,
+          "filteredSignalsSkipped": 31
+        },
+        "RSI48-67+量比及换手比1.2-1.8": {
+          "totalReturnPct": 18.0,
+          "annualizedReturnPct": 5.65,
+          "maxDrawdownPct": -8.97,
+          "sharpe": 0.763,
+          "trades": 8,
+          "winRatePct": 50.0,
+          "profitFactor": 3.063,
+          "filteredSignalsSkipped": 32
+        },
+        "RSI48-66+量比及换手比1.2-1.8": {
+          "totalReturnPct": 18.0,
+          "annualizedReturnPct": 5.65,
+          "maxDrawdownPct": -8.97,
+          "sharpe": 0.763,
+          "trades": 8,
+          "winRatePct": 50.0,
+          "profitFactor": 3.063,
+          "filteredSignalsSkipped": 32
+        },
+        "RSI47-67+量比1.3-1.8+换手比1.2-1.8+MACD柱改善": {
+          "totalReturnPct": 5.21,
+          "annualizedReturnPct": 1.7,
+          "maxDrawdownPct": -8.86,
+          "sharpe": 0.337,
+          "trades": 5,
+          "winRatePct": 40.0,
+          "profitFactor": 1.861,
+          "filteredSignalsSkipped": 37
+        },
+        "RSI48-67+量比及换手比1.2-1.8+MACD柱改善": {
+          "totalReturnPct": 18.0,
+          "annualizedReturnPct": 5.65,
+          "maxDrawdownPct": -8.97,
+          "sharpe": 0.763,
+          "trades": 8,
+          "winRatePct": 50.0,
+          "profitFactor": 3.063,
+          "filteredSignalsSkipped": 32
+        },
+        "RSI48-67+量比及换手比1.2-1.8+KDJ多头": {
+          "totalReturnPct": 3.67,
+          "annualizedReturnPct": 1.2,
+          "maxDrawdownPct": -10.6,
+          "sharpe": 0.23,
+          "trades": 6,
+          "winRatePct": 33.33,
+          "profitFactor": 1.485,
+          "filteredSignalsSkipped": 36
+        }
+      }
+    },
+    {
+      "code": "003816",
+      "name": "中国广核",
+      "bars": 760,
+      "start": "2023-11-13",
+      "end": "2026-12-29",
+      "turnoverCoveragePct": 100.0,
+      "status": "ELIGIBLE",
+      "qualityNotes": [],
+      "results": {
+        "MA10双日基准": {
+          "totalReturnPct": -31.04,
+          "annualizedReturnPct": -11.61,
+          "maxDrawdownPct": -49.79,
+          "sharpe": -0.503,
+          "trades": 42,
+          "winRatePct": 33.33,
+          "profitFactor": 0.591,
+          "filteredSignalsSkipped": 0
+        },
+        "RSI48-67": {
+          "totalReturnPct": -33.34,
+          "annualizedReturnPct": -12.6,
+          "maxDrawdownPct": -49.84,
+          "sharpe": -0.74,
+          "trades": 31,
+          "winRatePct": 29.03,
+          "profitFactor": 0.464,
+          "filteredSignalsSkipped": 12
+        },
+        "RSI48-67+量比1.2-1.8": {
+          "totalReturnPct": -7.77,
+          "annualizedReturnPct": -2.65,
+          "maxDrawdownPct": -25.57,
+          "sharpe": -0.187,
+          "trades": 11,
+          "winRatePct": 27.27,
+          "profitFactor": 0.689,
+          "filteredSignalsSkipped": 36
+        },
+        "RSI48-67+换手比1.2-1.8": {
+          "totalReturnPct": -7.77,
+          "annualizedReturnPct": -2.65,
+          "maxDrawdownPct": -25.57,
+          "sharpe": -0.187,
+          "trades": 11,
+          "winRatePct": 27.27,
+          "profitFactor": 0.689,
+          "filteredSignalsSkipped": 36
+        },
+        "RSI48-67+量比及换手比1.2-1.8": {
+          "totalReturnPct": -7.77,
+          "annualizedReturnPct": -2.65,
+          "maxDrawdownPct": -25.57,
+          "sharpe": -0.187,
+          "trades": 11,
+          "winRatePct": 27.27,
+          "profitFactor": 0.689,
+          "filteredSignalsSkipped": 36
+        },
+        "RSI48-66+量比及换手比1.2-1.8": {
+          "totalReturnPct": -7.46,
+          "annualizedReturnPct": -2.54,
+          "maxDrawdownPct": -22.32,
+          "sharpe": -0.221,
+          "trades": 9,
+          "winRatePct": 22.22,
+          "profitFactor": 0.62,
+          "filteredSignalsSkipped": 40
+        },
+        "RSI47-67+量比1.3-1.8+换手比1.2-1.8+MACD柱改善": {
+          "totalReturnPct": -6.88,
+          "annualizedReturnPct": -2.34,
+          "maxDrawdownPct": -13.8,
+          "sharpe": -0.246,
+          "trades": 7,
+          "winRatePct": 28.57,
+          "profitFactor": 0.615,
+          "filteredSignalsSkipped": 40
+        },
+        "RSI48-67+量比及换手比1.2-1.8+MACD柱改善": {
+          "totalReturnPct": -7.77,
+          "annualizedReturnPct": -2.65,
+          "maxDrawdownPct": -25.57,
+          "sharpe": -0.187,
+          "trades": 11,
+          "winRatePct": 27.27,
+          "profitFactor": 0.689,
+          "filteredSignalsSkipped": 36
+        },
+        "RSI48-67+量比及换手比1.2-1.8+KDJ多头": {
+          "totalReturnPct": -4.97,
+          "annualizedReturnPct": -1.68,
+          "maxDrawdownPct": -25.4,
+          "sharpe": -0.098,
+          "trades": 10,
+          "winRatePct": 30.0,
+          "profitFactor": 0.79,
+          "filteredSignalsSkipped": 37
+        }
+      }
+    },
+    {
+      "code": "001376",
+      "name": "百通能源",
+      "bars": 760,
+      "start": "2023-11-13",
+      "end": "2026-12-29",
+      "turnoverCoveragePct": 100.0,
+      "status": "ELIGIBLE",
+      "qualityNotes": [],
+      "results": {
+        "MA10双日基准": {
+          "totalReturnPct": -59.33,
+          "annualizedReturnPct": -25.82,
+          "maxDrawdownPct": -61.45,
+          "sharpe": -0.613,
+          "trades": 37,
+          "winRatePct": 35.14,
+          "profitFactor": 0.523,
+          "filteredSignalsSkipped": 0
+        },
+        "RSI48-67": {
+          "totalReturnPct": -24.3,
+          "annualizedReturnPct": -8.83,
+          "maxDrawdownPct": -42.98,
+          "sharpe": -0.123,
+          "trades": 19,
+          "winRatePct": 52.63,
+          "profitFactor": 0.798,
+          "filteredSignalsSkipped": 20
+        },
+        "RSI48-67+量比1.2-1.8": {
+          "totalReturnPct": 22.01,
+          "annualizedReturnPct": 6.83,
+          "maxDrawdownPct": -16.94,
+          "sharpe": 0.499,
+          "trades": 5,
+          "winRatePct": 60.0,
+          "profitFactor": 5.032,
+          "filteredSignalsSkipped": 39
+        },
+        "RSI48-67+换手比1.2-1.8": {
+          "totalReturnPct": 22.01,
+          "annualizedReturnPct": 6.83,
+          "maxDrawdownPct": -16.94,
+          "sharpe": 0.499,
+          "trades": 5,
+          "winRatePct": 60.0,
+          "profitFactor": 5.032,
+          "filteredSignalsSkipped": 39
+        },
+        "RSI48-67+量比及换手比1.2-1.8": {
+          "totalReturnPct": 22.01,
+          "annualizedReturnPct": 6.83,
+          "maxDrawdownPct": -16.94,
+          "sharpe": 0.499,
+          "trades": 5,
+          "winRatePct": 60.0,
+          "profitFactor": 5.032,
+          "filteredSignalsSkipped": 39
+        },
+        "RSI48-66+量比及换手比1.2-1.8": {
+          "totalReturnPct": 22.01,
+          "annualizedReturnPct": 6.83,
+          "maxDrawdownPct": -16.94,
+          "sharpe": 0.499,
+          "trades": 5,
+          "winRatePct": 60.0,
+          "profitFactor": 5.032,
+          "filteredSignalsSkipped": 39
+        },
+        "RSI47-67+量比1.3-1.8+换手比1.2-1.8+MACD柱改善": {
+          "totalReturnPct": 22.01,
+          "annualizedReturnPct": 6.83,
+          "maxDrawdownPct": -16.94,
+          "sharpe": 0.499,
+          "trades": 5,
+          "winRatePct": 60.0,
+          "profitFactor": 5.032,
+          "filteredSignalsSkipped": 39
+        },
+        "RSI48-67+量比及换手比1.2-1.8+MACD柱改善": {
+          "totalReturnPct": 22.01,
+          "annualizedReturnPct": 6.83,
+          "maxDrawdownPct": -16.94,
+          "sharpe": 0.499,
+          "trades": 5,
+          "winRatePct": 60.0,
+          "profitFactor": 5.032,
+          "filteredSignalsSkipped": 39
+        },
+        "RSI48-67+量比及换手比1.2-1.8+KDJ多头": {
+          "totalReturnPct": 22.01,
+          "annualizedReturnPct": 6.83,
+          "maxDrawdownPct": -16.94,
+          "sharpe": 0.499,
+          "trades": 5,
+          "winRatePct": 60.0,
+          "profitFactor": 5.032,
+          "filteredSignalsSkipped": 39
+        }
+      }
+    },
+    {
+      "code": "600900",
+      "name": "长江电力",
+      "bars": 760,
+      "start": "2023-11-13",
+      "end": "2026-12-29",
+      "turnoverCoveragePct": 100.0,
+      "status": "ELIGIBLE",
+      "qualityNotes": [],
+      "results": {
+        "MA10双日基准": {
+          "totalReturnPct": 16.28,
+          "annualizedReturnPct": 5.13,
+          "maxDrawdownPct": -13.32,
+          "sharpe": 0.472,
+          "trades": 37,
+          "winRatePct": 37.84,
+          "profitFactor": 1.437,
+          "filteredSignalsSkipped": 0
+        },
+        "RSI48-67": {
+          "totalReturnPct": 13.92,
+          "annualizedReturnPct": 4.42,
+          "maxDrawdownPct": -12.55,
+          "sharpe": 0.449,
+          "trades": 32,
+          "winRatePct": 40.62,
+          "profitFactor": 1.485,
+          "filteredSignalsSkipped": 7
+        },
+        "RSI48-67+量比1.2-1.8": {
+          "totalReturnPct": 13.28,
+          "annualizedReturnPct": 4.23,
+          "maxDrawdownPct": -6.27,
+          "sharpe": 0.623,
+          "trades": 7,
+          "winRatePct": 71.43,
+          "profitFactor": 3.834,
+          "filteredSignalsSkipped": 38
+        },
+        "RSI48-67+换手比1.2-1.8": {
+          "totalReturnPct": 13.28,
+          "annualizedReturnPct": 4.23,
+          "maxDrawdownPct": -6.27,
+          "sharpe": 0.623,
+          "trades": 7,
+          "winRatePct": 71.43,
+          "profitFactor": 3.834,
+          "filteredSignalsSkipped": 38
+        },
+        "RSI48-67+量比及换手比1.2-1.8": {
+          "totalReturnPct": 13.28,
+          "annualizedReturnPct": 4.23,
+          "maxDrawdownPct": -6.27,
+          "sharpe": 0.623,
+          "trades": 7,
+          "winRatePct": 71.43,
+          "profitFactor": 3.834,
+          "filteredSignalsSkipped": 38
+        },
+        "RSI48-66+量比及换手比1.2-1.8": {
+          "totalReturnPct": 13.28,
+          "annualizedReturnPct": 4.23,
+          "maxDrawdownPct": -6.27,
+          "sharpe": 0.623,
+          "trades": 7,
+          "winRatePct": 71.43,
+          "profitFactor": 3.834,
+          "filteredSignalsSkipped": 38
+        },
+        "RSI47-67+量比1.3-1.8+换手比1.2-1.8+MACD柱改善": {
+          "totalReturnPct": -4.52,
+          "annualizedReturnPct": -1.52,
+          "maxDrawdownPct": -7.67,
+          "sharpe": -0.38,
+          "trades": 2,
+          "winRatePct": 0.0,
+          "profitFactor": null,
+          "filteredSignalsSkipped": 45
+        },
+        "RSI48-67+量比及换手比1.2-1.8+MACD柱改善": {
+          "totalReturnPct": 10.05,
+          "annualizedReturnPct": 3.23,
+          "maxDrawdownPct": -6.27,
+          "sharpe": 0.507,
+          "trades": 6,
+          "winRatePct": 66.67,
+          "profitFactor": 3.189,
+          "filteredSignalsSkipped": 39
+        },
+        "RSI48-67+量比及换手比1.2-1.8+KDJ多头": {
+          "totalReturnPct": 13.28,
+          "annualizedReturnPct": 4.23,
+          "maxDrawdownPct": -6.27,
+          "sharpe": 0.623,
+          "trades": 7,
+          "winRatePct": 71.43,
+          "profitFactor": 3.834,
+          "filteredSignalsSkipped": 38
+        }
+      }
+    },
+    {
+      "code": "600886",
+      "name": "国投电力",
+      "bars": 760,
+      "start": "2023-11-13",
+      "end": "2026-12-29",
+      "turnoverCoveragePct": 100.0,
+      "status": "ELIGIBLE",
+      "qualityNotes": [],
+      "results": {
+        "MA10双日基准": {
+          "totalReturnPct": 23.98,
+          "annualizedReturnPct": 7.4,
+          "maxDrawdownPct": -19.65,
+          "sharpe": 0.512,
+          "trades": 35,
+          "winRatePct": 34.29,
+          "profitFactor": 1.524,
+          "filteredSignalsSkipped": 0
+        },
+        "RSI48-67": {
+          "totalReturnPct": 10.63,
+          "annualizedReturnPct": 3.41,
+          "maxDrawdownPct": -17.91,
+          "sharpe": 0.3,
+          "trades": 25,
+          "winRatePct": 36.0,
+          "profitFactor": 1.341,
+          "filteredSignalsSkipped": 12
+        },
+        "RSI48-67+量比1.2-1.8": {
+          "totalReturnPct": -6.26,
+          "annualizedReturnPct": -2.12,
+          "maxDrawdownPct": -12.96,
+          "sharpe": -0.186,
+          "trades": 8,
+          "winRatePct": 25.0,
+          "profitFactor": 0.479,
+          "filteredSignalsSkipped": 34
+        },
+        "RSI48-67+换手比1.2-1.8": {
+          "totalReturnPct": -6.26,
+          "annualizedReturnPct": -2.12,
+          "maxDrawdownPct": -12.96,
+          "sharpe": -0.186,
+          "trades": 8,
+          "winRatePct": 25.0,
+          "profitFactor": 0.479,
+          "filteredSignalsSkipped": 34
+        },
+        "RSI48-67+量比及换手比1.2-1.8": {
+          "totalReturnPct": -6.26,
+          "annualizedReturnPct": -2.12,
+          "maxDrawdownPct": -12.96,
+          "sharpe": -0.186,
+          "trades": 8,
+          "winRatePct": 25.0,
+          "profitFactor": 0.479,
+          "filteredSignalsSkipped": 34
+        },
+        "RSI48-66+量比及换手比1.2-1.8": {
+          "totalReturnPct": -2.54,
+          "annualizedReturnPct": -0.85,
+          "maxDrawdownPct": -12.39,
+          "sharpe": -0.049,
+          "trades": 7,
+          "winRatePct": 28.57,
+          "profitFactor": 0.707,
+          "filteredSignalsSkipped": 35
+        },
+        "RSI47-67+量比1.3-1.8+换手比1.2-1.8+MACD柱改善": {
+          "totalReturnPct": -2.99,
+          "annualizedReturnPct": -1.0,
+          "maxDrawdownPct": -9.48,
+          "sharpe": -0.058,
+          "trades": 8,
+          "winRatePct": 37.5,
+          "profitFactor": 0.772,
+          "filteredSignalsSkipped": 34
+        },
+        "RSI48-67+量比及换手比1.2-1.8+MACD柱改善": {
+          "totalReturnPct": -6.26,
+          "annualizedReturnPct": -2.12,
+          "maxDrawdownPct": -12.96,
+          "sharpe": -0.186,
+          "trades": 8,
+          "winRatePct": 25.0,
+          "profitFactor": 0.479,
+          "filteredSignalsSkipped": 34
+        },
+        "RSI48-67+量比及换手比1.2-1.8+KDJ多头": {
+          "totalReturnPct": -6.26,
+          "annualizedReturnPct": -2.12,
+          "maxDrawdownPct": -12.96,
+          "sharpe": -0.186,
+          "trades": 8,
+          "winRatePct": 25.0,
+          "profitFactor": 0.479,
+          "filteredSignalsSkipped": 34
+        }
+      }
+    },
+    {
+      "code": "601699",
+      "name": "潞安环能",
+      "bars": 760,
+      "start": "2023-11-13",
+      "end": "2026-12-29",
+      "turnoverCoveragePct": 100.0,
+      "status": "ELIGIBLE",
+      "qualityNotes": [],
+      "results": {
+        "MA10双日基准": {
+          "totalReturnPct": 24.09,
+          "annualizedReturnPct": 7.43,
+          "maxDrawdownPct": -33.72,
+          "sharpe": 0.391,
+          "trades": 31,
+          "winRatePct": 32.26,
+          "profitFactor": 1.463,
+          "filteredSignalsSkipped": 0
+        },
+        "RSI48-67": {
+          "totalReturnPct": -12.51,
+          "annualizedReturnPct": -4.34,
+          "maxDrawdownPct": -39.64,
+          "sharpe": -0.077,
+          "trades": 22,
+          "winRatePct": 31.82,
+          "profitFactor": 0.821,
+          "filteredSignalsSkipped": 12
+        },
+        "RSI48-67+量比1.2-1.8": {
+          "totalReturnPct": 0.6,
+          "annualizedReturnPct": 0.2,
+          "maxDrawdownPct": -24.49,
+          "sharpe": 0.085,
+          "trades": 8,
+          "winRatePct": 50.0,
+          "profitFactor": 1.101,
+          "filteredSignalsSkipped": 30
+        },
+        "RSI48-67+换手比1.2-1.8": {
+          "totalReturnPct": 0.6,
+          "annualizedReturnPct": 0.2,
+          "maxDrawdownPct": -24.49,
+          "sharpe": 0.085,
+          "trades": 8,
+          "winRatePct": 50.0,
+          "profitFactor": 1.101,
+          "filteredSignalsSkipped": 30
+        },
+        "RSI48-67+量比及换手比1.2-1.8": {
+          "totalReturnPct": 0.6,
+          "annualizedReturnPct": 0.2,
+          "maxDrawdownPct": -24.49,
+          "sharpe": 0.085,
+          "trades": 8,
+          "winRatePct": 50.0,
+          "profitFactor": 1.101,
+          "filteredSignalsSkipped": 30
+        },
+        "RSI48-66+量比及换手比1.2-1.8": {
+          "totalReturnPct": 0.6,
+          "annualizedReturnPct": 0.2,
+          "maxDrawdownPct": -24.49,
+          "sharpe": 0.085,
+          "trades": 8,
+          "winRatePct": 50.0,
+          "profitFactor": 1.101,
+          "filteredSignalsSkipped": 30
+        },
+        "RSI47-67+量比1.3-1.8+换手比1.2-1.8+MACD柱改善": {
+          "totalReturnPct": -12.04,
+          "annualizedReturnPct": -4.17,
+          "maxDrawdownPct": -16.2,
+          "sharpe": -0.502,
+          "trades": 4,
+          "winRatePct": 25.0,
+          "profitFactor": 0.231,
+          "filteredSignalsSkipped": 37
+        },
+        "RSI48-67+量比及换手比1.2-1.8+MACD柱改善": {
+          "totalReturnPct": -6.31,
+          "annualizedReturnPct": -2.14,
+          "maxDrawdownPct": -25.26,
+          "sharpe": -0.082,
+          "trades": 8,
+          "winRatePct": 50.0,
+          "profitFactor": 0.702,
+          "filteredSignalsSkipped": 31
+        },
+        "RSI48-67+量比及换手比1.2-1.8+KDJ多头": {
+          "totalReturnPct": -9.65,
+          "annualizedReturnPct": -3.31,
+          "maxDrawdownPct": -27.92,
+          "sharpe": -0.211,
+          "trades": 7,
+          "winRatePct": 42.86,
+          "profitFactor": 0.509,
+          "filteredSignalsSkipped": 33
+        }
+      }
+    },
+    {
+      "code": "601898",
+      "name": "中煤能源",
+      "bars": 760,
+      "start": "2023-11-13",
+      "end": "2026-12-29",
+      "turnoverCoveragePct": 100.0,
+      "status": "ELIGIBLE",
+      "qualityNotes": [],
+      "results": {
+        "MA10双日基准": {
+          "totalReturnPct": 6.22,
+          "annualizedReturnPct": 2.02,
+          "maxDrawdownPct": -32.86,
+          "sharpe": 0.213,
+          "trades": 37,
+          "winRatePct": 29.73,
+          "profitFactor": 1.203,
+          "filteredSignalsSkipped": 0
+        },
+        "RSI48-67": {
+          "totalReturnPct": 7.53,
+          "annualizedReturnPct": 2.44,
+          "maxDrawdownPct": -23.79,
+          "sharpe": 0.222,
+          "trades": 28,
+          "winRatePct": 25.0,
+          "profitFactor": 1.251,
+          "filteredSignalsSkipped": 12
+        },
+        "RSI48-67+量比1.2-1.8": {
+          "totalReturnPct": 19.81,
+          "annualizedReturnPct": 6.18,
+          "maxDrawdownPct": -8.1,
+          "sharpe": 0.602,
+          "trades": 5,
+          "winRatePct": 40.0,
+          "profitFactor": 4.717,
+          "filteredSignalsSkipped": 38
+        },
+        "RSI48-67+换手比1.2-1.8": {
+          "totalReturnPct": 19.81,
+          "annualizedReturnPct": 6.18,
+          "maxDrawdownPct": -8.1,
+          "sharpe": 0.602,
+          "trades": 5,
+          "winRatePct": 40.0,
+          "profitFactor": 4.717,
+          "filteredSignalsSkipped": 38
+        },
+        "RSI48-67+量比及换手比1.2-1.8": {
+          "totalReturnPct": 19.81,
+          "annualizedReturnPct": 6.18,
+          "maxDrawdownPct": -8.1,
+          "sharpe": 0.602,
+          "trades": 5,
+          "winRatePct": 40.0,
+          "profitFactor": 4.717,
+          "filteredSignalsSkipped": 38
+        },
+        "RSI48-66+量比及换手比1.2-1.8": {
+          "totalReturnPct": 19.81,
+          "annualizedReturnPct": 6.18,
+          "maxDrawdownPct": -8.1,
+          "sharpe": 0.602,
+          "trades": 5,
+          "winRatePct": 40.0,
+          "profitFactor": 4.717,
+          "filteredSignalsSkipped": 38
+        },
+        "RSI47-67+量比1.3-1.8+换手比1.2-1.8+MACD柱改善": {
+          "totalReturnPct": 19.25,
+          "annualizedReturnPct": 6.02,
+          "maxDrawdownPct": -8.1,
+          "sharpe": 0.612,
+          "trades": 4,
+          "winRatePct": 25.0,
+          "profitFactor": 4.634,
+          "filteredSignalsSkipped": 39
+        },
+        "RSI48-67+量比及换手比1.2-1.8+MACD柱改善": {
+          "totalReturnPct": 19.81,
+          "annualizedReturnPct": 6.18,
+          "maxDrawdownPct": -8.1,
+          "sharpe": 0.602,
+          "trades": 5,
+          "winRatePct": 40.0,
+          "profitFactor": 4.717,
+          "filteredSignalsSkipped": 38
+        },
+        "RSI48-67+量比及换手比1.2-1.8+KDJ多头": {
+          "totalReturnPct": 19.81,
+          "annualizedReturnPct": 6.18,
+          "maxDrawdownPct": -8.1,
+          "sharpe": 0.602,
+          "trades": 5,
+          "winRatePct": 40.0,
+          "profitFactor": 4.717,
+          "filteredSignalsSkipped": 38
+        }
+      }
+    },
+    {
+      "code": "601225",
+      "name": "陕西煤业",
+      "bars": 760,
+      "start": "2023-11-13",
+      "end": "2026-12-29",
+      "turnoverCoveragePct": 100.0,
+      "status": "ELIGIBLE",
+      "qualityNotes": [],
+      "results": {
+        "MA10双日基准": {
+          "totalReturnPct": -1.5,
+          "annualizedReturnPct": -0.5,
+          "maxDrawdownPct": -45.1,
+          "sharpe": 0.109,
+          "trades": 40,
+          "winRatePct": 35.0,
+          "profitFactor": 1.115,
+          "filteredSignalsSkipped": 0
+        },
+        "RSI48-67": {
+          "totalReturnPct": -3.93,
+          "annualizedReturnPct": -1.32,
+          "maxDrawdownPct": -40.31,
+          "sharpe": 0.036,
+          "trades": 28,
+          "winRatePct": 32.14,
+          "profitFactor": 1.093,
+          "filteredSignalsSkipped": 15
+        },
+        "RSI48-67+量比1.2-1.8": {
+          "totalReturnPct": -4.98,
+          "annualizedReturnPct": -1.68,
+          "maxDrawdownPct": -17.0,
+          "sharpe": -0.114,
+          "trades": 8,
+          "winRatePct": 25.0,
+          "profitFactor": 0.854,
+          "filteredSignalsSkipped": 41
+        },
+        "RSI48-67+换手比1.2-1.8": {
+          "totalReturnPct": -4.98,
+          "annualizedReturnPct": -1.68,
+          "maxDrawdownPct": -17.0,
+          "sharpe": -0.114,
+          "trades": 8,
+          "winRatePct": 25.0,
+          "profitFactor": 0.854,
+          "filteredSignalsSkipped": 41
+        },
+        "RSI48-67+量比及换手比1.2-1.8": {
+          "totalReturnPct": -4.98,
+          "annualizedReturnPct": -1.68,
+          "maxDrawdownPct": -17.0,
+          "sharpe": -0.114,
+          "trades": 8,
+          "winRatePct": 25.0,
+          "profitFactor": 0.854,
+          "filteredSignalsSkipped": 41
+        },
+        "RSI48-66+量比及换手比1.2-1.8": {
+          "totalReturnPct": -4.98,
+          "annualizedReturnPct": -1.68,
+          "maxDrawdownPct": -17.0,
+          "sharpe": -0.114,
+          "trades": 8,
+          "winRatePct": 25.0,
+          "profitFactor": 0.854,
+          "filteredSignalsSkipped": 41
+        },
+        "RSI47-67+量比1.3-1.8+换手比1.2-1.8+MACD柱改善": {
+          "totalReturnPct": 7.97,
+          "annualizedReturnPct": 2.58,
+          "maxDrawdownPct": -7.73,
+          "sharpe": 0.358,
+          "trades": 4,
+          "winRatePct": 50.0,
+          "profitFactor": 1.945,
+          "filteredSignalsSkipped": 45
+        },
+        "RSI48-67+量比及换手比1.2-1.8+MACD柱改善": {
+          "totalReturnPct": -4.98,
+          "annualizedReturnPct": -1.68,
+          "maxDrawdownPct": -17.0,
+          "sharpe": -0.114,
+          "trades": 8,
+          "winRatePct": 25.0,
+          "profitFactor": 0.854,
+          "filteredSignalsSkipped": 41
+        },
+        "RSI48-67+量比及换手比1.2-1.8+KDJ多头": {
+          "totalReturnPct": -2.84,
+          "annualizedReturnPct": -0.95,
+          "maxDrawdownPct": -17.0,
+          "sharpe": -0.043,
+          "trades": 7,
+          "winRatePct": 28.57,
+          "profitFactor": 0.948,
+          "filteredSignalsSkipped": 42
+        }
+      }
+    },
+    {
+      "code": "601088",
+      "name": "中国神华",
+      "bars": 760,
+      "start": "2023-10-30",
+      "end": "2026-12-29",
+      "turnoverCoveragePct": 100.0,
+      "status": "ELIGIBLE",
+      "qualityNotes": [],
+      "results": {
+        "MA10双日基准": {
+          "totalReturnPct": 20.16,
+          "annualizedReturnPct": 6.29,
+          "maxDrawdownPct": -19.9,
+          "sharpe": 0.38,
+          "trades": 39,
+          "winRatePct": 46.15,
+          "profitFactor": 1.339,
+          "filteredSignalsSkipped": 0
+        },
+        "RSI48-67": {
+          "totalReturnPct": -10.03,
+          "annualizedReturnPct": -3.45,
+          "maxDrawdownPct": -27.48,
+          "sharpe": -0.095,
+          "trades": 34,
+          "winRatePct": 41.18,
+          "profitFactor": 0.873,
+          "filteredSignalsSkipped": 7
+        },
+        "RSI48-67+量比1.2-1.8": {
+          "totalReturnPct": 3.94,
+          "annualizedReturnPct": 1.29,
+          "maxDrawdownPct": -15.32,
+          "sharpe": 0.188,
+          "trades": 7,
+          "winRatePct": 42.86,
+          "profitFactor": 1.35,
+          "filteredSignalsSkipped": 39
+        },
+        "RSI48-67+换手比1.2-1.8": {
+          "totalReturnPct": 3.94,
+          "annualizedReturnPct": 1.29,
+          "maxDrawdownPct": -15.32,
+          "sharpe": 0.188,
+          "trades": 7,
+          "winRatePct": 42.86,
+          "profitFactor": 1.35,
+          "filteredSignalsSkipped": 39
+        },
+        "RSI48-67+量比及换手比1.2-1.8": {
+          "totalReturnPct": 3.94,
+          "annualizedReturnPct": 1.29,
+          "maxDrawdownPct": -15.32,
+          "sharpe": 0.188,
+          "trades": 7,
+          "winRatePct": 42.86,
+          "profitFactor": 1.35,
+          "filteredSignalsSkipped": 39
+        },
+        "RSI48-66+量比及换手比1.2-1.8": {
+          "totalReturnPct": 3.94,
+          "annualizedReturnPct": 1.29,
+          "maxDrawdownPct": -15.32,
+          "sharpe": 0.188,
+          "trades": 7,
+          "winRatePct": 42.86,
+          "profitFactor": 1.35,
+          "filteredSignalsSkipped": 39
+        },
+        "RSI47-67+量比1.3-1.8+换手比1.2-1.8+MACD柱改善": {
+          "totalReturnPct": 1.25,
+          "annualizedReturnPct": 0.41,
+          "maxDrawdownPct": -10.93,
+          "sharpe": 0.091,
+          "trades": 4,
+          "winRatePct": 50.0,
+          "profitFactor": 1.23,
+          "filteredSignalsSkipped": 43
+        },
+        "RSI48-67+量比及换手比1.2-1.8+MACD柱改善": {
+          "totalReturnPct": 6.61,
+          "annualizedReturnPct": 2.15,
+          "maxDrawdownPct": -13.14,
+          "sharpe": 0.284,
+          "trades": 6,
+          "winRatePct": 50.0,
+          "profitFactor": 1.646,
+          "filteredSignalsSkipped": 40
+        },
+        "RSI48-67+量比及换手比1.2-1.8+KDJ多头": {
+          "totalReturnPct": 9.35,
+          "annualizedReturnPct": 3.01,
+          "maxDrawdownPct": -10.91,
+          "sharpe": 0.393,
+          "trades": 5,
+          "winRatePct": 60.0,
+          "profitFactor": 2.108,
+          "filteredSignalsSkipped": 41
+        }
+      }
+    },
+    {
+      "code": "600938",
+      "name": "中国海油",
+      "bars": 760,
+      "start": "2023-11-13",
+      "end": "2026-12-29",
+      "turnoverCoveragePct": 100.0,
+      "status": "ELIGIBLE",
+      "qualityNotes": [],
+      "results": {
+        "MA10双日基准": {
+          "totalReturnPct": 58.36,
+          "annualizedReturnPct": 16.49,
+          "maxDrawdownPct": -27.72,
+          "sharpe": 0.669,
+          "trades": 37,
+          "winRatePct": 40.54,
+          "profitFactor": 1.771,
+          "filteredSignalsSkipped": 0
+        },
+        "RSI48-67": {
+          "totalReturnPct": -12.21,
+          "annualizedReturnPct": -4.23,
+          "maxDrawdownPct": -29.17,
+          "sharpe": -0.134,
+          "trades": 26,
+          "winRatePct": 30.77,
+          "profitFactor": 0.884,
+          "filteredSignalsSkipped": 11
+        },
+        "RSI48-67+量比1.2-1.8": {
+          "totalReturnPct": 25.9,
+          "annualizedReturnPct": 7.95,
+          "maxDrawdownPct": -13.96,
+          "sharpe": 0.598,
+          "trades": 10,
+          "winRatePct": 40.0,
+          "profitFactor": 2.717,
+          "filteredSignalsSkipped": 30
+        },
+        "RSI48-67+换手比1.2-1.8": {
+          "totalReturnPct": 25.9,
+          "annualizedReturnPct": 7.95,
+          "maxDrawdownPct": -13.96,
+          "sharpe": 0.598,
+          "trades": 10,
+          "winRatePct": 40.0,
+          "profitFactor": 2.717,
+          "filteredSignalsSkipped": 30
+        },
+        "RSI48-67+量比及换手比1.2-1.8": {
+          "totalReturnPct": 25.9,
+          "annualizedReturnPct": 7.95,
+          "maxDrawdownPct": -13.96,
+          "sharpe": 0.598,
+          "trades": 10,
+          "winRatePct": 40.0,
+          "profitFactor": 2.717,
+          "filteredSignalsSkipped": 30
+        },
+        "RSI48-66+量比及换手比1.2-1.8": {
+          "totalReturnPct": 25.9,
+          "annualizedReturnPct": 7.95,
+          "maxDrawdownPct": -13.96,
+          "sharpe": 0.598,
+          "trades": 10,
+          "winRatePct": 40.0,
+          "profitFactor": 2.717,
+          "filteredSignalsSkipped": 30
+        },
+        "RSI47-67+量比1.3-1.8+换手比1.2-1.8+MACD柱改善": {
+          "totalReturnPct": 43.6,
+          "annualizedReturnPct": 12.77,
+          "maxDrawdownPct": -10.35,
+          "sharpe": 1.011,
+          "trades": 7,
+          "winRatePct": 57.14,
+          "profitFactor": 15.442,
+          "filteredSignalsSkipped": 34
+        },
+        "RSI48-67+量比及换手比1.2-1.8+MACD柱改善": {
+          "totalReturnPct": 25.96,
+          "annualizedReturnPct": 7.96,
+          "maxDrawdownPct": -13.96,
+          "sharpe": 0.603,
+          "trades": 9,
+          "winRatePct": 44.44,
+          "profitFactor": 2.725,
+          "filteredSignalsSkipped": 31
+        },
+        "RSI48-67+量比及换手比1.2-1.8+KDJ多头": {
+          "totalReturnPct": 25.96,
+          "annualizedReturnPct": 7.96,
+          "maxDrawdownPct": -13.96,
+          "sharpe": 0.603,
+          "trades": 9,
+          "winRatePct": 44.44,
+          "profitFactor": 2.725,
+          "filteredSignalsSkipped": 31
+        }
+      }
+    },
+    {
+      "code": "000157",
+      "name": "中联重科",
+      "bars": 760,
+      "start": "2023-11-13",
+      "end": "2026-12-29",
+      "turnoverCoveragePct": 100.0,
+      "status": "ELIGIBLE",
+      "qualityNotes": [],
+      "results": {
+        "MA10双日基准": {
+          "totalReturnPct": 9.1,
+          "annualizedReturnPct": 2.93,
+          "maxDrawdownPct": -36.47,
+          "sharpe": 0.241,
+          "trades": 37,
+          "winRatePct": 35.14,
+          "profitFactor": 1.203,
+          "filteredSignalsSkipped": 0
+        },
+        "RSI48-67": {
+          "totalReturnPct": 0.3,
+          "annualizedReturnPct": 0.1,
+          "maxDrawdownPct": -26.34,
+          "sharpe": 0.098,
+          "trades": 27,
+          "winRatePct": 37.04,
+          "profitFactor": 1.067,
+          "filteredSignalsSkipped": 10
+        },
+        "RSI48-67+量比1.2-1.8": {
+          "totalReturnPct": -5.23,
+          "annualizedReturnPct": -1.77,
+          "maxDrawdownPct": -15.67,
+          "sharpe": -0.119,
+          "trades": 10,
+          "winRatePct": 20.0,
+          "profitFactor": 0.79,
+          "filteredSignalsSkipped": 34
+        },
+        "RSI48-67+换手比1.2-1.8": {
+          "totalReturnPct": -5.23,
+          "annualizedReturnPct": -1.77,
+          "maxDrawdownPct": -15.67,
+          "sharpe": -0.119,
+          "trades": 10,
+          "winRatePct": 20.0,
+          "profitFactor": 0.79,
+          "filteredSignalsSkipped": 34
+        },
+        "RSI48-67+量比及换手比1.2-1.8": {
+          "totalReturnPct": -5.23,
+          "annualizedReturnPct": -1.77,
+          "maxDrawdownPct": -15.67,
+          "sharpe": -0.119,
+          "trades": 10,
+          "winRatePct": 20.0,
+          "profitFactor": 0.79,
+          "filteredSignalsSkipped": 34
+        },
+        "RSI48-66+量比及换手比1.2-1.8": {
+          "totalReturnPct": -5.23,
+          "annualizedReturnPct": -1.77,
+          "maxDrawdownPct": -15.67,
+          "sharpe": -0.119,
+          "trades": 10,
+          "winRatePct": 20.0,
+          "profitFactor": 0.79,
+          "filteredSignalsSkipped": 34
+        },
+        "RSI47-67+量比1.3-1.8+换手比1.2-1.8+MACD柱改善": {
+          "totalReturnPct": 1.5,
+          "annualizedReturnPct": 0.49,
+          "maxDrawdownPct": -11.36,
+          "sharpe": 0.099,
+          "trades": 6,
+          "winRatePct": 33.33,
+          "profitFactor": 1.191,
+          "filteredSignalsSkipped": 39
+        },
+        "RSI48-67+量比及换手比1.2-1.8+MACD柱改善": {
+          "totalReturnPct": -5.23,
+          "annualizedReturnPct": -1.77,
+          "maxDrawdownPct": -15.67,
+          "sharpe": -0.119,
+          "trades": 10,
+          "winRatePct": 20.0,
+          "profitFactor": 0.79,
+          "filteredSignalsSkipped": 34
+        },
+        "RSI48-67+量比及换手比1.2-1.8+KDJ多头": {
+          "totalReturnPct": -5.23,
+          "annualizedReturnPct": -1.77,
+          "maxDrawdownPct": -15.67,
+          "sharpe": -0.119,
+          "trades": 10,
+          "winRatePct": 20.0,
+          "profitFactor": 0.79,
+          "filteredSignalsSkipped": 34
+        }
+      }
+    },
+    {
+      "code": "600066",
+      "name": "宇通客车",
+      "bars": 760,
+      "start": "2023-11-13",
+      "end": "2026-12-29",
+      "turnoverCoveragePct": 100.0,
+      "status": "ELIGIBLE",
+      "qualityNotes": [],
+      "results": {
+        "MA10双日基准": {
+          "totalReturnPct": 98.08,
+          "annualizedReturnPct": 25.47,
+          "maxDrawdownPct": -25.1,
+          "sharpe": 0.838,
+          "trades": 36,
+          "winRatePct": 44.44,
+          "profitFactor": 1.933,
+          "filteredSignalsSkipped": 0
+        },
+        "RSI48-67": {
+          "totalReturnPct": 31.23,
+          "annualizedReturnPct": 9.44,
+          "maxDrawdownPct": -26.42,
+          "sharpe": 0.481,
+          "trades": 25,
+          "winRatePct": 44.0,
+          "profitFactor": 1.587,
+          "filteredSignalsSkipped": 14
+        },
+        "RSI48-67+量比1.2-1.8": {
+          "totalReturnPct": 70.25,
+          "annualizedReturnPct": 19.32,
+          "maxDrawdownPct": -14.41,
+          "sharpe": 0.983,
+          "trades": 9,
+          "winRatePct": 77.78,
+          "profitFactor": 6.889,
+          "filteredSignalsSkipped": 37
+        },
+        "RSI48-67+换手比1.2-1.8": {
+          "totalReturnPct": 70.25,
+          "annualizedReturnPct": 19.32,
+          "maxDrawdownPct": -14.41,
+          "sharpe": 0.983,
+          "trades": 9,
+          "winRatePct": 77.78,
+          "profitFactor": 6.889,
+          "filteredSignalsSkipped": 37
+        },
+        "RSI48-67+量比及换手比1.2-1.8": {
+          "totalReturnPct": 70.25,
+          "annualizedReturnPct": 19.32,
+          "maxDrawdownPct": -14.41,
+          "sharpe": 0.983,
+          "trades": 9,
+          "winRatePct": 77.78,
+          "profitFactor": 6.889,
+          "filteredSignalsSkipped": 37
+        },
+        "RSI48-66+量比及换手比1.2-1.8": {
+          "totalReturnPct": 82.23,
+          "annualizedReturnPct": 22.05,
+          "maxDrawdownPct": -9.6,
+          "sharpe": 1.107,
+          "trades": 8,
+          "winRatePct": 87.5,
+          "profitFactor": 20.546,
+          "filteredSignalsSkipped": 38
+        },
+        "RSI47-67+量比1.3-1.8+换手比1.2-1.8+MACD柱改善": {
+          "totalReturnPct": 70.25,
+          "annualizedReturnPct": 19.32,
+          "maxDrawdownPct": -14.41,
+          "sharpe": 0.983,
+          "trades": 9,
+          "winRatePct": 77.78,
+          "profitFactor": 6.889,
+          "filteredSignalsSkipped": 37
+        },
+        "RSI48-67+量比及换手比1.2-1.8+MACD柱改善": {
+          "totalReturnPct": 70.25,
+          "annualizedReturnPct": 19.32,
+          "maxDrawdownPct": -14.41,
+          "sharpe": 0.983,
+          "trades": 9,
+          "winRatePct": 77.78,
+          "profitFactor": 6.889,
+          "filteredSignalsSkipped": 37
+        },
+        "RSI48-67+量比及换手比1.2-1.8+KDJ多头": {
+          "totalReturnPct": 70.25,
+          "annualizedReturnPct": 19.32,
+          "maxDrawdownPct": -14.41,
+          "sharpe": 0.983,
+          "trades": 9,
+          "winRatePct": 77.78,
+          "profitFactor": 6.889,
+          "filteredSignalsSkipped": 37
+        }
+      }
+    },
+    {
+      "code": "600039",
+      "name": "四川路桥",
+      "bars": 760,
+      "start": "2023-11-13",
+      "end": "2026-12-29",
+      "turnoverCoveragePct": 100.0,
+      "status": "ELIGIBLE",
+      "qualityNotes": [],
+      "results": {
+        "MA10双日基准": {
+          "totalReturnPct": 17.74,
+          "annualizedReturnPct": 5.57,
+          "maxDrawdownPct": -32.41,
+          "sharpe": 0.336,
+          "trades": 35,
+          "winRatePct": 42.86,
+          "profitFactor": 1.379,
+          "filteredSignalsSkipped": 0
+        },
+        "RSI48-67": {
+          "totalReturnPct": -8.2,
+          "annualizedReturnPct": -2.8,
+          "maxDrawdownPct": -20.96,
+          "sharpe": -0.059,
+          "trades": 25,
+          "winRatePct": 40.0,
+          "profitFactor": 0.885,
+          "filteredSignalsSkipped": 12
+        },
+        "RSI48-67+量比1.2-1.8": {
+          "totalReturnPct": -1.81,
+          "annualizedReturnPct": -0.6,
+          "maxDrawdownPct": -9.63,
+          "sharpe": -0.016,
+          "trades": 3,
+          "winRatePct": 33.33,
+          "profitFactor": 0.952,
+          "filteredSignalsSkipped": 37
+        },
+        "RSI48-67+换手比1.2-1.8": {
+          "totalReturnPct": -0.4,
+          "annualizedReturnPct": -0.13,
+          "maxDrawdownPct": -9.52,
+          "sharpe": 0.038,
+          "trades": 4,
+          "winRatePct": 50.0,
+          "profitFactor": 1.063,
+          "filteredSignalsSkipped": 36
+        },
+        "RSI48-67+量比及换手比1.2-1.8": {
+          "totalReturnPct": -1.81,
+          "annualizedReturnPct": -0.6,
+          "maxDrawdownPct": -9.63,
+          "sharpe": -0.016,
+          "trades": 3,
+          "winRatePct": 33.33,
+          "profitFactor": 0.952,
+          "filteredSignalsSkipped": 37
+        },
+        "RSI48-66+量比及换手比1.2-1.8": {
+          "totalReturnPct": -1.81,
+          "annualizedReturnPct": -0.6,
+          "maxDrawdownPct": -9.63,
+          "sharpe": -0.016,
+          "trades": 3,
+          "winRatePct": 33.33,
+          "profitFactor": 0.952,
+          "filteredSignalsSkipped": 37
+        },
+        "RSI47-67+量比1.3-1.8+换手比1.2-1.8+MACD柱改善": {
+          "totalReturnPct": 7.78,
+          "annualizedReturnPct": 2.52,
+          "maxDrawdownPct": -9.63,
+          "sharpe": 0.375,
+          "trades": 2,
+          "winRatePct": 50.0,
+          "profitFactor": 3.049,
+          "filteredSignalsSkipped": 39
+        },
+        "RSI48-67+量比及换手比1.2-1.8+MACD柱改善": {
+          "totalReturnPct": -1.81,
+          "annualizedReturnPct": -0.6,
+          "maxDrawdownPct": -9.63,
+          "sharpe": -0.016,
+          "trades": 3,
+          "winRatePct": 33.33,
+          "profitFactor": 0.952,
+          "filteredSignalsSkipped": 37
+        },
+        "RSI48-67+量比及换手比1.2-1.8+KDJ多头": {
+          "totalReturnPct": -1.81,
+          "annualizedReturnPct": -0.6,
+          "maxDrawdownPct": -9.63,
+          "sharpe": -0.016,
+          "trades": 3,
+          "winRatePct": 33.33,
+          "profitFactor": 0.952,
+          "filteredSignalsSkipped": 37
+        }
+      }
+    },
+    {
+      "code": "000568",
+      "name": "泸州老窖",
+      "bars": 760,
+      "start": "2023-11-13",
+      "end": "2026-12-29",
+      "turnoverCoveragePct": 100.0,
+      "status": "ELIGIBLE",
+      "qualityNotes": [],
+      "results": {
+        "MA10双日基准": {
+          "totalReturnPct": -33.04,
+          "annualizedReturnPct": -12.47,
+          "maxDrawdownPct": -43.89,
+          "sharpe": -0.394,
+          "trades": 38,
+          "winRatePct": 26.32,
+          "profitFactor": 0.688,
+          "filteredSignalsSkipped": 0
+        },
+        "RSI48-67": {
+          "totalReturnPct": 1.2,
+          "annualizedReturnPct": 0.4,
+          "maxDrawdownPct": -28.03,
+          "sharpe": 0.132,
+          "trades": 22,
+          "winRatePct": 36.36,
+          "profitFactor": 1.122,
+          "filteredSignalsSkipped": 16
+        },
+        "RSI48-67+量比1.2-1.8": {
+          "totalReturnPct": -10.28,
+          "annualizedReturnPct": -3.54,
+          "maxDrawdownPct": -10.28,
+          "sharpe": -1.218,
+          "trades": 2,
+          "winRatePct": 0.0,
+          "profitFactor": null,
+          "filteredSignalsSkipped": 37
+        },
+        "RSI48-67+换手比1.2-1.8": {
+          "totalReturnPct": -10.28,
+          "annualizedReturnPct": -3.54,
+          "maxDrawdownPct": -10.28,
+          "sharpe": -1.218,
+          "trades": 2,
+          "winRatePct": 0.0,
+          "profitFactor": null,
+          "filteredSignalsSkipped": 37
+        },
+        "RSI48-67+量比及换手比1.2-1.8": {
+          "totalReturnPct": -10.28,
+          "annualizedReturnPct": -3.54,
+          "maxDrawdownPct": -10.28,
+          "sharpe": -1.218,
+          "trades": 2,
+          "winRatePct": 0.0,
+          "profitFactor": null,
+          "filteredSignalsSkipped": 37
+        },
+        "RSI48-66+量比及换手比1.2-1.8": {
+          "totalReturnPct": -10.28,
+          "annualizedReturnPct": -3.54,
+          "maxDrawdownPct": -10.28,
+          "sharpe": -1.218,
+          "trades": 2,
+          "winRatePct": 0.0,
+          "profitFactor": null,
+          "filteredSignalsSkipped": 37
+        },
+        "RSI47-67+量比1.3-1.8+换手比1.2-1.8+MACD柱改善": {
+          "totalReturnPct": -3.56,
+          "annualizedReturnPct": -1.2,
+          "maxDrawdownPct": -15.02,
+          "sharpe": -0.15,
+          "trades": 3,
+          "winRatePct": 33.33,
+          "profitFactor": 0.71,
+          "filteredSignalsSkipped": 36
+        },
+        "RSI48-67+量比及换手比1.2-1.8+MACD柱改善": {
+          "totalReturnPct": -10.28,
+          "annualizedReturnPct": -3.54,
+          "maxDrawdownPct": -10.28,
+          "sharpe": -1.218,
+          "trades": 2,
+          "winRatePct": 0.0,
+          "profitFactor": null,
+          "filteredSignalsSkipped": 37
+        },
+        "RSI48-67+量比及换手比1.2-1.8+KDJ多头": {
+          "totalReturnPct": -10.28,
+          "annualizedReturnPct": -3.54,
+          "maxDrawdownPct": -10.28,
+          "sharpe": -1.218,
+          "trades": 2,
+          "winRatePct": 0.0,
+          "profitFactor": null,
+          "filteredSignalsSkipped": 37
+        }
+      }
+    },
+    {
+      "code": "601668",
+      "name": "中国建筑",
+      "bars": 760,
+      "start": "2023-11-13",
+      "end": "2026-12-29",
+      "turnoverCoveragePct": 100.0,
+      "status": "ELIGIBLE",
+      "qualityNotes": [],
+      "results": {
+        "MA10双日基准": {
+          "totalReturnPct": -4.24,
+          "annualizedReturnPct": -1.43,
+          "maxDrawdownPct": -34.52,
+          "sharpe": 0.014,
+          "trades": 38,
+          "winRatePct": 26.32,
+          "profitFactor": 1.002,
+          "filteredSignalsSkipped": 0
+        },
+        "RSI48-67": {
+          "totalReturnPct": -13.05,
+          "annualizedReturnPct": -4.54,
+          "maxDrawdownPct": -24.05,
+          "sharpe": -0.35,
+          "trades": 24,
+          "winRatePct": 29.17,
+          "profitFactor": 0.68,
+          "filteredSignalsSkipped": 15
+        },
+        "RSI48-67+量比1.2-1.8": {
+          "totalReturnPct": 10.78,
+          "annualizedReturnPct": 3.46,
+          "maxDrawdownPct": -8.19,
+          "sharpe": 0.552,
+          "trades": 5,
+          "winRatePct": 60.0,
+          "profitFactor": 3.779,
+          "filteredSignalsSkipped": 35
+        },
+        "RSI48-67+换手比1.2-1.8": {
+          "totalReturnPct": 10.78,
+          "annualizedReturnPct": 3.46,
+          "maxDrawdownPct": -8.19,
+          "sharpe": 0.552,
+          "trades": 5,
+          "winRatePct": 60.0,
+          "profitFactor": 3.779,
+          "filteredSignalsSkipped": 35
+        },
+        "RSI48-67+量比及换手比1.2-1.8": {
+          "totalReturnPct": 10.78,
+          "annualizedReturnPct": 3.46,
+          "maxDrawdownPct": -8.19,
+          "sharpe": 0.552,
+          "trades": 5,
+          "winRatePct": 60.0,
+          "profitFactor": 3.779,
+          "filteredSignalsSkipped": 35
+        },
+        "RSI48-66+量比及换手比1.2-1.8": {
+          "totalReturnPct": 10.78,
+          "annualizedReturnPct": 3.46,
+          "maxDrawdownPct": -8.19,
+          "sharpe": 0.552,
+          "trades": 5,
+          "winRatePct": 60.0,
+          "profitFactor": 3.779,
+          "filteredSignalsSkipped": 35
+        },
+        "RSI47-67+量比1.3-1.8+换手比1.2-1.8+MACD柱改善": {
+          "totalReturnPct": 11.47,
+          "annualizedReturnPct": 3.67,
+          "maxDrawdownPct": -7.63,
+          "sharpe": 0.594,
+          "trades": 5,
+          "winRatePct": 60.0,
+          "profitFactor": 4.47,
+          "filteredSignalsSkipped": 35
+        },
+        "RSI48-67+量比及换手比1.2-1.8+MACD柱改善": {
+          "totalReturnPct": 10.78,
+          "annualizedReturnPct": 3.46,
+          "maxDrawdownPct": -8.19,
+          "sharpe": 0.552,
+          "trades": 5,
+          "winRatePct": 60.0,
+          "profitFactor": 3.779,
+          "filteredSignalsSkipped": 35
+        },
+        "RSI48-67+量比及换手比1.2-1.8+KDJ多头": {
+          "totalReturnPct": 10.78,
+          "annualizedReturnPct": 3.46,
+          "maxDrawdownPct": -8.19,
+          "sharpe": 0.552,
+          "trades": 5,
+          "winRatePct": 60.0,
+          "profitFactor": 3.779,
+          "filteredSignalsSkipped": 35
+        }
+      }
+    },
+    {
+      "code": "002049",
+      "name": "紫光国微",
+      "bars": 760,
+      "start": "2023-10-30",
+      "end": "2026-12-29",
+      "turnoverCoveragePct": 100.0,
+      "status": "ELIGIBLE",
+      "qualityNotes": [],
+      "results": {
+        "MA10双日基准": {
+          "totalReturnPct": 3.82,
+          "annualizedReturnPct": 1.25,
+          "maxDrawdownPct": -31.95,
+          "sharpe": 0.194,
+          "trades": 36,
+          "winRatePct": 30.56,
+          "profitFactor": 1.178,
+          "filteredSignalsSkipped": 0
+        },
+        "RSI48-67": {
+          "totalReturnPct": 15.69,
+          "annualizedReturnPct": 4.96,
+          "maxDrawdownPct": -32.01,
+          "sharpe": 0.313,
+          "trades": 22,
+          "winRatePct": 36.36,
+          "profitFactor": 1.385,
+          "filteredSignalsSkipped": 20
+        },
+        "RSI48-67+量比1.2-1.8": {
+          "totalReturnPct": -15.71,
+          "annualizedReturnPct": -5.52,
+          "maxDrawdownPct": -16.8,
+          "sharpe": -0.462,
+          "trades": 5,
+          "winRatePct": 20.0,
+          "profitFactor": 0.362,
+          "filteredSignalsSkipped": 40
+        },
+        "RSI48-67+换手比1.2-1.8": {
+          "totalReturnPct": -15.71,
+          "annualizedReturnPct": -5.52,
+          "maxDrawdownPct": -16.8,
+          "sharpe": -0.462,
+          "trades": 5,
+          "winRatePct": 20.0,
+          "profitFactor": 0.362,
+          "filteredSignalsSkipped": 40
+        },
+        "RSI48-67+量比及换手比1.2-1.8": {
+          "totalReturnPct": -15.71,
+          "annualizedReturnPct": -5.52,
+          "maxDrawdownPct": -16.8,
+          "sharpe": -0.462,
+          "trades": 5,
+          "winRatePct": 20.0,
+          "profitFactor": 0.362,
+          "filteredSignalsSkipped": 40
+        },
+        "RSI48-66+量比及换手比1.2-1.8": {
+          "totalReturnPct": -15.71,
+          "annualizedReturnPct": -5.52,
+          "maxDrawdownPct": -16.8,
+          "sharpe": -0.462,
+          "trades": 5,
+          "winRatePct": 20.0,
+          "profitFactor": 0.362,
+          "filteredSignalsSkipped": 40
+        },
+        "RSI47-67+量比1.3-1.8+换手比1.2-1.8+MACD柱改善": {
+          "totalReturnPct": 23.31,
+          "annualizedReturnPct": 7.2,
+          "maxDrawdownPct": -23.14,
+          "sharpe": 0.511,
+          "trades": 5,
+          "winRatePct": 40.0,
+          "profitFactor": 2.459,
+          "filteredSignalsSkipped": 39
+        },
+        "RSI48-67+量比及换手比1.2-1.8+MACD柱改善": {
+          "totalReturnPct": -22.62,
+          "annualizedReturnPct": -8.16,
+          "maxDrawdownPct": -23.15,
+          "sharpe": -0.873,
+          "trades": 4,
+          "winRatePct": 0.0,
+          "profitFactor": null,
+          "filteredSignalsSkipped": 42
+        },
+        "RSI48-67+量比及换手比1.2-1.8+KDJ多头": {
+          "totalReturnPct": -22.62,
+          "annualizedReturnPct": -8.16,
+          "maxDrawdownPct": -23.15,
+          "sharpe": -0.873,
+          "trades": 4,
+          "winRatePct": 0.0,
+          "profitFactor": null,
+          "filteredSignalsSkipped": 42
+        }
+      }
+    },
+    {
+      "code": "600930",
+      "name": "华电新能",
+      "bars": 355,
+      "start": "2025-07-16",
+      "end": "2026-12-29",
+      "turnoverCoveragePct": 100.0,
+      "status": "ELIGIBLE",
+      "qualityNotes": [],
+      "results": {
+        "MA10双日基准": {
+          "totalReturnPct": -21.98,
+          "annualizedReturnPct": -16.19,
+          "maxDrawdownPct": -27.22,
+          "sharpe": -0.891,
+          "trades": 17,
+          "winRatePct": 17.65,
+          "profitFactor": 0.261,
+          "filteredSignalsSkipped": 0
+        },
+        "RSI48-67": {
+          "totalReturnPct": -19.4,
+          "annualizedReturnPct": -14.23,
+          "maxDrawdownPct": -19.59,
+          "sharpe": -1.709,
+          "trades": 11,
+          "winRatePct": 9.09,
+          "profitFactor": 0.01,
+          "filteredSignalsSkipped": 8
+        },
+        "RSI48-67+量比1.2-1.8": {
+          "totalReturnPct": -10.25,
+          "annualizedReturnPct": -7.41,
+          "maxDrawdownPct": -14.81,
+          "sharpe": -1.021,
+          "trades": 4,
+          "winRatePct": 25.0,
+          "profitFactor": 0.019,
+          "filteredSignalsSkipped": 15
+        },
+        "RSI48-67+换手比1.2-1.8": {
+          "totalReturnPct": -10.25,
+          "annualizedReturnPct": -7.41,
+          "maxDrawdownPct": -14.81,
+          "sharpe": -1.021,
+          "trades": 4,
+          "winRatePct": 25.0,
+          "profitFactor": 0.019,
+          "filteredSignalsSkipped": 15
+        },
+        "RSI48-67+量比及换手比1.2-1.8": {
+          "totalReturnPct": -10.25,
+          "annualizedReturnPct": -7.41,
+          "maxDrawdownPct": -14.81,
+          "sharpe": -1.021,
+          "trades": 4,
+          "winRatePct": 25.0,
+          "profitFactor": 0.019,
+          "filteredSignalsSkipped": 15
+        },
+        "RSI48-66+量比及换手比1.2-1.8": {
+          "totalReturnPct": -10.25,
+          "annualizedReturnPct": -7.41,
+          "maxDrawdownPct": -14.81,
+          "sharpe": -1.021,
+          "trades": 4,
+          "winRatePct": 25.0,
+          "profitFactor": 0.019,
+          "filteredSignalsSkipped": 15
+        },
+        "RSI47-67+量比1.3-1.8+换手比1.2-1.8+MACD柱改善": {
+          "totalReturnPct": -10.25,
+          "annualizedReturnPct": -7.41,
+          "maxDrawdownPct": -14.81,
+          "sharpe": -1.021,
+          "trades": 4,
+          "winRatePct": 25.0,
+          "profitFactor": 0.019,
+          "filteredSignalsSkipped": 15
+        },
+        "RSI48-67+量比及换手比1.2-1.8+MACD柱改善": {
+          "totalReturnPct": -10.25,
+          "annualizedReturnPct": -7.41,
+          "maxDrawdownPct": -14.81,
+          "sharpe": -1.021,
+          "trades": 4,
+          "winRatePct": 25.0,
+          "profitFactor": 0.019,
+          "filteredSignalsSkipped": 15
+        },
+        "RSI48-67+量比及换手比1.2-1.8+KDJ多头": {
+          "totalReturnPct": -10.25,
+          "annualizedReturnPct": -7.41,
+          "maxDrawdownPct": -14.81,
+          "sharpe": -1.021,
+          "trades": 4,
+          "winRatePct": 25.0,
+          "profitFactor": 0.019,
+          "filteredSignalsSkipped": 15
+        }
+      }
+    },
+    {
+      "code": "300476",
+      "name": "胜宏科技",
+      "bars": 760,
+      "start": "2023-11-13",
+      "end": "2026-12-29",
+      "turnoverCoveragePct": 100.0,
+      "status": "ELIGIBLE",
+      "qualityNotes": [],
+      "results": {
+        "MA10双日基准": {
+          "totalReturnPct": 217.13,
+          "annualizedReturnPct": 46.7,
+          "maxDrawdownPct": -59.61,
+          "sharpe": 0.934,
+          "trades": 38,
+          "winRatePct": 39.47,
+          "profitFactor": 2.192,
+          "filteredSignalsSkipped": 0
+        },
+        "RSI48-67": {
+          "totalReturnPct": 148.73,
+          "annualizedReturnPct": 35.33,
+          "maxDrawdownPct": -46.48,
+          "sharpe": 0.86,
+          "trades": 26,
+          "winRatePct": 42.31,
+          "profitFactor": 2.371,
+          "filteredSignalsSkipped": 13
+        },
+        "RSI48-67+量比1.2-1.8": {
+          "totalReturnPct": 142.99,
+          "annualizedReturnPct": 34.28,
+          "maxDrawdownPct": -30.28,
+          "sharpe": 0.987,
+          "trades": 9,
+          "winRatePct": 66.67,
+          "profitFactor": 5.405,
+          "filteredSignalsSkipped": 33
+        },
+        "RSI48-67+换手比1.2-1.8": {
+          "totalReturnPct": 142.99,
+          "annualizedReturnPct": 34.28,
+          "maxDrawdownPct": -30.28,
+          "sharpe": 0.987,
+          "trades": 9,
+          "winRatePct": 66.67,
+          "profitFactor": 5.405,
+          "filteredSignalsSkipped": 33
+        },
+        "RSI48-67+量比及换手比1.2-1.8": {
+          "totalReturnPct": 142.99,
+          "annualizedReturnPct": 34.28,
+          "maxDrawdownPct": -30.28,
+          "sharpe": 0.987,
+          "trades": 9,
+          "winRatePct": 66.67,
+          "profitFactor": 5.405,
+          "filteredSignalsSkipped": 33
+        },
+        "RSI48-66+量比及换手比1.2-1.8": {
+          "totalReturnPct": 142.99,
+          "annualizedReturnPct": 34.28,
+          "maxDrawdownPct": -30.28,
+          "sharpe": 0.987,
+          "trades": 9,
+          "winRatePct": 66.67,
+          "profitFactor": 5.405,
+          "filteredSignalsSkipped": 33
+        },
+        "RSI47-67+量比1.3-1.8+换手比1.2-1.8+MACD柱改善": {
+          "totalReturnPct": 45.33,
+          "annualizedReturnPct": 13.22,
+          "maxDrawdownPct": -35.23,
+          "sharpe": 0.554,
+          "trades": 7,
+          "winRatePct": 57.14,
+          "profitFactor": 3.059,
+          "filteredSignalsSkipped": 36
+        },
+        "RSI48-67+量比及换手比1.2-1.8+MACD柱改善": {
+          "totalReturnPct": 109.03,
+          "annualizedReturnPct": 27.74,
+          "maxDrawdownPct": -28.49,
+          "sharpe": 0.884,
+          "trades": 8,
+          "winRatePct": 62.5,
+          "profitFactor": 4.77,
+          "filteredSignalsSkipped": 35
+        },
+        "RSI48-67+量比及换手比1.2-1.8+KDJ多头": {
+          "totalReturnPct": 142.99,
+          "annualizedReturnPct": 34.28,
+          "maxDrawdownPct": -30.28,
+          "sharpe": 0.987,
+          "trades": 9,
+          "winRatePct": 66.67,
+          "profitFactor": 5.405,
+          "filteredSignalsSkipped": 33
+        }
+      }
+    },
+    {
+      "code": "601868",
+      "name": "中国能建",
+      "bars": 760,
+      "start": "2023-11-13",
+      "end": "2026-12-29",
+      "turnoverCoveragePct": 100.0,
+      "status": "ELIGIBLE",
+      "qualityNotes": [],
+      "results": {
+        "MA10双日基准": {
+          "totalReturnPct": 19.54,
+          "annualizedReturnPct": 6.1,
+          "maxDrawdownPct": -29.68,
+          "sharpe": 0.37,
+          "trades": 39,
+          "winRatePct": 30.77,
+          "profitFactor": 1.526,
+          "filteredSignalsSkipped": 0
+        },
+        "RSI48-67": {
+          "totalReturnPct": 24.64,
+          "annualizedReturnPct": 7.59,
+          "maxDrawdownPct": -25.17,
+          "sharpe": 0.436,
+          "trades": 32,
+          "winRatePct": 34.38,
+          "profitFactor": 1.746,
+          "filteredSignalsSkipped": 12
+        },
+        "RSI48-67+量比1.2-1.8": {
+          "totalReturnPct": 35.1,
+          "annualizedReturnPct": 10.5,
+          "maxDrawdownPct": -19.43,
+          "sharpe": 0.656,
+          "trades": 9,
+          "winRatePct": 33.33,
+          "profitFactor": 4.025,
+          "filteredSignalsSkipped": 40
+        },
+        "RSI48-67+换手比1.2-1.8": {
+          "totalReturnPct": 35.1,
+          "annualizedReturnPct": 10.5,
+          "maxDrawdownPct": -19.43,
+          "sharpe": 0.656,
+          "trades": 9,
+          "winRatePct": 33.33,
+          "profitFactor": 4.025,
+          "filteredSignalsSkipped": 40
+        },
+        "RSI48-67+量比及换手比1.2-1.8": {
+          "totalReturnPct": 35.1,
+          "annualizedReturnPct": 10.5,
+          "maxDrawdownPct": -19.43,
+          "sharpe": 0.656,
+          "trades": 9,
+          "winRatePct": 33.33,
+          "profitFactor": 4.025,
+          "filteredSignalsSkipped": 40
+        },
+        "RSI48-66+量比及换手比1.2-1.8": {
+          "totalReturnPct": 35.1,
+          "annualizedReturnPct": 10.5,
+          "maxDrawdownPct": -19.43,
+          "sharpe": 0.656,
+          "trades": 9,
+          "winRatePct": 33.33,
+          "profitFactor": 4.025,
+          "filteredSignalsSkipped": 40
+        },
+        "RSI47-67+量比1.3-1.8+换手比1.2-1.8+MACD柱改善": {
+          "totalReturnPct": 36.11,
+          "annualizedReturnPct": 10.78,
+          "maxDrawdownPct": -19.43,
+          "sharpe": 0.672,
+          "trades": 8,
+          "winRatePct": 37.5,
+          "profitFactor": 4.301,
+          "filteredSignalsSkipped": 41
+        },
+        "RSI48-67+量比及换手比1.2-1.8+MACD柱改善": {
+          "totalReturnPct": 35.1,
+          "annualizedReturnPct": 10.5,
+          "maxDrawdownPct": -19.43,
+          "sharpe": 0.656,
+          "trades": 9,
+          "winRatePct": 33.33,
+          "profitFactor": 4.025,
+          "filteredSignalsSkipped": 40
+        },
+        "RSI48-67+量比及换手比1.2-1.8+KDJ多头": {
+          "totalReturnPct": 35.1,
+          "annualizedReturnPct": 10.5,
+          "maxDrawdownPct": -19.43,
+          "sharpe": 0.656,
+          "trades": 9,
+          "winRatePct": 33.33,
+          "profitFactor": 4.025,
+          "filteredSignalsSkipped": 40
+        }
+      }
+    },
+    {
+      "code": "603019",
+      "name": "中科曙光",
+      "bars": 760,
+      "start": "2023-10-30",
+      "end": "2026-12-29",
+      "turnoverCoveragePct": 100.0,
+      "status": "ELIGIBLE",
+      "qualityNotes": [],
+      "results": {
+        "MA10双日基准": {
+          "totalReturnPct": 7.11,
+          "annualizedReturnPct": 2.31,
+          "maxDrawdownPct": -51.87,
+          "sharpe": 0.247,
+          "trades": 40,
+          "winRatePct": 27.5,
+          "profitFactor": 1.334,
+          "filteredSignalsSkipped": 0
+        },
+        "RSI48-67": {
+          "totalReturnPct": -32.94,
+          "annualizedReturnPct": -12.42,
+          "maxDrawdownPct": -54.02,
+          "sharpe": -0.423,
+          "trades": 24,
+          "winRatePct": 25.0,
+          "profitFactor": 0.736,
+          "filteredSignalsSkipped": 21
+        },
+        "RSI48-67+量比1.2-1.8": {
+          "totalReturnPct": -2.65,
+          "annualizedReturnPct": -0.89,
+          "maxDrawdownPct": -22.42,
+          "sharpe": 0.007,
+          "trades": 5,
+          "winRatePct": 40.0,
+          "profitFactor": 0.942,
+          "filteredSignalsSkipped": 40
+        },
+        "RSI48-67+换手比1.2-1.8": {
+          "totalReturnPct": -2.65,
+          "annualizedReturnPct": -0.89,
+          "maxDrawdownPct": -22.42,
+          "sharpe": 0.007,
+          "trades": 5,
+          "winRatePct": 40.0,
+          "profitFactor": 0.942,
+          "filteredSignalsSkipped": 40
+        },
+        "RSI48-67+量比及换手比1.2-1.8": {
+          "totalReturnPct": -2.65,
+          "annualizedReturnPct": -0.89,
+          "maxDrawdownPct": -22.42,
+          "sharpe": 0.007,
+          "trades": 5,
+          "winRatePct": 40.0,
+          "profitFactor": 0.942,
+          "filteredSignalsSkipped": 40
+        },
+        "RSI48-66+量比及换手比1.2-1.8": {
+          "totalReturnPct": -2.65,
+          "annualizedReturnPct": -0.89,
+          "maxDrawdownPct": -22.42,
+          "sharpe": 0.007,
+          "trades": 5,
+          "winRatePct": 40.0,
+          "profitFactor": 0.942,
+          "filteredSignalsSkipped": 40
+        },
+        "RSI47-67+量比1.3-1.8+换手比1.2-1.8+MACD柱改善": {
+          "totalReturnPct": 14.38,
+          "annualizedReturnPct": 4.56,
+          "maxDrawdownPct": -16.78,
+          "sharpe": 0.374,
+          "trades": 4,
+          "winRatePct": 75.0,
+          "profitFactor": 3.137,
+          "filteredSignalsSkipped": 40
+        },
+        "RSI48-67+量比及换手比1.2-1.8+MACD柱改善": {
+          "totalReturnPct": -2.65,
+          "annualizedReturnPct": -0.89,
+          "maxDrawdownPct": -22.42,
+          "sharpe": 0.007,
+          "trades": 5,
+          "winRatePct": 40.0,
+          "profitFactor": 0.942,
+          "filteredSignalsSkipped": 40
+        },
+        "RSI48-67+量比及换手比1.2-1.8+KDJ多头": {
+          "totalReturnPct": 7.88,
+          "annualizedReturnPct": 2.55,
+          "maxDrawdownPct": -14.15,
+          "sharpe": 0.254,
+          "trades": 3,
+          "winRatePct": 66.67,
+          "profitFactor": 2.024,
+          "filteredSignalsSkipped": 42
+        }
+      }
+    },
+    {
+      "code": "601138",
+      "name": "工业富联",
+      "bars": 760,
+      "start": "2023-11-13",
+      "end": "2026-12-29",
+      "turnoverCoveragePct": 100.0,
+      "status": "ELIGIBLE",
+      "qualityNotes": [],
+      "results": {
+        "MA10双日基准": {
+          "totalReturnPct": 57.08,
+          "annualizedReturnPct": 16.18,
+          "maxDrawdownPct": -47.57,
+          "sharpe": 0.56,
+          "trades": 39,
+          "winRatePct": 25.64,
+          "profitFactor": 1.7,
+          "filteredSignalsSkipped": 0
+        },
+        "RSI48-67": {
+          "totalReturnPct": 87.07,
+          "annualizedReturnPct": 23.11,
+          "maxDrawdownPct": -36.79,
+          "sharpe": 0.736,
+          "trades": 27,
+          "winRatePct": 29.63,
+          "profitFactor": 2.07,
+          "filteredSignalsSkipped": 13
+        },
+        "RSI48-67+量比1.2-1.8": {
+          "totalReturnPct": 245.67,
+          "annualizedReturnPct": 50.95,
+          "maxDrawdownPct": -17.48,
+          "sharpe": 1.641,
+          "trades": 7,
+          "winRatePct": 42.86,
+          "profitFactor": 8.806,
+          "filteredSignalsSkipped": 35
+        },
+        "RSI48-67+换手比1.2-1.8": {
+          "totalReturnPct": 245.67,
+          "annualizedReturnPct": 50.95,
+          "maxDrawdownPct": -17.48,
+          "sharpe": 1.641,
+          "trades": 7,
+          "winRatePct": 42.86,
+          "profitFactor": 8.806,
+          "filteredSignalsSkipped": 35
+        },
+        "RSI48-67+量比及换手比1.2-1.8": {
+          "totalReturnPct": 245.67,
+          "annualizedReturnPct": 50.95,
+          "maxDrawdownPct": -17.48,
+          "sharpe": 1.641,
+          "trades": 7,
+          "winRatePct": 42.86,
+          "profitFactor": 8.806,
+          "filteredSignalsSkipped": 35
+        },
+        "RSI48-66+量比及换手比1.2-1.8": {
+          "totalReturnPct": 245.67,
+          "annualizedReturnPct": 50.95,
+          "maxDrawdownPct": -17.48,
+          "sharpe": 1.641,
+          "trades": 7,
+          "winRatePct": 42.86,
+          "profitFactor": 8.806,
+          "filteredSignalsSkipped": 35
+        },
+        "RSI47-67+量比1.3-1.8+换手比1.2-1.8+MACD柱改善": {
+          "totalReturnPct": 76.33,
+          "annualizedReturnPct": 20.72,
+          "maxDrawdownPct": -18.78,
+          "sharpe": 1.034,
+          "trades": 4,
+          "winRatePct": 50.0,
+          "profitFactor": 7.784,
+          "filteredSignalsSkipped": 40
+        },
+        "RSI48-67+量比及换手比1.2-1.8+MACD柱改善": {
+          "totalReturnPct": 277.7,
+          "annualizedReturnPct": 55.46,
+          "maxDrawdownPct": -17.48,
+          "sharpe": 1.763,
+          "trades": 6,
+          "winRatePct": 50.0,
+          "profitFactor": 13.75,
+          "filteredSignalsSkipped": 37
+        },
+        "RSI48-67+量比及换手比1.2-1.8+KDJ多头": {
+          "totalReturnPct": 276.87,
+          "annualizedReturnPct": 55.35,
+          "maxDrawdownPct": -14.31,
+          "sharpe": 1.753,
+          "trades": 6,
+          "winRatePct": 50.0,
+          "profitFactor": 13.57,
+          "filteredSignalsSkipped": 36
+        }
+      }
+    },
+    {
+      "code": "688808",
+      "name": "联讯仪器",
+      "bars": 168,
+      "start": "2026-04-24",
+      "end": "2026-12-29",
+      "turnoverCoveragePct": 100.0,
+      "status": "ELIGIBLE",
+      "qualityNotes": [],
+      "results": {
+        "MA10双日基准": {
+          "totalReturnPct": 2.86,
+          "annualizedReturnPct": 4.34,
+          "maxDrawdownPct": -32.61,
+          "sharpe": 0.359,
+          "trades": 6,
+          "winRatePct": 50.0,
+          "profitFactor": 1.292,
+          "filteredSignalsSkipped": 0
+        },
+        "RSI48-67": {
+          "totalReturnPct": -12.08,
+          "annualizedReturnPct": -17.65,
+          "maxDrawdownPct": -28.36,
+          "sharpe": -0.278,
+          "trades": 4,
+          "winRatePct": 50.0,
+          "profitFactor": 0.729,
+          "filteredSignalsSkipped": 3
+        },
+        "RSI48-67+量比1.2-1.8": {
+          "totalReturnPct": 20.24,
+          "annualizedReturnPct": 32.06,
+          "maxDrawdownPct": -7.12,
+          "sharpe": 1.389,
+          "trades": 1,
+          "winRatePct": 100.0,
+          "profitFactor": 99,
+          "filteredSignalsSkipped": 6
+        },
+        "RSI48-67+换手比1.2-1.8": {
+          "totalReturnPct": 20.24,
+          "annualizedReturnPct": 32.06,
+          "maxDrawdownPct": -7.12,
+          "sharpe": 1.389,
+          "trades": 1,
+          "winRatePct": 100.0,
+          "profitFactor": 99,
+          "filteredSignalsSkipped": 6
+        },
+        "RSI48-67+量比及换手比1.2-1.8": {
+          "totalReturnPct": 20.24,
+          "annualizedReturnPct": 32.06,
+          "maxDrawdownPct": -7.12,
+          "sharpe": 1.389,
+          "trades": 1,
+          "winRatePct": 100.0,
+          "profitFactor": 99,
+          "filteredSignalsSkipped": 6
+        },
+        "RSI48-66+量比及换手比1.2-1.8": {
+          "totalReturnPct": 20.24,
+          "annualizedReturnPct": 32.06,
+          "maxDrawdownPct": -7.12,
+          "sharpe": 1.389,
+          "trades": 1,
+          "winRatePct": 100.0,
+          "profitFactor": 99,
+          "filteredSignalsSkipped": 6
+        },
+        "RSI47-67+量比1.3-1.8+换手比1.2-1.8+MACD柱改善": {
+          "totalReturnPct": 20.24,
+          "annualizedReturnPct": 32.06,
+          "maxDrawdownPct": -7.12,
+          "sharpe": 1.389,
+          "trades": 1,
+          "winRatePct": 100.0,
+          "profitFactor": 99,
+          "filteredSignalsSkipped": 6
+        },
+        "RSI48-67+量比及换手比1.2-1.8+MACD柱改善": {
+          "totalReturnPct": 20.24,
+          "annualizedReturnPct": 32.06,
+          "maxDrawdownPct": -7.12,
+          "sharpe": 1.389,
+          "trades": 1,
+          "winRatePct": 100.0,
+          "profitFactor": 99,
+          "filteredSignalsSkipped": 6
+        },
+        "RSI48-67+量比及换手比1.2-1.8+KDJ多头": {
+          "totalReturnPct": 20.24,
+          "annualizedReturnPct": 32.06,
+          "maxDrawdownPct": -7.12,
+          "sharpe": 1.389,
+          "trades": 1,
+          "winRatePct": 100.0,
+          "profitFactor": 99,
+          "filteredSignalsSkipped": 6
+        }
+      }
+    },
+    {
+      "code": "300408",
+      "name": "三环集团",
+      "bars": 760,
+      "start": "2023-11-13",
+      "end": "2026-12-29",
+      "turnoverCoveragePct": 100.0,
+      "status": "ELIGIBLE",
+      "qualityNotes": [],
+      "results": {
+        "MA10双日基准": {
+          "totalReturnPct": 128.57,
+          "annualizedReturnPct": 31.58,
+          "maxDrawdownPct": -41.45,
+          "sharpe": 0.893,
+          "trades": 35,
+          "winRatePct": 42.86,
+          "profitFactor": 2.557,
+          "filteredSignalsSkipped": 0
+        },
+        "RSI48-67": {
+          "totalReturnPct": 214.33,
+          "annualizedReturnPct": 46.26,
+          "maxDrawdownPct": -27.13,
+          "sharpe": 1.235,
+          "trades": 29,
+          "winRatePct": 48.28,
+          "profitFactor": 3.866,
+          "filteredSignalsSkipped": 8
+        },
+        "RSI48-67+量比1.2-1.8": {
+          "totalReturnPct": -7.35,
+          "annualizedReturnPct": -2.5,
+          "maxDrawdownPct": -28.65,
+          "sharpe": -0.036,
+          "trades": 11,
+          "winRatePct": 18.18,
+          "profitFactor": 0.892,
+          "filteredSignalsSkipped": 34
+        },
+        "RSI48-67+换手比1.2-1.8": {
+          "totalReturnPct": -7.35,
+          "annualizedReturnPct": -2.5,
+          "maxDrawdownPct": -28.65,
+          "sharpe": -0.036,
+          "trades": 11,
+          "winRatePct": 18.18,
+          "profitFactor": 0.892,
+          "filteredSignalsSkipped": 34
+        },
+        "RSI48-67+量比及换手比1.2-1.8": {
+          "totalReturnPct": -7.35,
+          "annualizedReturnPct": -2.5,
+          "maxDrawdownPct": -28.65,
+          "sharpe": -0.036,
+          "trades": 11,
+          "winRatePct": 18.18,
+          "profitFactor": 0.892,
+          "filteredSignalsSkipped": 34
+        },
+        "RSI48-66+量比及换手比1.2-1.8": {
+          "totalReturnPct": -7.35,
+          "annualizedReturnPct": -2.5,
+          "maxDrawdownPct": -28.65,
+          "sharpe": -0.036,
+          "trades": 11,
+          "winRatePct": 18.18,
+          "profitFactor": 0.892,
+          "filteredSignalsSkipped": 34
+        },
+        "RSI47-67+量比1.3-1.8+换手比1.2-1.8+MACD柱改善": {
+          "totalReturnPct": -16.14,
+          "annualizedReturnPct": -5.68,
+          "maxDrawdownPct": -33.71,
+          "sharpe": -0.283,
+          "trades": 8,
+          "winRatePct": 25.0,
+          "profitFactor": 0.482,
+          "filteredSignalsSkipped": 35
+        },
+        "RSI48-67+量比及换手比1.2-1.8+MACD柱改善": {
+          "totalReturnPct": -3.14,
+          "annualizedReturnPct": -1.05,
+          "maxDrawdownPct": -25.41,
+          "sharpe": 0.039,
+          "trades": 9,
+          "winRatePct": 22.22,
+          "profitFactor": 1.016,
+          "filteredSignalsSkipped": 36
+        },
+        "RSI48-67+量比及换手比1.2-1.8+KDJ多头": {
+          "totalReturnPct": -6.93,
+          "annualizedReturnPct": -2.35,
+          "maxDrawdownPct": -28.33,
+          "sharpe": -0.029,
+          "trades": 10,
+          "winRatePct": 20.0,
+          "profitFactor": 0.904,
+          "filteredSignalsSkipped": 35
+        }
+      }
+    },
+    {
+      "code": "002384",
+      "name": "东山精密",
+      "bars": 760,
+      "start": "2023-11-13",
+      "end": "2026-12-29",
+      "turnoverCoveragePct": 100.0,
+      "status": "ELIGIBLE",
+      "qualityNotes": [],
+      "results": {
+        "MA10双日基准": {
+          "totalReturnPct": 41.98,
+          "annualizedReturnPct": 12.34,
+          "maxDrawdownPct": -71.99,
+          "sharpe": 0.482,
+          "trades": 36,
+          "winRatePct": 36.11,
+          "profitFactor": 1.49,
+          "filteredSignalsSkipped": 0
+        },
+        "RSI48-67": {
+          "totalReturnPct": 52.62,
+          "annualizedReturnPct": 15.07,
+          "maxDrawdownPct": -54.98,
+          "sharpe": 0.538,
+          "trades": 30,
+          "winRatePct": 26.67,
+          "profitFactor": 1.634,
+          "filteredSignalsSkipped": 9
+        },
+        "RSI48-67+量比1.2-1.8": {
+          "totalReturnPct": 132.88,
+          "annualizedReturnPct": 32.4,
+          "maxDrawdownPct": -38.33,
+          "sharpe": 1.077,
+          "trades": 8,
+          "winRatePct": 50.0,
+          "profitFactor": 3.826,
+          "filteredSignalsSkipped": 35
+        },
+        "RSI48-67+换手比1.2-1.8": {
+          "totalReturnPct": 132.88,
+          "annualizedReturnPct": 32.4,
+          "maxDrawdownPct": -38.33,
+          "sharpe": 1.077,
+          "trades": 8,
+          "winRatePct": 50.0,
+          "profitFactor": 3.826,
+          "filteredSignalsSkipped": 35
+        },
+        "RSI48-67+量比及换手比1.2-1.8": {
+          "totalReturnPct": 132.88,
+          "annualizedReturnPct": 32.4,
+          "maxDrawdownPct": -38.33,
+          "sharpe": 1.077,
+          "trades": 8,
+          "winRatePct": 50.0,
+          "profitFactor": 3.826,
+          "filteredSignalsSkipped": 35
+        },
+        "RSI48-66+量比及换手比1.2-1.8": {
+          "totalReturnPct": 33.63,
+          "annualizedReturnPct": 10.1,
+          "maxDrawdownPct": -38.33,
+          "sharpe": 0.507,
+          "trades": 7,
+          "winRatePct": 42.86,
+          "profitFactor": 2.074,
+          "filteredSignalsSkipped": 36
+        },
+        "RSI47-67+量比1.3-1.8+换手比1.2-1.8+MACD柱改善": {
+          "totalReturnPct": 108.47,
+          "annualizedReturnPct": 27.62,
+          "maxDrawdownPct": -35.44,
+          "sharpe": 0.993,
+          "trades": 7,
+          "winRatePct": 42.86,
+          "profitFactor": 3.549,
+          "filteredSignalsSkipped": 36
+        },
+        "RSI48-67+量比及换手比1.2-1.8+MACD柱改善": {
+          "totalReturnPct": 132.88,
+          "annualizedReturnPct": 32.4,
+          "maxDrawdownPct": -38.33,
+          "sharpe": 1.077,
+          "trades": 8,
+          "winRatePct": 50.0,
+          "profitFactor": 3.826,
+          "filteredSignalsSkipped": 35
+        },
+        "RSI48-67+量比及换手比1.2-1.8+KDJ多头": {
+          "totalReturnPct": 108.47,
+          "annualizedReturnPct": 27.62,
+          "maxDrawdownPct": -35.44,
+          "sharpe": 0.993,
+          "trades": 7,
+          "winRatePct": 42.86,
+          "profitFactor": 3.549,
+          "filteredSignalsSkipped": 36
+        }
+      }
+    },
+    {
+      "code": "300394",
+      "name": "天孚通信",
+      "bars": 760,
+      "start": "2023-11-13",
+      "end": "2026-12-29",
+      "turnoverCoveragePct": 100.0,
+      "status": "ELIGIBLE",
+      "qualityNotes": [],
+      "results": {
+        "MA10双日基准": {
+          "totalReturnPct": 1.82,
+          "annualizedReturnPct": 0.6,
+          "maxDrawdownPct": -68.7,
+          "sharpe": 0.332,
+          "trades": 42,
+          "winRatePct": 35.71,
+          "profitFactor": 1.278,
+          "filteredSignalsSkipped": 0
+        },
+        "RSI48-67": {
+          "totalReturnPct": -50.88,
+          "annualizedReturnPct": -21.03,
+          "maxDrawdownPct": -65.76,
+          "sharpe": -0.21,
+          "trades": 29,
+          "winRatePct": 31.03,
+          "profitFactor": 0.844,
+          "filteredSignalsSkipped": 20
+        },
+        "RSI48-67+量比1.2-1.8": {
+          "totalReturnPct": 48.02,
+          "annualizedReturnPct": 13.91,
+          "maxDrawdownPct": -42.28,
+          "sharpe": 0.527,
+          "trades": 9,
+          "winRatePct": 33.33,
+          "profitFactor": 2.128,
+          "filteredSignalsSkipped": 45
+        },
+        "RSI48-67+换手比1.2-1.8": {
+          "totalReturnPct": 48.02,
+          "annualizedReturnPct": 13.91,
+          "maxDrawdownPct": -42.28,
+          "sharpe": 0.527,
+          "trades": 9,
+          "winRatePct": 33.33,
+          "profitFactor": 2.128,
+          "filteredSignalsSkipped": 45
+        },
+        "RSI48-67+量比及换手比1.2-1.8": {
+          "totalReturnPct": 48.02,
+          "annualizedReturnPct": 13.91,
+          "maxDrawdownPct": -42.28,
+          "sharpe": 0.527,
+          "trades": 9,
+          "winRatePct": 33.33,
+          "profitFactor": 2.128,
+          "filteredSignalsSkipped": 45
+        },
+        "RSI48-66+量比及换手比1.2-1.8": {
+          "totalReturnPct": 48.02,
+          "annualizedReturnPct": 13.91,
+          "maxDrawdownPct": -42.28,
+          "sharpe": 0.527,
+          "trades": 9,
+          "winRatePct": 33.33,
+          "profitFactor": 2.128,
+          "filteredSignalsSkipped": 45
+        },
+        "RSI47-67+量比1.3-1.8+换手比1.2-1.8+MACD柱改善": {
+          "totalReturnPct": 14.69,
+          "annualizedReturnPct": 4.66,
+          "maxDrawdownPct": -42.28,
+          "sharpe": 0.295,
+          "trades": 7,
+          "winRatePct": 28.57,
+          "profitFactor": 1.639,
+          "filteredSignalsSkipped": 47
+        },
+        "RSI48-67+量比及换手比1.2-1.8+MACD柱改善": {
+          "totalReturnPct": 48.02,
+          "annualizedReturnPct": 13.91,
+          "maxDrawdownPct": -42.28,
+          "sharpe": 0.527,
+          "trades": 9,
+          "winRatePct": 33.33,
+          "profitFactor": 2.128,
+          "filteredSignalsSkipped": 45
+        },
+        "RSI48-67+量比及换手比1.2-1.8+KDJ多头": {
+          "totalReturnPct": 48.02,
+          "annualizedReturnPct": 13.91,
+          "maxDrawdownPct": -42.28,
+          "sharpe": 0.527,
+          "trades": 9,
+          "winRatePct": 33.33,
+          "profitFactor": 2.128,
+          "filteredSignalsSkipped": 45
+        }
+      }
+    },
+    {
+      "code": "688041",
+      "name": "海光信息",
+      "bars": 760,
+      "start": "2023-10-30",
+      "end": "2026-12-29",
+      "turnoverCoveragePct": 100.0,
+      "status": "ELIGIBLE",
+      "qualityNotes": [],
+      "results": {
+        "MA10双日基准": {
+          "totalReturnPct": 30.39,
+          "annualizedReturnPct": 9.21,
+          "maxDrawdownPct": -41.1,
+          "sharpe": 0.414,
+          "trades": 43,
+          "winRatePct": 30.23,
+          "profitFactor": 1.418,
+          "filteredSignalsSkipped": 0
+        },
+        "RSI48-67": {
+          "totalReturnPct": 56.79,
+          "annualizedReturnPct": 16.1,
+          "maxDrawdownPct": -36.35,
+          "sharpe": 0.551,
+          "trades": 31,
+          "winRatePct": 29.03,
+          "profitFactor": 1.702,
+          "filteredSignalsSkipped": 14
+        },
+        "RSI48-67+量比1.2-1.8": {
+          "totalReturnPct": 135.62,
+          "annualizedReturnPct": 32.92,
+          "maxDrawdownPct": -27.05,
+          "sharpe": 0.933,
+          "trades": 15,
+          "winRatePct": 46.67,
+          "profitFactor": 4.422,
+          "filteredSignalsSkipped": 33
+        },
+        "RSI48-67+换手比1.2-1.8": {
+          "totalReturnPct": 84.94,
+          "annualizedReturnPct": 22.65,
+          "maxDrawdownPct": -27.05,
+          "sharpe": 0.774,
+          "trades": 14,
+          "winRatePct": 42.86,
+          "profitFactor": 3.55,
+          "filteredSignalsSkipped": 34
+        },
+        "RSI48-67+量比及换手比1.2-1.8": {
+          "totalReturnPct": 84.94,
+          "annualizedReturnPct": 22.65,
+          "maxDrawdownPct": -27.05,
+          "sharpe": 0.774,
+          "trades": 14,
+          "winRatePct": 42.86,
+          "profitFactor": 3.55,
+          "filteredSignalsSkipped": 34
+        },
+        "RSI48-66+量比及换手比1.2-1.8": {
+          "totalReturnPct": 73.14,
+          "annualizedReturnPct": 19.99,
+          "maxDrawdownPct": -27.05,
+          "sharpe": 0.726,
+          "trades": 13,
+          "winRatePct": 38.46,
+          "profitFactor": 3.333,
+          "filteredSignalsSkipped": 35
+        },
+        "RSI47-67+量比1.3-1.8+换手比1.2-1.8+MACD柱改善": {
+          "totalReturnPct": 124.24,
+          "annualizedReturnPct": 30.75,
+          "maxDrawdownPct": -14.85,
+          "sharpe": 1.056,
+          "trades": 6,
+          "winRatePct": 66.67,
+          "profitFactor": 25.532,
+          "filteredSignalsSkipped": 42
+        },
+        "RSI48-67+量比及换手比1.2-1.8+MACD柱改善": {
+          "totalReturnPct": 78.19,
+          "annualizedReturnPct": 21.14,
+          "maxDrawdownPct": -26.61,
+          "sharpe": 0.748,
+          "trades": 12,
+          "winRatePct": 41.67,
+          "profitFactor": 3.475,
+          "filteredSignalsSkipped": 36
+        },
+        "RSI48-67+量比及换手比1.2-1.8+KDJ多头": {
+          "totalReturnPct": 84.94,
+          "annualizedReturnPct": 22.65,
+          "maxDrawdownPct": -27.05,
+          "sharpe": 0.774,
+          "trades": 14,
+          "winRatePct": 42.86,
+          "profitFactor": 3.55,
+          "filteredSignalsSkipped": 34
+        }
+      }
+    },
+    {
+      "code": "688012",
+      "name": "中微公司",
+      "bars": 760,
+      "start": "2023-10-31",
+      "end": "2026-12-29",
+      "turnoverCoveragePct": 100.0,
+      "status": "ELIGIBLE",
+      "qualityNotes": [],
+      "results": {
+        "MA10双日基准": {
+          "totalReturnPct": 34.43,
+          "annualizedReturnPct": 10.32,
+          "maxDrawdownPct": -37.95,
+          "sharpe": 0.441,
+          "trades": 39,
+          "winRatePct": 28.21,
+          "profitFactor": 1.419,
+          "filteredSignalsSkipped": 0
+        },
+        "RSI48-67": {
+          "totalReturnPct": 61.45,
+          "annualizedReturnPct": 17.24,
+          "maxDrawdownPct": -38.53,
+          "sharpe": 0.603,
+          "trades": 29,
+          "winRatePct": 31.03,
+          "profitFactor": 1.761,
+          "filteredSignalsSkipped": 10
+        },
+        "RSI48-67+量比1.2-1.8": {
+          "totalReturnPct": 37.12,
+          "annualizedReturnPct": 11.05,
+          "maxDrawdownPct": -19.81,
+          "sharpe": 0.584,
+          "trades": 7,
+          "winRatePct": 57.14,
+          "profitFactor": 3.181,
+          "filteredSignalsSkipped": 36
+        },
+        "RSI48-67+换手比1.2-1.8": {
+          "totalReturnPct": 37.12,
+          "annualizedReturnPct": 11.05,
+          "maxDrawdownPct": -19.81,
+          "sharpe": 0.584,
+          "trades": 7,
+          "winRatePct": 57.14,
+          "profitFactor": 3.181,
+          "filteredSignalsSkipped": 36
+        },
+        "RSI48-67+量比及换手比1.2-1.8": {
+          "totalReturnPct": 37.12,
+          "annualizedReturnPct": 11.05,
+          "maxDrawdownPct": -19.81,
+          "sharpe": 0.584,
+          "trades": 7,
+          "winRatePct": 57.14,
+          "profitFactor": 3.181,
+          "filteredSignalsSkipped": 36
+        },
+        "RSI48-66+量比及换手比1.2-1.8": {
+          "totalReturnPct": 37.12,
+          "annualizedReturnPct": 11.05,
+          "maxDrawdownPct": -19.81,
+          "sharpe": 0.584,
+          "trades": 7,
+          "winRatePct": 57.14,
+          "profitFactor": 3.181,
+          "filteredSignalsSkipped": 36
+        },
+        "RSI47-67+量比1.3-1.8+换手比1.2-1.8+MACD柱改善": {
+          "totalReturnPct": 29.13,
+          "annualizedReturnPct": 8.86,
+          "maxDrawdownPct": -19.81,
+          "sharpe": 0.499,
+          "trades": 6,
+          "winRatePct": 50.0,
+          "profitFactor": 2.823,
+          "filteredSignalsSkipped": 37
+        },
+        "RSI48-67+量比及换手比1.2-1.8+MACD柱改善": {
+          "totalReturnPct": 37.12,
+          "annualizedReturnPct": 11.05,
+          "maxDrawdownPct": -19.81,
+          "sharpe": 0.584,
+          "trades": 7,
+          "winRatePct": 57.14,
+          "profitFactor": 3.181,
+          "filteredSignalsSkipped": 36
+        },
+        "RSI48-67+量比及换手比1.2-1.8+KDJ多头": {
+          "totalReturnPct": 37.12,
+          "annualizedReturnPct": 11.05,
+          "maxDrawdownPct": -19.81,
+          "sharpe": 0.584,
+          "trades": 7,
+          "winRatePct": 57.14,
+          "profitFactor": 3.181,
+          "filteredSignalsSkipped": 36
+        }
+      }
+    },
+    {
+      "code": "688008",
+      "name": "澜起科技",
+      "bars": 760,
+      "start": "2023-11-13",
+      "end": "2026-12-29",
+      "turnoverCoveragePct": 100.0,
+      "status": "ELIGIBLE",
+      "qualityNotes": [],
+      "results": {
+        "MA10双日基准": {
+          "totalReturnPct": 74.93,
+          "annualizedReturnPct": 20.4,
+          "maxDrawdownPct": -47.66,
+          "sharpe": 0.635,
+          "trades": 36,
+          "winRatePct": 36.11,
+          "profitFactor": 1.812,
+          "filteredSignalsSkipped": 0
+        },
+        "RSI48-67": {
+          "totalReturnPct": 120.65,
+          "annualizedReturnPct": 30.05,
+          "maxDrawdownPct": -36.61,
+          "sharpe": 0.83,
+          "trades": 29,
+          "winRatePct": 37.93,
+          "profitFactor": 2.324,
+          "filteredSignalsSkipped": 9
+        },
+        "RSI48-67+量比1.2-1.8": {
+          "totalReturnPct": 36.36,
+          "annualizedReturnPct": 10.84,
+          "maxDrawdownPct": -17.31,
+          "sharpe": 0.612,
+          "trades": 8,
+          "winRatePct": 37.5,
+          "profitFactor": 3.288,
+          "filteredSignalsSkipped": 36
+        },
+        "RSI48-67+换手比1.2-1.8": {
+          "totalReturnPct": 36.36,
+          "annualizedReturnPct": 10.84,
+          "maxDrawdownPct": -17.31,
+          "sharpe": 0.612,
+          "trades": 8,
+          "winRatePct": 37.5,
+          "profitFactor": 3.288,
+          "filteredSignalsSkipped": 36
+        },
+        "RSI48-67+量比及换手比1.2-1.8": {
+          "totalReturnPct": 36.36,
+          "annualizedReturnPct": 10.84,
+          "maxDrawdownPct": -17.31,
+          "sharpe": 0.612,
+          "trades": 8,
+          "winRatePct": 37.5,
+          "profitFactor": 3.288,
+          "filteredSignalsSkipped": 36
+        },
+        "RSI48-66+量比及换手比1.2-1.8": {
+          "totalReturnPct": 36.36,
+          "annualizedReturnPct": 10.84,
+          "maxDrawdownPct": -17.31,
+          "sharpe": 0.612,
+          "trades": 8,
+          "winRatePct": 37.5,
+          "profitFactor": 3.288,
+          "filteredSignalsSkipped": 36
+        },
+        "RSI47-67+量比1.3-1.8+换手比1.2-1.8+MACD柱改善": {
+          "totalReturnPct": 14.15,
+          "annualizedReturnPct": 4.49,
+          "maxDrawdownPct": -17.06,
+          "sharpe": 0.343,
+          "trades": 7,
+          "winRatePct": 28.57,
+          "profitFactor": 2.036,
+          "filteredSignalsSkipped": 37
+        },
+        "RSI48-67+量比及换手比1.2-1.8+MACD柱改善": {
+          "totalReturnPct": 14.15,
+          "annualizedReturnPct": 4.49,
+          "maxDrawdownPct": -17.06,
+          "sharpe": 0.343,
+          "trades": 7,
+          "winRatePct": 28.57,
+          "profitFactor": 2.036,
+          "filteredSignalsSkipped": 37
+        },
+        "RSI48-67+量比及换手比1.2-1.8+KDJ多头": {
+          "totalReturnPct": 11.45,
+          "annualizedReturnPct": 3.67,
+          "maxDrawdownPct": -18.11,
+          "sharpe": 0.302,
+          "trades": 6,
+          "winRatePct": 33.33,
+          "profitFactor": 1.971,
+          "filteredSignalsSkipped": 39
+        }
+      }
+    },
+    {
+      "code": "002371",
+      "name": "北方华创",
+      "bars": 760,
+      "start": "2023-11-13",
+      "end": "2026-12-29",
+      "turnoverCoveragePct": 100.0,
+      "status": "ELIGIBLE",
+      "qualityNotes": [],
+      "results": {
+        "MA10双日基准": {
+          "totalReturnPct": 42.18,
+          "annualizedReturnPct": 12.4,
+          "maxDrawdownPct": -38.65,
+          "sharpe": 0.52,
+          "trades": 37,
+          "winRatePct": 43.24,
+          "profitFactor": 1.525,
+          "filteredSignalsSkipped": 0
+        },
+        "RSI48-67": {
+          "totalReturnPct": 25.79,
+          "annualizedReturnPct": 7.92,
+          "maxDrawdownPct": -34.58,
+          "sharpe": 0.404,
+          "trades": 31,
+          "winRatePct": 45.16,
+          "profitFactor": 1.412,
+          "filteredSignalsSkipped": 8
+        },
+        "RSI48-67+量比1.2-1.8": {
+          "totalReturnPct": 14.51,
+          "annualizedReturnPct": 4.6,
+          "maxDrawdownPct": -16.07,
+          "sharpe": 0.361,
+          "trades": 8,
+          "winRatePct": 37.5,
+          "profitFactor": 2.049,
+          "filteredSignalsSkipped": 34
+        },
+        "RSI48-67+换手比1.2-1.8": {
+          "totalReturnPct": 14.86,
+          "annualizedReturnPct": 4.71,
+          "maxDrawdownPct": -16.07,
+          "sharpe": 0.375,
+          "trades": 7,
+          "winRatePct": 42.86,
+          "profitFactor": 2.09,
+          "filteredSignalsSkipped": 35
+        },
+        "RSI48-67+量比及换手比1.2-1.8": {
+          "totalReturnPct": 14.86,
+          "annualizedReturnPct": 4.71,
+          "maxDrawdownPct": -16.07,
+          "sharpe": 0.375,
+          "trades": 7,
+          "winRatePct": 42.86,
+          "profitFactor": 2.09,
+          "filteredSignalsSkipped": 35
+        },
+        "RSI48-66+量比及换手比1.2-1.8": {
+          "totalReturnPct": 14.86,
+          "annualizedReturnPct": 4.71,
+          "maxDrawdownPct": -16.07,
+          "sharpe": 0.375,
+          "trades": 7,
+          "winRatePct": 42.86,
+          "profitFactor": 2.09,
+          "filteredSignalsSkipped": 35
+        },
+        "RSI47-67+量比1.3-1.8+换手比1.2-1.8+MACD柱改善": {
+          "totalReturnPct": 23.19,
+          "annualizedReturnPct": 7.17,
+          "maxDrawdownPct": -16.07,
+          "sharpe": 0.557,
+          "trades": 5,
+          "winRatePct": 60.0,
+          "profitFactor": 3.771,
+          "filteredSignalsSkipped": 37
+        },
+        "RSI48-67+量比及换手比1.2-1.8+MACD柱改善": {
+          "totalReturnPct": 14.86,
+          "annualizedReturnPct": 4.71,
+          "maxDrawdownPct": -16.07,
+          "sharpe": 0.375,
+          "trades": 7,
+          "winRatePct": 42.86,
+          "profitFactor": 2.09,
+          "filteredSignalsSkipped": 35
+        },
+        "RSI48-67+量比及换手比1.2-1.8+KDJ多头": {
+          "totalReturnPct": 14.86,
+          "annualizedReturnPct": 4.71,
+          "maxDrawdownPct": -16.07,
+          "sharpe": 0.375,
+          "trades": 7,
+          "winRatePct": 42.86,
+          "profitFactor": 2.09,
+          "filteredSignalsSkipped": 35
+        }
+      }
+    },
+    {
+      "code": "603501",
+      "name": "豪威集团",
+      "bars": 760,
+      "start": "2023-11-13",
+      "end": "2026-12-29",
+      "turnoverCoveragePct": 100.0,
+      "status": "ELIGIBLE",
+      "qualityNotes": [],
+      "results": {
+        "MA10双日基准": {
+          "totalReturnPct": -1.93,
+          "annualizedReturnPct": -0.64,
+          "maxDrawdownPct": -31.45,
+          "sharpe": 0.105,
+          "trades": 34,
+          "winRatePct": 29.41,
+          "profitFactor": 1.098,
+          "filteredSignalsSkipped": 0
+        },
+        "RSI48-67": {
+          "totalReturnPct": 7.37,
+          "annualizedReturnPct": 2.39,
+          "maxDrawdownPct": -25.93,
+          "sharpe": 0.216,
+          "trades": 22,
+          "winRatePct": 36.36,
+          "profitFactor": 1.281,
+          "filteredSignalsSkipped": 14
+        },
+        "RSI48-67+量比1.2-1.8": {
+          "totalReturnPct": 3.41,
+          "annualizedReturnPct": 1.12,
+          "maxDrawdownPct": -21.64,
+          "sharpe": 0.149,
+          "trades": 10,
+          "winRatePct": 30.0,
+          "profitFactor": 1.217,
+          "filteredSignalsSkipped": 29
+        },
+        "RSI48-67+换手比1.2-1.8": {
+          "totalReturnPct": 3.41,
+          "annualizedReturnPct": 1.12,
+          "maxDrawdownPct": -21.64,
+          "sharpe": 0.149,
+          "trades": 10,
+          "winRatePct": 30.0,
+          "profitFactor": 1.217,
+          "filteredSignalsSkipped": 29
+        },
+        "RSI48-67+量比及换手比1.2-1.8": {
+          "totalReturnPct": 3.41,
+          "annualizedReturnPct": 1.12,
+          "maxDrawdownPct": -21.64,
+          "sharpe": 0.149,
+          "trades": 10,
+          "winRatePct": 30.0,
+          "profitFactor": 1.217,
+          "filteredSignalsSkipped": 29
+        },
+        "RSI48-66+量比及换手比1.2-1.8": {
+          "totalReturnPct": 3.41,
+          "annualizedReturnPct": 1.12,
+          "maxDrawdownPct": -21.64,
+          "sharpe": 0.149,
+          "trades": 10,
+          "winRatePct": 30.0,
+          "profitFactor": 1.217,
+          "filteredSignalsSkipped": 29
+        },
+        "RSI47-67+量比1.3-1.8+换手比1.2-1.8+MACD柱改善": {
+          "totalReturnPct": 3.41,
+          "annualizedReturnPct": 1.12,
+          "maxDrawdownPct": -21.64,
+          "sharpe": 0.149,
+          "trades": 10,
+          "winRatePct": 30.0,
+          "profitFactor": 1.217,
+          "filteredSignalsSkipped": 29
+        },
+        "RSI48-67+量比及换手比1.2-1.8+MACD柱改善": {
+          "totalReturnPct": 3.41,
+          "annualizedReturnPct": 1.12,
+          "maxDrawdownPct": -21.64,
+          "sharpe": 0.149,
+          "trades": 10,
+          "winRatePct": 30.0,
+          "profitFactor": 1.217,
+          "filteredSignalsSkipped": 29
+        },
+        "RSI48-67+量比及换手比1.2-1.8+KDJ多头": {
+          "totalReturnPct": 3.41,
+          "annualizedReturnPct": 1.12,
+          "maxDrawdownPct": -21.64,
+          "sharpe": 0.149,
+          "trades": 10,
+          "winRatePct": 30.0,
+          "profitFactor": 1.217,
+          "filteredSignalsSkipped": 29
+        }
+      }
+    },
+    {
+      "code": "603296",
+      "name": "华勤技术",
+      "bars": 760,
+      "start": "2023-11-13",
+      "end": "2026-12-29",
+      "turnoverCoveragePct": 100.0,
+      "status": "ELIGIBLE",
+      "qualityNotes": [],
+      "results": {
+        "MA10双日基准": {
+          "totalReturnPct": -41.65,
+          "annualizedReturnPct": -16.38,
+          "maxDrawdownPct": -70.41,
+          "sharpe": -0.281,
+          "trades": 41,
+          "winRatePct": 29.27,
+          "profitFactor": 0.805,
+          "filteredSignalsSkipped": 0
+        },
+        "RSI48-67": {
+          "totalReturnPct": -32.92,
+          "annualizedReturnPct": -12.41,
+          "maxDrawdownPct": -61.49,
+          "sharpe": -0.219,
+          "trades": 31,
+          "winRatePct": 25.81,
+          "profitFactor": 0.791,
+          "filteredSignalsSkipped": 10
+        },
+        "RSI48-67+量比1.2-1.8": {
+          "totalReturnPct": 3.15,
+          "annualizedReturnPct": 1.03,
+          "maxDrawdownPct": -30.45,
+          "sharpe": 0.151,
+          "trades": 7,
+          "winRatePct": 42.86,
+          "profitFactor": 1.26,
+          "filteredSignalsSkipped": 38
+        },
+        "RSI48-67+换手比1.2-1.8": {
+          "totalReturnPct": 3.15,
+          "annualizedReturnPct": 1.03,
+          "maxDrawdownPct": -30.45,
+          "sharpe": 0.151,
+          "trades": 7,
+          "winRatePct": 42.86,
+          "profitFactor": 1.26,
+          "filteredSignalsSkipped": 38
+        },
+        "RSI48-67+量比及换手比1.2-1.8": {
+          "totalReturnPct": 3.15,
+          "annualizedReturnPct": 1.03,
+          "maxDrawdownPct": -30.45,
+          "sharpe": 0.151,
+          "trades": 7,
+          "winRatePct": 42.86,
+          "profitFactor": 1.26,
+          "filteredSignalsSkipped": 38
+        },
+        "RSI48-66+量比及换手比1.2-1.8": {
+          "totalReturnPct": 6.46,
+          "annualizedReturnPct": 2.1,
+          "maxDrawdownPct": -28.22,
+          "sharpe": 0.204,
+          "trades": 6,
+          "winRatePct": 50.0,
+          "profitFactor": 1.448,
+          "filteredSignalsSkipped": 39
+        },
+        "RSI47-67+量比1.3-1.8+换手比1.2-1.8+MACD柱改善": {
+          "totalReturnPct": 9.48,
+          "annualizedReturnPct": 3.05,
+          "maxDrawdownPct": -26.18,
+          "sharpe": 0.25,
+          "trades": 6,
+          "winRatePct": 50.0,
+          "profitFactor": 1.662,
+          "filteredSignalsSkipped": 39
+        },
+        "RSI48-67+量比及换手比1.2-1.8+MACD柱改善": {
+          "totalReturnPct": 3.15,
+          "annualizedReturnPct": 1.03,
+          "maxDrawdownPct": -30.45,
+          "sharpe": 0.151,
+          "trades": 7,
+          "winRatePct": 42.86,
+          "profitFactor": 1.26,
+          "filteredSignalsSkipped": 38
+        },
+        "RSI48-67+量比及换手比1.2-1.8+KDJ多头": {
+          "totalReturnPct": 6.46,
+          "annualizedReturnPct": 2.1,
+          "maxDrawdownPct": -28.22,
+          "sharpe": 0.204,
+          "trades": 6,
+          "winRatePct": 50.0,
+          "profitFactor": 1.448,
+          "filteredSignalsSkipped": 39
+        }
+      }
+    },
+    {
+      "code": "002938",
+      "name": "鹏鼎控股",
+      "bars": 760,
+      "start": "2023-11-13",
+      "end": "2026-12-29",
+      "turnoverCoveragePct": 100.0,
+      "status": "ELIGIBLE",
+      "qualityNotes": [],
+      "results": {
+        "MA10双日基准": {
+          "totalReturnPct": 165.01,
+          "annualizedReturnPct": 38.21,
+          "maxDrawdownPct": -49.36,
+          "sharpe": 0.957,
+          "trades": 34,
+          "winRatePct": 41.18,
+          "profitFactor": 2.324,
+          "filteredSignalsSkipped": 0
+        },
+        "RSI48-67": {
+          "totalReturnPct": 319.06,
+          "annualizedReturnPct": 60.92,
+          "maxDrawdownPct": -30.74,
+          "sharpe": 1.422,
+          "trades": 23,
+          "winRatePct": 43.48,
+          "profitFactor": 4.025,
+          "filteredSignalsSkipped": 12
+        },
+        "RSI48-67+量比1.2-1.8": {
+          "totalReturnPct": 82.52,
+          "annualizedReturnPct": 22.11,
+          "maxDrawdownPct": -19.83,
+          "sharpe": 0.989,
+          "trades": 7,
+          "winRatePct": 42.86,
+          "profitFactor": 4.897,
+          "filteredSignalsSkipped": 34
+        },
+        "RSI48-67+换手比1.2-1.8": {
+          "totalReturnPct": 82.52,
+          "annualizedReturnPct": 22.11,
+          "maxDrawdownPct": -19.83,
+          "sharpe": 0.989,
+          "trades": 7,
+          "winRatePct": 42.86,
+          "profitFactor": 4.897,
+          "filteredSignalsSkipped": 34
+        },
+        "RSI48-67+量比及换手比1.2-1.8": {
+          "totalReturnPct": 82.52,
+          "annualizedReturnPct": 22.11,
+          "maxDrawdownPct": -19.83,
+          "sharpe": 0.989,
+          "trades": 7,
+          "winRatePct": 42.86,
+          "profitFactor": 4.897,
+          "filteredSignalsSkipped": 34
+        },
+        "RSI48-66+量比及换手比1.2-1.8": {
+          "totalReturnPct": 94.43,
+          "annualizedReturnPct": 24.7,
+          "maxDrawdownPct": -19.83,
+          "sharpe": 1.093,
+          "trades": 6,
+          "winRatePct": 50.0,
+          "profitFactor": 6.745,
+          "filteredSignalsSkipped": 35
+        },
+        "RSI47-67+量比1.3-1.8+换手比1.2-1.8+MACD柱改善": {
+          "totalReturnPct": 10.2,
+          "annualizedReturnPct": 3.28,
+          "maxDrawdownPct": -11.67,
+          "sharpe": 0.435,
+          "trades": 2,
+          "winRatePct": 50.0,
+          "profitFactor": 2.839,
+          "filteredSignalsSkipped": 41
+        },
+        "RSI48-67+量比及换手比1.2-1.8+MACD柱改善": {
+          "totalReturnPct": 82.52,
+          "annualizedReturnPct": 22.11,
+          "maxDrawdownPct": -19.83,
+          "sharpe": 0.989,
+          "trades": 7,
+          "winRatePct": 42.86,
+          "profitFactor": 4.897,
+          "filteredSignalsSkipped": 34
+        },
+        "RSI48-67+量比及换手比1.2-1.8+KDJ多头": {
+          "totalReturnPct": 82.52,
+          "annualizedReturnPct": 22.11,
+          "maxDrawdownPct": -19.83,
+          "sharpe": 0.989,
+          "trades": 7,
+          "winRatePct": 42.86,
+          "profitFactor": 4.897,
+          "filteredSignalsSkipped": 34
+        }
+      }
+    },
+    {
+      "code": "001399",
+      "name": "惠科股份",
+      "bars": 127,
+      "start": "2026-06-26",
+      "end": "2026-12-29",
+      "turnoverCoveragePct": 100.0,
+      "status": "ELIGIBLE",
+      "qualityNotes": [],
+      "results": {
+        "MA10双日基准": {
+          "totalReturnPct": -18.51,
+          "annualizedReturnPct": -33.59,
+          "maxDrawdownPct": -25.37,
+          "sharpe": -1.374,
+          "trades": 6,
+          "winRatePct": 33.33,
+          "profitFactor": 0.093,
+          "filteredSignalsSkipped": 0
+        },
+        "RSI48-67": {
+          "totalReturnPct": 0.0,
+          "annualizedReturnPct": 0.0,
+          "maxDrawdownPct": 0.0,
+          "sharpe": null,
+          "trades": 0,
+          "winRatePct": 0,
+          "profitFactor": null,
+          "filteredSignalsSkipped": 6
+        },
+        "RSI48-67+量比1.2-1.8": {
+          "totalReturnPct": 0.0,
+          "annualizedReturnPct": 0.0,
+          "maxDrawdownPct": 0.0,
+          "sharpe": null,
+          "trades": 0,
+          "winRatePct": 0,
+          "profitFactor": null,
+          "filteredSignalsSkipped": 6
+        },
+        "RSI48-67+换手比1.2-1.8": {
+          "totalReturnPct": 0.0,
+          "annualizedReturnPct": 0.0,
+          "maxDrawdownPct": 0.0,
+          "sharpe": null,
+          "trades": 0,
+          "winRatePct": 0,
+          "profitFactor": null,
+          "filteredSignalsSkipped": 6
+        },
+        "RSI48-67+量比及换手比1.2-1.8": {
+          "totalReturnPct": 0.0,
+          "annualizedReturnPct": 0.0,
+          "maxDrawdownPct": 0.0,
+          "sharpe": null,
+          "trades": 0,
+          "winRatePct": 0,
+          "profitFactor": null,
+          "filteredSignalsSkipped": 6
+        },
+        "RSI48-66+量比及换手比1.2-1.8": {
+          "totalReturnPct": 0.0,
+          "annualizedReturnPct": 0.0,
+          "maxDrawdownPct": 0.0,
+          "sharpe": null,
+          "trades": 0,
+          "winRatePct": 0,
+          "profitFactor": null,
+          "filteredSignalsSkipped": 6
+        },
+        "RSI47-67+量比1.3-1.8+换手比1.2-1.8+MACD柱改善": {
+          "totalReturnPct": 0.0,
+          "annualizedReturnPct": 0.0,
+          "maxDrawdownPct": 0.0,
+          "sharpe": null,
+          "trades": 0,
+          "winRatePct": 0,
+          "profitFactor": null,
+          "filteredSignalsSkipped": 6
+        },
+        "RSI48-67+量比及换手比1.2-1.8+MACD柱改善": {
+          "totalReturnPct": 0.0,
+          "annualizedReturnPct": 0.0,
+          "maxDrawdownPct": 0.0,
+          "sharpe": null,
+          "trades": 0,
+          "winRatePct": 0,
+          "profitFactor": null,
+          "filteredSignalsSkipped": 6
+        },
+        "RSI48-67+量比及换手比1.2-1.8+KDJ多头": {
+          "totalReturnPct": 0.0,
+          "annualizedReturnPct": 0.0,
+          "maxDrawdownPct": 0.0,
+          "sharpe": null,
+          "trades": 0,
+          "winRatePct": 0,
+          "profitFactor": null,
+          "filteredSignalsSkipped": 6
+        }
+      }
+    },
+    {
+      "code": "000100",
+      "name": "TCL科技",
+      "bars": 760,
+      "start": "2023-11-13",
+      "end": "2026-12-29",
+      "turnoverCoveragePct": 100.0,
+      "status": "ELIGIBLE",
+      "qualityNotes": [],
+      "results": {
+        "MA10双日基准": {
+          "totalReturnPct": -1.77,
+          "annualizedReturnPct": -0.59,
+          "maxDrawdownPct": -24.38,
+          "sharpe": 0.111,
+          "trades": 41,
+          "winRatePct": 39.02,
+          "profitFactor": 1.022,
+          "filteredSignalsSkipped": 0
+        },
+        "RSI48-67": {
+          "totalReturnPct": -11.63,
+          "annualizedReturnPct": -4.02,
+          "maxDrawdownPct": -26.92,
+          "sharpe": -0.041,
+          "trades": 30,
+          "winRatePct": 36.67,
+          "profitFactor": 0.8,
+          "filteredSignalsSkipped": 15
+        },
+        "RSI48-67+量比1.2-1.8": {
+          "totalReturnPct": 10.85,
+          "annualizedReturnPct": 3.48,
+          "maxDrawdownPct": -20.97,
+          "sharpe": 0.287,
+          "trades": 9,
+          "winRatePct": 66.67,
+          "profitFactor": 2.223,
+          "filteredSignalsSkipped": 39
+        },
+        "RSI48-67+换手比1.2-1.8": {
+          "totalReturnPct": 10.85,
+          "annualizedReturnPct": 3.48,
+          "maxDrawdownPct": -20.97,
+          "sharpe": 0.287,
+          "trades": 9,
+          "winRatePct": 66.67,
+          "profitFactor": 2.223,
+          "filteredSignalsSkipped": 39
+        },
+        "RSI48-67+量比及换手比1.2-1.8": {
+          "totalReturnPct": 10.85,
+          "annualizedReturnPct": 3.48,
+          "maxDrawdownPct": -20.97,
+          "sharpe": 0.287,
+          "trades": 9,
+          "winRatePct": 66.67,
+          "profitFactor": 2.223,
+          "filteredSignalsSkipped": 39
+        },
+        "RSI48-66+量比及换手比1.2-1.8": {
+          "totalReturnPct": 10.85,
+          "annualizedReturnPct": 3.48,
+          "maxDrawdownPct": -20.97,
+          "sharpe": 0.287,
+          "trades": 9,
+          "winRatePct": 66.67,
+          "profitFactor": 2.223,
+          "filteredSignalsSkipped": 39
+        },
+        "RSI47-67+量比1.3-1.8+换手比1.2-1.8+MACD柱改善": {
+          "totalReturnPct": 11.7,
+          "annualizedReturnPct": 3.74,
+          "maxDrawdownPct": -12.95,
+          "sharpe": 0.366,
+          "trades": 5,
+          "winRatePct": 60.0,
+          "profitFactor": 3.159,
+          "filteredSignalsSkipped": 43
+        },
+        "RSI48-67+量比及换手比1.2-1.8+MACD柱改善": {
+          "totalReturnPct": 9.53,
+          "annualizedReturnPct": 3.07,
+          "maxDrawdownPct": -20.97,
+          "sharpe": 0.263,
+          "trades": 8,
+          "winRatePct": 62.5,
+          "profitFactor": 2.093,
+          "filteredSignalsSkipped": 40
+        },
+        "RSI48-67+量比及换手比1.2-1.8+KDJ多头": {
+          "totalReturnPct": 9.53,
+          "annualizedReturnPct": 3.07,
+          "maxDrawdownPct": -20.97,
+          "sharpe": 0.263,
+          "trades": 8,
+          "winRatePct": 62.5,
+          "profitFactor": 2.093,
+          "filteredSignalsSkipped": 40
+        }
+      }
+    },
+    {
+      "code": "000725",
+      "name": "京东方A",
+      "bars": 760,
+      "start": "2023-11-13",
+      "end": "2026-12-29",
+      "turnoverCoveragePct": 100.0,
+      "status": "ELIGIBLE",
+      "qualityNotes": [],
+      "results": {
+        "MA10双日基准": {
+          "totalReturnPct": 20.85,
+          "annualizedReturnPct": 6.49,
+          "maxDrawdownPct": -29.75,
+          "sharpe": 0.365,
+          "trades": 38,
+          "winRatePct": 36.84,
+          "profitFactor": 1.438,
+          "filteredSignalsSkipped": 0
+        },
+        "RSI48-67": {
+          "totalReturnPct": 15.78,
+          "annualizedReturnPct": 4.99,
+          "maxDrawdownPct": -24.42,
+          "sharpe": 0.327,
+          "trades": 27,
+          "winRatePct": 40.74,
+          "profitFactor": 1.439,
+          "filteredSignalsSkipped": 17
+        },
+        "RSI48-67+量比1.2-1.8": {
+          "totalReturnPct": 17.67,
+          "annualizedReturnPct": 5.55,
+          "maxDrawdownPct": -18.84,
+          "sharpe": 0.392,
+          "trades": 10,
+          "winRatePct": 40.0,
+          "profitFactor": 1.972,
+          "filteredSignalsSkipped": 42
+        },
+        "RSI48-67+换手比1.2-1.8": {
+          "totalReturnPct": 17.67,
+          "annualizedReturnPct": 5.55,
+          "maxDrawdownPct": -18.84,
+          "sharpe": 0.392,
+          "trades": 10,
+          "winRatePct": 40.0,
+          "profitFactor": 1.972,
+          "filteredSignalsSkipped": 42
+        },
+        "RSI48-67+量比及换手比1.2-1.8": {
+          "totalReturnPct": 17.67,
+          "annualizedReturnPct": 5.55,
+          "maxDrawdownPct": -18.84,
+          "sharpe": 0.392,
+          "trades": 10,
+          "winRatePct": 40.0,
+          "profitFactor": 1.972,
+          "filteredSignalsSkipped": 42
+        },
+        "RSI48-66+量比及换手比1.2-1.8": {
+          "totalReturnPct": 21.06,
+          "annualizedReturnPct": 6.55,
+          "maxDrawdownPct": -18.84,
+          "sharpe": 0.446,
+          "trades": 9,
+          "winRatePct": 44.44,
+          "profitFactor": 2.255,
+          "filteredSignalsSkipped": 43
+        },
+        "RSI47-67+量比1.3-1.8+换手比1.2-1.8+MACD柱改善": {
+          "totalReturnPct": 25.87,
+          "annualizedReturnPct": 7.94,
+          "maxDrawdownPct": -18.84,
+          "sharpe": 0.522,
+          "trades": 7,
+          "winRatePct": 42.86,
+          "profitFactor": 2.844,
+          "filteredSignalsSkipped": 45
+        },
+        "RSI48-67+量比及换手比1.2-1.8+MACD柱改善": {
+          "totalReturnPct": 23.01,
+          "annualizedReturnPct": 7.12,
+          "maxDrawdownPct": -18.84,
+          "sharpe": 0.478,
+          "trades": 8,
+          "winRatePct": 37.5,
+          "profitFactor": 2.478,
+          "filteredSignalsSkipped": 44
+        },
+        "RSI48-67+量比及换手比1.2-1.8+KDJ多头": {
+          "totalReturnPct": 23.01,
+          "annualizedReturnPct": 7.12,
+          "maxDrawdownPct": -18.84,
+          "sharpe": 0.478,
+          "trades": 8,
+          "winRatePct": 37.5,
+          "profitFactor": 2.478,
+          "filteredSignalsSkipped": 44
+        }
+      }
+    },
+    {
+      "code": "300433",
+      "name": "蓝思科技",
+      "bars": 760,
+      "start": "2023-11-13",
+      "end": "2026-12-29",
+      "turnoverCoveragePct": 100.0,
+      "status": "ELIGIBLE",
+      "qualityNotes": [],
+      "results": {
+        "MA10双日基准": {
+          "totalReturnPct": 141.41,
+          "annualizedReturnPct": 33.99,
+          "maxDrawdownPct": -35.22,
+          "sharpe": 0.865,
+          "trades": 33,
+          "winRatePct": 42.42,
+          "profitFactor": 2.012,
+          "filteredSignalsSkipped": 0
+        },
+        "RSI48-67": {
+          "totalReturnPct": 204.94,
+          "annualizedReturnPct": 44.8,
+          "maxDrawdownPct": -29.55,
+          "sharpe": 1.113,
+          "trades": 22,
+          "winRatePct": 45.45,
+          "profitFactor": 2.841,
+          "filteredSignalsSkipped": 12
+        },
+        "RSI48-67+量比1.2-1.8": {
+          "totalReturnPct": 94.52,
+          "annualizedReturnPct": 24.72,
+          "maxDrawdownPct": -24.84,
+          "sharpe": 0.886,
+          "trades": 10,
+          "winRatePct": 50.0,
+          "profitFactor": 3.495,
+          "filteredSignalsSkipped": 29
+        },
+        "RSI48-67+换手比1.2-1.8": {
+          "totalReturnPct": 94.52,
+          "annualizedReturnPct": 24.72,
+          "maxDrawdownPct": -24.84,
+          "sharpe": 0.886,
+          "trades": 10,
+          "winRatePct": 50.0,
+          "profitFactor": 3.495,
+          "filteredSignalsSkipped": 29
+        },
+        "RSI48-67+量比及换手比1.2-1.8": {
+          "totalReturnPct": 94.52,
+          "annualizedReturnPct": 24.72,
+          "maxDrawdownPct": -24.84,
+          "sharpe": 0.886,
+          "trades": 10,
+          "winRatePct": 50.0,
+          "profitFactor": 3.495,
+          "filteredSignalsSkipped": 29
+        },
+        "RSI48-66+量比及换手比1.2-1.8": {
+          "totalReturnPct": 94.52,
+          "annualizedReturnPct": 24.72,
+          "maxDrawdownPct": -24.84,
+          "sharpe": 0.886,
+          "trades": 10,
+          "winRatePct": 50.0,
+          "profitFactor": 3.495,
+          "filteredSignalsSkipped": 29
+        },
+        "RSI47-67+量比1.3-1.8+换手比1.2-1.8+MACD柱改善": {
+          "totalReturnPct": 80.22,
+          "annualizedReturnPct": 21.6,
+          "maxDrawdownPct": -30.36,
+          "sharpe": 0.792,
+          "trades": 10,
+          "winRatePct": 50.0,
+          "profitFactor": 2.875,
+          "filteredSignalsSkipped": 29
+        },
+        "RSI48-67+量比及换手比1.2-1.8+MACD柱改善": {
+          "totalReturnPct": 94.52,
+          "annualizedReturnPct": 24.72,
+          "maxDrawdownPct": -24.84,
+          "sharpe": 0.886,
+          "trades": 10,
+          "winRatePct": 50.0,
+          "profitFactor": 3.495,
+          "filteredSignalsSkipped": 29
+        },
+        "RSI48-67+量比及换手比1.2-1.8+KDJ多头": {
+          "totalReturnPct": 94.52,
+          "annualizedReturnPct": 24.72,
+          "maxDrawdownPct": -24.84,
+          "sharpe": 0.886,
+          "trades": 10,
+          "winRatePct": 50.0,
+          "profitFactor": 3.495,
+          "filteredSignalsSkipped": 29
+        }
+      }
+    }
+  ],
+  "status": "RESEARCH_ONLY"
+}
