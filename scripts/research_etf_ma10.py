@@ -218,7 +218,7 @@ def simulate(dates, features, market, cfg):
 
 def read_json_compat(path):
     raw = Path(path).read_text(encoding="utf-8")
-    if raw.endswith("\\\\n"):
+    if raw.endswith("\\n"):
         raw = raw[:-2]
     return json.loads(raw)
 
