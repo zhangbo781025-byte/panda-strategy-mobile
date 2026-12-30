@@ -573,7 +573,11 @@ for _ri, (_vset,_tset) in enumerate(zip(_VOL_BANDS_ROUNDS,_TR_BANDS_ROUNDS),1):
    VOL_TURNOVER_CONFIGS.append({"round":_ri,"filter":_label,"volumeRatio":[_vlo,_vhi],"turnoverRatio":[_tlo,_thi],"rsi":[45,70],"clvMin":0.60,"ma10GapPct":[0,5]})
 
 def main():
-    raw=json.loads((ROOT/"stock-pool-data.json").read_text(encoding="utf-8"))
+    pool_text=(ROOT/"stock-pool-data.json").read_text(encoding="utf-8")
+    # Tolerate the legacy literal backslash-n suffix written by the enrichment job.
+    if pool_text.endswith("\\n"):
+        pool_text=pool_text[:-2]
+    raw=json.loads(pool_text)
     source={str(x.get("code")):x for x in (raw.get("items") or [])}
     result=[]; missing=[]; audit=[]; vol_turnover_records={k:[] for k in VOL_TURNOVER_FILTERS}; grid_records={k:[] for k in GRID_FILTERS}; weighted_records={k:[] for k in WEIGHTED_FILTERS}; weighted15_records={k:[] for k in WEIGHTED15_FILTERS}; weighted16_records={k:[] for k in WEIGHTED16_FILTERS}; weighted17_records={k:[] for k in WEIGHTED17_FILTERS}; weighted18_records={k:[] for k in WEIGHTED18_FILTERS}; entry_event_audits=[]
     vane=raw.get("marketVane") or []
