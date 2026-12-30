@@ -1,6 +1,6 @@
 {
-  "version": "selected-41-ma10.2.0",
-  "generatedAt": "2026-12-30T01:02:58.618579+00:00",
+  "version": "selected-41-ma10.3.0",
+  "generatedAt": "2026-12-30T01:04:10.933289+00:00",
   "dataAsOf": "2026-12-29",
   "requestedCount": 41,
   "testedCount": 41,
@@ -329,7 +329,10 @@
     "RSI48-66+量比及换手比1.2-1.8",
     "RSI47-67+量比1.3-1.8+换手比1.2-1.8+MACD柱改善",
     "RSI48-67+量比及换手比1.2-1.8+MACD柱改善",
-    "RSI48-67+量比及换手比1.2-1.8+KDJ多头"
+    "RSI48-67+量比及换手比1.2-1.8+KDJ多头",
+    "精细网格最佳收益候选_RSI47-66+量比1.2-1.8+换手比1.3-1.8",
+    "精细网格最佳收益候选+MACD柱改善",
+    "精细网格低回撤候选_RSI47-67+量比1.2-1.8+换手比1.3-1.8+MACD柱改善"
   ],
   "summaryByFilter": {
     "MA10双日基准": {
@@ -421,6 +424,36 @@
       "medianMaxDrawdownPct": -16.94,
       "medianSharpe": 0.339,
       "totalTrades": 285
+    },
+    "精细网格最佳收益候选_RSI47-66+量比1.2-1.8+换手比1.3-1.8": {
+      "stocksTested": 41,
+      "positiveStocks": 29,
+      "medianTotalReturnPct": 11.7,
+      "meanTotalReturnPct": 17.57,
+      "medianAnnualizedReturnPct": 3.74,
+      "medianMaxDrawdownPct": -14.81,
+      "medianSharpe": 0.362,
+      "totalTrades": 229
+    },
+    "精细网格最佳收益候选+MACD柱改善": {
+      "stocksTested": 41,
+      "positiveStocks": 30,
+      "medianTotalReturnPct": 11.7,
+      "meanTotalReturnPct": 16.72,
+      "medianAnnualizedReturnPct": 3.74,
+      "medianMaxDrawdownPct": -15.02,
+      "medianSharpe": 0.362,
+      "totalTrades": 217
+    },
+    "精细网格低回撤候选_RSI47-67+量比1.2-1.8+换手比1.3-1.8+MACD柱改善": {
+      "stocksTested": 41,
+      "positiveStocks": 29,
+      "medianTotalReturnPct": 10.2,
+      "meanTotalReturnPct": 18.49,
+      "medianAnnualizedReturnPct": 3.28,
+      "medianMaxDrawdownPct": -14.85,
+      "medianSharpe": 0.362,
+      "totalTrades": 226
     }
   },
   "fineGrid": {
@@ -12692,6 +12725,36 @@
           "winRatePct": 33.33,
           "profitFactor": 1.356,
           "filteredSignalsSkipped": 39
+        },
+        "精细网格最佳收益候选_RSI47-66+量比1.2-1.8+换手比1.3-1.8": {
+          "totalReturnPct": 2.66,
+          "annualizedReturnPct": 0.88,
+          "maxDrawdownPct": -11.65,
+          "sharpe": 0.143,
+          "trades": 4,
+          "winRatePct": 25.0,
+          "profitFactor": 1.405,
+          "filteredSignalsSkipped": 41
+        },
+        "精细网格最佳收益候选+MACD柱改善": {
+          "totalReturnPct": 2.66,
+          "annualizedReturnPct": 0.88,
+          "maxDrawdownPct": -11.65,
+          "sharpe": 0.143,
+          "trades": 4,
+          "winRatePct": 25.0,
+          "profitFactor": 1.405,
+          "filteredSignalsSkipped": 41
+        },
+        "精细网格低回撤候选_RSI47-67+量比1.2-1.8+换手比1.3-1.8+MACD柱改善": {
+          "totalReturnPct": 2.66,
+          "annualizedReturnPct": 0.88,
+          "maxDrawdownPct": -11.65,
+          "sharpe": 0.143,
+          "trades": 4,
+          "winRatePct": 25.0,
+          "profitFactor": 1.405,
+          "filteredSignalsSkipped": 41
         }
       }
     },
@@ -12794,6 +12857,36 @@
           "winRatePct": 28.57,
           "profitFactor": 1.398,
           "filteredSignalsSkipped": 39
+        },
+        "精细网格最佳收益候选_RSI47-66+量比1.2-1.8+换手比1.3-1.8": {
+          "totalReturnPct": -2.73,
+          "annualizedReturnPct": -0.91,
+          "maxDrawdownPct": -10.39,
+          "sharpe": -0.129,
+          "trades": 5,
+          "winRatePct": 20.0,
+          "profitFactor": 0.51,
+          "filteredSignalsSkipped": 41
+        },
+        "精细网格最佳收益候选+MACD柱改善": {
+          "totalReturnPct": -2.73,
+          "annualizedReturnPct": -0.91,
+          "maxDrawdownPct": -10.39,
+          "sharpe": -0.129,
+          "trades": 5,
+          "winRatePct": 20.0,
+          "profitFactor": 0.51,
+          "filteredSignalsSkipped": 41
+        },
+        "精细网格低回撤候选_RSI47-67+量比1.2-1.8+换手比1.3-1.8+MACD柱改善": {
+          "totalReturnPct": -2.73,
+          "annualizedReturnPct": -0.91,
+          "maxDrawdownPct": -10.39,
+          "sharpe": -0.129,
+          "trades": 5,
+          "winRatePct": 20.0,
+          "profitFactor": 0.51,
+          "filteredSignalsSkipped": 41
         }
       }
     },
@@ -12896,6 +12989,36 @@
           "winRatePct": 41.67,
           "profitFactor": 1.688,
           "filteredSignalsSkipped": 28
+        },
+        "精细网格最佳收益候选_RSI47-66+量比1.2-1.8+换手比1.3-1.8": {
+          "totalReturnPct": -17.54,
+          "annualizedReturnPct": -6.2,
+          "maxDrawdownPct": -20.78,
+          "sharpe": -0.474,
+          "trades": 8,
+          "winRatePct": 25.0,
+          "profitFactor": 0.294,
+          "filteredSignalsSkipped": 34
+        },
+        "精细网格最佳收益候选+MACD柱改善": {
+          "totalReturnPct": -17.54,
+          "annualizedReturnPct": -6.2,
+          "maxDrawdownPct": -20.78,
+          "sharpe": -0.474,
+          "trades": 8,
+          "winRatePct": 25.0,
+          "profitFactor": 0.294,
+          "filteredSignalsSkipped": 34
+        },
+        "精细网格低回撤候选_RSI47-67+量比1.2-1.8+换手比1.3-1.8+MACD柱改善": {
+          "totalReturnPct": -17.54,
+          "annualizedReturnPct": -6.2,
+          "maxDrawdownPct": -20.78,
+          "sharpe": -0.474,
+          "trades": 8,
+          "winRatePct": 25.0,
+          "profitFactor": 0.294,
+          "filteredSignalsSkipped": 34
         }
       }
     },
@@ -12998,6 +13121,36 @@
           "winRatePct": 12.5,
           "profitFactor": 0.222,
           "filteredSignalsSkipped": 38
+        },
+        "精细网格最佳收益候选_RSI47-66+量比1.2-1.8+换手比1.3-1.8": {
+          "totalReturnPct": -9.93,
+          "annualizedReturnPct": -3.41,
+          "maxDrawdownPct": -13.71,
+          "sharpe": -0.636,
+          "trades": 8,
+          "winRatePct": 12.5,
+          "profitFactor": 0.225,
+          "filteredSignalsSkipped": 38
+        },
+        "精细网格最佳收益候选+MACD柱改善": {
+          "totalReturnPct": -9.0,
+          "annualizedReturnPct": -3.08,
+          "maxDrawdownPct": -12.81,
+          "sharpe": -0.575,
+          "trades": 7,
+          "winRatePct": 14.29,
+          "profitFactor": 0.244,
+          "filteredSignalsSkipped": 39
+        },
+        "精细网格低回撤候选_RSI47-67+量比1.2-1.8+换手比1.3-1.8+MACD柱改善": {
+          "totalReturnPct": -9.0,
+          "annualizedReturnPct": -3.08,
+          "maxDrawdownPct": -12.81,
+          "sharpe": -0.575,
+          "trades": 7,
+          "winRatePct": 14.29,
+          "profitFactor": 0.244,
+          "filteredSignalsSkipped": 39
         }
       }
     },
@@ -13100,6 +13253,36 @@
           "winRatePct": 11.11,
           "profitFactor": 0.514,
           "filteredSignalsSkipped": 41
+        },
+        "精细网格最佳收益候选_RSI47-66+量比1.2-1.8+换手比1.3-1.8": {
+          "totalReturnPct": -8.17,
+          "annualizedReturnPct": -2.79,
+          "maxDrawdownPct": -18.18,
+          "sharpe": -0.455,
+          "trades": 7,
+          "winRatePct": 14.29,
+          "profitFactor": 0.588,
+          "filteredSignalsSkipped": 44
+        },
+        "精细网格最佳收益候选+MACD柱改善": {
+          "totalReturnPct": -17.18,
+          "annualizedReturnPct": -6.07,
+          "maxDrawdownPct": -17.67,
+          "sharpe": -1.413,
+          "trades": 6,
+          "winRatePct": 0.0,
+          "profitFactor": null,
+          "filteredSignalsSkipped": 45
+        },
+        "精细网格低回撤候选_RSI47-67+量比1.2-1.8+换手比1.3-1.8+MACD柱改善": {
+          "totalReturnPct": -17.18,
+          "annualizedReturnPct": -6.07,
+          "maxDrawdownPct": -17.67,
+          "sharpe": -1.413,
+          "trades": 6,
+          "winRatePct": 0.0,
+          "profitFactor": null,
+          "filteredSignalsSkipped": 45
         }
       }
     },
@@ -13202,6 +13385,36 @@
           "winRatePct": 33.33,
           "profitFactor": 1.485,
           "filteredSignalsSkipped": 36
+        },
+        "精细网格最佳收益候选_RSI47-66+量比1.2-1.8+换手比1.3-1.8": {
+          "totalReturnPct": 5.21,
+          "annualizedReturnPct": 1.7,
+          "maxDrawdownPct": -8.86,
+          "sharpe": 0.337,
+          "trades": 5,
+          "winRatePct": 40.0,
+          "profitFactor": 1.861,
+          "filteredSignalsSkipped": 37
+        },
+        "精细网格最佳收益候选+MACD柱改善": {
+          "totalReturnPct": 5.21,
+          "annualizedReturnPct": 1.7,
+          "maxDrawdownPct": -8.86,
+          "sharpe": 0.337,
+          "trades": 5,
+          "winRatePct": 40.0,
+          "profitFactor": 1.861,
+          "filteredSignalsSkipped": 37
+        },
+        "精细网格低回撤候选_RSI47-67+量比1.2-1.8+换手比1.3-1.8+MACD柱改善": {
+          "totalReturnPct": 5.21,
+          "annualizedReturnPct": 1.7,
+          "maxDrawdownPct": -8.86,
+          "sharpe": 0.337,
+          "trades": 5,
+          "winRatePct": 40.0,
+          "profitFactor": 1.861,
+          "filteredSignalsSkipped": 37
         }
       }
     },
@@ -13304,6 +13517,36 @@
           "winRatePct": 30.0,
           "profitFactor": 0.79,
           "filteredSignalsSkipped": 37
+        },
+        "精细网格最佳收益候选_RSI47-66+量比1.2-1.8+换手比1.3-1.8": {
+          "totalReturnPct": -6.57,
+          "annualizedReturnPct": -2.23,
+          "maxDrawdownPct": -9.66,
+          "sharpe": -0.343,
+          "trades": 5,
+          "winRatePct": 20.0,
+          "profitFactor": 0.481,
+          "filteredSignalsSkipped": 44
+        },
+        "精细网格最佳收益候选+MACD柱改善": {
+          "totalReturnPct": -6.57,
+          "annualizedReturnPct": -2.23,
+          "maxDrawdownPct": -9.66,
+          "sharpe": -0.343,
+          "trades": 5,
+          "winRatePct": 20.0,
+          "profitFactor": 0.481,
+          "filteredSignalsSkipped": 44
+        },
+        "精细网格低回撤候选_RSI47-67+量比1.2-1.8+换手比1.3-1.8+MACD柱改善": {
+          "totalReturnPct": -6.88,
+          "annualizedReturnPct": -2.34,
+          "maxDrawdownPct": -13.8,
+          "sharpe": -0.246,
+          "trades": 7,
+          "winRatePct": 28.57,
+          "profitFactor": 0.615,
+          "filteredSignalsSkipped": 40
         }
       }
     },
@@ -13398,6 +13641,36 @@
           "filteredSignalsSkipped": 39
         },
         "RSI48-67+量比及换手比1.2-1.8+KDJ多头": {
+          "totalReturnPct": 22.01,
+          "annualizedReturnPct": 6.83,
+          "maxDrawdownPct": -16.94,
+          "sharpe": 0.499,
+          "trades": 5,
+          "winRatePct": 60.0,
+          "profitFactor": 5.032,
+          "filteredSignalsSkipped": 39
+        },
+        "精细网格最佳收益候选_RSI47-66+量比1.2-1.8+换手比1.3-1.8": {
+          "totalReturnPct": 22.01,
+          "annualizedReturnPct": 6.83,
+          "maxDrawdownPct": -16.94,
+          "sharpe": 0.499,
+          "trades": 5,
+          "winRatePct": 60.0,
+          "profitFactor": 5.032,
+          "filteredSignalsSkipped": 39
+        },
+        "精细网格最佳收益候选+MACD柱改善": {
+          "totalReturnPct": 22.01,
+          "annualizedReturnPct": 6.83,
+          "maxDrawdownPct": -16.94,
+          "sharpe": 0.499,
+          "trades": 5,
+          "winRatePct": 60.0,
+          "profitFactor": 5.032,
+          "filteredSignalsSkipped": 39
+        },
+        "精细网格低回撤候选_RSI47-67+量比1.2-1.8+换手比1.3-1.8+MACD柱改善": {
           "totalReturnPct": 22.01,
           "annualizedReturnPct": 6.83,
           "maxDrawdownPct": -16.94,
@@ -13508,6 +13781,36 @@
           "winRatePct": 71.43,
           "profitFactor": 3.834,
           "filteredSignalsSkipped": 38
+        },
+        "精细网格最佳收益候选_RSI47-66+量比1.2-1.8+换手比1.3-1.8": {
+          "totalReturnPct": -1.71,
+          "annualizedReturnPct": -0.57,
+          "maxDrawdownPct": -7.67,
+          "sharpe": -0.108,
+          "trades": 3,
+          "winRatePct": 33.33,
+          "profitFactor": 0.645,
+          "filteredSignalsSkipped": 44
+        },
+        "精细网格最佳收益候选+MACD柱改善": {
+          "totalReturnPct": -4.52,
+          "annualizedReturnPct": -1.52,
+          "maxDrawdownPct": -7.67,
+          "sharpe": -0.38,
+          "trades": 2,
+          "winRatePct": 0.0,
+          "profitFactor": null,
+          "filteredSignalsSkipped": 45
+        },
+        "精细网格低回撤候选_RSI47-67+量比1.2-1.8+换手比1.3-1.8+MACD柱改善": {
+          "totalReturnPct": -4.52,
+          "annualizedReturnPct": -1.52,
+          "maxDrawdownPct": -7.67,
+          "sharpe": -0.38,
+          "trades": 2,
+          "winRatePct": 0.0,
+          "profitFactor": null,
+          "filteredSignalsSkipped": 45
         }
       }
     },
@@ -13609,6 +13912,36 @@
           "trades": 8,
           "winRatePct": 25.0,
           "profitFactor": 0.479,
+          "filteredSignalsSkipped": 34
+        },
+        "精细网格最佳收益候选_RSI47-66+量比1.2-1.8+换手比1.3-1.8": {
+          "totalReturnPct": 0.86,
+          "annualizedReturnPct": 0.28,
+          "maxDrawdownPct": -8.89,
+          "sharpe": 0.077,
+          "trades": 7,
+          "winRatePct": 42.86,
+          "profitFactor": 1.139,
+          "filteredSignalsSkipped": 35
+        },
+        "精细网格最佳收益候选+MACD柱改善": {
+          "totalReturnPct": 0.86,
+          "annualizedReturnPct": 0.28,
+          "maxDrawdownPct": -8.89,
+          "sharpe": 0.077,
+          "trades": 7,
+          "winRatePct": 42.86,
+          "profitFactor": 1.139,
+          "filteredSignalsSkipped": 35
+        },
+        "精细网格低回撤候选_RSI47-67+量比1.2-1.8+换手比1.3-1.8+MACD柱改善": {
+          "totalReturnPct": -2.99,
+          "annualizedReturnPct": -1.0,
+          "maxDrawdownPct": -9.48,
+          "sharpe": -0.058,
+          "trades": 8,
+          "winRatePct": 37.5,
+          "profitFactor": 0.772,
           "filteredSignalsSkipped": 34
         }
       }
@@ -13712,6 +14045,36 @@
           "winRatePct": 42.86,
           "profitFactor": 0.509,
           "filteredSignalsSkipped": 33
+        },
+        "精细网格最佳收益候选_RSI47-66+量比1.2-1.8+换手比1.3-1.8": {
+          "totalReturnPct": -5.55,
+          "annualizedReturnPct": -1.88,
+          "maxDrawdownPct": -11.47,
+          "sharpe": -0.185,
+          "trades": 4,
+          "winRatePct": 25.0,
+          "profitFactor": 0.709,
+          "filteredSignalsSkipped": 36
+        },
+        "精细网格最佳收益候选+MACD柱改善": {
+          "totalReturnPct": -12.04,
+          "annualizedReturnPct": -4.17,
+          "maxDrawdownPct": -16.2,
+          "sharpe": -0.502,
+          "trades": 4,
+          "winRatePct": 25.0,
+          "profitFactor": 0.231,
+          "filteredSignalsSkipped": 37
+        },
+        "精细网格低回撤候选_RSI47-67+量比1.2-1.8+换手比1.3-1.8+MACD柱改善": {
+          "totalReturnPct": -12.04,
+          "annualizedReturnPct": -4.17,
+          "maxDrawdownPct": -16.2,
+          "sharpe": -0.502,
+          "trades": 4,
+          "winRatePct": 25.0,
+          "profitFactor": 0.231,
+          "filteredSignalsSkipped": 37
         }
       }
     },
@@ -13806,6 +14169,36 @@
           "filteredSignalsSkipped": 38
         },
         "RSI48-67+量比及换手比1.2-1.8+KDJ多头": {
+          "totalReturnPct": 19.81,
+          "annualizedReturnPct": 6.18,
+          "maxDrawdownPct": -8.1,
+          "sharpe": 0.602,
+          "trades": 5,
+          "winRatePct": 40.0,
+          "profitFactor": 4.717,
+          "filteredSignalsSkipped": 38
+        },
+        "精细网格最佳收益候选_RSI47-66+量比1.2-1.8+换手比1.3-1.8": {
+          "totalReturnPct": 19.81,
+          "annualizedReturnPct": 6.18,
+          "maxDrawdownPct": -8.1,
+          "sharpe": 0.602,
+          "trades": 5,
+          "winRatePct": 40.0,
+          "profitFactor": 4.717,
+          "filteredSignalsSkipped": 38
+        },
+        "精细网格最佳收益候选+MACD柱改善": {
+          "totalReturnPct": 19.81,
+          "annualizedReturnPct": 6.18,
+          "maxDrawdownPct": -8.1,
+          "sharpe": 0.602,
+          "trades": 5,
+          "winRatePct": 40.0,
+          "profitFactor": 4.717,
+          "filteredSignalsSkipped": 38
+        },
+        "精细网格低回撤候选_RSI47-67+量比1.2-1.8+换手比1.3-1.8+MACD柱改善": {
           "totalReturnPct": 19.81,
           "annualizedReturnPct": 6.18,
           "maxDrawdownPct": -8.1,
@@ -13916,6 +14309,36 @@
           "winRatePct": 28.57,
           "profitFactor": 0.948,
           "filteredSignalsSkipped": 42
+        },
+        "精细网格最佳收益候选_RSI47-66+量比1.2-1.8+换手比1.3-1.8": {
+          "totalReturnPct": 7.97,
+          "annualizedReturnPct": 2.58,
+          "maxDrawdownPct": -7.73,
+          "sharpe": 0.358,
+          "trades": 4,
+          "winRatePct": 50.0,
+          "profitFactor": 1.945,
+          "filteredSignalsSkipped": 45
+        },
+        "精细网格最佳收益候选+MACD柱改善": {
+          "totalReturnPct": 7.97,
+          "annualizedReturnPct": 2.58,
+          "maxDrawdownPct": -7.73,
+          "sharpe": 0.358,
+          "trades": 4,
+          "winRatePct": 50.0,
+          "profitFactor": 1.945,
+          "filteredSignalsSkipped": 45
+        },
+        "精细网格低回撤候选_RSI47-67+量比1.2-1.8+换手比1.3-1.8+MACD柱改善": {
+          "totalReturnPct": 7.97,
+          "annualizedReturnPct": 2.58,
+          "maxDrawdownPct": -7.73,
+          "sharpe": 0.358,
+          "trades": 4,
+          "winRatePct": 50.0,
+          "profitFactor": 1.945,
+          "filteredSignalsSkipped": 45
         }
       }
     },
@@ -14018,6 +14441,36 @@
           "winRatePct": 60.0,
           "profitFactor": 2.108,
           "filteredSignalsSkipped": 41
+        },
+        "精细网格最佳收益候选_RSI47-66+量比1.2-1.8+换手比1.3-1.8": {
+          "totalReturnPct": -1.29,
+          "annualizedReturnPct": -0.43,
+          "maxDrawdownPct": -13.16,
+          "sharpe": -0.013,
+          "trades": 5,
+          "winRatePct": 40.0,
+          "profitFactor": 0.912,
+          "filteredSignalsSkipped": 42
+        },
+        "精细网格最佳收益候选+MACD柱改善": {
+          "totalReturnPct": 1.25,
+          "annualizedReturnPct": 0.41,
+          "maxDrawdownPct": -10.93,
+          "sharpe": 0.091,
+          "trades": 4,
+          "winRatePct": 50.0,
+          "profitFactor": 1.23,
+          "filteredSignalsSkipped": 43
+        },
+        "精细网格低回撤候选_RSI47-67+量比1.2-1.8+换手比1.3-1.8+MACD柱改善": {
+          "totalReturnPct": 1.25,
+          "annualizedReturnPct": 0.41,
+          "maxDrawdownPct": -10.93,
+          "sharpe": 0.091,
+          "trades": 4,
+          "winRatePct": 50.0,
+          "profitFactor": 1.23,
+          "filteredSignalsSkipped": 43
         }
       }
     },
@@ -14120,6 +14573,36 @@
           "winRatePct": 44.44,
           "profitFactor": 2.725,
           "filteredSignalsSkipped": 31
+        },
+        "精细网格最佳收益候选_RSI47-66+量比1.2-1.8+换手比1.3-1.8": {
+          "totalReturnPct": 43.53,
+          "annualizedReturnPct": 12.75,
+          "maxDrawdownPct": -10.35,
+          "sharpe": 1.0,
+          "trades": 8,
+          "winRatePct": 50.0,
+          "profitFactor": 15.168,
+          "filteredSignalsSkipped": 33
+        },
+        "精细网格最佳收益候选+MACD柱改善": {
+          "totalReturnPct": 43.6,
+          "annualizedReturnPct": 12.77,
+          "maxDrawdownPct": -10.35,
+          "sharpe": 1.011,
+          "trades": 7,
+          "winRatePct": 57.14,
+          "profitFactor": 15.442,
+          "filteredSignalsSkipped": 34
+        },
+        "精细网格低回撤候选_RSI47-67+量比1.2-1.8+换手比1.3-1.8+MACD柱改善": {
+          "totalReturnPct": 43.6,
+          "annualizedReturnPct": 12.77,
+          "maxDrawdownPct": -10.35,
+          "sharpe": 1.011,
+          "trades": 7,
+          "winRatePct": 57.14,
+          "profitFactor": 15.442,
+          "filteredSignalsSkipped": 34
         }
       }
     },
@@ -14222,6 +14705,36 @@
           "winRatePct": 20.0,
           "profitFactor": 0.79,
           "filteredSignalsSkipped": 34
+        },
+        "精细网格最佳收益候选_RSI47-66+量比1.2-1.8+换手比1.3-1.8": {
+          "totalReturnPct": 1.5,
+          "annualizedReturnPct": 0.49,
+          "maxDrawdownPct": -11.36,
+          "sharpe": 0.099,
+          "trades": 6,
+          "winRatePct": 33.33,
+          "profitFactor": 1.191,
+          "filteredSignalsSkipped": 39
+        },
+        "精细网格最佳收益候选+MACD柱改善": {
+          "totalReturnPct": 1.5,
+          "annualizedReturnPct": 0.49,
+          "maxDrawdownPct": -11.36,
+          "sharpe": 0.099,
+          "trades": 6,
+          "winRatePct": 33.33,
+          "profitFactor": 1.191,
+          "filteredSignalsSkipped": 39
+        },
+        "精细网格低回撤候选_RSI47-67+量比1.2-1.8+换手比1.3-1.8+MACD柱改善": {
+          "totalReturnPct": 1.5,
+          "annualizedReturnPct": 0.49,
+          "maxDrawdownPct": -11.36,
+          "sharpe": 0.099,
+          "trades": 6,
+          "winRatePct": 33.33,
+          "profitFactor": 1.191,
+          "filteredSignalsSkipped": 39
         }
       }
     },
@@ -14316,6 +14829,36 @@
           "filteredSignalsSkipped": 37
         },
         "RSI48-67+量比及换手比1.2-1.8+KDJ多头": {
+          "totalReturnPct": 70.25,
+          "annualizedReturnPct": 19.32,
+          "maxDrawdownPct": -14.41,
+          "sharpe": 0.983,
+          "trades": 9,
+          "winRatePct": 77.78,
+          "profitFactor": 6.889,
+          "filteredSignalsSkipped": 37
+        },
+        "精细网格最佳收益候选_RSI47-66+量比1.2-1.8+换手比1.3-1.8": {
+          "totalReturnPct": 82.23,
+          "annualizedReturnPct": 22.05,
+          "maxDrawdownPct": -9.6,
+          "sharpe": 1.107,
+          "trades": 8,
+          "winRatePct": 87.5,
+          "profitFactor": 20.546,
+          "filteredSignalsSkipped": 38
+        },
+        "精细网格最佳收益候选+MACD柱改善": {
+          "totalReturnPct": 82.23,
+          "annualizedReturnPct": 22.05,
+          "maxDrawdownPct": -9.6,
+          "sharpe": 1.107,
+          "trades": 8,
+          "winRatePct": 87.5,
+          "profitFactor": 20.546,
+          "filteredSignalsSkipped": 38
+        },
+        "精细网格低回撤候选_RSI47-67+量比1.2-1.8+换手比1.3-1.8+MACD柱改善": {
           "totalReturnPct": 70.25,
           "annualizedReturnPct": 19.32,
           "maxDrawdownPct": -14.41,
@@ -14426,6 +14969,36 @@
           "winRatePct": 33.33,
           "profitFactor": 0.952,
           "filteredSignalsSkipped": 37
+        },
+        "精细网格最佳收益候选_RSI47-66+量比1.2-1.8+换手比1.3-1.8": {
+          "totalReturnPct": 7.78,
+          "annualizedReturnPct": 2.52,
+          "maxDrawdownPct": -9.63,
+          "sharpe": 0.375,
+          "trades": 2,
+          "winRatePct": 50.0,
+          "profitFactor": 3.049,
+          "filteredSignalsSkipped": 39
+        },
+        "精细网格最佳收益候选+MACD柱改善": {
+          "totalReturnPct": 7.78,
+          "annualizedReturnPct": 2.52,
+          "maxDrawdownPct": -9.63,
+          "sharpe": 0.375,
+          "trades": 2,
+          "winRatePct": 50.0,
+          "profitFactor": 3.049,
+          "filteredSignalsSkipped": 39
+        },
+        "精细网格低回撤候选_RSI47-67+量比1.2-1.8+换手比1.3-1.8+MACD柱改善": {
+          "totalReturnPct": 7.78,
+          "annualizedReturnPct": 2.52,
+          "maxDrawdownPct": -9.63,
+          "sharpe": 0.375,
+          "trades": 2,
+          "winRatePct": 50.0,
+          "profitFactor": 3.049,
+          "filteredSignalsSkipped": 39
         }
       }
     },
@@ -14528,6 +15101,36 @@
           "winRatePct": 0.0,
           "profitFactor": null,
           "filteredSignalsSkipped": 37
+        },
+        "精细网格最佳收益候选_RSI47-66+量比1.2-1.8+换手比1.3-1.8": {
+          "totalReturnPct": -3.56,
+          "annualizedReturnPct": -1.2,
+          "maxDrawdownPct": -15.02,
+          "sharpe": -0.15,
+          "trades": 3,
+          "winRatePct": 33.33,
+          "profitFactor": 0.71,
+          "filteredSignalsSkipped": 36
+        },
+        "精细网格最佳收益候选+MACD柱改善": {
+          "totalReturnPct": -3.56,
+          "annualizedReturnPct": -1.2,
+          "maxDrawdownPct": -15.02,
+          "sharpe": -0.15,
+          "trades": 3,
+          "winRatePct": 33.33,
+          "profitFactor": 0.71,
+          "filteredSignalsSkipped": 36
+        },
+        "精细网格低回撤候选_RSI47-67+量比1.2-1.8+换手比1.3-1.8+MACD柱改善": {
+          "totalReturnPct": -3.56,
+          "annualizedReturnPct": -1.2,
+          "maxDrawdownPct": -15.02,
+          "sharpe": -0.15,
+          "trades": 3,
+          "winRatePct": 33.33,
+          "profitFactor": 0.71,
+          "filteredSignalsSkipped": 36
         }
       }
     },
@@ -14629,6 +15232,36 @@
           "trades": 5,
           "winRatePct": 60.0,
           "profitFactor": 3.779,
+          "filteredSignalsSkipped": 35
+        },
+        "精细网格最佳收益候选_RSI47-66+量比1.2-1.8+换手比1.3-1.8": {
+          "totalReturnPct": 11.47,
+          "annualizedReturnPct": 3.67,
+          "maxDrawdownPct": -7.63,
+          "sharpe": 0.594,
+          "trades": 5,
+          "winRatePct": 60.0,
+          "profitFactor": 4.47,
+          "filteredSignalsSkipped": 35
+        },
+        "精细网格最佳收益候选+MACD柱改善": {
+          "totalReturnPct": 11.47,
+          "annualizedReturnPct": 3.67,
+          "maxDrawdownPct": -7.63,
+          "sharpe": 0.594,
+          "trades": 5,
+          "winRatePct": 60.0,
+          "profitFactor": 4.47,
+          "filteredSignalsSkipped": 35
+        },
+        "精细网格低回撤候选_RSI47-67+量比1.2-1.8+换手比1.3-1.8+MACD柱改善": {
+          "totalReturnPct": 11.47,
+          "annualizedReturnPct": 3.67,
+          "maxDrawdownPct": -7.63,
+          "sharpe": 0.594,
+          "trades": 5,
+          "winRatePct": 60.0,
+          "profitFactor": 4.47,
           "filteredSignalsSkipped": 35
         }
       }
@@ -14732,6 +15365,36 @@
           "winRatePct": 0.0,
           "profitFactor": null,
           "filteredSignalsSkipped": 42
+        },
+        "精细网格最佳收益候选_RSI47-66+量比1.2-1.8+换手比1.3-1.8": {
+          "totalReturnPct": 34.33,
+          "annualizedReturnPct": 10.29,
+          "maxDrawdownPct": -16.79,
+          "sharpe": 0.656,
+          "trades": 6,
+          "winRatePct": 50.0,
+          "profitFactor": 2.965,
+          "filteredSignalsSkipped": 37
+        },
+        "精细网格最佳收益候选+MACD柱改善": {
+          "totalReturnPct": 23.31,
+          "annualizedReturnPct": 7.2,
+          "maxDrawdownPct": -23.14,
+          "sharpe": 0.511,
+          "trades": 5,
+          "winRatePct": 40.0,
+          "profitFactor": 2.459,
+          "filteredSignalsSkipped": 39
+        },
+        "精细网格低回撤候选_RSI47-67+量比1.2-1.8+换手比1.3-1.8+MACD柱改善": {
+          "totalReturnPct": 23.31,
+          "annualizedReturnPct": 7.2,
+          "maxDrawdownPct": -23.14,
+          "sharpe": 0.511,
+          "trades": 5,
+          "winRatePct": 40.0,
+          "profitFactor": 2.459,
+          "filteredSignalsSkipped": 39
         }
       }
     },
@@ -14826,6 +15489,36 @@
           "filteredSignalsSkipped": 15
         },
         "RSI48-67+量比及换手比1.2-1.8+KDJ多头": {
+          "totalReturnPct": -10.25,
+          "annualizedReturnPct": -7.41,
+          "maxDrawdownPct": -14.81,
+          "sharpe": -1.021,
+          "trades": 4,
+          "winRatePct": 25.0,
+          "profitFactor": 0.019,
+          "filteredSignalsSkipped": 15
+        },
+        "精细网格最佳收益候选_RSI47-66+量比1.2-1.8+换手比1.3-1.8": {
+          "totalReturnPct": -10.25,
+          "annualizedReturnPct": -7.41,
+          "maxDrawdownPct": -14.81,
+          "sharpe": -1.021,
+          "trades": 4,
+          "winRatePct": 25.0,
+          "profitFactor": 0.019,
+          "filteredSignalsSkipped": 15
+        },
+        "精细网格最佳收益候选+MACD柱改善": {
+          "totalReturnPct": -10.25,
+          "annualizedReturnPct": -7.41,
+          "maxDrawdownPct": -14.81,
+          "sharpe": -1.021,
+          "trades": 4,
+          "winRatePct": 25.0,
+          "profitFactor": 0.019,
+          "filteredSignalsSkipped": 15
+        },
+        "精细网格低回撤候选_RSI47-67+量比1.2-1.8+换手比1.3-1.8+MACD柱改善": {
           "totalReturnPct": -10.25,
           "annualizedReturnPct": -7.41,
           "maxDrawdownPct": -14.81,
@@ -14936,6 +15629,36 @@
           "winRatePct": 66.67,
           "profitFactor": 5.405,
           "filteredSignalsSkipped": 33
+        },
+        "精细网格最佳收益候选_RSI47-66+量比1.2-1.8+换手比1.3-1.8": {
+          "totalReturnPct": 68.95,
+          "annualizedReturnPct": 19.02,
+          "maxDrawdownPct": -30.28,
+          "sharpe": 0.685,
+          "trades": 8,
+          "winRatePct": 62.5,
+          "profitFactor": 3.693,
+          "filteredSignalsSkipped": 34
+        },
+        "精细网格最佳收益候选+MACD柱改善": {
+          "totalReturnPct": 45.33,
+          "annualizedReturnPct": 13.22,
+          "maxDrawdownPct": -35.23,
+          "sharpe": 0.554,
+          "trades": 7,
+          "winRatePct": 57.14,
+          "profitFactor": 3.059,
+          "filteredSignalsSkipped": 36
+        },
+        "精细网格低回撤候选_RSI47-67+量比1.2-1.8+换手比1.3-1.8+MACD柱改善": {
+          "totalReturnPct": 45.33,
+          "annualizedReturnPct": 13.22,
+          "maxDrawdownPct": -35.23,
+          "sharpe": 0.554,
+          "trades": 7,
+          "winRatePct": 57.14,
+          "profitFactor": 3.059,
+          "filteredSignalsSkipped": 36
         }
       }
     },
@@ -15038,6 +15761,36 @@
           "winRatePct": 33.33,
           "profitFactor": 4.025,
           "filteredSignalsSkipped": 40
+        },
+        "精细网格最佳收益候选_RSI47-66+量比1.2-1.8+换手比1.3-1.8": {
+          "totalReturnPct": 36.11,
+          "annualizedReturnPct": 10.78,
+          "maxDrawdownPct": -19.43,
+          "sharpe": 0.672,
+          "trades": 8,
+          "winRatePct": 37.5,
+          "profitFactor": 4.301,
+          "filteredSignalsSkipped": 41
+        },
+        "精细网格最佳收益候选+MACD柱改善": {
+          "totalReturnPct": 36.11,
+          "annualizedReturnPct": 10.78,
+          "maxDrawdownPct": -19.43,
+          "sharpe": 0.672,
+          "trades": 8,
+          "winRatePct": 37.5,
+          "profitFactor": 4.301,
+          "filteredSignalsSkipped": 41
+        },
+        "精细网格低回撤候选_RSI47-67+量比1.2-1.8+换手比1.3-1.8+MACD柱改善": {
+          "totalReturnPct": 36.11,
+          "annualizedReturnPct": 10.78,
+          "maxDrawdownPct": -19.43,
+          "sharpe": 0.672,
+          "trades": 8,
+          "winRatePct": 37.5,
+          "profitFactor": 4.301,
+          "filteredSignalsSkipped": 41
         }
       }
     },
@@ -15140,6 +15893,36 @@
           "winRatePct": 66.67,
           "profitFactor": 2.024,
           "filteredSignalsSkipped": 42
+        },
+        "精细网格最佳收益候选_RSI47-66+量比1.2-1.8+换手比1.3-1.8": {
+          "totalReturnPct": 14.38,
+          "annualizedReturnPct": 4.56,
+          "maxDrawdownPct": -16.78,
+          "sharpe": 0.374,
+          "trades": 4,
+          "winRatePct": 75.0,
+          "profitFactor": 3.137,
+          "filteredSignalsSkipped": 40
+        },
+        "精细网格最佳收益候选+MACD柱改善": {
+          "totalReturnPct": 14.38,
+          "annualizedReturnPct": 4.56,
+          "maxDrawdownPct": -16.78,
+          "sharpe": 0.374,
+          "trades": 4,
+          "winRatePct": 75.0,
+          "profitFactor": 3.137,
+          "filteredSignalsSkipped": 40
+        },
+        "精细网格低回撤候选_RSI47-67+量比1.2-1.8+换手比1.3-1.8+MACD柱改善": {
+          "totalReturnPct": 14.38,
+          "annualizedReturnPct": 4.56,
+          "maxDrawdownPct": -16.78,
+          "sharpe": 0.374,
+          "trades": 4,
+          "winRatePct": 75.0,
+          "profitFactor": 3.137,
+          "filteredSignalsSkipped": 40
         }
       }
     },
@@ -15242,6 +16025,36 @@
           "winRatePct": 50.0,
           "profitFactor": 13.57,
           "filteredSignalsSkipped": 36
+        },
+        "精细网格最佳收益候选_RSI47-66+量比1.2-1.8+换手比1.3-1.8": {
+          "totalReturnPct": 61.38,
+          "annualizedReturnPct": 17.22,
+          "maxDrawdownPct": -18.78,
+          "sharpe": 0.876,
+          "trades": 5,
+          "winRatePct": 40.0,
+          "profitFactor": 4.352,
+          "filteredSignalsSkipped": 38
+        },
+        "精细网格最佳收益候选+MACD柱改善": {
+          "totalReturnPct": 76.33,
+          "annualizedReturnPct": 20.72,
+          "maxDrawdownPct": -18.78,
+          "sharpe": 1.034,
+          "trades": 4,
+          "winRatePct": 50.0,
+          "profitFactor": 7.784,
+          "filteredSignalsSkipped": 40
+        },
+        "精细网格低回撤候选_RSI47-67+量比1.2-1.8+换手比1.3-1.8+MACD柱改善": {
+          "totalReturnPct": 76.33,
+          "annualizedReturnPct": 20.72,
+          "maxDrawdownPct": -18.78,
+          "sharpe": 1.034,
+          "trades": 4,
+          "winRatePct": 50.0,
+          "profitFactor": 7.784,
+          "filteredSignalsSkipped": 40
         }
       }
     },
@@ -15338,6 +16151,36 @@
           "filteredSignalsSkipped": 6
         },
         "RSI48-67+量比及换手比1.2-1.8+KDJ多头": {
+          "totalReturnPct": 20.24,
+          "annualizedReturnPct": 32.06,
+          "maxDrawdownPct": -7.12,
+          "sharpe": 1.389,
+          "trades": 1,
+          "winRatePct": 100.0,
+          "profitFactor": 99,
+          "filteredSignalsSkipped": 6
+        },
+        "精细网格最佳收益候选_RSI47-66+量比1.2-1.8+换手比1.3-1.8": {
+          "totalReturnPct": 20.24,
+          "annualizedReturnPct": 32.06,
+          "maxDrawdownPct": -7.12,
+          "sharpe": 1.389,
+          "trades": 1,
+          "winRatePct": 100.0,
+          "profitFactor": 99,
+          "filteredSignalsSkipped": 6
+        },
+        "精细网格最佳收益候选+MACD柱改善": {
+          "totalReturnPct": 20.24,
+          "annualizedReturnPct": 32.06,
+          "maxDrawdownPct": -7.12,
+          "sharpe": 1.389,
+          "trades": 1,
+          "winRatePct": 100.0,
+          "profitFactor": 99,
+          "filteredSignalsSkipped": 6
+        },
+        "精细网格低回撤候选_RSI47-67+量比1.2-1.8+换手比1.3-1.8+MACD柱改善": {
           "totalReturnPct": 20.24,
           "annualizedReturnPct": 32.06,
           "maxDrawdownPct": -7.12,
@@ -15448,6 +16291,36 @@
           "winRatePct": 20.0,
           "profitFactor": 0.904,
           "filteredSignalsSkipped": 35
+        },
+        "精细网格最佳收益候选_RSI47-66+量比1.2-1.8+换手比1.3-1.8": {
+          "totalReturnPct": -19.42,
+          "annualizedReturnPct": -6.92,
+          "maxDrawdownPct": -36.3,
+          "sharpe": -0.362,
+          "trades": 9,
+          "winRatePct": 22.22,
+          "profitFactor": 0.426,
+          "filteredSignalsSkipped": 34
+        },
+        "精细网格最佳收益候选+MACD柱改善": {
+          "totalReturnPct": -16.14,
+          "annualizedReturnPct": -5.68,
+          "maxDrawdownPct": -33.71,
+          "sharpe": -0.283,
+          "trades": 8,
+          "winRatePct": 25.0,
+          "profitFactor": 0.482,
+          "filteredSignalsSkipped": 35
+        },
+        "精细网格低回撤候选_RSI47-67+量比1.2-1.8+换手比1.3-1.8+MACD柱改善": {
+          "totalReturnPct": -16.14,
+          "annualizedReturnPct": -5.68,
+          "maxDrawdownPct": -33.71,
+          "sharpe": -0.283,
+          "trades": 8,
+          "winRatePct": 25.0,
+          "profitFactor": 0.482,
+          "filteredSignalsSkipped": 35
         }
       }
     },
@@ -15542,6 +16415,36 @@
           "filteredSignalsSkipped": 35
         },
         "RSI48-67+量比及换手比1.2-1.8+KDJ多头": {
+          "totalReturnPct": 108.47,
+          "annualizedReturnPct": 27.62,
+          "maxDrawdownPct": -35.44,
+          "sharpe": 0.993,
+          "trades": 7,
+          "winRatePct": 42.86,
+          "profitFactor": 3.549,
+          "filteredSignalsSkipped": 36
+        },
+        "精细网格最佳收益候选_RSI47-66+量比1.2-1.8+换手比1.3-1.8": {
+          "totalReturnPct": 19.62,
+          "annualizedReturnPct": 6.13,
+          "maxDrawdownPct": -38.23,
+          "sharpe": 0.372,
+          "trades": 6,
+          "winRatePct": 33.33,
+          "profitFactor": 1.798,
+          "filteredSignalsSkipped": 37
+        },
+        "精细网格最佳收益候选+MACD柱改善": {
+          "totalReturnPct": 19.62,
+          "annualizedReturnPct": 6.13,
+          "maxDrawdownPct": -38.23,
+          "sharpe": 0.372,
+          "trades": 6,
+          "winRatePct": 33.33,
+          "profitFactor": 1.798,
+          "filteredSignalsSkipped": 37
+        },
+        "精细网格低回撤候选_RSI47-67+量比1.2-1.8+换手比1.3-1.8+MACD柱改善": {
           "totalReturnPct": 108.47,
           "annualizedReturnPct": 27.62,
           "maxDrawdownPct": -35.44,
@@ -15652,6 +16555,36 @@
           "winRatePct": 33.33,
           "profitFactor": 2.128,
           "filteredSignalsSkipped": 45
+        },
+        "精细网格最佳收益候选_RSI47-66+量比1.2-1.8+换手比1.3-1.8": {
+          "totalReturnPct": 14.69,
+          "annualizedReturnPct": 4.66,
+          "maxDrawdownPct": -42.28,
+          "sharpe": 0.295,
+          "trades": 7,
+          "winRatePct": 28.57,
+          "profitFactor": 1.639,
+          "filteredSignalsSkipped": 47
+        },
+        "精细网格最佳收益候选+MACD柱改善": {
+          "totalReturnPct": 14.69,
+          "annualizedReturnPct": 4.66,
+          "maxDrawdownPct": -42.28,
+          "sharpe": 0.295,
+          "trades": 7,
+          "winRatePct": 28.57,
+          "profitFactor": 1.639,
+          "filteredSignalsSkipped": 47
+        },
+        "精细网格低回撤候选_RSI47-67+量比1.2-1.8+换手比1.3-1.8+MACD柱改善": {
+          "totalReturnPct": 14.69,
+          "annualizedReturnPct": 4.66,
+          "maxDrawdownPct": -42.28,
+          "sharpe": 0.295,
+          "trades": 7,
+          "winRatePct": 28.57,
+          "profitFactor": 1.639,
+          "filteredSignalsSkipped": 47
         }
       }
     },
@@ -15754,6 +16687,36 @@
           "winRatePct": 42.86,
           "profitFactor": 3.55,
           "filteredSignalsSkipped": 34
+        },
+        "精细网格最佳收益候选_RSI47-66+量比1.2-1.8+换手比1.3-1.8": {
+          "totalReturnPct": 119.17,
+          "annualizedReturnPct": 29.76,
+          "maxDrawdownPct": -20.22,
+          "sharpe": 1.049,
+          "trades": 6,
+          "winRatePct": 66.67,
+          "profitFactor": 24.925,
+          "filteredSignalsSkipped": 42
+        },
+        "精细网格最佳收益候选+MACD柱改善": {
+          "totalReturnPct": 109.93,
+          "annualizedReturnPct": 27.92,
+          "maxDrawdownPct": -20.22,
+          "sharpe": 1.024,
+          "trades": 5,
+          "winRatePct": 60.0,
+          "profitFactor": 23.819,
+          "filteredSignalsSkipped": 43
+        },
+        "精细网格低回撤候选_RSI47-67+量比1.2-1.8+换手比1.3-1.8+MACD柱改善": {
+          "totalReturnPct": 124.24,
+          "annualizedReturnPct": 30.75,
+          "maxDrawdownPct": -14.85,
+          "sharpe": 1.056,
+          "trades": 6,
+          "winRatePct": 66.67,
+          "profitFactor": 25.532,
+          "filteredSignalsSkipped": 42
         }
       }
     },
@@ -15856,6 +16819,36 @@
           "winRatePct": 57.14,
           "profitFactor": 3.181,
           "filteredSignalsSkipped": 36
+        },
+        "精细网格最佳收益候选_RSI47-66+量比1.2-1.8+换手比1.3-1.8": {
+          "totalReturnPct": 29.13,
+          "annualizedReturnPct": 8.86,
+          "maxDrawdownPct": -19.81,
+          "sharpe": 0.499,
+          "trades": 6,
+          "winRatePct": 50.0,
+          "profitFactor": 2.823,
+          "filteredSignalsSkipped": 37
+        },
+        "精细网格最佳收益候选+MACD柱改善": {
+          "totalReturnPct": 29.13,
+          "annualizedReturnPct": 8.86,
+          "maxDrawdownPct": -19.81,
+          "sharpe": 0.499,
+          "trades": 6,
+          "winRatePct": 50.0,
+          "profitFactor": 2.823,
+          "filteredSignalsSkipped": 37
+        },
+        "精细网格低回撤候选_RSI47-67+量比1.2-1.8+换手比1.3-1.8+MACD柱改善": {
+          "totalReturnPct": 29.13,
+          "annualizedReturnPct": 8.86,
+          "maxDrawdownPct": -19.81,
+          "sharpe": 0.499,
+          "trades": 6,
+          "winRatePct": 50.0,
+          "profitFactor": 2.823,
+          "filteredSignalsSkipped": 37
         }
       }
     },
@@ -15958,6 +16951,36 @@
           "winRatePct": 33.33,
           "profitFactor": 1.971,
           "filteredSignalsSkipped": 39
+        },
+        "精细网格最佳收益候选_RSI47-66+量比1.2-1.8+换手比1.3-1.8": {
+          "totalReturnPct": 14.15,
+          "annualizedReturnPct": 4.49,
+          "maxDrawdownPct": -17.06,
+          "sharpe": 0.343,
+          "trades": 7,
+          "winRatePct": 28.57,
+          "profitFactor": 2.036,
+          "filteredSignalsSkipped": 37
+        },
+        "精细网格最佳收益候选+MACD柱改善": {
+          "totalReturnPct": 14.15,
+          "annualizedReturnPct": 4.49,
+          "maxDrawdownPct": -17.06,
+          "sharpe": 0.343,
+          "trades": 7,
+          "winRatePct": 28.57,
+          "profitFactor": 2.036,
+          "filteredSignalsSkipped": 37
+        },
+        "精细网格低回撤候选_RSI47-67+量比1.2-1.8+换手比1.3-1.8+MACD柱改善": {
+          "totalReturnPct": 14.15,
+          "annualizedReturnPct": 4.49,
+          "maxDrawdownPct": -17.06,
+          "sharpe": 0.343,
+          "trades": 7,
+          "winRatePct": 28.57,
+          "profitFactor": 2.036,
+          "filteredSignalsSkipped": 37
         }
       }
     },
@@ -16060,6 +17083,36 @@
           "winRatePct": 42.86,
           "profitFactor": 2.09,
           "filteredSignalsSkipped": 35
+        },
+        "精细网格最佳收益候选_RSI47-66+量比1.2-1.8+换手比1.3-1.8": {
+          "totalReturnPct": 23.19,
+          "annualizedReturnPct": 7.17,
+          "maxDrawdownPct": -16.07,
+          "sharpe": 0.557,
+          "trades": 5,
+          "winRatePct": 60.0,
+          "profitFactor": 3.771,
+          "filteredSignalsSkipped": 37
+        },
+        "精细网格最佳收益候选+MACD柱改善": {
+          "totalReturnPct": 23.19,
+          "annualizedReturnPct": 7.17,
+          "maxDrawdownPct": -16.07,
+          "sharpe": 0.557,
+          "trades": 5,
+          "winRatePct": 60.0,
+          "profitFactor": 3.771,
+          "filteredSignalsSkipped": 37
+        },
+        "精细网格低回撤候选_RSI47-67+量比1.2-1.8+换手比1.3-1.8+MACD柱改善": {
+          "totalReturnPct": 23.19,
+          "annualizedReturnPct": 7.17,
+          "maxDrawdownPct": -16.07,
+          "sharpe": 0.557,
+          "trades": 5,
+          "winRatePct": 60.0,
+          "profitFactor": 3.771,
+          "filteredSignalsSkipped": 37
         }
       }
     },
@@ -16154,6 +17207,36 @@
           "filteredSignalsSkipped": 29
         },
         "RSI48-67+量比及换手比1.2-1.8+KDJ多头": {
+          "totalReturnPct": 3.41,
+          "annualizedReturnPct": 1.12,
+          "maxDrawdownPct": -21.64,
+          "sharpe": 0.149,
+          "trades": 10,
+          "winRatePct": 30.0,
+          "profitFactor": 1.217,
+          "filteredSignalsSkipped": 29
+        },
+        "精细网格最佳收益候选_RSI47-66+量比1.2-1.8+换手比1.3-1.8": {
+          "totalReturnPct": 3.41,
+          "annualizedReturnPct": 1.12,
+          "maxDrawdownPct": -21.64,
+          "sharpe": 0.149,
+          "trades": 10,
+          "winRatePct": 30.0,
+          "profitFactor": 1.217,
+          "filteredSignalsSkipped": 29
+        },
+        "精细网格最佳收益候选+MACD柱改善": {
+          "totalReturnPct": 3.41,
+          "annualizedReturnPct": 1.12,
+          "maxDrawdownPct": -21.64,
+          "sharpe": 0.149,
+          "trades": 10,
+          "winRatePct": 30.0,
+          "profitFactor": 1.217,
+          "filteredSignalsSkipped": 29
+        },
+        "精细网格低回撤候选_RSI47-67+量比1.2-1.8+换手比1.3-1.8+MACD柱改善": {
           "totalReturnPct": 3.41,
           "annualizedReturnPct": 1.12,
           "maxDrawdownPct": -21.64,
@@ -16264,6 +17347,36 @@
           "winRatePct": 50.0,
           "profitFactor": 1.448,
           "filteredSignalsSkipped": 39
+        },
+        "精细网格最佳收益候选_RSI47-66+量比1.2-1.8+换手比1.3-1.8": {
+          "totalReturnPct": 13.0,
+          "annualizedReturnPct": 4.14,
+          "maxDrawdownPct": -23.81,
+          "sharpe": 0.309,
+          "trades": 5,
+          "winRatePct": 60.0,
+          "profitFactor": 2.006,
+          "filteredSignalsSkipped": 40
+        },
+        "精细网格最佳收益候选+MACD柱改善": {
+          "totalReturnPct": 13.0,
+          "annualizedReturnPct": 4.14,
+          "maxDrawdownPct": -23.81,
+          "sharpe": 0.309,
+          "trades": 5,
+          "winRatePct": 60.0,
+          "profitFactor": 2.006,
+          "filteredSignalsSkipped": 40
+        },
+        "精细网格低回撤候选_RSI47-67+量比1.2-1.8+换手比1.3-1.8+MACD柱改善": {
+          "totalReturnPct": 9.48,
+          "annualizedReturnPct": 3.05,
+          "maxDrawdownPct": -26.18,
+          "sharpe": 0.25,
+          "trades": 6,
+          "winRatePct": 50.0,
+          "profitFactor": 1.662,
+          "filteredSignalsSkipped": 39
         }
       }
     },
@@ -16366,6 +17479,36 @@
           "winRatePct": 42.86,
           "profitFactor": 4.897,
           "filteredSignalsSkipped": 34
+        },
+        "精细网格最佳收益候选_RSI47-66+量比1.2-1.8+换手比1.3-1.8": {
+          "totalReturnPct": 17.39,
+          "annualizedReturnPct": 5.47,
+          "maxDrawdownPct": -6.63,
+          "sharpe": 0.766,
+          "trades": 1,
+          "winRatePct": 100.0,
+          "profitFactor": 99,
+          "filteredSignalsSkipped": 42
+        },
+        "精细网格最佳收益候选+MACD柱改善": {
+          "totalReturnPct": 17.39,
+          "annualizedReturnPct": 5.47,
+          "maxDrawdownPct": -6.63,
+          "sharpe": 0.766,
+          "trades": 1,
+          "winRatePct": 100.0,
+          "profitFactor": 99,
+          "filteredSignalsSkipped": 42
+        },
+        "精细网格低回撤候选_RSI47-67+量比1.2-1.8+换手比1.3-1.8+MACD柱改善": {
+          "totalReturnPct": 10.2,
+          "annualizedReturnPct": 3.28,
+          "maxDrawdownPct": -11.67,
+          "sharpe": 0.435,
+          "trades": 2,
+          "winRatePct": 50.0,
+          "profitFactor": 2.839,
+          "filteredSignalsSkipped": 41
         }
       }
     },
@@ -16462,6 +17605,36 @@
           "filteredSignalsSkipped": 6
         },
         "RSI48-67+量比及换手比1.2-1.8+KDJ多头": {
+          "totalReturnPct": 0.0,
+          "annualizedReturnPct": 0.0,
+          "maxDrawdownPct": 0.0,
+          "sharpe": null,
+          "trades": 0,
+          "winRatePct": 0,
+          "profitFactor": null,
+          "filteredSignalsSkipped": 6
+        },
+        "精细网格最佳收益候选_RSI47-66+量比1.2-1.8+换手比1.3-1.8": {
+          "totalReturnPct": 0.0,
+          "annualizedReturnPct": 0.0,
+          "maxDrawdownPct": 0.0,
+          "sharpe": null,
+          "trades": 0,
+          "winRatePct": 0,
+          "profitFactor": null,
+          "filteredSignalsSkipped": 6
+        },
+        "精细网格最佳收益候选+MACD柱改善": {
+          "totalReturnPct": 0.0,
+          "annualizedReturnPct": 0.0,
+          "maxDrawdownPct": 0.0,
+          "sharpe": null,
+          "trades": 0,
+          "winRatePct": 0,
+          "profitFactor": null,
+          "filteredSignalsSkipped": 6
+        },
+        "精细网格低回撤候选_RSI47-67+量比1.2-1.8+换手比1.3-1.8+MACD柱改善": {
           "totalReturnPct": 0.0,
           "annualizedReturnPct": 0.0,
           "maxDrawdownPct": 0.0,
@@ -16572,6 +17745,36 @@
           "winRatePct": 62.5,
           "profitFactor": 2.093,
           "filteredSignalsSkipped": 40
+        },
+        "精细网格最佳收益候选_RSI47-66+量比1.2-1.8+换手比1.3-1.8": {
+          "totalReturnPct": 11.7,
+          "annualizedReturnPct": 3.74,
+          "maxDrawdownPct": -12.95,
+          "sharpe": 0.366,
+          "trades": 5,
+          "winRatePct": 60.0,
+          "profitFactor": 3.159,
+          "filteredSignalsSkipped": 43
+        },
+        "精细网格最佳收益候选+MACD柱改善": {
+          "totalReturnPct": 11.7,
+          "annualizedReturnPct": 3.74,
+          "maxDrawdownPct": -12.95,
+          "sharpe": 0.366,
+          "trades": 5,
+          "winRatePct": 60.0,
+          "profitFactor": 3.159,
+          "filteredSignalsSkipped": 43
+        },
+        "精细网格低回撤候选_RSI47-67+量比1.2-1.8+换手比1.3-1.8+MACD柱改善": {
+          "totalReturnPct": 11.7,
+          "annualizedReturnPct": 3.74,
+          "maxDrawdownPct": -12.95,
+          "sharpe": 0.366,
+          "trades": 5,
+          "winRatePct": 60.0,
+          "profitFactor": 3.159,
+          "filteredSignalsSkipped": 43
         }
       }
     },
@@ -16666,6 +17869,36 @@
           "filteredSignalsSkipped": 44
         },
         "RSI48-67+量比及换手比1.2-1.8+KDJ多头": {
+          "totalReturnPct": 23.01,
+          "annualizedReturnPct": 7.12,
+          "maxDrawdownPct": -18.84,
+          "sharpe": 0.478,
+          "trades": 8,
+          "winRatePct": 37.5,
+          "profitFactor": 2.478,
+          "filteredSignalsSkipped": 44
+        },
+        "精细网格最佳收益候选_RSI47-66+量比1.2-1.8+换手比1.3-1.8": {
+          "totalReturnPct": 21.06,
+          "annualizedReturnPct": 6.55,
+          "maxDrawdownPct": -18.84,
+          "sharpe": 0.446,
+          "trades": 9,
+          "winRatePct": 44.44,
+          "profitFactor": 2.255,
+          "filteredSignalsSkipped": 43
+        },
+        "精细网格最佳收益候选+MACD柱改善": {
+          "totalReturnPct": 26.56,
+          "annualizedReturnPct": 8.13,
+          "maxDrawdownPct": -18.84,
+          "sharpe": 0.533,
+          "trades": 7,
+          "winRatePct": 42.86,
+          "profitFactor": 2.945,
+          "filteredSignalsSkipped": 45
+        },
+        "精细网格低回撤候选_RSI47-67+量比1.2-1.8+换手比1.3-1.8+MACD柱改善": {
           "totalReturnPct": 23.01,
           "annualizedReturnPct": 7.12,
           "maxDrawdownPct": -18.84,
@@ -16775,6 +18008,36 @@
           "trades": 10,
           "winRatePct": 50.0,
           "profitFactor": 3.495,
+          "filteredSignalsSkipped": 29
+        },
+        "精细网格最佳收益候选_RSI47-66+量比1.2-1.8+换手比1.3-1.8": {
+          "totalReturnPct": 80.22,
+          "annualizedReturnPct": 21.6,
+          "maxDrawdownPct": -30.36,
+          "sharpe": 0.792,
+          "trades": 10,
+          "winRatePct": 50.0,
+          "profitFactor": 2.875,
+          "filteredSignalsSkipped": 29
+        },
+        "精细网格最佳收益候选+MACD柱改善": {
+          "totalReturnPct": 80.22,
+          "annualizedReturnPct": 21.6,
+          "maxDrawdownPct": -30.36,
+          "sharpe": 0.792,
+          "trades": 10,
+          "winRatePct": 50.0,
+          "profitFactor": 2.875,
+          "filteredSignalsSkipped": 29
+        },
+        "精细网格低回撤候选_RSI47-67+量比1.2-1.8+换手比1.3-1.8+MACD柱改善": {
+          "totalReturnPct": 80.22,
+          "annualizedReturnPct": 21.6,
+          "maxDrawdownPct": -30.36,
+          "sharpe": 0.792,
+          "trades": 10,
+          "winRatePct": 50.0,
+          "profitFactor": 2.875,
           "filteredSignalsSkipped": 29
         }
       }
