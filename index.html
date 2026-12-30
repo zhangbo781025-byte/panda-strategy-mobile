@@ -319,7 +319,7 @@ function renderStockSignalBoard(rows,asOf,marketSnapshot){
   const live=Number(x.quote?.price)>0?Number(x.quote.price):null;
   return "<article class='stock-signal-row signal-"+kind+"' data-security-code='"+esc(x.code)+"' data-security-type='stock'><div class=stock-signal-head><div class=stock-signal-title>"+esc(x.code)+" · "+esc(x.name)+"</div><span class='stock-signal-tag "+kind+"'>"+tag+"</span></div><div class=stock-signal-metrics><span>收盘 "+Number(x.last).toFixed(2)+"</span><span>现价 "+(live===null?"暂无":live.toFixed(2))+"</span><span>MA10 "+Number(x.ma10).toFixed(2)+"</span><span>MA20 "+Number(x.ma20).toFixed(2)+"</span><span>评分 "+Number(x.score).toFixed(1)+"</span><span>5日 "+Number(x.r5).toFixed(1)+"%</span><span>20日 "+Number(x.r20).toFixed(1)+"%</span></div><div class=stock-signal-reason>"+esc(reason)+"</div><div class=stock-signal-foot>信号依据："+esc(x.asOf||asOf||"未知")+"日线收盘 · "+esc(x.adjustment||"复权方式未标明")+" · 点击查看完整指标</div></article>";
  }).join("");
- box.innerHTML="<div class=stock-signal-summary><span class=stock-signal-count><b style='color:#bd2632'>"+counts.buy+"</b>只买点</span><span class=stock-signal-count><b style='color:#187443'>"+counts.sell+"</b>只卖点</span><span class=stock-signal-count><b style='color:#95620d'>"+counts.watch+"</b>只观望</span><span class=stock-signal-count>有效 "+rows.length+"/91</span></div><p class=muted>市场风向："+(marketSnapshot?.state||"待确认")+"；"+(marketOk?"市场双日站上MA10且偏离保护未触发，允许按个股条件显示买点。":"市场未满足牛市双日确认或偏离保护触发：所有个股买点暂降为观望，卖点仍保留。")+" 信号日期："+esc(asOf||"未知")+"。</p><div class=stock-signal-list>"+cards+"</div><p class=stock-signal-foot>规则：卖点优先（连续两日收盘低于各自MA10、MA20趋势转弱或持仓触及3.5%初始止损/6.5%移动止损）；买点需个股连续两日站上MA10、MA10高于MA20、5日和20日收益为正、评分不低于60，且市场风向确认。其余均观望。该信号为策略条件提示，不是自动交易指令。</p>";
+ box.innerHTML="<div class=stock-signal-summary><span class=stock-signal-count><b style='color:#bd2632'>"+counts.buy+"</b>只买点</span><span class=stock-signal-count><b style='color:#187443'>"+counts.sell+"</b>只卖点</span><span class=stock-signal-count><b style='color:#95620d'>"+counts.watch+"</b>只观望</span><span class=stock-signal-count>有效 "+rows.length+"/91</span></div><p class=muted>市场风向："+(marketSnapshot?.state||"待确认")+"（作为风险背景展示，不改变V20个股筛选）。"+" 信号日期："+esc(asOf||"未知")+"。</p><div class=stock-signal-list>"+cards+"</div><p class=stock-signal-foot>规则：卖点优先（连续两日收盘低于各自MA10、MA20趋势转弱或持仓触及3.5%初始止损/6.5%移动止损）；买点需个股连续两日站上MA10、MA10高于MA20、5日和20日收益为正、评分不低于60，且市场风向确认。其余均观望。该信号为策略条件提示，不是自动交易指令。</p>";
 }
 
 function renderDailyTop4(){
@@ -327,7 +327,7 @@ function renderDailyTop4(){
  if(!panel)return;
  const etfData=window.ETF_RECOMMENDATION_DATA,stocks=PROFESSIONAL_PICK_ROWS||[];
  const etfs=(etfData?.items||[]).filter(x=>x.adjustment==="前复权"&&Number.isFinite(Number(x.score))).sort((a,b)=>Number(b.score)-Number(a.score)).slice(0,4);
- const topStocks=stocks.filter(x=>Number.isFinite(Number(x.score))).sort((a,b)=>Number(b.score)-Number(a.score)).slice(0,4);
+ const topStocks=stocks.filter(x=>Number.isFinite(Number(x.v20Score))).sort((a,b)=>Number(b.v20Pass)-Number(a.v20Pass)||Number(b.v20Score)-Number(a.v20Score)).slice(0,4);
  if(count)count.textContent="ETF "+etfs.length+"/4 · 个股 "+topStocks.length+"/4";
  const pct=v=>Number.isFinite(Number(v))?(Number(v)>0?"+":"")+Number(v).toFixed(2)+"%":"—";
  const price=(v,n=2)=>Number.isFinite(Number(v))?Number(v).toFixed(n):"—";
@@ -423,22 +423,22 @@ function makeSecurityDetail(code,name,type,bars,quote){
  const ret=n=>(last/c.at(-n-1)-1)*100,vol=bars.map(x=>Number(x.volume)||0),v20=vol.slice(-21,-1).reduce((a,b)=>a+b,0)/20,vr=v20>0?vol.at(-1)/v20:null;
  const amounts=bars.slice(-20).map(x=>Number(x.amount)||0).filter(x=>x>0),amount20=amounts.length?amounts.reduce((a,b)=>a+b,0)/amounts.length:null;
  const turnover=Number(quote?.turnover)>0?Number(quote.turnover):(Number(bars.at(-1).turnover)>0?Number(bars.at(-1).turnover):null);
- const rsi=detailRSI(c,6),kdj=calcKDJ(bars),dr=c.slice(-21).slice(1).map((v,i)=>v/c.slice(-21)[i]-1),volatility=dr.length>1?Math.sqrt(dr.reduce((a,b)=>a+b*b,0)/dr.length)*Math.sqrt(250)*100:null;
- const above=last>ma10,abovePrev=prev>prior10;
+ const rsi=calcStockRSI14(c),kdj=calcKDJ(bars),dr=c.slice(-21).slice(1).map((v,i)=>v/c.slice(-21)[i]-1),volatility=dr.length>1?Math.sqrt(dr.reduce((a,b)=>a+b*b,0)/dr.length)*Math.sqrt(250)*100:null,bar=bars.at(-1),clv=Number(bar.high)>Number(bar.low)?(last-Number(bar.low))/(Number(bar.high)-Number(bar.low)):.5,ma10GapPct=(last/ma10-1)*100,prev2=c.at(-3),prev2Ma10=avg(c.slice(0,-2),10),volumePass=vr!==null&&vr>=1.15&&vr<=1.75,rsiPass=rsi!==null&&rsi>=46&&rsi<=66,clvPass=clv>=.60,gapPass=ma10GapPct>=0&&ma10GapPct<=5,v20Score=(rsiPass?.20:0)+(volumePass?.25:0)+(clvPass?.45:0)+(gapPass?.10:0);
+ const above=last>ma10,abovePrev=prev>prior10,aboveTwo=prev2<=prev2Ma10&&abovePrev&&above;
  const buyReasons=[
-  above?"最新收盘价高于MA10（"+detailFmt(last,3)+" > "+detailFmt(ma10,3)+"）":"最新收盘价未站上MA10",
-  abovePrev?"前一交易日也站在当日MA10上方，满足双日确认":"前一交易日未站稳MA10，双日确认不足",
-  ma10>ma20?"MA10高于MA20，短中期趋势向上":"MA10未高于MA20，趋势排列不合格",
-  ret(5)>0?"5日涨幅为正（"+detailFmt(ret(5))+"%）":"5日涨幅不为正（"+detailFmt(ret(5))+"%）",
-  ret(20)>0?"20日涨幅为正（"+detailFmt(ret(20))+"%）":"20日涨幅不为正（"+detailFmt(ret(20))+"%）"
+  aboveTwo?"MA10三日上穿结构确认通过":"尚未形成V20要求的MA10上穿后连续两日站稳",
+  rsiPass?"RSI14在46–66区间":"RSI14不在46–66区间",
+  volumePass?"量比在1.15–1.75区间":"量比不在1.15–1.75区间",
+  clvPass?"CLV≥0.60":"CLV低于0.60",
+  gapPass?"收盘价相对MA10偏离0–5%":"MA10偏离不在0–5%区间",
+  "V20加权分 "+v20Score.toFixed(2)+"（门槛0.40）"
  ];
- const buy=above&&abovePrev&&ma10>ma20&&ret(5)>0&&ret(20)>0,sellReasons=[];
+ const buy=aboveTwo&&v20Score>=.40,sellReasons=[];
  if(last<ma10&&prev<prior10)sellReasons.push("连续两日收盘低于各自MA10，触发趋势卖出观察");
- if(last<ma20&&ma10<ma20)sellReasons.push("收盘价低于MA20且MA10低于MA20，短中期趋势转弱");
- if(last<prev&&vr!==null&&vr>=1.8)sellReasons.push("下跌日量比达到"+detailFmt(vr)+"倍，出现放量下跌");
+ 
  const holding=(holdings||[]).find(x=>String(x.code)===String(code)),costLoss=holding&&Number(holding.cost)>0?(last/Number(holding.cost)-1)*100:null;
  if(holding&&stockStopState(holding.cost,holding.peakClose||holding.cost,last).triggered)sellReasons.push("个股止损触发：初始止损3.5% / 高点移动止损6.5%，当前成本回撤"+detailFmt(costLoss)+"%");
- return {code,name,type,bars,quote,last,prev,ma5,ma10,ma20,ma60,r3:ret(3),r5:ret(5),r7:ret(7),r20:ret(20),r60:ret(60),volumeRatio:vr,amount20,turnover,rsi,kdj,volatility,asOf:bars.at(-1).date,buy,sell:sellReasons.length>0,buyReasons,sellReasons,costLoss};
+ return {code,name,type,bars,quote,last,prev,ma5,ma10,ma20,ma60,r3:ret(3),r5:ret(5),r7:ret(7),r20:ret(20),r60:ret(60),volumeRatio:vr,amount20,turnover,rsi,clv,ma10GapPct,v20Score,kdj,volatility,asOf:bars.at(-1).date,buy,sell:sellReasons.length>0,buyReasons,sellReasons,costLoss};
 }
 async function openSecurityDetail(code,type="stock"){
  const dialog=document.getElementById("stockDetailDialog"),body=document.getElementById("sdBody");
