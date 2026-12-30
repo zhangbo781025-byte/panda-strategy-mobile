@@ -46,6 +46,12 @@ FILTERS={
  "RSI45-70+MACD柱改善+量比1.2-1.8": lambda x: x["rsi"] is not None and 45<=x["rsi"]<=70 and x["vr"] is not None and 1.2<=x["vr"]<=1.8 and x["macd_rising"],
  "RSI45-70+KDJ多头+量比1.2-1.8": lambda x: x["rsi"] is not None and 45<=x["rsi"]<=70 and x["vr"] is not None and 1.2<=x["vr"]<=1.8 and x["kdj_bull"],
  "RSI45-70+趋势过滤+量比1.2-1.8": lambda x: x["rsi"] is not None and 45<=x["rsi"]<=70 and x["vr"] is not None and 1.2<=x["vr"]<=1.8 and x["trend_bull"],
+ # Broad market vane (588110) regime gates; these only allow/block MA10-confirmed entries.
+ "仅588110牛市环境+MA10": lambda x: x["market_bull"],
+ "V9+588110牛市环境": lambda x: x["rsi"] is not None and 48<=x["rsi"]<=67 and x["vr"] is not None and 1.2<=x["vr"]<=1.8 and x["tr"] is not None and 1.2<=x["tr"]<=1.8 and x["market_bull"],
+ "V9+588110收盘站上MA60": lambda x: x["rsi"] is not None and 48<=x["rsi"]<=67 and x["vr"] is not None and 1.2<=x["vr"]<=1.8 and x["tr"] is not None and 1.2<=x["tr"]<=1.8 and x["market_above_ma60"],
+ "RSI45-70+量比1.2-1.8+588110牛市": lambda x: x["rsi"] is not None and 45<=x["rsi"]<=70 and x["vr"] is not None and 1.2<=x["vr"]<=1.8 and x["market_bull"],
+ "RSI45-70+量比1.2-1.8+588110站上MA60": lambda x: x["rsi"] is not None and 45<=x["rsi"]<=70 and x["vr"] is not None and 1.2<=x["vr"]<=1.8 and x["market_above_ma60"],
 }
 
 # Dense local grid: 6 RSI bands x 7 volume bands x 7 turnover bands, with/without MACD histogram improvement = 588 variants.
@@ -125,6 +131,15 @@ def main():
     raw=json.loads((ROOT/"stock-pool-data.json").read_text(encoding="utf-8"))
     source={str(x.get("code")):x for x in (raw.get("items") or [])}
     result=[]; missing=[]; audit=[]; grid_records={k:[] for k in GRID_FILTERS}
+    vane=raw.get("marketVane") or []
+    vane_close=[float(x["close"]) for x in vane]
+    vane_state={}
+    for vi,vb in enumerate(vane):
+        m20=sum(vane_close[vi-19:vi+1])/20 if vi>=19 else None
+        m60=sum(vane_close[vi-59:vi+1])/60 if vi>=59 else None
+        day=engine.normalize_market_date(vb.get("date"))
+        vane_state[day]={"bull":m20 is not None and m60 is not None and vane_close[vi]>m20>m60,
+                         "above_ma60":m60 is not None and vane_close[vi]>m60}
     for code,name in WATCHLIST:
         item=source.get(code)
         if not item:
@@ -164,6 +179,8 @@ def main():
                     "kdj_bull":k is not None and d is not None and k>d,
                     "trend_bull":ma20 is not None and ma60 is not None and f["close"]>ma20 and ma20>ma60,
                     "bullish_volume":vr is not None and vr>=1.2 and f["close"]>op,
+                    "market_bull":vane_state.get(f["date"],{}).get("bull",False),
+                    "market_above_ma60":vane_state.get(f["date"],{}).get("above_ma60",False),
                     "k":k,"d":d})
             latest=dates[-1] if dates else None
             if latest!=engine.normalize_market_date(raw.get("asOf")): reasons.append("非统一最新交易日")
@@ -229,7 +246,7 @@ def main():
             "medianSharpe":round(statistics.median(sharpes),3) if sharpes else None,
             "totalTrades":sum(v["trades"] for v in vals)}
         report={
-      "version":"selected-41-ma10.4.0","generatedAt":dt.datetime.now(dt.timezone.utc).isoformat(),
+      "version":"selected-41-ma10.5.0","generatedAt":dt.datetime.now(dt.timezone.utc).isoformat(),
       "dataAsOf":raw.get("asOf"),"requestedCount":len(WATCHLIST),"testedCount":len(result),
       "missing":missing,"dataQualityAudit":audit,
       "method":{"core":"MA10 only: prior close at/below MA10, then two consecutive closes above MA10; buy next session open. Sell after two consecutive closes below MA10; sell next session open.",
@@ -237,7 +254,7 @@ def main():
         "candidate":"RSI 48-67 + volume ratio 1.2-1.8 + turnover ratio 1.2-1.8; based on broad-universe V9 candidate, not yet promoted as final.",
         "costs":{"buy":BUY_COST,"sell":SELL_COST,"commissionEachSide":0.00025,"transferEachSide":0.00001,"stampDutySell":0.0005,"slippageEachSide":0.001},
         "execution":"Next-session open; opening-gap filter uses 19.5% for ChiNext/STAR and 9.5% for main-board stocks; per-stock independent 100%-capital normalized simulation, idle cash otherwise. Each stock is a separate standalone backtest, not a combined portfolio.",
-        "data":"Forward-adjusted daily OHLCV and turnover from repository stock-pool-data.json; actual turnover ratio requires adequate valid daily turnover observations.",
+        "data":"Forward-adjusted daily OHLCV and turnover from repository stock-pool-data.json; actual turnover ratio requires adequate valid daily turnover observations. Market regime gates use the repository 588110 marketVane daily series and its point-in-time MA20/MA60.",
         "limitations":["The 41 names are a user-selected current watchlist, not a point-in-time historical universe; survivorship bias remains.","No historical delisted/ST constituents are added.","Limit-up/down queues, suspensions, market impact and minimum RMB 5 commission are not fully modeled.","Short histories are retained and flagged; they are not silently treated as full-length comparisons.","Returns are historical simulations, not forecasts or guarantees."]},
       "filters":list(FILTERS),"summaryByFilter":summaries,"summaryByFilterFullHistoryOnly":full_summaries,"fullHistoryStockCount":len(full_history),"fineGrid":{"filtersTested":len(GRID_FILTERS),"summaryByFilter":grid_summaries,"rankingByMedianReturnFullHistory":grid_return[:20],"rankingByMedianSharpeFullHistory":grid_sharpe[:20]},"stocks":result,
       "status":"RESEARCH_ONLY"
