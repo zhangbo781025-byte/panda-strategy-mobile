@@ -67,12 +67,12 @@ def simulate(rows,code,filt,mode):
             elif mode=="intraday_trailing_7":
                 stop_level=(peak_close or active["entryPrice"])*.93
             else:
-                mult=float(mode.split("_")[-1].replace("_","."))
+                mult=float(mode.removeprefix("atr_trailing_").replace("_","."))
                 if i>0:
                     prev=rows[i-1]
                     atr=(prev.get("atr_pct") or 0)*prev["close"]/100
                     if atr>0: stop_level=(peak_close or active["entryPrice"])-mult*atr
-            if stop_level is not None and low<=stop_level:
+            if stop_level is not None and low<=stop_level and not pending_stop:
                 stop_triggers+=1
                 if op>0 and prev_close is not None:
                     lower=prev_close*(1-limit_pct)
