@@ -1,13 +1,5 @@
 name: Archived legacy research (disabled)
 on:
-  push:
-    branches: [main]
-    paths:
-      - '.github/workflows/research-strategy-families.yml'
-      - 'scripts/research_strategy_families.py'
-      - 'stock-pool-data.json'
-      - 'recommendations.json'
-  # Full 23-family exhaustive search runs on weekdays; each run is a bounded research cycle.
   workflow_dispatch:
 permissions:
   contents: write

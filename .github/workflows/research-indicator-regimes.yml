@@ -1,20 +1,6 @@
 name: Panda Indicator and Market Regime Research
 on:
-  push:
-    branches: [main]
-    paths:
-      - 'scripts/research_indicator_regimes.py'
-      - 'scripts/research_indicator_portfolios.py'
-      - 'scripts/research_strategy_families.py'
-      - 'scripts/research_ma10_filters.py'
-      - 'scripts/research_ma10_walkforward.py'
   workflow_dispatch:
-  workflow_run:
-    workflows: ["Refresh 91-stock Candidate Pool"]
-    types: [completed]
-    branches: [main]
-  schedule:
-    - cron: '40 8 * * 1-5'
 permissions:
   contents: write
 concurrency:

@@ -1,13 +1,6 @@
 name: Track Alpha101 Paper Portfolio
 on:
-  push:
-    paths:
-      - "scripts/track_alpha101_paper.py"
-      - "stock-pool-data.json"
-      - ".github/workflows/track-alpha101-paper.yml"
   workflow_dispatch:
-  schedule:
-    - cron: '50 8 * * 1-5'
 permissions:
   contents: write
 concurrency:
