@@ -1,5 +1,5 @@
 name: Deploy Panda Strategy to GitHub Pages
-# Publish newly generated research JSON reports with each main-branch update.
+# Publish only the active strategy dashboard and its live data feeds.
 
 on:
   push:
@@ -43,8 +43,7 @@ jobs:
       - name: Prepare mobile PWA for GitHub Pages subpath
         run: |
           mkdir -p _site
-          cp index.html manifest.json panda-icon.svg sw.js version.json strategy-policy.json recommendations.json stock-pool-data.json external-quant-tool-catalog.json external-model-research.json worldquant-alpha101-research.json alpha101-paper-log.json strategy-family-research.json alpha101-regime-filter-research.json focused-stock-57-research.json baostock-data-source-probe.json residual-paper-log.json _site/
-          if [ -f stock-pool-optimization.json ]; then cp stock-pool-optimization.json _site/; fi
+          cp index.html manifest.json panda-icon.svg sw.js version.json strategy-policy.json recommendations.json stock-pool-data.json _site/
           python3 - <<'PY'
           import json
           from pathlib import Path
