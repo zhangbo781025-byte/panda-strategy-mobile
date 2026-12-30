@@ -774,6 +774,93 @@ for ri,rd in enumerate(V23_ROUNDS,1):
       "thresholds":th,"weights":w,"scoreCutoff":cutoff})
 
 
+# V24: final focused local refinement around the V20/V23 leaders.
+# Preserves V20's exact four binary flags and scoring rule; no new factors.
+V24_ROUNDS=[
+ {"name":"V20_V23_intersection","thresholds":[
+  {"rsi":[48,67],"vol":[1.15,1.75],"clv":.62,"gap":5},
+  {"rsi":[48,67],"vol":[1.15,1.80],"clv":.62,"gap":5},
+  {"rsi":[47,67],"vol":[1.15,1.75],"clv":.62,"gap":5},
+  {"rsi":[47,67],"vol":[1.15,1.80],"clv":.62,"gap":5},
+  {"rsi":[48,67],"vol":[1.10,1.80],"clv":.62,"gap":5}]},
+ {"name":"RSI_micro_band","thresholds":[
+  {"rsi":[47,66],"vol":[1.15,1.75],"clv":.62,"gap":5},
+  {"rsi":[47,67],"vol":[1.15,1.75],"clv":.62,"gap":5},
+  {"rsi":[48,66],"vol":[1.15,1.75],"clv":.62,"gap":5},
+  {"rsi":[48,68],"vol":[1.15,1.75],"clv":.62,"gap":5},
+  {"rsi":[49,67],"vol":[1.15,1.75],"clv":.62,"gap":5}]},
+ {"name":"volume_micro_band","thresholds":[
+  {"rsi":[48,67],"vol":[1.05,1.70],"clv":.62,"gap":5},
+  {"rsi":[48,67],"vol":[1.10,1.75],"clv":.62,"gap":5},
+  {"rsi":[48,67],"vol":[1.15,1.75],"clv":.62,"gap":5},
+  {"rsi":[48,67],"vol":[1.15,1.80],"clv":.62,"gap":5},
+  {"rsi":[48,67],"vol":[1.20,1.80],"clv":.62,"gap":5}]},
+ {"name":"CLV_micro_band","thresholds":[
+  {"rsi":[48,67],"vol":[1.15,1.75],"clv":.58,"gap":5},
+  {"rsi":[48,67],"vol":[1.15,1.75],"clv":.60,"gap":5},
+  {"rsi":[48,67],"vol":[1.15,1.75],"clv":.62,"gap":5},
+  {"rsi":[48,67],"vol":[1.15,1.75],"clv":.64,"gap":5},
+  {"rsi":[48,67],"vol":[1.15,1.75],"clv":.66,"gap":5}]},
+ {"name":"gap_micro_band","thresholds":[
+  {"rsi":[48,67],"vol":[1.15,1.75],"clv":.62,"gap":3.5},
+  {"rsi":[48,67],"vol":[1.15,1.75],"clv":.62,"gap":4},
+  {"rsi":[48,67],"vol":[1.15,1.75],"clv":.62,"gap":4.5},
+  {"rsi":[48,67],"vol":[1.15,1.75],"clv":.62,"gap":5},
+  {"rsi":[48,67],"vol":[1.15,1.75],"clv":.62,"gap":5.5}]},
+ {"name":"CLV_weight_balance","thresholds":[
+  {"rsi":[47,67],"vol":[1.15,1.75],"clv":.60,"gap":5},
+  {"rsi":[47,67],"vol":[1.15,1.75],"clv":.62,"gap":5},
+  {"rsi":[47,67],"vol":[1.15,1.75],"clv":.64,"gap":5},
+  {"rsi":[48,67],"vol":[1.15,1.80],"clv":.60,"gap":5},
+  {"rsi":[48,67],"vol":[1.15,1.80],"clv":.64,"gap":5}]},
+ {"name":"balanced_neighborhood","thresholds":[
+  {"rsi":[47,66],"vol":[1.10,1.70],"clv":.60,"gap":4.5},
+  {"rsi":[47,67],"vol":[1.10,1.75],"clv":.62,"gap":4.5},
+  {"rsi":[48,67],"vol":[1.15,1.75],"clv":.62,"gap":5},
+  {"rsi":[48,68],"vol":[1.15,1.80],"clv":.64,"gap":5},
+  {"rsi":[49,68],"vol":[1.20,1.85],"clv":.64,"gap":5.5}]},
+ {"name":"weight_redistribution","thresholds":[
+  {"rsi":[48,67],"vol":[1.15,1.75],"clv":.62,"gap":5},
+  {"rsi":[47,67],"vol":[1.15,1.75],"clv":.62,"gap":5},
+  {"rsi":[48,67],"vol":[1.15,1.80],"clv":.62,"gap":5},
+  {"rsi":[47,67],"vol":[1.10,1.80],"clv":.60,"gap":5},
+  {"rsi":[48,68],"vol":[1.15,1.80],"clv":.64,"gap":4.5}]},
+ {"name":"risk_quality_candidates","thresholds":[
+  {"rsi":[47,66],"vol":[1.15,1.75],"clv":.64,"gap":4},
+  {"rsi":[47,67],"vol":[1.20,1.80],"clv":.64,"gap":4.5},
+  {"rsi":[48,67],"vol":[1.20,1.80],"clv":.66,"gap":4.5},
+  {"rsi":[48,68],"vol":[1.15,1.80],"clv":.64,"gap":4},
+  {"rsi":[49,68],"vol":[1.20,1.85],"clv":.66,"gap":4.5}]},
+ {"name":"final_consensus_local","thresholds":[
+  {"rsi":[47,67],"vol":[1.15,1.80],"clv":.62,"gap":4.5},
+  {"rsi":[48,67],"vol":[1.15,1.80],"clv":.62,"gap":4.5},
+  {"rsi":[48,67],"vol":[1.10,1.80],"clv":.62,"gap":5},
+  {"rsi":[47,67],"vol":[1.15,1.75],"clv":.64,"gap":5},
+  {"rsi":[48,68],"vol":[1.15,1.80],"clv":.62,"gap":5}]},
+]
+V24_WEIGHT_PRESETS=[
+ {"rsi_band":.20,"volume_band":.25,"close_position":.45,"ma10_gap":.10},
+ {"rsi_band":.15,"volume_band":.25,"close_position":.50,"ma10_gap":.10},
+ {"rsi_band":.20,"volume_band":.20,"close_position":.50,"ma10_gap":.10},
+ {"rsi_band":.20,"volume_band":.30,"close_position":.40,"ma10_gap":.10},
+ {"rsi_band":.25,"volume_band":.25,"close_position":.40,"ma10_gap":.10},
+]
+V24_FILTERS={}; V24_CONFIGS=[]
+for ri,rd in enumerate(V24_ROUNDS,1):
+ for ti,th in enumerate(rd["thresholds"],1):
+  for wi,w in enumerate(V24_WEIGHT_PRESETS,1):
+   for cutoff in (.35,.40,.45):
+    label=f"V24_R{ri:02d}_T{ti:02d}_W{wi:02d}_S{cutoff:.2f}"
+    def fn(x,th=th,w=w,t=cutoff):
+     flags={"rsi_band":x.get("rsi") is not None and th["rsi"][0]<=x["rsi"]<=th["rsi"][1],
+       "volume_band":x.get("vr") is not None and th["vol"][0]<=x["vr"]<=th["vol"][1],
+       "close_position":x.get("clv") is not None and x["clv"]>=th["clv"],
+       "ma10_gap":x.get("ma10_gap") is not None and 0<=x["ma10_gap"]<=th["gap"]}
+     return sum(w[k] for k,v in flags.items() if v)>=t
+    V24_FILTERS[label]=fn
+    V24_CONFIGS.append({"round":ri,"roundName":rd["name"],"filter":label,"thresholds":th,"weights":w,"scoreCutoff":cutoff})
+
+
 
 # V22: narrow parameter refinement around V20. Hard bands are entry filters only;
 # weighted auxiliary scores rank/qualify already MA10-confirmed buy signals.
@@ -864,7 +951,7 @@ def main():
         pool_text=pool_text[:-2]
     raw=json.loads(pool_text)
     source={str(x.get("code")):x for x in (raw.get("items") or [])}
-    result=[]; missing=[]; audit=[]; vol_turnover_records={k:[] for k in VOL_TURNOVER_FILTERS}; grid_records={k:[] for k in GRID_FILTERS}; weighted_records={k:[] for k in WEIGHTED_FILTERS}; weighted15_records={k:[] for k in WEIGHTED15_FILTERS}; weighted16_records={k:[] for k in WEIGHTED16_FILTERS}; weighted17_records={k:[] for k in WEIGHTED17_FILTERS}; weighted18_records={k:[] for k in WEIGHTED18_FILTERS}; v19_records={k:[] for k in V19_FILTERS}; v20_records={k:[] for k in V20_FILTERS}; v21_records={k:[] for k in V21_FILTERS}; v22_records={k:[] for k in V22_FILTERS}; v23_records={k:[] for k in V23_FILTERS}; entry_event_audits=[]
+    result=[]; missing=[]; audit=[]; vol_turnover_records={k:[] for k in VOL_TURNOVER_FILTERS}; grid_records={k:[] for k in GRID_FILTERS}; weighted_records={k:[] for k in WEIGHTED_FILTERS}; weighted15_records={k:[] for k in WEIGHTED15_FILTERS}; weighted16_records={k:[] for k in WEIGHTED16_FILTERS}; weighted17_records={k:[] for k in WEIGHTED17_FILTERS}; weighted18_records={k:[] for k in WEIGHTED18_FILTERS}; v19_records={k:[] for k in V19_FILTERS}; v20_records={k:[] for k in V20_FILTERS}; v21_records={k:[] for k in V21_FILTERS}; v22_records={k:[] for k in V22_FILTERS}; v23_records={k:[] for k in V23_FILTERS}; v24_records={k:[] for k in V24_FILTERS}; entry_event_audits=[]
     vane=raw.get("marketVane") or []
     # Independent broad-market reference; never substitute the 588110 series for this diagnostic.
     expected_dates=sorted({engine.normalize_market_date(b.get("date")) for item in source.values() for b in (item.get("history") or [])})
@@ -1017,6 +1104,8 @@ def main():
                 v22_records[v22_name].append((len(bars),run_one(rows,v22_fn,code,signals)))
             for v23_name,v23_fn in V23_FILTERS.items():
                 v23_records[v23_name].append((len(bars),run_one(rows,v23_fn,code,signals)))
+            for v24_name,v24_fn in V24_FILTERS.items():
+                v24_records[v24_name].append((len(bars),run_one(rows,v24_fn,code,signals)))
             result.append({"code":code,"name":name,"bars":len(bars),"start":dates[0],"end":latest,
                 "turnoverCoveragePct":round(valid_turn/total_turn*100,2) if total_turn else 0,
                 "status":status,"qualityNotes":reasons,"results":runs,"comparisonResults":comparison_runs})
@@ -1077,9 +1166,16 @@ def main():
     v21_summaries={name:summarize_grid(records) for name,records in v21_records.items()}
     v22_summaries={name:summarize_grid(records) for name,records in v22_records.items()}
     v23_summaries={name:summarize_grid(records) for name,records in v23_records.items()}
+    v24_summaries={name:summarize_grid(records) for name,records in v24_records.items()}
     v22_rank=sorted([{**next(c for c in V22_CONFIGS if c['filter']==name),**value['fullHistoryOnly']} for name,value in v22_summaries.items()],key=lambda x:(x['medianTotalReturnPct'] if x['medianTotalReturnPct'] is not None else -999,x['medianSharpe'] if x['medianSharpe'] is not None else -999,x['medianMaxDrawdownPct'] if x['medianMaxDrawdownPct'] is not None else -999),reverse=True)
     v23_rank=sorted([{**next(c for c in V23_CONFIGS if c['filter']==name),**value['fullHistoryOnly']} for name,value in v23_summaries.items()],key=lambda x:(x['medianTotalReturnPct'] if x['medianTotalReturnPct'] is not None else -999,x['medianSharpe'] if x['medianSharpe'] is not None else -999,x['medianMaxDrawdownPct'] if x['medianMaxDrawdownPct'] is not None else -999),reverse=True)
     v23_sharpe_rank=sorted(v23_rank,key=lambda x:(x['medianSharpe'] if x['medianSharpe'] is not None else -999,x['medianMaxDrawdownPct'] if x['medianMaxDrawdownPct'] is not None else -999,x['medianTotalReturnPct'] if x['medianTotalReturnPct'] is not None else -999),reverse=True)
+    v24_rank=sorted([{**next(c for c in V24_CONFIGS if c['filter']==name),**value['fullHistoryOnly']} for name,value in v24_summaries.items()],key=lambda x:(x['medianTotalReturnPct'] if x['medianTotalReturnPct'] is not None else -999,x['medianSharpe'] if x['medianSharpe'] is not None else -999,x['medianMaxDrawdownPct'] if x['medianMaxDrawdownPct'] is not None else -999),reverse=True)
+    v24_sharpe_rank=sorted(v24_rank,key=lambda x:(x['medianSharpe'] if x['medianSharpe'] is not None else -999,x['medianMaxDrawdownPct'] if x['medianMaxDrawdownPct'] is not None else -999,x['medianTotalReturnPct'] if x['medianTotalReturnPct'] is not None else -999),reverse=True)
+    v24_round_results=[]
+    for ri,rd in enumerate(V24_ROUNDS,1):
+        candidates=[x for x in v24_rank if x['round']==ri]
+        v24_round_results.append({'round':ri,'name':rd['name'],'configurationsTested':len(candidates),'top5ByReturn':candidates[:5]})
     v23_round_results=[]
     for ri,rd in enumerate(V23_ROUNDS,1):
         candidates=[x for x in v23_rank if x['round']==ri]
@@ -1230,7 +1326,7 @@ def main():
         "data":"Forward-adjusted daily OHLCV and turnover from repository stock-pool-data.json; actual turnover ratio requires adequate valid daily turnover observations. 588110 marketVane tests are kept separate from broad-market tests. Broad-market reference is validated CSI All Share (000985), falling back to Shanghai Composite (000001), aligned to stock dates; bull regime requires close>MA60, MA20>MA60, and MA20 above its 5-session-prior MA20.",
         "limitations":["The 41 names are a user-selected current watchlist, not a point-in-time historical universe; survivorship bias remains.","No historical delisted/ST constituents are added.","Limit-up/down queues, suspensions, market impact and minimum RMB 5 commission are not fully modeled.","Short histories are retained and flagged; they are not silently treated as full-length comparisons.","Returns are historical simulations, not forecasts or guarantees."]},
       "broadMarketReference":{"code":broad_code,"source":broad_source,"bars":len(broad_bars),"firstDate":broad_bars[0].get("date") if broad_bars else None,"lastDate":broad_bars[-1].get("date") if broad_bars else None},
-      "filters":list(FILTERS),"comparisonVersion":"r864-r1-four-way.7","comparisonMethod":"All variants use the same MA10 dual-confirmation and next-open simulator with identical normal costs. r864 scoring is reconstructed from the committed desktop index.html and is not the unavailable original full source. Fixed comparison feature mapping: MA20 and MA60 are explicitly passed into r864_core. All MA10-gap feature gates use defensive optional access, including V16/V17/V18 weighted-grid callbacks, to prevent an incomplete feature record from aborting a stock run. Historical market guard remains approximated by 588110 two-day bullish regime plus <=3% distance from its MA10. The app's personal-holdings stop condition cannot be reproduced in this stock-universe test; exit simulation is common MA10 dual-confirmation for all four variants.","comparisonSummary":comparison_summaries,"executionDiagnostics":{"missingOpenExecutions":sum(x["results"]["MA10双日基准"]["missingOpenExecutions"] for x in result),"blockedLimitUpBuys":sum(x["results"]["MA10双日基准"]["blockedLimitUpBuys"] for x in result),"blockedLimitDownSells":sum(x["results"]["MA10双日基准"]["blockedLimitDownSells"] for x in result)},"gridDesign":{"combinedFilters":588,"additionalSingleFactorGridFilters":144,"additionalNarrowIntervalGridFilters":192,"additionalFocusedRSI49_67GridFilters":284,"additionalBalancedRefinementFilters":len(GRID_FILTERS)-1208,"totalGridFilters":len(GRID_FILTERS),"purpose":"dense paired refinement of RSI49-67 high-return and RSI47-66 lower-drawdown volume/turnover bands; unchanged MA10-confirmed signals"},"independentFactorTests":[k for k in FILTERS if k.startswith(("仅量比","仅换手比","仅RSI","RSI47-66+","量比1.2-1.8+","换手比1.3-1.8+"))],"summaryByFilter":summaries,"summaryByFilterFullHistoryOnly":full_summaries,"fullHistoryStockCount":len(full_history),"sectorSummariesFullHistoryOnly":sector_summaries,"ma10EntryEventAuditByStock":entry_event_audits,"ma10EntryEventAuditSummary":entry_event_summary,"weightedParameterResearch":{"configurationsTested":len(WEIGHTED15_FILTERS),"weightStep":0.1,"factors":["rsi_band","volume_band","close_position"],"rankingByMedianReturnFullHistory":weighted15_rank[:40],"nearLeaderWithin3Pct":len(weighted15_near_leaders),"topNearLeaders":weighted15_near_leaders[:20],"summaryByFilter":weighted15_summaries},"weightedFourFactorResearch":{"configurationsTested":len(WEIGHTED16_FILTERS),"factors":["rsi_band","volume_band","close_position","ma10_gap"],"weightPresets":_V16_WEIGHT_PRESETS,"rankingByMedianReturnFullHistory":weighted16_rank[:40],"nearLeaderWithin3Pct":len(weighted16_near_leaders),"topNearLeaders":weighted16_near_leaders[:20],"summaryByFilter":weighted16_summaries},"r1FocusedOptimization":{"configurationsTested":len(WEIGHTED18_FILTERS),"factors":["rsi_band","volume_band","close_position","ma10_gap"],"thresholdBundles":_V18_THRESHOLDS,"weightPresets":_V18_WEIGHT_PRESETS,"scoreCutoffs":[0.30,0.40,0.50],"rankingByMedianReturnFullHistory":weighted18_rank[:60],"topNearLeaders":[x for x in weighted18_rank if weighted18_rank and weighted18_rank[0].get("medianTotalReturnPct") is not None and x.get("medianTotalReturnPct") is not None and x["medianTotalReturnPct"]>=weighted18_rank[0]["medianTotalReturnPct"]-3.0][:30],"summaryByFilter":weighted18_summaries},"v23V20FourFactorRefinement":{"roundsTested":len(V23_ROUNDS),"configurationsTested":len(V23_FILTERS),"design":"Ten neighborhoods with five threshold bundles each, five weight presets and three cutoffs; preserves V20's original four binary factors and scoring algorithm; only filters already MA10-confirmed entries.","roundResults":v23_round_results,"top50ByReturn":v23_rank[:50],"top50BySharpe":v23_sharpe_rank[:50],"summaryByFilter":v23_summaries,"roundDesign":V23_ROUNDS,"weightPresets":V23_WEIGHT_PRESETS},
+      "filters":list(FILTERS),"comparisonVersion":"r864-r1-four-way.7","comparisonMethod":"All variants use the same MA10 dual-confirmation and next-open simulator with identical normal costs. r864 scoring is reconstructed from the committed desktop index.html and is not the unavailable original full source. Fixed comparison feature mapping: MA20 and MA60 are explicitly passed into r864_core. All MA10-gap feature gates use defensive optional access, including V16/V17/V18 weighted-grid callbacks, to prevent an incomplete feature record from aborting a stock run. Historical market guard remains approximated by 588110 two-day bullish regime plus <=3% distance from its MA10. The app's personal-holdings stop condition cannot be reproduced in this stock-universe test; exit simulation is common MA10 dual-confirmation for all four variants.","comparisonSummary":comparison_summaries,"executionDiagnostics":{"missingOpenExecutions":sum(x["results"]["MA10双日基准"]["missingOpenExecutions"] for x in result),"blockedLimitUpBuys":sum(x["results"]["MA10双日基准"]["blockedLimitUpBuys"] for x in result),"blockedLimitDownSells":sum(x["results"]["MA10双日基准"]["blockedLimitDownSells"] for x in result)},"gridDesign":{"combinedFilters":588,"additionalSingleFactorGridFilters":144,"additionalNarrowIntervalGridFilters":192,"additionalFocusedRSI49_67GridFilters":284,"additionalBalancedRefinementFilters":len(GRID_FILTERS)-1208,"totalGridFilters":len(GRID_FILTERS),"purpose":"dense paired refinement of RSI49-67 high-return and RSI47-66 lower-drawdown volume/turnover bands; unchanged MA10-confirmed signals"},"independentFactorTests":[k for k in FILTERS if k.startswith(("仅量比","仅换手比","仅RSI","RSI47-66+","量比1.2-1.8+","换手比1.3-1.8+"))],"summaryByFilter":summaries,"summaryByFilterFullHistoryOnly":full_summaries,"fullHistoryStockCount":len(full_history),"sectorSummariesFullHistoryOnly":sector_summaries,"ma10EntryEventAuditByStock":entry_event_audits,"ma10EntryEventAuditSummary":entry_event_summary,"weightedParameterResearch":{"configurationsTested":len(WEIGHTED15_FILTERS),"weightStep":0.1,"factors":["rsi_band","volume_band","close_position"],"rankingByMedianReturnFullHistory":weighted15_rank[:40],"nearLeaderWithin3Pct":len(weighted15_near_leaders),"topNearLeaders":weighted15_near_leaders[:20],"summaryByFilter":weighted15_summaries},"weightedFourFactorResearch":{"configurationsTested":len(WEIGHTED16_FILTERS),"factors":["rsi_band","volume_band","close_position","ma10_gap"],"weightPresets":_V16_WEIGHT_PRESETS,"rankingByMedianReturnFullHistory":weighted16_rank[:40],"nearLeaderWithin3Pct":len(weighted16_near_leaders),"topNearLeaders":weighted16_near_leaders[:20],"summaryByFilter":weighted16_summaries},"r1FocusedOptimization":{"configurationsTested":len(WEIGHTED18_FILTERS),"factors":["rsi_band","volume_band","close_position","ma10_gap"],"thresholdBundles":_V18_THRESHOLDS,"weightPresets":_V18_WEIGHT_PRESETS,"scoreCutoffs":[0.30,0.40,0.50],"rankingByMedianReturnFullHistory":weighted18_rank[:60],"topNearLeaders":[x for x in weighted18_rank if weighted18_rank and weighted18_rank[0].get("medianTotalReturnPct") is not None and x.get("medianTotalReturnPct") is not None and x["medianTotalReturnPct"]>=weighted18_rank[0]["medianTotalReturnPct"]-3.0][:30],"summaryByFilter":weighted18_summaries},"v23V20FourFactorRefinement":{"roundsTested":len(V23_ROUNDS),"configurationsTested":len(V23_FILTERS),"design":"Ten neighborhoods with five threshold bundles each, five weight presets and three cutoffs; preserves V20's original four binary factors and scoring algorithm; only filters already MA10-confirmed entries.","roundResults":v23_round_results,"top50ByReturn":v23_rank[:50],"top50BySharpe":v23_sharpe_rank[:50],"summaryByFilter":v23_summaries,"roundDesign":V23_ROUNDS,"weightPresets":V23_WEIGHT_PRESETS},"v24FinalV20LocalRefinement":{"roundsTested":len(V24_ROUNDS),"configurationsTested":len(V24_FILTERS),"design":"Final 10-round local grid around V20/V23; same V20 four binary factors, same execution and transaction costs; 750 configs.","roundResults":v24_round_results,"top50ByReturn":v24_rank[:50],"top50BySharpe":v24_sharpe_rank[:50],"summaryByFilter":v24_summaries,"roundDesign":V24_ROUNDS,"weightPresets":V24_WEIGHT_PRESETS},
       "v22FineParameterRefinement":{"roundsTested":len(V22_ROUNDS),"configurationsTested":len(V22_FILTERS),"design":"Ten parameter neighborhoods around V20; RSI, volume ratio, CLV minimum and MA10-gap bands varied independently; four auxiliary-factor weight emphases and three score cutoffs per neighborhood. Hard parameter bands and weighted factors only filter confirmed MA10 entries.","roundResults":v22_round_results,"top50ByReturn":v22_rank[:50],"top50BySharpe":v22_sharpe_rank[:50],"summaryByFilter":v22_summaries,"roundDesign":V22_ROUNDS},
       "v21FactorContributionStudy":{"roundsTested":len(V21_ROUNDS),"configurationsTested":len(V21_FILTERS),"factors":["RSI","量比","换手率比","CLV","MA10乖离","MACD柱改善","KDJ多头","个股趋势"],"scoreMethod":"Continuous 0-1 factor scores; available factors are weight-normalized. Ten factor-family comparisons, five emphasis levels and three score cutoffs. MA10 remains the only trade trigger.","roundResults":v21_round_results,"top50BySharpe":v21_rank[:50],"top50ByReturn":v21_return_rank[:50],"summaryByFilter":v21_summaries,"design":V21_ROUNDS},
        "v20V18FocusedTenRoundOptimization":{"roundsTested":len(V20_ROUNDS),"configurationsTested":len(V20_FILTERS),"design":V20_ROUNDS,"weightPresets":V20_WEIGHT_PRESETS,"scoreCutoffs":[0.35,0.40,0.45],"roundResults":v20_round_results,"overallTop50":v20_rank[:50],"summaryByFilter":v20_summaries},
