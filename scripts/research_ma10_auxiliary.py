@@ -287,6 +287,16 @@ def main():
   result["costModel"]="buy 0.126%; sell 0.176%; includes assumed slippage"
   return result
  results={k:run(v) for k,v in FILTERS.items()}
+ # Conditional diagnostics: overlap is measured only on actual MA10-confirmed entry events,
+ # not across every stock-day in the universe.
+ event_rows=[e["signal"] for day,events in buy_events.items() for e in events]
+ vol_events=[x for x in event_rows if x["volume_ratio"] is not None and 1.2<=x["volume_ratio"]<=1.8]
+ turn_events=[x for x in event_rows if x["turnover_ratio"] is not None and 1.2<=x["turnover_ratio"]<=1.8]
+ both_events=[x for x in event_rows if x["volume_ratio"] is not None and x["turnover_ratio"] is not None and 1.2<=x["volume_ratio"]<=1.8 and 1.2<=x["turnover_ratio"]<=1.8]
+ vol_keys={(e["code"],e["signal"]["date"]) for day,events in buy_events.items() for e in events if e["signal"]["volume_ratio"] is not None and 1.2<=e["signal"]["volume_ratio"]<=1.8}
+ turn_keys={(e["code"],e["signal"]["date"]) for day,events in buy_events.items() for e in events if e["signal"]["turnover_ratio"] is not None and 1.2<=e["signal"]["turnover_ratio"]<=1.8}
+ overlap_keys=vol_keys & turn_keys
+ conditional_overlap={"ma10BuyEvents":len(event_rows),"volumeBandEvents":len(vol_keys),"turnoverBandEvents":len(turn_keys),"bothBandsEvents":len(overlap_keys),"jaccardPct":round(len(overlap_keys)/len(vol_keys|turn_keys)*100,2) if vol_keys|turn_keys else None,"volumeCoverageByTurnoverPct":round(len(overlap_keys)/len(vol_keys)*100,2) if vol_keys else None,"turnoverCoverageByVolumePct":round(len(overlap_keys)/len(turn_keys)*100,2) if turn_keys else None}
  correlation=corr_report(bycode)
  ranked=sorted([{"filter":k,**v} for k,v in results.items()],key=lambda x:x.get("sharpe") if x.get("sharpe") is not None else -999,reverse=True)
  report={"version":"ma10-auxiliary-factor-research.9","generatedAt":dt.datetime.now(dt.timezone.utc).isoformat(),
@@ -299,7 +309,7 @@ def main():
  "portfolio":"Four equal-capital slots; breakout strength ranking; idle cash retained.",
  "chipProxy":"60-session volume-weighted closing-price distribution. Approximation only; not actual exchange chip distribution.",
  "PE":"Not calculated: current historical daily dataset contains no point-in-time PE series; current PE cannot be backfilled as historical PE."},
- "correlationAndOverlap":correlation,"filters":list(FILTERS),"results":results,"rankingBySharpe":ranked,
+ "correlationAndOverlap":correlation,"ma10EntryEventOverlap":conditional_overlap,"filters":list(FILTERS),"results":results,"rankingBySharpe":ranked,
  "rankingByReturn":sorted([{"filter":k,**v} for k,v in results.items()],key=lambda x:x.get("totalReturnPct",-999),reverse=True),
  "rankingByDrawdown":sorted([{"filter":k,**v} for k,v in results.items()],key=lambda x:x.get("maxDrawdownPct",0),reverse=True),
  "limitations":["Surviving-stock universe only; delisted/ST history not reconstructed.",
