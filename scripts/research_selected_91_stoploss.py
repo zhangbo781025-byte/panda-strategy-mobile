@@ -138,7 +138,7 @@ def main():
     items=[x for x in raw.get("items",[]) if x.get("type")=="stock" and x.get("pool")=="user"]
     if len(items)!=91: raise RuntimeError(f"Expected 91 stocks, got {len(items)}")
     filt=base.V20_FILTERS[V20_NAME]
-    per_level={str(x) if x is not None else "no_stop":[]} for x in STOP_LEVELS}
+    per_level={(str(x) if x is not None else "no_stop"):[] for x in STOP_LEVELS}
     audit=[]
     for item in items:
         code=str(item["code"]); bars=sorted(item.get("history") or [],key=lambda x:engine.normalize_market_date(x.get("date")))
