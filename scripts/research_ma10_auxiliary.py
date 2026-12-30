@@ -86,6 +86,48 @@ for rlo,rhi in [(42,65),(43,65),(45,62),(45,68),(47,65),(45,70)]:
     FILTERS[f"RSI{rlo}-{rhi}+换手比{vlo:g}-{vhi:g}"] = lambda x,rlo=rlo,rhi=rhi,vlo=vlo,vhi=vhi: x["rsi"] is not None and rlo<=x["rsi"]<=rhi and x["turnover_ratio"] is not None and vlo<=x["turnover_ratio"]<=vhi
     FILTERS[f"RSI{rlo}-{rhi}+量比及换手比{vlo:g}-{vhi:g}"] = lambda x,rlo=rlo,rhi=rhi,vlo=vlo,vhi=vhi: x["rsi"] is not None and rlo<=x["rsi"]<=rhi and x["volume_ratio"] is not None and vlo<=x["volume_ratio"]<=vhi and x["turnover_ratio"] is not None and vlo<=x["turnover_ratio"]<=vhi
     FILTERS[f"RSI{rlo}-{rhi}+量比{vlo:g}-{vhi:g}+MACD柱改善"] = lambda x,rlo=rlo,rhi=rhi,vlo=vlo,vhi=vhi: x["macd_rising"] and x["rsi"] is not None and rlo<=x["rsi"]<=rhi and x["volume_ratio"] is not None and vlo<=x["volume_ratio"]<=vhi
+\n
+# Fourth refinement: dense local RSI/volume/turnover search, with each
+# participation proxy tested independently and jointly. Filters never trigger exits.
+for rlo,rhi in [(42,65),(44,65),(45,62),(45,65),(45,68),(46,66),(47,65),(48,66),(50,68)]:
+  for vlo,vhi in [(1.05,1.6),(1.1,1.7),(1.15,1.75),(1.2,1.7),(1.2,1.8),(1.25,1.75),(1.3,1.8),(1.3,2.0)]:
+    base=f"RSI{rlo}-{rhi}"
+    FILTERS[f"{base}+量比{vlo:g}-{vhi:g}"]=lambda x,rlo=rlo,rhi=rhi,vlo=vlo,vhi=vhi: x["rsi"] is not None and rlo<=x["rsi"]<=rhi and x["volume_ratio"] is not None and vlo<=x["volume_ratio"]<=vhi
+    FILTERS[f"{base}+换手比{vlo:g}-{vhi:g}"]=lambda x,rlo=rlo,rhi=rhi,vlo=vlo,vhi=vhi: x["rsi"] is not None and rlo<=x["rsi"]<=rhi and x["turnover_ratio"] is not None and vlo<=x["turnover_ratio"]<=vhi
+    FILTERS[f"{base}+量比及换手比{vlo:g}-{vhi:g}"]=lambda x,rlo=rlo,rhi=rhi,vlo=vlo,vhi=vhi: x["rsi"] is not None and rlo<=x["rsi"]<=rhi and x["volume_ratio"] is not None and vlo<=x["volume_ratio"]<=vhi and x["turnover_ratio"] is not None and vlo<=x["turnover_ratio"]<=vhi
+
+def rank_values(values):
+ pairs=sorted((v,i) for i,v in enumerate(values))
+ ranks=[0.0]*len(values); k=0
+ while k<len(pairs):
+  z=k+1
+  while z<len(pairs) and pairs[z][0]==pairs[k][0]: z+=1
+  avg=(k+1+z)/2
+  for q in range(k,z): ranks[pairs[q][1]]=avg
+  k=z
+ return ranks
+
+def corr_report(bycode):
+ allv=[];allt=[];per=[]
+ for code,rows in bycode.items():
+  pairs=[(x["volume_ratio"],x["turnover_ratio"]) for x in rows.values() if x["volume_ratio"] is not None and x["turnover_ratio"] is not None]
+  if len(pairs)<30: continue
+  v=[x[0] for x in pairs]; t=[x[1] for x in pairs]
+  allv.extend(v); allt.extend(t)
+  try: pc=statistics.correlation(v,t); sc=statistics.correlation(rank_values(v),rank_values(t))
+  except Exception: pc=sc=None
+  per.append({"code":code,"observations":len(pairs),"pearson":round(pc,4) if pc is not None else None,"spearman":round(sc,4) if sc is not None else None})
+ try: p=statistics.correlation(allv,allt); sp=statistics.correlation(rank_values(allv),rank_values(allt))
+ except Exception: p=sp=None
+ vset=set();tset=set()
+ for code,rows in bycode.items():
+  for day,x in rows.items():
+   if x["volume_ratio"] is not None and 1.2<=x["volume_ratio"]<=1.8:vset.add((code,day))
+   if x["turnover_ratio"] is not None and 1.2<=x["turnover_ratio"]<=1.8:tset.add((code,day))
+ inter=len(vset&tset); union=len(vset|tset)
+ return {"observations":len(allv),"pearson":round(p,4) if p is not None else None,"spearman":round(sp,4) if sp is not None else None,
+ "perStock":per,"signalOverlap":{"volumeSignals":len(vset),"turnoverSignals":len(tset),"intersection":inter,"union":union,"jaccardPct":round(inter/union*100,2) if union else None,
+ "volumeCoverageByTurnoverPct":round(inter/len(vset)*100,2) if vset else None,"turnoverCoverageByVolumePct":round(inter/len(tset)*100,2) if tset else None}}
 
 def stats(eq,trades,dates,regimes):
  if not eq:return {"trades":0}
@@ -195,9 +237,9 @@ def main():
   result["estimatedTotalFeesPctOfInitialCapital"]=round((total_buy_fees+total_sell_fees)*100,4)
   result["costModel"]="buy 0.126%; sell 0.176%; includes assumed slippage"
   return result
- results={k:run(v) for k,v in FILTERS.items()}
+ results={k:run(v) for k,v in FILTERS.items()}\n correlation=corr_report(bycode)
  ranked=sorted([{"filter":k,**v} for k,v in results.items()],key=lambda x:x.get("sharpe") if x.get("sharpe") is not None else -999,reverse=True)
- report={"version":"ma10-auxiliary-factor-research.5","generatedAt":dt.datetime.now(dt.timezone.utc).isoformat(),
+ report={"version":"ma10-auxiliary-factor-research.6","generatedAt":dt.datetime.now(dt.timezone.utc).isoformat(),
  "dataAsOf":raw.get("asOf"),"universe":{"stocks":len(bycode),"sessions":len(dates),"start":dates[0],"end":dates[-1],"eligibleAudit":audit},
  "method":{"entry":"Only prior close <= MA10 then two consecutive closes > MA10; fill next session open.",
  "exit":"Only two consecutive closes < MA10; fill next session open. No indicator can trigger exits.",
@@ -207,7 +249,7 @@ def main():
  "portfolio":"Four equal-capital slots; breakout strength ranking; idle cash retained.",
  "chipProxy":"60-session volume-weighted closing-price distribution. Approximation only; not actual exchange chip distribution.",
  "PE":"Not calculated: current historical daily dataset contains no point-in-time PE series; current PE cannot be backfilled as historical PE."},
- "filters":list(FILTERS),"results":results,"rankingBySharpe":ranked,
+ "correlationAndOverlap":correlation,"filters":list(FILTERS),"results":results,"rankingBySharpe":ranked,
  "rankingByReturn":sorted([{"filter":k,**v} for k,v in results.items()],key=lambda x:x.get("totalReturnPct",-999),reverse=True),
  "rankingByDrawdown":sorted([{"filter":k,**v} for k,v in results.items()],key=lambda x:x.get("maxDrawdownPct",0),reverse=True),
  "limitations":["Surviving-stock universe only; delisted/ST history not reconstructed.",
@@ -218,7 +260,7 @@ def main():
  "Same-day re-entry into a symbol just sold is blocked to avoid artificial churn.",
  "Fine-grid comparisons include RSI, volume/turnover ratio bands, and MACD-cross intersections; exploratory screening only.",
  "Second refinement adds narrower RSI/participation bands and MACD-cross conjunctions with volume and turnover ratios.",
- "Third refinement locally searches RSI and volume/turnover ratio thresholds around the strongest previous bands.",
+ "Third refinement locally searches RSI and volume/turnover ratio thresholds around the strongest previous bands.",\n "Fourth refinement uses denser RSI/volume/turnover grids and reports Pearson/Spearman correlations and signal overlap for the two participation proxies.",
  "Chip distribution is a closing-price volume proxy, not actual shareholder cost distribution.",
  "PE factor excluded because point-in-time historical PE is absent from the available dataset."],
  "status":"RESEARCH_ONLY"}
