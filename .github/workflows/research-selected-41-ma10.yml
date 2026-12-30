@@ -1,0 +1,37 @@
+name: Selected 41 stock MA10 backtest
+on:
+  push:
+    paths:
+      - "scripts/research_selected_41_ma10.py"
+      - ".github/workflows/research-selected-41-ma10.yml"
+      - "stock-pool-data.json"
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: panda-selected-41-ma10
+  cancel-in-progress: true
+jobs:
+  research:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Compile and run selected-stock backtest
+        run: |
+          python3 -m py_compile scripts/research_strategy_families.py scripts/research_indicator_regimes.py scripts/research_selected_41_ma10.py
+          python3 scripts/research_selected_41_ma10.py
+      - name: Publish report
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+users.noreply.github.com"
+          git add selected-41-ma10-backtest.json
+          if git diff --cached --quiet; then
+            echo "Report unchanged."
+          else
+            git commit -m "Publish selected 41 stock MA10 backtest"
+            git pull --rebase origin main
+            git push
+          fi
