@@ -69,7 +69,8 @@ def build_features(items):
                 "amount20": amount20,
                 "amount_ratio": amount / amount20 if amount20 and amount20 > 0 and amount > 0 else None,
                 "volume_ratio": volume / volume20 if volume20 and volume20 > 0 and volume > 0 else None,
-                "volatility": vol
+                "volatility": vol,
+                "clv": ((closes[i] - float(bar.get("low") or closes[i])) / (float(bar.get("high") or closes[i]) - float(bar.get("low") or closes[i]))) if float(bar.get("high") or closes[i]) > float(bar.get("low") or closes[i]) else None
             }
         result[str(item["code"])] = rows
         audit.append({"code": str(item["code"]), "name": item.get("name"), "bars": len(bars),
@@ -114,6 +115,12 @@ def passes(f, cfg):
     if f["volatility"] is None or f["volatility"] > cfg["max_volatility"]:
         return False
     if cfg["rsi_band"] and (f["rsi"] is None or not cfg["rsi_band"][0] <= f["rsi"] <= cfg["rsi_band"][1]):
+        return False
+    volume_ratio_min = cfg.get("volume_ratio_min")
+    if volume_ratio_min is not None and (f["volume_ratio"] is None or f["volume_ratio"] < volume_ratio_min):
+        return False
+    clv_min = cfg.get("clv_min")
+    if clv_min is not None and (f["clv"] is None or f["clv"] < clv_min):
         return False
     trend_filter = cfg.get("trend_filter", "none")
     if trend_filter == "above_ma20" and not (f["close"] > f["ma20"]):
@@ -455,6 +462,57 @@ def main():
         print(f"V3.3 refinement round {round_no+1}/10 complete ({len(round_cfgs)} configs)",flush=True)
     evaluated.extend(v33_evaluated)
 
+    # V3.4: refine ETF-only participation/closing-strength filters around V3.3 leaders.
+    # Volume ratio and CLV only qualify MA10-confirmed candidates; they never trigger trades.
+    v34_configs = []
+    v34_seen = set()
+    for liq in (15_000_000, 20_000_000, 25_000_000, 30_000_000):
+        for amount_ratio in (0.9, 1.0, 1.1, 1.2):
+            for vol_cap in (39, 40, 41, 42, 43):
+                for market_mode in ("ma10x2", "ma10x2_ma20"):
+                    for trend_filter in ("none", "above_ma20", "above_ma20_and_ma60"):
+                        for score_mode in ("w_10_30_60", "w_10_25_65", "w_15_25_60", "w_05_30_65", "w_15_30_55", "w_20_30_50", "w_05_25_70"):
+                            for volume_ratio_min in (None, 0.9, 1.0, 1.1):
+                                for clv_min in (None, 0.55, 0.65):
+                                    cfg = {
+                                        "min_amount20": liq, "min_amount_ratio": amount_ratio,
+                                        "max_volatility": vol_cap, "rsi_band": None,
+                                        "market": market_mode, "score": score_mode,
+                                        "trend_filter": trend_filter,
+                                        "volume_ratio_min": volume_ratio_min, "clv_min": clv_min
+                                    }
+                                    key = json.dumps(cfg, sort_keys=True)
+                                    if key not in v34_seen:
+                                        v34_seen.add(key)
+                                        v34_configs.append(cfg)
+    v34_evaluated = []
+    v34_round_summary = []
+    v34_round_size = math.ceil(len(v34_configs) / 10)
+    for round_no in range(10):
+        round_cfgs = v34_configs[round_no * v34_round_size:(round_no + 1) * v34_round_size]
+        round_results = []
+        for cfg in round_cfgs:
+            stats = simulate(dates, features, market, cfg)
+            dd = abs(stats["maxDrawdownPct"] or 0)
+            objective = (stats["totalReturnPct"] or -999) - 0.35 * dd + 0.10 * (stats["sharpe"] or 0)
+            row = {"config": cfg, **stats, "objective": round(objective, 4), "researchRound": round_no + 1}
+            v34_evaluated.append(row)
+            round_results.append(row)
+        if round_results:
+            best_return = max(round_results, key=lambda x: (x["totalReturnPct"], x["sharpe"] or -999))
+            best_balanced = max(round_results, key=lambda x: x["objective"])
+            v34_round_summary.append({
+                "round": round_no + 1, "configurations": len(round_cfgs),
+                "bestReturnPct": best_return["totalReturnPct"],
+                "bestReturnDrawdownPct": best_return["maxDrawdownPct"],
+                "bestReturnSharpe": best_return["sharpe"],
+                "bestBalancedReturnPct": best_balanced["totalReturnPct"],
+                "bestBalancedDrawdownPct": best_balanced["maxDrawdownPct"],
+                "bestBalancedObjective": best_balanced["objective"]
+            })
+        print(f"V3.4 ETF refinement round {round_no + 1}/10 complete ({len(round_cfgs)} configs)", flush=True)
+    evaluated.extend(v34_evaluated)
+
     by_objective = sorted(evaluated, key=lambda x: x["objective"], reverse=True)
     by_return = sorted(evaluated, key=lambda x: (x["totalReturnPct"], x["sharpe"] or -999), reverse=True)
     by_sharpe = sorted(evaluated, key=lambda x: (x["sharpe"] or -999, x["maxDrawdownPct"]), reverse=True)
@@ -473,7 +531,7 @@ def main():
             })
         parameter_summary[key] = values
     report = {
-        "version": "etf-ma10.6.0",
+        "version": "etf-ma10.7.0",
         "generatedAt": dt.datetime.now(dt.timezone.utc).isoformat(),
         "dataAsOf": source.get("asOf"),
         "universe": {"requested": 44, "usable": len(items), "tickers": audit},
@@ -492,7 +550,7 @@ def main():
             ]
         },
         "baselinePureMA10Top4": baseline_result,
-        "configurationsTested": len(configs) + len(fine_configs) + len(precision_configs) + len(local_configs) + len(v32_configs) + len(v33_configs),
+        "configurationsTested": len(configs) + len(fine_configs) + len(precision_configs) + len(local_configs) + len(v32_configs) + len(v33_configs) + len(v34_configs),
         "precisionConfigurationsTested": len(precision_configs),
         "localRefinementConfigurationsTested": len(local_configs),
         "localRefinementTop20ByObjective": sorted(local_evaluated,key=lambda x:x["objective"],reverse=True)[:20],
@@ -505,6 +563,11 @@ def main():
         "localRefinementConfigurationsTested": len(local_configs),
         "v32TenRoundConfigurationsTested": len(v32_configs),
         "v33TenRoundConfigurationsTested": len(v33_configs),
+        "v34TenRoundConfigurationsTested": len(v34_configs),
+        "v34TenRoundSummary": v34_round_summary,
+        "v34TenRoundTop20ByReturn": sorted(v34_evaluated, key=lambda x:(x["totalReturnPct"],x["sharpe"] or -999), reverse=True)[:20],
+        "v34TenRoundTop20ByObjective": sorted(v34_evaluated, key=lambda x:x["objective"], reverse=True)[:20],
+        "v34TenRoundRiskControlled25Pct": sorted([x for x in v34_evaluated if abs(x["maxDrawdownPct"] or 0) <= 25], key=lambda x:(x["totalReturnPct"],x["sharpe"] or -999), reverse=True)[:20],
         "v33TenRoundSummary": v33_round_summary,
         "v33TenRoundTop20ByReturn": sorted(v33_evaluated, key=lambda x:(x["totalReturnPct"],x["sharpe"] or -999), reverse=True)[:20],
         "v33TenRoundTop20ByObjective": sorted(v33_evaluated, key=lambda x:x["objective"], reverse=True)[:20],
