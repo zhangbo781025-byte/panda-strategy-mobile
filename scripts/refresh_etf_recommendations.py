@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# Manual refresh trigger: 2026-12-31 dashboard TOP4 release
 """Fetch and calculate the 44-ETF daily ranking on GitHub Actions runners.
 
 Eastmoney is the preferred adjusted daily-bar source. Sina/Tencent are fallbacks;
