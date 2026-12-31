@@ -96,7 +96,7 @@ def baostock(code, listing_date):
     bars_by_date={}
     cursor=dt.date(ipo.year,1,1)
     while cursor<=today:
-        end=min(dt.date(cursor.year+1,12,31),today)
+        end=min(dt.date(cursor.year+2,12,31),today)
         with BAOSTOCK_LOCK:
             rs=bs.query_history_k_data_plus(
                 symbol,
