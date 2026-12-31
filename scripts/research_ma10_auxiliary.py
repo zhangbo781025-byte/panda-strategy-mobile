@@ -259,8 +259,10 @@ def main():
     buy_events.setdefault(nxt["date"],[]).append(ev)
    if b["close"]<b["ma10"] and c["close"]<c["ma10"]:
     sell_events.setdefault(nxt["date"],[]).append(code)
- dates=sorted(d for d in dates_all if d in regimes)
- if len(dates)<500:raise RuntimeError("Insufficient aligned sessions: "+str(len(dates)))
+ dates=sorted(dates_all)
+ if len(dates)<500:raise RuntimeError("Insufficient stock sessions: "+str(len(dates)))
+ regime_coverage_pct=round(sum(1 for d in dates if d in regimes)/len(dates)*100,2) if dates else 0
+ regimes={d:regimes.get(d,"unknown") for d in dates}
  def run(filter_fn):
   cash=1.;pos={};eq=[];trades=[];total_buy_fees=0.;total_sell_fees=0.
   for day in dates:
@@ -321,12 +323,12 @@ def main():
  correlation=corr_report(bycode)
  ranked=sorted([{"filter":k,**v} for k,v in results.items()],key=lambda x:x.get("sharpe") if x.get("sharpe") is not None else -999,reverse=True)
  report={"version":"ma10-auxiliary-factor-research.10","generatedAt":dt.datetime.now(dt.timezone.utc).isoformat(),
- "dataAsOf":raw.get("asOf"),"universe":{"stocks":len(bycode),"sessions":len(dates),"start":dates[0],"end":dates[-1],"eligibleAudit":audit},
+ "dataAsOf":raw.get("asOf"),"universe":{"stocks":len(bycode),"sessions":len(dates),"start":dates[0],"end":dates[-1],"regimeCoveragePct":regime_coverage_pct,"eligibleAudit":audit},
  "method":{"entry":"Only prior close <= MA10 then two consecutive closes > MA10; fill next session open.",
  "exit":"Only two consecutive closes < MA10; fill next session open. No indicator can trigger exits.",
  "auxiliary":"Filters only gate entry candidates after MA10 confirmation.",
  "costs":{"model":"Net of estimated transaction costs on every entry and exit; equity is marked to net liquidation value.","commission":"0.025% each side (assumption; replace with user's actual broker rate when known)","transferFee":"0.001% each side","stampDuty":"0.05% sell side, based on current reduced A-share securities stamp duty","slippage":"0.10% each side (assumption)","buyAllIn":"0.126% per buy","sellAllIn":"0.176% per sell","minimumCommission":"RMB 5 minimum not modeled because portfolio is normalized; this may understate costs for small orders."},
- "validation":"Single full-history comparison; no train/validation/test split per user request.",
+ "validation":"Single full-history comparison; no train/validation/test split per user request. Uses the union of stock trading dates; benchmark regime labels are unknown where the index has no matching date.",
  "portfolio":"Four equal-capital slots; breakout strength ranking; idle cash retained.",
  "chipProxy":"60-session volume-weighted closing-price distribution. Approximation only; not actual exchange chip distribution.",
  "PE":"Not calculated: current historical daily dataset contains no point-in-time PE series; current PE cannot be backfilled as historical PE."},
