@@ -1,5 +1,10 @@
 name: Panda Indicator and Market Regime Research
 on:
+  schedule:
+    - cron: "15 11 * * 1-5"
+  workflow_run:
+    workflows: ["Refresh 88-stock V20 Signals"]
+    types: [completed]
   workflow_dispatch:
 permissions:
   contents: write
