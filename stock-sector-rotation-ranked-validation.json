@@ -1,0 +1,963 @@
+{
+  "version": "stock-sector-rotation-ranked-validation.1",
+  "generatedAt": "2026-12-31T09:24:56.977578+00:00",
+  "dataAsOf": "2026-12-30",
+  "universe": {
+    "requested": 88,
+    "eligible": 88,
+    "errors": 0,
+    "tech": 33,
+    "defensive": 47,
+    "other": 8
+  },
+  "marketRegimes": {
+    "bars": 807,
+    "start": "2023-08-31",
+    "end": "2026-12-30",
+    "days": {
+      "BULL": 216,
+      "BEAR": 197,
+      "SIDEWAYS": 375
+    }
+  },
+  "method": {
+    "entry": "V20 MA10 confirmation and original exits; next-session open execution",
+    "rotation": "BULL permits technology, BEAR permits defensive, SIDEWAYS permits all; new entries only",
+    "crossSectionalRank": "Among same-day V20 entry candidates allowed by the regime, rank 45% 20-day + 55% 60-day momentum; trend confirmation breaks ties; no future data",
+    "variants": [
+      "V20_ALL",
+      "ROTATION_GATE",
+      "ROTATION_RS_TOP25",
+      "ROTATION_RS_TOP40",
+      "ROTATION_RS_TOP60",
+      "ROTATION_RS_TREND_TOP40"
+    ],
+    "thresholds": [
+      0.25,
+      0.4,
+      0.6
+    ],
+    "walkForward": "Per-stock chronological 70% IS / 30% OOS; selection based on IS only",
+    "costMultipliers": [
+      1.0,
+      1.5,
+      2.0
+    ],
+    "aggregation": "Cross-stock median; not pooled portfolio; research only",
+    "limitations": [
+      "Current selected-stock universe survivorship bias",
+      "Sector membership is fixed by current classification",
+      "Momentum ranks are within daily entry candidates, not a live investable pooled portfolio"
+    ]
+  },
+  "results": [
+    {
+      "variant": "V20_ALL",
+      "costMultiplier": 1.0,
+      "full": {
+        "stocks": 0,
+        "trades": 0
+      },
+      "inSample": {
+        "stocks": 0,
+        "trades": 0
+      },
+      "outOfSample": {
+        "stocks": 0,
+        "trades": 0
+      }
+    },
+    {
+      "variant": "V20_ALL",
+      "costMultiplier": 1.5,
+      "full": {
+        "stocks": 0,
+        "trades": 0
+      },
+      "inSample": {
+        "stocks": 0,
+        "trades": 0
+      },
+      "outOfSample": {
+        "stocks": 0,
+        "trades": 0
+      }
+    },
+    {
+      "variant": "V20_ALL",
+      "costMultiplier": 2.0,
+      "full": {
+        "stocks": 0,
+        "trades": 0
+      },
+      "inSample": {
+        "stocks": 0,
+        "trades": 0
+      },
+      "outOfSample": {
+        "stocks": 0,
+        "trades": 0
+      }
+    },
+    {
+      "variant": "ROTATION_GATE",
+      "costMultiplier": 1.0,
+      "full": {
+        "stocks": 0,
+        "trades": 0
+      },
+      "inSample": {
+        "stocks": 0,
+        "trades": 0
+      },
+      "outOfSample": {
+        "stocks": 0,
+        "trades": 0
+      }
+    },
+    {
+      "variant": "ROTATION_GATE",
+      "costMultiplier": 1.5,
+      "full": {
+        "stocks": 0,
+        "trades": 0
+      },
+      "inSample": {
+        "stocks": 0,
+        "trades": 0
+      },
+      "outOfSample": {
+        "stocks": 0,
+        "trades": 0
+      }
+    },
+    {
+      "variant": "ROTATION_GATE",
+      "costMultiplier": 2.0,
+      "full": {
+        "stocks": 0,
+        "trades": 0
+      },
+      "inSample": {
+        "stocks": 0,
+        "trades": 0
+      },
+      "outOfSample": {
+        "stocks": 0,
+        "trades": 0
+      }
+    },
+    {
+      "variant": "ROTATION_RS_TOP25",
+      "costMultiplier": 1.0,
+      "full": {
+        "stocks": 0,
+        "trades": 0
+      },
+      "inSample": {
+        "stocks": 0,
+        "trades": 0
+      },
+      "outOfSample": {
+        "stocks": 0,
+        "trades": 0
+      }
+    },
+    {
+      "variant": "ROTATION_RS_TOP25",
+      "costMultiplier": 1.5,
+      "full": {
+        "stocks": 0,
+        "trades": 0
+      },
+      "inSample": {
+        "stocks": 0,
+        "trades": 0
+      },
+      "outOfSample": {
+        "stocks": 0,
+        "trades": 0
+      }
+    },
+    {
+      "variant": "ROTATION_RS_TOP25",
+      "costMultiplier": 2.0,
+      "full": {
+        "stocks": 0,
+        "trades": 0
+      },
+      "inSample": {
+        "stocks": 0,
+        "trades": 0
+      },
+      "outOfSample": {
+        "stocks": 0,
+        "trades": 0
+      }
+    },
+    {
+      "variant": "ROTATION_RS_TOP40",
+      "costMultiplier": 1.0,
+      "full": {
+        "stocks": 0,
+        "trades": 0
+      },
+      "inSample": {
+        "stocks": 0,
+        "trades": 0
+      },
+      "outOfSample": {
+        "stocks": 0,
+        "trades": 0
+      }
+    },
+    {
+      "variant": "ROTATION_RS_TOP40",
+      "costMultiplier": 1.5,
+      "full": {
+        "stocks": 0,
+        "trades": 0
+      },
+      "inSample": {
+        "stocks": 0,
+        "trades": 0
+      },
+      "outOfSample": {
+        "stocks": 0,
+        "trades": 0
+      }
+    },
+    {
+      "variant": "ROTATION_RS_TOP40",
+      "costMultiplier": 2.0,
+      "full": {
+        "stocks": 0,
+        "trades": 0
+      },
+      "inSample": {
+        "stocks": 0,
+        "trades": 0
+      },
+      "outOfSample": {
+        "stocks": 0,
+        "trades": 0
+      }
+    },
+    {
+      "variant": "ROTATION_RS_TOP60",
+      "costMultiplier": 1.0,
+      "full": {
+        "stocks": 0,
+        "trades": 0
+      },
+      "inSample": {
+        "stocks": 0,
+        "trades": 0
+      },
+      "outOfSample": {
+        "stocks": 0,
+        "trades": 0
+      }
+    },
+    {
+      "variant": "ROTATION_RS_TOP60",
+      "costMultiplier": 1.5,
+      "full": {
+        "stocks": 0,
+        "trades": 0
+      },
+      "inSample": {
+        "stocks": 0,
+        "trades": 0
+      },
+      "outOfSample": {
+        "stocks": 0,
+        "trades": 0
+      }
+    },
+    {
+      "variant": "ROTATION_RS_TOP60",
+      "costMultiplier": 2.0,
+      "full": {
+        "stocks": 0,
+        "trades": 0
+      },
+      "inSample": {
+        "stocks": 0,
+        "trades": 0
+      },
+      "outOfSample": {
+        "stocks": 0,
+        "trades": 0
+      }
+    },
+    {
+      "variant": "ROTATION_RS_TREND_TOP40",
+      "costMultiplier": 1.0,
+      "full": {
+        "stocks": 0,
+        "trades": 0
+      },
+      "inSample": {
+        "stocks": 0,
+        "trades": 0
+      },
+      "outOfSample": {
+        "stocks": 0,
+        "trades": 0
+      }
+    },
+    {
+      "variant": "ROTATION_RS_TREND_TOP40",
+      "costMultiplier": 1.5,
+      "full": {
+        "stocks": 0,
+        "trades": 0
+      },
+      "inSample": {
+        "stocks": 0,
+        "trades": 0
+      },
+      "outOfSample": {
+        "stocks": 0,
+        "trades": 0
+      }
+    },
+    {
+      "variant": "ROTATION_RS_TREND_TOP40",
+      "costMultiplier": 2.0,
+      "full": {
+        "stocks": 0,
+        "trades": 0
+      },
+      "inSample": {
+        "stocks": 0,
+        "trades": 0
+      },
+      "outOfSample": {
+        "stocks": 0,
+        "trades": 0
+      }
+    }
+  ],
+  "errors": [],
+  "stockAudit": [
+    {
+      "code": "601628",
+      "status": "ELIGIBLE",
+      "sector": "DEF",
+      "bars": 4846,
+      "splitDate": "2020-12-31"
+    },
+    {
+      "code": "601601",
+      "status": "ELIGIBLE",
+      "sector": "DEF",
+      "bars": 4526,
+      "splitDate": "2021-05-28"
+    },
+    {
+      "code": "601318",
+      "status": "ELIGIBLE",
+      "sector": "DEF",
+      "bars": 3642,
+      "splitDate": "2022-07-01"
+    },
+    {
+      "code": "601225",
+      "status": "ELIGIBLE",
+      "sector": "DEF",
+      "bars": 3142,
+      "splitDate": "2023-02-14"
+    },
+    {
+      "code": "600905",
+      "status": "ELIGIBLE",
+      "sector": "DEF",
+      "bars": 1349,
+      "splitDate": "2025-05-07"
+    },
+    {
+      "code": "600050",
+      "status": "ELIGIBLE",
+      "sector": "DEF",
+      "bars": 5745,
+      "splitDate": "2019-11-22"
+    },
+    {
+      "code": "600886",
+      "status": "ELIGIBLE",
+      "sector": "DEF",
+      "bars": 7227,
+      "splitDate": "2018-01-22"
+    },
+    {
+      "code": "000983",
+      "status": "ELIGIBLE",
+      "sector": "DEF",
+      "bars": 6351,
+      "splitDate": "2019-02-12"
+    },
+    {
+      "code": "600015",
+      "status": "ELIGIBLE",
+      "sector": "DEF",
+      "bars": 5560,
+      "splitDate": "2020-02-18"
+    },
+    {
+      "code": "600036",
+      "status": "ELIGIBLE",
+      "sector": "DEF",
+      "bars": 5932,
+      "splitDate": "2019-08-28"
+    },
+    {
+      "code": "601898",
+      "status": "ELIGIBLE",
+      "sector": "DEF",
+      "bars": 4584,
+      "splitDate": "2021-04-29"
+    },
+    {
+      "code": "603019",
+      "status": "ELIGIBLE",
+      "sector": "TECH",
+      "bars": 2928,
+      "splitDate": "2023-05-05"
+    },
+    {
+      "code": "688041",
+      "status": "ELIGIBLE",
+      "sector": "TECH",
+      "bars": 1053,
+      "splitDate": "2025-09-10"
+    },
+    {
+      "code": "000651",
+      "status": "ELIGIBLE",
+      "sector": "OTHER",
+      "bars": 7081,
+      "splitDate": "2018-03-22"
+    },
+    {
+      "code": "601398",
+      "status": "ELIGIBLE",
+      "sector": "DEF",
+      "bars": 4883,
+      "splitDate": "2020-12-16"
+    },
+    {
+      "code": "601288",
+      "status": "ELIGIBLE",
+      "sector": "DEF",
+      "bars": 3995,
+      "splitDate": "2022-01-19"
+    },
+    {
+      "code": "000858",
+      "status": "ELIGIBLE",
+      "sector": "OTHER",
+      "bars": 6819,
+      "splitDate": "2018-07-26"
+    },
+    {
+      "code": "601528",
+      "status": "ELIGIBLE",
+      "sector": "DEF",
+      "bars": 1339,
+      "splitDate": "2025-05-12"
+    },
+    {
+      "code": "601988",
+      "status": "ELIGIBLE",
+      "sector": "DEF",
+      "bars": 4081,
+      "splitDate": "2021-12-13"
+    },
+    {
+      "code": "000568",
+      "status": "ELIGIBLE",
+      "sector": "OTHER",
+      "bars": 7807,
+      "splitDate": "2017-05-11"
+    },
+    {
+      "code": "600887",
+      "status": "ELIGIBLE",
+      "sector": "OTHER",
+      "bars": 7368,
+      "splitDate": "2017-11-22"
+    },
+    {
+      "code": "601088",
+      "status": "ELIGIBLE",
+      "sector": "DEF",
+      "bars": 3165,
+      "splitDate": "2023-01-13"
+    },
+    {
+      "code": "601939",
+      "status": "ELIGIBLE",
+      "sector": "DEF",
+      "bars": 3360,
+      "splitDate": "2022-11-07"
+    },
+    {
+      "code": "601187",
+      "status": "ELIGIBLE",
+      "sector": "DEF",
+      "bars": 1501,
+      "splitDate": "2025-02-26"
+    },
+    {
+      "code": "600348",
+      "status": "ELIGIBLE",
+      "sector": "DEF",
+      "bars": 5624,
+      "splitDate": "2020-01-14"
+    },
+    {
+      "code": "000157",
+      "status": "ELIGIBLE",
+      "sector": "OTHER",
+      "bars": 6223,
+      "splitDate": "2019-04-23"
+    },
+    {
+      "code": "600039",
+      "status": "ELIGIBLE",
+      "sector": "DEF",
+      "bars": 5628,
+      "splitDate": "2019-12-25"
+    },
+    {
+      "code": "600900",
+      "status": "ELIGIBLE",
+      "sector": "DEF",
+      "bars": 5192,
+      "splitDate": "2020-07-15"
+    },
+    {
+      "code": "601728",
+      "status": "ELIGIBLE",
+      "sector": "DEF",
+      "bars": 1299,
+      "splitDate": "2025-05-28"
+    },
+    {
+      "code": "600938",
+      "status": "ELIGIBLE",
+      "sector": "DEF",
+      "bars": 1140,
+      "splitDate": "2025-08-05"
+    },
+    {
+      "code": "600011",
+      "status": "ELIGIBLE",
+      "sector": "DEF",
+      "bars": 5706,
+      "splitDate": "2019-12-10"
+    },
+    {
+      "code": "601857",
+      "status": "ELIGIBLE",
+      "sector": "DEF",
+      "bars": 4648,
+      "splitDate": "2021-04-01"
+    },
+    {
+      "code": "600795",
+      "status": "ELIGIBLE",
+      "sector": "DEF",
+      "bars": 7050,
+      "splitDate": "2018-04-17"
+    },
+    {
+      "code": "601668",
+      "status": "ELIGIBLE",
+      "sector": "OTHER",
+      "bars": 3269,
+      "splitDate": "2022-12-14"
+    },
+    {
+      "code": "600025",
+      "status": "ELIGIBLE",
+      "sector": "DEF",
+      "bars": 2194,
+      "splitDate": "2024-04-16"
+    },
+    {
+      "code": "600941",
+      "status": "ELIGIBLE",
+      "sector": "DEF",
+      "bars": 1209,
+      "splitDate": "2025-07-07"
+    },
+    {
+      "code": "000552",
+      "status": "ELIGIBLE",
+      "sector": "DEF",
+      "bars": 6654,
+      "splitDate": "2018-09-04"
+    },
+    {
+      "code": "600740",
+      "status": "ELIGIBLE",
+      "sector": "DEF",
+      "bars": 7148,
+      "splitDate": "2018-03-02"
+    },
+    {
+      "code": "688036",
+      "status": "ELIGIBLE",
+      "sector": "TECH",
+      "bars": 1758,
+      "splitDate": "2024-10-31"
+    },
+    {
+      "code": "603296",
+      "status": "ELIGIBLE",
+      "sector": "TECH",
+      "bars": 824,
+      "splitDate": "2025-12-23"
+    },
+    {
+      "code": "002475",
+      "status": "ELIGIBLE",
+      "sector": "TECH",
+      "bars": 3927,
+      "splitDate": "2022-02-23"
+    },
+    {
+      "code": "601319",
+      "status": "ELIGIBLE",
+      "sector": "DEF",
+      "bars": 1971,
+      "splitDate": "2024-07-24"
+    },
+    {
+      "code": "601336",
+      "status": "ELIGIBLE",
+      "sector": "DEF",
+      "bars": 3625,
+      "splitDate": "2022-07-08"
+    },
+    {
+      "code": "601658",
+      "status": "ELIGIBLE",
+      "sector": "DEF",
+      "bars": 1712,
+      "splitDate": "2024-11-20"
+    },
+    {
+      "code": "002736",
+      "status": "ELIGIBLE",
+      "sector": "OTHER",
+      "bars": 2901,
+      "splitDate": "2023-05-17"
+    },
+    {
+      "code": "601229",
+      "status": "ELIGIBLE",
+      "sector": "DEF",
+      "bars": 2460,
+      "splitDate": "2023-12-14"
+    },
+    {
+      "code": "601825",
+      "status": "ELIGIBLE",
+      "sector": "DEF",
+      "bars": 1300,
+      "splitDate": "2025-05-27"
+    },
+    {
+      "code": "600930",
+      "status": "ELIGIBLE",
+      "sector": "DEF",
+      "bars": 356,
+      "splitDate": "2026-07-27"
+    },
+    {
+      "code": "601868",
+      "status": "ELIGIBLE",
+      "sector": "DEF",
+      "bars": 1274,
+      "splitDate": "2025-06-09"
+    },
+    {
+      "code": "601138",
+      "status": "ELIGIBLE",
+      "sector": "TECH",
+      "bars": 2079,
+      "splitDate": "2024-06-07"
+    },
+    {
+      "code": "688017",
+      "status": "ELIGIBLE",
+      "sector": "TECH",
+      "bars": 1537,
+      "splitDate": "2025-02-11"
+    },
+    {
+      "code": "300604",
+      "status": "ELIGIBLE",
+      "sector": "TECH",
+      "bars": 2349,
+      "splitDate": "2024-01-31"
+    },
+    {
+      "code": "688012",
+      "status": "ELIGIBLE",
+      "sector": "TECH",
+      "bars": 1798,
+      "splitDate": "2024-09-25"
+    },
+    {
+      "code": "688008",
+      "status": "ELIGIBLE",
+      "sector": "TECH",
+      "bars": 1807,
+      "splitDate": "2024-10-10"
+    },
+    {
+      "code": "603501",
+      "status": "ELIGIBLE",
+      "sector": "TECH",
+      "bars": 2177,
+      "splitDate": "2024-04-23"
+    },
+    {
+      "code": "002371",
+      "status": "ELIGIBLE",
+      "sector": "TECH",
+      "bars": 3999,
+      "splitDate": "2022-01-18"
+    },
+    {
+      "code": "002938",
+      "status": "ELIGIBLE",
+      "sector": "TECH",
+      "bars": 2008,
+      "splitDate": "2024-07-09"
+    },
+    {
+      "code": "601699",
+      "status": "ELIGIBLE",
+      "sector": "DEF",
+      "bars": 4892,
+      "splitDate": "2020-12-11"
+    },
+    {
+      "code": "601991",
+      "status": "ELIGIBLE",
+      "sector": "DEF",
+      "bars": 4827,
+      "splitDate": "2021-01-08"
+    },
+    {
+      "code": "600985",
+      "status": "ELIGIBLE",
+      "sector": "DEF",
+      "bars": 5232,
+      "splitDate": "2020-07-14"
+    },
+    {
+      "code": "002049",
+      "status": "ELIGIBLE",
+      "sector": "TECH",
+      "bars": 4903,
+      "splitDate": "2020-11-24"
+    },
+    {
+      "code": "003816",
+      "status": "ELIGIBLE",
+      "sector": "DEF",
+      "bars": 1782,
+      "splitDate": "2024-10-22"
+    },
+    {
+      "code": "601985",
+      "status": "ELIGIBLE",
+      "sector": "DEF",
+      "bars": 2810,
+      "splitDate": "2023-07-11"
+    },
+    {
+      "code": "600674",
+      "status": "ELIGIBLE",
+      "sector": "DEF",
+      "bars": 7901,
+      "splitDate": "2017-03-29"
+    },
+    {
+      "code": "000725",
+      "status": "ELIGIBLE",
+      "sector": "TECH",
+      "bars": 6169,
+      "splitDate": "2019-05-20"
+    },
+    {
+      "code": "000723",
+      "status": "ELIGIBLE",
+      "sector": "DEF",
+      "bars": 6612,
+      "splitDate": "2018-10-30"
+    },
+    {
+      "code": "600066",
+      "status": "ELIGIBLE",
+      "sector": "OTHER",
+      "bars": 7098,
+      "splitDate": "2018-03-22"
+    },
+    {
+      "code": "300476",
+      "status": "ELIGIBLE",
+      "sector": "TECH",
+      "bars": 2805,
+      "splitDate": "2023-07-14"
+    },
+    {
+      "code": "300408",
+      "status": "ELIGIBLE",
+      "sector": "TECH",
+      "bars": 2926,
+      "splitDate": "2023-05-22"
+    },
+    {
+      "code": "002384",
+      "status": "ELIGIBLE",
+      "sector": "TECH",
+      "bars": 3852,
+      "splitDate": "2022-03-28"
+    },
+    {
+      "code": "300394",
+      "status": "ELIGIBLE",
+      "sector": "TECH",
+      "bars": 2869,
+      "splitDate": "2023-06-14"
+    },
+    {
+      "code": "300502",
+      "status": "ELIGIBLE",
+      "sector": "TECH",
+      "bars": 2631,
+      "splitDate": "2023-09-25"
+    },
+    {
+      "code": "301308",
+      "status": "ELIGIBLE",
+      "sector": "TECH",
+      "bars": 1068,
+      "splitDate": "2025-09-03"
+    },
+    {
+      "code": "688005",
+      "status": "ELIGIBLE",
+      "sector": "TECH",
+      "bars": 1803,
+      "splitDate": "2024-10-09"
+    },
+    {
+      "code": "688002",
+      "status": "ELIGIBLE",
+      "sector": "TECH",
+      "bars": 1807,
+      "splitDate": "2024-10-10"
+    },
+    {
+      "code": "688001",
+      "status": "ELIGIBLE",
+      "sector": "TECH",
+      "bars": 1807,
+      "splitDate": "2024-10-10"
+    },
+    {
+      "code": "688981",
+      "status": "ELIGIBLE",
+      "sector": "TECH",
+      "bars": 1562,
+      "splitDate": "2025-01-15"
+    },
+    {
+      "code": "688256",
+      "status": "ELIGIBLE",
+      "sector": "TECH",
+      "bars": 1566,
+      "splitDate": "2025-01-22"
+    },
+    {
+      "code": "000100",
+      "status": "ELIGIBLE",
+      "sector": "TECH",
+      "bars": 4926,
+      "splitDate": "2020-11-27"
+    },
+    {
+      "code": "300433",
+      "status": "ELIGIBLE",
+      "sector": "TECH",
+      "bars": 2843,
+      "splitDate": "2023-06-28"
+    },
+    {
+      "code": "300115",
+      "status": "ELIGIBLE",
+      "sector": "TECH",
+      "bars": 3929,
+      "splitDate": "2022-02-23"
+    },
+    {
+      "code": "601869",
+      "status": "ELIGIBLE",
+      "sector": "TECH",
+      "bars": 2050,
+      "splitDate": "2024-06-21"
+    },
+    {
+      "code": "002241",
+      "status": "ELIGIBLE",
+      "sector": "TECH",
+      "bars": 4492,
+      "splitDate": "2021-06-11"
+    },
+    {
+      "code": "600498",
+      "status": "ELIGIBLE",
+      "sector": "TECH",
+      "bars": 5499,
+      "splitDate": "2020-03-16"
+    },
+    {
+      "code": "001376",
+      "status": "ELIGIBLE",
+      "sector": "DEF",
+      "bars": 767,
+      "splitDate": "2026-01-19"
+    },
+    {
+      "code": "600522",
+      "status": "ELIGIBLE",
+      "sector": "TECH",
+      "bars": 5741,
+      "splitDate": "2019-11-25"
+    },
+    {
+      "code": "300164",
+      "status": "ELIGIBLE",
+      "sector": "DEF",
+      "bars": 3570,
+      "splitDate": "2022-08-02"
+    },
+    {
+      "code": "000993",
+      "status": "ELIGIBLE",
+      "sector": "DEF",
+      "bars": 6323,
+      "splitDate": "2019-03-11"
+    }
+  ],
+  "status": "RESEARCH_ONLY"
+}

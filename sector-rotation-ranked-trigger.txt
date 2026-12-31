@@ -1,1 +1,0 @@
-Start ranked sector rotation validation: 20d/60d relative strength and trend rank within market regime sleeves.
