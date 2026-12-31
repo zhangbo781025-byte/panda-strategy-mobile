@@ -1267,7 +1267,6 @@ async function checkPublishedDataUpdate(force=false){
    const status=document.getElementById("emStatus");
    if(status){status.textContent=changed?"后台数据已更新，正在同步个股/ETF…":"正在强制同步个股/ETF数据…";status.className="pill warn"}
    await bootstrapDualPoolDashboard();
-   await loadEtfRecommendations(true,true);
    if(typeof renderDailyTop4==="function")renderDailyTop4();
    if(status){status.textContent="个股、ETF及推荐数据已同步："+(v.asOf||"最新发布");status.className="pill ok"}
    return true;
