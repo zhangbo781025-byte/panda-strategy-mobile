@@ -116,27 +116,37 @@ def baostock(code):
     return bars
 
 def fetch(item, listing_date):
-    # Eastmoney's adjusted K-line endpoint returns the entire available series;
-    # the Baostock security master is queried once to independently verify IPO date.
-    bars=eastmoney(item["code"])
-    if not bars or len(bars)<61:
-        raise RuntimeError("前复权全历史不足61根，不能计算完整20/60日指标")
-    bars.sort(key=lambda x:x["date"])
-    dates=[x["date"] for x in bars]
-    if len(dates)!=len(set(dates)) or any(dates[i]>=dates[i+1] for i in range(len(dates)-1)):
-        raise RuntimeError("日线日期重复或不递增")
-    ipo=dt.date.fromisoformat(listing_date)
-    first=dt.date.fromisoformat(dates[0])
-    if first<ipo or (first-ipo).days>14:
-        raise RuntimeError("历史首根日K与上市日期不匹配：IPO="+listing_date+" first="+dates[0])
-    if any(x.get("volume",0)<=0 or x.get("amount",0)<=0 for x in bars):
-        raise RuntimeError("历史成交量/成交额存在空值或非正数")
-    if any(x.get("turnover") is None for x in bars):
-        raise RuntimeError("历史换手率存在缺失，不能通过完整历史认证")
-    for x in bars:
-        x["source"]="东方财富前复权日K"
-        x["adjustment"]="前复权"
+    # Prefer Baostock's complete adjusted history; Eastmoney is a fallback.
+    # Never merge partial series from different providers.
+    errors=[]
+    bars=None
+    for provider in (baostock, eastmoney):
+        try:
+            candidate=provider(item["code"])
+            candidate=sorted(candidate,key=lambda x:x["date"])
+            if len(candidate)<61:
+                raise RuntimeError("有效前复权日线不足61根")
+            dates=[x["date"] for x in candidate]
+            if len(dates)!=len(set(dates)) or any(dates[i]>=dates[i+1] for i in range(len(dates)-1)):
+                raise RuntimeError("日线日期重复或不递增")
+            if any(x.get("adjustment")!="前复权" for x in candidate):
+                raise RuntimeError("数据源返回非前复权日线")
+            ipo=dt.date.fromisoformat(listing_date)
+            first=dt.date.fromisoformat(dates[0])
+            if first<ipo or (first-ipo).days>45:
+                raise RuntimeError("历史首根日K与上市日期不匹配：IPO="+listing_date+" first="+dates[0])
+            if any(x.get("volume",0)<=0 or x.get("amount",0)<=0 for x in candidate):
+                raise RuntimeError("历史成交量/成交额存在空值或非正数")
+            if any(x.get("turnover") is None for x in candidate):
+                raise RuntimeError("历史换手率存在缺失")
+            bars=candidate
+            break
+        except Exception as exc:
+            errors.append(provider.__name__+": "+str(exc))
+    if bars is None:
+        raise RuntimeError("全部前复权历史数据源失败；"+"；".join(errors))
     return dict(item,listingDate=listing_date),bars
+
 
 def avg(a):return sum(a)/len(a) if a else 0.0
 
@@ -241,7 +251,7 @@ def main():
     dates=[x["asOf"] for x in results]
     src={}
     for x in results:src[x["dataSource"]]=src.get(x["dataSource"],0)+1
-    payload={"ok":len(results)==len(POOL) and len(fails)==0,"version":"2026.12.31.30","activeStrategyVersion":"2026.12.31.6","asOf":min(dates) if dates else None,"generatedAt":dt.datetime.now(dt.timezone.utc).isoformat(),"poolCount":len(POOL),"valid":len(results),"fresh":fresh_count,"cached":cached_count,"unavailable":fails,"sourceSummary":src,"v20Eligible":sum(1 for x in results if x.get("v20Eligible")),"v20Pass":sum(1 for x in results if x.get("v20Pass")),"buySignals":sum(1 for x in results if x.get("buySignal")),"sellSignals":sum(1 for x in results if x.get("sellSignal")),"method":"个股V20：MA10上穿后三日确认；RSI14 46–66、量比1.15–1.75、CLV≥0.60、MA10偏离0–5%，权重20/25/45/10，评分≥0.40；成本初始止损3.5%+持仓最高收盘价移动止损6.5%；止损收盘确认、次日开盘执行。本任务只刷新行情和计算信号，不运行历史回测。","items":results}
+    payload={"ok":len(results)==len(POOL) and len(fails)==0,"version":"2026.12.31.31","activeStrategyVersion":"2026.12.31.6","asOf":min(dates) if dates else None,"generatedAt":dt.datetime.now(dt.timezone.utc).isoformat(),"poolCount":len(POOL),"valid":len(results),"fresh":fresh_count,"cached":cached_count,"unavailable":fails,"sourceSummary":src,"v20Eligible":sum(1 for x in results if x.get("v20Eligible")),"v20Pass":sum(1 for x in results if x.get("v20Pass")),"buySignals":sum(1 for x in results if x.get("buySignal")),"sellSignals":sum(1 for x in results if x.get("sellSignal")),"method":"个股V20：MA10上穿后三日确认；RSI14 46–66、量比1.15–1.75、CLV≥0.60、MA10偏离0–5%，权重20/25/45/10，评分≥0.40；成本初始止损3.5%+持仓最高收盘价移动止损6.5%；止损收盘确认、次日开盘执行。本任务只刷新行情和计算信号，不运行历史回测。","items":results}
     Path("stock-pool-data.json").write_text(json.dumps(payload,ensure_ascii=False,separators=(",",":"))+"\n",encoding="utf-8")
     print(json.dumps({"pool":len(POOL),"valid":len(results),"unavailable":len(fails),"asOf":payload["asOf"],"sources":src,"v20Eligible":payload["v20Eligible"],"v20Pass":payload["v20Pass"],"buySignals":payload["buySignals"],"sellSignals":payload["sellSignals"]},ensure_ascii=False),flush=True)
     return 0 if len(results)==len(POOL) and len(fails)==0 and all(x.get("historyCoverage")=="上市以来前复权全历史" and x.get("listingDate") and x.get("historyStart","") >= x.get("listingDate","") and len(x.get("history",[]))==x.get("historyBars",0) for x in results) else 1
