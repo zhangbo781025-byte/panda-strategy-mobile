@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Full-history MA10 auxiliary-filter comparison; no cost stress or OOS split.
+"""Full-history MA10 auxiliary-filter comparison; iteration 10 refresh on latest 88-stock pool. No cost stress or OOS split.
 MA10 double-close confirmation is the sole entry/exit trigger. Filters only gate entries.
 """
 import datetime as dt, json, math, statistics
@@ -299,7 +299,7 @@ def main():
  conditional_overlap={"ma10BuyEvents":len(event_rows),"volumeBandEvents":len(vol_keys),"turnoverBandEvents":len(turn_keys),"bothBandsEvents":len(overlap_keys),"jaccardPct":round(len(overlap_keys)/len(vol_keys|turn_keys)*100,2) if vol_keys|turn_keys else None,"volumeCoverageByTurnoverPct":round(len(overlap_keys)/len(vol_keys)*100,2) if vol_keys else None,"turnoverCoverageByVolumePct":round(len(overlap_keys)/len(turn_keys)*100,2) if turn_keys else None}
  correlation=corr_report(bycode)
  ranked=sorted([{"filter":k,**v} for k,v in results.items()],key=lambda x:x.get("sharpe") if x.get("sharpe") is not None else -999,reverse=True)
- report={"version":"ma10-auxiliary-factor-research.9","generatedAt":dt.datetime.now(dt.timezone.utc).isoformat(),
+ report={"version":"ma10-auxiliary-factor-research.10","generatedAt":dt.datetime.now(dt.timezone.utc).isoformat(),
  "dataAsOf":raw.get("asOf"),"universe":{"stocks":len(bycode),"sessions":len(dates),"start":dates[0],"end":dates[-1],"eligibleAudit":audit},
  "method":{"entry":"Only prior close <= MA10 then two consecutive closes > MA10; fill next session open.",
  "exit":"Only two consecutive closes < MA10; fill next session open. No indicator can trigger exits.",
