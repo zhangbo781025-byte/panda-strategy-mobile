@@ -330,7 +330,7 @@ function activateTab(tabButton){
  const target=tabButton?.dataset?.tab;if(!target||!document.getElementById(target))return;
  document.querySelectorAll(".tabs button,.more-menu-actions button").forEach(x=>x.classList.remove("on"));
  document.querySelectorAll(".panel").forEach(x=>x.classList.remove("on"));
- if(tabButton.closest(".tabs"))tabButton.classList.add("on");
+ if(tabButton.closest(".tabs"))tabButton.classList.add("on");else if(target==="rules"||target==="research")document.getElementById("moreTab")?.classList.add("on");
  document.getElementById(target).classList.add("on");
  if(target==="research")loadExternalQuantResearch();
  if(target==="home"||target==="pick")renderDailyTop4();
@@ -344,7 +344,7 @@ function renderUpdateLog(){
 }
 function openUpdateLog(){renderUpdateLog();document.getElementById("updateLogDialog")?.showModal()}
 async function initUpdateLog(){
- const key="panda_update_log",rows=load(key,[]);let remote=null;
+ const key="panda_update_log",rows=load(key,[]);if(!rows.length)rows.push({version:"2026.12.31.21",time:"2026/12/31 08:16",notes:"顶部遮挡清理；牛熊行情卡片全宽增强；删除重复候选计数；优化缓存优先与后台刷新；升级PWA缓存版本。"});let remote=null;
  try{const r=await fetch("./version.json?ts="+Date.now(),{cache:"no-store"});if(r.ok)remote=await r.json()}catch(e){}
  const v=remote?.version||APP_BUILD;
  if(!rows.some(x=>x.version===v)){rows.push({version:v,time:remote?.releasedAt?new Date(remote.releasedAt).toLocaleString("zh-CN",{timeZone:"Asia/Shanghai"}):new Date().toLocaleString("zh-CN",{timeZone:"Asia/Shanghai"}),notes:remote?.notes||"熊猫策略桌面工具初始化版本记录。"});save(key,rows.slice(-50))}
@@ -420,7 +420,8 @@ function renderDailyTop4(){
  const card=(x,i,type)=>{
   const isEtf=type==="etf",code=String(x.code),name=resolveSecurityName(code,x.name),state=isEtf?(x.sellSignal?"卖点":x.buySignal?"买点":"观望"):(x.signalState==="sell"?"卖点":x.signalState==="buy"?"买点":"观望"),stateClass=state==="买点"?"buy":state==="卖点"?"sell":"watch";
   const quote=liveSession?window.EM_QUOTES?.[code]:null,live=Number(quote?.price)>0?Number(quote.price):null,priceValue=live??(isEtf?x.close:x.last),dailyChange=isEtf?Number(x.changePct):((Number(x.last)>0&&Number(x.prev)>0)?(Number(x.last)/Number(x.prev)-1)*100:null),change=live!==null&&Number.isFinite(Number(quote?.changePct))?Number(quote.changePct):dailyChange,date=x.asOf||etfData?.asOf||"未知",quoteTime=live!==null?(quote.updateTime||"盘中行情"):"收盘日线";
-  return "<article class='recommendation-card daily-top-card' data-security-code='"+esc(code)+"' data-security-type='"+type+"'><div class='rec-head'><b>"+(i+1)+" · "+esc(code)+"</b><span class='stock-signal-tag "+stateClass+"'>"+state+"</span></div><div><b>"+esc(name)+"</b><span class='muted'> · "+(isEtf?"ETF":"股票")+"</span></div><div class='rec-score'>"+price(isEtf?x.score:x.v20Score,2)+" <span class='muted'>策略评分</span></div><div class='rec-metrics'><div class='rec-metric'><span>"+(live!==null?"实时价":"最新收盘")+"</span><b>"+price(priceValue,isEtf?3:2)+"</b></div><div class='rec-metric'><span>"+(live!==null?"实时涨跌":"当日涨跌")+"</span><b>"+pct(change)+"</b></div></div><div class='muted'>日线日期："+esc(date)+" · "+esc(quoteTime)+"</div></article>";
+  const detail=isEtf?"5/10/20日 "+pct(x.r5)+" / "+pct(x.r10)+" / "+pct(x.r20)+" · 量比 "+price(x.volumeRatio,2)+" · 波动 "+price(x.volatility,1)+"% · CLV "+price(x.clv,2):"RSI14 "+price(x.rsi14,1)+" · 量比 "+price(x.volumeRatio,2)+" · CLV "+price(x.clv,2)+" · MA10偏离 "+pct(x.ma10GapPct)+" · MA10确认 "+(x.tradeConfirmed?"通过":"等待");
+  return "<article class='recommendation-card daily-top-card' data-security-code='"+esc(code)+"' data-security-type='"+type+"'><div class='rec-head'><b>"+(i+1)+" · "+esc(code)+"</b><span class='stock-signal-tag "+stateClass+"'>"+state+"</span></div><div><b>"+esc(name)+"</b><span class='muted'> · "+(isEtf?"ETF":"股票")+"</span></div><div class='rec-score'>"+price(isEtf?x.score:x.v20Score,2)+" <span class='muted'>策略评分</span></div><div class='rec-metrics'><div class='rec-metric'><span>"+(live!==null?"实时价":"最新收盘")+"</span><b>"+price(priceValue,isEtf?3:2)+"</b></div><div class='rec-metric'><span>"+(live!==null?"实时涨跌":"当日涨跌")+"</span><b>"+pct(change)+"</b></div></div><div class='muted'>"+detail+"</div><div class='muted'>日线日期："+esc(date)+" · "+esc(quoteTime)+"</div></article>";
  };
  const section=(title,items,type,sourceDate)=>{const note=items.length===4?"按最终评分从高到低排列":"有效数据不足4只，仅显示已验证候选，不用旧数据补位";return "<div class='daily-top-section'><div class='row'><b>"+title+"</b><span class='muted'>"+items.length+"/4</span></div><p class='recommendation-hint'>"+note+" · 数据日期 "+esc(sourceDate||"待更新")+"</p>"+(items.length?"<div class='recommendation-scroll'><div class='recommendation-track'>"+items.map((x,i)=>card(x,i,type)).join("")+"</div></div>":"<p class=warn>当前选股池尚无足够有效评分数据。</p>")+"</div>"};
  const readyEtf=Array.isArray(etfData?.items)&&etfData.items.length>0,readyStock=stocks.length>0;
