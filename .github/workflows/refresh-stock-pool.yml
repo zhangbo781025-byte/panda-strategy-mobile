@@ -40,10 +40,12 @@ jobs:
           import json
           d=json.load(open("stock-pool-data.json",encoding="utf-8"))
           assert d.get("ok") is True, "Stock data set is not fully valid"
-          assert d.get("poolCount")==91 and d.get("valid")==91 and not d.get("unavailable"), "91-stock coverage incomplete"
+          assert d.get("poolCount")==91 and d.get("valid")==91 and d.get("fresh")==91 and d.get("cached",0)==0 and not d.get("unavailable"), "91-stock fresh data coverage incomplete"
           assert all(x.get("historyCoverage")=="上市以来前复权全历史" and x.get("historyBars",0)>=61 and x.get("historyStart") and x.get("listingDate") and x.get("historyStart") >= x.get("listingDate") for x in d["items"]), "Full-history coverage missing"
           assert all(len(x.get("history",[]))==x.get("historyBars") for x in d["items"]), "History count mismatch"
-          print("PASS: 91/91 stocks have full forward-adjusted history")
+          assert all(x.get("turnoverRecentCoveragePct",0)==100 for x in d["items"]), "Recent 60-session turnover coverage incomplete"
+          assert all((x.get("historyBars",0)>=260)==bool(x.get("v20Eligible")) for x in d["items"]), "V20 sample qualification mismatch"
+          print("PASS: 91/91 stocks have complete IPO-to-current adjusted history; short histories are retained but excluded from V20 until 260 bars.")
           PY
       - name: Commit stock pool data and active V20 signals
         if: success() && hashFiles('stock-pool-data.json') != ''
