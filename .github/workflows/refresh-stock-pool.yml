@@ -16,6 +16,7 @@ concurrency:
 jobs:
   refresh:
     runs-on: ubuntu-latest
+    timeout-minutes: 45
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -25,7 +26,7 @@ jobs:
           python-version: "3.12"
       - name: Install Baostock full-history provider
         run: python -m pip install --disable-pip-version-check --upgrade baostock
-      - name: Install alternate Tencent historical provider
+      - name: Install AKShare historical providers with bounded runtime
         run: python -m pip install --disable-pip-version-check --upgrade akshare
       - name: Validate script syntax
         run: python3 -m py_compile scripts/refresh_stock_pool.py
