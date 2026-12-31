@@ -382,7 +382,7 @@ def baostock_bars(code):
                 })
             if len(bars) < 61:
                 raise RuntimeError(f"Baostock前复权有效日K不足61根：{len(bars)}")
-            return bars[-760:]
+            return bars
         finally:
             bs.logout()
 
@@ -392,7 +392,7 @@ def fetch_bars(item):
     errors = []
     unadjusted_fallback = None
     # Do not stop at unadjusted Tencent/Sina data while adjusted sources remain.
-    for provider in (eastmoney_bars, tencent_bars, baostock_bars, sina_bars):
+    for provider in (baostock_bars, eastmoney_bars, tencent_bars, sina_bars):
         for attempt in range(2 if provider is eastmoney_bars else 1):
             try:
                 bars = provider(code)
@@ -406,7 +406,7 @@ def fetch_bars(item):
                 if attempt == 0 and provider is eastmoney_bars:
                     time.sleep(0.4)
     if unadjusted_fallback:
-        return item, unadjusted_fallback
+        raise RuntimeError("只有未复权备用数据，禁止进入正式推荐和交易信号")
     raise RuntimeError("；".join(errors))
 
 
@@ -452,7 +452,8 @@ def calculate(item, bars):
             "prevClose": prev, "ma20": ma20, "ma60": ma60, "r5": r5, "r20": r20, "r60": r60,
             "amount20": amount20, "volatility": vol, "score": score, "trend": trend,
             "signal": signal, "signalReason": reason, "buySignal": buy, "sellSignal": sell,
-            "bars": len(bars),
+            "bars": len(bars), "historyStart": bars[0]["date"], "historyBars": len(bars),
+            "historyCoverage": "Baostock ETF全历史" if bars[-1].get("source") == "Baostock ETF日K" else "备用源历史窗口",
             "dataSource": bars[-1].get("source", "未知"), "adjustment": bars[-1].get("adjustment", "未知"), "history": bars}
 
 
