@@ -11,8 +11,8 @@ on:
 permissions:
   contents: write
 concurrency:
-  group: panda-stock-pool-refresh-88
-  cancel-in-progress: false
+  group: panda-stock-pool-refresh
+  cancel-in-progress: true
 jobs:
   refresh:
     runs-on: ubuntu-latest
