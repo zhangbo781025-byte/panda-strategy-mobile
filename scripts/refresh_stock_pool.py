@@ -14,11 +14,19 @@ def get_json(url, referer=None):
     h=dict(HEAD)
     if referer: h["Referer"]=referer
     req=urllib.request.Request(url,headers=h)
-    with urllib.request.urlopen(req,timeout=10) as r: return json.loads(r.read().decode("utf-8","replace"))
+    errors=[]
+    for attempt in range(4):
+        try:
+            with urllib.request.urlopen(req,timeout=18) as r:
+                return json.loads(r.read().decode("utf-8","replace"))
+        except Exception as exc:
+            errors.append(str(exc))
+            if attempt<3: time.sleep(0.8*(attempt+1))
+    raise RuntimeError("行情接口连续重试失败: "+" | ".join(errors))
 
 def eastmoney(code):
     market="1" if code.startswith(("5","6","9")) else "0"
-    p={"secid":f"{market}.{code}","fields1":"f1,f2,f3,f4,f5,f6","fields2":"f51,f52,f53,f54,f55,f56,f57,f58,f59,f60,f61","klt":"101","fqt":"1","end":"20500101","lmt":"100000","ut":"7eea3edcaed734bea9cbfc24409ed989"}
+    p={"secid":f"{market}.{code}","fields1":"f1,f2,f3,f4,f5,f6","fields2":"f51,f52,f53,f54,f55,f56,f57,f58,f59,f60,f61","klt":"101","fqt":"1","beg":"19900101","end":"20500101","lmt":"100000","ut":"7eea3edcaed734bea9cbfc24409ed989"}
     errors=[]
     for host in ("https://push2his.eastmoney.com","https://push2delay.eastmoney.com","https://push2.eastmoney.com"):
         try:
@@ -142,7 +150,7 @@ def fetch(item, listing_date):
     # Never merge partial series from different providers.
     errors=[]
     bars=None
-    for provider in (baostock, eastmoney):
+    for provider in (eastmoney, baostock):
         try:
             candidate=provider(item["code"],listing_date) if provider is baostock else provider(item["code"])
             candidate=sorted(candidate,key=lambda x:x["date"])
