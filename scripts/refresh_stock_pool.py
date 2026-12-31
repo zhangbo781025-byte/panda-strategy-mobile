@@ -317,6 +317,61 @@ def sina_listing_date(code):
 
 
 
+def sina_akshare(code, listing_date):
+    """Independent Sina daily-history provider; retain only real OHLCV/amount/turnover fields."""
+    import akshare as ak
+    symbol = ("sh" if code.startswith(("5", "6", "9")) else "sz") + code
+    start = dt.date.fromisoformat(listing_date)
+    today = dt.date.today()
+    out = {}
+    cursor = start
+    while cursor <= today:
+        end = min(dt.date(cursor.year, 12, 31), today)
+        df = ak.stock_zh_a_daily(
+            symbol=symbol,
+            start_date=cursor.strftime("%Y%m%d"),
+            end_date=end.strftime("%Y%m%d"),
+            adjust="qfq",
+        )
+        if df is not None and not df.empty:
+            aliases = {
+                "date":"date", "日期":"date",
+                "open":"open", "开盘":"open",
+                "high":"high", "最高":"high",
+                "low":"low", "最低":"low",
+                "close":"close", "收盘":"close",
+                "volume":"volume", "成交量":"volume",
+                "amount":"amount", "成交额":"amount",
+                "turnover":"turnover", "换手率":"turnover",
+            }
+            frame = df.rename(columns={k:v for k,v in aliases.items() if k in df.columns})
+            required = {"date","open","high","low","close","volume","amount","turnover"}
+            if not required.issubset(frame.columns):
+                raise RuntimeError("新浪AKShare字段不完整，缺少："+",".join(sorted(required-set(frame.columns))))
+            for row in frame.to_dict("records"):
+                day = str(row["date"])[:10]
+                close = float(row["close"] or 0)
+                volume = float(row["volume"] or 0)
+                amount = float(row["amount"] or 0)
+                turnover = row["turnover"]
+                if close <= 0 or volume <= 0 or amount <= 0 or turnover in (None, ""):
+                    continue
+                out[day] = {
+                    "date":day, "open":float(row["open"] or close),
+                    "close":close, "high":float(row["high"] or close),
+                    "low":float(row["low"] or close), "volume":volume,
+                    "amount":amount, "turnover":float(turnover),
+                    "source":"新浪AKShare分段全历史日K", "adjustment":"前复权",
+                }
+        cursor = end + dt.timedelta(days=1)
+    bars = [out[k] for k in sorted(out)]
+    if len(bars) < 61:
+        raise RuntimeError("新浪AKShare前复权全历史有效日K不足61根："+str(len(bars)))
+    if bars[0]["date"] < listing_date or (dt.date.fromisoformat(bars[0]["date"])-start).days > 45:
+        raise RuntimeError("新浪AKShare历史首根日K与上市日期不匹配：IPO="+listing_date+" first="+bars[0]["date"])
+    return bars
+
+
 def tencent_akshare(code, listing_date):
     """Tencent historical source via AKShare, queried in calendar-year windows.
     Accept only provider-supplied volume, amount and turnover; never synthesize fields.
@@ -371,7 +426,7 @@ def tencent_akshare(code, listing_date):
     if len(bars) < 61:
         raise RuntimeError("腾讯AKShare前复权全历史有效日K不足61根："+str(len(bars)))
     if bars[0]["date"] < listing_date or (dt.date.fromisoformat(bars[0]["date"])-start).days > 45:
-        raise RuntimeError("腾讯AKShare历史首根日K与上市日期不匹配")
+        raise RuntimeError("腾讯AKShare历史首根日K与上市日期不匹配：IPO="+listing_date+" first="+bars[0]["date"])
     return bars
 
 
@@ -380,7 +435,7 @@ def fetch(item, listing_date):
     # use Baostock only as fallback. Never merge partial series across providers.
     errors=[]
     bars=None
-    for provider in (eastmoney, tencent_akshare, baostock):
+    for provider in (eastmoney, sina_akshare, tencent_akshare, baostock):
         try:
             candidate=provider(item["code"],listing_date)
             candidate=sorted(candidate,key=lambda x:x["date"])
