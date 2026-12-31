@@ -1,0 +1,49 @@
+name: Stock sector rotation validation
+on:
+  push:
+    paths:
+      - "sector-rotation-trigger.txt"
+      - "scripts/stock_sector_rotation_validation.py"
+      - ".github/workflows/stock-sector-rotation-validation.yml"
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: panda-stock-sector-rotation-validation
+  cancel-in-progress: false
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Require certified stock and ETF history
+        run: |
+          python3 - <<'PY'
+          import json
+          s=json.load(open("stock-pool-data.json",encoding="utf-8"))
+          e=json.load(open("recommendations.json",encoding="utf-8"))
+          assert s.get("ok") is True and s.get("poolCount")==88 and s.get("valid")==88 and s.get("fresh")==88 and s.get("cached",0)==0 and not s.get("unavailable")
+          assert e.get("ok") is True and len(e.get("items",[]))==44 and e.get("coverage",{}).get("valid")==44 and e.get("coverage",{}).get("total")==44 and not e.get("unavailable")
+          assert s.get("asOf")==e.get("asOf")
+          v=next(x for x in e["items"] if str(x.get("code"))=="588110")
+          assert v.get("adjustment")=="前复权" and v.get("historyCoverage")=="Baostock ETF全历史" and len(v.get("history",[]))>=260
+          print("PASS: 88 stocks + 44 ETFs + 588110 full adjusted history")
+          PY
+      - name: Compile and run sector rotation validation
+        run: |
+          python3 -m py_compile scripts/research_strategy_families.py scripts/research_selected_41_ma10.py scripts/research_selected_91_stoploss.py scripts/stock_stop_grid_walkforward.py scripts/stock_sector_rotation_validation.py
+          python3 scripts/stock_sector_rotation_validation.py
+      - name: Publish report
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git fetch origin main
+          git reset --soft origin/main
+          git add stock-sector-rotation-validation.json
+          git diff --cached --quiet && { echo "Report unchanged"; exit 0; }
+          git commit -m "Publish stock sector rotation validation"
+          git push origin HEAD:main
