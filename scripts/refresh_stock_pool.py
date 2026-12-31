@@ -2,7 +2,7 @@
 # Manual refresh trigger: 2026-12-31 fix short-IPO history certification
 """Refresh the active 88-stock universe and calculate the selected V20 live signals.
 Fetches full IPO-to-current adjusted history; no daily backtest is run."""
-import concurrent.futures, datetime as dt, json, math, time, urllib.parse, urllib.request, sys, threading, re, html
+import concurrent.futures, datetime as dt, json, math, time, urllib.parse, urllib.request, sys, threading, re, html, socket
 from pathlib import Path
 
 POOL=json.loads(Path("stock-pool.json").read_text(encoding="utf-8"))["items"]
@@ -430,12 +430,46 @@ def tencent_akshare(code, listing_date):
     return bars
 
 
+
+def _akshare_history_worker(send_conn, code, listing_date, provider):
+    """Run AKShare in a killable child process; its HTTP stack can otherwise hang indefinitely."""
+    try:
+        socket.setdefaulttimeout(20)
+        if provider == "sina":
+            payload = sina_akshare(code, listing_date)
+        elif provider == "tencent":
+            payload = tencent_akshare(code, listing_date)
+        else:
+            raise RuntimeError("未知AKShare数据源："+str(provider))
+        send_conn.send((True, payload))
+    except BaseException as exc:
+        try: send_conn.send((False, str(exc)))
+        except Exception: pass
+    finally:
+        try: send_conn.close()
+        except Exception: pass
+
+
+def sina_akshare_isolated(code, listing_date):
+    return _run_isolated_process(
+        _akshare_history_worker, (code, listing_date, "sina"), 75,
+        "新浪AKShare全历史抓取"
+    )
+
+
+def tencent_akshare_isolated(code, listing_date):
+    return _run_isolated_process(
+        _akshare_history_worker, (code, listing_date, "tencent"), 75,
+        "腾讯AKShare全历史抓取"
+    )
+
+
 def fetch(item, listing_date):
     # Prefer Eastmoney's full adjusted IPO-to-current history for fast refresh;
     # use Baostock only as fallback. Never merge partial series across providers.
     errors=[]
     bars=None
-    for provider in (eastmoney, sina_akshare, tencent_akshare, baostock):
+    for provider in (eastmoney, sina_akshare_isolated, tencent_akshare_isolated, baostock):
         try:
             candidate=provider(item["code"],listing_date)
             candidate=sorted(candidate,key=lambda x:x["date"])
