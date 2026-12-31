@@ -202,7 +202,28 @@ def stats(eq,trades,dates,regimes):
 
 def main():
  raw=json.loads((ROOT/"stock-pool-data.json").read_text(encoding="utf-8"))
- items,audit=engine.prepare_stock_research_universe(raw)
+ # Use the modal latest session as the common completed session; ignore one stray future-dated bar.
+ raw_items=raw.get("items") or []
+ latest=[engine.normalize_market_date((x.get("history") or [{}])[-1].get("date")) for x in raw_items if x.get("history")]
+ target=max(set(latest),key=latest.count) if latest else None
+ items=[];excluded=[]
+ for item in raw_items:
+  bars=item.get("history") or []; dates=[engine.normalize_market_date(x.get("date")) for x in bars]
+  reasons=[]
+  if len(bars)<260: reasons.append("history_below_260_sessions")
+  if item.get("adjustment")!="前复权": reasons.append("not_forward_adjusted")
+  if item.get("dataStatus"): reasons.append("cached_or_degraded_data")
+  if not dates or dates[-1]!=target or (item.get("asOf") and engine.normalize_market_date(item["asOf"])!=dates[-1]): reasons.append("not_current_common_session")
+  if len(set(dates))!=len(dates) or dates!=sorted(dates): reasons.append("duplicate_or_unsorted_dates")
+  for bar in bars:
+   try:
+    op,high,low,close=(float(bar[k]) for k in ("open","high","low","close"))
+    if min(op,high,low,close)<=0 or high<max(op,close,low) or low>min(op,close,high): raise ValueError("invalid_ohlc")
+   except Exception:
+    reasons.append("invalid_ohlc");break
+  if reasons: excluded.append({"code":str(item.get("code")),"reasons":sorted(set(reasons)),"bars":len(bars),"latestDate":dates[-1] if dates else None})
+  else: items.append(item)
+ audit={"passed":len(items)>=50,"rawItemCount":len(raw_items),"eligibleItemCount":len(items),"excludedItemCount":len(excluded),"targetDate":target,"excluded":excluded,"issues":[] if len(items)>=50 else ["eligible stock universe below 50"],"policy":"Modal latest completed session; >=260 bars, forward-adjusted, valid OHLC, common session."}
  if not audit.get("passed") or len(items)<50: raise RuntimeError("Universe gate failed: "+json.dumps(audit))
  broad_code,broad,source=engine.fetch_broad_market_index([x.get("date") for x in raw.get("marketVane",[])])
  regimes=ind.market_regimes(broad)
