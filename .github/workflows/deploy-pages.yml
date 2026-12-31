@@ -14,7 +14,7 @@ on:
       - ".github/workflows/deploy-pages.yml"
   workflow_dispatch:
   workflow_run:
-    workflows: ["Refresh Panda ETF Recommendations", "Refresh 91-stock V20 Signals"]
+    workflows: ["Refresh Panda ETF Recommendations", "Refresh 88-stock V20 Signals"]
     types: [completed]
     branches: [main]
 
@@ -84,12 +84,12 @@ jobs:
           assert etf.get("ok") is True and len(etf.get("items", [])) == 44 and not etf.get("unavailable"), "ETF pool is incomplete"
           assert all(x.get("historyCoverage") == "Baostock ETF全历史" and x.get("adjustment") == "前复权" and len(x.get("history", [])) >= 61 for x in etf["items"]), "ETF full-history certification failed"
           stock_items = stock.get("items", [])
-          stock_certified = stock.get("ok") is True and stock.get("poolCount") == 91 and stock.get("valid") == 91 and stock.get("fresh") == 91 and stock.get("cached", 0) == 0 and len(stock_items) == 91 and not stock.get("unavailable") and all(x.get("historyCoverage") == "上市以来前复权全历史" and x.get("adjustment") == "前复权" and x.get("listingDate") and x.get("historyStart", "") >= x.get("listingDate", "") and len(x.get("history", [])) == x.get("historyBars", 0) >= 61 and x.get("turnoverRecentCoveragePct", 0) == 100 for x in stock_items)
+          stock_certified = stock.get("ok") is True and stock.get("poolCount") == 88 and stock.get("valid") == 88 and stock.get("fresh") == 88 and stock.get("cached", 0) == 0 and len(stock_items) == 88 and not stock.get("unavailable") and all(x.get("historyCoverage") == "上市以来前复权全历史" and x.get("adjustment") == "前复权" and x.get("listingDate") and x.get("historyStart", "") >= x.get("listingDate", "") and len(x.get("history", [])) == x.get("historyBars", 0) >= 61 and x.get("turnoverRecentCoveragePct", 0) == 100 for x in stock_items)
           if not stock_certified:
               print("WARNING: 91-stock source data is not yet fully certified; short samples remain excluded from V20 only.")
               stocks = []
           else:
-              print("PASS: 91/91 historical data records certified; publishing only stocks meeting the 260-bar V20 sample threshold.")
+              print("PASS: 88/88 historical data records certified; publishing only stocks meeting the 260-bar V20 sample threshold.")
 
           etf_fields = ("code","name","adjustment","historyCoverage","historyBars","strategyEligible","score","close","changePct","r5","r10","r20","volumeRatio","volatility","clv","asOf","buySignal","sellSignal")
           stock_fields = ("code","name","v20Pass","v20Score","score","close","changePct","r20","r5","rsi14","volumeRatio","clv","ma10GapPct","asOf","buySignal","sellSignal","prevClose")
@@ -112,7 +112,7 @@ jobs:
               else: break
           price=closes[-1]; ma10=ma(last,10); ma20=sum(closes[-20:])/20
           state="牛市" if above>=2 else ("熊市" if below>=2 else "待确认")
-          snapshot={"asOf":etf.get("asOf") or stock.get("asOf"),"etf":etfs,"stocks":stocks,"stockValid":stock.get("valid",0) if stock_certified else 0,"stockCandidateCount":len(stocks),"stockPoolCount":91,"stockDataCertified":stock_certified,"stockStatus":"91/91上市以来前复权历史已认证" if stock_certified else "个股历史认证未通过，正式推荐与买卖信号已暂停","securityNames":[{"code":str(x.get("code")),"name":x.get("name")} for x in etf.get("items",[])+stock_items if x.get("code") and x.get("name")],"market":{"asOf":bars[-1]["date"],"price":price,"ma10":ma10,"ma20":ma20,"above":above,"below":below,"state":state,"marketAllowed":above>=2 and price>ma20}}
+          snapshot={"asOf":etf.get("asOf") or stock.get("asOf"),"etf":etfs,"stocks":stocks,"stockValid":stock.get("valid",0) if stock_certified else 0,"stockCandidateCount":len(stocks),"stockPoolCount":88,"stockDataCertified":stock_certified,"stockStatus":"88/88上市以来前复权历史已认证" if stock_certified else "个股历史认证未通过，正式推荐与买卖信号已暂停","securityNames":[{"code":str(x.get("code")),"name":x.get("name")} for x in etf.get("items",[])+stock_items if x.get("code") and x.get("name")],"market":{"asOf":bars[-1]["date"],"price":price,"ma10":ma10,"ma20":ma20,"above":above,"below":below,"state":state,"marketAllowed":above>=2 and price>ma20}}
           Path("_site/dashboard-snapshot.json").write_text(json.dumps(snapshot,ensure_ascii=False,separators=(",",":")),encoding="utf-8")
           html_path=Path("_site/index.html")
           html=html_path.read_text(encoding="utf-8")
