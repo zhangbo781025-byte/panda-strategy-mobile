@@ -28,9 +28,9 @@ jobs:
         run: python3 -m py_compile scripts/refresh_etf_recommendations.py
       - name: Fetch all 44 ETF histories and calculate the selected ETF strategy
         run: python3 scripts/refresh_etf_recommendations.py
-      - name: Require complete and current data set
+      - name: Require complete 44-ETF forward-adjusted history
         run: |
-          jq -e '.ok == true and (.items | length) == 44 and (.unavailable | length) == 0 and .coverage.valid == 44 and .coverage.total == 44 and ([.items[] | select(.adjustment == "前复权" and (.history | length) >= 61 and has("strategyEligible") and .stopLossPct == 2.3)] | length) == 44' recommendations.json >/dev/null
+          jq -e '.ok == true and (.items | length) == 44 and (.unavailable | length) == 0 and .coverage.valid == 44 and .coverage.total == 44 and ([.items[] | select(.adjustment == "前复权" and (.history | length) >= 61 and .historyCoverage == "Baostock ETF全历史" and has("strategyEligible") and .stopLossPct == 2.3)] | length) == 44' recommendations.json >/dev/null
           echo "44/44 ETF series validated with active strategy fields (minimum 61 bars; IPO-limited histories disclosed)."
           jq -r '.sourceSummary' recommendations.json
       - name: Commit refreshed ETF data
