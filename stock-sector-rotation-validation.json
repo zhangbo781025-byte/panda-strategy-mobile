@@ -1,0 +1,926 @@
+{
+  "version": "stock-sector-rotation-validation.1",
+  "generatedAt": "2026-12-31T09:17:59.829809+00:00",
+  "dataAsOf": "2026-12-30",
+  "universe": {
+    "requested": 88,
+    "eligible": 88,
+    "errors": 0,
+    "tech": 33,
+    "defensive": 47,
+    "unclassified": 8,
+    "unclassifiedCodes": [
+      "000157",
+      "000568",
+      "000651",
+      "000858",
+      "002736",
+      "600066",
+      "600887",
+      "601668"
+    ]
+  },
+  "marketRegimes": {
+    "source": "588110前复权日线",
+    "bars": 807,
+    "start": "2023-08-31",
+    "end": "2026-12-30",
+    "counts": {
+      "BULL": 216,
+      "BEAR": 197,
+      "SIDEWAYS": 375
+    },
+    "confirmation": "连续两日确认，状态转换首日按震荡处理"
+  },
+  "method": {
+    "baseline": "Same V20 filter and MA10 entries/exits, all 88 stocks",
+    "rotation": "At each confirmed 588110 signal-date regime, permit only tech stocks in BULL, defensive stocks in BEAR, and all stocks in SIDEWAYS; positions already open continue under the unchanged exit rules.",
+    "execution": "Daily close-confirmed V20 signal, next available open execution; existing simulator price-limit lock handling; no future regime labels used.",
+    "costStress": "1.0x, 1.5x, 2.0x existing modeled buy/sell costs.",
+    "sectorClassification": "Explicit ticker classification against the current 88-stock pool; telecom classified defensive; ambiguous remainder retained as unclassified and only eligible in SIDEWAYS for the rotation strategy.",
+    "aggregation": "Cross-stock medians; per-stock normalized capital, not a pooled portfolio; results are research only.",
+    "limitations": [
+      "User-selected universe survivorship bias remains.",
+      "The 588110 market regime history bounds the tested dates.",
+      "Modeled costs and market impact are approximations.",
+      "Sector labels are fixed classifications, not time-varying industry membership."
+    ]
+  },
+  "results": [
+    {
+      "variant": "V20_ALL",
+      "costMultiplier": 1.0,
+      "metrics": {
+        "activeStocks": 88,
+        "trades": 10916,
+        "median_totalReturnPct": 24.0,
+        "median_annualizedReturnPct": 1.62,
+        "median_maxDrawdownPct": -62.15,
+        "median_sharpe": 0.276,
+        "median_winRatePct": 35.55,
+        "positiveStocks": 47
+      }
+    },
+    {
+      "variant": "V20_ALL",
+      "costMultiplier": 1.5,
+      "metrics": {
+        "activeStocks": 88,
+        "trades": 10916,
+        "median_totalReturnPct": 4.16,
+        "median_annualizedReturnPct": 0.35,
+        "median_maxDrawdownPct": -65.8,
+        "median_sharpe": 0.239,
+        "median_winRatePct": 34.91,
+        "positiveStocks": 44
+      }
+    },
+    {
+      "variant": "V20_ALL",
+      "costMultiplier": 2.0,
+      "metrics": {
+        "activeStocks": 88,
+        "trades": 10916,
+        "median_totalReturnPct": -6.66,
+        "median_annualizedReturnPct": -0.92,
+        "median_maxDrawdownPct": -67.19,
+        "median_sharpe": 0.189,
+        "median_winRatePct": 34.12,
+        "positiveStocks": 42
+      }
+    },
+    {
+      "variant": "ROTATE_TECH_BULL_DEFENSIVE_BEAR",
+      "costMultiplier": 1.0,
+      "metrics": {
+        "activeStocks": 88,
+        "trades": 1806,
+        "median_totalReturnPct": 21.06,
+        "median_annualizedReturnPct": 0.98,
+        "median_maxDrawdownPct": -25.89,
+        "median_sharpe": 0.171,
+        "median_winRatePct": 39.56,
+        "positiveStocks": 58
+      }
+    },
+    {
+      "variant": "ROTATE_TECH_BULL_DEFENSIVE_BEAR",
+      "costMultiplier": 1.5,
+      "metrics": {
+        "activeStocks": 88,
+        "trades": 1806,
+        "median_totalReturnPct": 16.92,
+        "median_annualizedReturnPct": 0.8,
+        "median_maxDrawdownPct": -27.32,
+        "median_sharpe": 0.144,
+        "median_winRatePct": 38.67,
+        "positiveStocks": 58
+      }
+    },
+    {
+      "variant": "ROTATE_TECH_BULL_DEFENSIVE_BEAR",
+      "costMultiplier": 2.0,
+      "metrics": {
+        "activeStocks": 88,
+        "trades": 1806,
+        "median_totalReturnPct": 13.28,
+        "median_annualizedReturnPct": 0.64,
+        "median_maxDrawdownPct": -28.45,
+        "median_sharpe": 0.126,
+        "median_winRatePct": 37.5,
+        "positiveStocks": 53
+      }
+    },
+    {
+      "variant": "TECH_ONLY",
+      "costMultiplier": 1.0,
+      "metrics": {
+        "activeStocks": 33,
+        "trades": 3024,
+        "median_totalReturnPct": 31.1,
+        "median_annualizedReturnPct": 3.9,
+        "median_maxDrawdownPct": -65.62,
+        "median_sharpe": 0.301,
+        "median_winRatePct": 35.29,
+        "positiveStocks": 20
+      }
+    },
+    {
+      "variant": "TECH_ONLY",
+      "costMultiplier": 1.5,
+      "metrics": {
+        "activeStocks": 33,
+        "trades": 3024,
+        "median_totalReturnPct": 22.85,
+        "median_annualizedReturnPct": 2.72,
+        "median_maxDrawdownPct": -67.65,
+        "median_sharpe": 0.263,
+        "median_winRatePct": 35.29,
+        "positiveStocks": 20
+      }
+    },
+    {
+      "variant": "TECH_ONLY",
+      "costMultiplier": 2.0,
+      "metrics": {
+        "activeStocks": 33,
+        "trades": 3024,
+        "median_totalReturnPct": 15.12,
+        "median_annualizedReturnPct": 1.56,
+        "median_maxDrawdownPct": -68.69,
+        "median_sharpe": 0.236,
+        "median_winRatePct": 35.06,
+        "positiveStocks": 20
+      }
+    },
+    {
+      "variant": "DEFENSIVE_ONLY",
+      "costMultiplier": 1.0,
+      "metrics": {
+        "activeStocks": 47,
+        "trades": 6344,
+        "median_totalReturnPct": -10.21,
+        "median_annualizedReturnPct": -0.68,
+        "median_maxDrawdownPct": -57.59,
+        "median_sharpe": 0.21,
+        "median_winRatePct": 35.82,
+        "positiveStocks": 22
+      }
+    },
+    {
+      "variant": "DEFENSIVE_ONLY",
+      "costMultiplier": 1.5,
+      "metrics": {
+        "activeStocks": 47,
+        "trades": 6344,
+        "median_totalReturnPct": -15.82,
+        "median_annualizedReturnPct": -2.04,
+        "median_maxDrawdownPct": -59.29,
+        "median_sharpe": 0.154,
+        "median_winRatePct": 34.38,
+        "positiveStocks": 19
+      }
+    },
+    {
+      "variant": "DEFENSIVE_ONLY",
+      "costMultiplier": 2.0,
+      "metrics": {
+        "activeStocks": 47,
+        "trades": 6344,
+        "median_totalReturnPct": -24.17,
+        "median_annualizedReturnPct": -3.38,
+        "median_maxDrawdownPct": -63.99,
+        "median_sharpe": 0.1,
+        "median_winRatePct": 34.09,
+        "positiveStocks": 17
+      }
+    }
+  ],
+  "stockAudit": [
+    {
+      "code": "601628",
+      "name": "中国人寿",
+      "status": "ELIGIBLE",
+      "sector": "DEFENSIVE",
+      "bars": 4846,
+      "regimeOverlapDays": 788
+    },
+    {
+      "code": "601601",
+      "name": "中国太保",
+      "status": "ELIGIBLE",
+      "sector": "DEFENSIVE",
+      "bars": 4526,
+      "regimeOverlapDays": 788
+    },
+    {
+      "code": "601318",
+      "name": "中国平安",
+      "status": "ELIGIBLE",
+      "sector": "DEFENSIVE",
+      "bars": 3642,
+      "regimeOverlapDays": 788
+    },
+    {
+      "code": "601225",
+      "name": "陕西煤业",
+      "status": "ELIGIBLE",
+      "sector": "DEFENSIVE",
+      "bars": 3142,
+      "regimeOverlapDays": 788
+    },
+    {
+      "code": "600905",
+      "name": "三峡能源",
+      "status": "ELIGIBLE",
+      "sector": "DEFENSIVE",
+      "bars": 1349,
+      "regimeOverlapDays": 788
+    },
+    {
+      "code": "600050",
+      "name": "中国联通",
+      "status": "ELIGIBLE",
+      "sector": "DEFENSIVE",
+      "bars": 5745,
+      "regimeOverlapDays": 788
+    },
+    {
+      "code": "600886",
+      "name": "国投电力",
+      "status": "ELIGIBLE",
+      "sector": "DEFENSIVE",
+      "bars": 7227,
+      "regimeOverlapDays": 788
+    },
+    {
+      "code": "000983",
+      "name": "山西焦煤",
+      "status": "ELIGIBLE",
+      "sector": "DEFENSIVE",
+      "bars": 6351,
+      "regimeOverlapDays": 788
+    },
+    {
+      "code": "600015",
+      "name": "华夏银行",
+      "status": "ELIGIBLE",
+      "sector": "DEFENSIVE",
+      "bars": 5560,
+      "regimeOverlapDays": 788
+    },
+    {
+      "code": "600036",
+      "name": "招商银行",
+      "status": "ELIGIBLE",
+      "sector": "DEFENSIVE",
+      "bars": 5932,
+      "regimeOverlapDays": 788
+    },
+    {
+      "code": "601898",
+      "name": "中煤能源",
+      "status": "ELIGIBLE",
+      "sector": "DEFENSIVE",
+      "bars": 4584,
+      "regimeOverlapDays": 788
+    },
+    {
+      "code": "603019",
+      "name": "中科曙光",
+      "status": "ELIGIBLE",
+      "sector": "TECH",
+      "bars": 2928,
+      "regimeOverlapDays": 778
+    },
+    {
+      "code": "688041",
+      "name": "海光信息",
+      "status": "ELIGIBLE",
+      "sector": "TECH",
+      "bars": 1053,
+      "regimeOverlapDays": 778
+    },
+    {
+      "code": "000651",
+      "name": "格力电器",
+      "status": "ELIGIBLE",
+      "sector": "UNCLASSIFIED",
+      "bars": 7081,
+      "regimeOverlapDays": 788
+    },
+    {
+      "code": "601398",
+      "name": "工商银行",
+      "status": "ELIGIBLE",
+      "sector": "DEFENSIVE",
+      "bars": 4883,
+      "regimeOverlapDays": 788
+    },
+    {
+      "code": "601288",
+      "name": "农业银行",
+      "status": "ELIGIBLE",
+      "sector": "DEFENSIVE",
+      "bars": 3995,
+      "regimeOverlapDays": 788
+    },
+    {
+      "code": "000858",
+      "name": "五粮液",
+      "status": "ELIGIBLE",
+      "sector": "UNCLASSIFIED",
+      "bars": 6819,
+      "regimeOverlapDays": 788
+    },
+    {
+      "code": "601528",
+      "name": "瑞丰银行",
+      "status": "ELIGIBLE",
+      "sector": "DEFENSIVE",
+      "bars": 1339,
+      "regimeOverlapDays": 788
+    },
+    {
+      "code": "601988",
+      "name": "中国银行",
+      "status": "ELIGIBLE",
+      "sector": "DEFENSIVE",
+      "bars": 4081,
+      "regimeOverlapDays": 788
+    },
+    {
+      "code": "000568",
+      "name": "泸州老窖",
+      "status": "ELIGIBLE",
+      "sector": "UNCLASSIFIED",
+      "bars": 7807,
+      "regimeOverlapDays": 788
+    },
+    {
+      "code": "600887",
+      "name": "伊利股份",
+      "status": "ELIGIBLE",
+      "sector": "UNCLASSIFIED",
+      "bars": 7368,
+      "regimeOverlapDays": 788
+    },
+    {
+      "code": "601088",
+      "name": "中国神华",
+      "status": "ELIGIBLE",
+      "sector": "DEFENSIVE",
+      "bars": 3165,
+      "regimeOverlapDays": 778
+    },
+    {
+      "code": "601939",
+      "name": "建设银行",
+      "status": "ELIGIBLE",
+      "sector": "DEFENSIVE",
+      "bars": 3360,
+      "regimeOverlapDays": 788
+    },
+    {
+      "code": "601187",
+      "name": "厦门银行",
+      "status": "ELIGIBLE",
+      "sector": "DEFENSIVE",
+      "bars": 1501,
+      "regimeOverlapDays": 788
+    },
+    {
+      "code": "600348",
+      "name": "华阳股份",
+      "status": "ELIGIBLE",
+      "sector": "DEFENSIVE",
+      "bars": 5624,
+      "regimeOverlapDays": 788
+    },
+    {
+      "code": "000157",
+      "name": "中联重科",
+      "status": "ELIGIBLE",
+      "sector": "UNCLASSIFIED",
+      "bars": 6223,
+      "regimeOverlapDays": 788
+    },
+    {
+      "code": "600039",
+      "name": "四川路桥",
+      "status": "ELIGIBLE",
+      "sector": "DEFENSIVE",
+      "bars": 5628,
+      "regimeOverlapDays": 788
+    },
+    {
+      "code": "600900",
+      "name": "长江电力",
+      "status": "ELIGIBLE",
+      "sector": "DEFENSIVE",
+      "bars": 5192,
+      "regimeOverlapDays": 788
+    },
+    {
+      "code": "601728",
+      "name": "中国电信",
+      "status": "ELIGIBLE",
+      "sector": "DEFENSIVE",
+      "bars": 1299,
+      "regimeOverlapDays": 788
+    },
+    {
+      "code": "600938",
+      "name": "中国海油",
+      "status": "ELIGIBLE",
+      "sector": "DEFENSIVE",
+      "bars": 1140,
+      "regimeOverlapDays": 788
+    },
+    {
+      "code": "600011",
+      "name": "华能国际",
+      "status": "ELIGIBLE",
+      "sector": "DEFENSIVE",
+      "bars": 5706,
+      "regimeOverlapDays": 788
+    },
+    {
+      "code": "601857",
+      "name": "中国石油",
+      "status": "ELIGIBLE",
+      "sector": "DEFENSIVE",
+      "bars": 4648,
+      "regimeOverlapDays": 788
+    },
+    {
+      "code": "600795",
+      "name": "国电电力",
+      "status": "ELIGIBLE",
+      "sector": "DEFENSIVE",
+      "bars": 7050,
+      "regimeOverlapDays": 788
+    },
+    {
+      "code": "601668",
+      "name": "中国建筑",
+      "status": "ELIGIBLE",
+      "sector": "UNCLASSIFIED",
+      "bars": 3269,
+      "regimeOverlapDays": 788
+    },
+    {
+      "code": "600025",
+      "name": "华能水电",
+      "status": "ELIGIBLE",
+      "sector": "DEFENSIVE",
+      "bars": 2194,
+      "regimeOverlapDays": 788
+    },
+    {
+      "code": "600941",
+      "name": "中国移动",
+      "status": "ELIGIBLE",
+      "sector": "DEFENSIVE",
+      "bars": 1209,
+      "regimeOverlapDays": 788
+    },
+    {
+      "code": "000552",
+      "name": "甘肃能化",
+      "status": "ELIGIBLE",
+      "sector": "DEFENSIVE",
+      "bars": 6654,
+      "regimeOverlapDays": 778
+    },
+    {
+      "code": "600740",
+      "name": "山西焦化",
+      "status": "ELIGIBLE",
+      "sector": "DEFENSIVE",
+      "bars": 7148,
+      "regimeOverlapDays": 788
+    },
+    {
+      "code": "688036",
+      "name": "传音控股",
+      "status": "ELIGIBLE",
+      "sector": "TECH",
+      "bars": 1758,
+      "regimeOverlapDays": 788
+    },
+    {
+      "code": "603296",
+      "name": "华勤技术",
+      "status": "ELIGIBLE",
+      "sector": "TECH",
+      "bars": 824,
+      "regimeOverlapDays": 788
+    },
+    {
+      "code": "002475",
+      "name": "立讯精密",
+      "status": "ELIGIBLE",
+      "sector": "TECH",
+      "bars": 3927,
+      "regimeOverlapDays": 788
+    },
+    {
+      "code": "601319",
+      "name": "中国人保",
+      "status": "ELIGIBLE",
+      "sector": "DEFENSIVE",
+      "bars": 1971,
+      "regimeOverlapDays": 788
+    },
+    {
+      "code": "601336",
+      "name": "新华保险",
+      "status": "ELIGIBLE",
+      "sector": "DEFENSIVE",
+      "bars": 3625,
+      "regimeOverlapDays": 788
+    },
+    {
+      "code": "601658",
+      "name": "邮储银行",
+      "status": "ELIGIBLE",
+      "sector": "DEFENSIVE",
+      "bars": 1712,
+      "regimeOverlapDays": 788
+    },
+    {
+      "code": "002736",
+      "name": "国信证券",
+      "status": "ELIGIBLE",
+      "sector": "UNCLASSIFIED",
+      "bars": 2901,
+      "regimeOverlapDays": 778
+    },
+    {
+      "code": "601229",
+      "name": "上海银行",
+      "status": "ELIGIBLE",
+      "sector": "DEFENSIVE",
+      "bars": 2460,
+      "regimeOverlapDays": 788
+    },
+    {
+      "code": "601825",
+      "name": "沪农商行",
+      "status": "ELIGIBLE",
+      "sector": "DEFENSIVE",
+      "bars": 1300,
+      "regimeOverlapDays": 788
+    },
+    {
+      "code": "600930",
+      "name": "华电新能",
+      "status": "ELIGIBLE",
+      "sector": "DEFENSIVE",
+      "bars": 356,
+      "regimeOverlapDays": 356
+    },
+    {
+      "code": "601868",
+      "name": "中国能建",
+      "status": "ELIGIBLE",
+      "sector": "DEFENSIVE",
+      "bars": 1274,
+      "regimeOverlapDays": 788
+    },
+    {
+      "code": "601138",
+      "name": "工业富联",
+      "status": "ELIGIBLE",
+      "sector": "TECH",
+      "bars": 2079,
+      "regimeOverlapDays": 788
+    },
+    {
+      "code": "688017",
+      "name": "绿的谐波",
+      "status": "ELIGIBLE",
+      "sector": "TECH",
+      "bars": 1537,
+      "regimeOverlapDays": 788
+    },
+    {
+      "code": "300604",
+      "name": "长川科技",
+      "status": "ELIGIBLE",
+      "sector": "TECH",
+      "bars": 2349,
+      "regimeOverlapDays": 788
+    },
+    {
+      "code": "688012",
+      "name": "中微公司",
+      "status": "ELIGIBLE",
+      "sector": "TECH",
+      "bars": 1798,
+      "regimeOverlapDays": 779
+    },
+    {
+      "code": "688008",
+      "name": "澜起科技",
+      "status": "ELIGIBLE",
+      "sector": "TECH",
+      "bars": 1807,
+      "regimeOverlapDays": 788
+    },
+    {
+      "code": "603501",
+      "name": "豪威集团",
+      "status": "ELIGIBLE",
+      "sector": "TECH",
+      "bars": 2177,
+      "regimeOverlapDays": 788
+    },
+    {
+      "code": "002371",
+      "name": "北方华创",
+      "status": "ELIGIBLE",
+      "sector": "TECH",
+      "bars": 3999,
+      "regimeOverlapDays": 788
+    },
+    {
+      "code": "002938",
+      "name": "鹏鼎控股",
+      "status": "ELIGIBLE",
+      "sector": "TECH",
+      "bars": 2008,
+      "regimeOverlapDays": 788
+    },
+    {
+      "code": "601699",
+      "name": "潞安环能",
+      "status": "ELIGIBLE",
+      "sector": "DEFENSIVE",
+      "bars": 4892,
+      "regimeOverlapDays": 788
+    },
+    {
+      "code": "601991",
+      "name": "大唐发电",
+      "status": "ELIGIBLE",
+      "sector": "DEFENSIVE",
+      "bars": 4827,
+      "regimeOverlapDays": 788
+    },
+    {
+      "code": "600985",
+      "name": "淮北矿业",
+      "status": "ELIGIBLE",
+      "sector": "DEFENSIVE",
+      "bars": 5232,
+      "regimeOverlapDays": 788
+    },
+    {
+      "code": "002049",
+      "name": "紫光国微",
+      "status": "ELIGIBLE",
+      "sector": "TECH",
+      "bars": 4903,
+      "regimeOverlapDays": 778
+    },
+    {
+      "code": "003816",
+      "name": "中国广核",
+      "status": "ELIGIBLE",
+      "sector": "DEFENSIVE",
+      "bars": 1782,
+      "regimeOverlapDays": 788
+    },
+    {
+      "code": "601985",
+      "name": "中国核电",
+      "status": "ELIGIBLE",
+      "sector": "DEFENSIVE",
+      "bars": 2810,
+      "regimeOverlapDays": 788
+    },
+    {
+      "code": "600674",
+      "name": "川投能源",
+      "status": "ELIGIBLE",
+      "sector": "DEFENSIVE",
+      "bars": 7901,
+      "regimeOverlapDays": 788
+    },
+    {
+      "code": "000725",
+      "name": "京东方A",
+      "status": "ELIGIBLE",
+      "sector": "TECH",
+      "bars": 6169,
+      "regimeOverlapDays": 788
+    },
+    {
+      "code": "000723",
+      "name": "美锦能源",
+      "status": "ELIGIBLE",
+      "sector": "DEFENSIVE",
+      "bars": 6612,
+      "regimeOverlapDays": 788
+    },
+    {
+      "code": "600066",
+      "name": "宇通客车",
+      "status": "ELIGIBLE",
+      "sector": "UNCLASSIFIED",
+      "bars": 7098,
+      "regimeOverlapDays": 788
+    },
+    {
+      "code": "300476",
+      "name": "胜宏科技",
+      "status": "ELIGIBLE",
+      "sector": "TECH",
+      "bars": 2805,
+      "regimeOverlapDays": 788
+    },
+    {
+      "code": "300408",
+      "name": "三环集团",
+      "status": "ELIGIBLE",
+      "sector": "TECH",
+      "bars": 2926,
+      "regimeOverlapDays": 788
+    },
+    {
+      "code": "002384",
+      "name": "东山精密",
+      "status": "ELIGIBLE",
+      "sector": "TECH",
+      "bars": 3852,
+      "regimeOverlapDays": 788
+    },
+    {
+      "code": "300394",
+      "name": "天孚通信",
+      "status": "ELIGIBLE",
+      "sector": "TECH",
+      "bars": 2869,
+      "regimeOverlapDays": 788
+    },
+    {
+      "code": "300502",
+      "name": "新易盛",
+      "status": "ELIGIBLE",
+      "sector": "TECH",
+      "bars": 2631,
+      "regimeOverlapDays": 788
+    },
+    {
+      "code": "301308",
+      "name": "江波龙",
+      "status": "ELIGIBLE",
+      "sector": "TECH",
+      "bars": 1068,
+      "regimeOverlapDays": 788
+    },
+    {
+      "code": "688005",
+      "name": "容百科技",
+      "status": "ELIGIBLE",
+      "sector": "TECH",
+      "bars": 1803,
+      "regimeOverlapDays": 785
+    },
+    {
+      "code": "688002",
+      "name": "睿创微纳",
+      "status": "ELIGIBLE",
+      "sector": "TECH",
+      "bars": 1807,
+      "regimeOverlapDays": 788
+    },
+    {
+      "code": "688001",
+      "name": "华兴源创",
+      "status": "ELIGIBLE",
+      "sector": "TECH",
+      "bars": 1807,
+      "regimeOverlapDays": 788
+    },
+    {
+      "code": "688981",
+      "name": "中芯国际",
+      "status": "ELIGIBLE",
+      "sector": "TECH",
+      "bars": 1562,
+      "regimeOverlapDays": 782
+    },
+    {
+      "code": "688256",
+      "name": "寒武纪",
+      "status": "ELIGIBLE",
+      "sector": "TECH",
+      "bars": 1566,
+      "regimeOverlapDays": 788
+    },
+    {
+      "code": "000100",
+      "name": "TCL科技",
+      "status": "ELIGIBLE",
+      "sector": "TECH",
+      "bars": 4926,
+      "regimeOverlapDays": 788
+    },
+    {
+      "code": "300433",
+      "name": "蓝思科技",
+      "status": "ELIGIBLE",
+      "sector": "TECH",
+      "bars": 2843,
+      "regimeOverlapDays": 788
+    },
+    {
+      "code": "300115",
+      "name": "长盈精密",
+      "status": "ELIGIBLE",
+      "sector": "TECH",
+      "bars": 3929,
+      "regimeOverlapDays": 788
+    },
+    {
+      "code": "601869",
+      "name": "长飞光纤",
+      "status": "ELIGIBLE",
+      "sector": "TECH",
+      "bars": 2050,
+      "regimeOverlapDays": 788
+    },
+    {
+      "code": "002241",
+      "name": "歌尔股份",
+      "status": "ELIGIBLE",
+      "sector": "TECH",
+      "bars": 4492,
+      "regimeOverlapDays": 788
+    },
+    {
+      "code": "600498",
+      "name": "烽火通信",
+      "status": "ELIGIBLE",
+      "sector": "TECH",
+      "bars": 5499,
+      "regimeOverlapDays": 788
+    },
+    {
+      "code": "001376",
+      "name": "百通能源",
+      "status": "ELIGIBLE",
+      "sector": "DEFENSIVE",
+      "bars": 767,
+      "regimeOverlapDays": 767
+    },
+    {
+      "code": "600522",
+      "name": "中天科技",
+      "status": "ELIGIBLE",
+      "sector": "TECH",
+      "bars": 5741,
+      "regimeOverlapDays": 788
+    },
+    {
+      "code": "300164",
+      "name": "通源石油",
+      "status": "ELIGIBLE",
+      "sector": "DEFENSIVE",
+      "bars": 3570,
+      "regimeOverlapDays": 788
+    },
+    {
+      "code": "000993",
+      "name": "闽东电力",
+      "status": "ELIGIBLE",
+      "sector": "DEFENSIVE",
+      "bars": 6323,
+      "regimeOverlapDays": 788
+    }
+  ],
+  "status": "RESEARCH_ONLY"
+}
