@@ -11,8 +11,6 @@ on:
       - "sw.js"
       - "version.json"
       - "strategy-policy.json"
-      - "recommendations.json"
-      - "stock-pool-data.json"
   workflow_dispatch:
   workflow_run:
     workflows: ["Refresh Panda ETF Recommendations", "Refresh 91-stock V20 Signals"]
@@ -108,11 +106,11 @@ jobs:
               else: break
           price=closes[-1]; ma10=ma(last,10); ma20=sum(closes[-20:])/20
           state="牛市" if above>=2 else ("熊市" if below>=2 else "待确认")
-          snapshot={"asOf":etf.get("asOf") or stock.get("asOf"),"etf":etfs,"stocks":stocks,"stockValid":stock.get("valid",0) if stock_certified else 0,"stockCandidateCount":len(stocks),"stockPoolCount":91,"stockDataCertified":stock_certified,"market":{"asOf":bars[-1]["date"],"price":price,"ma10":ma10,"ma20":ma20,"above":above,"below":below,"state":state,"marketAllowed":above>=2 and price>ma20}}
+          snapshot={"asOf":etf.get("asOf") or stock.get("asOf"),"etf":etfs,"stocks":stocks,"stockValid":stock.get("valid",0) if stock_certified else 0,"stockCandidateCount":len(stocks),"stockPoolCount":91,"stockDataCertified":stock_certified,"securityNames":[{"code":str(x.get("code")),"name":x.get("name")} for x in etf.get("items",[])+stock_items if x.get("code") and x.get("name")],"market":{"asOf":bars[-1]["date"],"price":price,"ma10":ma10,"ma20":ma20,"above":above,"below":below,"state":state,"marketAllowed":above>=2 and price>ma20}}
           Path("_site/dashboard-snapshot.json").write_text(json.dumps(snapshot,ensure_ascii=False,separators=(",",":")),encoding="utf-8")
           html_path=Path("_site/index.html")
           html=html_path.read_text(encoding="utf-8")
-          js="<script>window.PANDA_BOOTSTRAP_SNAPSHOT="+json.dumps(snapshot,ensure_ascii=False,separators=(",",":"))+";(function(){try{var s=window.PANDA_BOOTSTRAP_SNAPSHOT;if(!s)return;window.ETF_RECOMMENDATION_DATA={ok:true,items:s.etf,asOf:s.asOf,coverage:{valid:s.etf.length,total:44}};window.STOCK_POOL_DATA={ok:!!s.stockDataCertified,items:[],valid:s.stockValid||0,poolCount:s.stockPoolCount,asOf:s.asOf};PROFESSIONAL_PICK_ROWS=s.stocks.map(function(x){return Object.assign({},x,{last:Number(x.close),prev:Number(x.prevClose)||null,signalState:x.sellSignal?'sell':x.buySignal?'buy':'watch',tradeConfirmed:!!x.buySignal});});window.PANDA_MARKET_SNAPSHOT=s.market;var v=document.getElementById('vane'),d=document.getElementById('vaneDate');if(v)v.textContent=Number(s.market.price).toFixed(4);if(d)d.textContent=s.market.asOf+'收盘 · MA10 '+Number(s.market.ma10).toFixed(4)+' · MA20 '+Number(s.market.ma20).toFixed(4);if(typeof paintMarketState==='function')paintMarketState(s.market.state);if(typeof renderDailyTop4==='function')renderDailyTop4();var h=document.querySelector('#dailyTop4Panel .muted:last-child');if(h)h.textContent='即时快照：ETF 44/44 · 个股有效 '+s.stockValid+'/'+s.stockPoolCount+' · 日线 '+s.asOf+'；完整日线与详情正在后台更新。';}catch(e){console.error('熊猫策略即时快照加载失败',e)}})();</script>"
+          js="<script>window.PANDA_BOOTSTRAP_SNAPSHOT="+json.dumps(snapshot,ensure_ascii=False,separators=(",",":"))+";(function(){try{var s=window.PANDA_BOOTSTRAP_SNAPSHOT;if(!s)return;if(typeof registerSecurityNames==="function")registerSecurityNames(s.securityNames||[]);window.ETF_RECOMMENDATION_DATA={ok:true,items:s.etf,asOf:s.asOf,coverage:{valid:s.etf.length,total:44}};window.STOCK_POOL_DATA={ok:!!s.stockDataCertified,items:[],valid:s.stockValid||0,poolCount:s.stockPoolCount,asOf:s.asOf};PROFESSIONAL_PICK_ROWS=s.stocks.map(function(x){return Object.assign({},x,{last:Number(x.close),prev:Number(x.prevClose)||null,signalState:x.sellSignal?'sell':x.buySignal?'buy':'watch',tradeConfirmed:!!x.buySignal});});window.PANDA_MARKET_SNAPSHOT=s.market;var v=document.getElementById('vane'),d=document.getElementById('vaneDate');if(v)v.textContent=Number(s.market.price).toFixed(4);if(d)d.textContent=s.market.asOf+'收盘 · MA10 '+Number(s.market.ma10).toFixed(4)+' · MA20 '+Number(s.market.ma20).toFixed(4);if(typeof paintMarketState==='function')paintMarketState(s.market.state);if(typeof renderDailyTop4==='function')renderDailyTop4();var h=document.querySelector('#dailyTop4Panel .muted:last-child');if(h)h.textContent='即时快照：ETF 44/44 · 个股有效 '+s.stockValid+'/'+s.stockPoolCount+' · 日线 '+s.asOf+'；完整日线与详情正在后台更新。';}catch(e){console.error('熊猫策略即时快照加载失败',e)}})();</script>"
           html=html.replace("</body>",js+"</body>")
           html_path.write_text(html,encoding="utf-8")
           print("Instant snapshot embedded:",len(etfs),"ETFs;",len(stocks),"V20 stocks;",state,bars[-1]["date"])
