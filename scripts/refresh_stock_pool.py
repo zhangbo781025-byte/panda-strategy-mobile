@@ -43,7 +43,7 @@ def eastmoney(code):
     market="1" if code.startswith(("5","6","9")) else "0"
     p={"secid":f"{market}.{code}","fields1":"f1,f2,f3,f4,f5,f6","fields2":"f51,f52,f53,f54,f55,f56,f57,f58,f59,f60,f61","klt":"101","fqt":"1","beg":"19900101","end":"20500101","lmt":"100000","ut":"7eea3edcaed734bea9cbfc24409ed989"}
     errors=[]
-    for host in ("https://push2his.eastmoney.com","https://push2delay.eastmoney.com"):
+    for host in ("https://push2his.eastmoney.com","https://push2delay.eastmoney.com","https://push2.eastmoney.com"):
         try:
             j=get_json(host+"/api/qt/stock/kline/get?"+urllib.parse.urlencode(p))
             rows=(j.get("data") or {}).get("klines") or []
