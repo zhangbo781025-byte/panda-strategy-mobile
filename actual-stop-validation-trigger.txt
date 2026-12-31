@@ -1,0 +1,1 @@
+Run actual 3.5% initial and 6.5% peak-close trailing stop validation on certified 88-stock history.
