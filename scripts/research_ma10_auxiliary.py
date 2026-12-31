@@ -225,7 +225,7 @@ def main():
   else: items.append(item)
  audit={"passed":len(items)>=50,"rawItemCount":len(raw_items),"eligibleItemCount":len(items),"excludedItemCount":len(excluded),"targetDate":target,"excluded":excluded,"issues":[] if len(items)>=50 else ["eligible stock universe below 50"],"policy":"Modal latest completed session; >=260 bars, forward-adjusted, valid OHLC, common session."}
  if not audit.get("passed") or len(items)<50: raise RuntimeError("Universe gate failed: "+json.dumps(audit))
- broad_code,broad,source=engine.fetch_broad_market_index([x.get("date") for x in raw.get("marketVane",[])])
+ broad_code,broad,source=engine.fetch_broad_market_index([bar.get("date") for item in items for bar in (item.get("history") or [])])
  regimes=ind.market_regimes(broad)
  bycode={};dates_all=set();buy_events={};sell_events={}
  for item in items:
