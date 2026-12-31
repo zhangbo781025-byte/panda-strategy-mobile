@@ -1,6 +1,10 @@
 name: Panda MA10 Auxiliary Factor Research
 on:
   workflow_dispatch:
+  push:
+    paths:
+      - 'scripts/research_ma10_auxiliary.py'
+      - '.github/workflows/ma10-auxiliary-research.yml'
 permissions:
   contents: write
 concurrency:
