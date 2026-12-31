@@ -52,7 +52,7 @@ def fetch_broad_market_index(expected_dates=None):
         params = {
             "secid": "1." + code, "fields1": "f1,f2,f3,f4,f5,f6",
             "fields2": "f51,f52,f53,f54,f55,f56,f57,f58,f59,f60,f61",
-            "klt": "101", "fqt": "0", "end": "20500101", "lmt": "760",
+            "klt": "101", "fqt": "0", "end": "20500101", "lmt": "10000",
             "ut": "7eea3edcaed734bea9cbfc24409ed989"
         }
         for host in ("https://push2his.eastmoney.com", "https://push2delay.eastmoney.com", "https://push2.eastmoney.com"):
@@ -80,7 +80,7 @@ def fetch_broad_market_index(expected_dates=None):
                     valid, quality = validate_index_series(bars)
                     overlap = overlap_pct(bars)
                     if valid and overlap >= 95:
-                        return code, bars[-760:], "东方财富"
+                        return code, bars[-10000:], "东方财富"
                     errors.append(code + " " + host + " overlap=" + str(round(overlap,1)) + "% quality=" + json.dumps(quality, ensure_ascii=False))
                 else:
                     errors.append(code + " " + host + " bars=" + str(len(bars)))
@@ -89,7 +89,7 @@ def fetch_broad_market_index(expected_dates=None):
         # Independent Tencent daily-bar fallback.
         try:
             symbol = "sh" + code
-            param = ",".join((symbol, "day", "", "", "760", "qfq"))
+            param = ",".join((symbol, "day", "", "", "10000", "qfq"))
             url = "https://web.ifzq.gtimg.cn/appstock/app/fqkline/get?" + urllib.parse.urlencode({"param": param})
             req = urllib.request.Request(url, headers=headers)
             with urllib.request.urlopen(req, timeout=18) as response:
@@ -116,7 +116,7 @@ def fetch_broad_market_index(expected_dates=None):
                 valid, quality = validate_index_series(bars)
                 overlap = overlap_pct(bars)
                 if valid and overlap >= 95:
-                    return code, bars[-760:], "腾讯财经"
+                    return code, bars[-10000:], "腾讯财经"
                 errors.append(code + " Tencent overlap=" + str(round(overlap,1)) + "% quality=" + json.dumps(quality, ensure_ascii=False))
             else:
                 errors.append(code + " Tencent bars=" + str(len(bars)))
@@ -126,7 +126,7 @@ def fetch_broad_market_index(expected_dates=None):
         try:
             symbol = "sh" + code
             url = "https://money.finance.sina.com.cn/quotes_service/api/json_v2.php/CN_MarketData.getKLineData?" + urllib.parse.urlencode({
-                "symbol": symbol, "scale": "240", "ma": "no", "datalen": "760"
+                "symbol": symbol, "scale": "240", "ma": "no", "datalen": "10000"
             })
             req = urllib.request.Request(url, headers=headers)
             with urllib.request.urlopen(req, timeout=18) as response:
@@ -145,7 +145,7 @@ def fetch_broad_market_index(expected_dates=None):
                 valid, quality = validate_index_series(bars)
                 overlap = overlap_pct(bars)
                 if valid and overlap >= 95:
-                    return code, bars[-760:], "新浪财经"
+                    return code, bars[-10000:], "新浪财经"
                 errors.append(code + " Sina overlap=" + str(round(overlap,1)) + "% quality=" + json.dumps(quality, ensure_ascii=False))
             else:
                 errors.append(code + " Sina bars=" + str(len(bars)))
