@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# Manual refresh trigger: 2026-12-31 dashboard TOP4 release
 """Refresh the 91-stock universe and calculate the selected V20 live signals.
 History is capped at provider availability (760 sessions); no daily backtest is run."""
 import concurrent.futures, datetime as dt, json, math, time, urllib.parse, urllib.request, sys
