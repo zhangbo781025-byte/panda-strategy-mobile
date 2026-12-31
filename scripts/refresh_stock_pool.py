@@ -127,6 +127,18 @@ def _baostock_history_worker(send_conn, code, listing_date):
                 start_date=cursor.isoformat(),end_date=end.isoformat(),
                 frequency="d",adjustflag="2",
             )
+            if rs.error_code!="0" and ("用户未登录" in str(rs.error_msg) or "未登录" in str(rs.error_msg)):
+                # BaoStock occasionally drops its anonymous session between
+                # multi-year chunks. Re-authenticate once and retry this exact
+                # date range before marking the symbol unavailable.
+                relogin=bs.login()
+                if relogin.error_code=="0":
+                    rs=bs.query_history_k_data_plus(
+                        symbol,
+                        "date,code,open,high,low,close,preclose,volume,amount,adjustflag,turn,tradestatus,pctChg",
+                        start_date=cursor.isoformat(),end_date=end.isoformat(),
+                        frequency="d",adjustflag="2",
+                    )
             if rs.error_code!="0":
                 raise RuntimeError("Baostock区间查询失败 "+cursor.isoformat()+"~"+end.isoformat()+": "+rs.error_msg)
             chunk=[]
