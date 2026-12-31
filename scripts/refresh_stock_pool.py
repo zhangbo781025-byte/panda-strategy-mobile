@@ -309,11 +309,70 @@ def sina_listing_date(code):
     with urllib.request.urlopen(req,timeout=12) as response:
         raw=response.read()
     page=html.unescape(raw.decode("gbk","replace"))
-    match=re.search(r"上市日期.{0,500}?(20\\d{2}|19\\d{2})[-年/](\\d{1,2})[-月/](\\d{1,2})",page,re.S)
+    match=re.search(r"上市日期.{0,500}?(20\d{2}|19\d{2})[-年/](\d{1,2})[-月/](\d{1,2})",page,re.S)
     if not match:
         raise RuntimeError("新浪公司资料页未找到上市日期字段")
     year,month,day=map(int,match.groups())
     return dt.date(year,month,day).isoformat()
+
+
+
+def tencent_akshare(code, listing_date):
+    """Tencent historical source via AKShare, queried in calendar-year windows.
+    Accept only provider-supplied volume, amount and turnover; never synthesize fields.
+    """
+    import akshare as ak
+    market = "sh" if code.startswith(("5", "6", "9")) else "sz"
+    symbol = market + code
+    start = dt.date.fromisoformat(listing_date)
+    today = dt.date.today()
+    out = {}
+    cursor = start
+    while cursor <= today:
+        end = min(dt.date(cursor.year, 12, 31), today)
+        df = ak.stock_zh_a_hist_tx(
+            symbol=symbol,
+            start_date=cursor.strftime("%Y%m%d"),
+            end_date=end.strftime("%Y%m%d"),
+            adjust="qfq",
+        )
+        if df is None or df.empty:
+            cursor = end + dt.timedelta(days=1)
+            continue
+        aliases = {
+            "日期":"date", "交易日期":"date", "date":"date",
+            "开盘":"open", "open":"open", "收盘":"close", "close":"close",
+            "最高":"high", "high":"high", "最低":"low", "low":"low",
+            "成交量":"volume", "volume":"volume",
+            "成交额":"amount", "amount":"amount",
+            "换手率":"turnover", "turnover":"turnover",
+        }
+        cols = {c: aliases[c] for c in df.columns if c in aliases}
+        frame = df.rename(columns=cols)
+        required = {"date", "open", "close", "high", "low", "volume", "amount", "turnover"}
+        if not required.issubset(set(frame.columns)):
+            raise RuntimeError("腾讯AKShare字段不完整，缺少："+",".join(sorted(required-set(frame.columns))))
+        for row in frame.to_dict("records"):
+            day = str(row["date"])[:10]
+            close = float(row["close"] or 0)
+            volume = float(row["volume"] or 0)
+            amount = float(row["amount"] or 0)
+            turnover = row["turnover"]
+            if close <= 0 or volume <= 0 or amount <= 0 or turnover in (None, ""):
+                continue
+            out[day] = {
+                "date": day, "open": float(row["open"] or close), "close": close,
+                "high": float(row["high"] or close), "low": float(row["low"] or close),
+                "volume": volume, "amount": amount, "turnover": float(turnover),
+                "source": "腾讯AKShare分段全历史日K", "adjustment": "前复权",
+            }
+        cursor = end + dt.timedelta(days=1)
+    bars = [out[k] for k in sorted(out)]
+    if len(bars) < 61:
+        raise RuntimeError("腾讯AKShare前复权全历史有效日K不足61根："+str(len(bars)))
+    if bars[0]["date"] < listing_date or (dt.date.fromisoformat(bars[0]["date"])-start).days > 45:
+        raise RuntimeError("腾讯AKShare历史首根日K与上市日期不匹配")
+    return bars
 
 
 def fetch(item, listing_date):
@@ -321,9 +380,9 @@ def fetch(item, listing_date):
     # use Baostock only as fallback. Never merge partial series across providers.
     errors=[]
     bars=None
-    for provider in (eastmoney, baostock):
+    for provider in (eastmoney, tencent_akshare, baostock):
         try:
-            candidate=provider(item["code"],listing_date) if provider in (baostock,eastmoney) else provider(item["code"])
+            candidate=provider(item["code"],listing_date)
             candidate=sorted(candidate,key=lambda x:x["date"])
             if len(candidate)<61:
                 raise RuntimeError("有效前复权日线不足61根")
@@ -465,7 +524,7 @@ def main():
     try:
         def fetch_one(item):
             return fetch(item,listing_dates[item["code"]])
-        with concurrent.futures.ThreadPoolExecutor(max_workers=12) as ex:
+        with concurrent.futures.ThreadPoolExecutor(max_workers=3) as ex:
             fs={ex.submit(fetch_one,x):x for x in POOL}
             for f in concurrent.futures.as_completed(fs):
                 item=fs[f]
