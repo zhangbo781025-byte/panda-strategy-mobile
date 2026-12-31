@@ -41,7 +41,9 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git fetch origin main
+          git reset --soft origin/main
           git add stock-stop-regime-validation.json
-          git commit -m "Publish stock stop market regime validation" || echo "No report changes"
-          git pull --rebase origin main
-          git push
+          git diff --cached --quiet && { echo "Report unchanged"; exit 0; }
+          git commit -m "Publish stock stop market regime validation"
+          git push origin HEAD:main
