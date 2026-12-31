@@ -11,7 +11,7 @@ on:
 permissions:
   contents: write
 concurrency:
-  group: panda-stock-pool-refresh
+  group: panda-stock-pool-refresh-bounded
   cancel-in-progress: true
 jobs:
   refresh:
