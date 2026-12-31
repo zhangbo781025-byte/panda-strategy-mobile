@@ -1,0 +1,3827 @@
+{
+  "version": "stock-stop-robustness.1",
+  "generatedAt": "2026-12-31T06:59:31.478755+00:00",
+  "dataAsOf": "2026-12-30",
+  "universe": {
+    "requested": 88,
+    "eligible": 88,
+    "excluded": 0,
+    "errors": 0
+  },
+  "method": {
+    "strategy": "V20_R01_T01_W01_S0.40; confirmed MA10 entries and normal exits unchanged",
+    "candidates": [
+      {
+        "id": "NO_STOP",
+        "initial": 0.0,
+        "trailing": 0.0
+      },
+      {
+        "id": "I2.5_T0",
+        "initial": 2.5,
+        "trailing": 0.0
+      },
+      {
+        "id": "I3_T0",
+        "initial": 3.0,
+        "trailing": 0.0
+      },
+      {
+        "id": "I5_T6",
+        "initial": 5.0,
+        "trailing": 6.0
+      },
+      {
+        "id": "I0_T6",
+        "initial": 0.0,
+        "trailing": 6.0
+      },
+      {
+        "id": "I0_T8",
+        "initial": 0.0,
+        "trailing": 8.0
+      },
+      {
+        "id": "I2_T5",
+        "initial": 2.0,
+        "trailing": 5.0
+      },
+      {
+        "id": "I3.5_T8",
+        "initial": 3.5,
+        "trailing": 8.0
+      },
+      {
+        "id": "I2.5_T6",
+        "initial": 2.5,
+        "trailing": 6.0
+      }
+    ],
+    "chronology": "Each stock's own full history is divided into four contiguous chronological blocks; every block starts flat with capital normalized to 1.0. Indicator rows/signals are calculated using the complete past-and-current history only; no future bars are used to create signals.",
+    "costStress": "Buy and sell friction are multiplied by 1.0x, 1.5x and 2.0x the prior grid's modeled costs.",
+    "execution": "Stop confirmed on daily close and executed at next available open; price-limit lock handling retained from prior simulator.",
+    "aggregation": "Cross-stock medians; not a pooled portfolio. Candidate list frozen before this validation; blocks/cost scenarios are diagnostics, not tuning targets.",
+    "limitations": [
+      "Four blocks are chronological robustness slices, not independent market-regime labels.",
+      "User-selected universe retains survivorship bias.",
+      "Minimum commission and market impact remain approximations."
+    ]
+  },
+  "results": [
+    {
+      "costMultiplier": 1.0,
+      "block": "BLOCK_1",
+      "candidate": "NO_STOP",
+      "metrics": {
+        "stocks": 88,
+        "trades": 2556,
+        "median_totalReturnPct": -6.84,
+        "median_annualizedReturnPct": -2.22,
+        "median_maxDrawdownPct": -43.25,
+        "median_sharpe": 0.178,
+        "median_winRatePct": 37.38,
+        "median_profitFactor": 1.147,
+        "positiveStocks": 36
+      }
+    },
+    {
+      "costMultiplier": 1.0,
+      "block": "BLOCK_1",
+      "candidate": "I2.5_T0",
+      "metrics": {
+        "stocks": 88,
+        "trades": 2702,
+        "median_totalReturnPct": -3.93,
+        "median_annualizedReturnPct": -1.71,
+        "median_maxDrawdownPct": -39.2,
+        "median_sharpe": 0.164,
+        "median_winRatePct": 30.77,
+        "median_profitFactor": 1.218,
+        "positiveStocks": 42
+      }
+    },
+    {
+      "costMultiplier": 1.0,
+      "block": "BLOCK_1",
+      "candidate": "I3_T0",
+      "metrics": {
+        "stocks": 88,
+        "trades": 2681,
+        "median_totalReturnPct": -4.71,
+        "median_annualizedReturnPct": -1.5,
+        "median_maxDrawdownPct": -41.89,
+        "median_sharpe": 0.122,
+        "median_winRatePct": 31.82,
+        "median_profitFactor": 1.184,
+        "positiveStocks": 39
+      }
+    },
+    {
+      "costMultiplier": 1.0,
+      "block": "BLOCK_1",
+      "candidate": "I5_T6",
+      "metrics": {
+        "stocks": 88,
+        "trades": 2704,
+        "median_totalReturnPct": 1.41,
+        "median_annualizedReturnPct": 0.58,
+        "median_maxDrawdownPct": -39.75,
+        "median_sharpe": 0.168,
+        "median_winRatePct": 35.71,
+        "median_profitFactor": 1.177,
+        "positiveStocks": 46
+      }
+    },
+    {
+      "costMultiplier": 1.0,
+      "block": "BLOCK_1",
+      "candidate": "I0_T6",
+      "metrics": {
+        "stocks": 88,
+        "trades": 2691,
+        "median_totalReturnPct": 1.41,
+        "median_annualizedReturnPct": 0.32,
+        "median_maxDrawdownPct": -40.15,
+        "median_sharpe": 0.168,
+        "median_winRatePct": 36.22,
+        "median_profitFactor": 1.189,
+        "positiveStocks": 46
+      }
+    },
+    {
+      "costMultiplier": 1.0,
+      "block": "BLOCK_1",
+      "candidate": "I0_T8",
+      "metrics": {
+        "stocks": 88,
+        "trades": 2647,
+        "median_totalReturnPct": -0.36,
+        "median_annualizedReturnPct": -0.36,
+        "median_maxDrawdownPct": -42.98,
+        "median_sharpe": 0.142,
+        "median_winRatePct": 35.5,
+        "median_profitFactor": 1.208,
+        "positiveStocks": 44
+      }
+    },
+    {
+      "costMultiplier": 1.0,
+      "block": "BLOCK_1",
+      "candidate": "I2_T5",
+      "metrics": {
+        "stocks": 88,
+        "trades": 2809,
+        "median_totalReturnPct": -3.74,
+        "median_annualizedReturnPct": -1.21,
+        "median_maxDrawdownPct": -36.89,
+        "median_sharpe": 0.06,
+        "median_winRatePct": 30.15,
+        "median_profitFactor": 1.078,
+        "positiveStocks": 38
+      }
+    },
+    {
+      "costMultiplier": 1.0,
+      "block": "BLOCK_1",
+      "candidate": "I3.5_T8",
+      "metrics": {
+        "stocks": 88,
+        "trades": 2715,
+        "median_totalReturnPct": -0.71,
+        "median_annualizedReturnPct": -0.43,
+        "median_maxDrawdownPct": -40.91,
+        "median_sharpe": 0.127,
+        "median_winRatePct": 32.73,
+        "median_profitFactor": 1.149,
+        "positiveStocks": 44
+      }
+    },
+    {
+      "costMultiplier": 1.0,
+      "block": "BLOCK_1",
+      "candidate": "I2.5_T6",
+      "metrics": {
+        "stocks": 88,
+        "trades": 2772,
+        "median_totalReturnPct": -2.42,
+        "median_annualizedReturnPct": -0.35,
+        "median_maxDrawdownPct": -38.35,
+        "median_sharpe": 0.097,
+        "median_winRatePct": 31.69,
+        "median_profitFactor": 1.109,
+        "positiveStocks": 41
+      }
+    },
+    {
+      "costMultiplier": 1.0,
+      "block": "BLOCK_2",
+      "candidate": "NO_STOP",
+      "metrics": {
+        "stocks": 88,
+        "trades": 2799,
+        "median_totalReturnPct": 5.59,
+        "median_annualizedReturnPct": 1.87,
+        "median_maxDrawdownPct": -39.62,
+        "median_sharpe": 0.215,
+        "median_winRatePct": 33.33,
+        "median_profitFactor": 1.226,
+        "positiveStocks": 46
+      }
+    },
+    {
+      "costMultiplier": 1.0,
+      "block": "BLOCK_2",
+      "candidate": "I2.5_T0",
+      "metrics": {
+        "stocks": 88,
+        "trades": 2913,
+        "median_totalReturnPct": 7.26,
+        "median_annualizedReturnPct": 1.44,
+        "median_maxDrawdownPct": -35.48,
+        "median_sharpe": 0.177,
+        "median_winRatePct": 30.43,
+        "median_profitFactor": 1.181,
+        "positiveStocks": 48
+      }
+    },
+    {
+      "costMultiplier": 1.0,
+      "block": "BLOCK_2",
+      "candidate": "I3_T0",
+      "metrics": {
+        "stocks": 88,
+        "trades": 2883,
+        "median_totalReturnPct": 4.08,
+        "median_annualizedReturnPct": 1.12,
+        "median_maxDrawdownPct": -37.02,
+        "median_sharpe": 0.159,
+        "median_winRatePct": 30.49,
+        "median_profitFactor": 1.199,
+        "positiveStocks": 46
+      }
+    },
+    {
+      "costMultiplier": 1.0,
+      "block": "BLOCK_2",
+      "candidate": "I5_T6",
+      "metrics": {
+        "stocks": 88,
+        "trades": 2912,
+        "median_totalReturnPct": -3.23,
+        "median_annualizedReturnPct": -1.37,
+        "median_maxDrawdownPct": -39.13,
+        "median_sharpe": 0.069,
+        "median_winRatePct": 34.81,
+        "median_profitFactor": 1.065,
+        "positiveStocks": 40
+      }
+    },
+    {
+      "costMultiplier": 1.0,
+      "block": "BLOCK_2",
+      "candidate": "I0_T6",
+      "metrics": {
+        "stocks": 88,
+        "trades": 2900,
+        "median_totalReturnPct": -3.36,
+        "median_annualizedReturnPct": -1.27,
+        "median_maxDrawdownPct": -40.45,
+        "median_sharpe": 0.067,
+        "median_winRatePct": 34.81,
+        "median_profitFactor": 1.071,
+        "positiveStocks": 39
+      }
+    },
+    {
+      "costMultiplier": 1.0,
+      "block": "BLOCK_2",
+      "candidate": "I0_T8",
+      "metrics": {
+        "stocks": 88,
+        "trades": 2862,
+        "median_totalReturnPct": -1.8,
+        "median_annualizedReturnPct": -0.99,
+        "median_maxDrawdownPct": -41.33,
+        "median_sharpe": 0.099,
+        "median_winRatePct": 33.33,
+        "median_profitFactor": 1.115,
+        "positiveStocks": 42
+      }
+    },
+    {
+      "costMultiplier": 1.0,
+      "block": "BLOCK_2",
+      "candidate": "I2_T5",
+      "metrics": {
+        "stocks": 88,
+        "trades": 3028,
+        "median_totalReturnPct": -2.21,
+        "median_annualizedReturnPct": -1.21,
+        "median_maxDrawdownPct": -32.63,
+        "median_sharpe": 0.069,
+        "median_winRatePct": 31.11,
+        "median_profitFactor": 1.042,
+        "positiveStocks": 38
+      }
+    },
+    {
+      "costMultiplier": 1.0,
+      "block": "BLOCK_2",
+      "candidate": "I3.5_T8",
+      "metrics": {
+        "stocks": 88,
+        "trades": 2916,
+        "median_totalReturnPct": -2.48,
+        "median_annualizedReturnPct": -1.02,
+        "median_maxDrawdownPct": -37.94,
+        "median_sharpe": 0.085,
+        "median_winRatePct": 32.31,
+        "median_profitFactor": 1.111,
+        "positiveStocks": 40
+      }
+    },
+    {
+      "costMultiplier": 1.0,
+      "block": "BLOCK_2",
+      "candidate": "I2.5_T6",
+      "metrics": {
+        "stocks": 88,
+        "trades": 2973,
+        "median_totalReturnPct": -1.98,
+        "median_annualizedReturnPct": -0.95,
+        "median_maxDrawdownPct": -34.34,
+        "median_sharpe": 0.081,
+        "median_winRatePct": 32.25,
+        "median_profitFactor": 1.086,
+        "positiveStocks": 39
+      }
+    },
+    {
+      "costMultiplier": 1.0,
+      "block": "BLOCK_3",
+      "candidate": "NO_STOP",
+      "metrics": {
+        "stocks": 88,
+        "trades": 2827,
+        "median_totalReturnPct": 2.87,
+        "median_annualizedReturnPct": 1.15,
+        "median_maxDrawdownPct": -35.88,
+        "median_sharpe": 0.174,
+        "median_winRatePct": 35.71,
+        "median_profitFactor": 1.17,
+        "positiveStocks": 46
+      }
+    },
+    {
+      "costMultiplier": 1.0,
+      "block": "BLOCK_3",
+      "candidate": "I2.5_T0",
+      "metrics": {
+        "stocks": 88,
+        "trades": 2940,
+        "median_totalReturnPct": 6.03,
+        "median_annualizedReturnPct": 1.96,
+        "median_maxDrawdownPct": -32.71,
+        "median_sharpe": 0.206,
+        "median_winRatePct": 32.62,
+        "median_profitFactor": 1.203,
+        "positiveStocks": 47
+      }
+    },
+    {
+      "costMultiplier": 1.0,
+      "block": "BLOCK_3",
+      "candidate": "I3_T0",
+      "metrics": {
+        "stocks": 88,
+        "trades": 2911,
+        "median_totalReturnPct": 3.83,
+        "median_annualizedReturnPct": 1.09,
+        "median_maxDrawdownPct": -33.25,
+        "median_sharpe": 0.173,
+        "median_winRatePct": 34.52,
+        "median_profitFactor": 1.203,
+        "positiveStocks": 47
+      }
+    },
+    {
+      "costMultiplier": 1.0,
+      "block": "BLOCK_3",
+      "candidate": "I5_T6",
+      "metrics": {
+        "stocks": 88,
+        "trades": 2916,
+        "median_totalReturnPct": -0.14,
+        "median_annualizedReturnPct": -0.06,
+        "median_maxDrawdownPct": -33.89,
+        "median_sharpe": 0.147,
+        "median_winRatePct": 36.28,
+        "median_profitFactor": 1.145,
+        "positiveStocks": 44
+      }
+    },
+    {
+      "costMultiplier": 1.0,
+      "block": "BLOCK_3",
+      "candidate": "I0_T6",
+      "metrics": {
+        "stocks": 88,
+        "trades": 2907,
+        "median_totalReturnPct": 1.94,
+        "median_annualizedReturnPct": 0.37,
+        "median_maxDrawdownPct": -34.28,
+        "median_sharpe": 0.149,
+        "median_winRatePct": 36.6,
+        "median_profitFactor": 1.165,
+        "positiveStocks": 45
+      }
+    },
+    {
+      "costMultiplier": 1.0,
+      "block": "BLOCK_3",
+      "candidate": "I0_T8",
+      "metrics": {
+        "stocks": 88,
+        "trades": 2866,
+        "median_totalReturnPct": 2.59,
+        "median_annualizedReturnPct": 0.51,
+        "median_maxDrawdownPct": -33.68,
+        "median_sharpe": 0.145,
+        "median_winRatePct": 35.96,
+        "median_profitFactor": 1.217,
+        "positiveStocks": 46
+      }
+    },
+    {
+      "costMultiplier": 1.0,
+      "block": "BLOCK_3",
+      "candidate": "I2_T5",
+      "metrics": {
+        "stocks": 88,
+        "trades": 3049,
+        "median_totalReturnPct": -1.96,
+        "median_annualizedReturnPct": -0.43,
+        "median_maxDrawdownPct": -30.83,
+        "median_sharpe": 0.105,
+        "median_winRatePct": 32.25,
+        "median_profitFactor": 1.139,
+        "positiveStocks": 43
+      }
+    },
+    {
+      "costMultiplier": 1.0,
+      "block": "BLOCK_3",
+      "candidate": "I3.5_T8",
+      "metrics": {
+        "stocks": 88,
+        "trades": 2914,
+        "median_totalReturnPct": 1.54,
+        "median_annualizedReturnPct": 0.52,
+        "median_maxDrawdownPct": -33.55,
+        "median_sharpe": 0.156,
+        "median_winRatePct": 34.52,
+        "median_profitFactor": 1.182,
+        "positiveStocks": 46
+      }
+    },
+    {
+      "costMultiplier": 1.0,
+      "block": "BLOCK_3",
+      "candidate": "I2.5_T6",
+      "metrics": {
+        "stocks": 88,
+        "trades": 2994,
+        "median_totalReturnPct": 1.08,
+        "median_annualizedReturnPct": 0.49,
+        "median_maxDrawdownPct": -31.99,
+        "median_sharpe": 0.139,
+        "median_winRatePct": 33.33,
+        "median_profitFactor": 1.14,
+        "positiveStocks": 45
+      }
+    },
+    {
+      "costMultiplier": 1.0,
+      "block": "BLOCK_4",
+      "candidate": "NO_STOP",
+      "metrics": {
+        "stocks": 88,
+        "trades": 2734,
+        "median_totalReturnPct": 8.5,
+        "median_annualizedReturnPct": 1.64,
+        "median_maxDrawdownPct": -33.1,
+        "median_sharpe": 0.196,
+        "median_winRatePct": 36.27,
+        "median_profitFactor": 1.22,
+        "positiveStocks": 50
+      }
+    },
+    {
+      "costMultiplier": 1.0,
+      "block": "BLOCK_4",
+      "candidate": "I2.5_T0",
+      "metrics": {
+        "stocks": 88,
+        "trades": 2822,
+        "median_totalReturnPct": 11.56,
+        "median_annualizedReturnPct": 1.97,
+        "median_maxDrawdownPct": -31.46,
+        "median_sharpe": 0.214,
+        "median_winRatePct": 33.33,
+        "median_profitFactor": 1.268,
+        "positiveStocks": 48
+      }
+    },
+    {
+      "costMultiplier": 1.0,
+      "block": "BLOCK_4",
+      "candidate": "I3_T0",
+      "metrics": {
+        "stocks": 88,
+        "trades": 2800,
+        "median_totalReturnPct": 11.38,
+        "median_annualizedReturnPct": 1.77,
+        "median_maxDrawdownPct": -31.18,
+        "median_sharpe": 0.214,
+        "median_winRatePct": 34.34,
+        "median_profitFactor": 1.269,
+        "positiveStocks": 49
+      }
+    },
+    {
+      "costMultiplier": 1.0,
+      "block": "BLOCK_4",
+      "candidate": "I5_T6",
+      "metrics": {
+        "stocks": 88,
+        "trades": 2794,
+        "median_totalReturnPct": 7.94,
+        "median_annualizedReturnPct": 2.18,
+        "median_maxDrawdownPct": -31.96,
+        "median_sharpe": 0.215,
+        "median_winRatePct": 36.03,
+        "median_profitFactor": 1.258,
+        "positiveStocks": 52
+      }
+    },
+    {
+      "costMultiplier": 1.0,
+      "block": "BLOCK_4",
+      "candidate": "I0_T6",
+      "metrics": {
+        "stocks": 88,
+        "trades": 2790,
+        "median_totalReturnPct": 10.39,
+        "median_annualizedReturnPct": 2.5,
+        "median_maxDrawdownPct": -32.16,
+        "median_sharpe": 0.227,
+        "median_winRatePct": 36.22,
+        "median_profitFactor": 1.269,
+        "positiveStocks": 51
+      }
+    },
+    {
+      "costMultiplier": 1.0,
+      "block": "BLOCK_4",
+      "candidate": "I0_T8",
+      "metrics": {
+        "stocks": 88,
+        "trades": 2760,
+        "median_totalReturnPct": 9.16,
+        "median_annualizedReturnPct": 1.71,
+        "median_maxDrawdownPct": -33.04,
+        "median_sharpe": 0.191,
+        "median_winRatePct": 35.78,
+        "median_profitFactor": 1.228,
+        "positiveStocks": 47
+      }
+    },
+    {
+      "costMultiplier": 1.0,
+      "block": "BLOCK_4",
+      "candidate": "I2_T5",
+      "metrics": {
+        "stocks": 88,
+        "trades": 2911,
+        "median_totalReturnPct": 0.08,
+        "median_annualizedReturnPct": 0.01,
+        "median_maxDrawdownPct": -27.48,
+        "median_sharpe": 0.096,
+        "median_winRatePct": 33.33,
+        "median_profitFactor": 1.09,
+        "positiveStocks": 44
+      }
+    },
+    {
+      "costMultiplier": 1.0,
+      "block": "BLOCK_4",
+      "candidate": "I3.5_T8",
+      "metrics": {
+        "stocks": 88,
+        "trades": 2799,
+        "median_totalReturnPct": 8.91,
+        "median_annualizedReturnPct": 1.42,
+        "median_maxDrawdownPct": -32.16,
+        "median_sharpe": 0.174,
+        "median_winRatePct": 35.3,
+        "median_profitFactor": 1.202,
+        "positiveStocks": 48
+      }
+    },
+    {
+      "costMultiplier": 1.0,
+      "block": "BLOCK_4",
+      "candidate": "I2.5_T6",
+      "metrics": {
+        "stocks": 88,
+        "trades": 2854,
+        "median_totalReturnPct": 5.49,
+        "median_annualizedReturnPct": 1.25,
+        "median_maxDrawdownPct": -29.95,
+        "median_sharpe": 0.173,
+        "median_winRatePct": 34.38,
+        "median_profitFactor": 1.185,
+        "positiveStocks": 48
+      }
+    },
+    {
+      "costMultiplier": 1.5,
+      "block": "BLOCK_1",
+      "candidate": "NO_STOP",
+      "metrics": {
+        "stocks": 88,
+        "trades": 2556,
+        "median_totalReturnPct": -8.94,
+        "median_annualizedReturnPct": -3.33,
+        "median_maxDrawdownPct": -45.06,
+        "median_sharpe": 0.14,
+        "median_winRatePct": 36.53,
+        "median_profitFactor": 1.127,
+        "positiveStocks": 34
+      }
+    },
+    {
+      "costMultiplier": 1.5,
+      "block": "BLOCK_1",
+      "candidate": "I2.5_T0",
+      "metrics": {
+        "stocks": 88,
+        "trades": 2702,
+        "median_totalReturnPct": -5.33,
+        "median_annualizedReturnPct": -2.88,
+        "median_maxDrawdownPct": -40.88,
+        "median_sharpe": 0.111,
+        "median_winRatePct": 29.81,
+        "median_profitFactor": 1.135,
+        "positiveStocks": 41
+      }
+    },
+    {
+      "costMultiplier": 1.5,
+      "block": "BLOCK_1",
+      "candidate": "I3_T0",
+      "metrics": {
+        "stocks": 88,
+        "trades": 2681,
+        "median_totalReturnPct": -8.05,
+        "median_annualizedReturnPct": -2.52,
+        "median_maxDrawdownPct": -43.5,
+        "median_sharpe": 0.086,
+        "median_winRatePct": 30.84,
+        "median_profitFactor": 1.127,
+        "positiveStocks": 37
+      }
+    },
+    {
+      "costMultiplier": 1.5,
+      "block": "BLOCK_1",
+      "candidate": "I5_T6",
+      "metrics": {
+        "stocks": 88,
+        "trades": 2704,
+        "median_totalReturnPct": -1.43,
+        "median_annualizedReturnPct": -0.69,
+        "median_maxDrawdownPct": -41.73,
+        "median_sharpe": 0.119,
+        "median_winRatePct": 35.18,
+        "median_profitFactor": 1.132,
+        "positiveStocks": 39
+      }
+    },
+    {
+      "costMultiplier": 1.5,
+      "block": "BLOCK_1",
+      "candidate": "I0_T6",
+      "metrics": {
+        "stocks": 88,
+        "trades": 2691,
+        "median_totalReturnPct": -2.5,
+        "median_annualizedReturnPct": -0.79,
+        "median_maxDrawdownPct": -41.85,
+        "median_sharpe": 0.126,
+        "median_winRatePct": 36.22,
+        "median_profitFactor": 1.137,
+        "positiveStocks": 40
+      }
+    },
+    {
+      "costMultiplier": 1.5,
+      "block": "BLOCK_1",
+      "candidate": "I0_T8",
+      "metrics": {
+        "stocks": 88,
+        "trades": 2647,
+        "median_totalReturnPct": -4.64,
+        "median_annualizedReturnPct": -1.68,
+        "median_maxDrawdownPct": -44.54,
+        "median_sharpe": 0.099,
+        "median_winRatePct": 35.42,
+        "median_profitFactor": 1.137,
+        "positiveStocks": 39
+      }
+    },
+    {
+      "costMultiplier": 1.5,
+      "block": "BLOCK_1",
+      "candidate": "I2_T5",
+      "metrics": {
+        "stocks": 88,
+        "trades": 2809,
+        "median_totalReturnPct": -7.49,
+        "median_annualizedReturnPct": -2.4,
+        "median_maxDrawdownPct": -38.14,
+        "median_sharpe": 0.009,
+        "median_winRatePct": 29.77,
+        "median_profitFactor": 1.021,
+        "positiveStocks": 30
+      }
+    },
+    {
+      "costMultiplier": 1.5,
+      "block": "BLOCK_1",
+      "candidate": "I3.5_T8",
+      "metrics": {
+        "stocks": 88,
+        "trades": 2715,
+        "median_totalReturnPct": -3.74,
+        "median_annualizedReturnPct": -1.58,
+        "median_maxDrawdownPct": -42.03,
+        "median_sharpe": 0.072,
+        "median_winRatePct": 31.98,
+        "median_profitFactor": 1.079,
+        "positiveStocks": 37
+      }
+    },
+    {
+      "costMultiplier": 1.5,
+      "block": "BLOCK_1",
+      "candidate": "I2.5_T6",
+      "metrics": {
+        "stocks": 88,
+        "trades": 2772,
+        "median_totalReturnPct": -7.04,
+        "median_annualizedReturnPct": -1.61,
+        "median_maxDrawdownPct": -39.56,
+        "median_sharpe": 0.042,
+        "median_winRatePct": 31.46,
+        "median_profitFactor": 1.055,
+        "positiveStocks": 38
+      }
+    },
+    {
+      "costMultiplier": 1.5,
+      "block": "BLOCK_2",
+      "candidate": "NO_STOP",
+      "metrics": {
+        "stocks": 88,
+        "trades": 2799,
+        "median_totalReturnPct": 1.59,
+        "median_annualizedReturnPct": 0.34,
+        "median_maxDrawdownPct": -40.77,
+        "median_sharpe": 0.147,
+        "median_winRatePct": 33.33,
+        "median_profitFactor": 1.143,
+        "positiveStocks": 45
+      }
+    },
+    {
+      "costMultiplier": 1.5,
+      "block": "BLOCK_2",
+      "candidate": "I2.5_T0",
+      "metrics": {
+        "stocks": 88,
+        "trades": 2913,
+        "median_totalReturnPct": 0.08,
+        "median_annualizedReturnPct": 0.02,
+        "median_maxDrawdownPct": -36.44,
+        "median_sharpe": 0.104,
+        "median_winRatePct": 29.63,
+        "median_profitFactor": 1.095,
+        "positiveStocks": 45
+      }
+    },
+    {
+      "costMultiplier": 1.5,
+      "block": "BLOCK_2",
+      "candidate": "I3_T0",
+      "metrics": {
+        "stocks": 88,
+        "trades": 2883,
+        "median_totalReturnPct": -1.04,
+        "median_annualizedReturnPct": -0.21,
+        "median_maxDrawdownPct": -37.61,
+        "median_sharpe": 0.086,
+        "median_winRatePct": 29.66,
+        "median_profitFactor": 1.112,
+        "positiveStocks": 44
+      }
+    },
+    {
+      "costMultiplier": 1.5,
+      "block": "BLOCK_2",
+      "candidate": "I5_T6",
+      "metrics": {
+        "stocks": 88,
+        "trades": 2912,
+        "median_totalReturnPct": -6.83,
+        "median_annualizedReturnPct": -2.63,
+        "median_maxDrawdownPct": -40.7,
+        "median_sharpe": 0.019,
+        "median_winRatePct": 33.81,
+        "median_profitFactor": 1.018,
+        "positiveStocks": 39
+      }
+    },
+    {
+      "costMultiplier": 1.5,
+      "block": "BLOCK_2",
+      "candidate": "I0_T6",
+      "metrics": {
+        "stocks": 88,
+        "trades": 2900,
+        "median_totalReturnPct": -7.27,
+        "median_annualizedReturnPct": -2.63,
+        "median_maxDrawdownPct": -41.78,
+        "median_sharpe": 0.02,
+        "median_winRatePct": 33.81,
+        "median_profitFactor": 1.019,
+        "positiveStocks": 38
+      }
+    },
+    {
+      "costMultiplier": 1.5,
+      "block": "BLOCK_2",
+      "candidate": "I0_T8",
+      "metrics": {
+        "stocks": 88,
+        "trades": 2862,
+        "median_totalReturnPct": -5.08,
+        "median_annualizedReturnPct": -2.27,
+        "median_maxDrawdownPct": -42.43,
+        "median_sharpe": 0.054,
+        "median_winRatePct": 33.33,
+        "median_profitFactor": 1.063,
+        "positiveStocks": 39
+      }
+    },
+    {
+      "costMultiplier": 1.5,
+      "block": "BLOCK_2",
+      "candidate": "I2_T5",
+      "metrics": {
+        "stocks": 88,
+        "trades": 3028,
+        "median_totalReturnPct": -8.12,
+        "median_annualizedReturnPct": -2.43,
+        "median_maxDrawdownPct": -33.83,
+        "median_sharpe": 0.013,
+        "median_winRatePct": 30.26,
+        "median_profitFactor": 0.987,
+        "positiveStocks": 34
+      }
+    },
+    {
+      "costMultiplier": 1.5,
+      "block": "BLOCK_2",
+      "candidate": "I3.5_T8",
+      "metrics": {
+        "stocks": 88,
+        "trades": 2916,
+        "median_totalReturnPct": -7.38,
+        "median_annualizedReturnPct": -2.31,
+        "median_maxDrawdownPct": -38.84,
+        "median_sharpe": 0.007,
+        "median_winRatePct": 31.59,
+        "median_profitFactor": 1.026,
+        "positiveStocks": 36
+      }
+    },
+    {
+      "costMultiplier": 1.5,
+      "block": "BLOCK_2",
+      "candidate": "I2.5_T6",
+      "metrics": {
+        "stocks": 88,
+        "trades": 2973,
+        "median_totalReturnPct": -7.77,
+        "median_annualizedReturnPct": -2.15,
+        "median_maxDrawdownPct": -35.92,
+        "median_sharpe": 0.015,
+        "median_winRatePct": 31.99,
+        "median_profitFactor": 1.026,
+        "positiveStocks": 33
+      }
+    },
+    {
+      "costMultiplier": 1.5,
+      "block": "BLOCK_3",
+      "candidate": "NO_STOP",
+      "metrics": {
+        "stocks": 88,
+        "trades": 2827,
+        "median_totalReturnPct": -0.28,
+        "median_annualizedReturnPct": -0.27,
+        "median_maxDrawdownPct": -37.52,
+        "median_sharpe": 0.125,
+        "median_winRatePct": 35.64,
+        "median_profitFactor": 1.104,
+        "positiveStocks": 44
+      }
+    },
+    {
+      "costMultiplier": 1.5,
+      "block": "BLOCK_3",
+      "candidate": "I2.5_T0",
+      "metrics": {
+        "stocks": 88,
+        "trades": 2940,
+        "median_totalReturnPct": 1.26,
+        "median_annualizedReturnPct": 0.51,
+        "median_maxDrawdownPct": -33.88,
+        "median_sharpe": 0.113,
+        "median_winRatePct": 31.87,
+        "median_profitFactor": 1.108,
+        "positiveStocks": 45
+      }
+    },
+    {
+      "costMultiplier": 1.5,
+      "block": "BLOCK_3",
+      "candidate": "I3_T0",
+      "metrics": {
+        "stocks": 88,
+        "trades": 2911,
+        "median_totalReturnPct": -1.89,
+        "median_annualizedReturnPct": -0.34,
+        "median_maxDrawdownPct": -34.24,
+        "median_sharpe": 0.126,
+        "median_winRatePct": 33.33,
+        "median_profitFactor": 1.108,
+        "positiveStocks": 43
+      }
+    },
+    {
+      "costMultiplier": 1.5,
+      "block": "BLOCK_3",
+      "candidate": "I5_T6",
+      "metrics": {
+        "stocks": 88,
+        "trades": 2916,
+        "median_totalReturnPct": -3.88,
+        "median_annualizedReturnPct": -1.39,
+        "median_maxDrawdownPct": -35.64,
+        "median_sharpe": 0.106,
+        "median_winRatePct": 35.29,
+        "median_profitFactor": 1.093,
+        "positiveStocks": 42
+      }
+    },
+    {
+      "costMultiplier": 1.5,
+      "block": "BLOCK_3",
+      "candidate": "I0_T6",
+      "metrics": {
+        "stocks": 88,
+        "trades": 2907,
+        "median_totalReturnPct": -3.82,
+        "median_annualizedReturnPct": -0.96,
+        "median_maxDrawdownPct": -35.59,
+        "median_sharpe": 0.105,
+        "median_winRatePct": 35.44,
+        "median_profitFactor": 1.117,
+        "positiveStocks": 42
+      }
+    },
+    {
+      "costMultiplier": 1.5,
+      "block": "BLOCK_3",
+      "candidate": "I0_T8",
+      "metrics": {
+        "stocks": 88,
+        "trades": 2866,
+        "median_totalReturnPct": -2.17,
+        "median_annualizedReturnPct": -0.93,
+        "median_maxDrawdownPct": -34.73,
+        "median_sharpe": 0.107,
+        "median_winRatePct": 35.29,
+        "median_profitFactor": 1.151,
+        "positiveStocks": 41
+      }
+    },
+    {
+      "costMultiplier": 1.5,
+      "block": "BLOCK_3",
+      "candidate": "I2_T5",
+      "metrics": {
+        "stocks": 88,
+        "trades": 3049,
+        "median_totalReturnPct": -4.1,
+        "median_annualizedReturnPct": -1.82,
+        "median_maxDrawdownPct": -32.54,
+        "median_sharpe": 0.045,
+        "median_winRatePct": 31.7,
+        "median_profitFactor": 1.051,
+        "positiveStocks": 41
+      }
+    },
+    {
+      "costMultiplier": 1.5,
+      "block": "BLOCK_3",
+      "candidate": "I3.5_T8",
+      "metrics": {
+        "stocks": 88,
+        "trades": 2914,
+        "median_totalReturnPct": -2.65,
+        "median_annualizedReturnPct": -0.78,
+        "median_maxDrawdownPct": -34.38,
+        "median_sharpe": 0.096,
+        "median_winRatePct": 33.97,
+        "median_profitFactor": 1.115,
+        "positiveStocks": 40
+      }
+    },
+    {
+      "costMultiplier": 1.5,
+      "block": "BLOCK_3",
+      "candidate": "I2.5_T6",
+      "metrics": {
+        "stocks": 88,
+        "trades": 2994,
+        "median_totalReturnPct": -3.85,
+        "median_annualizedReturnPct": -0.99,
+        "median_maxDrawdownPct": -33.81,
+        "median_sharpe": 0.067,
+        "median_winRatePct": 33.33,
+        "median_profitFactor": 1.053,
+        "positiveStocks": 37
+      }
+    },
+    {
+      "costMultiplier": 1.5,
+      "block": "BLOCK_4",
+      "candidate": "NO_STOP",
+      "metrics": {
+        "stocks": 88,
+        "trades": 2734,
+        "median_totalReturnPct": 1.95,
+        "median_annualizedReturnPct": 0.39,
+        "median_maxDrawdownPct": -34.62,
+        "median_sharpe": 0.143,
+        "median_winRatePct": 35.83,
+        "median_profitFactor": 1.142,
+        "positiveStocks": 47
+      }
+    },
+    {
+      "costMultiplier": 1.5,
+      "block": "BLOCK_4",
+      "candidate": "I2.5_T0",
+      "metrics": {
+        "stocks": 88,
+        "trades": 2822,
+        "median_totalReturnPct": 3.44,
+        "median_annualizedReturnPct": 0.61,
+        "median_maxDrawdownPct": -32.34,
+        "median_sharpe": 0.159,
+        "median_winRatePct": 33.33,
+        "median_profitFactor": 1.184,
+        "positiveStocks": 47
+      }
+    },
+    {
+      "costMultiplier": 1.5,
+      "block": "BLOCK_4",
+      "candidate": "I3_T0",
+      "metrics": {
+        "stocks": 88,
+        "trades": 2800,
+        "median_totalReturnPct": 2.85,
+        "median_annualizedReturnPct": 0.49,
+        "median_maxDrawdownPct": -31.69,
+        "median_sharpe": 0.141,
+        "median_winRatePct": 33.69,
+        "median_profitFactor": 1.174,
+        "positiveStocks": 47
+      }
+    },
+    {
+      "costMultiplier": 1.5,
+      "block": "BLOCK_4",
+      "candidate": "I5_T6",
+      "metrics": {
+        "stocks": 88,
+        "trades": 2794,
+        "median_totalReturnPct": 2.96,
+        "median_annualizedReturnPct": 0.84,
+        "median_maxDrawdownPct": -33.02,
+        "median_sharpe": 0.136,
+        "median_winRatePct": 35.83,
+        "median_profitFactor": 1.176,
+        "positiveStocks": 49
+      }
+    },
+    {
+      "costMultiplier": 1.5,
+      "block": "BLOCK_4",
+      "candidate": "I0_T6",
+      "metrics": {
+        "stocks": 88,
+        "trades": 2790,
+        "median_totalReturnPct": 4.2,
+        "median_annualizedReturnPct": 1.31,
+        "median_maxDrawdownPct": -32.95,
+        "median_sharpe": 0.164,
+        "median_winRatePct": 35.83,
+        "median_profitFactor": 1.197,
+        "positiveStocks": 49
+      }
+    },
+    {
+      "costMultiplier": 1.5,
+      "block": "BLOCK_4",
+      "candidate": "I0_T8",
+      "metrics": {
+        "stocks": 88,
+        "trades": 2760,
+        "median_totalReturnPct": 2.78,
+        "median_annualizedReturnPct": 0.47,
+        "median_maxDrawdownPct": -34.44,
+        "median_sharpe": 0.141,
+        "median_winRatePct": 35.4,
+        "median_profitFactor": 1.159,
+        "positiveStocks": 45
+      }
+    },
+    {
+      "costMultiplier": 1.5,
+      "block": "BLOCK_4",
+      "candidate": "I2_T5",
+      "metrics": {
+        "stocks": 88,
+        "trades": 2911,
+        "median_totalReturnPct": -4.5,
+        "median_annualizedReturnPct": -1.19,
+        "median_maxDrawdownPct": -28.58,
+        "median_sharpe": 0.041,
+        "median_winRatePct": 31.91,
+        "median_profitFactor": 1.005,
+        "positiveStocks": 41
+      }
+    },
+    {
+      "costMultiplier": 1.5,
+      "block": "BLOCK_4",
+      "candidate": "I3.5_T8",
+      "metrics": {
+        "stocks": 88,
+        "trades": 2799,
+        "median_totalReturnPct": 0.65,
+        "median_annualizedReturnPct": 0.11,
+        "median_maxDrawdownPct": -33.03,
+        "median_sharpe": 0.096,
+        "median_winRatePct": 34.31,
+        "median_profitFactor": 1.113,
+        "positiveStocks": 44
+      }
+    },
+    {
+      "costMultiplier": 1.5,
+      "block": "BLOCK_4",
+      "candidate": "I2.5_T6",
+      "metrics": {
+        "stocks": 88,
+        "trades": 2854,
+        "median_totalReturnPct": 0.29,
+        "median_annualizedReturnPct": 0.11,
+        "median_maxDrawdownPct": -31.0,
+        "median_sharpe": 0.1,
+        "median_winRatePct": 33.33,
+        "median_profitFactor": 1.096,
+        "positiveStocks": 44
+      }
+    },
+    {
+      "costMultiplier": 2.0,
+      "block": "BLOCK_1",
+      "candidate": "NO_STOP",
+      "metrics": {
+        "stocks": 88,
+        "trades": 2556,
+        "median_totalReturnPct": -10.52,
+        "median_annualizedReturnPct": -4.32,
+        "median_maxDrawdownPct": -46.07,
+        "median_sharpe": 0.101,
+        "median_winRatePct": 35.75,
+        "median_profitFactor": 1.079,
+        "positiveStocks": 31
+      }
+    },
+    {
+      "costMultiplier": 2.0,
+      "block": "BLOCK_1",
+      "candidate": "I2.5_T0",
+      "metrics": {
+        "stocks": 88,
+        "trades": 2702,
+        "median_totalReturnPct": -6.19,
+        "median_annualizedReturnPct": -3.85,
+        "median_maxDrawdownPct": -42.75,
+        "median_sharpe": 0.047,
+        "median_winRatePct": 29.45,
+        "median_profitFactor": 1.057,
+        "positiveStocks": 34
+      }
+    },
+    {
+      "costMultiplier": 2.0,
+      "block": "BLOCK_1",
+      "candidate": "I3_T0",
+      "metrics": {
+        "stocks": 88,
+        "trades": 2681,
+        "median_totalReturnPct": -10.29,
+        "median_annualizedReturnPct": -3.69,
+        "median_maxDrawdownPct": -45.75,
+        "median_sharpe": 0.033,
+        "median_winRatePct": 30.77,
+        "median_profitFactor": 1.062,
+        "positiveStocks": 33
+      }
+    },
+    {
+      "costMultiplier": 2.0,
+      "block": "BLOCK_1",
+      "candidate": "I5_T6",
+      "metrics": {
+        "stocks": 88,
+        "trades": 2704,
+        "median_totalReturnPct": -4.36,
+        "median_annualizedReturnPct": -1.93,
+        "median_maxDrawdownPct": -42.95,
+        "median_sharpe": 0.041,
+        "median_winRatePct": 33.77,
+        "median_profitFactor": 1.077,
+        "positiveStocks": 38
+      }
+    },
+    {
+      "costMultiplier": 2.0,
+      "block": "BLOCK_1",
+      "candidate": "I0_T6",
+      "metrics": {
+        "stocks": 88,
+        "trades": 2691,
+        "median_totalReturnPct": -5.03,
+        "median_annualizedReturnPct": -1.93,
+        "median_maxDrawdownPct": -43.8,
+        "median_sharpe": 0.077,
+        "median_winRatePct": 35.71,
+        "median_profitFactor": 1.086,
+        "positiveStocks": 37
+      }
+    },
+    {
+      "costMultiplier": 2.0,
+      "block": "BLOCK_1",
+      "candidate": "I0_T8",
+      "metrics": {
+        "stocks": 88,
+        "trades": 2647,
+        "median_totalReturnPct": -8.38,
+        "median_annualizedReturnPct": -2.87,
+        "median_maxDrawdownPct": -45.61,
+        "median_sharpe": 0.034,
+        "median_winRatePct": 35.0,
+        "median_profitFactor": 1.007,
+        "positiveStocks": 33
+      }
+    },
+    {
+      "costMultiplier": 2.0,
+      "block": "BLOCK_1",
+      "candidate": "I2_T5",
+      "metrics": {
+        "stocks": 88,
+        "trades": 2809,
+        "median_totalReturnPct": -10.29,
+        "median_annualizedReturnPct": -3.69,
+        "median_maxDrawdownPct": -40.04,
+        "median_sharpe": -0.075,
+        "median_winRatePct": 29.25,
+        "median_profitFactor": 0.953,
+        "positiveStocks": 27
+      }
+    },
+    {
+      "costMultiplier": 2.0,
+      "block": "BLOCK_1",
+      "candidate": "I3.5_T8",
+      "metrics": {
+        "stocks": 88,
+        "trades": 2715,
+        "median_totalReturnPct": -6.42,
+        "median_annualizedReturnPct": -2.64,
+        "median_maxDrawdownPct": -43.8,
+        "median_sharpe": 0.001,
+        "median_winRatePct": 31.98,
+        "median_profitFactor": 1.011,
+        "positiveStocks": 33
+      }
+    },
+    {
+      "costMultiplier": 2.0,
+      "block": "BLOCK_1",
+      "candidate": "I2.5_T6",
+      "metrics": {
+        "stocks": 88,
+        "trades": 2772,
+        "median_totalReturnPct": -9.82,
+        "median_annualizedReturnPct": -2.85,
+        "median_maxDrawdownPct": -41.14,
+        "median_sharpe": -0.012,
+        "median_winRatePct": 31.01,
+        "median_profitFactor": 0.986,
+        "positiveStocks": 35
+      }
+    },
+    {
+      "costMultiplier": 2.0,
+      "block": "BLOCK_2",
+      "candidate": "NO_STOP",
+      "metrics": {
+        "stocks": 88,
+        "trades": 2799,
+        "median_totalReturnPct": -3.29,
+        "median_annualizedReturnPct": -1.17,
+        "median_maxDrawdownPct": -41.7,
+        "median_sharpe": 0.096,
+        "median_winRatePct": 33.33,
+        "median_profitFactor": 1.073,
+        "positiveStocks": 42
+      }
+    },
+    {
+      "costMultiplier": 2.0,
+      "block": "BLOCK_2",
+      "candidate": "I2.5_T0",
+      "metrics": {
+        "stocks": 88,
+        "trades": 2913,
+        "median_totalReturnPct": -4.54,
+        "median_annualizedReturnPct": -1.46,
+        "median_maxDrawdownPct": -37.72,
+        "median_sharpe": 0.04,
+        "median_winRatePct": 28.41,
+        "median_profitFactor": 1.036,
+        "positiveStocks": 38
+      }
+    },
+    {
+      "costMultiplier": 2.0,
+      "block": "BLOCK_2",
+      "candidate": "I3_T0",
+      "metrics": {
+        "stocks": 88,
+        "trades": 2883,
+        "median_totalReturnPct": -4.97,
+        "median_annualizedReturnPct": -1.52,
+        "median_maxDrawdownPct": -39.33,
+        "median_sharpe": 0.026,
+        "median_winRatePct": 28.94,
+        "median_profitFactor": 1.055,
+        "positiveStocks": 41
+      }
+    },
+    {
+      "costMultiplier": 2.0,
+      "block": "BLOCK_2",
+      "candidate": "I5_T6",
+      "metrics": {
+        "stocks": 88,
+        "trades": 2912,
+        "median_totalReturnPct": -9.61,
+        "median_annualizedReturnPct": -3.75,
+        "median_maxDrawdownPct": -42.2,
+        "median_sharpe": -0.042,
+        "median_winRatePct": 33.33,
+        "median_profitFactor": 0.962,
+        "positiveStocks": 34
+      }
+    },
+    {
+      "costMultiplier": 2.0,
+      "block": "BLOCK_2",
+      "candidate": "I0_T6",
+      "metrics": {
+        "stocks": 88,
+        "trades": 2900,
+        "median_totalReturnPct": -10.45,
+        "median_annualizedReturnPct": -3.75,
+        "median_maxDrawdownPct": -43.09,
+        "median_sharpe": -0.042,
+        "median_winRatePct": 33.33,
+        "median_profitFactor": 0.973,
+        "positiveStocks": 34
+      }
+    },
+    {
+      "costMultiplier": 2.0,
+      "block": "BLOCK_2",
+      "candidate": "I0_T8",
+      "metrics": {
+        "stocks": 88,
+        "trades": 2862,
+        "median_totalReturnPct": -8.39,
+        "median_annualizedReturnPct": -3.52,
+        "median_maxDrawdownPct": -43.55,
+        "median_sharpe": -0.011,
+        "median_winRatePct": 33.33,
+        "median_profitFactor": 1.007,
+        "positiveStocks": 34
+      }
+    },
+    {
+      "costMultiplier": 2.0,
+      "block": "BLOCK_2",
+      "candidate": "I2_T5",
+      "metrics": {
+        "stocks": 88,
+        "trades": 3028,
+        "median_totalReturnPct": -11.91,
+        "median_annualizedReturnPct": -3.71,
+        "median_maxDrawdownPct": -35.66,
+        "median_sharpe": -0.059,
+        "median_winRatePct": 29.8,
+        "median_profitFactor": 0.92,
+        "positiveStocks": 27
+      }
+    },
+    {
+      "costMultiplier": 2.0,
+      "block": "BLOCK_2",
+      "candidate": "I3.5_T8",
+      "metrics": {
+        "stocks": 88,
+        "trades": 2916,
+        "median_totalReturnPct": -9.97,
+        "median_annualizedReturnPct": -3.52,
+        "median_maxDrawdownPct": -40.11,
+        "median_sharpe": -0.043,
+        "median_winRatePct": 31.01,
+        "median_profitFactor": 0.98,
+        "positiveStocks": 32
+      }
+    },
+    {
+      "costMultiplier": 2.0,
+      "block": "BLOCK_2",
+      "candidate": "I2.5_T6",
+      "metrics": {
+        "stocks": 88,
+        "trades": 2973,
+        "median_totalReturnPct": -13.07,
+        "median_annualizedReturnPct": -3.26,
+        "median_maxDrawdownPct": -37.15,
+        "median_sharpe": -0.056,
+        "median_winRatePct": 31.41,
+        "median_profitFactor": 0.95,
+        "positiveStocks": 30
+      }
+    },
+    {
+      "costMultiplier": 2.0,
+      "block": "BLOCK_3",
+      "candidate": "NO_STOP",
+      "metrics": {
+        "stocks": 88,
+        "trades": 2827,
+        "median_totalReturnPct": -4.81,
+        "median_annualizedReturnPct": -1.67,
+        "median_maxDrawdownPct": -39.34,
+        "median_sharpe": 0.035,
+        "median_winRatePct": 34.7,
+        "median_profitFactor": 1.007,
+        "positiveStocks": 38
+      }
+    },
+    {
+      "costMultiplier": 2.0,
+      "block": "BLOCK_3",
+      "candidate": "I2.5_T0",
+      "metrics": {
+        "stocks": 88,
+        "trades": 2940,
+        "median_totalReturnPct": -3.74,
+        "median_annualizedReturnPct": -0.98,
+        "median_maxDrawdownPct": -35.05,
+        "median_sharpe": 0.034,
+        "median_winRatePct": 30.25,
+        "median_profitFactor": 0.977,
+        "positiveStocks": 38
+      }
+    },
+    {
+      "costMultiplier": 2.0,
+      "block": "BLOCK_3",
+      "candidate": "I3_T0",
+      "metrics": {
+        "stocks": 88,
+        "trades": 2911,
+        "median_totalReturnPct": -5.81,
+        "median_annualizedReturnPct": -1.74,
+        "median_maxDrawdownPct": -35.41,
+        "median_sharpe": 0.033,
+        "median_winRatePct": 31.62,
+        "median_profitFactor": 1.014,
+        "positiveStocks": 38
+      }
+    },
+    {
+      "costMultiplier": 2.0,
+      "block": "BLOCK_3",
+      "candidate": "I5_T6",
+      "metrics": {
+        "stocks": 88,
+        "trades": 2916,
+        "median_totalReturnPct": -6.19,
+        "median_annualizedReturnPct": -2.7,
+        "median_maxDrawdownPct": -36.91,
+        "median_sharpe": 0.043,
+        "median_winRatePct": 33.91,
+        "median_profitFactor": 1.003,
+        "positiveStocks": 37
+      }
+    },
+    {
+      "costMultiplier": 2.0,
+      "block": "BLOCK_3",
+      "candidate": "I0_T6",
+      "metrics": {
+        "stocks": 88,
+        "trades": 2907,
+        "median_totalReturnPct": -6.79,
+        "median_annualizedReturnPct": -2.31,
+        "median_maxDrawdownPct": -36.92,
+        "median_sharpe": 0.058,
+        "median_winRatePct": 33.91,
+        "median_profitFactor": 1.034,
+        "positiveStocks": 37
+      }
+    },
+    {
+      "costMultiplier": 2.0,
+      "block": "BLOCK_3",
+      "candidate": "I0_T8",
+      "metrics": {
+        "stocks": 88,
+        "trades": 2866,
+        "median_totalReturnPct": -4.11,
+        "median_annualizedReturnPct": -2.2,
+        "median_maxDrawdownPct": -35.58,
+        "median_sharpe": 0.052,
+        "median_winRatePct": 34.87,
+        "median_profitFactor": 1.076,
+        "positiveStocks": 38
+      }
+    },
+    {
+      "costMultiplier": 2.0,
+      "block": "BLOCK_3",
+      "candidate": "I2_T5",
+      "metrics": {
+        "stocks": 88,
+        "trades": 3049,
+        "median_totalReturnPct": -7.11,
+        "median_annualizedReturnPct": -3.17,
+        "median_maxDrawdownPct": -34.3,
+        "median_sharpe": -0.017,
+        "median_winRatePct": 29.79,
+        "median_profitFactor": 0.97,
+        "positiveStocks": 35
+      }
+    },
+    {
+      "costMultiplier": 2.0,
+      "block": "BLOCK_3",
+      "candidate": "I3.5_T8",
+      "metrics": {
+        "stocks": 88,
+        "trades": 2914,
+        "median_totalReturnPct": -6.35,
+        "median_annualizedReturnPct": -2.12,
+        "median_maxDrawdownPct": -35.42,
+        "median_sharpe": 0.045,
+        "median_winRatePct": 31.96,
+        "median_profitFactor": 1.051,
+        "positiveStocks": 36
+      }
+    },
+    {
+      "costMultiplier": 2.0,
+      "block": "BLOCK_3",
+      "candidate": "I2.5_T6",
+      "metrics": {
+        "stocks": 88,
+        "trades": 2994,
+        "median_totalReturnPct": -9.05,
+        "median_annualizedReturnPct": -2.51,
+        "median_maxDrawdownPct": -35.84,
+        "median_sharpe": -0.027,
+        "median_winRatePct": 30.91,
+        "median_profitFactor": 0.965,
+        "positiveStocks": 33
+      }
+    },
+    {
+      "costMultiplier": 2.0,
+      "block": "BLOCK_4",
+      "candidate": "NO_STOP",
+      "metrics": {
+        "stocks": 88,
+        "trades": 2734,
+        "median_totalReturnPct": -4.17,
+        "median_annualizedReturnPct": -0.84,
+        "median_maxDrawdownPct": -35.72,
+        "median_sharpe": 0.092,
+        "median_winRatePct": 35.48,
+        "median_profitFactor": 1.133,
+        "positiveStocks": 43
+      }
+    },
+    {
+      "costMultiplier": 2.0,
+      "block": "BLOCK_4",
+      "candidate": "I2.5_T0",
+      "metrics": {
+        "stocks": 88,
+        "trades": 2822,
+        "median_totalReturnPct": -2.29,
+        "median_annualizedReturnPct": -0.74,
+        "median_maxDrawdownPct": -33.93,
+        "median_sharpe": 0.103,
+        "median_winRatePct": 31.37,
+        "median_profitFactor": 1.113,
+        "positiveStocks": 42
+      }
+    },
+    {
+      "costMultiplier": 2.0,
+      "block": "BLOCK_4",
+      "candidate": "I3_T0",
+      "metrics": {
+        "stocks": 88,
+        "trades": 2800,
+        "median_totalReturnPct": -2.5,
+        "median_annualizedReturnPct": -0.74,
+        "median_maxDrawdownPct": -34.36,
+        "median_sharpe": 0.082,
+        "median_winRatePct": 32.38,
+        "median_profitFactor": 1.137,
+        "positiveStocks": 43
+      }
+    },
+    {
+      "costMultiplier": 2.0,
+      "block": "BLOCK_4",
+      "candidate": "I5_T6",
+      "metrics": {
+        "stocks": 88,
+        "trades": 2794,
+        "median_totalReturnPct": -1.38,
+        "median_annualizedReturnPct": -0.47,
+        "median_maxDrawdownPct": -33.61,
+        "median_sharpe": 0.065,
+        "median_winRatePct": 33.33,
+        "median_profitFactor": 1.115,
+        "positiveStocks": 43
+      }
+    },
+    {
+      "costMultiplier": 2.0,
+      "block": "BLOCK_4",
+      "candidate": "I0_T6",
+      "metrics": {
+        "stocks": 88,
+        "trades": 2790,
+        "median_totalReturnPct": 0.69,
+        "median_annualizedReturnPct": 0.15,
+        "median_maxDrawdownPct": -33.55,
+        "median_sharpe": 0.118,
+        "median_winRatePct": 33.98,
+        "median_profitFactor": 1.13,
+        "positiveStocks": 45
+      }
+    },
+    {
+      "costMultiplier": 2.0,
+      "block": "BLOCK_4",
+      "candidate": "I0_T8",
+      "metrics": {
+        "stocks": 88,
+        "trades": 2760,
+        "median_totalReturnPct": -4.25,
+        "median_annualizedReturnPct": -0.75,
+        "median_maxDrawdownPct": -35.97,
+        "median_sharpe": 0.081,
+        "median_winRatePct": 34.31,
+        "median_profitFactor": 1.086,
+        "positiveStocks": 41
+      }
+    },
+    {
+      "costMultiplier": 2.0,
+      "block": "BLOCK_4",
+      "candidate": "I2_T5",
+      "metrics": {
+        "stocks": 88,
+        "trades": 2911,
+        "median_totalReturnPct": -6.86,
+        "median_annualizedReturnPct": -2.52,
+        "median_maxDrawdownPct": -30.16,
+        "median_sharpe": -0.019,
+        "median_winRatePct": 30.54,
+        "median_profitFactor": 0.952,
+        "positiveStocks": 39
+      }
+    },
+    {
+      "costMultiplier": 2.0,
+      "block": "BLOCK_4",
+      "candidate": "I3.5_T8",
+      "metrics": {
+        "stocks": 88,
+        "trades": 2799,
+        "median_totalReturnPct": -4.71,
+        "median_annualizedReturnPct": -1.08,
+        "median_maxDrawdownPct": -34.74,
+        "median_sharpe": 0.05,
+        "median_winRatePct": 32.59,
+        "median_profitFactor": 1.074,
+        "positiveStocks": 42
+      }
+    },
+    {
+      "costMultiplier": 2.0,
+      "block": "BLOCK_4",
+      "candidate": "I2.5_T6",
+      "metrics": {
+        "stocks": 88,
+        "trades": 2854,
+        "median_totalReturnPct": -4.81,
+        "median_annualizedReturnPct": -1.04,
+        "median_maxDrawdownPct": -32.77,
+        "median_sharpe": 0.036,
+        "median_winRatePct": 32.19,
+        "median_profitFactor": 1.021,
+        "positiveStocks": 39
+      }
+    }
+  ],
+  "stockAudit": [
+    {
+      "code": "601628",
+      "status": "ELIGIBLE",
+      "bars": 4846,
+      "blocks": [
+        [
+          "2007-01-09",
+          "2012-01-10"
+        ],
+        [
+          "2012-01-11",
+          "2017-01-06"
+        ],
+        [
+          "2017-01-09",
+          "2021-12-29"
+        ],
+        [
+          "2021-12-30",
+          "2026-12-30"
+        ]
+      ]
+    },
+    {
+      "code": "601601",
+      "status": "ELIGIBLE",
+      "bars": 4526,
+      "blocks": [
+        [
+          "2007-12-25",
+          "2013-01-09"
+        ],
+        [
+          "2013-01-10",
+          "2017-09-01"
+        ],
+        [
+          "2017-09-04",
+          "2022-05-05"
+        ],
+        [
+          "2022-05-06",
+          "2026-12-30"
+        ]
+      ]
+    },
+    {
+      "code": "601318",
+      "status": "ELIGIBLE",
+      "bars": 3642,
+      "blocks": [
+        [
+          "2007-04-09",
+          "2015-09-30"
+        ],
+        [
+          "2015-10-08",
+          "2019-07-01"
+        ],
+        [
+          "2019-07-02",
+          "2023-03-30"
+        ],
+        [
+          "2023-03-31",
+          "2026-12-30"
+        ]
+      ]
+    },
+    {
+      "code": "601225",
+      "status": "ELIGIBLE",
+      "bars": 3142,
+      "blocks": [
+        [
+          "2014-01-28",
+          "2017-04-20"
+        ],
+        [
+          "2017-04-21",
+          "2020-07-10"
+        ],
+        [
+          "2020-07-13",
+          "2023-09-28"
+        ],
+        [
+          "2023-10-09",
+          "2026-12-30"
+        ]
+      ]
+    },
+    {
+      "code": "600905",
+      "status": "ELIGIBLE",
+      "bars": 1349,
+      "blocks": [
+        [
+          "2021-06-10",
+          "2022-10-31"
+        ],
+        [
+          "2022-11-01",
+          "2024-03-20"
+        ],
+        [
+          "2024-03-21",
+          "2025-08-11"
+        ],
+        [
+          "2025-08-12",
+          "2026-12-30"
+        ]
+      ]
+    },
+    {
+      "code": "600050",
+      "status": "ELIGIBLE",
+      "bars": 5745,
+      "blocks": [
+        [
+          "2002-10-09",
+          "2008-11-05"
+        ],
+        [
+          "2008-11-06",
+          "2014-10-17"
+        ],
+        [
+          "2014-10-20",
+          "2021-01-26"
+        ],
+        [
+          "2021-01-27",
+          "2026-12-30"
+        ]
+      ]
+    },
+    {
+      "code": "600886",
+      "status": "ELIGIBLE",
+      "bars": 7227,
+      "blocks": [
+        [
+          "1996-01-18",
+          "2003-11-20"
+        ],
+        [
+          "2003-11-21",
+          "2011-11-03"
+        ],
+        [
+          "2011-11-04",
+          "2019-07-19"
+        ],
+        [
+          "2019-07-22",
+          "2026-12-30"
+        ]
+      ]
+    },
+    {
+      "code": "000983",
+      "status": "ELIGIBLE",
+      "bars": 6351,
+      "blocks": [
+        [
+          "2000-07-26",
+          "2007-04-20"
+        ],
+        [
+          "2007-04-23",
+          "2013-11-26"
+        ],
+        [
+          "2013-11-27",
+          "2020-06-01"
+        ],
+        [
+          "2020-06-02",
+          "2026-12-30"
+        ]
+      ]
+    },
+    {
+      "code": "600015",
+      "status": "ELIGIBLE",
+      "bars": 5560,
+      "blocks": [
+        [
+          "2003-09-12",
+          "2009-09-28"
+        ],
+        [
+          "2009-09-29",
+          "2015-07-22"
+        ],
+        [
+          "2015-07-23",
+          "2021-04-08"
+        ],
+        [
+          "2021-04-09",
+          "2026-12-30"
+        ]
+      ]
+    },
+    {
+      "code": "600036",
+      "status": "ELIGIBLE",
+      "bars": 5932,
+      "blocks": [
+        [
+          "2002-04-09",
+          "2008-08-01"
+        ],
+        [
+          "2008-08-04",
+          "2014-10-14"
+        ],
+        [
+          "2014-10-15",
+          "2020-11-19"
+        ],
+        [
+          "2020-11-20",
+          "2026-12-30"
+        ]
+      ]
+    },
+    {
+      "code": "601898",
+      "status": "ELIGIBLE",
+      "bars": 4584,
+      "blocks": [
+        [
+          "2008-02-01",
+          "2012-11-05"
+        ],
+        [
+          "2012-11-06",
+          "2017-07-24"
+        ],
+        [
+          "2017-07-25",
+          "2022-04-12"
+        ],
+        [
+          "2022-04-13",
+          "2026-12-30"
+        ]
+      ]
+    },
+    {
+      "code": "603019",
+      "status": "ELIGIBLE",
+      "bars": 2928,
+      "blocks": [
+        [
+          "2014-11-06",
+          "2017-11-23"
+        ],
+        [
+          "2017-11-24",
+          "2020-12-02"
+        ],
+        [
+          "2020-12-03",
+          "2023-12-07"
+        ],
+        [
+          "2023-12-08",
+          "2026-12-30"
+        ]
+      ]
+    },
+    {
+      "code": "688041",
+      "status": "ELIGIBLE",
+      "bars": 1053,
+      "blocks": [
+        [
+          "2022-08-12",
+          "2023-09-08"
+        ],
+        [
+          "2023-09-11",
+          "2024-10-17"
+        ],
+        [
+          "2024-10-18",
+          "2025-12-01"
+        ],
+        [
+          "2025-12-02",
+          "2026-12-30"
+        ]
+      ]
+    },
+    {
+      "code": "000651",
+      "status": "ELIGIBLE",
+      "bars": 7081,
+      "blocks": [
+        [
+          "1996-11-18",
+          "2004-04-16"
+        ],
+        [
+          "2004-04-19",
+          "2011-09-28"
+        ],
+        [
+          "2011-09-29",
+          "2019-09-09"
+        ],
+        [
+          "2019-09-10",
+          "2026-12-30"
+        ]
+      ]
+    },
+    {
+      "code": "601398",
+      "status": "ELIGIBLE",
+      "bars": 4883,
+      "blocks": [
+        [
+          "2006-10-27",
+          "2011-11-28"
+        ],
+        [
+          "2011-11-30",
+          "2016-12-12"
+        ],
+        [
+          "2016-12-13",
+          "2021-12-16"
+        ],
+        [
+          "2021-12-17",
+          "2026-12-30"
+        ]
+      ]
+    },
+    {
+      "code": "601288",
+      "status": "ELIGIBLE",
+      "bars": 3995,
+      "blocks": [
+        [
+          "2010-07-15",
+          "2014-09-01"
+        ],
+        [
+          "2014-09-02",
+          "2018-10-10"
+        ],
+        [
+          "2018-10-11",
+          "2022-11-17"
+        ],
+        [
+          "2022-11-18",
+          "2026-12-30"
+        ]
+      ]
+    },
+    {
+      "code": "000858",
+      "status": "ELIGIBLE",
+      "bars": 6819,
+      "blocks": [
+        [
+          "1998-04-27",
+          "2005-06-14"
+        ],
+        [
+          "2005-06-15",
+          "2012-09-14"
+        ],
+        [
+          "2012-09-17",
+          "2019-12-18"
+        ],
+        [
+          "2019-12-19",
+          "2026-12-30"
+        ]
+      ]
+    },
+    {
+      "code": "601528",
+      "status": "ELIGIBLE",
+      "bars": 1339,
+      "blocks": [
+        [
+          "2021-06-25",
+          "2022-11-10"
+        ],
+        [
+          "2022-11-11",
+          "2024-03-28"
+        ],
+        [
+          "2024-03-29",
+          "2025-08-13"
+        ],
+        [
+          "2025-08-14",
+          "2026-12-30"
+        ]
+      ]
+    },
+    {
+      "code": "601988",
+      "status": "ELIGIBLE",
+      "bars": 4081,
+      "blocks": [
+        [
+          "2006-07-05",
+          "2013-11-18"
+        ],
+        [
+          "2013-11-19",
+          "2018-08-01"
+        ],
+        [
+          "2018-08-02",
+          "2022-10-19"
+        ],
+        [
+          "2022-10-20",
+          "2026-12-30"
+        ]
+      ]
+    },
+    {
+      "code": "000568",
+      "status": "ELIGIBLE",
+      "bars": 7807,
+      "blocks": [
+        [
+          "1994-05-09",
+          "2002-06-11"
+        ],
+        [
+          "2002-06-12",
+          "2010-10-19"
+        ],
+        [
+          "2010-10-20",
+          "2018-12-12"
+        ],
+        [
+          "2018-12-13",
+          "2026-12-30"
+        ]
+      ]
+    },
+    {
+      "code": "600887",
+      "status": "ELIGIBLE",
+      "bars": 7368,
+      "blocks": [
+        [
+          "1996-03-12",
+          "2003-11-07"
+        ],
+        [
+          "2003-11-10",
+          "2011-09-13"
+        ],
+        [
+          "2011-09-14",
+          "2019-05-30"
+        ],
+        [
+          "2019-05-31",
+          "2026-12-30"
+        ]
+      ]
+    },
+    {
+      "code": "601088",
+      "status": "ELIGIBLE",
+      "bars": 3165,
+      "blocks": [
+        [
+          "2007-10-09",
+          "2012-04-18"
+        ],
+        [
+          "2012-04-19",
+          "2020-06-04"
+        ],
+        [
+          "2020-06-05",
+          "2023-09-07"
+        ],
+        [
+          "2023-09-08",
+          "2026-12-30"
+        ]
+      ]
+    },
+    {
+      "code": "601939",
+      "status": "ELIGIBLE",
+      "bars": 3360,
+      "blocks": [
+        [
+          "2007-09-25",
+          "2016-08-12"
+        ],
+        [
+          "2016-08-15",
+          "2020-01-23"
+        ],
+        [
+          "2020-02-03",
+          "2023-07-14"
+        ],
+        [
+          "2023-07-17",
+          "2026-12-30"
+        ]
+      ]
+    },
+    {
+      "code": "601187",
+      "status": "ELIGIBLE",
+      "bars": 1501,
+      "blocks": [
+        [
+          "2020-10-27",
+          "2022-05-13"
+        ],
+        [
+          "2022-05-16",
+          "2023-11-24"
+        ],
+        [
+          "2023-11-27",
+          "2025-06-18"
+        ],
+        [
+          "2025-06-19",
+          "2026-12-30"
+        ]
+      ]
+    },
+    {
+      "code": "600348",
+      "status": "ELIGIBLE",
+      "bars": 5624,
+      "blocks": [
+        [
+          "2003-08-21",
+          "2009-08-03"
+        ],
+        [
+          "2009-08-04",
+          "2015-06-05"
+        ],
+        [
+          "2015-06-08",
+          "2021-03-16"
+        ],
+        [
+          "2021-03-17",
+          "2026-12-30"
+        ]
+      ]
+    },
+    {
+      "code": "000157",
+      "status": "ELIGIBLE",
+      "bars": 6223,
+      "blocks": [
+        [
+          "2000-10-12",
+          "2007-06-28"
+        ],
+        [
+          "2007-06-29",
+          "2014-03-14"
+        ],
+        [
+          "2014-03-17",
+          "2020-07-31"
+        ],
+        [
+          "2020-08-03",
+          "2026-12-30"
+        ]
+      ]
+    },
+    {
+      "code": "600039",
+      "status": "ELIGIBLE",
+      "bars": 5628,
+      "blocks": [
+        [
+          "2003-03-25",
+          "2009-04-15"
+        ],
+        [
+          "2009-04-16",
+          "2015-05-04"
+        ],
+        [
+          "2015-05-05",
+          "2021-02-26"
+        ],
+        [
+          "2021-03-01",
+          "2026-12-30"
+        ]
+      ]
+    },
+    {
+      "code": "600900",
+      "status": "ELIGIBLE",
+      "bars": 5192,
+      "blocks": [
+        [
+          "2003-11-18",
+          "2010-06-10"
+        ],
+        [
+          "2010-06-11",
+          "2016-04-08"
+        ],
+        [
+          "2016-04-11",
+          "2021-08-05"
+        ],
+        [
+          "2021-08-06",
+          "2026-12-30"
+        ]
+      ]
+    },
+    {
+      "code": "601728",
+      "status": "ELIGIBLE",
+      "bars": 1299,
+      "blocks": [
+        [
+          "2021-08-20",
+          "2022-12-22"
+        ],
+        [
+          "2022-12-23",
+          "2024-04-29"
+        ],
+        [
+          "2024-04-30",
+          "2025-08-27"
+        ],
+        [
+          "2025-08-28",
+          "2026-12-30"
+        ]
+      ]
+    },
+    {
+      "code": "600938",
+      "status": "ELIGIBLE",
+      "bars": 1140,
+      "blocks": [
+        [
+          "2022-04-21",
+          "2023-06-21"
+        ],
+        [
+          "2023-06-26",
+          "2024-08-22"
+        ],
+        [
+          "2024-08-23",
+          "2025-10-30"
+        ],
+        [
+          "2025-10-31",
+          "2026-12-30"
+        ]
+      ]
+    },
+    {
+      "code": "600011",
+      "status": "ELIGIBLE",
+      "bars": 5706,
+      "blocks": [
+        [
+          "2001-12-06",
+          "2009-04-27"
+        ],
+        [
+          "2009-04-28",
+          "2015-04-08"
+        ],
+        [
+          "2015-04-09",
+          "2021-02-09"
+        ],
+        [
+          "2021-02-10",
+          "2026-12-30"
+        ]
+      ]
+    },
+    {
+      "code": "601857",
+      "status": "ELIGIBLE",
+      "bars": 4648,
+      "blocks": [
+        [
+          "2007-11-05",
+          "2012-08-21"
+        ],
+        [
+          "2012-08-22",
+          "2017-06-08"
+        ],
+        [
+          "2017-06-09",
+          "2022-03-17"
+        ],
+        [
+          "2022-03-18",
+          "2026-12-30"
+        ]
+      ]
+    },
+    {
+      "code": "600795",
+      "status": "ELIGIBLE",
+      "bars": 7050,
+      "blocks": [
+        [
+          "1997-03-18",
+          "2004-08-02"
+        ],
+        [
+          "2004-08-03",
+          "2012-03-20"
+        ],
+        [
+          "2012-03-21",
+          "2019-09-23"
+        ],
+        [
+          "2019-09-24",
+          "2026-12-30"
+        ]
+      ]
+    },
+    {
+      "code": "601668",
+      "status": "ELIGIBLE",
+      "bars": 3269,
+      "blocks": [
+        [
+          "2009-07-29",
+          "2016-11-25"
+        ],
+        [
+          "2016-11-28",
+          "2020-04-03"
+        ],
+        [
+          "2020-04-07",
+          "2023-08-16"
+        ],
+        [
+          "2023-08-17",
+          "2026-12-30"
+        ]
+      ]
+    },
+    {
+      "code": "600025",
+      "status": "ELIGIBLE",
+      "bars": 2194,
+      "blocks": [
+        [
+          "2017-12-15",
+          "2020-03-19"
+        ],
+        [
+          "2020-03-20",
+          "2022-06-24"
+        ],
+        [
+          "2022-06-27",
+          "2024-09-25"
+        ],
+        [
+          "2024-09-26",
+          "2026-12-30"
+        ]
+      ]
+    },
+    {
+      "code": "600941",
+      "status": "ELIGIBLE",
+      "bars": 1209,
+      "blocks": [
+        [
+          "2022-01-05",
+          "2023-04-04"
+        ],
+        [
+          "2023-04-06",
+          "2024-07-04"
+        ],
+        [
+          "2024-07-05",
+          "2025-09-29"
+        ],
+        [
+          "2025-09-30",
+          "2026-12-30"
+        ]
+      ]
+    },
+    {
+      "code": "000552",
+      "status": "ELIGIBLE",
+      "bars": 6654,
+      "blocks": [
+        [
+          "1994-01-06",
+          "2003-12-18"
+        ],
+        [
+          "2004-01-29",
+          "2013-03-07"
+        ],
+        [
+          "2013-03-08",
+          "2020-01-16"
+        ],
+        [
+          "2020-01-17",
+          "2026-12-30"
+        ]
+      ]
+    },
+    {
+      "code": "600740",
+      "status": "ELIGIBLE",
+      "bars": 7148,
+      "blocks": [
+        [
+          "1996-08-08",
+          "2004-02-05"
+        ],
+        [
+          "2004-02-06",
+          "2011-08-15"
+        ],
+        [
+          "2011-08-16",
+          "2019-08-16"
+        ],
+        [
+          "2019-08-19",
+          "2026-12-30"
+        ]
+      ]
+    },
+    {
+      "code": "688036",
+      "status": "ELIGIBLE",
+      "bars": 1758,
+      "blocks": [
+        [
+          "2019-09-30",
+          "2021-07-23"
+        ],
+        [
+          "2021-07-26",
+          "2023-05-18"
+        ],
+        [
+          "2023-05-19",
+          "2025-03-12"
+        ],
+        [
+          "2025-03-13",
+          "2026-12-30"
+        ]
+      ]
+    },
+    {
+      "code": "603296",
+      "status": "ELIGIBLE",
+      "bars": 824,
+      "blocks": [
+        [
+          "2023-08-08",
+          "2024-06-17"
+        ],
+        [
+          "2024-06-18",
+          "2025-04-22"
+        ],
+        [
+          "2025-04-23",
+          "2026-03-02"
+        ],
+        [
+          "2026-03-03",
+          "2026-12-30"
+        ]
+      ]
+    },
+    {
+      "code": "002475",
+      "status": "ELIGIBLE",
+      "bars": 3927,
+      "blocks": [
+        [
+          "2010-09-15",
+          "2014-10-27"
+        ],
+        [
+          "2014-10-28",
+          "2018-11-27"
+        ],
+        [
+          "2018-11-28",
+          "2022-12-12"
+        ],
+        [
+          "2022-12-13",
+          "2026-12-30"
+        ]
+      ]
+    },
+    {
+      "code": "601319",
+      "status": "ELIGIBLE",
+      "bars": 1971,
+      "blocks": [
+        [
+          "2018-11-16",
+          "2020-11-26"
+        ],
+        [
+          "2020-11-27",
+          "2022-12-07"
+        ],
+        [
+          "2022-12-08",
+          "2024-12-18"
+        ],
+        [
+          "2024-12-19",
+          "2026-12-30"
+        ]
+      ]
+    },
+    {
+      "code": "601336",
+      "status": "ELIGIBLE",
+      "bars": 3625,
+      "blocks": [
+        [
+          "2011-12-16",
+          "2015-10-26"
+        ],
+        [
+          "2015-10-27",
+          "2019-07-11"
+        ],
+        [
+          "2019-07-12",
+          "2023-04-06"
+        ],
+        [
+          "2023-04-07",
+          "2026-12-30"
+        ]
+      ]
+    },
+    {
+      "code": "601658",
+      "status": "ELIGIBLE",
+      "bars": 1712,
+      "blocks": [
+        [
+          "2019-12-10",
+          "2021-09-09"
+        ],
+        [
+          "2021-09-10",
+          "2023-06-20"
+        ],
+        [
+          "2023-06-21",
+          "2025-03-28"
+        ],
+        [
+          "2025-03-31",
+          "2026-12-30"
+        ]
+      ]
+    },
+    {
+      "code": "002736",
+      "status": "ELIGIBLE",
+      "bars": 2901,
+      "blocks": [
+        [
+          "2014-12-29",
+          "2017-12-26"
+        ],
+        [
+          "2017-12-27",
+          "2020-12-21"
+        ],
+        [
+          "2020-12-22",
+          "2023-12-18"
+        ],
+        [
+          "2023-12-19",
+          "2026-12-30"
+        ]
+      ]
+    },
+    {
+      "code": "601229",
+      "status": "ELIGIBLE",
+      "bars": 2460,
+      "blocks": [
+        [
+          "2016-11-16",
+          "2019-05-27"
+        ],
+        [
+          "2019-05-28",
+          "2021-12-03"
+        ],
+        [
+          "2021-12-06",
+          "2024-06-20"
+        ],
+        [
+          "2024-06-21",
+          "2026-12-30"
+        ]
+      ]
+    },
+    {
+      "code": "601825",
+      "status": "ELIGIBLE",
+      "bars": 1300,
+      "blocks": [
+        [
+          "2021-08-19",
+          "2022-12-21"
+        ],
+        [
+          "2022-12-22",
+          "2024-04-26"
+        ],
+        [
+          "2024-04-29",
+          "2025-08-27"
+        ],
+        [
+          "2025-08-28",
+          "2026-12-30"
+        ]
+      ]
+    },
+    {
+      "code": "600930",
+      "status": "ELIGIBLE",
+      "bars": 356,
+      "blocks": [
+        [
+          "2025-07-16",
+          "2025-11-25"
+        ],
+        [
+          "2025-11-26",
+          "2026-04-10"
+        ],
+        [
+          "2026-04-13",
+          "2026-08-19"
+        ],
+        [
+          "2026-08-20",
+          "2026-12-30"
+        ]
+      ]
+    },
+    {
+      "code": "601868",
+      "status": "ELIGIBLE",
+      "bars": 1274,
+      "blocks": [
+        [
+          "2021-09-28",
+          "2023-01-18"
+        ],
+        [
+          "2023-01-19",
+          "2024-05-20"
+        ],
+        [
+          "2024-05-21",
+          "2025-09-05"
+        ],
+        [
+          "2025-09-08",
+          "2026-12-30"
+        ]
+      ]
+    },
+    {
+      "code": "601138",
+      "status": "ELIGIBLE",
+      "bars": 2079,
+      "blocks": [
+        [
+          "2018-06-08",
+          "2020-07-28"
+        ],
+        [
+          "2020-07-29",
+          "2022-09-15"
+        ],
+        [
+          "2022-09-16",
+          "2024-11-11"
+        ],
+        [
+          "2024-11-12",
+          "2026-12-30"
+        ]
+      ]
+    },
+    {
+      "code": "688017",
+      "status": "ELIGIBLE",
+      "bars": 1537,
+      "blocks": [
+        [
+          "2020-08-28",
+          "2022-03-30"
+        ],
+        [
+          "2022-03-31",
+          "2023-10-31"
+        ],
+        [
+          "2023-11-01",
+          "2025-06-05"
+        ],
+        [
+          "2025-06-06",
+          "2026-12-30"
+        ]
+      ]
+    },
+    {
+      "code": "300604",
+      "status": "ELIGIBLE",
+      "bars": 2349,
+      "blocks": [
+        [
+          "2017-04-17",
+          "2019-09-06"
+        ],
+        [
+          "2019-09-09",
+          "2022-02-28"
+        ],
+        [
+          "2022-03-01",
+          "2024-07-30"
+        ],
+        [
+          "2024-07-31",
+          "2026-12-30"
+        ]
+      ]
+    },
+    {
+      "code": "688012",
+      "status": "ELIGIBLE",
+      "bars": 1798,
+      "blocks": [
+        [
+          "2019-07-22",
+          "2021-05-28"
+        ],
+        [
+          "2021-05-31",
+          "2023-04-03"
+        ],
+        [
+          "2023-04-04",
+          "2025-02-13"
+        ],
+        [
+          "2025-02-14",
+          "2026-12-30"
+        ]
+      ]
+    },
+    {
+      "code": "688008",
+      "status": "ELIGIBLE",
+      "bars": 1807,
+      "blocks": [
+        [
+          "2019-07-22",
+          "2021-06-01"
+        ],
+        [
+          "2021-06-02",
+          "2023-04-11"
+        ],
+        [
+          "2023-04-12",
+          "2025-02-24"
+        ],
+        [
+          "2025-02-25",
+          "2026-12-30"
+        ]
+      ]
+    },
+    {
+      "code": "603501",
+      "status": "ELIGIBLE",
+      "bars": 2177,
+      "blocks": [
+        [
+          "2017-05-04",
+          "2020-04-08"
+        ],
+        [
+          "2020-04-09",
+          "2022-07-06"
+        ],
+        [
+          "2022-07-07",
+          "2024-10-08"
+        ],
+        [
+          "2024-10-09",
+          "2026-12-30"
+        ]
+      ]
+    },
+    {
+      "code": "002371",
+      "status": "ELIGIBLE",
+      "bars": 3999,
+      "blocks": [
+        [
+          "2010-03-16",
+          "2014-05-19"
+        ],
+        [
+          "2014-05-20",
+          "2018-10-08"
+        ],
+        [
+          "2018-10-09",
+          "2022-11-16"
+        ],
+        [
+          "2022-11-17",
+          "2026-12-30"
+        ]
+      ]
+    },
+    {
+      "code": "002938",
+      "status": "ELIGIBLE",
+      "bars": 2008,
+      "blocks": [
+        [
+          "2018-09-18",
+          "2020-10-19"
+        ],
+        [
+          "2020-10-20",
+          "2022-11-10"
+        ],
+        [
+          "2022-11-11",
+          "2024-12-05"
+        ],
+        [
+          "2024-12-06",
+          "2026-12-30"
+        ]
+      ]
+    },
+    {
+      "code": "601699",
+      "status": "ELIGIBLE",
+      "bars": 4892,
+      "blocks": [
+        [
+          "2006-09-22",
+          "2011-10-25"
+        ],
+        [
+          "2011-10-26",
+          "2016-12-05"
+        ],
+        [
+          "2016-12-06",
+          "2021-12-14"
+        ],
+        [
+          "2021-12-15",
+          "2026-12-30"
+        ]
+      ]
+    },
+    {
+      "code": "601991",
+      "status": "ELIGIBLE",
+      "bars": 4827,
+      "blocks": [
+        [
+          "2006-12-20",
+          "2012-01-10"
+        ],
+        [
+          "2012-01-11",
+          "2017-01-20"
+        ],
+        [
+          "2017-01-23",
+          "2022-01-06"
+        ],
+        [
+          "2022-01-07",
+          "2026-12-30"
+        ]
+      ]
+    },
+    {
+      "code": "600985",
+      "status": "ELIGIBLE",
+      "bars": 5232,
+      "blocks": [
+        [
+          "2004-04-28",
+          "2009-11-05"
+        ],
+        [
+          "2009-11-06",
+          "2015-09-29"
+        ],
+        [
+          "2015-09-30",
+          "2021-08-06"
+        ],
+        [
+          "2021-08-09",
+          "2026-12-30"
+        ]
+      ]
+    },
+    {
+      "code": "002049",
+      "status": "ELIGIBLE",
+      "bars": 4903,
+      "blocks": [
+        [
+          "2005-06-06",
+          "2010-08-24"
+        ],
+        [
+          "2010-08-25",
+          "2016-05-23"
+        ],
+        [
+          "2016-05-24",
+          "2021-11-25"
+        ],
+        [
+          "2021-11-26",
+          "2026-12-30"
+        ]
+      ]
+    },
+    {
+      "code": "003816",
+      "status": "ELIGIBLE",
+      "bars": 1782,
+      "blocks": [
+        [
+          "2019-08-26",
+          "2021-06-29"
+        ],
+        [
+          "2021-06-30",
+          "2023-04-27"
+        ],
+        [
+          "2023-04-28",
+          "2025-03-04"
+        ],
+        [
+          "2025-03-05",
+          "2026-12-30"
+        ]
+      ]
+    },
+    {
+      "code": "601985",
+      "status": "ELIGIBLE",
+      "bars": 2810,
+      "blocks": [
+        [
+          "2015-06-10",
+          "2018-04-25"
+        ],
+        [
+          "2018-04-26",
+          "2021-03-17"
+        ],
+        [
+          "2021-03-18",
+          "2024-02-02"
+        ],
+        [
+          "2024-02-05",
+          "2026-12-30"
+        ]
+      ]
+    },
+    {
+      "code": "600674",
+      "status": "ELIGIBLE",
+      "bars": 7901,
+      "blocks": [
+        [
+          "1993-09-24",
+          "2001-11-05"
+        ],
+        [
+          "2001-11-06",
+          "2010-08-20"
+        ],
+        [
+          "2010-08-23",
+          "2018-11-09"
+        ],
+        [
+          "2018-11-12",
+          "2026-12-30"
+        ]
+      ]
+    },
+    {
+      "code": "000725",
+      "status": "ELIGIBLE",
+      "bars": 6169,
+      "blocks": [
+        [
+          "2001-01-12",
+          "2007-10-25"
+        ],
+        [
+          "2007-10-26",
+          "2014-04-18"
+        ],
+        [
+          "2014-04-21",
+          "2020-08-20"
+        ],
+        [
+          "2020-08-21",
+          "2026-12-30"
+        ]
+      ]
+    },
+    {
+      "code": "000723",
+      "status": "ELIGIBLE",
+      "bars": 6612,
+      "blocks": [
+        [
+          "1997-05-15",
+          "2004-04-13"
+        ],
+        [
+          "2004-04-14",
+          "2012-06-21"
+        ],
+        [
+          "2012-06-25",
+          "2020-03-10"
+        ],
+        [
+          "2020-03-11",
+          "2026-12-30"
+        ]
+      ]
+    },
+    {
+      "code": "600066",
+      "status": "ELIGIBLE",
+      "bars": 7098,
+      "blocks": [
+        [
+          "1997-05-08",
+          "2004-09-23"
+        ],
+        [
+          "2004-09-24",
+          "2012-03-28"
+        ],
+        [
+          "2012-03-29",
+          "2019-09-03"
+        ],
+        [
+          "2019-09-04",
+          "2026-12-30"
+        ]
+      ]
+    },
+    {
+      "code": "300476",
+      "status": "ELIGIBLE",
+      "bars": 2805,
+      "blocks": [
+        [
+          "2015-06-11",
+          "2018-05-04"
+        ],
+        [
+          "2018-05-07",
+          "2021-03-22"
+        ],
+        [
+          "2021-03-23",
+          "2024-02-06"
+        ],
+        [
+          "2024-02-07",
+          "2026-12-31"
+        ]
+      ]
+    },
+    {
+      "code": "300408",
+      "status": "ELIGIBLE",
+      "bars": 2926,
+      "blocks": [
+        [
+          "2014-12-03",
+          "2017-12-14"
+        ],
+        [
+          "2017-12-15",
+          "2020-12-17"
+        ],
+        [
+          "2020-12-18",
+          "2023-12-21"
+        ],
+        [
+          "2023-12-22",
+          "2026-12-30"
+        ]
+      ]
+    },
+    {
+      "code": "002384",
+      "status": "ELIGIBLE",
+      "bars": 3852,
+      "blocks": [
+        [
+          "2010-04-09",
+          "2014-04-17"
+        ],
+        [
+          "2014-04-18",
+          "2019-01-21"
+        ],
+        [
+          "2019-01-22",
+          "2023-01-09"
+        ],
+        [
+          "2023-01-10",
+          "2026-12-30"
+        ]
+      ]
+    },
+    {
+      "code": "300394",
+      "status": "ELIGIBLE",
+      "bars": 2869,
+      "blocks": [
+        [
+          "2015-02-27",
+          "2018-02-06"
+        ],
+        [
+          "2018-02-07",
+          "2021-01-27"
+        ],
+        [
+          "2021-01-28",
+          "2024-01-12"
+        ],
+        [
+          "2024-01-15",
+          "2026-12-30"
+        ]
+      ]
+    },
+    {
+      "code": "300502",
+      "status": "ELIGIBLE",
+      "bars": 2631,
+      "blocks": [
+        [
+          "2016-03-03",
+          "2018-11-13"
+        ],
+        [
+          "2018-11-14",
+          "2021-07-28"
+        ],
+        [
+          "2021-07-29",
+          "2024-04-16"
+        ],
+        [
+          "2024-04-17",
+          "2026-12-30"
+        ]
+      ]
+    },
+    {
+      "code": "301308",
+      "status": "ELIGIBLE",
+      "bars": 1068,
+      "blocks": [
+        [
+          "2022-08-05",
+          "2023-09-07"
+        ],
+        [
+          "2023-09-08",
+          "2024-10-22"
+        ],
+        [
+          "2024-10-23",
+          "2025-11-25"
+        ],
+        [
+          "2025-11-26",
+          "2026-12-30"
+        ]
+      ]
+    },
+    {
+      "code": "688005",
+      "status": "ELIGIBLE",
+      "bars": 1803,
+      "blocks": [
+        [
+          "2019-07-22",
+          "2021-06-01"
+        ],
+        [
+          "2021-06-02",
+          "2023-04-10"
+        ],
+        [
+          "2023-04-11",
+          "2025-02-20"
+        ],
+        [
+          "2025-02-21",
+          "2026-12-30"
+        ]
+      ]
+    },
+    {
+      "code": "688002",
+      "status": "ELIGIBLE",
+      "bars": 1807,
+      "blocks": [
+        [
+          "2019-07-22",
+          "2021-06-01"
+        ],
+        [
+          "2021-06-02",
+          "2023-04-11"
+        ],
+        [
+          "2023-04-12",
+          "2025-02-24"
+        ],
+        [
+          "2025-02-25",
+          "2026-12-30"
+        ]
+      ]
+    },
+    {
+      "code": "688001",
+      "status": "ELIGIBLE",
+      "bars": 1807,
+      "blocks": [
+        [
+          "2019-07-22",
+          "2021-06-01"
+        ],
+        [
+          "2021-06-02",
+          "2023-04-11"
+        ],
+        [
+          "2023-04-12",
+          "2025-02-24"
+        ],
+        [
+          "2025-02-25",
+          "2026-12-30"
+        ]
+      ]
+    },
+    {
+      "code": "688981",
+      "status": "ELIGIBLE",
+      "bars": 1562,
+      "blocks": [
+        [
+          "2020-07-16",
+          "2022-02-23"
+        ],
+        [
+          "2022-02-24",
+          "2023-09-27"
+        ],
+        [
+          "2023-09-28",
+          "2025-05-19"
+        ],
+        [
+          "2025-05-20",
+          "2026-12-30"
+        ]
+      ]
+    },
+    {
+      "code": "688256",
+      "status": "ELIGIBLE",
+      "bars": 1566,
+      "blocks": [
+        [
+          "2020-07-20",
+          "2022-03-01"
+        ],
+        [
+          "2022-03-02",
+          "2023-10-11"
+        ],
+        [
+          "2023-10-12",
+          "2025-05-23"
+        ],
+        [
+          "2025-05-26",
+          "2026-12-30"
+        ]
+      ]
+    },
+    {
+      "code": "000100",
+      "status": "ELIGIBLE",
+      "bars": 4926,
+      "blocks": [
+        [
+          "2004-01-30",
+          "2010-12-03"
+        ],
+        [
+          "2010-12-06",
+          "2016-03-08"
+        ],
+        [
+          "2016-03-09",
+          "2021-12-01"
+        ],
+        [
+          "2021-12-02",
+          "2026-12-30"
+        ]
+      ]
+    },
+    {
+      "code": "300433",
+      "status": "ELIGIBLE",
+      "bars": 2843,
+      "blocks": [
+        [
+          "2015-03-18",
+          "2018-03-20"
+        ],
+        [
+          "2018-03-21",
+          "2021-02-23"
+        ],
+        [
+          "2021-02-24",
+          "2024-01-22"
+        ],
+        [
+          "2024-01-23",
+          "2026-12-30"
+        ]
+      ]
+    },
+    {
+      "code": "300115",
+      "status": "ELIGIBLE",
+      "bars": 3929,
+      "blocks": [
+        [
+          "2010-09-02",
+          "2014-10-16"
+        ],
+        [
+          "2014-10-17",
+          "2018-11-23"
+        ],
+        [
+          "2018-11-26",
+          "2022-12-12"
+        ],
+        [
+          "2022-12-13",
+          "2026-12-30"
+        ]
+      ]
+    },
+    {
+      "code": "601869",
+      "status": "ELIGIBLE",
+      "bars": 2050,
+      "blocks": [
+        [
+          "2018-07-20",
+          "2020-08-26"
+        ],
+        [
+          "2020-08-27",
+          "2022-10-12"
+        ],
+        [
+          "2022-10-13",
+          "2024-11-21"
+        ],
+        [
+          "2024-11-22",
+          "2026-12-30"
+        ]
+      ]
+    },
+    {
+      "code": "002241",
+      "status": "ELIGIBLE",
+      "bars": 4492,
+      "blocks": [
+        [
+          "2008-05-22",
+          "2013-01-24"
+        ],
+        [
+          "2013-01-25",
+          "2017-09-26"
+        ],
+        [
+          "2017-09-27",
+          "2022-05-18"
+        ],
+        [
+          "2022-05-19",
+          "2026-12-30"
+        ]
+      ]
+    },
+    {
+      "code": "600498",
+      "status": "ELIGIBLE",
+      "bars": 5499,
+      "blocks": [
+        [
+          "2001-08-23",
+          "2009-10-23"
+        ],
+        [
+          "2009-10-26",
+          "2015-09-01"
+        ],
+        [
+          "2015-09-02",
+          "2021-04-29"
+        ],
+        [
+          "2021-04-30",
+          "2026-12-30"
+        ]
+      ]
+    },
+    {
+      "code": "001376",
+      "status": "ELIGIBLE",
+      "bars": 767,
+      "blocks": [
+        [
+          "2023-11-03",
+          "2024-08-15"
+        ],
+        [
+          "2024-08-16",
+          "2025-06-06"
+        ],
+        [
+          "2025-06-09",
+          "2026-03-20"
+        ],
+        [
+          "2026-03-23",
+          "2026-12-30"
+        ]
+      ]
+    },
+    {
+      "code": "600522",
+      "status": "ELIGIBLE",
+      "bars": 5741,
+      "blocks": [
+        [
+          "2002-10-24",
+          "2008-11-21"
+        ],
+        [
+          "2008-11-24",
+          "2014-11-24"
+        ],
+        [
+          "2014-11-25",
+          "2021-01-27"
+        ],
+        [
+          "2021-01-28",
+          "2026-12-30"
+        ]
+      ]
+    },
+    {
+      "code": "300164",
+      "status": "ELIGIBLE",
+      "bars": 3570,
+      "blocks": [
+        [
+          "2011-01-13",
+          "2015-01-29"
+        ],
+        [
+          "2015-01-30",
+          "2019-08-06"
+        ],
+        [
+          "2019-08-07",
+          "2023-04-26"
+        ],
+        [
+          "2023-04-27",
+          "2026-12-30"
+        ]
+      ]
+    },
+    {
+      "code": "000993",
+      "status": "ELIGIBLE",
+      "bars": 6323,
+      "blocks": [
+        [
+          "2000-07-31",
+          "2007-05-21"
+        ],
+        [
+          "2007-05-22",
+          "2013-12-09"
+        ],
+        [
+          "2013-12-10",
+          "2020-06-24"
+        ],
+        [
+          "2020-06-29",
+          "2026-12-30"
+        ]
+      ]
+    }
+  ],
+  "status": "RESEARCH_ONLY"
+}
