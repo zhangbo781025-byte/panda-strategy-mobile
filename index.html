@@ -517,7 +517,7 @@ async function bootstrapDualPoolDashboard(force=false){
  const panel=document.getElementById("dailyTop4Panel");
  const status={etf:"加载中",stock:"加载中",market:"等待588110历史数据"};
  window.PANDA_DATA_STATUS=status;
- const paintStatus=()=>{if(!panel)return;let note=panel.querySelector(".panda-load-status");if(!note){note=document.createElement("p");note.className="muted panda-load-status";panel.appendChild(note)}note.textContent="数据加载：ETF "+status.etf+" · 个股 "+status.stock+" · 牛熊行情 "+status.market};
+ const paintStatus=()=>{if(!panel)return;let note=panel.querySelector(".panda-load-status");if(!note){note=document.createElement("p");note.className="muted panda-load-status";panel.appendChild(note)}note.textContent="数据加载：ETF "+status.etf+" · 个股 "+status.stock+" · 牛熊行情 "+status.market};let stockFresh=false,etfFresh=false;
  const getJson=async(path)=>{const response=await fetch("./"+path+"?refresh="+Date.now(),{cache:"no-store",headers:{"Cache-Control":"no-cache"}});if(!response.ok)throw Error(path+" HTTP "+response.status);return response.json()};
  const stockTask=(async()=>{
   try{
@@ -530,7 +530,7 @@ async function bootstrapDualPoolDashboard(force=false){
    status.stock="88/88已认证 · 每只最多320根近期日线";
    paintStatus();
    if(snap.market){window.PANDA_MARKET_SNAPSHOT=snap.market;paintMarketState(snap.market.state||"待确认")}
-   if(snap.dataVersion)pandaPublishedDataVersion=snap.dataVersion;
+   if(snap.dataVersion)pandaPublishedDataVersion=snap.dataVersion;stockFresh=true;
    return snap;
   }catch(e){
    console.error("紧凑个股快照加载失败",e);
@@ -543,7 +543,7 @@ async function bootstrapDualPoolDashboard(force=false){
   try{
    const d=await getJson("recommendations.json");
    if(!d.ok||!Array.isArray(d.items)||d.items.length!==44||d.unavailable?.length||d.coverage?.valid!==44||d.coverage?.total!==44||!d.items.every(x=>x.historyCoverage==="Baostock ETF全历史"&&x.adjustment==="前复权"&&Array.isArray(x.history)&&x.history.length>=61))throw Error("ETF历史数据未达到44/44认证标准");
-   window.ETF_RECOMMENDATION_DATA=d;save("panda_etf_recommendations",d);registerSecurityNames(d.items);
+   window.ETF_RECOMMENDATION_DATA=d;save("panda_etf_recommendations",d);registerSecurityNames(d.items);etfFresh=true;
    const vane=d.items.find(x=>String(x.code)==="588110"),bars=(vane?.history||[]).filter(x=>Number(x.close)>0).sort((a,b)=>String(a.date).localeCompare(String(b.date)));
    if(vane&&bars.length>=60){
     const cls=bars.map(x=>Number(x.close)),ma=(i,n)=>cls.slice(i-n+1,i+1).reduce((a,b)=>a+b,0)/n,last=cls.length-1,ma10=ma(last,10),ma20=ma(last,20),price=cls[last];let above=0,below=0;
@@ -561,7 +561,7 @@ async function bootstrapDualPoolDashboard(force=false){
  if(results[0].status==="rejected"&&results[1].status==="rejected")throw Error("个股与ETF数据均未能通过认证");
  if(results[0].status==="fulfilled"&&window.STOCK_POOL_DATA?.compactSnapshot)await runProfessionalScreener(false);
  renderDailyTop4();paintStatus();
- return {stock:results[0].status,etf:results[1].status,dataVersion:window.PANDA_BOOTSTRAP_SNAPSHOT?.dataVersion||null};
+ return {stock:results[0].status,etf:results[1].status,stockFresh,etfFresh,dataVersion:window.PANDA_BOOTSTRAP_SNAPSHOT?.dataVersion||null};
 }
 document.addEventListener("click",ev=>{const row=ev.target.closest("[data-security-code]");if(row)openSecurityDetail(row.dataset.securityCode,row.dataset.securityType||"stock")});
 
@@ -1263,7 +1263,7 @@ async function checkPublishedDataUpdate(force=false){
    const result=await bootstrapDualPoolDashboard(true);
    const snap=window.PANDA_BOOTSTRAP_SNAPSHOT;
    if(!snap||snap.dataVersion!==v.version)throw Error("快照版本与数据版本不一致，未确认同步成功");
-   if(result.stock!=="fulfilled"||result.etf!=="fulfilled")throw Error("个股或ETF数据没有全部通过同步校验");
+   if(result.stockFresh!==true||result.etfFresh!==true)throw Error("个股或ETF未取得本次发布的新鲜数据，保留旧数据并继续重试");
    pandaPublishedDataVersion=v.version;
    if(status){status.textContent="数据已同步："+(v.asOf||snap.asOf)+" · 个股88只认证 · ETF44只认证";status.className="pill ok"}
    return true;
@@ -1274,7 +1274,7 @@ async function checkPublishedDataUpdate(force=false){
 }
 function startPublishedDataWatcher(){
  const tick=async()=>{if(!document.hidden){try{await checkPublishedDataUpdate(false)}catch(e){const s=document.getElementById("emStatus");if(s){s.textContent="后台数据同步未通过："+e.message;s.className="pill warn"}console.warn("后台数据同步失败",e)}}setTimeout(tick,15000)};
- setTimeout(tick,5000);
+ setTimeout(tick,15000);
 }
 function manualRefresh(){
  const btn=document.querySelector('.top button[onclick="manualRefresh()"]');
