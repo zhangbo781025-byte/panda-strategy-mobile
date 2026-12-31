@@ -1,5 +1,8 @@
 name: Selected 91 stock stop-loss execution audit
 on:
+  push:
+    paths:
+      - "stoploss-research-trigger.txt"
   workflow_dispatch:
   workflow_run:
     workflows: ["Refresh 88-stock V20 Signals"]
@@ -11,7 +14,7 @@ concurrency:
   cancel-in-progress: true
 jobs:
   audit:
-    if: ${{ github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success' }}
+    if: ${{ github.event_name == 'workflow_dispatch' || github.event_name == 'push' || github.event.workflow_run.conclusion == 'success' }}
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
