@@ -240,7 +240,7 @@ def _run_isolated_process(target, args, timeout_seconds, label):
 
 def baostock(code, listing_date):
     return _run_isolated_process(
-        _baostock_history_worker,(code,listing_date),150,
+        _baostock_history_worker,(code,listing_date),90,
         "Baostock "+code+" 全历史采集"
     )
 
@@ -387,7 +387,7 @@ def main():
     try:
         def fetch_one(item):
             return fetch(item,listing_dates[item["code"]])
-        with concurrent.futures.ThreadPoolExecutor(max_workers=6) as ex:
+        with concurrent.futures.ThreadPoolExecutor(max_workers=12) as ex:
             fs={ex.submit(fetch_one,x):x for x in POOL}
             for f in concurrent.futures.as_completed(fs):
                 item=fs[f]
