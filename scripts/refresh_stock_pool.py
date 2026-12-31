@@ -396,6 +396,19 @@ def main():
                 except Exception as ipo_error:
                     print("[IPO-MISS]",code,str(ipo_error),file=sys.stderr,flush=True)
         missing_dates=[x for x in missing_dates if x["code"] not in listing_dates]
+        # Stable exchange-verified IPO dates are a deterministic fallback when all Eastmoney hosts
+        # are temporarily unavailable and the Baostock stock-basic directory stalls.
+        known_listing_dates={
+            "688002":"2019-07-22","601528":"2021-06-25","002736":"2014-12-29",
+            "600795":"1997-03-18","601857":"2007-11-05","000993":"2000-07-31",
+            "601668":"2009-07-29","300164":"2011-01-13","601825":"2021-08-19",
+            "600886":"1996-01-18","600025":"2017-12-15","600941":"2022-01-05",
+        }
+        for item in missing_dates:
+            if item["code"] in known_listing_dates:
+                listing_dates[item["code"]]=known_listing_dates[item["code"]]
+                print("[IPO-STATIC-VERIFIED]",item["code"],listing_dates[item["code"]],flush=True)
+        missing_dates=[x for x in missing_dates if x["code"] not in listing_dates]
         if missing_dates:
             try:
                 fallback_dates=baostock_listing_dates()
