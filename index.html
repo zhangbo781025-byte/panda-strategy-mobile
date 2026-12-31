@@ -411,7 +411,7 @@ function scoreStockFactorsUncached(stock,bars,quote){
  const vols=bars.map(x=>Number(x.volume)||0),priorVols=vols.slice(-21,-1),vAvg=priorVols.reduce((a,b)=>a+b,0)/20,volumeRatio=vAvg>0?vols.at(-1)/vAvg:null;
  const amounts=bars.slice(-20).map(x=>Number(x.amount)||0),amount20=amounts.reduce((a,b)=>a+b,0)/amounts.length,turnover=Number(quote?.turnover)>0?Number(quote.turnover):(Number(bars.at(-1).turnover)>0?Number(bars.at(-1).turnover):null);
  const rsi14=calcStockRSI14(closes),bar=bars.at(-1),clv=Number(bar.high)>Number(bar.low)?(last-Number(bar.low))/(Number(bar.high)-Number(bar.low)):.5,ma10GapPct=(last/ma10-1)*100;
- const v20Flags={rsi:rsi14!==null&&rsi14>=46&&rsi14<=66,volume:volumeRatio!==null&&volumeRatio>=1.15&&volumeRatio<=1.75,clv:clv>=.60,ma10Gap:ma10GapPct>=0&&ma10GapPct<=5},v20Weights={rsi:.20,volume:.25,clv:.45,ma10Gap:.10};
+ const policy=window.PANDA_RUNTIME_POLICY?.stock?.entryFilter||{},rsiCfg=policy.rsi14||{min:46,max:66},volCfg=policy.volumeRatio20||{min:1.15,max:1.75},clvCfg=policy.clv||{min:.60},gapCfg=policy.ma10DeviationPct||{min:0,max:5},weights={rsi:Number(rsiCfg.weight??.20),volume:Number(volCfg.weight??.25),clv:Number(clvCfg.weight??.45),ma10Gap:Number(gapCfg.weight??.10)};const v20Flags={rsi:rsi14!==null&&rsi14>=Number(rsiCfg.min)&&rsi14<=Number(rsiCfg.max),volume:volumeRatio!==null&&volumeRatio>=Number(volCfg.min)&&volumeRatio<=Number(volCfg.max),clv:clv>=Number(clvCfg.min),ma10Gap:ma10GapPct>=Number(gapCfg.min)&&ma10GapPct<=Number(gapCfg.max)},v20Weights=weights;
  const v20Score=Object.keys(v20Flags).reduce((sum,k)=>sum+(v20Flags[k]?v20Weights[k]:0),0),v20Eligible=stock.adjustment==="前复权"&&!stock.dataStatus&&bars.length>=260,v20Pass=v20Eligible&&v20Score>=.40;
  const kdj=calcKDJ(bars),metrics={rsi:v20Flags.rsi?20:0,volume:v20Flags.volume?25:0,clv:v20Flags.clv?45:0,ma10Gap:v20Flags.ma10Gap?10:0};
  const pe=Number(quote?.pe??stock.pe),pb=Number(quote?.pb??stock.pb);
@@ -434,6 +434,28 @@ function scoreStockFactors(stock,bars,quote){
  return {...base,name:resolveSecurityName(stock.code,quote?.name,stock.name),
   turnover:Number(quote?.turnover)>0?Number(quote.turnover):(Number(bars.at(-1).turnover)>0?Number(bars.at(-1).turnover):null),
   pe:Number.isFinite(pe)&&pe>0?pe:null,pb:Number.isFinite(pb)&&pb>0?pb:null,quoteTime:quote?.updateTime||null};
+}
+function scoreStockFactorsLive(stock,bars,quote){
+ if(!Array.isArray(bars)||bars.length<260||!quote||!(Number(quote.price)>0))return scoreStockFactors(stock,bars,quote);
+ const raw=bars.map(b=>({...b})),prior=raw.slice(0,-1),lastBar=raw.at(-1),price=Number(quote.price);
+ const closes=prior.map(b=>Number(b.close));closes.push(price);
+ const avg=n=>closes.slice(-n).reduce((a,b)=>a+b,0)/n;
+ const ma5=avg(5),ma10=avg(10),ma20=avg(20),ma60=avg(60),last=price,prev=closes.at(-2);
+ const r3=(last/closes.at(-4)-1)*100,r5=(last/closes.at(-6)-1)*100,r7=(last/closes.at(-8)-1)*100,r20=(last/closes.at(-21)-1)*100,r60=(last/closes.at(-61)-1)*100;
+ const vols=prior.slice(-20).map(b=>Number(b.volume)||0),vAvg=vols.reduce((a,b)=>a+b,0)/Math.max(1,vols.length);
+ const qVol=Number(quote.volume??quote.vol??quote.totalVolume),qRatio=Number(quote.volumeRatio??quote.volRatio);
+ const volumeRatio=Number.isFinite(qRatio)&&qRatio>0?qRatio:(Number.isFinite(qVol)&&qVol>0&&vAvg>0?qVol/vAvg:(vAvg>0?(Number(lastBar.volume)||0)/vAvg:null));
+ const hi=Number(quote.high??quote.highPrice),lo=Number(quote.low??quote.lowPrice);
+ const high=hi>0?hi:Math.max(Number(lastBar.high)||price,price),low=lo>0?lo:Math.min(Number(lastBar.low)||price,price);
+ const clv=high>low?(price-low)/(high-low):.5,rsi14=calcStockRSI14(closes),ma10GapPct=(price/ma10-1)*100;
+ const policy=window.PANDA_RUNTIME_POLICY?.stock?.entryFilter||{},rsiCfg=policy.rsi14||{min:46,max:66},volCfg=policy.volumeRatio20||{min:1.15,max:1.75},clvCfg=policy.clv||{min:.60},gapCfg=policy.ma10DeviationPct||{min:0,max:5};
+ const v20Flags={rsi:rsi14!==null&&rsi14>=Number(rsiCfg.min)&&rsi14<=Number(rsiCfg.max),volume:volumeRatio!==null&&volumeRatio>=Number(volCfg.min)&&volumeRatio<=Number(volCfg.max),clv:clv>=Number(clvCfg.min),ma10Gap:ma10GapPct>=Number(gapCfg.min)&&ma10GapPct<=Number(gapCfg.max)};
+ const weights={rsi:Number(rsiCfg.weight??.20),volume:Number(volCfg.weight??.25),clv:Number(clvCfg.weight??.45),ma10Gap:Number(gapCfg.weight??.10)};
+ const v20Score=Object.keys(v20Flags).reduce((sum,k)=>sum+(v20Flags[k]?weights[k]:0),0),v20Eligible=stock.adjustment==="前复权"&&!stock.dataStatus&&bars.length>=260,v20Pass=v20Eligible&&v20Score>=Number(policy.weightedScoreMin??.40);
+ const liveBars=raw.slice();liveBars[liveBars.length-1]={...lastBar,close:price,high,low,volume:Number.isFinite(qVol)&&qVol>0?qVol:lastBar.volume};
+ const kdj=calcKDJ(liveBars),turnover=Number(quote.turnover)>0?Number(quote.turnover):(Number(lastBar.turnover)>0?Number(lastBar.turnover):null);
+ const pe=Number(quote.pe??stock.pe),pb=Number(quote.pb??stock.pb),metrics={rsi:v20Flags.rsi?weights.rsi*100:0,volume:v20Flags.volume?weights.volume*100:0,clv:v20Flags.clv?weights.clv*100:0,ma10Gap:v20Flags.ma10Gap?weights.ma10Gap*100:0};
+ return {...stock,name:resolveSecurityName(stock.code,quote.name,stock.name),last,prev,ma5,ma10,ma20,ma60,r3,r5,r7,r20,r60,volumeRatio,amount20:prior.slice(-20).reduce((a,b)=>a+(Number(b.amount)||0),0)/20,turnover,kdj,rsi14,clv,ma10GapPct,v20Flags,v20Score:Math.round(v20Score*100)/100,v20Eligible,v20Pass,metrics,score:Math.round(v20Score*1000)/10,coverage:100,asOf:lastBar.date,quoteTime:quote.updateTime||null,intraday:true};
 }
 let PROFESSIONAL_PICK_ROWS=[];
 
@@ -491,7 +513,7 @@ async function runProfessionalScreener(forceFresh=false){
   const snap=window.PANDA_MARKET_SNAPSHOT||null;
   const rows=data.items.map(st=>{
    const bars=Array.isArray(st.history)?st.history:[];if(st.adjustment!=="前复权"||st.dataStatus||bars.length<260)return null;
-   const quote=quotes[String(st.code)]||null,scored=scoreStockFactors(st,bars,quote);if(!scored||!scored.v20Eligible)return null;
+   const quote=quotes[String(st.code)]||null,scored=scoreStockFactorsLive(st,bars,quote);if(!scored||!scored.v20Eligible)return null;
    const closes=bars.map(x=>Number(x.close)),avg=(a,n)=>a.slice(-n).reduce((s,v)=>s+v,0)/n,prevMa10=avg(closes.slice(0,-1),10),prev=closes.at(-2),last=closes.at(-1),prev2=closes.at(-3),prev2Ma10=avg(closes.slice(0,-2),10);
    const aboveTwo=prev2<=prev2Ma10&&prev>prevMa10&&last>scored.ma10,belowTwo=prev<prevMa10&&last<scored.ma10,reasons=[],owned=holdings.filter(x=>String(x.code)===String(st.code)&&Number(x.cost)>0);
    const autoPosition=autoSim?.positions?.stock?.code===String(st.code)?autoSim.positions.stock:null,stopHit=owned.some(x=>stockStopState(x.cost,updateStockPeak(x,last),last).triggered)||(autoPosition&&stockStopState(autoPosition.entryPrice,updateStockPeak(autoPosition,last),last).triggered);
@@ -1073,11 +1095,11 @@ async function pollEastmoney(manual=false){
  if(emBusy||(!manual&&(!isChinaTradingTime()||document.hidden)))return;
  emBusy=true;const status=document.getElementById("emStatus");if(manual){status.textContent="手动刷新中…";status.className="pill warn"}
  try{
-  const codes=["588110","SH000001","399006","SH000688",...Object.values(autoSim.positions||{}).filter(Boolean).map(x=>x.code),...(PROFESSIONAL_PICK_ROWS||[]).filter(x=>x.v20Pass).sort((a,b)=>b.v20Score-a.v20Score).slice(0,4).map(x=>x.code),...(window.ETF_RECOMMENDATION_DATA?.items||[]).filter(x=>x.strategyEligible).sort((a,b)=>Number(b.score)-Number(a.score)).slice(0,4).map(x=>x.code),...holdings.map(x=>x.code)].filter((x,i,a)=>x&&a.indexOf(x)===i),groups=[];for(let i=0;i<codes.length;i+=40)groups.push(codes.slice(i,i+40));
+  const codes=["588110","SH000001","399006","SH000688",...(window.STOCK_POOL_DATA?.items||[]).map(x=>x.code),...Object.values(autoSim.positions||{}).filter(Boolean).map(x=>x.code),...(PROFESSIONAL_PICK_ROWS||[]).filter(x=>x.v20Pass).sort((a,b)=>b.v20Score-a.v20Score).slice(0,4).map(x=>x.code),...(window.ETF_RECOMMENDATION_DATA?.items||[]).filter(x=>x.strategyEligible).sort((a,b)=>Number(b.score)-Number(a.score)).slice(0,4).map(x=>x.code),...holdings.map(x=>x.code)].filter((x,i,a)=>x&&a.indexOf(x)===i),groups=[];for(let i=0;i<codes.length;i+=40)groups.push(codes.slice(i,i+40));
   const responses=await Promise.all(groups.map(async group=>{const r=await fetch(EM_API+"/api/quotes?codes="+group.join(","),{cache:"no-store"});if(!r.ok)throw Error("行情接口HTTP "+r.status);const j=await r.json();if(!j.ok||!Array.isArray(j.data))throw Error(j.error||"返回数据异常");return j.data}));
   const q={};responses.flat().forEach(x=>{const price=Number(x.price),chg=Number(x.changePct);if(Number.isFinite(price)&&price>0)q[x.code]={...x,price,changePct:chg}});
   if(!Object.keys(q).length)throw Error("行情源未返回有效报价");
-  window.EM_QUOTES=q;emLastOk=Date.now();save("panda_eastmoney_quotes",{quotes:q,at:emLastOk});paintIndexCards(q);renderDailyTop4();renderHold();holdingSignalAnalysis();renderResearch();collectStrategyAlerts();runAutoSimEngine("all");renderAutoSim();
+  window.EM_QUOTES=q;emLastOk=Date.now();save("panda_eastmoney_quotes",{quotes:q,at:emLastOk});paintIndexCards(q);if(window.STOCK_POOL_DATA?.items?.length)await runProfessionalScreener(false);renderDailyTop4();renderHold();holdingSignalAnalysis();renderResearch();collectStrategyAlerts();runAutoSimEngine("all");renderAutoSim();
   const live=isChinaTradingTime();status.textContent=live?"实时行情已更新":"已获取最新可用行情（非盘中）";status.className="pill ok";
   document.getElementById("emQuotes").innerHTML="<table><tr><th>标的</th><th>最新价</th><th>涨跌幅</th><th>行情源</th><th>行情时间</th></tr>"+["588110","SH000001","399006","SH000688",...holdings.map(x=>x.code)].filter((x,i,a)=>a.indexOf(x)===i&&q[x]).map(c=>{const x=q[c],v=x.changePct,names={"SH000001":"上证指数","SH000688":"科创50指数"};return "<tr><td>"+esc(c)+" "+esc(names[c]||resolveSecurityName(c,x.name))+"</td><td>"+money(x.price)+"</td><td class='"+(v>0?"up":v<0?"down":"flat")+"'>"+(v>0?"+":"")+v.toFixed(2)+"%</td><td>"+esc(x.source||"行情源")+"</td><td>"+esc(x.updateTime||"数据源时间未提供")+"</td></tr>"}).join("")+"</table>";
   document.getElementById("emTime").textContent=(live?"最近盘中刷新：":"手动刷新获取：")+new Date().toLocaleString()+" · 来源：东方财富优先，腾讯备用";
@@ -1227,8 +1249,7 @@ let pandaHadController=!!(navigator.serviceWorker&&navigator.serviceWorker.contr
 async function registerPandaServiceWorker(){
  if(!("serviceWorker" in navigator))return null;
  try{
-  const reg=await navigator.serviceWorker.register("/sw.js",{scope:"/",updateViaCache:"none"});
-  await reg.update();
+  const reg=await navigator.serviceWorker.register("./sw.js",{scope:"./",updateViaCache:"none"});
   navigator.serviceWorker.addEventListener("controllerchange",()=>{
    if(pandaHadController&&!window.__pandaSwReloaded){window.__pandaSwReloaded=true;location.reload()}
    pandaHadController=true;
@@ -1239,7 +1260,7 @@ async function registerPandaServiceWorker(){
 async function checkPandaAppUpdate(){
  const reg=await navigator.serviceWorker?.getRegistration?.();
  if(reg)try{await reg.update()}catch(e){}
- const r=await fetch("/version.json?ts="+Date.now(),{cache:"no-store"});
+ const r=await fetch("./version.json?ts="+Date.now(),{cache:"no-store"});
  if(!r.ok)throw Error("版本检查失败（HTTP "+r.status+"）");
  const v=await r.json();
  if(v.version&&v.version!==APP_BUILD){
@@ -1273,10 +1294,7 @@ async function checkPublishedDataUpdate(force=false){
  })();
  try{return await pandaPublishedDataRefresh}finally{pandaPublishedDataRefresh=null}
 }
-function startPublishedDataWatcher(){
- const tick=async()=>{if(!document.hidden){try{await checkPublishedDataUpdate(false)}catch(e){const s=document.getElementById("emStatus");if(s){s.textContent="后台数据同步未通过："+e.message;s.className="pill warn"}console.warn("后台数据同步失败",e)}}setTimeout(tick,5000)};
- setTimeout(tick,5000);
-}
+function startPublishedDataWatcher(){/* 完整数据、版本和参数只允许由用户点击更新/刷新触发。 */}
 function manualRefresh(){
  const btn=document.querySelector('.top button[onclick="manualRefresh()"]');
  if(btn){btn.disabled=true;btn.textContent="检查更新…"}
@@ -1286,9 +1304,17 @@ function manualRefresh(){
    if(updated)return;
    if(btn)btn.textContent="同步全部数据…";
    await checkPublishedDataUpdate(true);
+   if(btn)btn.textContent="同步最新运行参数…";
+   const policyResponse=await fetch("./strategy-policy.json?refresh="+Date.now(),{cache:"no-store",headers:{"Cache-Control":"no-cache"}});
+   if(!policyResponse.ok)throw Error("策略参数文件读取失败（HTTP "+policyResponse.status+"）");
+   const policy=await policyResponse.json();
+   if(policy.status!=="ACTIVE_DASHBOARD_POLICY"||!policy.stock||!policy.etf)throw Error("策略参数文件未通过有效性校验");
+   if(!(Number(policy.stock.initialStopPct)>0&&Number(policy.stock.trailingStopPct)>0&&Number(policy.etf.fixedStopPct)>0))throw Error("止损参数缺失或无效");
+   window.PANDA_RUNTIME_POLICY=policy;BASE.configVersion=policy.version;BASE.stockInitialStopPct=Number(policy.stock.initialStopPct);BASE.stockTrailingStopPct=Number(policy.stock.trailingStopPct);BASE.etfFixedStopPct=Number(policy.etf.fixedStopPct);
+   if(btn)btn.textContent="刷新实时行情与推荐…";
    await pollEastmoney(true);
    const status=document.getElementById("emStatus");
-   if(status){status.textContent="行情、个股、ETF和推荐数据已完成刷新";status.className="pill ok"}
+   if(status){status.textContent="桌面工具版本、双池数据、策略参数及实时行情均已更新";status.className="pill ok"}
   }catch(e){
    const status=document.getElementById("emStatus");
    if(status){status.textContent="刷新未完全成功："+e.message+"；保留上次通过认证的数据";status.className="pill warn"}
@@ -1298,14 +1324,16 @@ function manualRefresh(){
   }
  })();
 }
-const AUTO_SCREENING_INTERVAL_MS=10000; // 10 seconds during A-share trading hours
-function emSchedule(){if(isChinaTradingTime()){pollEastmoney(false);collectStrategyAlerts();runAutoSimEngine("all");if(window.STOCK_POOL_DATA?.items?.length&&!window.__pandaAutoScreeningRunning){window.__pandaAutoScreeningRunning=true;Promise.resolve(runProfessionalScreener()).catch(e=>console.warn("10秒自动筛选异常",e)).finally(()=>{window.__pandaAutoScreeningRunning=false})}}setTimeout(emSchedule,AUTO_SCREENING_INTERVAL_MS)}
-document.addEventListener("visibilitychange",()=>{if(!document.hidden){checkPublishedDataUpdate(false).catch(e=>console.warn("页面恢复时数据同步失败",e));if(isChinaTradingTime())pollEastmoney(false)}});
-window.addEventListener("online",()=>{checkPublishedDataUpdate(false).catch(e=>console.warn("网络恢复后数据同步失败",e));if(isChinaTradingTime())pollEastmoney(false)});
-window.addEventListener("pageshow",()=>{if(!document.hidden)checkPublishedDataUpdate(false).catch(e=>console.warn("页面重新显示后数据同步失败",e))});
-window.addEventListener("focus",()=>{if(!document.hidden){pollEastmoney(true);checkPublishedDataUpdate(false).catch(e=>console.warn("后台数据同步失败",e));runProfessionalScreener(false)}});
+const AUTO_SCREENING_INTERVAL_MS=10000; // 10 seconds: live quotes and score refresh only
+let pandaLiveCycleBusy=false;
+async function emSchedule(){
+ if(isChinaTradingTime()&&!document.hidden&&!pandaLiveCycleBusy){pandaLiveCycleBusy=true;try{await pollEastmoney(false);collectStrategyAlerts();runAutoSimEngine("all");renderAutoSim()}catch(e){console.warn("10秒实时筛选失败",e)}finally{pandaLiveCycleBusy=false}}
+ setTimeout(emSchedule,AUTO_SCREENING_INTERVAL_MS);
+}
+document.addEventListener("visibilitychange",()=>{if(!document.hidden&&isChinaTradingTime())pollEastmoney(false)});
+window.addEventListener("online",()=>{if(isChinaTradingTime())pollEastmoney(false)});
+window.addEventListener("focus",()=>{if(!document.hidden&&isChinaTradingTime())pollEastmoney(false)});
 registerPandaServiceWorker();
- startPublishedDataWatcher();
  initUpdateLog();
 renderSignalBadge();renderAutoSim();
 renderResearch();renderCloseAnalysis();closeAnalysisScheduler();holdingSignalAnalysis();paintMarketState(document.getElementById("marketState")?.textContent||"待确认");const savedEtfs=load("panda_etf_recommendations",null),savedEtfAge=savedEtfs?.generatedAt?Date.now()-new Date(savedEtfs.generatedAt).getTime():Infinity;if(savedEtfs?.items?.length===44){applyVaneSnapshot(savedEtfs);renderEtfRecommendations(savedEtfs,true);const etfMeta=document.getElementById("etfAsOf");if(etfMeta&&savedEtfAge>24*60*60*1000)etfMeta.textContent+=" · 缓存较旧，正在后台更新"}etfDailyScheduler();
