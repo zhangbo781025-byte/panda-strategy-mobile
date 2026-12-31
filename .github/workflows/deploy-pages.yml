@@ -85,7 +85,7 @@ jobs:
           assert etf.get("ok") is True and len(etf.get("items", [])) == 44 and not etf.get("unavailable"), "ETF pool is incomplete"
           assert all(x.get("historyCoverage") == "Baostock ETF全历史" and x.get("adjustment") == "前复权" and len(x.get("history", [])) >= 61 for x in etf["items"]), "ETF full-history certification failed"
           assert stock.get("ok") is True and stock.get("poolCount") == 91 and stock.get("valid") == 91 and len(stock.get("items", [])) == 91 and not stock.get("unavailable"), "91-stock pool is incomplete"
-          assert all(x.get("historyCoverage") == "前复权全历史" and x.get("listingDate") and x.get("historyStart", "") >= x.get("listingDate", "") and len(x.get("history", [])) == x.get("historyBars", 0) >= 61 for x in stock["items"]), "Stock IPO-to-current full-history certification failed"
+          assert all(x.get("historyCoverage") == "Baostock前复权全历史" and x.get("listingDate") and x.get("historyStart", "") >= x.get("listingDate", "") and len(x.get("history", [])) == x.get("historyBars", 0) >= 61 for x in stock["items"]), "Stock IPO-to-current full-history certification failed"
           etf_fields = ("code","name","adjustment","strategyEligible","score","close","changePct","r5","r10","r20","volumeRatio","volatility","clv","asOf","buySignal","sellSignal")
           stock_fields = ("code","name","v20Pass","v20Score","score","close","changePct","r20","r5","rsi14","volumeRatio","clv","ma10GapPct","asOf","buySignal","sellSignal","prevClose")
           etfs = [{k:x.get(k) for k in etf_fields} for x in etf["items"]]
