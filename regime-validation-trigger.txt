@@ -1,1 +1,1 @@
-Start 588110 bull bear sideways stop validation
+Run 588110 bull bear sideways validation focused on higher returns and lower maximum drawdown; trigger batch 2026-12-31T14:00Z.
