@@ -146,11 +146,11 @@ def baostock(code, listing_date):
     return bars
 
 def fetch(item, listing_date):
-    # Prefer Baostock's complete adjusted history; Eastmoney is a fallback.
-    # Never merge partial series from different providers.
+    # Prefer Eastmoney's full adjusted IPO-to-current history for fast refresh;
+    # use Baostock only as fallback. Never merge partial series across providers.
     errors=[]
     bars=None
-    for provider in (baostock, eastmoney):
+    for provider in (eastmoney, baostock):
         try:
             candidate=provider(item["code"],listing_date) if provider is baostock else provider(item["code"])
             candidate=sorted(candidate,key=lambda x:x["date"])
