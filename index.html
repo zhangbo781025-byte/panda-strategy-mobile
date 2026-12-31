@@ -231,7 +231,7 @@ html,body{overflow-x:clip!important}
 .auto-sim-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.auto-sim-pool{border:1px solid var(--line);border-radius:12px;padding:12px;background:#fff}.auto-sim-pool h4{margin:0 0 8px}.auto-sim-value{font-size:20px;font-weight:800;margin:3px 0}.auto-sim-log{max-height:300px;overflow:auto}.auto-sim-log p{padding:7px 0;border-bottom:1px solid #edf0f4;margin:0;font-size:13px}.recommendation-summary{font-size:13px;color:var(--muted)}
 @media(max-width:520px){.auto-sim-grid{grid-template-columns:1fr}.market-compass .metric{font-size:18px}}
 
-/* Premium dashboard refinement 2026-12-31.20 */
+/* Premium dashboard refinement 2026-12-31.21 */
 :root{--bull-bg:#fff0ef;--bear-bg:#eaf6ee;--neutral-bg:#f1f4f8}
 html,body{scroll-padding-top:8px}
 .top{padding-top:calc(18px + env(safe-area-inset-top,0px))}
@@ -252,6 +252,27 @@ html,body{scroll-padding-top:8px}
 #rxDataAudit{line-height:1.75}
 #rxDataAudit p{margin:6px 0}
 @media(max-width:520px){.market-compass{grid-column:span 2;min-height:0;padding:15px!important}.market-compass .compass-pair{gap:8px}.market-compass .compass-cell{padding:11px 9px}.market-compass .compass-cell .muted{font-size:12px}.market-compass #marketState{font-size:24px;padding:10px 6px}.market-compass .compass-cell .metric{font-size:25px}}
+/* r21 premium layout: clear top overlays and enlarge market compass */
+html,body{isolation:auto!important}
+body::before,body::after,.top::before,.top::after,.wrap::before,.wrap::after,.tabs::before,.tabs::after{content:none!important;display:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;pointer-events:none!important}
+.top{position:relative;z-index:10;filter:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+.top *{filter:none!important}
+.tabs{position:relative!important;z-index:20!important;overflow-x:auto;touch-action:pan-x;pointer-events:auto!important;background:var(--bg)!important}
+.tabs button{position:relative;z-index:21;pointer-events:auto!important}
+.market-compass{grid-column:1/-1!important;min-height:340px!important;padding:26px!important;border-radius:20px!important;display:flex;flex-direction:column;justify-content:space-between}
+.market-compass>b{font-size:21px;letter-spacing:.3px}
+.market-compass .compass-pair{grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;gap:16px!important;flex:1}
+.market-compass .compass-cell{display:flex;flex-direction:column;justify-content:center;min-height:190px;padding:22px!important;border-radius:17px!important}
+.market-compass .compass-cell .metric{font-size:clamp(30px,6vw,44px)!important;font-weight:850;line-height:1.2}
+.market-compass #marketState{font-size:clamp(30px,6vw,44px)!important;min-height:72px;display:flex;align-items:center;justify-content:center}
+.market-compass .compass-cell .muted{font-size:15px;line-height:1.65}
+.market-compass.market-bull{background:linear-gradient(135deg,#fff0ee,#ffe2df)!important;border-color:#edb8b3!important}
+.market-compass.market-bear{background:linear-gradient(135deg,#eff9f2,#dff1e5)!important;border-color:#b7ddc2!important}
+.market-compass.market-neutral{background:linear-gradient(135deg,#fff,#eef2f7)!important;border-color:#d5dee9!important}
+#dailyTop4Panel{margin-top:14px;border-radius:20px;padding:20px;background:linear-gradient(145deg,#fff,#f5f8fc);border-color:#d8e1ec;box-shadow:0 10px 30px rgba(16,35,60,.075)}
+#dailyTop4Panel>b{font-size:20px;letter-spacing:.25px}
+.recommendation-card{border-radius:16px!important;border-color:#dfe6ef!important;box-shadow:0 5px 18px rgba(16,35,60,.055)!important}
+@media(max-width:520px){.market-compass{grid-column:1/-1!important;min-height:290px!important;padding:17px!important}.market-compass .compass-pair{gap:9px!important}.market-compass .compass-cell{min-height:165px;padding:13px 10px!important}.market-compass .compass-cell .muted{font-size:12px}.market-compass .compass-cell .metric,.market-compass #marketState{font-size:clamp(25px,7vw,32px)!important}.market-compass #marketState{min-height:60px}.market-compass>b{font-size:18px}}
 </style></head><body><header class="top"><div class="sub">🐼 PANDA STRATEGY · 手册规则重建版</div><h1>熊猫策略桌面工具</h1><div class="row" style="margin-top:8px"><div class="sub">双策略版本 DUAL-STRATEGY-2026.12.31 · 行情按交易时段自动刷新</div><button class="secondary" style="flex:0 0 auto;background:#fff;color:#a9151b;border:0;font-weight:700" onclick="manualRefresh()">↻ 更新/刷新</button></div></header><main class="wrap">
 <nav class="tabs"><button class="on" data-tab="home">看板</button><button data-tab="hold">持仓</button><button data-tab="pick">推荐</button><button data-tab="sim">模拟盘</button><button data-tab="rules">策略</button><button data-tab="research">研究中心</button><button id="alertTab" class="alert-tab" onclick="openSignalInbox()">✉️ <span id="alertCount">提醒</span></button></nav>
 <dialog id="signalInbox"><div class="inbox-head"><div class="row"><b>策略买卖点提醒</b><button class="secondary" style="flex:0 0 auto" onclick="document.getElementById('signalInbox').close()">关闭</button></div><p class="muted">点击✉️查看后，未读闪烁自动停止。系统通知需要浏览器授权。</p><button class="secondary" onclick="requestSignalNotification()">开启系统通知</button></div><div class="inbox-body" id="signalInboxBody"></div></dialog>
@@ -372,17 +393,18 @@ function renderDailyTop4(){
   return "<div class='daily-top-section'><div class='row'><b>"+title+"</b><span class='muted'>"+items.length+"/4</span></div><p class='recommendation-hint'>"+note+" · 数据日期 "+esc(sourceDate||"待更新")+"</p>"+(items.length?"<div class='recommendation-scroll'><div class='recommendation-track'>"+items.map((x,i)=>card(x,i,type)).join("")+"</div></div>":"<p class=warn>当前选股池尚无足够有效评分数据。</p>")+"</div>";
  };
  const readyEtf=Array.isArray(etfData?.items)&&etfData.items.length>0,readyStock=stocks.length>0;
- const html="<b>今日候选 TOP4 · 双池独立排名</b><p class=muted>ETF与个股分池排名；点击候选可查看完整指标与买卖点依据。</p>"+section("ETF评分前四",etfs,"etf",etfData?.asOf)+section("个股评分前四",topStocks,"stock",stocks[0]?.asOf||"待更新")+"<p class=muted>数据："+(readyEtf?"ETF已加载":"ETF待加载")+" · "+(readyStock?"个股已加载":"个股待加载")+"；缺少有效数据不补造。</p>";panel.innerHTML=html;const compact=document.getElementById("recommendationTop4");if(compact)compact.innerHTML=html;
+ const html="<b>今日双池 TOP4 · 独立排名</b><p class=muted>ETF与个股分池排名；点击候选可查看完整指标与买卖点依据。</p>"+section("ETF评分前四",etfs,"etf",etfData?.asOf)+section("个股评分前四",topStocks,"stock",stocks[0]?.asOf||"待更新")+"<p class=muted>数据："+(readyEtf?"ETF已加载":"ETF待加载")+" · "+(readyStock?"个股已加载":"个股待加载")+"；缺少有效数据不补造。</p>";panel.innerHTML=html;const compact=document.getElementById("recommendationTop4");if(compact)compact.innerHTML=html;
 }
 
-async function runProfessionalScreener(){
+async function runProfessionalScreener(forceFresh=false){
  const box=document.getElementById("recommendations"),count=document.getElementById("pickCount"),signalBox=document.getElementById("stockSignalBoard");
- if(box)box.textContent="正在读取91只个股前复权历史日线并执行V20策略…";if(signalBox)signalBox.textContent="正在计算MA10双日信号与个股止损…";if(count)count.textContent="计算中…";
+ if(box&&!PROFESSIONAL_PICK_ROWS.length)box.textContent="正在读取本机缓存或最新个股日线…";if(signalBox&&!PROFESSIONAL_PICK_ROWS.length)signalBox.textContent="正在计算MA10双日信号与个股止损…";if(count)count.textContent="计算中…";
  try{
-  const r=await fetch("./stock-pool-data.json",{cache:"default"});if(!r.ok)throw Error("91只股票历史数据尚未发布（HTTP "+r.status+"）");
-  const data=await r.json();if(!Array.isArray(data.items))throw Error("股票池数据格式不正确");
-  window.STOCK_POOL_DATA=data;
-  const quotes={};try{const qr=await fetch(EM_API+"/api/quotes?codes="+data.items.map(x=>x.code).join(","),{cache:"no-store"});if(qr.ok){const qj=await qr.json();(qj.data||[]).forEach(x=>quotes[String(x.code)]=x);window.EM_QUOTES={...(window.EM_QUOTES||{}),...quotes}}}catch(e){}
+  let data=load("panda_stock_pool_data",null);const hasCache=!!(data&&Array.isArray(data.items)&&data.items.length);
+  if(forceFresh||!hasCache){try{const r=await fetch("./stock-pool-data.json?ts="+Date.now(),{cache:"no-store"});if(!r.ok)throw Error("股票池日线HTTP "+r.status);const fresh=await r.json();if(!Array.isArray(fresh.items))throw Error("股票池数据格式不正确");if(!data||String(fresh.generatedAt||"")>=String(data.generatedAt||""))data=fresh;save("panda_stock_pool_data",fresh)}catch(fetchError){if(!hasCache)throw fetchError}}
+  if(!Array.isArray(data?.items))throw Error("没有可用的个股历史数据缓存");window.STOCK_POOL_DATA=data;
+  if(hasCache&&!forceFresh&&!window.__pandaStockRefreshQueued){window.__pandaStockRefreshQueued=true;setTimeout(()=>{window.__pandaStockRefreshQueued=false;runProfessionalScreener(true)},1200)}
+  const quotes={...(window.EM_QUOTES||load("panda_eastmoney_quotes",null)?.quotes||{})};if(forceFresh||!Object.keys(quotes).length){try{const qr=await fetch(EM_API+"/api/quotes?codes="+data.items.map(x=>x.code).join(",")+"&ts="+Date.now(),{cache:"no-store",signal:AbortSignal.timeout(8000)});if(qr.ok){const qj=await qr.json();(qj.data||[]).forEach(x=>quotes[String(x.code)]=x);window.EM_QUOTES={...(window.EM_QUOTES||{}),...quotes}}}catch(e){}}
   const snap=window.PANDA_MARKET_SNAPSHOT||null;
   const rows=data.items.map(st=>{
    const bars=Array.isArray(st.history)?st.history:[];if(st.adjustment!=="前复权"||st.dataStatus||bars.length<260)return null;
@@ -1046,7 +1068,7 @@ function renderResearch(){const q=window.EM_QUOTES||{},rows=holdings.map(x=>({..
 function runResearchScreener(){if(!DATA?.stocks?.length){rxScreener.textContent="未导入真实股票池与历史K线，无法筛选。";return}const pool=rxPool.value,trend=rxTrend.value;const rows=DATA.stocks.filter(s=>s.type!=="etf"&&(pool==="all"||s.pool===pool)&&Array.isArray(s.closes)&&s.closes.length>=60).map(s=>{const c=s.closes.map(Number),last=Number(s.price||c.at(-1)),m10=c.slice(-10).reduce((a,b)=>a+b,0)/10,m20=c.slice(-20).reduce((a,b)=>a+b,0)/20,m60=c.slice(-60).reduce((a,b)=>a+b,0)/60;return {...s,last,m10,m20,m60,r20:(last/c.at(-21)-1)*100,r60:(last/c.at(-61)-1)*100,deviation:Math.abs((last-m10)/m10*100)}}).filter(s=>(trend!=="up"||s.last>s.m20)&&(trend!=="strong"||s.m10>s.m20&&s.m20>s.m60)).sort((a,b)=>(b.r20+b.r60*.5-a.r20-a.r60*.5));rxScreener.innerHTML=rows.length?"<div style='overflow-x:auto'><table><tr><th>代码</th><th>名称</th><th>20日</th><th>60日</th><th>MA10偏离</th><th>趋势</th></tr>"+rows.map(s=>"<tr><td>"+esc(s.code)+"</td><td>"+esc(resolveSecurityName(s.code,s.name))+"</td><td class='"+(s.r20>0?"up":s.r20<0?"down":"flat")+"'>"+s.r20.toFixed(2)+"%</td><td class='"+(s.r60>0?"up":s.r60<0?"down":"flat")+"'>"+s.r60.toFixed(2)+"%</td><td>"+s.deviation.toFixed(2)+"%</td><td>"+(s.m10>s.m20&&s.m20>s.m60?"多头排列":s.last>s.m20?"站上MA20":"弱势")+"</td></tr>").join("")+"</table></div>":"没有符合筛选条件且历史数据完整的标的。";}
 function importBacktestSeries(){const file=rxBacktestFile.files[0];if(!file){rxBacktest.textContent="请先选择CSV文件。";return}const reader=new FileReader();reader.onload=()=>{try{const lines=String(reader.result).trim().split(/\r?\n/),head=lines.shift().split(",").map(x=>x.trim().toLowerCase()),di=head.indexOf("date"),ni=head.indexOf("nav"),bi=head.indexOf("benchmark");if(di<0||ni<0)throw Error("CSV必须包含date,nav列");const data=lines.map(l=>l.split(",")).map(x=>({date:x[di],nav:Number(x[ni]),benchmark:bi>=0?Number(x[bi]):null})).filter(x=>x.date&&x.nav>0).sort((a,b)=>a.date.localeCompare(b.date));if(data.length<30)throw Error("至少需要30个交易日净值");const rets=data.slice(1).map((x,i)=>x.nav/data[i].nav-1),mean=rets.reduce((a,b)=>a+b,0)/rets.length,sd=Math.sqrt(rets.reduce((a,b)=>a+(b-mean)**2,0)/Math.max(1,rets.length-1)),years=rets.length/250,annual=(data.at(-1).nav/data[0].nav)**(1/years)-1;let peak=data[0].nav,mdd=0;data.forEach(x=>{peak=Math.max(peak,x.nav);mdd=Math.min(mdd,x.nav/peak-1)});const sharpe=sd?mean/sd*Math.sqrt(250):0,calmar=mdd?annual/Math.abs(mdd):0,win=rets.filter(x=>x>0).length/rets.length;rxBacktest.innerHTML="<p>样本："+data[0].date+" 至 "+data.at(-1).date+"，"+rets.length+"个收益区间</p><div class=grid><div>累计收益 <b>"+((data.at(-1).nav/data[0].nav-1)*100).toFixed(2)+"%</b></div><div>年化收益 <b>"+(annual*100).toFixed(2)+"%</b></div><div>最大回撤 <b>"+(mdd*100).toFixed(2)+"%</b></div><div>年化波动 <b>"+(sd*Math.sqrt(250)*100).toFixed(2)+"%</b></div><div>Sharpe(无风险利率0) <b>"+sharpe.toFixed(3)+"</b></div><div>Calmar <b>"+calmar.toFixed(3)+"</b></div><div>日胜率 <b>"+(win*100).toFixed(1)+"%</b></div></div><p class=muted>说明：净值数据必须是扣除费用后的真实策略净值；当前计算未计无风险利率、基准超额、资金流入调整和交易级滑点复核。</p>";}catch(e){rxBacktest.textContent="分析失败："+e.message}};reader.readAsText(file)}
 function runResearchAudit(){const q=window.EM_QUOTES||{},items=[["双策略参数基线",BASE.configVersion==="DUAL-STRATEGY-2026.12.31"&&BASE.stockInitialStopPct===3.5&&BASE.stockTrailingStopPct===6.5&&BASE.etfFixedStopPct===2.3],["本地行情数据",!!q&&Object.keys(q).length>0],["行情时间戳",Object.values(q).some(x=>x.updateTime)],["历史K线与股票池",!!DATA&&DATA.stocks?.length>0],["回测净值",!!load("panda_backtest_last",null)],["持仓数据完整",holdings.every(x=>x.code&&x.qty>0&&x.cost>0)]];rxDataAudit.innerHTML=items.map(x=>"<p>"+(x[1]?"✓ ":"⚠ ")+x[0]+"</p>").join("")+"<p class=warn>审计不通过项不得用作实盘判断；行情可达不等于数据完整或历史回测有效。</p>";}
-const APP_BUILD="2026.12.31.20";
+const APP_BUILD="2026.12.31.21";
 let pandaHadController=!!(navigator.serviceWorker&&navigator.serviceWorker.controller);
 async function registerPandaServiceWorker(){
  if(!("serviceWorker" in navigator))return null;
@@ -1113,8 +1135,7 @@ async function loadExternalQuantResearch(){
 /* Dashboard startup, data-health relocation and deterministic TOP4 */
 (function(){
  const moveHealth=()=>{
-  const pc=document.getElementById("pickCount"),compass=document.querySelector(".market-compass");
-  if(pc&&compass&&!compass.contains(pc))compass.append(pc);
+  const pc=document.getElementById("pickCount");if(pc)pc.classList.add("hidden");
   const plan=document.getElementById("plan");if(plan)plan.closest(".card")?.remove();
   const title=document.querySelector("#research .card:has(#rxDataAudit) > b");if(title)title.textContent="全数据健康中心";
  };
@@ -1149,4 +1170,4 @@ async function loadExternalQuantResearch(){
  document.addEventListener("visibilitychange",()=>{if(!document.hidden){moveHealth();rankTop4();if(typeof pollEastmoney==="function")pollEastmoney(true)}});
 })();
 </script></body></html>
-<!-- Render auto-deploy retry: 2026-12-28 -->
+<!-- Render auto-deploy: 2026-12-31.21 -->
