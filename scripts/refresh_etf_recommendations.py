@@ -258,7 +258,7 @@ def eastmoney_bars(code):
     market = "1" if code.startswith(("5", "6", "9")) else "0"
     params = {
         "secid": f"{market}.{code}", "fields1": FIELDS1, "fields2": FIELDS2,
-        "klt": "101", "fqt": "1", "end": "20500101", "lmt": "760",
+        "klt": "101", "fqt": "1", "beg": "19900101", "end": "20500101", "lmt": "100000",
         "ut": "7eea3edcaed734bea9cbfc24409ed989",
     }
     errors = []
@@ -279,7 +279,7 @@ def eastmoney_bars(code):
                 if bar["close"] > 0 and bar["high"] > 0 and bar["low"] > 0:
                     bars.append(bar)
             if len(bars) >= 61:
-                return bars[-760:]
+                return bars
             errors.append(f"{host}:有效日K={len(bars)}")
         except Exception as exc:
             errors.append(f"{host}:{exc}")
@@ -382,26 +382,38 @@ def baostock_bars(code):
 
 def fetch_bars(item):
     code = item["code"]
-    errors = []
-    unadjusted_fallback = None
-    # Do not stop at unadjusted Tencent/Sina data while adjusted sources remain.
-    for provider in (baostock_bars, eastmoney_bars, tencent_bars, sina_bars):
-        for attempt in range(2 if provider is eastmoney_bars else 1):
-            try:
-                bars = provider(code)
-                if bars and bars[-1].get("adjustment") == "前复权":
-                    return item, bars
-                if bars:
-                    unadjusted_fallback = bars
-                    errors.append(f"{provider.__name__}: returned unadjusted data")
-            except Exception as exc:
-                errors.append(f"{provider.__name__}:{exc}")
-                if attempt == 0 and provider is eastmoney_bars:
-                    time.sleep(0.4)
-    if unadjusted_fallback:
-        raise RuntimeError("只有未复权备用数据，禁止进入正式推荐和交易信号")
-    raise RuntimeError("；".join(errors))
-
+    # Baostock supplies the complete adjusted price series. Eastmoney is used
+    # only to fill missing volume/amount/turnover fields by exact trading date;
+    # prices are never mixed across providers.
+    bars = baostock_bars(code)
+    try:
+        supplement = eastmoney_bars(code)
+        by_date = {x["date"]: x for x in supplement}
+        for bar in bars:
+            other = by_date.get(bar["date"])
+            if not other:
+                continue
+            if not bar.get("turnover") and other.get("turnover") is not None:
+                bar["turnover"] = other["turnover"]
+                bar["turnoverSource"] = "东方财富补齐"
+            if float(bar.get("volume") or 0) <= 0 and float(other.get("volume") or 0) > 0:
+                # Eastmoney daily volume is lots; Baostock volume is shares.
+                bar["volume"] = float(other["volume"]) * 100
+                bar["volumeSource"] = "东方财富补齐"
+            if float(bar.get("amount") or 0) <= 0 and float(other.get("amount") or 0) > 0:
+                bar["amount"] = float(other["amount"])
+                bar["amountSource"] = "东方财富补齐"
+    except Exception as exc:
+        print("[WARN]", code, "Eastmoney field supplement unavailable:", str(exc), file=sys.stderr, flush=True)
+    # No-trade/suspended rows are not executable K-lines. Exclude them instead
+    # of retaining zero-volume records that distort liquidity and volume ratios.
+    bars = [x for x in bars if float(x.get("volume") or 0) > 0 and float(x.get("amount") or 0) > 0]
+    bars.sort(key=lambda x: x["date"])
+    if len(bars) < 61:
+        raise RuntimeError("剔除无成交记录后有效前复权日K不足61根")
+    if len({x["date"] for x in bars}) != len(bars):
+        raise RuntimeError("ETF日线日期重复")
+    return item, bars
 
 def mean(values):
     return sum(values) / len(values) if values else 0.0
