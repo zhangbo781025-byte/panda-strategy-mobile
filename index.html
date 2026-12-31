@@ -379,7 +379,7 @@ async function runProfessionalScreener(){
  const box=document.getElementById("recommendations"),count=document.getElementById("pickCount"),signalBox=document.getElementById("stockSignalBoard");
  if(box)box.textContent="正在读取91只个股前复权历史日线并执行V20策略…";if(signalBox)signalBox.textContent="正在计算MA10双日信号与个股止损…";if(count)count.textContent="计算中…";
  try{
-  const r=await fetch("./stock-pool-data.json",{cache:"force-cache"});if(!r.ok)throw Error("91只股票历史数据尚未发布（HTTP "+r.status+"）");
+  const r=await fetch("./stock-pool-data.json",{cache:"default"});if(!r.ok)throw Error("91只股票历史数据尚未发布（HTTP "+r.status+"）");
   const data=await r.json();if(!Array.isArray(data.items))throw Error("股票池数据格式不正确");
   window.STOCK_POOL_DATA=data;
   const quotes={};try{const qr=await fetch(EM_API+"/api/quotes?codes="+data.items.map(x=>x.code).join(","),{cache:"no-store"});if(qr.ok){const qj=await qr.json();(qj.data||[]).forEach(x=>quotes[String(x.code)]=x);window.EM_QUOTES={...(window.EM_QUOTES||{}),...quotes}}}catch(e){}
@@ -993,7 +993,7 @@ async function enableEtfNotifications(){
 function renderEtfFallback(){const box=document.getElementById("etfRecommendations"),meta=document.getElementById("etfAsOf");box.innerHTML="<p class=warn>ETF行情暂不可用，且没有可验证的历史缓存；已停止使用写死的旧行情补位。</p>";meta.textContent="数据源不可用";}
 async function loadEtfRecommendations(force=false,initial=false){
  const meta=document.getElementById("etfAsOf");
- try{const url=ETF_API+"?v="+Date.now();const r=await fetch(url,{cache:"no-store"});if(!r.ok)throw Error("ETF静态数据HTTP "+r.status);const d=await r.json();if(!d.ok||!Array.isArray(d.items)||d.items.length!==44||d.unavailable?.length)throw Error("ETF数据未达到44/44完整标准");save("panda_etf_recommendations",d);applyVaneSnapshot(d);renderEtfRecommendations(d,false);return d}
+ try{const url=ETF_API+"?v="+Date.now();const r=await fetch(url,{cache:"no-store"});if(!r.ok)throw Error("ETF静态数据HTTP "+r.status);const d=await r.json();if(!d.ok||!Array.isArray(d.items)||d.items.length!==44||d.unavailable?.length)throw Error("ETF数据未达到44/44完整标准");save("panda_etf_recommendations",d);applyVaneSnapshot(d);renderEtfRecommendations(d,false);renderDailyTop4();return d}
  catch(e){const cache=load("panda_etf_recommendations",null),age=cache?.generatedAt?Date.now()-new Date(cache.generatedAt).getTime():Infinity;if(cache?.items?.length===44&&age>=0&&age<=24*60*60*1000){renderEtfRecommendations(cache,true);meta.textContent+=" · 本机缓存仅作参考，已"+Math.round(age/3600000)+"小时前生成";applyVaneSnapshot(cache);}else{renderEtfFallback();meta.textContent="数据获取失败："+e.message+"；无完整44只ETF数据"}return null}
 }
 
