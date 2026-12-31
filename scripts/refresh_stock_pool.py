@@ -76,43 +76,65 @@ def tencent(code):
     if len(bars)<60:raise RuntimeError("腾讯前复权有效日K不足60根: "+str(len(bars)))
     return bars[-760:]
 
-def baostock(code):
-    """Read complete forward-adjusted daily history from Baostock; caller keeps session alive."""
+def baostock(code, listing_date):
+    """Fetch IPO-to-current adjusted daily bars in bounded date windows.
+    Small windows avoid upstream row caps; never label a truncated series complete.
+    """
     import baostock as bs
     market="sh" if code.startswith(("5","6","9")) else "sz"
-    with BAOSTOCK_LOCK:
-        rs=bs.query_history_k_data_plus(
-            market+"."+code,
-            "date,code,open,high,low,close,preclose,volume,amount,adjustflag,turn,tradestatus,pctChg",
-            start_date="1990-01-01",
-            end_date=dt.date.today().isoformat(),
-            frequency="d",
-            adjustflag="2",
-        )
-        if rs.error_code!="0":
-            raise RuntimeError("Baostock query failed: "+rs.error_msg)
-        bars=[]
-        while rs.next():
-            x=dict(zip(rs.fields,rs.get_row_data()))
-            close=float(x.get("close") or 0)
-            if close<=0:
-                continue
-            bars.append({
-                "date":x["date"],"open":float(x.get("open") or close),
-                "close":close,"high":float(x.get("high") or close),
-                "low":float(x.get("low") or close),"preclose":float(x.get("preclose") or 0),
-                "volume":float(x.get("volume") or 0),"amount":float(x.get("amount") or 0),
-                "turnover":float(x["turn"]) if x.get("turn") else None,
-                "pctChg":float(x["pctChg"]) if x.get("pctChg") else None,
-                "tradeStatus":x.get("tradestatus"),
-                "source":"Baostock全历史日K","adjustment":"前复权",
-            })
-    bars.sort(key=lambda x:x["date"])
+    symbol=market+"."+code
+    ipo=dt.date.fromisoformat(listing_date)
+    today=dt.date.today()
+    bars_by_date={}
+    cursor=dt.date(ipo.year,1,1)
+    while cursor<=today:
+        end=min(dt.date(cursor.year+1,12,31),today)
+        with BAOSTOCK_LOCK:
+            rs=bs.query_history_k_data_plus(
+                symbol,
+                "date,code,open,high,low,close,preclose,volume,amount,adjustflag,turn,tradestatus,pctChg",
+                start_date=cursor.isoformat(),
+                end_date=end.isoformat(),
+                frequency="d",
+                adjustflag="2",
+            )
+            if rs.error_code!="0":
+                raise RuntimeError("Baostock区间查询失败 "+cursor.isoformat()+"~"+end.isoformat()+": "+rs.error_msg)
+            chunk=[]
+            while rs.next():
+                x=dict(zip(rs.fields,rs.get_row_data()))
+                day=x.get("date","")
+                if not day or day<listing_date:
+                    continue
+                close=float(x.get("close") or 0)
+                status=str(x.get("tradestatus") or "1")
+                # Skip non-trading/suspended rows; they are not executable daily bars.
+                if close<=0 or status=="0":
+                    continue
+                volume=float(x.get("volume") or 0)
+                amount=float(x.get("amount") or 0)
+                if volume<=0 or amount<=0:
+                    raise RuntimeError("交易日成交量/成交额缺失："+day)
+                turn=float(x["turn"]) if x.get("turn") not in ("",None) else None
+                chunk.append({
+                    "date":day,"open":float(x.get("open") or close),
+                    "close":close,"high":float(x.get("high") or close),
+                    "low":float(x.get("low") or close),"preclose":float(x.get("preclose") or 0),
+                    "volume":volume,"amount":amount,"turnover":turn,
+                    "pctChg":float(x["pctChg"]) if x.get("pctChg") not in ("",None) else None,
+                    "tradeStatus":status,"source":"Baostock分段全历史日K","adjustment":"前复权",
+                })
+        for bar in chunk:
+            bars_by_date[bar["date"]]=bar
+        cursor=dt.date(end.year+1,1,1)
+    bars=[bars_by_date[k] for k in sorted(bars_by_date)]
     if len(bars)<61:
-        raise RuntimeError("有效前复权日线不足61根")
-    dates=[x["date"] for x in bars]
-    if len(dates)!=len(set(dates)):
-        raise RuntimeError("日线日期重复")
+        raise RuntimeError("上市以来有效前复权日线不足61根")
+    if bars[0]["date"]<listing_date or (dt.date.fromisoformat(bars[0]["date"])-ipo).days>45:
+        raise RuntimeError("分段历史首根日K与上市日期不匹配：IPO="+listing_date+" first="+bars[0]["date"])
+    if any(x.get("turnover") is None for x in bars):
+        missing=[x["date"] for x in bars if x.get("turnover") is None][:5]
+        raise RuntimeError("历史换手率缺失："+",".join(missing))
     return bars
 
 def fetch(item, listing_date):
@@ -122,7 +144,7 @@ def fetch(item, listing_date):
     bars=None
     for provider in (baostock, eastmoney):
         try:
-            candidate=provider(item["code"])
+            candidate=provider(item["code"],listing_date) if provider is baostock else provider(item["code"])
             candidate=sorted(candidate,key=lambda x:x["date"])
             if len(candidate)<61:
                 raise RuntimeError("有效前复权日线不足61根")
