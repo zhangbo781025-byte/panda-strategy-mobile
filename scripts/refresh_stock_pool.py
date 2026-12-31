@@ -250,6 +250,27 @@ def baostock_listing_dates():
         _baostock_listing_worker,(),90,"Baostock上市日期清单"
     )
 
+
+def eastmoney_listing_date_multi(code):
+    """Try Eastmoney's three quote hosts for IPO date; never wait indefinitely."""
+    import urllib.request, urllib.error
+    market="1" if code.startswith(("5","6","9")) else "0"
+    params="secid="+market+"."+code+"&fields=f57,f58,f189&ut=7eea3edcaed734bea9cbfc24409ed989"
+    errors=[]
+    for host in ("https://push2.eastmoney.com","https://push2his.eastmoney.com","https://push2delay.eastmoney.com"):
+        try:
+            req=urllib.request.Request(host+"/api/qt/stock/get?"+params,headers={"User-Agent":"Mozilla/5.0","Referer":"https://quote.eastmoney.com/"})
+            with urllib.request.urlopen(req,timeout=6) as response:
+                data=json.loads(response.read().decode("utf-8")).get("data") or {}
+            raw=str(data.get("f189") or "")
+            if len(raw)==8 and raw.isdigit():
+                return raw[:4]+"-"+raw[4:6]+"-"+raw[6:8]
+            errors.append(host+":上市日期字段为空")
+        except Exception as exc:
+            errors.append(host+":"+str(exc))
+    raise RuntimeError("东方财富三节点上市日期均失败："+ " | ".join(errors))
+
+
 def fetch(item, listing_date):
     # Prefer Eastmoney's full adjusted IPO-to-current history for fast refresh;
     # use Baostock only as fallback. Never merge partial series across providers.
@@ -339,7 +360,23 @@ def main():
     listing_dates={code:x.get("listingDate") for code,x in previous_by_code.items() if x.get("listingDate")}
     missing_dates=[x for x in POOL if x["code"] not in listing_dates]
     if missing_dates:
-        listing_dates.update(baostock_listing_dates())
+        try:
+            listing_dates.update(baostock_listing_dates())
+            print("[IPO] Baostock上市日期清单成功：",len(listing_dates),flush=True)
+        except Exception as exc:
+            print("[WARN] Baostock上市日期清单超时，切换东方财富三节点备用：",str(exc),file=sys.stderr,flush=True)
+            with concurrent.futures.ThreadPoolExecutor(max_workers=12) as ipo_ex:
+                futures={ipo_ex.submit(eastmoney_listing_date_multi,item["code"]):item["code"] for item in missing_dates}
+                for future in concurrent.futures.as_completed(futures):
+                    code=futures[future]
+                    try:
+                        listing_dates[code]=future.result()
+                        print("[IPO-OK]",code,listing_dates[code],flush=True)
+                    except Exception as ipo_error:
+                        fails.append({"code":code,"error":"上市日期无法认证："+str(ipo_error)})
+            missing_dates=[x for x in missing_dates if x["code"] not in listing_dates]
+            if missing_dates:
+                raise RuntimeError("仍有证券无法核实上市日期："+",".join(x["code"] for x in missing_dates))
     unresolved=[x["code"] for x in POOL if not listing_dates.get(x["code"])]
     if unresolved: raise RuntimeError("以下证券缺少可验证上市日期："+",".join(unresolved))
     try:
