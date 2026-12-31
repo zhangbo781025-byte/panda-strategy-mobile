@@ -92,9 +92,20 @@ jobs:
               print("PASS: 88/88 historical data records certified; publishing only stocks meeting the 260-bar V20 sample threshold.")
 
           etf_fields = ("code","name","adjustment","historyCoverage","historyBars","strategyEligible","score","close","changePct","r5","r10","r20","volumeRatio","volatility","clv","asOf","buySignal","sellSignal")
-          stock_fields = ("code","name","v20Pass","v20Score","score","close","changePct","r20","r5","rsi14","volumeRatio","clv","ma10GapPct","asOf","buySignal","sellSignal","prevClose")
+          stock_fields = ("type","pool","code","name","adjustment","historyCoverage","historyBars","historyStart","listingDate","dataStatus","dataSource","v20Eligible","v20Pass","v20Score","score","close","prevClose","changePct","r20","r5","rsi14","volumeRatio","clv","ma10GapPct","asOf","buySignal","sellSignal","pe","pb","turnoverRecentCoveragePct")
           etfs = [{k:x.get(k) for k in etf_fields} for x in etf["items"]]
-          stocks = [{k:x.get(k) for k in stock_fields} for x in stock_items if stock_certified and x.get("v20Pass") and x.get("v20Score") is not None]
+          # Compact client snapshot: preserve the latest 320 certified adjusted bars per stock.
+          # Full IPO-to-current histories remain in stock-pool-data.json and are certified above.
+          stock_data = []
+          if stock_certified:
+              for x in stock_items:
+                  item = {k:x.get(k) for k in stock_fields}
+                  bars = x.get("history", [])[-320:]
+                  item["history"] = [{k:b.get(k) for k in ("date","open","high","low","close","volume","amount","turnover")} for b in bars]
+                  item["historyWindowBars"] = len(bars)
+                  item["historyWindowStart"] = bars[0].get("date") if bars else None
+                  stock_data.append(item)
+          stocks = [{k:x.get(k) for k in ("code","name","v20Pass","v20Score","score","close","changePct","r20","r5","rsi14","volumeRatio","clv","ma10GapPct","asOf","buySignal","sellSignal","prevClose")} for x in stock_items if stock_certified and x.get("v20Pass") and x.get("v20Score") is not None]
           stocks.sort(key=lambda x:(float(x.get("v20Score") or 0),float(x.get("score") or 0),float(x.get("r20") or 0),float(x.get("r5") or 0)), reverse=True)
           vane = next(x for x in etf["items"] if str(x.get("code")) == "588110")
           bars = [x for x in vane.get("history",[]) if float(x.get("close") or 0)>0]
@@ -112,19 +123,14 @@ jobs:
               else: break
           price=closes[-1]; ma10=ma(last,10); ma20=sum(closes[-20:])/20
           state="牛市" if above>=2 else ("熊市" if below>=2 else "待确认")
-          snapshot={"asOf":etf.get("asOf") or stock.get("asOf"),"etf":etfs,"stocks":stocks,"stockValid":stock.get("valid",0) if stock_certified else 0,"stockCandidateCount":len(stocks),"stockPoolCount":88,"stockDataCertified":stock_certified,"stockStatus":"88/88上市以来前复权历史已认证" if stock_certified else "个股历史认证未通过，正式推荐与买卖信号已暂停","securityNames":[{"code":str(x.get("code")),"name":x.get("name")} for x in etf.get("items",[])+stock_items if x.get("code") and x.get("name")],"market":{"asOf":bars[-1]["date"],"price":price,"ma10":ma10,"ma20":ma20,"above":above,"below":below,"state":state,"marketAllowed":above>=2 and price>ma20}}
-          Path("_site/dashboard-snapshot.json").write_text(json.dumps(snapshot,ensure_ascii=False,separators=(",",":")),encoding="utf-8")
+          snapshot={"asOf":etf.get("asOf") or stock.get("asOf"),"etf":etfs,"stocks":stocks,"stockData":stock_data,"stockValid":stock.get("valid",0) if stock_certified else 0,"stockCandidateCount":len(stocks),"stockPoolCount":88,"stockDataCertified":stock_certified,"stockGeneratedAt":stock.get("generatedAt"),"etfGeneratedAt":etf.get("generatedAt"),"stockStatus":"88/88上市以来前复权历史已认证" if stock_certified else "个股历史认证未通过，正式推荐与买卖信号已暂停","securityNames":[{"code":str(x.get("code")),"name":x.get("name")} for x in etf.get("items",[])+stock_items if x.get("code") and x.get("name")],"market":{"asOf":bars[-1]["date"],"price":price,"ma10":ma10,"ma20":ma20,"above":above,"below":below,"state":state,"marketAllowed":above>=2 and price>ma20}}
           import hashlib
           data_fingerprint = hashlib.sha256((str(stock.get("generatedAt") or "")+"|"+str(etf.get("generatedAt") or "")+"|"+str(stock.get("asOf") or "")+"|"+str(etf.get("asOf") or "")+"|"+str(stock.get("valid") or 0)+"|"+str(etf.get("coverage",{}).get("valid") or 0)).encode("utf-8")).hexdigest()[:20]
+          snapshot["dataVersion"] = data_fingerprint
+          Path("_site/dashboard-snapshot.json").write_text(json.dumps(snapshot,ensure_ascii=False,separators=(",",":")),encoding="utf-8")
           data_version = {"version":data_fingerprint,"stockGeneratedAt":stock.get("generatedAt"),"etfGeneratedAt":etf.get("generatedAt"),"asOf":snapshot["asOf"],"stockCount":stock.get("valid",0),"etfCount":len(etf["items"])}
           Path("_site/data-version.json").write_text(json.dumps(data_version,ensure_ascii=False,separators=(",",":")),encoding="utf-8")
-          print("Data update fingerprint:",data_fingerprint)
-          html_path=Path("_site/index.html")
-          html=html_path.read_text(encoding="utf-8")
-          js="<script>window.PANDA_BOOTSTRAP_SNAPSHOT="+json.dumps(snapshot,ensure_ascii=False,separators=(",",":"))+";(function(){try{var s=window.PANDA_BOOTSTRAP_SNAPSHOT;if(!s)return;if(typeof registerSecurityNames==='function')registerSecurityNames(s.securityNames||[]);window.ETF_RECOMMENDATION_DATA={ok:true,items:s.etf,asOf:s.asOf,coverage:{valid:s.etf.length,total:44}};window.STOCK_POOL_DATA={ok:!!s.stockDataCertified,items:[],valid:s.stockValid||0,poolCount:s.stockPoolCount,asOf:s.asOf};PROFESSIONAL_PICK_ROWS=s.stocks.map(function(x){return Object.assign({},x,{last:Number(x.close),prev:Number(x.prevClose)||null,signalState:x.sellSignal?'sell':x.buySignal?'buy':'watch',tradeConfirmed:!!x.buySignal});});window.PANDA_MARKET_SNAPSHOT=s.market;var v=document.getElementById('vane'),d=document.getElementById('vaneDate');if(v)v.textContent=Number(s.market.price).toFixed(4);if(d)d.textContent=s.market.asOf+'收盘 · MA10 '+Number(s.market.ma10).toFixed(4)+' · MA20 '+Number(s.market.ma20).toFixed(4);if(typeof paintMarketState==='function')paintMarketState(s.market.state);if(typeof renderDailyTop4==='function')renderDailyTop4();var h=document.querySelector('#dailyTop4Panel .muted:last-child');if(h)h.textContent='即时快照：ETF 44/44 · '+(s.stockDataCertified?'个股历史88/88已认证，候选 '+s.stockCandidateCount+' 只':'个股历史未通过88/88认证，暂不展示正式推荐及买卖信号')+' · 日线 '+s.asOf;}catch(e){console.error('熊猫策略即时快照加载失败',e)}})();</script>"
-          html=html.replace("</body>",js+"</body>")
-          html_path.write_text(html,encoding="utf-8")
-          print("Instant snapshot embedded:",len(etfs),"ETFs;",len(stocks),"V20 stocks;",state,bars[-1]["date"])
+          print("Compact dashboard snapshot:",len(stock_data),"stocks;",sum(len(x.get("history",[])) for x in stock_data),"bars;",len(stocks),"V20 candidates;",state,bars[-1]["date"])
           PY
 
       - name: Configure Pages
