@@ -142,7 +142,8 @@ def _baostock_history_worker(send_conn, code, listing_date):
                 volume=float(x.get("volume") or 0)
                 amount=float(x.get("amount") or 0)
                 if volume<=0 or amount<=0:
-                    raise RuntimeError("交易日成交量/成交额缺失："+day)
+                    # Invalid/no-trade rows are excluded, never fabricated as tradable bars.
+                    continue
                 turn=float(x["turn"]) if x.get("turn") not in ("",None) else None
                 chunk.append({
                     "date":day,"open":float(x.get("open") or close),"close":close,
