@@ -2,7 +2,7 @@
 # Manual refresh trigger: 2026-12-31 fix short-IPO history certification
 """Refresh the active 88-stock universe and calculate the selected V20 live signals.
 Fetches full IPO-to-current adjusted history; no daily backtest is run."""
-import concurrent.futures, datetime as dt, json, math, time, urllib.parse, urllib.request, sys, threading
+import concurrent.futures, datetime as dt, json, math, time, urllib.parse, urllib.request, sys, threading, re, html
 from pathlib import Path
 
 POOL=json.loads(Path("stock-pool.json").read_text(encoding="utf-8"))["items"]
@@ -302,6 +302,20 @@ def eastmoney_listing_date_multi(code):
     raise RuntimeError("东方财富三节点上市日期均失败："+ " | ".join(errors))
 
 
+def sina_listing_date(code):
+    """Independent IPO-date source: Sina listed-company profile."""
+    url=f"https://vip.stock.finance.sina.com.cn/corp/go.php/vCI_CorpInfo/stockid/{code}.phtml"
+    req=urllib.request.Request(url,headers={"User-Agent":UA,"Referer":"https://finance.sina.com.cn/"})
+    with urllib.request.urlopen(req,timeout=12) as response:
+        raw=response.read()
+    page=html.unescape(raw.decode("gbk","replace"))
+    match=re.search(r"上市日期.{0,500}?(20\\d{2}|19\\d{2})[-年/](\\d{1,2})[-月/](\\d{1,2})",page,re.S)
+    if not match:
+        raise RuntimeError("新浪公司资料页未找到上市日期字段")
+    year,month,day=map(int,match.groups())
+    return dt.date(year,month,day).isoformat()
+
+
 def fetch(item, listing_date):
     # Prefer Eastmoney's full adjusted IPO-to-current history for fast refresh;
     # use Baostock only as fallback. Never merge partial series across providers.
@@ -410,6 +424,18 @@ def main():
                     print("[IPO-OK]",code,listing_dates[code],flush=True)
                 except Exception as ipo_error:
                     print("[IPO-MISS]",code,str(ipo_error),file=sys.stderr,flush=True)
+        missing_dates=[x for x in missing_dates if x["code"] not in listing_dates]
+        # Independent IPO-date fallback via Sina company profile pages.
+        if missing_dates:
+            with concurrent.futures.ThreadPoolExecutor(max_workers=6) as sina_ex:
+                futures={sina_ex.submit(sina_listing_date,item["code"]):item["code"] for item in missing_dates}
+                for future in concurrent.futures.as_completed(futures):
+                    code=futures[future]
+                    try:
+                        listing_dates[code]=future.result()
+                        print("[IPO-SINA-OK]",code,listing_dates[code],flush=True)
+                    except Exception as ipo_error:
+                        print("[IPO-SINA-MISS]",code,str(ipo_error),file=sys.stderr,flush=True)
         missing_dates=[x for x in missing_dates if x["code"] not in listing_dates]
         # Stable exchange-verified IPO dates are a deterministic fallback when all Eastmoney hosts
         # are temporarily unavailable and the Baostock stock-basic directory stalls.
