@@ -23,18 +23,30 @@ jobs:
         uses: actions/setup-python@v5
         with:
           python-version: "3.12"
+      - name: Install Baostock full-history provider
+        run: python -m pip install --disable-pip-version-check --upgrade baostock
       - name: Validate script syntax
         run: python3 -m py_compile scripts/refresh_stock_pool.py
       - name: Fetch adjusted daily bars and calculate active V20 signals
         id: refresh
-        continue-on-error: true
         run: python3 scripts/refresh_stock_pool.py
       - name: Report data coverage
         if: always()
         run: |
           python3 -c 'import json; d=json.load(open("stock-pool-data.json",encoding="utf-8")); print("Pool:",d.get("poolCount"),"Valid:",d.get("valid"),"Unavailable:",len(d.get("unavailable",[])),"AsOf:",d.get("asOf")); print("Sources:",d.get("sourceSummary")); print("V20 eligible:",d.get("v20Eligible"),"V20 pass:",d.get("v20Pass"),"Buy:",d.get("buySignals"),"Sell:",d.get("sellSignals")); [print("MISSING",x.get("code"),x.get("name"),x.get("error")) for x in d.get("unavailable",[])]'
+      - name: Require complete 91-stock forward-adjusted history
+        run: |
+          python3 - <<'PY'
+          import json
+          d=json.load(open("stock-pool-data.json",encoding="utf-8"))
+          assert d.get("ok") is True, "Stock data set is not fully valid"
+          assert d.get("poolCount")==91 and d.get("valid")==91 and not d.get("unavailable"), "91-stock coverage incomplete"
+          assert all(x.get("historyCoverage")=="Baostock前复权全历史" and x.get("historyBars",0)>=61 and x.get("historyStart") for x in d["items"]), "Full-history coverage missing"
+          assert all(len(x.get("history",[]))==x.get("historyBars") for x in d["items"]), "History count mismatch"
+          print("PASS: 91/91 stocks have full forward-adjusted history")
+          PY
       - name: Commit stock pool data and active V20 signals
-        if: always() && hashFiles('stock-pool-data.json') != ''
+        if: success() && hashFiles('stock-pool-data.json') != ''
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
