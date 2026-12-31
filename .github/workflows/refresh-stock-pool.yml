@@ -41,7 +41,7 @@ jobs:
           d=json.load(open("stock-pool-data.json",encoding="utf-8"))
           assert d.get("ok") is True, "Stock data set is not fully valid"
           assert d.get("poolCount")==91 and d.get("valid")==91 and not d.get("unavailable"), "91-stock coverage incomplete"
-          assert all(x.get("historyCoverage")=="前复权全历史" and x.get("historyBars",0)>=61 and x.get("historyStart") and x.get("listingDate") and x.get("historyStart") >= x.get("listingDate") for x in d["items"]), "Full-history coverage missing"
+          assert all(x.get("historyCoverage")=="Baostock前复权全历史" and x.get("historyBars",0)>=61 and x.get("historyStart") and x.get("listingDate") and x.get("historyStart") >= x.get("listingDate") for x in d["items"]), "Full-history coverage missing"
           assert all(len(x.get("history",[]))==x.get("historyBars") for x in d["items"]), "History count mismatch"
           print("PASS: 91/91 stocks have full forward-adjusted history")
           PY
