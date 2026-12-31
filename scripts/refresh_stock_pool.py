@@ -360,20 +360,25 @@ def main():
     listing_dates={code:x.get("listingDate") for code,x in previous_by_code.items() if x.get("listingDate")}
     missing_dates=[x for x in POOL if x["code"] not in listing_dates]
     if missing_dates:
-        try:
-            listing_dates.update(baostock_listing_dates())
-            print("[IPO] Baostock上市日期清单成功：",len(listing_dates),flush=True)
-        except Exception as exc:
-            print("[WARN] Baostock上市日期清单超时，切换东方财富三节点备用：",str(exc),file=sys.stderr,flush=True)
-            with concurrent.futures.ThreadPoolExecutor(max_workers=12) as ipo_ex:
-                futures={ipo_ex.submit(eastmoney_listing_date_multi,item["code"]):item["code"] for item in missing_dates}
-                for future in concurrent.futures.as_completed(futures):
-                    code=futures[future]
-                    try:
-                        listing_dates[code]=future.result()
-                        print("[IPO-OK]",code,listing_dates[code],flush=True)
-                    except Exception as ipo_error:
-                        fails.append({"code":code,"error":"上市日期无法认证："+str(ipo_error)})
+        # Fast path: query three Eastmoney hosts concurrently. Only use the
+        # slow Baostock directory as a fallback for codes still unresolved.
+        with concurrent.futures.ThreadPoolExecutor(max_workers=12) as ipo_ex:
+            futures={ipo_ex.submit(eastmoney_listing_date_multi,item["code"]):item["code"] for item in missing_dates}
+            for future in concurrent.futures.as_completed(futures):
+                code=futures[future]
+                try:
+                    listing_dates[code]=future.result()
+                    print("[IPO-OK]",code,listing_dates[code],flush=True)
+                except Exception as ipo_error:
+                    print("[IPO-MISS]",code,str(ipo_error),file=sys.stderr,flush=True)
+        missing_dates=[x for x in missing_dates if x["code"] not in listing_dates]
+        if missing_dates:
+            try:
+                fallback_dates=baostock_listing_dates()
+                listing_dates.update(fallback_dates)
+                print("[IPO] Baostock备用清单成功：",len(fallback_dates),flush=True)
+            except Exception as exc:
+                print("[WARN] Baostock上市日期备用清单超时：",str(exc),file=sys.stderr,flush=True)
             missing_dates=[x for x in missing_dates if x["code"] not in listing_dates]
             if missing_dates:
                 raise RuntimeError("仍有证券无法核实上市日期："+",".join(x["code"] for x in missing_dates))
