@@ -1,0 +1,41 @@
+name: Clean legacy 91-stock cache to authoritative 88-stock pool
+on:
+  push:
+    paths:
+      - "scripts/clean_legacy_stock_pool.py"
+      - ".github/workflows/clean-legacy-stock-pool.yml"
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: panda-clean-legacy-stock-pool
+  cancel-in-progress: false
+jobs:
+  clean:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Align legacy cache to the 88-stock pool
+        run: python3 scripts/clean_legacy_stock_pool.py
+      - name: Verify only authoritative 88-stock members remain
+        run: |
+          python3 - <<'PY'
+          import json
+          p=json.load(open("stock-pool.json",encoding="utf-8"))
+          d=json.load(open("stock-pool-data.json",encoding="utf-8"))
+          allowed={x["code"] for x in p["items"]}
+          assert len(allowed)==88 and p["count"]==88
+          assert d["poolCount"]==88 and all(x["code"] in allowed for x in d["items"])
+          assert not d.get("ok") and d.get("stale") and d.get("fresh")==0
+          assert all(x["code"] in allowed for x in d.get("unavailable",[]))
+          print("PASS: legacy 91-stock cache is filtered to the authoritative 88-stock pool; cache remains explicitly stale.")
+          PY
+      - name: Commit cleaned legacy cache
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add stock-pool-data.json
+          if git diff --cached --quiet; then echo "No cleanup changes."; else
+            git commit -m "Clean legacy stock cache to authoritative 88-stock pool"
+            git push
+          fi
