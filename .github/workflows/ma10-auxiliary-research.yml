@@ -5,6 +5,7 @@ on:
   push:
     paths:
       - 'scripts/research_ma10_auxiliary.py'
+      - 'scripts/research_strategy_families.py'
       - '.github/workflows/ma10-auxiliary-research.yml'
 permissions:
   contents: write
