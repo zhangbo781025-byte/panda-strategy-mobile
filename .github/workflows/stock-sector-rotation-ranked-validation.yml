@@ -1,0 +1,45 @@
+name: Stock sector rotation ranked validation
+on:
+  push:
+    paths:
+      - "sector-rotation-ranked-trigger.txt"
+      - "scripts/stock_sector_rotation_ranked_validation.py"
+      - ".github/workflows/stock-sector-rotation-ranked-validation.yml"
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: panda-stock-sector-rotation-ranked-validation
+  cancel-in-progress: false
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Verify certified data
+        run: |
+          python3 - <<'PY'
+          import json
+          s=json.load(open("stock-pool-data.json",encoding="utf-8")); e=json.load(open("recommendations.json",encoding="utf-8"))
+          assert s.get("ok") is True and s.get("poolCount")==88 and s.get("valid")==88 and s.get("fresh")==88 and s.get("cached",0)==0 and not s.get("unavailable")
+          assert e.get("ok") is True and len(e.get("items",[]))==44 and e.get("coverage",{}).get("valid")==44 and e.get("coverage",{}).get("total")==44 and not e.get("unavailable") and e.get("asOf")==s.get("asOf")
+          print("PASS: 88 stocks, 44 ETFs, synchronized full-history data")
+          PY
+      - name: Run ranked rotation walk-forward
+        run: |
+          python3 -m py_compile scripts/stock_sector_rotation_ranked_validation.py
+          python3 scripts/stock_sector_rotation_ranked_validation.py
+      - name: Publish report
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git fetch origin main
+          git reset --soft origin/main
+          git add stock-sector-rotation-ranked-validation.json
+          git diff --cached --quiet && { echo "Report unchanged"; exit 0; }
+          git commit -m "Publish ranked sector rotation validation"
+          git push origin HEAD:main
