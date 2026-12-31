@@ -172,9 +172,9 @@ def _baostock_history_worker(send_conn, code, listing_date):
             raise RuntimeError("上市以来有效前复权日线不足61根")
         if bars[0]["date"]<listing_date or (dt.date.fromisoformat(bars[0]["date"])-ipo).days>45:
             raise RuntimeError("分段历史首根日K与上市日期不匹配：IPO="+listing_date+" first="+bars[0]["date"])
-        if any(x.get("turnover") is None for x in bars):
-            missing=[x["date"] for x in bars if x.get("turnover") is None][:5]
-            raise RuntimeError("历史换手率缺失："+",".join(missing))
+        # Historical turnover may be absent in very old provider records.
+        # Preserve the real bars and report coverage; current signal inputs are
+        # gated separately on the latest 60 sessions in fetch().
         send_conn.send((True,bars))
     except BaseException as exc:
         try: send_conn.send((False,str(exc)))
@@ -309,8 +309,9 @@ def fetch(item, listing_date):
                 raise RuntimeError("历史首根日K与上市日期不匹配：IPO="+listing_date+" first="+dates[0])
             if any(x.get("volume",0)<=0 or x.get("amount",0)<=0 for x in candidate):
                 raise RuntimeError("历史成交量/成交额存在空值或非正数")
-            if any(x.get("turnover") is None for x in candidate):
-                raise RuntimeError("历史换手率存在缺失")
+            recent_turnover=candidate[-min(60,len(candidate)):]
+            if any(x.get("turnover") is None for x in recent_turnover):
+                raise RuntimeError("最近60个有效交易日换手率存在缺失，不能认证当前信号")
             bars=candidate
             break
         except Exception as exc:
@@ -352,6 +353,9 @@ def metrics(bars, listing_date):
     daily_returns=[c[i]/c[i-1]-1 for i in range(n-20,n) if c[i-1]>0]
     volatility=math.sqrt(sum((x-avg(daily_returns))**2 for x in daily_returns)/len(daily_returns))*math.sqrt(250)*100 if len(daily_returns)==20 else None
     eligible=bars[-1].get("adjustment")=="前复权"
+    turnover_valid=sum(1 for x in bars if x.get("turnover") is not None)
+    recent_turnover=bars[-min(60,n):]
+    recent_turnover_valid=sum(1 for x in recent_turnover if x.get("turnover") is not None)
     v20_pass=eligible and n>=260 and score>=.40
     return {
         "asOf":bars[-1]["date"],"historyStart":bars[0]["date"],"historyBars":n,"historyCoverage":"上市以来前复权全历史","listingDate":listing_date,"close":last,"changePct":(last/prev-1)*100,
@@ -362,7 +366,10 @@ def metrics(bars, listing_date):
         "score":round(score*100,1),"buySignal":entry and v20_pass,"sellSignal":False,"trendExitCondition":exit_signal,
         "signalReason":"MA10上穿后三日确认且V20加权分≥0.40" if entry and v20_pass else ("MA10趋势退出条件满足（仅对已持仓标的执行）" if exit_signal else "等待V20筛选/MA10确认"),
         "stopLossPlan":"成本初始止损3.5% + 持仓最高收盘价移动止损6.5%",
-        "amount20":avg(amounts)/1e8,"historyBars":n
+        "amount20":avg(amounts)/1e8,"historyBars":n,
+        "turnoverCoveragePct":round(turnover_valid/n*100,2),
+        "turnoverMissingBars":n-turnover_valid,
+        "turnoverRecentCoveragePct":round(recent_turnover_valid/len(recent_turnover)*100,2)
     }
 
 def main():
