@@ -15,20 +15,20 @@ def get_json(url, referer=None):
     if referer: h["Referer"]=referer
     req=urllib.request.Request(url,headers=h)
     errors=[]
-    for attempt in range(4):
+    for attempt in range(2):
         try:
-            with urllib.request.urlopen(req,timeout=18) as r:
+            with urllib.request.urlopen(req,timeout=8) as r:
                 return json.loads(r.read().decode("utf-8","replace"))
         except Exception as exc:
             errors.append(str(exc))
-            if attempt<3: time.sleep(0.8*(attempt+1))
+            if attempt<1: time.sleep(0.5)
     raise RuntimeError("行情接口连续重试失败: "+" | ".join(errors))
 
 def eastmoney(code):
     market="1" if code.startswith(("5","6","9")) else "0"
     p={"secid":f"{market}.{code}","fields1":"f1,f2,f3,f4,f5,f6","fields2":"f51,f52,f53,f54,f55,f56,f57,f58,f59,f60,f61","klt":"101","fqt":"1","beg":"19900101","end":"20500101","lmt":"100000","ut":"7eea3edcaed734bea9cbfc24409ed989"}
     errors=[]
-    for host in ("https://push2his.eastmoney.com","https://push2delay.eastmoney.com","https://push2.eastmoney.com"):
+    for host in ("https://push2his.eastmoney.com","https://push2delay.eastmoney.com"):
         try:
             j=get_json(host+"/api/qt/stock/kline/get?"+urllib.parse.urlencode(p))
             rows=(j.get("data") or {}).get("klines") or []
@@ -248,7 +248,7 @@ def main():
         missing_ipo=[x for x in POOL if x["code"] not in listing_dates]
         if missing_ipo:
             raise RuntimeError("以下证券缺少上市日期："+",".join(x["code"] for x in missing_ipo))
-        with concurrent.futures.ThreadPoolExecutor(max_workers=6) as ex:
+        with concurrent.futures.ThreadPoolExecutor(max_workers=12) as ex:
             fs={ex.submit(fetch,x,listing_dates[x["code"]]):x for x in POOL}
             for f in concurrent.futures.as_completed(fs):
                 item=fs[f]
