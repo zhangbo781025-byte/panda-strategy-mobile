@@ -150,7 +150,7 @@ def fetch(item, listing_date):
     # Never merge partial series from different providers.
     errors=[]
     bars=None
-    for provider in (eastmoney, baostock):
+    for provider in (baostock, eastmoney):
         try:
             candidate=provider(item["code"],listing_date) if provider is baostock else provider(item["code"])
             candidate=sorted(candidate,key=lambda x:x["date"])
