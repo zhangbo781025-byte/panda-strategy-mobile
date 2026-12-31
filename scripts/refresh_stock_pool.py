@@ -7,8 +7,23 @@ from pathlib import Path
 
 POOL=json.loads(Path("stock-pool.json").read_text(encoding="utf-8"))["items"]
 BAOSTOCK_LOCK=threading.Lock()
+BAOSTOCK_INIT_LOCK=threading.Lock()
+BAOSTOCK_READY=False
 UA="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/131.0 Safari/537.36"
 HEAD={"User-Agent":UA,"Accept":"application/json,text/plain,*/*","Referer":"https://quote.eastmoney.com/"}
+def ensure_baostock_login():
+    global BAOSTOCK_READY
+    import baostock as bs
+    if BAOSTOCK_READY:
+        return bs
+    with BAOSTOCK_INIT_LOCK:
+        if not BAOSTOCK_READY:
+            login=bs.login()
+            if login.error_code!="0":
+                raise RuntimeError("Baostock备用数据源登录失败："+login.error_msg)
+            BAOSTOCK_READY=True
+    return bs
+
 
 def get_json(url, referer=None):
     h=dict(HEAD)
@@ -88,7 +103,7 @@ def baostock(code, listing_date):
     """Fetch IPO-to-current adjusted daily bars in bounded date windows.
     Small windows avoid upstream row caps; never label a truncated series complete.
     """
-    import baostock as bs
+    bs=ensure_baostock_login()
     market="sh" if code.startswith(("5","6","9")) else "sz"
     symbol=market+"."+code
     ipo=dt.date.fromisoformat(listing_date)
@@ -239,10 +254,6 @@ def main():
         previous_by_code={x["code"]:x for x in previous_payload.get("items",[])}
     except Exception:
         previous_by_code={}
-    import baostock as bs
-    login=bs.login()
-    if login.error_code!="0":
-        raise RuntimeError("Baostock登录失败（仅用于东方财富历史接口异常时备用）："+login.error_msg)
     try:
         def fetch_one(item):
             try:
@@ -263,7 +274,9 @@ def main():
                     fails.append({**item,"error":str(e)})
                     print("[FAIL]",item["code"],str(e),file=sys.stderr,flush=True)
     finally:
-        bs.logout()
+        if BAOSTOCK_READY:
+            import baostock as bs
+            bs.logout()
     cached_count=0
     for failed in fails:
         old=previous_by_code.get(failed["code"])
