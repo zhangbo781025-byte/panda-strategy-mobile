@@ -1,0 +1,41 @@
+name: Validate actual 3.5 initial and 6.5 trailing stop
+on:
+  push:
+    paths:
+      - "actual-stop-validation-trigger.txt"
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: panda-actual-stop-validation
+  cancel-in-progress: false
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Require certified fresh 88-stock pool
+        run: |
+          python3 - <<'PY'
+          import json
+          d=json.load(open("stock-pool-data.json",encoding="utf-8"))
+          assert d.get("ok") is True and d.get("poolCount")==88 and d.get("valid")==88
+          assert d.get("fresh")==88 and d.get("cached",0)==0 and not d.get("unavailable")
+          print("PASS: certified fresh 88-stock universe")
+          PY
+      - name: Compile and run actual combined stop validation
+        run: |
+          python3 -m py_compile scripts/research_strategy_families.py scripts/research_indicator_regimes.py scripts/research_selected_41_ma10.py scripts/research_selected_91_stoploss.py scripts/validate_actual_35_65_stop.py
+          python3 scripts/validate_actual_35_65_stop.py
+      - name: Publish validation report
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+users.noreply.github.com"
+          git add actual-35-initial-65-trailing-stop-validation.json
+          git commit -m "Publish actual 3.5 initial and 6.5 trailing stop validation" || echo "No report changes"
+          git pull --rebase origin main
+          git push
