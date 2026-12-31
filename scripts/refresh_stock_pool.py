@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# Manual refresh trigger: 2026-12-31 dashboard TOP4 release
+# Manual refresh trigger: 2026-12-31 fix short-IPO history certification
 """Refresh the 91-stock universe and calculate the selected V20 live signals.
 Fetches full IPO-to-current adjusted history; no daily backtest is run."""
 import concurrent.futures, datetime as dt, json, math, time, urllib.parse, urllib.request, sys, threading
@@ -353,6 +353,7 @@ def metrics(bars, listing_date):
     daily_returns=[c[i]/c[i-1]-1 for i in range(n-20,n) if c[i-1]>0]
     volatility=math.sqrt(sum((x-avg(daily_returns))**2 for x in daily_returns)/len(daily_returns))*math.sqrt(250)*100 if len(daily_returns)==20 else None
     eligible=bars[-1].get("adjustment")=="前复权" and n>=260
+    sample_status="V20长样本合格" if eligible else ("上市样本不足260根：保留全量行情，仅不参与V20长样本评分排名" if n<260 else "前复权认证未通过")
     turnover_valid=sum(1 for x in bars if x.get("turnover") is not None)
     recent_turnover=bars[-min(60,n):]
     recent_turnover_valid=sum(1 for x in recent_turnover if x.get("turnover") is not None)
@@ -362,7 +363,7 @@ def metrics(bars, listing_date):
         "prevClose":prev,"ma5":ma5,"ma10":ma10,"prevMa10":prev10,"ma20":ma20,"ma60":ma60,
         "r3":r(3),"r5":r(5),"r7":r(7),"r20":r(20),"r60":r(60),
         "rsi14":rsi,"volumeRatio":volume_ratio,"clv":clv,"ma10GapPct":ma10_gap,
-        "v20Flags":flags,"v20Score":round(score,4),"v20Eligible":eligible,"v20Pass":v20_pass,"sampleStatus":"V20长样本合格" if n>=260 else "上市时间较短：保留行情，暂不纳入V20",
+        "v20Flags":flags,"v20Score":round(score,4),"v20Eligible":eligible,"v20Pass":v20_pass,"sampleStatus":sample_status,"v20SampleBarsRequired":260,
         "score":round(score*100,1),"buySignal":entry and v20_pass,"sellSignal":False,"trendExitCondition":exit_signal,
         "signalReason":"MA10上穿后三日确认且V20加权分≥0.40" if entry and v20_pass else ("MA10趋势退出条件满足（仅对已持仓标的执行）" if exit_signal else "等待V20筛选/MA10确认"),
         "stopLossPlan":"成本初始止损3.5% + 持仓最高收盘价移动止损6.5%",
@@ -443,7 +444,7 @@ def main():
     dates=[x["asOf"] for x in results]
     src={}
     for x in results:src[x["dataSource"]]=src.get(x["dataSource"],0)+1
-    payload={"ok":len(results)==len(POOL) and len(fails)==0,"version":"2026.12.31.35","activeStrategyVersion":"2026.12.31.6","asOf":min(dates) if dates else None,"generatedAt":dt.datetime.now(dt.timezone.utc).isoformat(),"poolCount":len(POOL),"valid":len(results),"fresh":fresh_count,"cached":cached_count,"unavailable":fails,"sourceSummary":src,"v20Eligible":sum(1 for x in results if x.get("v20Eligible")),"v20Pass":sum(1 for x in results if x.get("v20Pass")),"buySignals":sum(1 for x in results if x.get("buySignal")),"sellSignals":sum(1 for x in results if x.get("sellSignal")),"method":"个股V20：MA10上穿后三日确认；RSI14 46–66、量比1.15–1.75、CLV≥0.60、MA10偏离0–5%，权重20/25/45/10，评分≥0.40；成本初始止损3.5%+持仓最高收盘价移动止损6.5%；止损收盘确认、次日开盘执行。本任务只刷新行情和信号，不运行历史回测。","items":results}
+    payload={"ok":len(results)==len(POOL) and len(fails)==0,"version":"2026.12.31.36","activeStrategyVersion":"2026.12.31.6","asOf":min(dates) if dates else None,"generatedAt":dt.datetime.now(dt.timezone.utc).isoformat(),"poolCount":len(POOL),"valid":len(results),"fresh":fresh_count,"cached":cached_count,"unavailable":fails,"sourceSummary":src,"v20Eligible":sum(1 for x in results if x.get("v20Eligible")),"v20Pass":sum(1 for x in results if x.get("v20Pass")),"limitedHistory":sum(1 for x in results if len(x.get("history",[]))<260),"historyCertified":sum(1 for x in results if x.get("historyCoverage")=="上市以来前复权全历史" and len(x.get("history",[]))==x.get("historyBars")),"buySignals":sum(1 for x in results if x.get("buySignal")),"sellSignals":sum(1 for x in results if x.get("sellSignal")),"method":"个股V20：MA10上穿后三日确认；RSI14 46–66、量比1.15–1.75、CLV≥0.60、MA10偏离0–5%，权重20/25/45/10，评分≥0.40；成本初始止损3.5%+持仓最高收盘价移动止损6.5%；止损收盘确认、次日开盘执行。本任务只刷新行情和信号，不运行历史回测。","items":results}
     Path("stock-pool-data.json").write_text(json.dumps(payload,ensure_ascii=False,separators=(",",":"))+"\n",encoding="utf-8")
     print(json.dumps({"pool":len(POOL),"valid":len(results),"unavailable":len(fails),"asOf":payload["asOf"],"sources":src,"v20Eligible":payload["v20Eligible"],"v20Pass":payload["v20Pass"],"buySignals":payload["buySignals"],"sellSignals":payload["sellSignals"]},ensure_ascii=False),flush=True)
     return 0 if len(results)==len(POOL) and len(fails)==0 and all(x.get("historyCoverage")=="上市以来前复权全历史" and x.get("listingDate") and x.get("historyStart","") >= x.get("listingDate","") and len(x.get("history",[]))==x.get("historyBars",0) for x in results) else 1

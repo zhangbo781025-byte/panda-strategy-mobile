@@ -12,7 +12,7 @@ permissions:
   contents: write
 concurrency:
   group: panda-stock-pool-refresh
-  cancel-in-progress: true
+  cancel-in-progress: false
 jobs:
   refresh:
     runs-on: ubuntu-latest
@@ -33,7 +33,7 @@ jobs:
       - name: Report data coverage
         if: always()
         run: |
-          python3 -c 'import json; d=json.load(open("stock-pool-data.json",encoding="utf-8")); print("Pool:",d.get("poolCount"),"Valid:",d.get("valid"),"Unavailable:",len(d.get("unavailable",[])),"AsOf:",d.get("asOf")); print("Sources:",d.get("sourceSummary")); print("V20 eligible:",d.get("v20Eligible"),"V20 pass:",d.get("v20Pass"),"Buy:",d.get("buySignals"),"Sell:",d.get("sellSignals")); [print("MISSING",x.get("code"),x.get("name"),x.get("error")) for x in d.get("unavailable",[])]'
+          python3 -c 'import json; d=json.load(open("stock-pool-data.json",encoding="utf-8")); print("Pool:",d.get("poolCount"),"Valid:",d.get("valid"),"Unavailable:",len(d.get("unavailable",[])),"AsOf:",d.get("asOf")); print("Sources:",d.get("sourceSummary")); print("V20 eligible:",d.get("v20Eligible"),"V20 pass:",d.get("v20Pass"),"Short sample retained:",d.get("limitedHistory"),"History certified:",d.get("historyCertified"),"Buy:",d.get("buySignals"),"Sell:",d.get("sellSignals")); [print("MISSING",x.get("code"),x.get("name"),x.get("error")) for x in d.get("unavailable",[])]'
       - name: Require complete 91-stock forward-adjusted history
         run: |
           python3 - <<'PY'
