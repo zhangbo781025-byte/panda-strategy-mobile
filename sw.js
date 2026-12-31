@@ -1,4 +1,4 @@
-const CACHE_NAME = "panda-shell-20261231-22";
+const CACHE_NAME = "panda-shell-20261231-23";
 self.addEventListener("install", event => { self.skipWaiting(); });
 self.addEventListener("activate", event => {
   event.waitUntil((async () => {
