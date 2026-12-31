@@ -4,6 +4,15 @@ name: Deploy Panda Strategy to GitHub Pages
 on:
   push:
     branches: [main]
+    paths:
+      - "index.html"
+      - "manifest.json"
+      - "panda-icon.svg"
+      - "sw.js"
+      - "version.json"
+      - "strategy-policy.json"
+      - "recommendations.json"
+      - "stock-pool-data.json"
   workflow_dispatch:
   workflow_run:
     workflows: ["Refresh Panda ETF Recommendations", "Refresh 91-stock V20 Signals"]
