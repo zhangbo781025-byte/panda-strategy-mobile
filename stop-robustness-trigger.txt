@@ -1,1 +1,1 @@
-Run robustness validation for frozen stop-rule shortlist; 2026-12-31.
+Run expanded robustness validation focused on higher returns and lower maximum drawdown; trigger batch 2026-12-31T14:00Z.
