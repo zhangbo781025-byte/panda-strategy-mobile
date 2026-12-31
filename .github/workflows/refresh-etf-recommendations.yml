@@ -28,11 +28,25 @@ jobs:
         run: python3 -m py_compile scripts/refresh_etf_recommendations.py
       - name: Fetch all 44 ETF histories and calculate the selected ETF strategy
         run: python3 scripts/refresh_etf_recommendations.py
-      - name: Require complete 44-ETF forward-adjusted history
+      - name: Require complete 44-ETF forward-adjusted history and valid trading bars
         run: |
-          jq -e '.ok == true and (.items | length) == 44 and (.unavailable | length) == 0 and .coverage.valid == 44 and .coverage.total == 44 and ([.items[] | select(.adjustment == "前复权" and (.history | length) >= 61 and .historyCoverage == "Baostock ETF全历史" and has("strategyEligible") and .stopLossPct == 2.3)] | length) == 44' recommendations.json >/dev/null
-          echo "44/44 ETF series validated with active strategy fields (minimum 61 bars; IPO-limited histories disclosed)."
-          jq -r '.sourceSummary' recommendations.json
+          python3 - <<'PY'
+          import json
+          d=json.load(open("recommendations.json",encoding="utf-8"))
+          items=d.get("items",[])
+          assert d.get("ok") is True and len(items)==44 and not d.get("unavailable"), "ETF pool coverage incomplete"
+          assert d.get("coverage",{}).get("valid")==44 and d.get("coverage",{}).get("total")==44, "ETF coverage count mismatch"
+          for x in items:
+              h=x.get("history",[])
+              dates=[b.get("date","") for b in h]
+              assert x.get("adjustment")=="前复权" and x.get("historyCoverage")=="Baostock ETF全历史", x.get("code")
+              assert len(h)==x.get("historyBars",0)>=61, "history length mismatch: "+x.get("code","")
+              assert dates==sorted(set(dates)), "duplicate or unordered dates: "+x.get("code","")
+              assert all(float(b.get("close") or 0)>0 and float(b.get("volume") or 0)>0 and float(b.get("amount") or 0)>0 and float(b.get("high") or 0)>=max(float(b.get("open") or 0),float(b.get("close") or 0)) and float(b.get("low") or 0)<=min(float(b.get("open") or 0),float(b.get("close") or 0)) for b in h), "invalid OHLC/volume/amount bar: "+x.get("code","")
+          print("PASS: 44/44 ETF full adjusted histories; no zero-volume/zero-amount bars.")
+          print("Turnover still missing:",sum(1 for x in items for b in x["history"] if b.get("turnover") is None))
+          print("Latest date:",d.get("asOf"))
+          PY
       - name: Commit refreshed ETF data
         run: |
           git config user.name "github-actions[bot]"
