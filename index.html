@@ -1214,7 +1214,8 @@ function manualRefresh(){
   }
  })();
 }
-function emSchedule(){if(isChinaTradingTime()){pollEastmoney(false);collectStrategyAlerts();runAutoSimEngine("all");if(window.STOCK_POOL_DATA?.items?.length&&!window.__pandaAutoScreeningRunning){window.__pandaAutoScreeningRunning=true;Promise.resolve(runProfessionalScreener()).catch(e=>console.warn("10秒自动筛选异常",e)).finally(()=>{window.__pandaAutoScreeningRunning=false})}}setTimeout(emSchedule,10000)}
+const AUTO_SCREENING_INTERVAL_MS=10000; // 10 seconds during A-share trading hours
+function emSchedule(){if(isChinaTradingTime()){pollEastmoney(false);collectStrategyAlerts();runAutoSimEngine("all");if(window.STOCK_POOL_DATA?.items?.length&&!window.__pandaAutoScreeningRunning){window.__pandaAutoScreeningRunning=true;Promise.resolve(runProfessionalScreener()).catch(e=>console.warn("10秒自动筛选异常",e)).finally(()=>{window.__pandaAutoScreeningRunning=false})}}setTimeout(emSchedule,AUTO_SCREENING_INTERVAL_MS)}
 document.addEventListener("visibilitychange",()=>{if(!document.hidden&&isChinaTradingTime())pollEastmoney(false)});
 window.addEventListener("online",()=>{if(isChinaTradingTime())pollEastmoney(false)});
 window.addEventListener("focus",()=>{if(!document.hidden){pollEastmoney(true);runProfessionalScreener();loadEtfRecommendations(true,true)}});
