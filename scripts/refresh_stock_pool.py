@@ -99,27 +99,33 @@ def tencent(code):
     if len(bars)<60:raise RuntimeError("腾讯前复权有效日K不足60根: "+str(len(bars)))
     return bars[-760:]
 
-def baostock(code, listing_date):
-    """Fetch IPO-to-current adjusted daily bars in bounded date windows.
-    Small windows avoid upstream row caps; never label a truncated series complete.
-    """
-    bs=ensure_baostock_login()
-    market="sh" if code.startswith(("5","6","9")) else "sz"
-    symbol=market+"."+code
-    ipo=dt.date.fromisoformat(listing_date)
-    today=dt.date.today()
-    bars_by_date={}
-    cursor=dt.date(ipo.year,1,1)
-    while cursor<=today:
-        end=min(dt.date(cursor.year+2,12,31),today)
-        with BAOSTOCK_LOCK:
+def _baostock_history_worker(send_conn, code, listing_date):
+    """Isolated Baostock process: hard parent deadline can kill a stuck SDK socket."""
+    import baostock as bs
+    try:
+        login=bs.login()
+        if login.error_code!="0":
+            raise RuntimeError("Baostock登录失败："+login.error_msg)
+        try:
+            from baostock.common import context as bs_context
+            sock=getattr(bs_context,"default_socket",None)
+            if sock is not None:
+                sock.settimeout(15)
+        except Exception:
+            pass
+        market="sh" if code.startswith(("5","6","9")) else "sz"
+        symbol=market+"."+code
+        ipo=dt.date.fromisoformat(listing_date)
+        today=dt.date.today()
+        bars_by_date={}
+        cursor=dt.date(ipo.year,1,1)
+        while cursor<=today:
+            end=min(dt.date(cursor.year+2,12,31),today)
             rs=bs.query_history_k_data_plus(
                 symbol,
                 "date,code,open,high,low,close,preclose,volume,amount,adjustflag,turn,tradestatus,pctChg",
-                start_date=cursor.isoformat(),
-                end_date=end.isoformat(),
-                frequency="d",
-                adjustflag="2",
+                start_date=cursor.isoformat(),end_date=end.isoformat(),
+                frequency="d",adjustflag="2",
             )
             if rs.error_code!="0":
                 raise RuntimeError("Baostock区间查询失败 "+cursor.isoformat()+"~"+end.isoformat()+": "+rs.error_msg)
@@ -131,7 +137,6 @@ def baostock(code, listing_date):
                     continue
                 close=float(x.get("close") or 0)
                 status=str(x.get("tradestatus") or "1")
-                # Skip non-trading/suspended rows; they are not executable daily bars.
                 if close<=0 or status=="0":
                     continue
                 volume=float(x.get("volume") or 0)
@@ -140,25 +145,110 @@ def baostock(code, listing_date):
                     raise RuntimeError("交易日成交量/成交额缺失："+day)
                 turn=float(x["turn"]) if x.get("turn") not in ("",None) else None
                 chunk.append({
-                    "date":day,"open":float(x.get("open") or close),
-                    "close":close,"high":float(x.get("high") or close),
-                    "low":float(x.get("low") or close),"preclose":float(x.get("preclose") or 0),
-                    "volume":volume,"amount":amount,"turnover":turn,
-                    "pctChg":float(x["pctChg"]) if x.get("pctChg") not in ("",None) else None,
+                    "date":day,"open":float(x.get("open") or close),"close":close,
+                    "high":float(x.get("high") or close),"low":float(x.get("low") or close),
+                    "preclose":float(x.get("preclose") or 0),"volume":volume,"amount":amount,
+                    "turnover":turn,"pctChg":float(x["pctChg"]) if x.get("pctChg") not in ("",None) else None,
                     "tradeStatus":status,"source":"Baostock分段全历史日K","adjustment":"前复权",
                 })
-        for bar in chunk:
-            bars_by_date[bar["date"]]=bar
-        cursor=dt.date(end.year+1,1,1)
-    bars=[bars_by_date[k] for k in sorted(bars_by_date)]
-    if len(bars)<61:
-        raise RuntimeError("上市以来有效前复权日线不足61根")
-    if bars[0]["date"]<listing_date or (dt.date.fromisoformat(bars[0]["date"])-ipo).days>45:
-        raise RuntimeError("分段历史首根日K与上市日期不匹配：IPO="+listing_date+" first="+bars[0]["date"])
-    if any(x.get("turnover") is None for x in bars):
-        missing=[x["date"] for x in bars if x.get("turnover") is None][:5]
-        raise RuntimeError("历史换手率缺失："+",".join(missing))
-    return bars
+            for bar in chunk:
+                bars_by_date[bar["date"]]=bar
+            cursor=dt.date(end.year+1,1,1)
+        bars=[bars_by_date[k] for k in sorted(bars_by_date)]
+        if len(bars)<61:
+            raise RuntimeError("上市以来有效前复权日线不足61根")
+        if bars[0]["date"]<listing_date or (dt.date.fromisoformat(bars[0]["date"])-ipo).days>45:
+            raise RuntimeError("分段历史首根日K与上市日期不匹配：IPO="+listing_date+" first="+bars[0]["date"])
+        if any(x.get("turnover") is None for x in bars):
+            missing=[x["date"] for x in bars if x.get("turnover") is None][:5]
+            raise RuntimeError("历史换手率缺失："+",".join(missing))
+        send_conn.send((True,bars))
+    except BaseException as exc:
+        try: send_conn.send((False,str(exc)))
+        except Exception: pass
+    finally:
+        try: bs.logout()
+        except Exception: pass
+        try: send_conn.close()
+        except Exception: pass
+
+
+def _baostock_listing_worker(send_conn):
+    import baostock as bs
+    try:
+        login=bs.login()
+        if login.error_code!="0":
+            raise RuntimeError("Baostock上市日期登录失败："+login.error_msg)
+        try:
+            from baostock.common import context as bs_context
+            sock=getattr(bs_context,"default_socket",None)
+            if sock is not None:
+                sock.settimeout(15)
+        except Exception:
+            pass
+        basic=bs.query_stock_basic()
+        if basic.error_code!="0":
+            raise RuntimeError("Baostock上市日期清单失败："+basic.error_msg)
+        mapping={}
+        while basic.next():
+            row=dict(zip(basic.fields,basic.get_row_data()))
+            code=str(row.get("code") or "").split(".")[-1]
+            ipo=str(row.get("ipoDate") or "")
+            if code and ipo:
+                mapping[code]=ipo
+        send_conn.send((True,mapping))
+    except BaseException as exc:
+        try: send_conn.send((False,str(exc)))
+        except Exception: pass
+    finally:
+        try: bs.logout()
+        except Exception: pass
+        try: send_conn.close()
+        except Exception: pass
+
+
+def _run_isolated_process(target, args, timeout_seconds, label):
+    import multiprocessing
+    ctx=multiprocessing.get_context("spawn")
+    recv_conn,send_conn=ctx.Pipe(duplex=False)
+    proc=ctx.Process(target=target,args=(send_conn,*args))
+    proc.start()
+    send_conn.close()
+    try:
+        if not recv_conn.poll(timeout_seconds):
+            if proc.is_alive():
+                proc.terminate()
+                proc.join(5)
+                if proc.is_alive() and hasattr(proc,"kill"):
+                    proc.kill()
+                    proc.join(5)
+            raise TimeoutError(label+"超过"+str(timeout_seconds)+"秒，已终止卡死的数据连接")
+        ok,payload=recv_conn.recv()
+        proc.join(5)
+        if proc.is_alive():
+            proc.terminate()
+            proc.join(5)
+        if not ok:
+            raise RuntimeError(label+"失败："+str(payload))
+        return payload
+    finally:
+        recv_conn.close()
+        if proc.is_alive():
+            proc.terminate()
+            proc.join(5)
+
+
+def baostock(code, listing_date):
+    return _run_isolated_process(
+        _baostock_history_worker,(code,listing_date),150,
+        "Baostock "+code+" 全历史采集"
+    )
+
+
+def baostock_listing_dates():
+    return _run_isolated_process(
+        _baostock_listing_worker,(),90,"Baostock上市日期清单"
+    )
 
 def fetch(item, listing_date):
     # Prefer Eastmoney's full adjusted IPO-to-current history for fast refresh;
@@ -249,25 +339,13 @@ def main():
     listing_dates={code:x.get("listingDate") for code,x in previous_by_code.items() if x.get("listingDate")}
     missing_dates=[x for x in POOL if x["code"] not in listing_dates]
     if missing_dates:
-        import baostock as bs
-        login=bs.login()
-        if login.error_code!="0":
-            raise RuntimeError("上市日期元数据认证登录失败："+login.error_msg)
-        BAOSTOCK_READY=True
-        basic=bs.query_stock_basic()
-        if basic.error_code!="0":
-            raise RuntimeError("Baostock上市日期清单失败："+basic.error_msg)
-        while basic.next():
-            row=dict(zip(basic.fields,basic.get_row_data()))
-            code=str(row.get("code") or "").split(".")[-1]
-            ipo=row.get("ipoDate")
-            if code and ipo: listing_dates[code]=ipo
+        listing_dates.update(baostock_listing_dates())
     unresolved=[x["code"] for x in POOL if not listing_dates.get(x["code"])]
     if unresolved: raise RuntimeError("以下证券缺少可验证上市日期："+",".join(unresolved))
     try:
         def fetch_one(item):
             return fetch(item,listing_dates[item["code"]])
-        with concurrent.futures.ThreadPoolExecutor(max_workers=12) as ex:
+        with concurrent.futures.ThreadPoolExecutor(max_workers=6) as ex:
             fs={ex.submit(fetch_one,x):x for x in POOL}
             for f in concurrent.futures.as_completed(fs):
                 item=fs[f]
@@ -280,10 +358,7 @@ def main():
                     fails.append({**item,"error":str(e)})
                     print("[FAIL]",item["code"],str(e),file=sys.stderr,flush=True)
     finally:
-        if BAOSTOCK_READY:
-            import baostock as bs
-            bs.logout()
-            BAOSTOCK_READY=False
+        pass
     cached_count=0
     for failed in fails:
         old=previous_by_code.get(failed["code"])
