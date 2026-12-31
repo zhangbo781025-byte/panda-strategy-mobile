@@ -39,25 +39,40 @@ def get_json(url, referer=None):
             if attempt<1: time.sleep(0.5)
     raise RuntimeError("行情接口连续重试失败: "+" | ".join(errors))
 
-def eastmoney(code):
+def eastmoney(code, listing_date=None):
+    """Fetch complete adjusted history in bounded date windows to avoid API truncation."""
     market="1" if code.startswith(("5","6","9")) else "0"
-    p={"secid":f"{market}.{code}","fields1":"f1,f2,f3,f4,f5,f6","fields2":"f51,f52,f53,f54,f55,f56,f57,f58,f59,f60,f61","klt":"101","fqt":"1","beg":"19900101","end":"20500101","lmt":"100000","ut":"7eea3edcaed734bea9cbfc24409ed989"}
+    start=dt.date.fromisoformat(listing_date) if listing_date else dt.date(1990,1,1)
+    today=dt.date.today()
+    windows=[]
+    cursor=start
+    while cursor<=today:
+        end=min(dt.date(cursor.year+1,12,31),today)
+        windows.append((cursor,end))
+        cursor=end+dt.timedelta(days=1)
     errors=[]
     for host in ("https://push2his.eastmoney.com","https://push2delay.eastmoney.com","https://push2.eastmoney.com"):
         try:
-            j=get_json(host+"/api/qt/stock/kline/get?"+urllib.parse.urlencode(p))
-            rows=(j.get("data") or {}).get("klines") or []
-            bars=[]
-            for row in rows:
-                a=row.split(",")
-                if len(a)<7: continue
-                c=float(a[2] or 0)
-                if c<=0: continue
-                bars.append({"date":a[0],"open":float(a[1] or c),"close":c,"high":float(a[3] or c),"low":float(a[4] or c),"volume":float(a[5] or 0),"amount":float(a[6] or 0),"turnover":float(a[10]) if len(a)>10 and a[10] else None,"source":"东方财富日K","adjustment":"前复权"})
-            if len(bars)>=60:return bars
+            by_date={}
+            for begin,end in windows:
+                p={"secid":f"{market}.{code}","fields1":"f1,f2,f3,f4,f5,f6","fields2":"f51,f52,f53,f54,f55,f56,f57,f58,f59,f60,f61","klt":"101","fqt":"1","beg":begin.strftime("%Y%m%d"),"end":end.strftime("%Y%m%d"),"lmt":"2000","ut":"7eea3edcaed734bea9cbfc24409ed989"}
+                j=get_json(host+"/api/qt/stock/kline/get?"+urllib.parse.urlencode(p))
+                rows=(j.get("data") or {}).get("klines") or []
+                for row in rows:
+                    x=row.split(",")
+                    if len(x)<11: raise RuntimeError("日K字段不足11列，无法核验换手率")
+                    close=float(x[2] or 0)
+                    if close<=0: continue
+                    by_date[x[0]]={"date":x[0],"open":float(x[1] or close),"close":close,"high":float(x[3] or close),"low":float(x[4] or close),"volume":float(x[5] or 0),"amount":float(x[6] or 0),"turnover":float(x[10]) if x[10] else None,"source":"东方财富分段前复权日K","adjustment":"前复权"}
+            bars=[by_date[k] for k in sorted(by_date)]
+            if len(bars)>=60:
+                if listing_date and (bars[0]["date"]<listing_date or (dt.date.fromisoformat(bars[0]["date"])-start).days>45):
+                    raise RuntimeError("历史首根日K与上市日期不匹配")
+                return bars
             errors.append(host+" bars="+str(len(bars)))
-        except Exception as e: errors.append(host+" "+str(e))
-    raise RuntimeError("东方财富失败: "+"; ".join(errors))
+        except Exception as e:
+            errors.append(host+" "+str(e))
+    raise RuntimeError("东方财富分段全历史失败: "+"; ".join(errors))
 
 def tencent(code):
     market="sh" if code.startswith(("5","6","9")) else "sz"
@@ -294,7 +309,7 @@ def fetch(item, listing_date):
     bars=None
     for provider in (eastmoney, baostock):
         try:
-            candidate=provider(item["code"],listing_date) if provider is baostock else provider(item["code"])
+            candidate=provider(item["code"],listing_date) if provider in (baostock,eastmoney) else provider(item["code"])
             candidate=sorted(candidate,key=lambda x:x["date"])
             if len(candidate)<61:
                 raise RuntimeError("有效前复权日线不足61根")
