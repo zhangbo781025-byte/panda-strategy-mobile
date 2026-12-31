@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Full-history MA10 auxiliary-filter comparison; iteration 10 refresh on latest 88-stock pool. No cost stress or OOS split.
+"""Full-history MA10 auxiliary-filter comparison; iteration 11 refresh: extend benchmark calendar and improve annualized-return search. No cost stress or OOS split.
 MA10 double-close confirmation is the sole entry/exit trigger. Filters only gate entries.
 """
 import datetime as dt, json, math, statistics
