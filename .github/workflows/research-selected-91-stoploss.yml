@@ -1,6 +1,9 @@
 name: Selected 91 stock stop-loss comparison
 on:
   workflow_dispatch:
+  workflow_run:
+    workflows: ["Refresh 91-stock V20 Signals"]
+    types: [completed]
 permissions:
   contents: write
 concurrency:
@@ -8,12 +11,22 @@ concurrency:
   cancel-in-progress: true
 jobs:
   backtest:
+    if: ${{ github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success' }}
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
+      - name: Require complete 91-stock data refresh
+        run: |
+          python3 - <<'PY'
+          import json
+          d=json.load(open("stock-pool-data.json",encoding="utf-8"))
+          assert d.get("ok") is True and d.get("poolCount")==91 and d.get("valid")==91, "91-stock data coverage incomplete"
+          assert d.get("fresh")==91 and d.get("cached",0)==0 and not d.get("unavailable"), "stale/cached stock data is not eligible for certification"
+          print("PASS: 91/91 stock data is fresh and complete")
+          PY
       - name: Compile and run matched stop-loss variants
         run: |
           python3 -m py_compile scripts/research_strategy_families.py scripts/research_indicator_regimes.py scripts/research_selected_41_ma10.py scripts/research_selected_91_stoploss.py
