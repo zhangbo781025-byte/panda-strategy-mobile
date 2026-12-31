@@ -482,8 +482,8 @@ async function bootstrapDualPoolDashboard(){
   paintMarketState(state);status.market=state+" · "+bars[last].date+"收盘";paintStatus();
  };
  const renderFast=()=>{
-  if(!window.ETF_RECOMMENDATION_DATA||!window.STOCK_POOL_DATA)return;
-  const etf=window.ETF_RECOMMENDATION_DATA,stock=window.STOCK_POOL_DATA;
+  
+  const etf=window.ETF_RECOMMENDATION_DATA||{items:[],asOf:"待获取"},stock=window.STOCK_POOL_DATA||{items:[],asOf:"待获取"};
   const rows=(stock.items||[]).filter(x=>x.v20Pass&&Number.isFinite(Number(x.v20Score))).map(x=>({...x,last:Number(x.close),prev:Number(x.prevClose)||((Number(x.close)>0&&Number(x.changePct)>-100)?Number(x.close)/(1+Number(x.changePct)/100):null),signalState:x.sellSignal?"sell":x.buySignal?"buy":"watch",tradeConfirmed:!!x.buySignal,bars:x.history||[],asOf:x.asOf||stock.asOf})).sort((a,b)=>Number(b.v20Score)-Number(a.v20Score)||Number(b.score||0)-Number(a.score||0)||Number(b.r20||0)-Number(a.r20||0)||Number(b.r5||0)-Number(a.r5||0));
   if(rows.length)PROFESSIONAL_PICK_ROWS=rows;
   renderDailyTop4();
