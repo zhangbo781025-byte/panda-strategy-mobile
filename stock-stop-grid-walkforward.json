@@ -1,0 +1,3240 @@
+{
+  "version": "stock-stop-grid-walkforward.1",
+  "generatedAt": "2026-12-31T05:52:59.600826+00:00",
+  "dataAsOf": "2026-12-30",
+  "universe": {
+    "requested": 88,
+    "eligible": 88,
+    "excluded": 0,
+    "errors": 0
+  },
+  "method": {
+    "entry": "V20_R01_T01_W01_S0.40; confirmed MA10; next-session open",
+    "normalExit": "Two consecutive closes below MA10; next-session open",
+    "initialStop": "Close <= entry price * (1 - initialStopPct); next-session open",
+    "trailingStop": "Track highest daily close since entry; close <= peak close * (1 - trailingStopPct); next-session open",
+    "combinedStop": "If both enabled, trigger at the higher of the initial and trailing stop lines; locked limit-down delays exit",
+    "costs": {
+      "buy": 0.00126,
+      "sell": 0.00176,
+      "commissionEachSide": 0.00025,
+      "transferEachSide": 1e-05,
+      "stampDutySell": 0.0005,
+      "slippageEachSide": 0.001
+    },
+    "walkForward": "Per-stock chronological first 70% IS / final 30% OOS. All parameter ranking uses IS only; OOS is not used for selection.",
+    "grid": {
+      "initialStopPct": [
+        0,
+        2.0,
+        2.5,
+        3.0,
+        3.5,
+        4.0,
+        4.5,
+        5.0
+      ],
+      "trailingStopPct": [
+        0,
+        4.0,
+        5.0,
+        6.0,
+        6.5,
+        7.0,
+        8.0,
+        9.0,
+        10.0
+      ],
+      "variants": 71
+    },
+    "universeUnit": "Per-stock capital-normalized equity curves; cross-stock medians, not a pooled portfolio.",
+    "signalCache": "MA10 buy/sell execution dates built once per stock and reused across all parameter variants."
+  },
+  "selection": {
+    "rankedBy": "IS median Sharpe, tie-break IS median total return",
+    "top10SharpeByIS": [
+      "I2.5_T0",
+      "I3_T0",
+      "I5_T0",
+      "I4_T0",
+      "I3.5_T0",
+      "I4.5_T0",
+      "I5_T10",
+      "I2_T0",
+      "I4.5_T10",
+      "I4_T10"
+    ],
+    "top10ReturnByIS": [
+      "I4.5_T10",
+      "I4_T10",
+      "I4.5_T0",
+      "I4_T0",
+      "I5_T10",
+      "I2.5_T0",
+      "I3.5_T0",
+      "I3.5_T10",
+      "I5_T0",
+      "I3_T10"
+    ]
+  },
+  "variants": [
+    {
+      "id": "I0_T4",
+      "initialStopPct": 0.0,
+      "trailingStopPct": 4.0,
+      "inSample": {
+        "stocks": 88,
+        "trades": 8169,
+        "median_totalReturnPct": -7.94,
+        "median_annualizedReturnPct": -0.73,
+        "median_maxDrawdownPct": -57.75,
+        "median_sharpe": 0.076,
+        "median_winRatePct": 34.5,
+        "median_profitFactor": 1.068
+      },
+      "outOfSample": {
+        "stocks": 88,
+        "trades": 3465,
+        "median_totalReturnPct": -0.26,
+        "median_annualizedReturnPct": -0.04,
+        "median_maxDrawdownPct": -30.59,
+        "median_sharpe": 0.111,
+        "median_winRatePct": 35.59,
+        "median_profitFactor": 1.12
+      },
+      "full": {
+        "stocks": 88,
+        "trades": 11660,
+        "median_totalReturnPct": -7.56,
+        "median_annualizedReturnPct": -0.75,
+        "median_maxDrawdownPct": -61.27,
+        "median_sharpe": 0.108,
+        "median_winRatePct": 34.98,
+        "median_profitFactor": 1.119
+      },
+      "medianStopTriggers": 86.0,
+      "medianStopExecutions": 86.0
+    },
+    {
+      "id": "I0_T5",
+      "initialStopPct": 0.0,
+      "trailingStopPct": 5.0,
+      "inSample": {
+        "stocks": 88,
+        "trades": 8020,
+        "median_totalReturnPct": -6.46,
+        "median_annualizedReturnPct": -0.72,
+        "median_maxDrawdownPct": -59.95,
+        "median_sharpe": 0.077,
+        "median_winRatePct": 35.34,
+        "median_profitFactor": 1.104
+      },
+      "outOfSample": {
+        "stocks": 88,
+        "trades": 3403,
+        "median_totalReturnPct": 4.24,
+        "median_annualizedReturnPct": 1.04,
+        "median_maxDrawdownPct": -32.34,
+        "median_sharpe": 0.084,
+        "median_winRatePct": 35.34,
+        "median_profitFactor": 1.188
+      },
+      "full": {
+        "stocks": 88,
+        "trades": 11450,
+        "median_totalReturnPct": 11.31,
+        "median_annualizedReturnPct": 1.34,
+        "median_maxDrawdownPct": -62.62,
+        "median_sharpe": 0.179,
+        "median_winRatePct": 35.45,
+        "median_profitFactor": 1.204
+      },
+      "medianStopTriggers": 69.5,
+      "medianStopExecutions": 69.5
+    },
+    {
+      "id": "I0_T6",
+      "initialStopPct": 0.0,
+      "trailingStopPct": 6.0,
+      "inSample": {
+        "stocks": 88,
+        "trades": 7901,
+        "median_totalReturnPct": -9.44,
+        "median_annualizedReturnPct": -1.06,
+        "median_maxDrawdownPct": -58.87,
+        "median_sharpe": 0.084,
+        "median_winRatePct": 34.91,
+        "median_profitFactor": 1.081
+      },
+      "outOfSample": {
+        "stocks": 88,
+        "trades": 3361,
+        "median_totalReturnPct": 11.72,
+        "median_annualizedReturnPct": 3.1,
+        "median_maxDrawdownPct": -32.78,
+        "median_sharpe": 0.239,
+        "median_winRatePct": 35.4,
+        "median_profitFactor": 1.314
+      },
+      "full": {
+        "stocks": 88,
+        "trades": 11290,
+        "median_totalReturnPct": 10.34,
+        "median_annualizedReturnPct": 0.7,
+        "median_maxDrawdownPct": -64.75,
+        "median_sharpe": 0.175,
+        "median_winRatePct": 35.64,
+        "median_profitFactor": 1.192
+      },
+      "medianStopTriggers": 55.5,
+      "medianStopExecutions": 55.5
+    },
+    {
+      "id": "I0_T6.5",
+      "initialStopPct": 0.0,
+      "trailingStopPct": 6.5,
+      "inSample": {
+        "stocks": 88,
+        "trades": 7855,
+        "median_totalReturnPct": -5.2,
+        "median_annualizedReturnPct": -0.73,
+        "median_maxDrawdownPct": -58.44,
+        "median_sharpe": 0.103,
+        "median_winRatePct": 35.13,
+        "median_profitFactor": 1.132
+      },
+      "outOfSample": {
+        "stocks": 88,
+        "trades": 3349,
+        "median_totalReturnPct": 6.0,
+        "median_annualizedReturnPct": 2.29,
+        "median_maxDrawdownPct": -33.81,
+        "median_sharpe": 0.236,
+        "median_winRatePct": 35.29,
+        "median_profitFactor": 1.32
+      },
+      "full": {
+        "stocks": 88,
+        "trades": 11232,
+        "median_totalReturnPct": 7.29,
+        "median_annualizedReturnPct": 0.46,
+        "median_maxDrawdownPct": -63.65,
+        "median_sharpe": 0.147,
+        "median_winRatePct": 34.85,
+        "median_profitFactor": 1.172
+      },
+      "medianStopTriggers": 48.5,
+      "medianStopExecutions": 48.5
+    },
+    {
+      "id": "I0_T7",
+      "initialStopPct": 0.0,
+      "trailingStopPct": 7.0,
+      "inSample": {
+        "stocks": 88,
+        "trades": 7828,
+        "median_totalReturnPct": 2.92,
+        "median_annualizedReturnPct": 0.27,
+        "median_maxDrawdownPct": -59.62,
+        "median_sharpe": 0.124,
+        "median_winRatePct": 35.03,
+        "median_profitFactor": 1.143
+      },
+      "outOfSample": {
+        "stocks": 88,
+        "trades": 3342,
+        "median_totalReturnPct": 11.18,
+        "median_annualizedReturnPct": 2.53,
+        "median_maxDrawdownPct": -34.56,
+        "median_sharpe": 0.22,
+        "median_winRatePct": 35.29,
+        "median_profitFactor": 1.305
+      },
+      "full": {
+        "stocks": 88,
+        "trades": 11198,
+        "median_totalReturnPct": 4.15,
+        "median_annualizedReturnPct": 0.4,
+        "median_maxDrawdownPct": -63.97,
+        "median_sharpe": 0.155,
+        "median_winRatePct": 35.08,
+        "median_profitFactor": 1.182
+      },
+      "medianStopTriggers": 43.5,
+      "medianStopExecutions": 43.5
+    },
+    {
+      "id": "I0_T8",
+      "initialStopPct": 0.0,
+      "trailingStopPct": 8.0,
+      "inSample": {
+        "stocks": 88,
+        "trades": 7781,
+        "median_totalReturnPct": -0.84,
+        "median_annualizedReturnPct": -0.25,
+        "median_maxDrawdownPct": -59.33,
+        "median_sharpe": 0.109,
+        "median_winRatePct": 35.02,
+        "median_profitFactor": 1.135
+      },
+      "outOfSample": {
+        "stocks": 88,
+        "trades": 3326,
+        "median_totalReturnPct": 11.86,
+        "median_annualizedReturnPct": 2.43,
+        "median_maxDrawdownPct": -34.83,
+        "median_sharpe": 0.234,
+        "median_winRatePct": 35.29,
+        "median_profitFactor": 1.325
+      },
+      "full": {
+        "stocks": 88,
+        "trades": 11136,
+        "median_totalReturnPct": 9.72,
+        "median_annualizedReturnPct": 0.94,
+        "median_maxDrawdownPct": -65.02,
+        "median_sharpe": 0.171,
+        "median_winRatePct": 34.95,
+        "median_profitFactor": 1.214
+      },
+      "medianStopTriggers": 35.0,
+      "medianStopExecutions": 35.0
+    },
+    {
+      "id": "I0_T9",
+      "initialStopPct": 0.0,
+      "trailingStopPct": 9.0,
+      "inSample": {
+        "stocks": 88,
+        "trades": 7739,
+        "median_totalReturnPct": 2.9,
+        "median_annualizedReturnPct": 0.51,
+        "median_maxDrawdownPct": -58.64,
+        "median_sharpe": 0.134,
+        "median_winRatePct": 35.0,
+        "median_profitFactor": 1.144
+      },
+      "outOfSample": {
+        "stocks": 88,
+        "trades": 3316,
+        "median_totalReturnPct": 11.91,
+        "median_annualizedReturnPct": 2.2,
+        "median_maxDrawdownPct": -34.42,
+        "median_sharpe": 0.223,
+        "median_winRatePct": 36.11,
+        "median_profitFactor": 1.241
+      },
+      "full": {
+        "stocks": 88,
+        "trades": 11084,
+        "median_totalReturnPct": 15.87,
+        "median_annualizedReturnPct": 1.62,
+        "median_maxDrawdownPct": -64.01,
+        "median_sharpe": 0.208,
+        "median_winRatePct": 35.25,
+        "median_profitFactor": 1.237
+      },
+      "medianStopTriggers": 27.5,
+      "medianStopExecutions": 27.5
+    },
+    {
+      "id": "I0_T10",
+      "initialStopPct": 0.0,
+      "trailingStopPct": 10.0,
+      "inSample": {
+        "stocks": 88,
+        "trades": 7704,
+        "median_totalReturnPct": 4.96,
+        "median_annualizedReturnPct": 0.76,
+        "median_maxDrawdownPct": -58.5,
+        "median_sharpe": 0.166,
+        "median_winRatePct": 35.14,
+        "median_profitFactor": 1.181
+      },
+      "outOfSample": {
+        "stocks": 88,
+        "trades": 3308,
+        "median_totalReturnPct": 8.62,
+        "median_annualizedReturnPct": 1.84,
+        "median_maxDrawdownPct": -34.55,
+        "median_sharpe": 0.214,
+        "median_winRatePct": 36.11,
+        "median_profitFactor": 1.241
+      },
+      "full": {
+        "stocks": 88,
+        "trades": 11042,
+        "median_totalReturnPct": 22.16,
+        "median_annualizedReturnPct": 1.89,
+        "median_maxDrawdownPct": -63.02,
+        "median_sharpe": 0.208,
+        "median_winRatePct": 35.39,
+        "median_profitFactor": 1.248
+      },
+      "medianStopTriggers": 21.0,
+      "medianStopExecutions": 21.0
+    },
+    {
+      "id": "I2_T0",
+      "initialStopPct": 2.0,
+      "trailingStopPct": 0.0,
+      "inSample": {
+        "stocks": 88,
+        "trades": 8040,
+        "median_totalReturnPct": 5.75,
+        "median_annualizedReturnPct": 0.39,
+        "median_maxDrawdownPct": -54.36,
+        "median_sharpe": 0.185,
+        "median_winRatePct": 29.29,
+        "median_profitFactor": 1.189
+      },
+      "outOfSample": {
+        "stocks": 88,
+        "trades": 3441,
+        "median_totalReturnPct": 5.97,
+        "median_annualizedReturnPct": 2.24,
+        "median_maxDrawdownPct": -31.42,
+        "median_sharpe": 0.222,
+        "median_winRatePct": 31.62,
+        "median_profitFactor": 1.289
+      },
+      "full": {
+        "stocks": 88,
+        "trades": 11506,
+        "median_totalReturnPct": 17.45,
+        "median_annualizedReturnPct": 1.35,
+        "median_maxDrawdownPct": -56.68,
+        "median_sharpe": 0.244,
+        "median_winRatePct": 30.45,
+        "median_profitFactor": 1.308
+      },
+      "medianStopTriggers": 66.0,
+      "medianStopExecutions": 66.0
+    },
+    {
+      "id": "I2_T4",
+      "initialStopPct": 2.0,
+      "trailingStopPct": 4.0,
+      "inSample": {
+        "stocks": 88,
+        "trades": 8345,
+        "median_totalReturnPct": -10.3,
+        "median_annualizedReturnPct": -2.01,
+        "median_maxDrawdownPct": -55.85,
+        "median_sharpe": -0.005,
+        "median_winRatePct": 31.01,
+        "median_profitFactor": 0.994
+      },
+      "outOfSample": {
+        "stocks": 88,
+        "trades": 3538,
+        "median_totalReturnPct": -0.16,
+        "median_annualizedReturnPct": -0.11,
+        "median_maxDrawdownPct": -29.55,
+        "median_sharpe": 0.093,
+        "median_winRatePct": 33.33,
+        "median_profitFactor": 1.122
+      },
+      "full": {
+        "stocks": 88,
+        "trades": 11906,
+        "median_totalReturnPct": -5.75,
+        "median_annualizedReturnPct": -0.5,
+        "median_maxDrawdownPct": -56.86,
+        "median_sharpe": 0.075,
+        "median_winRatePct": 32.34,
+        "median_profitFactor": 1.075
+      },
+      "medianStopTriggers": 100.5,
+      "medianStopExecutions": 100.5
+    },
+    {
+      "id": "I2_T5",
+      "initialStopPct": 2.0,
+      "trailingStopPct": 5.0,
+      "inSample": {
+        "stocks": 88,
+        "trades": 8271,
+        "median_totalReturnPct": -7.64,
+        "median_annualizedReturnPct": -0.91,
+        "median_maxDrawdownPct": -55.41,
+        "median_sharpe": 0.06,
+        "median_winRatePct": 30.54,
+        "median_profitFactor": 1.047
+      },
+      "outOfSample": {
+        "stocks": 88,
+        "trades": 3507,
+        "median_totalReturnPct": 1.88,
+        "median_annualizedReturnPct": 0.41,
+        "median_maxDrawdownPct": -28.41,
+        "median_sharpe": 0.106,
+        "median_winRatePct": 32.64,
+        "median_profitFactor": 1.191
+      },
+      "full": {
+        "stocks": 88,
+        "trades": 11802,
+        "median_totalReturnPct": 3.67,
+        "median_annualizedReturnPct": 0.3,
+        "median_maxDrawdownPct": -57.94,
+        "median_sharpe": 0.12,
+        "median_winRatePct": 31.14,
+        "median_profitFactor": 1.145
+      },
+      "medianStopTriggers": 93.5,
+      "medianStopExecutions": 93.5
+    },
+    {
+      "id": "I2_T6",
+      "initialStopPct": 2.0,
+      "trailingStopPct": 6.0,
+      "inSample": {
+        "stocks": 88,
+        "trades": 8209,
+        "median_totalReturnPct": -7.88,
+        "median_annualizedReturnPct": -0.62,
+        "median_maxDrawdownPct": -53.0,
+        "median_sharpe": 0.061,
+        "median_winRatePct": 30.24,
+        "median_profitFactor": 1.069
+      },
+      "outOfSample": {
+        "stocks": 88,
+        "trades": 3479,
+        "median_totalReturnPct": 9.39,
+        "median_annualizedReturnPct": 1.99,
+        "median_maxDrawdownPct": -30.59,
+        "median_sharpe": 0.206,
+        "median_winRatePct": 31.7,
+        "median_profitFactor": 1.327
+      },
+      "full": {
+        "stocks": 88,
+        "trades": 11713,
+        "median_totalReturnPct": 2.69,
+        "median_annualizedReturnPct": 0.24,
+        "median_maxDrawdownPct": -56.7,
+        "median_sharpe": 0.135,
+        "median_winRatePct": 31.09,
+        "median_profitFactor": 1.179
+      },
+      "medianStopTriggers": 89.0,
+      "medianStopExecutions": 89.0
+    },
+    {
+      "id": "I2_T6.5",
+      "initialStopPct": 2.0,
+      "trailingStopPct": 6.5,
+      "inSample": {
+        "stocks": 88,
+        "trades": 8186,
+        "median_totalReturnPct": -2.18,
+        "median_annualizedReturnPct": -0.41,
+        "median_maxDrawdownPct": -54.33,
+        "median_sharpe": 0.082,
+        "median_winRatePct": 30.24,
+        "median_profitFactor": 1.062
+      },
+      "outOfSample": {
+        "stocks": 88,
+        "trades": 3473,
+        "median_totalReturnPct": 7.53,
+        "median_annualizedReturnPct": 1.5,
+        "median_maxDrawdownPct": -30.59,
+        "median_sharpe": 0.207,
+        "median_winRatePct": 31.27,
+        "median_profitFactor": 1.289
+      },
+      "full": {
+        "stocks": 88,
+        "trades": 11684,
+        "median_totalReturnPct": 5.88,
+        "median_annualizedReturnPct": 0.36,
+        "median_maxDrawdownPct": -56.7,
+        "median_sharpe": 0.129,
+        "median_winRatePct": 31.12,
+        "median_profitFactor": 1.193
+      },
+      "medianStopTriggers": 88.0,
+      "medianStopExecutions": 88.0
+    },
+    {
+      "id": "I2_T7",
+      "initialStopPct": 2.0,
+      "trailingStopPct": 7.0,
+      "inSample": {
+        "stocks": 88,
+        "trades": 8169,
+        "median_totalReturnPct": -1.73,
+        "median_annualizedReturnPct": -0.25,
+        "median_maxDrawdownPct": -55.41,
+        "median_sharpe": 0.099,
+        "median_winRatePct": 30.07,
+        "median_profitFactor": 1.107
+      },
+      "outOfSample": {
+        "stocks": 88,
+        "trades": 3468,
+        "median_totalReturnPct": 7.04,
+        "median_annualizedReturnPct": 1.96,
+        "median_maxDrawdownPct": -30.59,
+        "median_sharpe": 0.21,
+        "median_winRatePct": 31.64,
+        "median_profitFactor": 1.289
+      },
+      "full": {
+        "stocks": 88,
+        "trades": 11662,
+        "median_totalReturnPct": 10.29,
+        "median_annualizedReturnPct": 1.05,
+        "median_maxDrawdownPct": -56.84,
+        "median_sharpe": 0.167,
+        "median_winRatePct": 31.11,
+        "median_profitFactor": 1.208
+      },
+      "medianStopTriggers": 87.0,
+      "medianStopExecutions": 87.0
+    },
+    {
+      "id": "I2_T8",
+      "initialStopPct": 2.0,
+      "trailingStopPct": 8.0,
+      "inSample": {
+        "stocks": 88,
+        "trades": 8145,
+        "median_totalReturnPct": -3.35,
+        "median_annualizedReturnPct": -0.32,
+        "median_maxDrawdownPct": -54.83,
+        "median_sharpe": 0.087,
+        "median_winRatePct": 29.8,
+        "median_profitFactor": 1.107
+      },
+      "outOfSample": {
+        "stocks": 88,
+        "trades": 3460,
+        "median_totalReturnPct": 8.32,
+        "median_annualizedReturnPct": 2.17,
+        "median_maxDrawdownPct": -30.44,
+        "median_sharpe": 0.22,
+        "median_winRatePct": 30.78,
+        "median_profitFactor": 1.289
+      },
+      "full": {
+        "stocks": 88,
+        "trades": 11630,
+        "median_totalReturnPct": 6.99,
+        "median_annualizedReturnPct": 0.66,
+        "median_maxDrawdownPct": -56.65,
+        "median_sharpe": 0.157,
+        "median_winRatePct": 30.39,
+        "median_profitFactor": 1.232
+      },
+      "medianStopTriggers": 83.5,
+      "medianStopExecutions": 83.5
+    },
+    {
+      "id": "I2_T9",
+      "initialStopPct": 2.0,
+      "trailingStopPct": 9.0,
+      "inSample": {
+        "stocks": 88,
+        "trades": 8124,
+        "median_totalReturnPct": -4.79,
+        "median_annualizedReturnPct": -0.61,
+        "median_maxDrawdownPct": -54.87,
+        "median_sharpe": 0.083,
+        "median_winRatePct": 29.74,
+        "median_profitFactor": 1.098
+      },
+      "outOfSample": {
+        "stocks": 88,
+        "trades": 3455,
+        "median_totalReturnPct": 7.99,
+        "median_annualizedReturnPct": 2.5,
+        "median_maxDrawdownPct": -30.61,
+        "median_sharpe": 0.224,
+        "median_winRatePct": 30.93,
+        "median_profitFactor": 1.287
+      },
+      "full": {
+        "stocks": 88,
+        "trades": 11604,
+        "median_totalReturnPct": 12.39,
+        "median_annualizedReturnPct": 2.25,
+        "median_maxDrawdownPct": -58.09,
+        "median_sharpe": 0.212,
+        "median_winRatePct": 30.48,
+        "median_profitFactor": 1.265
+      },
+      "medianStopTriggers": 80.5,
+      "medianStopExecutions": 80.5
+    },
+    {
+      "id": "I2_T10",
+      "initialStopPct": 2.0,
+      "trailingStopPct": 10.0,
+      "inSample": {
+        "stocks": 88,
+        "trades": 8098,
+        "median_totalReturnPct": 0.24,
+        "median_annualizedReturnPct": 0.01,
+        "median_maxDrawdownPct": -54.01,
+        "median_sharpe": 0.102,
+        "median_winRatePct": 29.66,
+        "median_profitFactor": 1.112
+      },
+      "outOfSample": {
+        "stocks": 88,
+        "trades": 3449,
+        "median_totalReturnPct": 7.72,
+        "median_annualizedReturnPct": 2.5,
+        "median_maxDrawdownPct": -30.44,
+        "median_sharpe": 0.224,
+        "median_winRatePct": 31.1,
+        "median_profitFactor": 1.275
+      },
+      "full": {
+        "stocks": 88,
+        "trades": 11572,
+        "median_totalReturnPct": 16.37,
+        "median_annualizedReturnPct": 1.88,
+        "median_maxDrawdownPct": -56.97,
+        "median_sharpe": 0.199,
+        "median_winRatePct": 30.48,
+        "median_profitFactor": 1.266
+      },
+      "medianStopTriggers": 77.0,
+      "medianStopExecutions": 77.0
+    },
+    {
+      "id": "I2.5_T0",
+      "initialStopPct": 2.5,
+      "trailingStopPct": 0.0,
+      "inSample": {
+        "stocks": 88,
+        "trades": 7949,
+        "median_totalReturnPct": 8.41,
+        "median_annualizedReturnPct": 1.09,
+        "median_maxDrawdownPct": -54.36,
+        "median_sharpe": 0.223,
+        "median_winRatePct": 30.61,
+        "median_profitFactor": 1.226
+      },
+      "outOfSample": {
+        "stocks": 88,
+        "trades": 3403,
+        "median_totalReturnPct": 6.62,
+        "median_annualizedReturnPct": 1.98,
+        "median_maxDrawdownPct": -32.91,
+        "median_sharpe": 0.208,
+        "median_winRatePct": 33.01,
+        "median_profitFactor": 1.252
+      },
+      "full": {
+        "stocks": 88,
+        "trades": 11379,
+        "median_totalReturnPct": 24.91,
+        "median_annualizedReturnPct": 2.71,
+        "median_maxDrawdownPct": -56.86,
+        "median_sharpe": 0.259,
+        "median_winRatePct": 31.8,
+        "median_profitFactor": 1.311
+      },
+      "medianStopTriggers": 58.5,
+      "medianStopExecutions": 58.5
+    },
+    {
+      "id": "I2.5_T4",
+      "initialStopPct": 2.5,
+      "trailingStopPct": 4.0,
+      "inSample": {
+        "stocks": 88,
+        "trades": 8282,
+        "median_totalReturnPct": -11.15,
+        "median_annualizedReturnPct": -1.44,
+        "median_maxDrawdownPct": -55.74,
+        "median_sharpe": 0.036,
+        "median_winRatePct": 32.26,
+        "median_profitFactor": 1.04
+      },
+      "outOfSample": {
+        "stocks": 88,
+        "trades": 3509,
+        "median_totalReturnPct": 1.44,
+        "median_annualizedReturnPct": 0.35,
+        "median_maxDrawdownPct": -29.39,
+        "median_sharpe": 0.097,
+        "median_winRatePct": 33.91,
+        "median_profitFactor": 1.137
+      },
+      "full": {
+        "stocks": 88,
+        "trades": 11816,
+        "median_totalReturnPct": -9.53,
+        "median_annualizedReturnPct": -0.59,
+        "median_maxDrawdownPct": -58.03,
+        "median_sharpe": 0.1,
+        "median_winRatePct": 33.44,
+        "median_profitFactor": 1.098
+      },
+      "medianStopTriggers": 97.0,
+      "medianStopExecutions": 97.0
+    },
+    {
+      "id": "I2.5_T5",
+      "initialStopPct": 2.5,
+      "trailingStopPct": 5.0,
+      "inSample": {
+        "stocks": 88,
+        "trades": 8196,
+        "median_totalReturnPct": -7.65,
+        "median_annualizedReturnPct": -0.59,
+        "median_maxDrawdownPct": -55.75,
+        "median_sharpe": 0.066,
+        "median_winRatePct": 32.57,
+        "median_profitFactor": 1.067
+      },
+      "outOfSample": {
+        "stocks": 88,
+        "trades": 3473,
+        "median_totalReturnPct": 1.64,
+        "median_annualizedReturnPct": 0.33,
+        "median_maxDrawdownPct": -28.66,
+        "median_sharpe": 0.099,
+        "median_winRatePct": 34.62,
+        "median_profitFactor": 1.149
+      },
+      "full": {
+        "stocks": 88,
+        "trades": 11695,
+        "median_totalReturnPct": 5.8,
+        "median_annualizedReturnPct": 0.72,
+        "median_maxDrawdownPct": -57.47,
+        "median_sharpe": 0.151,
+        "median_winRatePct": 33.2,
+        "median_profitFactor": 1.168
+      },
+      "medianStopTriggers": 87.0,
+      "medianStopExecutions": 87.0
+    },
+    {
+      "id": "I2.5_T6",
+      "initialStopPct": 2.5,
+      "trailingStopPct": 6.0,
+      "inSample": {
+        "stocks": 88,
+        "trades": 8127,
+        "median_totalReturnPct": -3.51,
+        "median_annualizedReturnPct": -0.56,
+        "median_maxDrawdownPct": -55.34,
+        "median_sharpe": 0.102,
+        "median_winRatePct": 31.75,
+        "median_profitFactor": 1.099
+      },
+      "outOfSample": {
+        "stocks": 88,
+        "trades": 3442,
+        "median_totalReturnPct": 6.21,
+        "median_annualizedReturnPct": 2.34,
+        "median_maxDrawdownPct": -31.39,
+        "median_sharpe": 0.232,
+        "median_winRatePct": 33.33,
+        "median_profitFactor": 1.305
+      },
+      "full": {
+        "stocks": 88,
+        "trades": 11596,
+        "median_totalReturnPct": 3.09,
+        "median_annualizedReturnPct": 0.23,
+        "median_maxDrawdownPct": -58.05,
+        "median_sharpe": 0.162,
+        "median_winRatePct": 32.88,
+        "median_profitFactor": 1.21
+      },
+      "medianStopTriggers": 81.0,
+      "medianStopExecutions": 81.0
+    },
+    {
+      "id": "I2.5_T6.5",
+      "initialStopPct": 2.5,
+      "trailingStopPct": 6.5,
+      "inSample": {
+        "stocks": 88,
+        "trades": 8103,
+        "median_totalReturnPct": -1.18,
+        "median_annualizedReturnPct": -0.16,
+        "median_maxDrawdownPct": -55.5,
+        "median_sharpe": 0.104,
+        "median_winRatePct": 31.48,
+        "median_profitFactor": 1.123
+      },
+      "outOfSample": {
+        "stocks": 88,
+        "trades": 3436,
+        "median_totalReturnPct": 5.55,
+        "median_annualizedReturnPct": 1.43,
+        "median_maxDrawdownPct": -31.27,
+        "median_sharpe": 0.175,
+        "median_winRatePct": 33.33,
+        "median_profitFactor": 1.267
+      },
+      "full": {
+        "stocks": 88,
+        "trades": 11566,
+        "median_totalReturnPct": 5.83,
+        "median_annualizedReturnPct": 0.55,
+        "median_maxDrawdownPct": -57.62,
+        "median_sharpe": 0.162,
+        "median_winRatePct": 32.35,
+        "median_profitFactor": 1.207
+      },
+      "medianStopTriggers": 79.5,
+      "medianStopExecutions": 79.5
+    },
+    {
+      "id": "I2.5_T7",
+      "initialStopPct": 2.5,
+      "trailingStopPct": 7.0,
+      "inSample": {
+        "stocks": 88,
+        "trades": 8086,
+        "median_totalReturnPct": 1.48,
+        "median_annualizedReturnPct": 0.15,
+        "median_maxDrawdownPct": -56.15,
+        "median_sharpe": 0.093,
+        "median_winRatePct": 31.48,
+        "median_profitFactor": 1.116
+      },
+      "outOfSample": {
+        "stocks": 88,
+        "trades": 3431,
+        "median_totalReturnPct": 5.55,
+        "median_annualizedReturnPct": 1.45,
+        "median_maxDrawdownPct": -31.73,
+        "median_sharpe": 0.177,
+        "median_winRatePct": 33.33,
+        "median_profitFactor": 1.225
+      },
+      "full": {
+        "stocks": 88,
+        "trades": 11544,
+        "median_totalReturnPct": 9.88,
+        "median_annualizedReturnPct": 1.19,
+        "median_maxDrawdownPct": -57.62,
+        "median_sharpe": 0.169,
+        "median_winRatePct": 32.6,
+        "median_profitFactor": 1.239
+      },
+      "medianStopTriggers": 77.5,
+      "medianStopExecutions": 77.5
+    },
+    {
+      "id": "I2.5_T8",
+      "initialStopPct": 2.5,
+      "trailingStopPct": 8.0,
+      "inSample": {
+        "stocks": 88,
+        "trades": 8059,
+        "median_totalReturnPct": 0.67,
+        "median_annualizedReturnPct": 0.11,
+        "median_maxDrawdownPct": -55.69,
+        "median_sharpe": 0.12,
+        "median_winRatePct": 31.02,
+        "median_profitFactor": 1.123
+      },
+      "outOfSample": {
+        "stocks": 88,
+        "trades": 3423,
+        "median_totalReturnPct": 6.11,
+        "median_annualizedReturnPct": 2.31,
+        "median_maxDrawdownPct": -31.98,
+        "median_sharpe": 0.227,
+        "median_winRatePct": 33.01,
+        "median_profitFactor": 1.257
+      },
+      "full": {
+        "stocks": 88,
+        "trades": 11509,
+        "median_totalReturnPct": 9.11,
+        "median_annualizedReturnPct": 1.3,
+        "median_maxDrawdownPct": -56.45,
+        "median_sharpe": 0.175,
+        "median_winRatePct": 32.17,
+        "median_profitFactor": 1.236
+      },
+      "medianStopTriggers": 74.0,
+      "medianStopExecutions": 74.0
+    },
+    {
+      "id": "I2.5_T9",
+      "initialStopPct": 2.5,
+      "trailingStopPct": 9.0,
+      "inSample": {
+        "stocks": 88,
+        "trades": 8035,
+        "median_totalReturnPct": 0.97,
+        "median_annualizedReturnPct": 0.18,
+        "median_maxDrawdownPct": -56.3,
+        "median_sharpe": 0.119,
+        "median_winRatePct": 31.12,
+        "median_profitFactor": 1.114
+      },
+      "outOfSample": {
+        "stocks": 88,
+        "trades": 3417,
+        "median_totalReturnPct": 7.91,
+        "median_annualizedReturnPct": 2.31,
+        "median_maxDrawdownPct": -31.87,
+        "median_sharpe": 0.223,
+        "median_winRatePct": 32.52,
+        "median_profitFactor": 1.243
+      },
+      "full": {
+        "stocks": 88,
+        "trades": 11479,
+        "median_totalReturnPct": 21.93,
+        "median_annualizedReturnPct": 1.84,
+        "median_maxDrawdownPct": -56.88,
+        "median_sharpe": 0.202,
+        "median_winRatePct": 31.94,
+        "median_profitFactor": 1.266
+      },
+      "medianStopTriggers": 72.0,
+      "medianStopExecutions": 72.0
+    },
+    {
+      "id": "I2.5_T10",
+      "initialStopPct": 2.5,
+      "trailingStopPct": 10.0,
+      "inSample": {
+        "stocks": 88,
+        "trades": 8009,
+        "median_totalReturnPct": 3.75,
+        "median_annualizedReturnPct": 0.43,
+        "median_maxDrawdownPct": -53.7,
+        "median_sharpe": 0.148,
+        "median_winRatePct": 31.05,
+        "median_profitFactor": 1.125
+      },
+      "outOfSample": {
+        "stocks": 88,
+        "trades": 3411,
+        "median_totalReturnPct": 7.64,
+        "median_annualizedReturnPct": 2.19,
+        "median_maxDrawdownPct": -31.25,
+        "median_sharpe": 0.215,
+        "median_winRatePct": 32.58,
+        "median_profitFactor": 1.243
+      },
+      "full": {
+        "stocks": 88,
+        "trades": 11447,
+        "median_totalReturnPct": 20.16,
+        "median_annualizedReturnPct": 1.77,
+        "median_maxDrawdownPct": -56.3,
+        "median_sharpe": 0.201,
+        "median_winRatePct": 32.04,
+        "median_profitFactor": 1.264
+      },
+      "medianStopTriggers": 70.0,
+      "medianStopExecutions": 70.0
+    },
+    {
+      "id": "I3_T0",
+      "initialStopPct": 3.0,
+      "trailingStopPct": 0.0,
+      "inSample": {
+        "stocks": 88,
+        "trades": 7873,
+        "median_totalReturnPct": 4.71,
+        "median_annualizedReturnPct": 0.93,
+        "median_maxDrawdownPct": -57.16,
+        "median_sharpe": 0.202,
+        "median_winRatePct": 32.01,
+        "median_profitFactor": 1.187
+      },
+      "outOfSample": {
+        "stocks": 88,
+        "trades": 3376,
+        "median_totalReturnPct": 7.28,
+        "median_annualizedReturnPct": 2.46,
+        "median_maxDrawdownPct": -33.19,
+        "median_sharpe": 0.236,
+        "median_winRatePct": 33.97,
+        "median_profitFactor": 1.306
+      },
+      "full": {
+        "stocks": 88,
+        "trades": 11277,
+        "median_totalReturnPct": 21.16,
+        "median_annualizedReturnPct": 2.59,
+        "median_maxDrawdownPct": -60.11,
+        "median_sharpe": 0.256,
+        "median_winRatePct": 32.31,
+        "median_profitFactor": 1.325
+      },
+      "medianStopTriggers": 51.0,
+      "medianStopExecutions": 51.0
+    },
+    {
+      "id": "I3_T4",
+      "initialStopPct": 3.0,
+      "trailingStopPct": 4.0,
+      "inSample": {
+        "stocks": 88,
+        "trades": 8224,
+        "median_totalReturnPct": -8.19,
+        "median_annualizedReturnPct": -1.42,
+        "median_maxDrawdownPct": -56.33,
+        "median_sharpe": 0.027,
+        "median_winRatePct": 33.33,
+        "median_profitFactor": 1.04
+      },
+      "outOfSample": {
+        "stocks": 88,
+        "trades": 3489,
+        "median_totalReturnPct": 2.81,
+        "median_annualizedReturnPct": 0.69,
+        "median_maxDrawdownPct": -29.92,
+        "median_sharpe": 0.128,
+        "median_winRatePct": 35.29,
+        "median_profitFactor": 1.142
+      },
+      "full": {
+        "stocks": 88,
+        "trades": 11739,
+        "median_totalReturnPct": -7.21,
+        "median_annualizedReturnPct": -0.7,
+        "median_maxDrawdownPct": -59.16,
+        "median_sharpe": 0.092,
+        "median_winRatePct": 34.5,
+        "median_profitFactor": 1.115
+      },
+      "medianStopTriggers": 93.0,
+      "medianStopExecutions": 93.0
+    },
+    {
+      "id": "I3_T5",
+      "initialStopPct": 3.0,
+      "trailingStopPct": 5.0,
+      "inSample": {
+        "stocks": 88,
+        "trades": 8129,
+        "median_totalReturnPct": -7.26,
+        "median_annualizedReturnPct": -0.9,
+        "median_maxDrawdownPct": -54.56,
+        "median_sharpe": 0.073,
+        "median_winRatePct": 33.43,
+        "median_profitFactor": 1.063
+      },
+      "outOfSample": {
+        "stocks": 88,
+        "trades": 3449,
+        "median_totalReturnPct": 0.41,
+        "median_annualizedReturnPct": 0.11,
+        "median_maxDrawdownPct": -28.86,
+        "median_sharpe": 0.112,
+        "median_winRatePct": 34.94,
+        "median_profitFactor": 1.143
+      },
+      "full": {
+        "stocks": 88,
+        "trades": 11605,
+        "median_totalReturnPct": 6.61,
+        "median_annualizedReturnPct": 0.55,
+        "median_maxDrawdownPct": -59.22,
+        "median_sharpe": 0.137,
+        "median_winRatePct": 34.12,
+        "median_profitFactor": 1.148
+      },
+      "medianStopTriggers": 83.0,
+      "medianStopExecutions": 83.0
+    },
+    {
+      "id": "I3_T6",
+      "initialStopPct": 3.0,
+      "trailingStopPct": 6.0,
+      "inSample": {
+        "stocks": 88,
+        "trades": 8059,
+        "median_totalReturnPct": -1.06,
+        "median_annualizedReturnPct": -0.18,
+        "median_maxDrawdownPct": -55.28,
+        "median_sharpe": 0.105,
+        "median_winRatePct": 32.78,
+        "median_profitFactor": 1.083
+      },
+      "outOfSample": {
+        "stocks": 88,
+        "trades": 3417,
+        "median_totalReturnPct": 5.23,
+        "median_annualizedReturnPct": 1.69,
+        "median_maxDrawdownPct": -32.34,
+        "median_sharpe": 0.201,
+        "median_winRatePct": 34.84,
+        "median_profitFactor": 1.297
+      },
+      "full": {
+        "stocks": 88,
+        "trades": 11504,
+        "median_totalReturnPct": 9.48,
+        "median_annualizedReturnPct": 0.82,
+        "median_maxDrawdownPct": -58.09,
+        "median_sharpe": 0.165,
+        "median_winRatePct": 33.8,
+        "median_profitFactor": 1.206
+      },
+      "medianStopTriggers": 76.5,
+      "medianStopExecutions": 76.5
+    },
+    {
+      "id": "I3_T6.5",
+      "initialStopPct": 3.0,
+      "trailingStopPct": 6.5,
+      "inSample": {
+        "stocks": 88,
+        "trades": 8035,
+        "median_totalReturnPct": 2.41,
+        "median_annualizedReturnPct": 0.35,
+        "median_maxDrawdownPct": -55.76,
+        "median_sharpe": 0.115,
+        "median_winRatePct": 32.74,
+        "median_profitFactor": 1.117
+      },
+      "outOfSample": {
+        "stocks": 88,
+        "trades": 3410,
+        "median_totalReturnPct": 4.91,
+        "median_annualizedReturnPct": 0.95,
+        "median_maxDrawdownPct": -32.45,
+        "median_sharpe": 0.174,
+        "median_winRatePct": 33.69,
+        "median_profitFactor": 1.225
+      },
+      "full": {
+        "stocks": 88,
+        "trades": 11473,
+        "median_totalReturnPct": 6.27,
+        "median_annualizedReturnPct": 0.51,
+        "median_maxDrawdownPct": -59.7,
+        "median_sharpe": 0.158,
+        "median_winRatePct": 33.16,
+        "median_profitFactor": 1.206
+      },
+      "medianStopTriggers": 73.0,
+      "medianStopExecutions": 73.0
+    },
+    {
+      "id": "I3_T7",
+      "initialStopPct": 3.0,
+      "trailingStopPct": 7.0,
+      "inSample": {
+        "stocks": 88,
+        "trades": 8017,
+        "median_totalReturnPct": 1.97,
+        "median_annualizedReturnPct": 0.23,
+        "median_maxDrawdownPct": -55.89,
+        "median_sharpe": 0.132,
+        "median_winRatePct": 32.33,
+        "median_profitFactor": 1.132
+      },
+      "outOfSample": {
+        "stocks": 88,
+        "trades": 3405,
+        "median_totalReturnPct": 4.91,
+        "median_annualizedReturnPct": 1.33,
+        "median_maxDrawdownPct": -32.84,
+        "median_sharpe": 0.159,
+        "median_winRatePct": 33.97,
+        "median_profitFactor": 1.27
+      },
+      "full": {
+        "stocks": 88,
+        "trades": 11450,
+        "median_totalReturnPct": 13.82,
+        "median_annualizedReturnPct": 1.19,
+        "median_maxDrawdownPct": -58.37,
+        "median_sharpe": 0.182,
+        "median_winRatePct": 32.93,
+        "median_profitFactor": 1.215
+      },
+      "medianStopTriggers": 69.5,
+      "medianStopExecutions": 69.5
+    },
+    {
+      "id": "I3_T8",
+      "initialStopPct": 3.0,
+      "trailingStopPct": 8.0,
+      "inSample": {
+        "stocks": 88,
+        "trades": 7990,
+        "median_totalReturnPct": 1.46,
+        "median_annualizedReturnPct": 0.3,
+        "median_maxDrawdownPct": -56.72,
+        "median_sharpe": 0.115,
+        "median_winRatePct": 32.5,
+        "median_profitFactor": 1.125
+      },
+      "outOfSample": {
+        "stocks": 88,
+        "trades": 3396,
+        "median_totalReturnPct": 6.05,
+        "median_annualizedReturnPct": 1.48,
+        "median_maxDrawdownPct": -32.78,
+        "median_sharpe": 0.195,
+        "median_winRatePct": 33.33,
+        "median_profitFactor": 1.265
+      },
+      "full": {
+        "stocks": 88,
+        "trades": 11414,
+        "median_totalReturnPct": 14.37,
+        "median_annualizedReturnPct": 1.33,
+        "median_maxDrawdownPct": -57.55,
+        "median_sharpe": 0.182,
+        "median_winRatePct": 32.88,
+        "median_profitFactor": 1.23
+      },
+      "medianStopTriggers": 67.5,
+      "medianStopExecutions": 67.5
+    },
+    {
+      "id": "I3_T9",
+      "initialStopPct": 3.0,
+      "trailingStopPct": 9.0,
+      "inSample": {
+        "stocks": 88,
+        "trades": 7963,
+        "median_totalReturnPct": 2.94,
+        "median_annualizedReturnPct": 0.33,
+        "median_maxDrawdownPct": -56.38,
+        "median_sharpe": 0.129,
+        "median_winRatePct": 32.38,
+        "median_profitFactor": 1.118
+      },
+      "outOfSample": {
+        "stocks": 88,
+        "trades": 3390,
+        "median_totalReturnPct": 7.13,
+        "median_annualizedReturnPct": 2.01,
+        "median_maxDrawdownPct": -33.23,
+        "median_sharpe": 0.214,
+        "median_winRatePct": 33.61,
+        "median_profitFactor": 1.253
+      },
+      "full": {
+        "stocks": 88,
+        "trades": 11381,
+        "median_totalReturnPct": 21.83,
+        "median_annualizedReturnPct": 1.69,
+        "median_maxDrawdownPct": -58.23,
+        "median_sharpe": 0.2,
+        "median_winRatePct": 32.62,
+        "median_profitFactor": 1.26
+      },
+      "medianStopTriggers": 64.5,
+      "medianStopExecutions": 64.5
+    },
+    {
+      "id": "I3_T10",
+      "initialStopPct": 3.0,
+      "trailingStopPct": 10.0,
+      "inSample": {
+        "stocks": 88,
+        "trades": 7937,
+        "median_totalReturnPct": 6.12,
+        "median_annualizedReturnPct": 0.73,
+        "median_maxDrawdownPct": -55.63,
+        "median_sharpe": 0.161,
+        "median_winRatePct": 32.38,
+        "median_profitFactor": 1.18
+      },
+      "outOfSample": {
+        "stocks": 88,
+        "trades": 3384,
+        "median_totalReturnPct": 6.79,
+        "median_annualizedReturnPct": 2.01,
+        "median_maxDrawdownPct": -33.23,
+        "median_sharpe": 0.214,
+        "median_winRatePct": 33.97,
+        "median_profitFactor": 1.253
+      },
+      "full": {
+        "stocks": 88,
+        "trades": 11349,
+        "median_totalReturnPct": 20.88,
+        "median_annualizedReturnPct": 1.68,
+        "median_maxDrawdownPct": -56.9,
+        "median_sharpe": 0.199,
+        "median_winRatePct": 32.73,
+        "median_profitFactor": 1.24
+      },
+      "medianStopTriggers": 62.5,
+      "medianStopExecutions": 62.5
+    },
+    {
+      "id": "I3.5_T0",
+      "initialStopPct": 3.5,
+      "trailingStopPct": 0.0,
+      "inSample": {
+        "stocks": 88,
+        "trades": 7823,
+        "median_totalReturnPct": 6.89,
+        "median_annualizedReturnPct": 0.86,
+        "median_maxDrawdownPct": -56.86,
+        "median_sharpe": 0.193,
+        "median_winRatePct": 32.45,
+        "median_profitFactor": 1.195
+      },
+      "outOfSample": {
+        "stocks": 88,
+        "trades": 3350,
+        "median_totalReturnPct": 8.07,
+        "median_annualizedReturnPct": 1.7,
+        "median_maxDrawdownPct": -33.59,
+        "median_sharpe": 0.211,
+        "median_winRatePct": 34.26,
+        "median_profitFactor": 1.213
+      },
+      "full": {
+        "stocks": 88,
+        "trades": 11201,
+        "median_totalReturnPct": 16.04,
+        "median_annualizedReturnPct": 1.51,
+        "median_maxDrawdownPct": -61.15,
+        "median_sharpe": 0.25,
+        "median_winRatePct": 32.66,
+        "median_profitFactor": 1.3
+      },
+      "medianStopTriggers": 43.0,
+      "medianStopExecutions": 43.0
+    },
+    {
+      "id": "I3.5_T4",
+      "initialStopPct": 3.5,
+      "trailingStopPct": 4.0,
+      "inSample": {
+        "stocks": 88,
+        "trades": 8195,
+        "median_totalReturnPct": -10.45,
+        "median_annualizedReturnPct": -1.46,
+        "median_maxDrawdownPct": -56.94,
+        "median_sharpe": 0.038,
+        "median_winRatePct": 34.01,
+        "median_profitFactor": 1.039
+      },
+      "outOfSample": {
+        "stocks": 88,
+        "trades": 3473,
+        "median_totalReturnPct": 1.93,
+        "median_annualizedReturnPct": 0.24,
+        "median_maxDrawdownPct": -30.27,
+        "median_sharpe": 0.123,
+        "median_winRatePct": 35.59,
+        "median_profitFactor": 1.139
+      },
+      "full": {
+        "stocks": 88,
+        "trades": 11694,
+        "median_totalReturnPct": -7.28,
+        "median_annualizedReturnPct": -0.52,
+        "median_maxDrawdownPct": -61.74,
+        "median_sharpe": 0.11,
+        "median_winRatePct": 34.83,
+        "median_profitFactor": 1.11
+      },
+      "medianStopTriggers": 89.0,
+      "medianStopExecutions": 89.0
+    },
+    {
+      "id": "I3.5_T5",
+      "initialStopPct": 3.5,
+      "trailingStopPct": 5.0,
+      "inSample": {
+        "stocks": 88,
+        "trades": 8091,
+        "median_totalReturnPct": -7.71,
+        "median_annualizedReturnPct": -0.72,
+        "median_maxDrawdownPct": -57.38,
+        "median_sharpe": 0.066,
+        "median_winRatePct": 34.03,
+        "median_profitFactor": 1.066
+      },
+      "outOfSample": {
+        "stocks": 88,
+        "trades": 3429,
+        "median_totalReturnPct": 1.9,
+        "median_annualizedReturnPct": 0.33,
+        "median_maxDrawdownPct": -30.29,
+        "median_sharpe": 0.102,
+        "median_winRatePct": 35.14,
+        "median_profitFactor": 1.167
+      },
+      "full": {
+        "stocks": 88,
+        "trades": 11547,
+        "median_totalReturnPct": 3.86,
+        "median_annualizedReturnPct": 0.34,
+        "median_maxDrawdownPct": -61.66,
+        "median_sharpe": 0.136,
+        "median_winRatePct": 34.64,
+        "median_profitFactor": 1.151
+      },
+      "medianStopTriggers": 78.0,
+      "medianStopExecutions": 78.0
+    },
+    {
+      "id": "I3.5_T6",
+      "initialStopPct": 3.5,
+      "trailingStopPct": 6.0,
+      "inSample": {
+        "stocks": 88,
+        "trades": 8018,
+        "median_totalReturnPct": -3.69,
+        "median_annualizedReturnPct": -0.49,
+        "median_maxDrawdownPct": -58.25,
+        "median_sharpe": 0.064,
+        "median_winRatePct": 33.72,
+        "median_profitFactor": 1.078
+      },
+      "outOfSample": {
+        "stocks": 88,
+        "trades": 3395,
+        "median_totalReturnPct": 7.13,
+        "median_annualizedReturnPct": 1.38,
+        "median_maxDrawdownPct": -32.61,
+        "median_sharpe": 0.173,
+        "median_winRatePct": 35.22,
+        "median_profitFactor": 1.275
+      },
+      "full": {
+        "stocks": 88,
+        "trades": 11441,
+        "median_totalReturnPct": 9.06,
+        "median_annualizedReturnPct": 0.67,
+        "median_maxDrawdownPct": -60.73,
+        "median_sharpe": 0.158,
+        "median_winRatePct": 33.89,
+        "median_profitFactor": 1.179
+      },
+      "medianStopTriggers": 70.0,
+      "medianStopExecutions": 70.0
+    },
+    {
+      "id": "I3.5_T6.5",
+      "initialStopPct": 3.5,
+      "trailingStopPct": 6.5,
+      "inSample": {
+        "stocks": 88,
+        "trades": 7992,
+        "median_totalReturnPct": -1.98,
+        "median_annualizedReturnPct": -0.29,
+        "median_maxDrawdownPct": -58.02,
+        "median_sharpe": 0.115,
+        "median_winRatePct": 33.33,
+        "median_profitFactor": 1.119
+      },
+      "outOfSample": {
+        "stocks": 88,
+        "trades": 3387,
+        "median_totalReturnPct": 4.92,
+        "median_annualizedReturnPct": 1.15,
+        "median_maxDrawdownPct": -32.95,
+        "median_sharpe": 0.139,
+        "median_winRatePct": 34.33,
+        "median_profitFactor": 1.208
+      },
+      "full": {
+        "stocks": 88,
+        "trades": 11407,
+        "median_totalReturnPct": 4.55,
+        "median_annualizedReturnPct": 0.37,
+        "median_maxDrawdownPct": -61.41,
+        "median_sharpe": 0.163,
+        "median_winRatePct": 33.77,
+        "median_profitFactor": 1.183
+      },
+      "medianStopTriggers": 67.0,
+      "medianStopExecutions": 67.0
+    },
+    {
+      "id": "I3.5_T7",
+      "initialStopPct": 3.5,
+      "trailingStopPct": 7.0,
+      "inSample": {
+        "stocks": 88,
+        "trades": 7974,
+        "median_totalReturnPct": 1.05,
+        "median_annualizedReturnPct": 0.15,
+        "median_maxDrawdownPct": -57.05,
+        "median_sharpe": 0.12,
+        "median_winRatePct": 33.33,
+        "median_profitFactor": 1.135
+      },
+      "outOfSample": {
+        "stocks": 88,
+        "trades": 3381,
+        "median_totalReturnPct": 5.73,
+        "median_annualizedReturnPct": 1.75,
+        "median_maxDrawdownPct": -33.41,
+        "median_sharpe": 0.186,
+        "median_winRatePct": 34.62,
+        "median_profitFactor": 1.212
+      },
+      "full": {
+        "stocks": 88,
+        "trades": 11383,
+        "median_totalReturnPct": 8.19,
+        "median_annualizedReturnPct": 0.78,
+        "median_maxDrawdownPct": -59.59,
+        "median_sharpe": 0.165,
+        "median_winRatePct": 33.41,
+        "median_profitFactor": 1.227
+      },
+      "medianStopTriggers": 64.5,
+      "medianStopExecutions": 64.5
+    },
+    {
+      "id": "I3.5_T8",
+      "initialStopPct": 3.5,
+      "trailingStopPct": 8.0,
+      "inSample": {
+        "stocks": 88,
+        "trades": 7946,
+        "median_totalReturnPct": -0.94,
+        "median_annualizedReturnPct": -0.21,
+        "median_maxDrawdownPct": -57.38,
+        "median_sharpe": 0.113,
+        "median_winRatePct": 33.33,
+        "median_profitFactor": 1.135
+      },
+      "outOfSample": {
+        "stocks": 88,
+        "trades": 3372,
+        "median_totalReturnPct": 9.0,
+        "median_annualizedReturnPct": 1.8,
+        "median_maxDrawdownPct": -32.63,
+        "median_sharpe": 0.21,
+        "median_winRatePct": 34.12,
+        "median_profitFactor": 1.241
+      },
+      "full": {
+        "stocks": 88,
+        "trades": 11346,
+        "median_totalReturnPct": 7.59,
+        "median_annualizedReturnPct": 0.74,
+        "median_maxDrawdownPct": -59.73,
+        "median_sharpe": 0.175,
+        "median_winRatePct": 33.09,
+        "median_profitFactor": 1.243
+      },
+      "medianStopTriggers": 60.5,
+      "medianStopExecutions": 60.5
+    },
+    {
+      "id": "I3.5_T9",
+      "initialStopPct": 3.5,
+      "trailingStopPct": 9.0,
+      "inSample": {
+        "stocks": 88,
+        "trades": 7918,
+        "median_totalReturnPct": 1.12,
+        "median_annualizedReturnPct": 0.2,
+        "median_maxDrawdownPct": -57.38,
+        "median_sharpe": 0.11,
+        "median_winRatePct": 33.33,
+        "median_profitFactor": 1.127
+      },
+      "outOfSample": {
+        "stocks": 88,
+        "trades": 3366,
+        "median_totalReturnPct": 8.53,
+        "median_annualizedReturnPct": 1.84,
+        "median_maxDrawdownPct": -32.63,
+        "median_sharpe": 0.211,
+        "median_winRatePct": 34.26,
+        "median_profitFactor": 1.227
+      },
+      "full": {
+        "stocks": 88,
+        "trades": 11312,
+        "median_totalReturnPct": 18.94,
+        "median_annualizedReturnPct": 1.63,
+        "median_maxDrawdownPct": -60.41,
+        "median_sharpe": 0.2,
+        "median_winRatePct": 32.88,
+        "median_profitFactor": 1.269
+      },
+      "medianStopTriggers": 57.5,
+      "medianStopExecutions": 57.5
+    },
+    {
+      "id": "I3.5_T10",
+      "initialStopPct": 3.5,
+      "trailingStopPct": 10.0,
+      "inSample": {
+        "stocks": 88,
+        "trades": 7890,
+        "median_totalReturnPct": 6.89,
+        "median_annualizedReturnPct": 0.78,
+        "median_maxDrawdownPct": -56.47,
+        "median_sharpe": 0.139,
+        "median_winRatePct": 33.33,
+        "median_profitFactor": 1.171
+      },
+      "outOfSample": {
+        "stocks": 88,
+        "trades": 3360,
+        "median_totalReturnPct": 8.53,
+        "median_annualizedReturnPct": 1.8,
+        "median_maxDrawdownPct": -32.38,
+        "median_sharpe": 0.206,
+        "median_winRatePct": 34.26,
+        "median_profitFactor": 1.214
+      },
+      "full": {
+        "stocks": 88,
+        "trades": 11278,
+        "median_totalReturnPct": 21.01,
+        "median_annualizedReturnPct": 1.44,
+        "median_maxDrawdownPct": -59.23,
+        "median_sharpe": 0.199,
+        "median_winRatePct": 32.88,
+        "median_profitFactor": 1.275
+      },
+      "medianStopTriggers": 56.0,
+      "medianStopExecutions": 56.0
+    },
+    {
+      "id": "I4_T0",
+      "initialStopPct": 4.0,
+      "trailingStopPct": 0.0,
+      "inSample": {
+        "stocks": 88,
+        "trades": 7772,
+        "median_totalReturnPct": 9.98,
+        "median_annualizedReturnPct": 1.08,
+        "median_maxDrawdownPct": -58.98,
+        "median_sharpe": 0.194,
+        "median_winRatePct": 33.33,
+        "median_profitFactor": 1.192
+      },
+      "outOfSample": {
+        "stocks": 88,
+        "trades": 3338,
+        "median_totalReturnPct": 5.73,
+        "median_annualizedReturnPct": 1.27,
+        "median_maxDrawdownPct": -33.86,
+        "median_sharpe": 0.184,
+        "median_winRatePct": 34.48,
+        "median_profitFactor": 1.211
+      },
+      "full": {
+        "stocks": 88,
+        "trades": 11138,
+        "median_totalReturnPct": 22.97,
+        "median_annualizedReturnPct": 1.79,
+        "median_maxDrawdownPct": -60.06,
+        "median_sharpe": 0.252,
+        "median_winRatePct": 33.33,
+        "median_profitFactor": 1.304
+      },
+      "medianStopTriggers": 38.5,
+      "medianStopExecutions": 38.5
+    },
+    {
+      "id": "I4_T4",
+      "initialStopPct": 4.0,
+      "trailingStopPct": 4.0,
+      "inSample": {
+        "stocks": 88,
+        "trades": 8169,
+        "median_totalReturnPct": -7.94,
+        "median_annualizedReturnPct": -0.73,
+        "median_maxDrawdownPct": -57.75,
+        "median_sharpe": 0.076,
+        "median_winRatePct": 34.5,
+        "median_profitFactor": 1.068
+      },
+      "outOfSample": {
+        "stocks": 88,
+        "trades": 3465,
+        "median_totalReturnPct": -0.26,
+        "median_annualizedReturnPct": -0.04,
+        "median_maxDrawdownPct": -30.59,
+        "median_sharpe": 0.111,
+        "median_winRatePct": 35.59,
+        "median_profitFactor": 1.12
+      },
+      "full": {
+        "stocks": 88,
+        "trades": 11660,
+        "median_totalReturnPct": -7.56,
+        "median_annualizedReturnPct": -0.75,
+        "median_maxDrawdownPct": -61.27,
+        "median_sharpe": 0.108,
+        "median_winRatePct": 34.98,
+        "median_profitFactor": 1.119
+      },
+      "medianStopTriggers": 86.0,
+      "medianStopExecutions": 86.0
+    },
+    {
+      "id": "I4_T5",
+      "initialStopPct": 4.0,
+      "trailingStopPct": 5.0,
+      "inSample": {
+        "stocks": 88,
+        "trades": 8062,
+        "median_totalReturnPct": -2.16,
+        "median_annualizedReturnPct": -0.33,
+        "median_maxDrawdownPct": -57.5,
+        "median_sharpe": 0.094,
+        "median_winRatePct": 34.58,
+        "median_profitFactor": 1.092
+      },
+      "outOfSample": {
+        "stocks": 88,
+        "trades": 3418,
+        "median_totalReturnPct": -0.41,
+        "median_annualizedReturnPct": -0.06,
+        "median_maxDrawdownPct": -30.84,
+        "median_sharpe": 0.086,
+        "median_winRatePct": 35.29,
+        "median_profitFactor": 1.116
+      },
+      "full": {
+        "stocks": 88,
+        "trades": 11507,
+        "median_totalReturnPct": -0.79,
+        "median_annualizedReturnPct": 0.02,
+        "median_maxDrawdownPct": -60.78,
+        "median_sharpe": 0.118,
+        "median_winRatePct": 35.04,
+        "median_profitFactor": 1.131
+      },
+      "medianStopTriggers": 74.0,
+      "medianStopExecutions": 74.0
+    },
+    {
+      "id": "I4_T6",
+      "initialStopPct": 4.0,
+      "trailingStopPct": 6.0,
+      "inSample": {
+        "stocks": 88,
+        "trades": 7980,
+        "median_totalReturnPct": -0.97,
+        "median_annualizedReturnPct": -0.25,
+        "median_maxDrawdownPct": -58.23,
+        "median_sharpe": 0.11,
+        "median_winRatePct": 34.19,
+        "median_profitFactor": 1.107
+      },
+      "outOfSample": {
+        "stocks": 88,
+        "trades": 3384,
+        "median_totalReturnPct": 6.37,
+        "median_annualizedReturnPct": 0.97,
+        "median_maxDrawdownPct": -32.84,
+        "median_sharpe": 0.144,
+        "median_winRatePct": 35.22,
+        "median_profitFactor": 1.256
+      },
+      "full": {
+        "stocks": 88,
+        "trades": 11392,
+        "median_totalReturnPct": 6.04,
+        "median_annualizedReturnPct": 0.38,
+        "median_maxDrawdownPct": -62.16,
+        "median_sharpe": 0.166,
+        "median_winRatePct": 34.21,
+        "median_profitFactor": 1.201
+      },
+      "medianStopTriggers": 66.5,
+      "medianStopExecutions": 66.5
+    },
+    {
+      "id": "I4_T6.5",
+      "initialStopPct": 4.0,
+      "trailingStopPct": 6.5,
+      "inSample": {
+        "stocks": 88,
+        "trades": 7951,
+        "median_totalReturnPct": 0.18,
+        "median_annualizedReturnPct": -0.02,
+        "median_maxDrawdownPct": -58.24,
+        "median_sharpe": 0.118,
+        "median_winRatePct": 34.25,
+        "median_profitFactor": 1.129
+      },
+      "outOfSample": {
+        "stocks": 88,
+        "trades": 3376,
+        "median_totalReturnPct": 4.79,
+        "median_annualizedReturnPct": 0.78,
+        "median_maxDrawdownPct": -33.3,
+        "median_sharpe": 0.12,
+        "median_winRatePct": 34.33,
+        "median_profitFactor": 1.191
+      },
+      "full": {
+        "stocks": 88,
+        "trades": 11355,
+        "median_totalReturnPct": 9.71,
+        "median_annualizedReturnPct": 0.69,
+        "median_maxDrawdownPct": -61.34,
+        "median_sharpe": 0.17,
+        "median_winRatePct": 33.94,
+        "median_profitFactor": 1.199
+      },
+      "medianStopTriggers": 63.0,
+      "medianStopExecutions": 63.0
+    },
+    {
+      "id": "I4_T7",
+      "initialStopPct": 4.0,
+      "trailingStopPct": 7.0,
+      "inSample": {
+        "stocks": 88,
+        "trades": 7930,
+        "median_totalReturnPct": 3.01,
+        "median_annualizedReturnPct": 0.34,
+        "median_maxDrawdownPct": -58.08,
+        "median_sharpe": 0.129,
+        "median_winRatePct": 34.09,
+        "median_profitFactor": 1.128
+      },
+      "outOfSample": {
+        "stocks": 88,
+        "trades": 3370,
+        "median_totalReturnPct": 5.73,
+        "median_annualizedReturnPct": 1.25,
+        "median_maxDrawdownPct": -34.02,
+        "median_sharpe": 0.164,
+        "median_winRatePct": 34.62,
+        "median_profitFactor": 1.189
+      },
+      "full": {
+        "stocks": 88,
+        "trades": 11328,
+        "median_totalReturnPct": 11.2,
+        "median_annualizedReturnPct": 0.65,
+        "median_maxDrawdownPct": -59.68,
+        "median_sharpe": 0.165,
+        "median_winRatePct": 33.95,
+        "median_profitFactor": 1.202
+      },
+      "medianStopTriggers": 61.0,
+      "medianStopExecutions": 61.0
+    },
+    {
+      "id": "I4_T8",
+      "initialStopPct": 4.0,
+      "trailingStopPct": 8.0,
+      "inSample": {
+        "stocks": 88,
+        "trades": 7901,
+        "median_totalReturnPct": 3.31,
+        "median_annualizedReturnPct": 0.53,
+        "median_maxDrawdownPct": -58.45,
+        "median_sharpe": 0.135,
+        "median_winRatePct": 33.71,
+        "median_profitFactor": 1.133
+      },
+      "outOfSample": {
+        "stocks": 88,
+        "trades": 3361,
+        "median_totalReturnPct": 5.66,
+        "median_annualizedReturnPct": 1.15,
+        "median_maxDrawdownPct": -32.97,
+        "median_sharpe": 0.16,
+        "median_winRatePct": 34.33,
+        "median_profitFactor": 1.22
+      },
+      "full": {
+        "stocks": 88,
+        "trades": 11290,
+        "median_totalReturnPct": 11.25,
+        "median_annualizedReturnPct": 1.08,
+        "median_maxDrawdownPct": -60.0,
+        "median_sharpe": 0.17,
+        "median_winRatePct": 33.81,
+        "median_profitFactor": 1.213
+      },
+      "medianStopTriggers": 57.5,
+      "medianStopExecutions": 57.5
+    },
+    {
+      "id": "I4_T9",
+      "initialStopPct": 4.0,
+      "trailingStopPct": 9.0,
+      "inSample": {
+        "stocks": 88,
+        "trades": 7871,
+        "median_totalReturnPct": 3.29,
+        "median_annualizedReturnPct": 0.72,
+        "median_maxDrawdownPct": -58.28,
+        "median_sharpe": 0.14,
+        "median_winRatePct": 33.95,
+        "median_profitFactor": 1.152
+      },
+      "outOfSample": {
+        "stocks": 88,
+        "trades": 3355,
+        "median_totalReturnPct": 3.52,
+        "median_annualizedReturnPct": 1.3,
+        "median_maxDrawdownPct": -33.05,
+        "median_sharpe": 0.172,
+        "median_winRatePct": 34.26,
+        "median_profitFactor": 1.22
+      },
+      "full": {
+        "stocks": 88,
+        "trades": 11254,
+        "median_totalReturnPct": 18.46,
+        "median_annualizedReturnPct": 1.41,
+        "median_maxDrawdownPct": -61.5,
+        "median_sharpe": 0.214,
+        "median_winRatePct": 34.0,
+        "median_profitFactor": 1.249
+      },
+      "medianStopTriggers": 54.0,
+      "medianStopExecutions": 54.0
+    },
+    {
+      "id": "I4_T10",
+      "initialStopPct": 4.0,
+      "trailingStopPct": 10.0,
+      "inSample": {
+        "stocks": 88,
+        "trades": 7840,
+        "median_totalReturnPct": 10.61,
+        "median_annualizedReturnPct": 1.3,
+        "median_maxDrawdownPct": -57.08,
+        "median_sharpe": 0.166,
+        "median_winRatePct": 33.92,
+        "median_profitFactor": 1.188
+      },
+      "outOfSample": {
+        "stocks": 88,
+        "trades": 3349,
+        "median_totalReturnPct": 4.25,
+        "median_annualizedReturnPct": 1.1,
+        "median_maxDrawdownPct": -32.98,
+        "median_sharpe": 0.172,
+        "median_winRatePct": 34.26,
+        "median_profitFactor": 1.207
+      },
+      "full": {
+        "stocks": 88,
+        "trades": 11217,
+        "median_totalReturnPct": 28.85,
+        "median_annualizedReturnPct": 2.04,
+        "median_maxDrawdownPct": -58.73,
+        "median_sharpe": 0.215,
+        "median_winRatePct": 33.81,
+        "median_profitFactor": 1.26
+      },
+      "medianStopTriggers": 51.5,
+      "medianStopExecutions": 51.5
+    },
+    {
+      "id": "I4.5_T0",
+      "initialStopPct": 4.5,
+      "trailingStopPct": 0.0,
+      "inSample": {
+        "stocks": 88,
+        "trades": 7736,
+        "median_totalReturnPct": 10.07,
+        "median_annualizedReturnPct": 0.9,
+        "median_maxDrawdownPct": -59.95,
+        "median_sharpe": 0.192,
+        "median_winRatePct": 33.64,
+        "median_profitFactor": 1.216
+      },
+      "outOfSample": {
+        "stocks": 88,
+        "trades": 3324,
+        "median_totalReturnPct": 5.99,
+        "median_annualizedReturnPct": 1.2,
+        "median_maxDrawdownPct": -33.92,
+        "median_sharpe": 0.182,
+        "median_winRatePct": 34.84,
+        "median_profitFactor": 1.211
+      },
+      "full": {
+        "stocks": 88,
+        "trades": 11088,
+        "median_totalReturnPct": 22.61,
+        "median_annualizedReturnPct": 1.1,
+        "median_maxDrawdownPct": -61.73,
+        "median_sharpe": 0.238,
+        "median_winRatePct": 33.99,
+        "median_profitFactor": 1.31
+      },
+      "medianStopTriggers": 32.0,
+      "medianStopExecutions": 32.0
+    },
+    {
+      "id": "I4.5_T4",
+      "initialStopPct": 4.5,
+      "trailingStopPct": 4.0,
+      "inSample": {
+        "stocks": 88,
+        "trades": 8169,
+        "median_totalReturnPct": -7.94,
+        "median_annualizedReturnPct": -0.73,
+        "median_maxDrawdownPct": -57.75,
+        "median_sharpe": 0.076,
+        "median_winRatePct": 34.5,
+        "median_profitFactor": 1.068
+      },
+      "outOfSample": {
+        "stocks": 88,
+        "trades": 3465,
+        "median_totalReturnPct": -0.26,
+        "median_annualizedReturnPct": -0.04,
+        "median_maxDrawdownPct": -30.59,
+        "median_sharpe": 0.111,
+        "median_winRatePct": 35.59,
+        "median_profitFactor": 1.12
+      },
+      "full": {
+        "stocks": 88,
+        "trades": 11660,
+        "median_totalReturnPct": -7.56,
+        "median_annualizedReturnPct": -0.75,
+        "median_maxDrawdownPct": -61.27,
+        "median_sharpe": 0.108,
+        "median_winRatePct": 34.98,
+        "median_profitFactor": 1.119
+      },
+      "medianStopTriggers": 86.0,
+      "medianStopExecutions": 86.0
+    },
+    {
+      "id": "I4.5_T5",
+      "initialStopPct": 4.5,
+      "trailingStopPct": 5.0,
+      "inSample": {
+        "stocks": 88,
+        "trades": 8038,
+        "median_totalReturnPct": -3.34,
+        "median_annualizedReturnPct": -0.72,
+        "median_maxDrawdownPct": -59.92,
+        "median_sharpe": 0.082,
+        "median_winRatePct": 34.95,
+        "median_profitFactor": 1.101
+      },
+      "outOfSample": {
+        "stocks": 88,
+        "trades": 3407,
+        "median_totalReturnPct": 2.79,
+        "median_annualizedReturnPct": 0.59,
+        "median_maxDrawdownPct": -30.62,
+        "median_sharpe": 0.132,
+        "median_winRatePct": 35.29,
+        "median_profitFactor": 1.21
+      },
+      "full": {
+        "stocks": 88,
+        "trades": 11472,
+        "median_totalReturnPct": 1.32,
+        "median_annualizedReturnPct": 0.12,
+        "median_maxDrawdownPct": -62.52,
+        "median_sharpe": 0.151,
+        "median_winRatePct": 35.13,
+        "median_profitFactor": 1.174
+      },
+      "medianStopTriggers": 72.5,
+      "medianStopExecutions": 72.5
+    },
+    {
+      "id": "I4.5_T6",
+      "initialStopPct": 4.5,
+      "trailingStopPct": 6.0,
+      "inSample": {
+        "stocks": 88,
+        "trades": 7953,
+        "median_totalReturnPct": -6.75,
+        "median_annualizedReturnPct": -0.58,
+        "median_maxDrawdownPct": -60.53,
+        "median_sharpe": 0.097,
+        "median_winRatePct": 34.29,
+        "median_profitFactor": 1.117
+      },
+      "outOfSample": {
+        "stocks": 88,
+        "trades": 3372,
+        "median_totalReturnPct": 8.5,
+        "median_annualizedReturnPct": 2.04,
+        "median_maxDrawdownPct": -32.36,
+        "median_sharpe": 0.215,
+        "median_winRatePct": 35.29,
+        "median_profitFactor": 1.329
+      },
+      "full": {
+        "stocks": 88,
+        "trades": 11353,
+        "median_totalReturnPct": 3.27,
+        "median_annualizedReturnPct": 0.35,
+        "median_maxDrawdownPct": -62.88,
+        "median_sharpe": 0.168,
+        "median_winRatePct": 35.21,
+        "median_profitFactor": 1.216
+      },
+      "medianStopTriggers": 63.0,
+      "medianStopExecutions": 63.0
+    },
+    {
+      "id": "I4.5_T6.5",
+      "initialStopPct": 4.5,
+      "trailingStopPct": 6.5,
+      "inSample": {
+        "stocks": 88,
+        "trades": 7922,
+        "median_totalReturnPct": -4.53,
+        "median_annualizedReturnPct": -0.45,
+        "median_maxDrawdownPct": -59.03,
+        "median_sharpe": 0.103,
+        "median_winRatePct": 34.47,
+        "median_profitFactor": 1.128
+      },
+      "outOfSample": {
+        "stocks": 88,
+        "trades": 3364,
+        "median_totalReturnPct": 5.58,
+        "median_annualizedReturnPct": 1.14,
+        "median_maxDrawdownPct": -32.52,
+        "median_sharpe": 0.166,
+        "median_winRatePct": 34.62,
+        "median_profitFactor": 1.265
+      },
+      "full": {
+        "stocks": 88,
+        "trades": 11314,
+        "median_totalReturnPct": 8.59,
+        "median_annualizedReturnPct": 0.46,
+        "median_maxDrawdownPct": -62.85,
+        "median_sharpe": 0.154,
+        "median_winRatePct": 34.22,
+        "median_profitFactor": 1.199
+      },
+      "medianStopTriggers": 58.5,
+      "medianStopExecutions": 58.5
+    },
+    {
+      "id": "I4.5_T7",
+      "initialStopPct": 4.5,
+      "trailingStopPct": 7.0,
+      "inSample": {
+        "stocks": 88,
+        "trades": 7900,
+        "median_totalReturnPct": -3.58,
+        "median_annualizedReturnPct": -0.44,
+        "median_maxDrawdownPct": -59.22,
+        "median_sharpe": 0.112,
+        "median_winRatePct": 34.17,
+        "median_profitFactor": 1.114
+      },
+      "outOfSample": {
+        "stocks": 88,
+        "trades": 3357,
+        "median_totalReturnPct": 7.51,
+        "median_annualizedReturnPct": 1.64,
+        "median_maxDrawdownPct": -32.92,
+        "median_sharpe": 0.191,
+        "median_winRatePct": 34.84,
+        "median_profitFactor": 1.28
+      },
+      "full": {
+        "stocks": 88,
+        "trades": 11285,
+        "median_totalReturnPct": 8.35,
+        "median_annualizedReturnPct": 0.65,
+        "median_maxDrawdownPct": -62.74,
+        "median_sharpe": 0.167,
+        "median_winRatePct": 34.29,
+        "median_profitFactor": 1.216
+      },
+      "medianStopTriggers": 57.0,
+      "medianStopExecutions": 57.0
+    },
+    {
+      "id": "I4.5_T8",
+      "initialStopPct": 4.5,
+      "trailingStopPct": 8.0,
+      "inSample": {
+        "stocks": 88,
+        "trades": 7868,
+        "median_totalReturnPct": 1.23,
+        "median_annualizedReturnPct": 0.15,
+        "median_maxDrawdownPct": -58.69,
+        "median_sharpe": 0.127,
+        "median_winRatePct": 33.89,
+        "median_profitFactor": 1.135
+      },
+      "outOfSample": {
+        "stocks": 88,
+        "trades": 3347,
+        "median_totalReturnPct": 6.47,
+        "median_annualizedReturnPct": 1.39,
+        "median_maxDrawdownPct": -32.49,
+        "median_sharpe": 0.176,
+        "median_winRatePct": 34.84,
+        "median_profitFactor": 1.22
+      },
+      "full": {
+        "stocks": 88,
+        "trades": 11243,
+        "median_totalReturnPct": 14.96,
+        "median_annualizedReturnPct": 1.23,
+        "median_maxDrawdownPct": -62.91,
+        "median_sharpe": 0.191,
+        "median_winRatePct": 34.0,
+        "median_profitFactor": 1.227
+      },
+      "medianStopTriggers": 51.5,
+      "medianStopExecutions": 51.5
+    },
+    {
+      "id": "I4.5_T9",
+      "initialStopPct": 4.5,
+      "trailingStopPct": 9.0,
+      "inSample": {
+        "stocks": 88,
+        "trades": 7838,
+        "median_totalReturnPct": 4.14,
+        "median_annualizedReturnPct": 0.56,
+        "median_maxDrawdownPct": -58.78,
+        "median_sharpe": 0.127,
+        "median_winRatePct": 33.97,
+        "median_profitFactor": 1.151
+      },
+      "outOfSample": {
+        "stocks": 88,
+        "trades": 3341,
+        "median_totalReturnPct": 5.58,
+        "median_annualizedReturnPct": 1.43,
+        "median_maxDrawdownPct": -32.57,
+        "median_sharpe": 0.176,
+        "median_winRatePct": 34.84,
+        "median_profitFactor": 1.22
+      },
+      "full": {
+        "stocks": 88,
+        "trades": 11207,
+        "median_totalReturnPct": 22.04,
+        "median_annualizedReturnPct": 2.09,
+        "median_maxDrawdownPct": -62.03,
+        "median_sharpe": 0.215,
+        "median_winRatePct": 34.0,
+        "median_profitFactor": 1.253
+      },
+      "medianStopTriggers": 48.5,
+      "medianStopExecutions": 48.5
+    },
+    {
+      "id": "I4.5_T10",
+      "initialStopPct": 4.5,
+      "trailingStopPct": 10.0,
+      "inSample": {
+        "stocks": 88,
+        "trades": 7806,
+        "median_totalReturnPct": 12.71,
+        "median_annualizedReturnPct": 0.98,
+        "median_maxDrawdownPct": -57.56,
+        "median_sharpe": 0.168,
+        "median_winRatePct": 33.96,
+        "median_profitFactor": 1.179
+      },
+      "outOfSample": {
+        "stocks": 88,
+        "trades": 3335,
+        "median_totalReturnPct": 5.58,
+        "median_annualizedReturnPct": 1.23,
+        "median_maxDrawdownPct": -32.52,
+        "median_sharpe": 0.176,
+        "median_winRatePct": 34.84,
+        "median_profitFactor": 1.207
+      },
+      "full": {
+        "stocks": 88,
+        "trades": 11169,
+        "median_totalReturnPct": 27.12,
+        "median_annualizedReturnPct": 2.06,
+        "median_maxDrawdownPct": -61.42,
+        "median_sharpe": 0.214,
+        "median_winRatePct": 34.0,
+        "median_profitFactor": 1.256
+      },
+      "medianStopTriggers": 44.0,
+      "medianStopExecutions": 44.0
+    },
+    {
+      "id": "I5_T0",
+      "initialStopPct": 5.0,
+      "trailingStopPct": 0.0,
+      "inSample": {
+        "stocks": 88,
+        "trades": 7708,
+        "median_totalReturnPct": 6.27,
+        "median_annualizedReturnPct": 0.74,
+        "median_maxDrawdownPct": -59.75,
+        "median_sharpe": 0.195,
+        "median_winRatePct": 33.87,
+        "median_profitFactor": 1.216
+      },
+      "outOfSample": {
+        "stocks": 88,
+        "trades": 3318,
+        "median_totalReturnPct": 7.15,
+        "median_annualizedReturnPct": 2.15,
+        "median_maxDrawdownPct": -34.3,
+        "median_sharpe": 0.221,
+        "median_winRatePct": 35.36,
+        "median_profitFactor": 1.305
+      },
+      "full": {
+        "stocks": 88,
+        "trades": 11054,
+        "median_totalReturnPct": 23.04,
+        "median_annualizedReturnPct": 1.21,
+        "median_maxDrawdownPct": -62.51,
+        "median_sharpe": 0.244,
+        "median_winRatePct": 34.17,
+        "median_profitFactor": 1.309
+      },
+      "medianStopTriggers": 29.0,
+      "medianStopExecutions": 29.0
+    },
+    {
+      "id": "I5_T4",
+      "initialStopPct": 5.0,
+      "trailingStopPct": 4.0,
+      "inSample": {
+        "stocks": 88,
+        "trades": 8169,
+        "median_totalReturnPct": -7.94,
+        "median_annualizedReturnPct": -0.73,
+        "median_maxDrawdownPct": -57.75,
+        "median_sharpe": 0.076,
+        "median_winRatePct": 34.5,
+        "median_profitFactor": 1.068
+      },
+      "outOfSample": {
+        "stocks": 88,
+        "trades": 3465,
+        "median_totalReturnPct": -0.26,
+        "median_annualizedReturnPct": -0.04,
+        "median_maxDrawdownPct": -30.59,
+        "median_sharpe": 0.111,
+        "median_winRatePct": 35.59,
+        "median_profitFactor": 1.12
+      },
+      "full": {
+        "stocks": 88,
+        "trades": 11660,
+        "median_totalReturnPct": -7.56,
+        "median_annualizedReturnPct": -0.75,
+        "median_maxDrawdownPct": -61.27,
+        "median_sharpe": 0.108,
+        "median_winRatePct": 34.98,
+        "median_profitFactor": 1.119
+      },
+      "medianStopTriggers": 86.0,
+      "medianStopExecutions": 86.0
+    },
+    {
+      "id": "I5_T5",
+      "initialStopPct": 5.0,
+      "trailingStopPct": 5.0,
+      "inSample": {
+        "stocks": 88,
+        "trades": 8020,
+        "median_totalReturnPct": -6.46,
+        "median_annualizedReturnPct": -0.72,
+        "median_maxDrawdownPct": -59.95,
+        "median_sharpe": 0.077,
+        "median_winRatePct": 35.34,
+        "median_profitFactor": 1.104
+      },
+      "outOfSample": {
+        "stocks": 88,
+        "trades": 3403,
+        "median_totalReturnPct": 4.24,
+        "median_annualizedReturnPct": 1.04,
+        "median_maxDrawdownPct": -32.34,
+        "median_sharpe": 0.084,
+        "median_winRatePct": 35.34,
+        "median_profitFactor": 1.188
+      },
+      "full": {
+        "stocks": 88,
+        "trades": 11450,
+        "median_totalReturnPct": 11.31,
+        "median_annualizedReturnPct": 1.34,
+        "median_maxDrawdownPct": -62.62,
+        "median_sharpe": 0.179,
+        "median_winRatePct": 35.45,
+        "median_profitFactor": 1.204
+      },
+      "medianStopTriggers": 69.5,
+      "medianStopExecutions": 69.5
+    },
+    {
+      "id": "I5_T6",
+      "initialStopPct": 5.0,
+      "trailingStopPct": 6.0,
+      "inSample": {
+        "stocks": 88,
+        "trades": 7933,
+        "median_totalReturnPct": -7.7,
+        "median_annualizedReturnPct": -0.83,
+        "median_maxDrawdownPct": -58.84,
+        "median_sharpe": 0.083,
+        "median_winRatePct": 34.58,
+        "median_profitFactor": 1.103
+      },
+      "outOfSample": {
+        "stocks": 88,
+        "trades": 3367,
+        "median_totalReturnPct": 11.23,
+        "median_annualizedReturnPct": 3.29,
+        "median_maxDrawdownPct": -32.55,
+        "median_sharpe": 0.261,
+        "median_winRatePct": 35.34,
+        "median_profitFactor": 1.321
+      },
+      "full": {
+        "stocks": 88,
+        "trades": 11328,
+        "median_totalReturnPct": 11.37,
+        "median_annualizedReturnPct": 0.97,
+        "median_maxDrawdownPct": -63.18,
+        "median_sharpe": 0.168,
+        "median_winRatePct": 35.27,
+        "median_profitFactor": 1.203
+      },
+      "medianStopTriggers": 59.0,
+      "medianStopExecutions": 59.0
+    },
+    {
+      "id": "I5_T6.5",
+      "initialStopPct": 5.0,
+      "trailingStopPct": 6.5,
+      "inSample": {
+        "stocks": 88,
+        "trades": 7900,
+        "median_totalReturnPct": -4.03,
+        "median_annualizedReturnPct": -0.4,
+        "median_maxDrawdownPct": -58.0,
+        "median_sharpe": 0.119,
+        "median_winRatePct": 34.69,
+        "median_profitFactor": 1.146
+      },
+      "outOfSample": {
+        "stocks": 88,
+        "trades": 3359,
+        "median_totalReturnPct": 9.02,
+        "median_annualizedReturnPct": 1.57,
+        "median_maxDrawdownPct": -33.5,
+        "median_sharpe": 0.194,
+        "median_winRatePct": 35.17,
+        "median_profitFactor": 1.321
+      },
+      "full": {
+        "stocks": 88,
+        "trades": 11287,
+        "median_totalReturnPct": 6.68,
+        "median_annualizedReturnPct": 0.42,
+        "median_maxDrawdownPct": -63.05,
+        "median_sharpe": 0.158,
+        "median_winRatePct": 34.5,
+        "median_profitFactor": 1.184
+      },
+      "medianStopTriggers": 55.0,
+      "medianStopExecutions": 55.0
+    },
+    {
+      "id": "I5_T7",
+      "initialStopPct": 5.0,
+      "trailingStopPct": 7.0,
+      "inSample": {
+        "stocks": 88,
+        "trades": 7876,
+        "median_totalReturnPct": 0.34,
+        "median_annualizedReturnPct": -0.01,
+        "median_maxDrawdownPct": -58.22,
+        "median_sharpe": 0.131,
+        "median_winRatePct": 34.47,
+        "median_profitFactor": 1.137
+      },
+      "outOfSample": {
+        "stocks": 88,
+        "trades": 3352,
+        "median_totalReturnPct": 8.71,
+        "median_annualizedReturnPct": 2.01,
+        "median_maxDrawdownPct": -34.11,
+        "median_sharpe": 0.214,
+        "median_winRatePct": 35.29,
+        "median_profitFactor": 1.281
+      },
+      "full": {
+        "stocks": 88,
+        "trades": 11256,
+        "median_totalReturnPct": 9.77,
+        "median_annualizedReturnPct": 0.76,
+        "median_maxDrawdownPct": -63.45,
+        "median_sharpe": 0.175,
+        "median_winRatePct": 34.38,
+        "median_profitFactor": 1.194
+      },
+      "medianStopTriggers": 51.5,
+      "medianStopExecutions": 51.5
+    },
+    {
+      "id": "I5_T8",
+      "initialStopPct": 5.0,
+      "trailingStopPct": 8.0,
+      "inSample": {
+        "stocks": 88,
+        "trades": 7844,
+        "median_totalReturnPct": 1.95,
+        "median_annualizedReturnPct": 0.29,
+        "median_maxDrawdownPct": -58.14,
+        "median_sharpe": 0.127,
+        "median_winRatePct": 34.25,
+        "median_profitFactor": 1.141
+      },
+      "outOfSample": {
+        "stocks": 88,
+        "trades": 3341,
+        "median_totalReturnPct": 8.55,
+        "median_annualizedReturnPct": 1.75,
+        "median_maxDrawdownPct": -33.34,
+        "median_sharpe": 0.207,
+        "median_winRatePct": 35.22,
+        "median_profitFactor": 1.265
+      },
+      "full": {
+        "stocks": 88,
+        "trades": 11213,
+        "median_totalReturnPct": 10.23,
+        "median_annualizedReturnPct": 1.13,
+        "median_maxDrawdownPct": -63.64,
+        "median_sharpe": 0.185,
+        "median_winRatePct": 34.42,
+        "median_profitFactor": 1.231
+      },
+      "medianStopTriggers": 46.0,
+      "medianStopExecutions": 46.0
+    },
+    {
+      "id": "I5_T9",
+      "initialStopPct": 5.0,
+      "trailingStopPct": 9.0,
+      "inSample": {
+        "stocks": 88,
+        "trades": 7813,
+        "median_totalReturnPct": 2.81,
+        "median_annualizedReturnPct": 0.51,
+        "median_maxDrawdownPct": -58.47,
+        "median_sharpe": 0.137,
+        "median_winRatePct": 34.25,
+        "median_profitFactor": 1.141
+      },
+      "outOfSample": {
+        "stocks": 88,
+        "trades": 3335,
+        "median_totalReturnPct": 5.58,
+        "median_annualizedReturnPct": 1.33,
+        "median_maxDrawdownPct": -33.34,
+        "median_sharpe": 0.171,
+        "median_winRatePct": 35.29,
+        "median_profitFactor": 1.212
+      },
+      "full": {
+        "stocks": 88,
+        "trades": 11176,
+        "median_totalReturnPct": 20.55,
+        "median_annualizedReturnPct": 1.86,
+        "median_maxDrawdownPct": -63.28,
+        "median_sharpe": 0.203,
+        "median_winRatePct": 34.11,
+        "median_profitFactor": 1.25
+      },
+      "medianStopTriggers": 43.0,
+      "medianStopExecutions": 43.0
+    },
+    {
+      "id": "I5_T10",
+      "initialStopPct": 5.0,
+      "trailingStopPct": 10.0,
+      "inSample": {
+        "stocks": 88,
+        "trades": 7781,
+        "median_totalReturnPct": 9.33,
+        "median_annualizedReturnPct": 1.05,
+        "median_maxDrawdownPct": -57.76,
+        "median_sharpe": 0.191,
+        "median_winRatePct": 34.25,
+        "median_profitFactor": 1.177
+      },
+      "outOfSample": {
+        "stocks": 88,
+        "trades": 3329,
+        "median_totalReturnPct": 5.58,
+        "median_annualizedReturnPct": 1.33,
+        "median_maxDrawdownPct": -33.23,
+        "median_sharpe": 0.17,
+        "median_winRatePct": 35.34,
+        "median_profitFactor": 1.212
+      },
+      "full": {
+        "stocks": 88,
+        "trades": 11138,
+        "median_totalReturnPct": 25.12,
+        "median_annualizedReturnPct": 1.73,
+        "median_maxDrawdownPct": -62.06,
+        "median_sharpe": 0.205,
+        "median_winRatePct": 34.4,
+        "median_profitFactor": 1.251
+      },
+      "medianStopTriggers": 39.0,
+      "medianStopExecutions": 39.0
+    }
+  ],
+  "stockAudit": [
+    {
+      "code": "601628",
+      "status": "ELIGIBLE",
+      "bars": 4846,
+      "splitDate": "2020-12-31"
+    },
+    {
+      "code": "601601",
+      "status": "ELIGIBLE",
+      "bars": 4526,
+      "splitDate": "2021-05-28"
+    },
+    {
+      "code": "601318",
+      "status": "ELIGIBLE",
+      "bars": 3642,
+      "splitDate": "2022-07-01"
+    },
+    {
+      "code": "601225",
+      "status": "ELIGIBLE",
+      "bars": 3142,
+      "splitDate": "2023-02-14"
+    },
+    {
+      "code": "600905",
+      "status": "ELIGIBLE",
+      "bars": 1349,
+      "splitDate": "2025-05-07"
+    },
+    {
+      "code": "600050",
+      "status": "ELIGIBLE",
+      "bars": 5745,
+      "splitDate": "2019-11-22"
+    },
+    {
+      "code": "600886",
+      "status": "ELIGIBLE",
+      "bars": 7227,
+      "splitDate": "2018-01-22"
+    },
+    {
+      "code": "000983",
+      "status": "ELIGIBLE",
+      "bars": 6351,
+      "splitDate": "2019-02-12"
+    },
+    {
+      "code": "600015",
+      "status": "ELIGIBLE",
+      "bars": 5560,
+      "splitDate": "2020-02-18"
+    },
+    {
+      "code": "600036",
+      "status": "ELIGIBLE",
+      "bars": 5932,
+      "splitDate": "2019-08-28"
+    },
+    {
+      "code": "601898",
+      "status": "ELIGIBLE",
+      "bars": 4584,
+      "splitDate": "2021-04-29"
+    },
+    {
+      "code": "603019",
+      "status": "ELIGIBLE",
+      "bars": 2928,
+      "splitDate": "2023-05-05"
+    },
+    {
+      "code": "688041",
+      "status": "ELIGIBLE",
+      "bars": 1053,
+      "splitDate": "2025-09-10"
+    },
+    {
+      "code": "000651",
+      "status": "ELIGIBLE",
+      "bars": 7081,
+      "splitDate": "2018-03-22"
+    },
+    {
+      "code": "601398",
+      "status": "ELIGIBLE",
+      "bars": 4883,
+      "splitDate": "2020-12-16"
+    },
+    {
+      "code": "601288",
+      "status": "ELIGIBLE",
+      "bars": 3995,
+      "splitDate": "2022-01-19"
+    },
+    {
+      "code": "000858",
+      "status": "ELIGIBLE",
+      "bars": 6819,
+      "splitDate": "2018-07-26"
+    },
+    {
+      "code": "601528",
+      "status": "ELIGIBLE",
+      "bars": 1339,
+      "splitDate": "2025-05-12"
+    },
+    {
+      "code": "601988",
+      "status": "ELIGIBLE",
+      "bars": 4081,
+      "splitDate": "2021-12-13"
+    },
+    {
+      "code": "000568",
+      "status": "ELIGIBLE",
+      "bars": 7807,
+      "splitDate": "2017-05-11"
+    },
+    {
+      "code": "600887",
+      "status": "ELIGIBLE",
+      "bars": 7368,
+      "splitDate": "2017-11-22"
+    },
+    {
+      "code": "601088",
+      "status": "ELIGIBLE",
+      "bars": 3165,
+      "splitDate": "2023-01-13"
+    },
+    {
+      "code": "601939",
+      "status": "ELIGIBLE",
+      "bars": 3360,
+      "splitDate": "2022-11-07"
+    },
+    {
+      "code": "601187",
+      "status": "ELIGIBLE",
+      "bars": 1501,
+      "splitDate": "2025-02-26"
+    },
+    {
+      "code": "600348",
+      "status": "ELIGIBLE",
+      "bars": 5624,
+      "splitDate": "2020-01-14"
+    },
+    {
+      "code": "000157",
+      "status": "ELIGIBLE",
+      "bars": 6223,
+      "splitDate": "2019-04-23"
+    },
+    {
+      "code": "600039",
+      "status": "ELIGIBLE",
+      "bars": 5628,
+      "splitDate": "2019-12-25"
+    },
+    {
+      "code": "600900",
+      "status": "ELIGIBLE",
+      "bars": 5192,
+      "splitDate": "2020-07-15"
+    },
+    {
+      "code": "601728",
+      "status": "ELIGIBLE",
+      "bars": 1299,
+      "splitDate": "2025-05-28"
+    },
+    {
+      "code": "600938",
+      "status": "ELIGIBLE",
+      "bars": 1140,
+      "splitDate": "2025-08-05"
+    },
+    {
+      "code": "600011",
+      "status": "ELIGIBLE",
+      "bars": 5706,
+      "splitDate": "2019-12-10"
+    },
+    {
+      "code": "601857",
+      "status": "ELIGIBLE",
+      "bars": 4648,
+      "splitDate": "2021-04-01"
+    },
+    {
+      "code": "600795",
+      "status": "ELIGIBLE",
+      "bars": 7050,
+      "splitDate": "2018-04-17"
+    },
+    {
+      "code": "601668",
+      "status": "ELIGIBLE",
+      "bars": 3269,
+      "splitDate": "2022-12-14"
+    },
+    {
+      "code": "600025",
+      "status": "ELIGIBLE",
+      "bars": 2194,
+      "splitDate": "2024-04-16"
+    },
+    {
+      "code": "600941",
+      "status": "ELIGIBLE",
+      "bars": 1209,
+      "splitDate": "2025-07-07"
+    },
+    {
+      "code": "000552",
+      "status": "ELIGIBLE",
+      "bars": 6654,
+      "splitDate": "2018-09-04"
+    },
+    {
+      "code": "600740",
+      "status": "ELIGIBLE",
+      "bars": 7148,
+      "splitDate": "2018-03-02"
+    },
+    {
+      "code": "688036",
+      "status": "ELIGIBLE",
+      "bars": 1758,
+      "splitDate": "2024-10-31"
+    },
+    {
+      "code": "603296",
+      "status": "ELIGIBLE",
+      "bars": 824,
+      "splitDate": "2025-12-23"
+    },
+    {
+      "code": "002475",
+      "status": "ELIGIBLE",
+      "bars": 3927,
+      "splitDate": "2022-02-23"
+    },
+    {
+      "code": "601319",
+      "status": "ELIGIBLE",
+      "bars": 1971,
+      "splitDate": "2024-07-24"
+    },
+    {
+      "code": "601336",
+      "status": "ELIGIBLE",
+      "bars": 3625,
+      "splitDate": "2022-07-08"
+    },
+    {
+      "code": "601658",
+      "status": "ELIGIBLE",
+      "bars": 1712,
+      "splitDate": "2024-11-20"
+    },
+    {
+      "code": "002736",
+      "status": "ELIGIBLE",
+      "bars": 2901,
+      "splitDate": "2023-05-17"
+    },
+    {
+      "code": "601229",
+      "status": "ELIGIBLE",
+      "bars": 2460,
+      "splitDate": "2023-12-14"
+    },
+    {
+      "code": "601825",
+      "status": "ELIGIBLE",
+      "bars": 1300,
+      "splitDate": "2025-05-27"
+    },
+    {
+      "code": "600930",
+      "status": "ELIGIBLE",
+      "bars": 356,
+      "splitDate": "2026-07-27"
+    },
+    {
+      "code": "601868",
+      "status": "ELIGIBLE",
+      "bars": 1274,
+      "splitDate": "2025-06-09"
+    },
+    {
+      "code": "601138",
+      "status": "ELIGIBLE",
+      "bars": 2079,
+      "splitDate": "2024-06-07"
+    },
+    {
+      "code": "688017",
+      "status": "ELIGIBLE",
+      "bars": 1537,
+      "splitDate": "2025-02-11"
+    },
+    {
+      "code": "300604",
+      "status": "ELIGIBLE",
+      "bars": 2349,
+      "splitDate": "2024-01-31"
+    },
+    {
+      "code": "688012",
+      "status": "ELIGIBLE",
+      "bars": 1798,
+      "splitDate": "2024-09-25"
+    },
+    {
+      "code": "688008",
+      "status": "ELIGIBLE",
+      "bars": 1807,
+      "splitDate": "2024-10-10"
+    },
+    {
+      "code": "603501",
+      "status": "ELIGIBLE",
+      "bars": 2177,
+      "splitDate": "2024-04-23"
+    },
+    {
+      "code": "002371",
+      "status": "ELIGIBLE",
+      "bars": 3999,
+      "splitDate": "2022-01-18"
+    },
+    {
+      "code": "002938",
+      "status": "ELIGIBLE",
+      "bars": 2008,
+      "splitDate": "2024-07-09"
+    },
+    {
+      "code": "601699",
+      "status": "ELIGIBLE",
+      "bars": 4892,
+      "splitDate": "2020-12-11"
+    },
+    {
+      "code": "601991",
+      "status": "ELIGIBLE",
+      "bars": 4827,
+      "splitDate": "2021-01-08"
+    },
+    {
+      "code": "600985",
+      "status": "ELIGIBLE",
+      "bars": 5232,
+      "splitDate": "2020-07-14"
+    },
+    {
+      "code": "002049",
+      "status": "ELIGIBLE",
+      "bars": 4903,
+      "splitDate": "2020-11-24"
+    },
+    {
+      "code": "003816",
+      "status": "ELIGIBLE",
+      "bars": 1782,
+      "splitDate": "2024-10-22"
+    },
+    {
+      "code": "601985",
+      "status": "ELIGIBLE",
+      "bars": 2810,
+      "splitDate": "2023-07-11"
+    },
+    {
+      "code": "600674",
+      "status": "ELIGIBLE",
+      "bars": 7901,
+      "splitDate": "2017-03-29"
+    },
+    {
+      "code": "000725",
+      "status": "ELIGIBLE",
+      "bars": 6169,
+      "splitDate": "2019-05-20"
+    },
+    {
+      "code": "000723",
+      "status": "ELIGIBLE",
+      "bars": 6612,
+      "splitDate": "2018-10-30"
+    },
+    {
+      "code": "600066",
+      "status": "ELIGIBLE",
+      "bars": 7098,
+      "splitDate": "2018-03-22"
+    },
+    {
+      "code": "300476",
+      "status": "ELIGIBLE",
+      "bars": 2805,
+      "splitDate": "2023-07-14"
+    },
+    {
+      "code": "300408",
+      "status": "ELIGIBLE",
+      "bars": 2926,
+      "splitDate": "2023-05-22"
+    },
+    {
+      "code": "002384",
+      "status": "ELIGIBLE",
+      "bars": 3852,
+      "splitDate": "2022-03-28"
+    },
+    {
+      "code": "300394",
+      "status": "ELIGIBLE",
+      "bars": 2869,
+      "splitDate": "2023-06-14"
+    },
+    {
+      "code": "300502",
+      "status": "ELIGIBLE",
+      "bars": 2631,
+      "splitDate": "2023-09-25"
+    },
+    {
+      "code": "301308",
+      "status": "ELIGIBLE",
+      "bars": 1068,
+      "splitDate": "2025-09-03"
+    },
+    {
+      "code": "688005",
+      "status": "ELIGIBLE",
+      "bars": 1803,
+      "splitDate": "2024-10-09"
+    },
+    {
+      "code": "688002",
+      "status": "ELIGIBLE",
+      "bars": 1807,
+      "splitDate": "2024-10-10"
+    },
+    {
+      "code": "688001",
+      "status": "ELIGIBLE",
+      "bars": 1807,
+      "splitDate": "2024-10-10"
+    },
+    {
+      "code": "688981",
+      "status": "ELIGIBLE",
+      "bars": 1562,
+      "splitDate": "2025-01-15"
+    },
+    {
+      "code": "688256",
+      "status": "ELIGIBLE",
+      "bars": 1566,
+      "splitDate": "2025-01-22"
+    },
+    {
+      "code": "000100",
+      "status": "ELIGIBLE",
+      "bars": 4926,
+      "splitDate": "2020-11-27"
+    },
+    {
+      "code": "300433",
+      "status": "ELIGIBLE",
+      "bars": 2843,
+      "splitDate": "2023-06-28"
+    },
+    {
+      "code": "300115",
+      "status": "ELIGIBLE",
+      "bars": 3929,
+      "splitDate": "2022-02-23"
+    },
+    {
+      "code": "601869",
+      "status": "ELIGIBLE",
+      "bars": 2050,
+      "splitDate": "2024-06-21"
+    },
+    {
+      "code": "002241",
+      "status": "ELIGIBLE",
+      "bars": 4492,
+      "splitDate": "2021-06-11"
+    },
+    {
+      "code": "600498",
+      "status": "ELIGIBLE",
+      "bars": 5499,
+      "splitDate": "2020-03-16"
+    },
+    {
+      "code": "001376",
+      "status": "ELIGIBLE",
+      "bars": 767,
+      "splitDate": "2026-01-19"
+    },
+    {
+      "code": "600522",
+      "status": "ELIGIBLE",
+      "bars": 5741,
+      "splitDate": "2019-11-25"
+    },
+    {
+      "code": "300164",
+      "status": "ELIGIBLE",
+      "bars": 3570,
+      "splitDate": "2022-08-02"
+    },
+    {
+      "code": "000993",
+      "status": "ELIGIBLE",
+      "bars": 6323,
+      "splitDate": "2019-03-11"
+    }
+  ],
+  "status": "RESEARCH_ONLY"
+}
