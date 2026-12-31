@@ -102,17 +102,32 @@ def main():
     items=[x for x in raw.get("items",[]) if x.get("type")=="stock" and x.get("pool")=="user"]
     filt=base.V20_FILTERS[study.V20_NAME]
     results=[]
+    limited_history=[]
+    excluded_data=[]
     for item in items:
         bars=sorted(item.get("history") or [],key=lambda x:engine.normalize_market_date(x.get("date")))
-        if len(bars)<260 or item.get("adjustment")!="前复权" or item.get("dataStatus") or not bars: continue
+        if len(bars)<260:
+            limited_history.append({"code":str(item.get("code")),"name":item.get("name"),
+              "historyBars":len(bars),"historyStart":bars[0].get("date") if bars else None,
+              "historyEnd":bars[-1].get("date") if bars else None,
+              "reason":"上市历史不足260根；保留可用行情数据，但不纳入260根长样本策略审计"})
+            continue
+        if item.get("adjustment")!="前复权" or item.get("dataStatus") or not bars:
+            excluded_data.append({"code":str(item.get("code")),"name":item.get("name"),
+              "historyBars":len(bars),"reason":"非前复权、数据降级标记或无历史数据"})
+            continue
         rows,_,_=study.build_rows(bars)
         results.append(audit_one(rows,str(item["code"]),filt,0.07))
     eligible=len(results)
     dd=sorted([x["maxDrawdownPct"] for x in results if x["maxDrawdownPct"] is not None])
     med=lambda k: round(statistics.median([x[k] for x in results if x[k] is not None]),3) if any(x[k] is not None for x in results) else None
     stops=[t for x in results for t in x["tradeLog"] if t["exitReason"]=="stop"]
-    report={"version":"selected-91-stoploss-audit.1.0","dataAsOf":raw.get("asOf"),
+    report={"version":"selected-91-stoploss-audit.1.1","dataAsOf":raw.get("asOf"),
       "method":"Exact replay of the published V20 + fixed 7% close-confirmed, next-open stop rules and normal costs; per-stock all-in simulator.",
+      "requestedStocks":len(items),"dataCoverage":{"all91Present":len(items)==91,
+        "longHistoryEligible":eligible,"limitedHistoryStocks":len(limited_history),
+        "excludedDataStocks":len(excluded_data),"limitedHistory":limited_history,
+        "excludedData":excluded_data},
       "eligibleStocks":eligible,"medianMaxDrawdownPct":med("maxDrawdownPct"),
       "medianTotalReturnPct":med("totalReturnPct"),"totalStopExecutions":len(stops),
       "stopExitReturnMedianPct":round(statistics.median([t["netReturnPct"] for t in stops]),3) if stops else None,
