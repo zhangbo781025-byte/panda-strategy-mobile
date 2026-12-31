@@ -1,0 +1,2307 @@
+{
+  "version": "stock-stop-regime-validation.1",
+  "generatedAt": "2026-12-31T08:23:43.027666+00:00",
+  "dataAsOf": "2026-12-30",
+  "universe": {
+    "requested": 88,
+    "eligible": 88,
+    "excluded": 0,
+    "errors": 0
+  },
+  "marketRegimes": {
+    "source": "588110 科创成长ETF广发",
+    "adjustment": "前复权",
+    "bars": 807,
+    "start": "2023-08-31",
+    "end": "2026-12-30",
+    "classification": "收盘价与MA10/MA20排列；连续两日确认；转换首日归入震荡",
+    "counts": {
+      "BULL": 216,
+      "BEAR": 197,
+      "SIDEWAYS": 375
+    }
+  },
+  "method": {
+    "strategy": "V20_R01_T01_W01_S0.40; confirmed MA10 entries and normal MA10 exits unchanged",
+    "entryGrouping": "Only entries whose signal date is classified in the named 588110 market regime are allowed; open positions continue under the same exit/stop rules across later regime changes.",
+    "regimeDefinition": "588110 前复权日线；BULL=收盘>MA10且MA10>MA20；BEAR=收盘<MA10且MA10<MA20；otherwise SIDEWAYS. Require two consecutive raw classifications; first transition day is SIDEWAYS. All labels use information available on that close.",
+    "costStress": "Buy/sell modeled friction at 1.0x, 1.5x, 2.0x.",
+    "execution": "Close-confirmed stop, next available open execution, limit-down lock handling retained.",
+    "aggregation": "Cross-stock medians; each stock starts with normalized capital 1.0. Regime groups classify entry signal date, not exit date.",
+    "limitations": [
+      "588110 regime history begins 2023-08-31; earlier stock history is outside the regime test.",
+      "Survivorship bias remains in the user-selected 88-stock universe.",
+      "Execution costs and market impact are modeled approximations.",
+      "Regime grouping is observational; it does not prove regime forecasts are tradable."
+    ]
+  },
+  "results": [
+    {
+      "costMultiplier": 1.0,
+      "entryRegime": "BULL",
+      "candidate": "NO_STOP",
+      "metrics": {
+        "activeStocks": 88,
+        "trades": 698,
+        "median_totalReturnPct": -4.7,
+        "median_annualizedReturnPct": -0.24,
+        "median_maxDrawdownPct": -18.48,
+        "median_sharpe": -0.012,
+        "median_winRatePct": 28.57,
+        "median_profitFactor": 1.033,
+        "positiveStocks": 38
+      }
+    },
+    {
+      "costMultiplier": 1.0,
+      "entryRegime": "BULL",
+      "candidate": "I2.5_T0",
+      "metrics": {
+        "activeStocks": 88,
+        "trades": 715,
+        "median_totalReturnPct": -4.17,
+        "median_annualizedReturnPct": -0.27,
+        "median_maxDrawdownPct": -16.48,
+        "median_sharpe": -0.052,
+        "median_winRatePct": 25.0,
+        "median_profitFactor": 1.07,
+        "positiveStocks": 38
+      }
+    },
+    {
+      "costMultiplier": 1.0,
+      "entryRegime": "BULL",
+      "candidate": "I3_T0",
+      "metrics": {
+        "activeStocks": 88,
+        "trades": 713,
+        "median_totalReturnPct": -3.78,
+        "median_annualizedReturnPct": -0.24,
+        "median_maxDrawdownPct": -17.22,
+        "median_sharpe": -0.015,
+        "median_winRatePct": 27.27,
+        "median_profitFactor": 1.1,
+        "positiveStocks": 42
+      }
+    },
+    {
+      "costMultiplier": 1.0,
+      "entryRegime": "BULL",
+      "candidate": "I5_T6",
+      "metrics": {
+        "activeStocks": 88,
+        "trades": 714,
+        "median_totalReturnPct": -4.7,
+        "median_annualizedReturnPct": -0.28,
+        "median_maxDrawdownPct": -17.39,
+        "median_sharpe": -0.075,
+        "median_winRatePct": 28.57,
+        "median_profitFactor": 0.938,
+        "positiveStocks": 40
+      }
+    },
+    {
+      "costMultiplier": 1.0,
+      "entryRegime": "BULL",
+      "candidate": "I0_T6",
+      "metrics": {
+        "activeStocks": 88,
+        "trades": 712,
+        "median_totalReturnPct": -4.13,
+        "median_annualizedReturnPct": -0.25,
+        "median_maxDrawdownPct": -17.34,
+        "median_sharpe": -0.044,
+        "median_winRatePct": 30.95,
+        "median_profitFactor": 0.964,
+        "positiveStocks": 40
+      }
+    },
+    {
+      "costMultiplier": 1.0,
+      "entryRegime": "BULL",
+      "candidate": "I0_T8",
+      "metrics": {
+        "activeStocks": 88,
+        "trades": 704,
+        "median_totalReturnPct": -3.8,
+        "median_annualizedReturnPct": -0.24,
+        "median_maxDrawdownPct": -17.73,
+        "median_sharpe": -0.005,
+        "median_winRatePct": 28.57,
+        "median_profitFactor": 1.046,
+        "positiveStocks": 40
+      }
+    },
+    {
+      "costMultiplier": 1.0,
+      "entryRegime": "BULL",
+      "candidate": "I2_T5",
+      "metrics": {
+        "activeStocks": 88,
+        "trades": 725,
+        "median_totalReturnPct": -4.9,
+        "median_annualizedReturnPct": -0.28,
+        "median_maxDrawdownPct": -16.05,
+        "median_sharpe": -0.085,
+        "median_winRatePct": 27.92,
+        "median_profitFactor": 0.938,
+        "positiveStocks": 37
+      }
+    },
+    {
+      "costMultiplier": 1.0,
+      "entryRegime": "BULL",
+      "candidate": "I3.5_T8",
+      "metrics": {
+        "activeStocks": 88,
+        "trades": 715,
+        "median_totalReturnPct": -4.29,
+        "median_annualizedReturnPct": -0.32,
+        "median_maxDrawdownPct": -17.97,
+        "median_sharpe": -0.039,
+        "median_winRatePct": 27.92,
+        "median_profitFactor": 0.937,
+        "positiveStocks": 38
+      }
+    },
+    {
+      "costMultiplier": 1.0,
+      "entryRegime": "BULL",
+      "candidate": "I2.5_T6",
+      "metrics": {
+        "activeStocks": 88,
+        "trades": 721,
+        "median_totalReturnPct": -4.77,
+        "median_annualizedReturnPct": -0.32,
+        "median_maxDrawdownPct": -16.51,
+        "median_sharpe": -0.067,
+        "median_winRatePct": 28.57,
+        "median_profitFactor": 0.917,
+        "positiveStocks": 36
+      }
+    },
+    {
+      "costMultiplier": 1.0,
+      "entryRegime": "BEAR",
+      "candidate": "NO_STOP",
+      "metrics": {
+        "activeStocks": 88,
+        "trades": 526,
+        "median_totalReturnPct": -0.28,
+        "median_annualizedReturnPct": -0.03,
+        "median_maxDrawdownPct": -15.56,
+        "median_sharpe": 0.011,
+        "median_winRatePct": 33.33,
+        "median_profitFactor": 1.188,
+        "positiveStocks": 43
+      }
+    },
+    {
+      "costMultiplier": 1.0,
+      "entryRegime": "BEAR",
+      "candidate": "I2.5_T0",
+      "metrics": {
+        "activeStocks": 88,
+        "trades": 535,
+        "median_totalReturnPct": -0.99,
+        "median_annualizedReturnPct": -0.06,
+        "median_maxDrawdownPct": -14.05,
+        "median_sharpe": 0.005,
+        "median_winRatePct": 30.0,
+        "median_profitFactor": 1.312,
+        "positiveStocks": 39
+      }
+    },
+    {
+      "costMultiplier": 1.0,
+      "entryRegime": "BEAR",
+      "candidate": "I3_T0",
+      "metrics": {
+        "activeStocks": 88,
+        "trades": 533,
+        "median_totalReturnPct": -1.08,
+        "median_annualizedReturnPct": -0.08,
+        "median_maxDrawdownPct": -15.05,
+        "median_sharpe": 0.004,
+        "median_winRatePct": 33.33,
+        "median_profitFactor": 1.315,
+        "positiveStocks": 40
+      }
+    },
+    {
+      "costMultiplier": 1.0,
+      "entryRegime": "BEAR",
+      "candidate": "I5_T6",
+      "metrics": {
+        "activeStocks": 88,
+        "trades": 530,
+        "median_totalReturnPct": -0.67,
+        "median_annualizedReturnPct": -0.06,
+        "median_maxDrawdownPct": -13.94,
+        "median_sharpe": -0.013,
+        "median_winRatePct": 33.33,
+        "median_profitFactor": 1.168,
+        "positiveStocks": 40
+      }
+    },
+    {
+      "costMultiplier": 1.0,
+      "entryRegime": "BEAR",
+      "candidate": "I0_T6",
+      "metrics": {
+        "activeStocks": 88,
+        "trades": 530,
+        "median_totalReturnPct": -0.93,
+        "median_annualizedReturnPct": -0.06,
+        "median_maxDrawdownPct": -13.94,
+        "median_sharpe": -0.013,
+        "median_winRatePct": 33.33,
+        "median_profitFactor": 1.168,
+        "positiveStocks": 40
+      }
+    },
+    {
+      "costMultiplier": 1.0,
+      "entryRegime": "BEAR",
+      "candidate": "I0_T8",
+      "metrics": {
+        "activeStocks": 88,
+        "trades": 527,
+        "median_totalReturnPct": -0.28,
+        "median_annualizedReturnPct": -0.03,
+        "median_maxDrawdownPct": -14.9,
+        "median_sharpe": 0.011,
+        "median_winRatePct": 33.33,
+        "median_profitFactor": 1.2,
+        "positiveStocks": 43
+      }
+    },
+    {
+      "costMultiplier": 1.0,
+      "entryRegime": "BEAR",
+      "candidate": "I2_T5",
+      "metrics": {
+        "activeStocks": 88,
+        "trades": 541,
+        "median_totalReturnPct": -0.45,
+        "median_annualizedReturnPct": -0.04,
+        "median_maxDrawdownPct": -12.8,
+        "median_sharpe": 0.01,
+        "median_winRatePct": 33.33,
+        "median_profitFactor": 1.251,
+        "positiveStocks": 42
+      }
+    },
+    {
+      "costMultiplier": 1.0,
+      "entryRegime": "BEAR",
+      "candidate": "I3.5_T8",
+      "metrics": {
+        "activeStocks": 88,
+        "trades": 532,
+        "median_totalReturnPct": -1.08,
+        "median_annualizedReturnPct": -0.07,
+        "median_maxDrawdownPct": -14.36,
+        "median_sharpe": -0.006,
+        "median_winRatePct": 33.33,
+        "median_profitFactor": 1.158,
+        "positiveStocks": 40
+      }
+    },
+    {
+      "costMultiplier": 1.0,
+      "entryRegime": "BEAR",
+      "candidate": "I2.5_T6",
+      "metrics": {
+        "activeStocks": 88,
+        "trades": 536,
+        "median_totalReturnPct": -1.08,
+        "median_annualizedReturnPct": -0.07,
+        "median_maxDrawdownPct": -13.39,
+        "median_sharpe": -0.002,
+        "median_winRatePct": 33.33,
+        "median_profitFactor": 1.182,
+        "positiveStocks": 39
+      }
+    },
+    {
+      "costMultiplier": 1.0,
+      "entryRegime": "SIDEWAYS",
+      "candidate": "NO_STOP",
+      "metrics": {
+        "activeStocks": 88,
+        "trades": 1274,
+        "median_totalReturnPct": 7.88,
+        "median_annualizedReturnPct": 0.51,
+        "median_maxDrawdownPct": -21.48,
+        "median_sharpe": 0.115,
+        "median_winRatePct": 38.46,
+        "median_profitFactor": 1.39,
+        "positiveStocks": 56
+      }
+    },
+    {
+      "costMultiplier": 1.0,
+      "entryRegime": "SIDEWAYS",
+      "candidate": "I2.5_T0",
+      "metrics": {
+        "activeStocks": 88,
+        "trades": 1290,
+        "median_totalReturnPct": 8.86,
+        "median_annualizedReturnPct": 0.54,
+        "median_maxDrawdownPct": -20.45,
+        "median_sharpe": 0.117,
+        "median_winRatePct": 36.03,
+        "median_profitFactor": 1.443,
+        "positiveStocks": 56
+      }
+    },
+    {
+      "costMultiplier": 1.0,
+      "entryRegime": "SIDEWAYS",
+      "candidate": "I3_T0",
+      "metrics": {
+        "activeStocks": 88,
+        "trades": 1286,
+        "median_totalReturnPct": 6.92,
+        "median_annualizedReturnPct": 0.43,
+        "median_maxDrawdownPct": -20.41,
+        "median_sharpe": 0.104,
+        "median_winRatePct": 37.5,
+        "median_profitFactor": 1.381,
+        "positiveStocks": 56
+      }
+    },
+    {
+      "costMultiplier": 1.0,
+      "entryRegime": "SIDEWAYS",
+      "candidate": "I5_T6",
+      "metrics": {
+        "activeStocks": 88,
+        "trades": 1282,
+        "median_totalReturnPct": 6.79,
+        "median_annualizedReturnPct": 0.35,
+        "median_maxDrawdownPct": -19.72,
+        "median_sharpe": 0.095,
+        "median_winRatePct": 38.46,
+        "median_profitFactor": 1.323,
+        "positiveStocks": 56
+      }
+    },
+    {
+      "costMultiplier": 1.0,
+      "entryRegime": "SIDEWAYS",
+      "candidate": "I0_T6",
+      "metrics": {
+        "activeStocks": 88,
+        "trades": 1282,
+        "median_totalReturnPct": 6.11,
+        "median_annualizedReturnPct": 0.34,
+        "median_maxDrawdownPct": -19.96,
+        "median_sharpe": 0.092,
+        "median_winRatePct": 38.46,
+        "median_profitFactor": 1.314,
+        "positiveStocks": 56
+      }
+    },
+    {
+      "costMultiplier": 1.0,
+      "entryRegime": "SIDEWAYS",
+      "candidate": "I0_T8",
+      "metrics": {
+        "activeStocks": 88,
+        "trades": 1278,
+        "median_totalReturnPct": 8.29,
+        "median_annualizedReturnPct": 0.46,
+        "median_maxDrawdownPct": -20.86,
+        "median_sharpe": 0.115,
+        "median_winRatePct": 38.46,
+        "median_profitFactor": 1.453,
+        "positiveStocks": 54
+      }
+    },
+    {
+      "costMultiplier": 1.0,
+      "entryRegime": "SIDEWAYS",
+      "candidate": "I2_T5",
+      "metrics": {
+        "activeStocks": 88,
+        "trades": 1303,
+        "median_totalReturnPct": 7.17,
+        "median_annualizedReturnPct": 0.47,
+        "median_maxDrawdownPct": -18.0,
+        "median_sharpe": 0.127,
+        "median_winRatePct": 33.33,
+        "median_profitFactor": 1.35,
+        "positiveStocks": 55
+      }
+    },
+    {
+      "costMultiplier": 1.0,
+      "entryRegime": "SIDEWAYS",
+      "candidate": "I3.5_T8",
+      "metrics": {
+        "activeStocks": 88,
+        "trades": 1286,
+        "median_totalReturnPct": 6.64,
+        "median_annualizedReturnPct": 0.4,
+        "median_maxDrawdownPct": -20.33,
+        "median_sharpe": 0.095,
+        "median_winRatePct": 37.98,
+        "median_profitFactor": 1.405,
+        "positiveStocks": 54
+      }
+    },
+    {
+      "costMultiplier": 1.0,
+      "entryRegime": "SIDEWAYS",
+      "candidate": "I2.5_T6",
+      "metrics": {
+        "activeStocks": 88,
+        "trades": 1292,
+        "median_totalReturnPct": 8.9,
+        "median_annualizedReturnPct": 0.45,
+        "median_maxDrawdownPct": -18.87,
+        "median_sharpe": 0.105,
+        "median_winRatePct": 36.03,
+        "median_profitFactor": 1.443,
+        "positiveStocks": 55
+      }
+    },
+    {
+      "costMultiplier": 1.5,
+      "entryRegime": "BULL",
+      "candidate": "NO_STOP",
+      "metrics": {
+        "activeStocks": 88,
+        "trades": 698,
+        "median_totalReturnPct": -6.12,
+        "median_annualizedReturnPct": -0.32,
+        "median_maxDrawdownPct": -19.2,
+        "median_sharpe": -0.026,
+        "median_winRatePct": 27.27,
+        "median_profitFactor": 0.962,
+        "positiveStocks": 37
+      }
+    },
+    {
+      "costMultiplier": 1.5,
+      "entryRegime": "BULL",
+      "candidate": "I2.5_T0",
+      "metrics": {
+        "activeStocks": 88,
+        "trades": 715,
+        "median_totalReturnPct": -5.61,
+        "median_annualizedReturnPct": -0.31,
+        "median_maxDrawdownPct": -17.14,
+        "median_sharpe": -0.076,
+        "median_winRatePct": 25.0,
+        "median_profitFactor": 0.979,
+        "positiveStocks": 36
+      }
+    },
+    {
+      "costMultiplier": 1.5,
+      "entryRegime": "BULL",
+      "candidate": "I3_T0",
+      "metrics": {
+        "activeStocks": 88,
+        "trades": 713,
+        "median_totalReturnPct": -5.0,
+        "median_annualizedReturnPct": -0.29,
+        "median_maxDrawdownPct": -17.59,
+        "median_sharpe": -0.033,
+        "median_winRatePct": 25.0,
+        "median_profitFactor": 0.993,
+        "positiveStocks": 37
+      }
+    },
+    {
+      "costMultiplier": 1.5,
+      "entryRegime": "BULL",
+      "candidate": "I5_T6",
+      "metrics": {
+        "activeStocks": 88,
+        "trades": 714,
+        "median_totalReturnPct": -5.84,
+        "median_annualizedReturnPct": -0.31,
+        "median_maxDrawdownPct": -18.19,
+        "median_sharpe": -0.096,
+        "median_winRatePct": 26.13,
+        "median_profitFactor": 0.877,
+        "positiveStocks": 38
+      }
+    },
+    {
+      "costMultiplier": 1.5,
+      "entryRegime": "BULL",
+      "candidate": "I0_T6",
+      "metrics": {
+        "activeStocks": 88,
+        "trades": 712,
+        "median_totalReturnPct": -4.96,
+        "median_annualizedReturnPct": -0.3,
+        "median_maxDrawdownPct": -17.95,
+        "median_sharpe": -0.066,
+        "median_winRatePct": 27.92,
+        "median_profitFactor": 0.911,
+        "positiveStocks": 39
+      }
+    },
+    {
+      "costMultiplier": 1.5,
+      "entryRegime": "BULL",
+      "candidate": "I0_T8",
+      "metrics": {
+        "activeStocks": 88,
+        "trades": 704,
+        "median_totalReturnPct": -5.11,
+        "median_annualizedReturnPct": -0.33,
+        "median_maxDrawdownPct": -18.52,
+        "median_sharpe": -0.022,
+        "median_winRatePct": 27.27,
+        "median_profitFactor": 0.979,
+        "positiveStocks": 38
+      }
+    },
+    {
+      "costMultiplier": 1.5,
+      "entryRegime": "BULL",
+      "candidate": "I2_T5",
+      "metrics": {
+        "activeStocks": 88,
+        "trades": 725,
+        "median_totalReturnPct": -6.26,
+        "median_annualizedReturnPct": -0.31,
+        "median_maxDrawdownPct": -16.48,
+        "median_sharpe": -0.105,
+        "median_winRatePct": 25.0,
+        "median_profitFactor": 0.882,
+        "positiveStocks": 36
+      }
+    },
+    {
+      "costMultiplier": 1.5,
+      "entryRegime": "BULL",
+      "candidate": "I3.5_T8",
+      "metrics": {
+        "activeStocks": 88,
+        "trades": 715,
+        "median_totalReturnPct": -5.21,
+        "median_annualizedReturnPct": -0.34,
+        "median_maxDrawdownPct": -18.73,
+        "median_sharpe": -0.054,
+        "median_winRatePct": 25.0,
+        "median_profitFactor": 0.894,
+        "positiveStocks": 36
+      }
+    },
+    {
+      "costMultiplier": 1.5,
+      "entryRegime": "BULL",
+      "candidate": "I2.5_T6",
+      "metrics": {
+        "activeStocks": 88,
+        "trades": 721,
+        "median_totalReturnPct": -6.21,
+        "median_annualizedReturnPct": -0.35,
+        "median_maxDrawdownPct": -17.19,
+        "median_sharpe": -0.096,
+        "median_winRatePct": 25.0,
+        "median_profitFactor": 0.861,
+        "positiveStocks": 35
+      }
+    },
+    {
+      "costMultiplier": 1.5,
+      "entryRegime": "BEAR",
+      "candidate": "NO_STOP",
+      "metrics": {
+        "activeStocks": 88,
+        "trades": 526,
+        "median_totalReturnPct": -0.97,
+        "median_annualizedReturnPct": -0.07,
+        "median_maxDrawdownPct": -15.9,
+        "median_sharpe": -0.004,
+        "median_winRatePct": 33.33,
+        "median_profitFactor": 1.143,
+        "positiveStocks": 41
+      }
+    },
+    {
+      "costMultiplier": 1.5,
+      "entryRegime": "BEAR",
+      "candidate": "I2.5_T0",
+      "metrics": {
+        "activeStocks": 88,
+        "trades": 535,
+        "median_totalReturnPct": -2.06,
+        "median_annualizedReturnPct": -0.12,
+        "median_maxDrawdownPct": -14.62,
+        "median_sharpe": -0.009,
+        "median_winRatePct": 30.0,
+        "median_profitFactor": 1.212,
+        "positiveStocks": 38
+      }
+    },
+    {
+      "costMultiplier": 1.5,
+      "entryRegime": "BEAR",
+      "candidate": "I3_T0",
+      "metrics": {
+        "activeStocks": 88,
+        "trades": 533,
+        "median_totalReturnPct": -1.87,
+        "median_annualizedReturnPct": -0.13,
+        "median_maxDrawdownPct": -15.61,
+        "median_sharpe": -0.009,
+        "median_winRatePct": 33.33,
+        "median_profitFactor": 1.224,
+        "positiveStocks": 39
+      }
+    },
+    {
+      "costMultiplier": 1.5,
+      "entryRegime": "BEAR",
+      "candidate": "I5_T6",
+      "metrics": {
+        "activeStocks": 88,
+        "trades": 530,
+        "median_totalReturnPct": -1.19,
+        "median_annualizedReturnPct": -0.12,
+        "median_maxDrawdownPct": -14.38,
+        "median_sharpe": -0.023,
+        "median_winRatePct": 33.33,
+        "median_profitFactor": 1.039,
+        "positiveStocks": 39
+      }
+    },
+    {
+      "costMultiplier": 1.5,
+      "entryRegime": "BEAR",
+      "candidate": "I0_T6",
+      "metrics": {
+        "activeStocks": 88,
+        "trades": 530,
+        "median_totalReturnPct": -1.39,
+        "median_annualizedReturnPct": -0.12,
+        "median_maxDrawdownPct": -14.38,
+        "median_sharpe": -0.028,
+        "median_winRatePct": 33.33,
+        "median_profitFactor": 1.039,
+        "positiveStocks": 39
+      }
+    },
+    {
+      "costMultiplier": 1.5,
+      "entryRegime": "BEAR",
+      "candidate": "I0_T8",
+      "metrics": {
+        "activeStocks": 88,
+        "trades": 527,
+        "median_totalReturnPct": -0.97,
+        "median_annualizedReturnPct": -0.07,
+        "median_maxDrawdownPct": -15.2,
+        "median_sharpe": -0.004,
+        "median_winRatePct": 33.33,
+        "median_profitFactor": 1.134,
+        "positiveStocks": 41
+      }
+    },
+    {
+      "costMultiplier": 1.5,
+      "entryRegime": "BEAR",
+      "candidate": "I2_T5",
+      "metrics": {
+        "activeStocks": 88,
+        "trades": 541,
+        "median_totalReturnPct": -0.93,
+        "median_annualizedReturnPct": -0.08,
+        "median_maxDrawdownPct": -13.1,
+        "median_sharpe": -0.002,
+        "median_winRatePct": 33.33,
+        "median_profitFactor": 1.177,
+        "positiveStocks": 40
+      }
+    },
+    {
+      "costMultiplier": 1.5,
+      "entryRegime": "BEAR",
+      "candidate": "I3.5_T8",
+      "metrics": {
+        "activeStocks": 88,
+        "trades": 532,
+        "median_totalReturnPct": -1.87,
+        "median_annualizedReturnPct": -0.12,
+        "median_maxDrawdownPct": -14.73,
+        "median_sharpe": -0.018,
+        "median_winRatePct": 33.33,
+        "median_profitFactor": 1.044,
+        "positiveStocks": 38
+      }
+    },
+    {
+      "costMultiplier": 1.5,
+      "entryRegime": "BEAR",
+      "candidate": "I2.5_T6",
+      "metrics": {
+        "activeStocks": 88,
+        "trades": 536,
+        "median_totalReturnPct": -1.6,
+        "median_annualizedReturnPct": -0.12,
+        "median_maxDrawdownPct": -13.79,
+        "median_sharpe": -0.011,
+        "median_winRatePct": 33.33,
+        "median_profitFactor": 1.044,
+        "positiveStocks": 38
+      }
+    },
+    {
+      "costMultiplier": 1.5,
+      "entryRegime": "SIDEWAYS",
+      "candidate": "NO_STOP",
+      "metrics": {
+        "activeStocks": 88,
+        "trades": 1274,
+        "median_totalReturnPct": 5.15,
+        "median_annualizedReturnPct": 0.36,
+        "median_maxDrawdownPct": -22.18,
+        "median_sharpe": 0.095,
+        "median_winRatePct": 37.5,
+        "median_profitFactor": 1.27,
+        "positiveStocks": 53
+      }
+    },
+    {
+      "costMultiplier": 1.5,
+      "entryRegime": "SIDEWAYS",
+      "candidate": "I2.5_T0",
+      "metrics": {
+        "activeStocks": 88,
+        "trades": 1290,
+        "median_totalReturnPct": 6.66,
+        "median_annualizedReturnPct": 0.41,
+        "median_maxDrawdownPct": -21.49,
+        "median_sharpe": 0.101,
+        "median_winRatePct": 35.29,
+        "median_profitFactor": 1.359,
+        "positiveStocks": 56
+      }
+    },
+    {
+      "costMultiplier": 1.5,
+      "entryRegime": "SIDEWAYS",
+      "candidate": "I3_T0",
+      "metrics": {
+        "activeStocks": 88,
+        "trades": 1286,
+        "median_totalReturnPct": 5.23,
+        "median_annualizedReturnPct": 0.32,
+        "median_maxDrawdownPct": -21.61,
+        "median_sharpe": 0.082,
+        "median_winRatePct": 37.5,
+        "median_profitFactor": 1.314,
+        "positiveStocks": 56
+      }
+    },
+    {
+      "costMultiplier": 1.5,
+      "entryRegime": "SIDEWAYS",
+      "candidate": "I5_T6",
+      "metrics": {
+        "activeStocks": 88,
+        "trades": 1282,
+        "median_totalReturnPct": 4.24,
+        "median_annualizedReturnPct": 0.23,
+        "median_maxDrawdownPct": -20.61,
+        "median_sharpe": 0.072,
+        "median_winRatePct": 37.98,
+        "median_profitFactor": 1.228,
+        "positiveStocks": 54
+      }
+    },
+    {
+      "costMultiplier": 1.5,
+      "entryRegime": "SIDEWAYS",
+      "candidate": "I0_T6",
+      "metrics": {
+        "activeStocks": 88,
+        "trades": 1282,
+        "median_totalReturnPct": 3.48,
+        "median_annualizedReturnPct": 0.22,
+        "median_maxDrawdownPct": -20.73,
+        "median_sharpe": 0.072,
+        "median_winRatePct": 37.98,
+        "median_profitFactor": 1.228,
+        "positiveStocks": 52
+      }
+    },
+    {
+      "costMultiplier": 1.5,
+      "entryRegime": "SIDEWAYS",
+      "candidate": "I0_T8",
+      "metrics": {
+        "activeStocks": 88,
+        "trades": 1278,
+        "median_totalReturnPct": 5.62,
+        "median_annualizedReturnPct": 0.36,
+        "median_maxDrawdownPct": -21.52,
+        "median_sharpe": 0.095,
+        "median_winRatePct": 37.98,
+        "median_profitFactor": 1.335,
+        "positiveStocks": 52
+      }
+    },
+    {
+      "costMultiplier": 1.5,
+      "entryRegime": "SIDEWAYS",
+      "candidate": "I2_T5",
+      "metrics": {
+        "activeStocks": 88,
+        "trades": 1303,
+        "median_totalReturnPct": 4.6,
+        "median_annualizedReturnPct": 0.37,
+        "median_maxDrawdownPct": -18.88,
+        "median_sharpe": 0.105,
+        "median_winRatePct": 33.33,
+        "median_profitFactor": 1.259,
+        "positiveStocks": 52
+      }
+    },
+    {
+      "costMultiplier": 1.5,
+      "entryRegime": "SIDEWAYS",
+      "candidate": "I3.5_T8",
+      "metrics": {
+        "activeStocks": 88,
+        "trades": 1286,
+        "median_totalReturnPct": 4.27,
+        "median_annualizedReturnPct": 0.29,
+        "median_maxDrawdownPct": -21.45,
+        "median_sharpe": 0.079,
+        "median_winRatePct": 37.5,
+        "median_profitFactor": 1.237,
+        "positiveStocks": 53
+      }
+    },
+    {
+      "costMultiplier": 1.5,
+      "entryRegime": "SIDEWAYS",
+      "candidate": "I2.5_T6",
+      "metrics": {
+        "activeStocks": 88,
+        "trades": 1292,
+        "median_totalReturnPct": 6.3,
+        "median_annualizedReturnPct": 0.31,
+        "median_maxDrawdownPct": -19.36,
+        "median_sharpe": 0.083,
+        "median_winRatePct": 35.5,
+        "median_profitFactor": 1.311,
+        "positiveStocks": 54
+      }
+    },
+    {
+      "costMultiplier": 2.0,
+      "entryRegime": "BULL",
+      "candidate": "NO_STOP",
+      "metrics": {
+        "activeStocks": 88,
+        "trades": 698,
+        "median_totalReturnPct": -7.45,
+        "median_annualizedReturnPct": -0.39,
+        "median_maxDrawdownPct": -19.88,
+        "median_sharpe": -0.047,
+        "median_winRatePct": 26.13,
+        "median_profitFactor": 0.903,
+        "positiveStocks": 36
+      }
+    },
+    {
+      "costMultiplier": 2.0,
+      "entryRegime": "BULL",
+      "candidate": "I2.5_T0",
+      "metrics": {
+        "activeStocks": 88,
+        "trades": 715,
+        "median_totalReturnPct": -6.78,
+        "median_annualizedReturnPct": -0.35,
+        "median_maxDrawdownPct": -17.78,
+        "median_sharpe": -0.098,
+        "median_winRatePct": 24.04,
+        "median_profitFactor": 0.919,
+        "positiveStocks": 35
+      }
+    },
+    {
+      "costMultiplier": 2.0,
+      "entryRegime": "BULL",
+      "candidate": "I3_T0",
+      "metrics": {
+        "activeStocks": 88,
+        "trades": 713,
+        "median_totalReturnPct": -6.13,
+        "median_annualizedReturnPct": -0.33,
+        "median_maxDrawdownPct": -18.08,
+        "median_sharpe": -0.057,
+        "median_winRatePct": 25.0,
+        "median_profitFactor": 0.952,
+        "positiveStocks": 35
+      }
+    },
+    {
+      "costMultiplier": 2.0,
+      "entryRegime": "BULL",
+      "candidate": "I5_T6",
+      "metrics": {
+        "activeStocks": 88,
+        "trades": 714,
+        "median_totalReturnPct": -6.88,
+        "median_annualizedReturnPct": -0.34,
+        "median_maxDrawdownPct": -18.48,
+        "median_sharpe": -0.11,
+        "median_winRatePct": 25.0,
+        "median_profitFactor": 0.893,
+        "positiveStocks": 32
+      }
+    },
+    {
+      "costMultiplier": 2.0,
+      "entryRegime": "BULL",
+      "candidate": "I0_T6",
+      "metrics": {
+        "activeStocks": 88,
+        "trades": 712,
+        "median_totalReturnPct": -6.08,
+        "median_annualizedReturnPct": -0.34,
+        "median_maxDrawdownPct": -18.27,
+        "median_sharpe": -0.086,
+        "median_winRatePct": 27.27,
+        "median_profitFactor": 0.893,
+        "positiveStocks": 33
+      }
+    },
+    {
+      "costMultiplier": 2.0,
+      "entryRegime": "BULL",
+      "candidate": "I0_T8",
+      "metrics": {
+        "activeStocks": 88,
+        "trades": 704,
+        "median_totalReturnPct": -6.46,
+        "median_annualizedReturnPct": -0.36,
+        "median_maxDrawdownPct": -19.34,
+        "median_sharpe": -0.042,
+        "median_winRatePct": 26.13,
+        "median_profitFactor": 0.944,
+        "positiveStocks": 36
+      }
+    },
+    {
+      "costMultiplier": 2.0,
+      "entryRegime": "BULL",
+      "candidate": "I2_T5",
+      "metrics": {
+        "activeStocks": 88,
+        "trades": 725,
+        "median_totalReturnPct": -7.05,
+        "median_annualizedReturnPct": -0.34,
+        "median_maxDrawdownPct": -16.9,
+        "median_sharpe": -0.123,
+        "median_winRatePct": 25.0,
+        "median_profitFactor": 0.842,
+        "positiveStocks": 34
+      }
+    },
+    {
+      "costMultiplier": 2.0,
+      "entryRegime": "BULL",
+      "candidate": "I3.5_T8",
+      "metrics": {
+        "activeStocks": 88,
+        "trades": 715,
+        "median_totalReturnPct": -6.26,
+        "median_annualizedReturnPct": -0.36,
+        "median_maxDrawdownPct": -19.45,
+        "median_sharpe": -0.074,
+        "median_winRatePct": 25.0,
+        "median_profitFactor": 0.853,
+        "positiveStocks": 34
+      }
+    },
+    {
+      "costMultiplier": 2.0,
+      "entryRegime": "BULL",
+      "candidate": "I2.5_T6",
+      "metrics": {
+        "activeStocks": 88,
+        "trades": 721,
+        "median_totalReturnPct": -7.22,
+        "median_annualizedReturnPct": -0.42,
+        "median_maxDrawdownPct": -17.63,
+        "median_sharpe": -0.126,
+        "median_winRatePct": 25.0,
+        "median_profitFactor": 0.834,
+        "positiveStocks": 33
+      }
+    },
+    {
+      "costMultiplier": 2.0,
+      "entryRegime": "BEAR",
+      "candidate": "NO_STOP",
+      "metrics": {
+        "activeStocks": 88,
+        "trades": 526,
+        "median_totalReturnPct": -1.61,
+        "median_annualizedReturnPct": -0.12,
+        "median_maxDrawdownPct": -16.45,
+        "median_sharpe": -0.024,
+        "median_winRatePct": 33.33,
+        "median_profitFactor": 1.132,
+        "positiveStocks": 38
+      }
+    },
+    {
+      "costMultiplier": 2.0,
+      "entryRegime": "BEAR",
+      "candidate": "I2.5_T0",
+      "metrics": {
+        "activeStocks": 88,
+        "trades": 535,
+        "median_totalReturnPct": -2.8,
+        "median_annualizedReturnPct": -0.17,
+        "median_maxDrawdownPct": -15.25,
+        "median_sharpe": -0.024,
+        "median_winRatePct": 29.29,
+        "median_profitFactor": 1.142,
+        "positiveStocks": 37
+      }
+    },
+    {
+      "costMultiplier": 2.0,
+      "entryRegime": "BEAR",
+      "candidate": "I3_T0",
+      "metrics": {
+        "activeStocks": 88,
+        "trades": 533,
+        "median_totalReturnPct": -2.46,
+        "median_annualizedReturnPct": -0.17,
+        "median_maxDrawdownPct": -15.93,
+        "median_sharpe": -0.024,
+        "median_winRatePct": 30.0,
+        "median_profitFactor": 1.167,
+        "positiveStocks": 38
+      }
+    },
+    {
+      "costMultiplier": 2.0,
+      "entryRegime": "BEAR",
+      "candidate": "I5_T6",
+      "metrics": {
+        "activeStocks": 88,
+        "trades": 530,
+        "median_totalReturnPct": -1.92,
+        "median_annualizedReturnPct": -0.17,
+        "median_maxDrawdownPct": -14.73,
+        "median_sharpe": -0.036,
+        "median_winRatePct": 33.33,
+        "median_profitFactor": 0.929,
+        "positiveStocks": 36
+      }
+    },
+    {
+      "costMultiplier": 2.0,
+      "entryRegime": "BEAR",
+      "candidate": "I0_T6",
+      "metrics": {
+        "activeStocks": 88,
+        "trades": 530,
+        "median_totalReturnPct": -2.04,
+        "median_annualizedReturnPct": -0.17,
+        "median_maxDrawdownPct": -14.73,
+        "median_sharpe": -0.036,
+        "median_winRatePct": 33.33,
+        "median_profitFactor": 0.929,
+        "positiveStocks": 36
+      }
+    },
+    {
+      "costMultiplier": 2.0,
+      "entryRegime": "BEAR",
+      "candidate": "I0_T8",
+      "metrics": {
+        "activeStocks": 88,
+        "trades": 527,
+        "median_totalReturnPct": -1.61,
+        "median_annualizedReturnPct": -0.12,
+        "median_maxDrawdownPct": -15.58,
+        "median_sharpe": -0.024,
+        "median_winRatePct": 33.33,
+        "median_profitFactor": 1.131,
+        "positiveStocks": 37
+      }
+    },
+    {
+      "costMultiplier": 2.0,
+      "entryRegime": "BEAR",
+      "candidate": "I2_T5",
+      "metrics": {
+        "activeStocks": 88,
+        "trades": 541,
+        "median_totalReturnPct": -1.94,
+        "median_annualizedReturnPct": -0.15,
+        "median_maxDrawdownPct": -13.43,
+        "median_sharpe": -0.017,
+        "median_winRatePct": 30.0,
+        "median_profitFactor": 1.113,
+        "positiveStocks": 38
+      }
+    },
+    {
+      "costMultiplier": 2.0,
+      "entryRegime": "BEAR",
+      "candidate": "I3.5_T8",
+      "metrics": {
+        "activeStocks": 88,
+        "trades": 532,
+        "median_totalReturnPct": -2.46,
+        "median_annualizedReturnPct": -0.17,
+        "median_maxDrawdownPct": -14.94,
+        "median_sharpe": -0.03,
+        "median_winRatePct": 33.33,
+        "median_profitFactor": 0.985,
+        "positiveStocks": 36
+      }
+    },
+    {
+      "costMultiplier": 2.0,
+      "entryRegime": "BEAR",
+      "candidate": "I2.5_T6",
+      "metrics": {
+        "activeStocks": 88,
+        "trades": 536,
+        "median_totalReturnPct": -2.12,
+        "median_annualizedReturnPct": -0.17,
+        "median_maxDrawdownPct": -14.03,
+        "median_sharpe": -0.024,
+        "median_winRatePct": 33.33,
+        "median_profitFactor": 1.023,
+        "positiveStocks": 37
+      }
+    },
+    {
+      "costMultiplier": 2.0,
+      "entryRegime": "SIDEWAYS",
+      "candidate": "NO_STOP",
+      "metrics": {
+        "activeStocks": 88,
+        "trades": 1274,
+        "median_totalReturnPct": 2.47,
+        "median_annualizedReturnPct": 0.18,
+        "median_maxDrawdownPct": -23.09,
+        "median_sharpe": 0.074,
+        "median_winRatePct": 37.5,
+        "median_profitFactor": 1.204,
+        "positiveStocks": 51
+      }
+    },
+    {
+      "costMultiplier": 2.0,
+      "entryRegime": "SIDEWAYS",
+      "candidate": "I2.5_T0",
+      "metrics": {
+        "activeStocks": 88,
+        "trades": 1290,
+        "median_totalReturnPct": 4.5,
+        "median_annualizedReturnPct": 0.32,
+        "median_maxDrawdownPct": -22.36,
+        "median_sharpe": 0.083,
+        "median_winRatePct": 33.33,
+        "median_profitFactor": 1.289,
+        "positiveStocks": 54
+      }
+    },
+    {
+      "costMultiplier": 2.0,
+      "entryRegime": "SIDEWAYS",
+      "candidate": "I3_T0",
+      "metrics": {
+        "activeStocks": 88,
+        "trades": 1286,
+        "median_totalReturnPct": 3.22,
+        "median_annualizedReturnPct": 0.17,
+        "median_maxDrawdownPct": -22.36,
+        "median_sharpe": 0.067,
+        "median_winRatePct": 35.71,
+        "median_profitFactor": 1.247,
+        "positiveStocks": 50
+      }
+    },
+    {
+      "costMultiplier": 2.0,
+      "entryRegime": "SIDEWAYS",
+      "candidate": "I5_T6",
+      "metrics": {
+        "activeStocks": 88,
+        "trades": 1282,
+        "median_totalReturnPct": 2.06,
+        "median_annualizedReturnPct": 0.12,
+        "median_maxDrawdownPct": -21.02,
+        "median_sharpe": 0.051,
+        "median_winRatePct": 37.5,
+        "median_profitFactor": 1.156,
+        "positiveStocks": 50
+      }
+    },
+    {
+      "costMultiplier": 2.0,
+      "entryRegime": "SIDEWAYS",
+      "candidate": "I0_T6",
+      "metrics": {
+        "activeStocks": 88,
+        "trades": 1282,
+        "median_totalReturnPct": 1.33,
+        "median_annualizedReturnPct": 0.11,
+        "median_maxDrawdownPct": -21.27,
+        "median_sharpe": 0.051,
+        "median_winRatePct": 37.5,
+        "median_profitFactor": 1.156,
+        "positiveStocks": 49
+      }
+    },
+    {
+      "costMultiplier": 2.0,
+      "entryRegime": "SIDEWAYS",
+      "candidate": "I0_T8",
+      "metrics": {
+        "activeStocks": 88,
+        "trades": 1278,
+        "median_totalReturnPct": 3.01,
+        "median_annualizedReturnPct": 0.21,
+        "median_maxDrawdownPct": -22.34,
+        "median_sharpe": 0.071,
+        "median_winRatePct": 37.5,
+        "median_profitFactor": 1.208,
+        "positiveStocks": 51
+      }
+    },
+    {
+      "costMultiplier": 2.0,
+      "entryRegime": "SIDEWAYS",
+      "candidate": "I2_T5",
+      "metrics": {
+        "activeStocks": 88,
+        "trades": 1303,
+        "median_totalReturnPct": 1.86,
+        "median_annualizedReturnPct": 0.15,
+        "median_maxDrawdownPct": -19.94,
+        "median_sharpe": 0.075,
+        "median_winRatePct": 33.33,
+        "median_profitFactor": 1.193,
+        "positiveStocks": 49
+      }
+    },
+    {
+      "costMultiplier": 2.0,
+      "entryRegime": "SIDEWAYS",
+      "candidate": "I3.5_T8",
+      "metrics": {
+        "activeStocks": 88,
+        "trades": 1286,
+        "median_totalReturnPct": 2.16,
+        "median_annualizedReturnPct": 0.17,
+        "median_maxDrawdownPct": -22.56,
+        "median_sharpe": 0.063,
+        "median_winRatePct": 36.93,
+        "median_profitFactor": 1.17,
+        "positiveStocks": 49
+      }
+    },
+    {
+      "costMultiplier": 2.0,
+      "entryRegime": "SIDEWAYS",
+      "candidate": "I2.5_T6",
+      "metrics": {
+        "activeStocks": 88,
+        "trades": 1292,
+        "median_totalReturnPct": 3.52,
+        "median_annualizedReturnPct": 0.21,
+        "median_maxDrawdownPct": -20.23,
+        "median_sharpe": 0.064,
+        "median_winRatePct": 35.29,
+        "median_profitFactor": 1.227,
+        "positiveStocks": 51
+      }
+    }
+  ],
+  "stockAudit": [
+    {
+      "code": "601628",
+      "status": "ELIGIBLE",
+      "bars": 4846,
+      "marketOverlapDays": 788,
+      "regimeDays": {
+        "BULL": 216,
+        "BEAR": 197,
+        "SIDEWAYS": 375
+      }
+    },
+    {
+      "code": "601601",
+      "status": "ELIGIBLE",
+      "bars": 4526,
+      "marketOverlapDays": 788,
+      "regimeDays": {
+        "BULL": 216,
+        "BEAR": 197,
+        "SIDEWAYS": 375
+      }
+    },
+    {
+      "code": "601318",
+      "status": "ELIGIBLE",
+      "bars": 3642,
+      "marketOverlapDays": 788,
+      "regimeDays": {
+        "BULL": 216,
+        "BEAR": 197,
+        "SIDEWAYS": 375
+      }
+    },
+    {
+      "code": "601225",
+      "status": "ELIGIBLE",
+      "bars": 3142,
+      "marketOverlapDays": 788,
+      "regimeDays": {
+        "BULL": 216,
+        "BEAR": 197,
+        "SIDEWAYS": 375
+      }
+    },
+    {
+      "code": "600905",
+      "status": "ELIGIBLE",
+      "bars": 1349,
+      "marketOverlapDays": 788,
+      "regimeDays": {
+        "BULL": 216,
+        "BEAR": 197,
+        "SIDEWAYS": 375
+      }
+    },
+    {
+      "code": "600050",
+      "status": "ELIGIBLE",
+      "bars": 5745,
+      "marketOverlapDays": 788,
+      "regimeDays": {
+        "BULL": 216,
+        "BEAR": 197,
+        "SIDEWAYS": 375
+      }
+    },
+    {
+      "code": "600886",
+      "status": "ELIGIBLE",
+      "bars": 7227,
+      "marketOverlapDays": 788,
+      "regimeDays": {
+        "BULL": 216,
+        "BEAR": 197,
+        "SIDEWAYS": 375
+      }
+    },
+    {
+      "code": "000983",
+      "status": "ELIGIBLE",
+      "bars": 6351,
+      "marketOverlapDays": 788,
+      "regimeDays": {
+        "BULL": 216,
+        "BEAR": 197,
+        "SIDEWAYS": 375
+      }
+    },
+    {
+      "code": "600015",
+      "status": "ELIGIBLE",
+      "bars": 5560,
+      "marketOverlapDays": 788,
+      "regimeDays": {
+        "BULL": 216,
+        "BEAR": 197,
+        "SIDEWAYS": 375
+      }
+    },
+    {
+      "code": "600036",
+      "status": "ELIGIBLE",
+      "bars": 5932,
+      "marketOverlapDays": 788,
+      "regimeDays": {
+        "BULL": 216,
+        "BEAR": 197,
+        "SIDEWAYS": 375
+      }
+    },
+    {
+      "code": "601898",
+      "status": "ELIGIBLE",
+      "bars": 4584,
+      "marketOverlapDays": 788,
+      "regimeDays": {
+        "BULL": 216,
+        "BEAR": 197,
+        "SIDEWAYS": 375
+      }
+    },
+    {
+      "code": "603019",
+      "status": "ELIGIBLE",
+      "bars": 2928,
+      "marketOverlapDays": 778,
+      "regimeDays": {
+        "BULL": 216,
+        "BEAR": 194,
+        "SIDEWAYS": 368
+      }
+    },
+    {
+      "code": "688041",
+      "status": "ELIGIBLE",
+      "bars": 1053,
+      "marketOverlapDays": 778,
+      "regimeDays": {
+        "BULL": 216,
+        "BEAR": 194,
+        "SIDEWAYS": 368
+      }
+    },
+    {
+      "code": "000651",
+      "status": "ELIGIBLE",
+      "bars": 7081,
+      "marketOverlapDays": 788,
+      "regimeDays": {
+        "BULL": 216,
+        "BEAR": 197,
+        "SIDEWAYS": 375
+      }
+    },
+    {
+      "code": "601398",
+      "status": "ELIGIBLE",
+      "bars": 4883,
+      "marketOverlapDays": 788,
+      "regimeDays": {
+        "BULL": 216,
+        "BEAR": 197,
+        "SIDEWAYS": 375
+      }
+    },
+    {
+      "code": "601288",
+      "status": "ELIGIBLE",
+      "bars": 3995,
+      "marketOverlapDays": 788,
+      "regimeDays": {
+        "BULL": 216,
+        "BEAR": 197,
+        "SIDEWAYS": 375
+      }
+    },
+    {
+      "code": "000858",
+      "status": "ELIGIBLE",
+      "bars": 6819,
+      "marketOverlapDays": 788,
+      "regimeDays": {
+        "BULL": 216,
+        "BEAR": 197,
+        "SIDEWAYS": 375
+      }
+    },
+    {
+      "code": "601528",
+      "status": "ELIGIBLE",
+      "bars": 1339,
+      "marketOverlapDays": 788,
+      "regimeDays": {
+        "BULL": 216,
+        "BEAR": 197,
+        "SIDEWAYS": 375
+      }
+    },
+    {
+      "code": "601988",
+      "status": "ELIGIBLE",
+      "bars": 4081,
+      "marketOverlapDays": 788,
+      "regimeDays": {
+        "BULL": 216,
+        "BEAR": 197,
+        "SIDEWAYS": 375
+      }
+    },
+    {
+      "code": "000568",
+      "status": "ELIGIBLE",
+      "bars": 7807,
+      "marketOverlapDays": 788,
+      "regimeDays": {
+        "BULL": 216,
+        "BEAR": 197,
+        "SIDEWAYS": 375
+      }
+    },
+    {
+      "code": "600887",
+      "status": "ELIGIBLE",
+      "bars": 7368,
+      "marketOverlapDays": 788,
+      "regimeDays": {
+        "BULL": 216,
+        "BEAR": 197,
+        "SIDEWAYS": 375
+      }
+    },
+    {
+      "code": "601088",
+      "status": "ELIGIBLE",
+      "bars": 3165,
+      "marketOverlapDays": 778,
+      "regimeDays": {
+        "BULL": 206,
+        "BEAR": 197,
+        "SIDEWAYS": 375
+      }
+    },
+    {
+      "code": "601939",
+      "status": "ELIGIBLE",
+      "bars": 3360,
+      "marketOverlapDays": 788,
+      "regimeDays": {
+        "BULL": 216,
+        "BEAR": 197,
+        "SIDEWAYS": 375
+      }
+    },
+    {
+      "code": "601187",
+      "status": "ELIGIBLE",
+      "bars": 1501,
+      "marketOverlapDays": 788,
+      "regimeDays": {
+        "BULL": 216,
+        "BEAR": 197,
+        "SIDEWAYS": 375
+      }
+    },
+    {
+      "code": "600348",
+      "status": "ELIGIBLE",
+      "bars": 5624,
+      "marketOverlapDays": 788,
+      "regimeDays": {
+        "BULL": 216,
+        "BEAR": 197,
+        "SIDEWAYS": 375
+      }
+    },
+    {
+      "code": "000157",
+      "status": "ELIGIBLE",
+      "bars": 6223,
+      "marketOverlapDays": 788,
+      "regimeDays": {
+        "BULL": 216,
+        "BEAR": 197,
+        "SIDEWAYS": 375
+      }
+    },
+    {
+      "code": "600039",
+      "status": "ELIGIBLE",
+      "bars": 5628,
+      "marketOverlapDays": 788,
+      "regimeDays": {
+        "BULL": 216,
+        "BEAR": 197,
+        "SIDEWAYS": 375
+      }
+    },
+    {
+      "code": "600900",
+      "status": "ELIGIBLE",
+      "bars": 5192,
+      "marketOverlapDays": 788,
+      "regimeDays": {
+        "BULL": 216,
+        "BEAR": 197,
+        "SIDEWAYS": 375
+      }
+    },
+    {
+      "code": "601728",
+      "status": "ELIGIBLE",
+      "bars": 1299,
+      "marketOverlapDays": 788,
+      "regimeDays": {
+        "BULL": 216,
+        "BEAR": 197,
+        "SIDEWAYS": 375
+      }
+    },
+    {
+      "code": "600938",
+      "status": "ELIGIBLE",
+      "bars": 1140,
+      "marketOverlapDays": 788,
+      "regimeDays": {
+        "BULL": 216,
+        "BEAR": 197,
+        "SIDEWAYS": 375
+      }
+    },
+    {
+      "code": "600011",
+      "status": "ELIGIBLE",
+      "bars": 5706,
+      "marketOverlapDays": 788,
+      "regimeDays": {
+        "BULL": 216,
+        "BEAR": 197,
+        "SIDEWAYS": 375
+      }
+    },
+    {
+      "code": "601857",
+      "status": "ELIGIBLE",
+      "bars": 4648,
+      "marketOverlapDays": 788,
+      "regimeDays": {
+        "BULL": 216,
+        "BEAR": 197,
+        "SIDEWAYS": 375
+      }
+    },
+    {
+      "code": "600795",
+      "status": "ELIGIBLE",
+      "bars": 7050,
+      "marketOverlapDays": 788,
+      "regimeDays": {
+        "BULL": 216,
+        "BEAR": 197,
+        "SIDEWAYS": 375
+      }
+    },
+    {
+      "code": "601668",
+      "status": "ELIGIBLE",
+      "bars": 3269,
+      "marketOverlapDays": 788,
+      "regimeDays": {
+        "BULL": 216,
+        "BEAR": 197,
+        "SIDEWAYS": 375
+      }
+    },
+    {
+      "code": "600025",
+      "status": "ELIGIBLE",
+      "bars": 2194,
+      "marketOverlapDays": 788,
+      "regimeDays": {
+        "BULL": 216,
+        "BEAR": 197,
+        "SIDEWAYS": 375
+      }
+    },
+    {
+      "code": "600941",
+      "status": "ELIGIBLE",
+      "bars": 1209,
+      "marketOverlapDays": 788,
+      "regimeDays": {
+        "BULL": 216,
+        "BEAR": 197,
+        "SIDEWAYS": 375
+      }
+    },
+    {
+      "code": "000552",
+      "status": "ELIGIBLE",
+      "bars": 6654,
+      "marketOverlapDays": 778,
+      "regimeDays": {
+        "BULL": 210,
+        "BEAR": 197,
+        "SIDEWAYS": 371
+      }
+    },
+    {
+      "code": "600740",
+      "status": "ELIGIBLE",
+      "bars": 7148,
+      "marketOverlapDays": 788,
+      "regimeDays": {
+        "BULL": 216,
+        "BEAR": 197,
+        "SIDEWAYS": 375
+      }
+    },
+    {
+      "code": "688036",
+      "status": "ELIGIBLE",
+      "bars": 1758,
+      "marketOverlapDays": 788,
+      "regimeDays": {
+        "BULL": 216,
+        "BEAR": 197,
+        "SIDEWAYS": 375
+      }
+    },
+    {
+      "code": "603296",
+      "status": "ELIGIBLE",
+      "bars": 824,
+      "marketOverlapDays": 788,
+      "regimeDays": {
+        "BULL": 216,
+        "BEAR": 197,
+        "SIDEWAYS": 375
+      }
+    },
+    {
+      "code": "002475",
+      "status": "ELIGIBLE",
+      "bars": 3927,
+      "marketOverlapDays": 788,
+      "regimeDays": {
+        "BULL": 216,
+        "BEAR": 197,
+        "SIDEWAYS": 375
+      }
+    },
+    {
+      "code": "601319",
+      "status": "ELIGIBLE",
+      "bars": 1971,
+      "marketOverlapDays": 788,
+      "regimeDays": {
+        "BULL": 216,
+        "BEAR": 197,
+        "SIDEWAYS": 375
+      }
+    },
+    {
+      "code": "601336",
+      "status": "ELIGIBLE",
+      "bars": 3625,
+      "marketOverlapDays": 788,
+      "regimeDays": {
+        "BULL": 216,
+        "BEAR": 197,
+        "SIDEWAYS": 375
+      }
+    },
+    {
+      "code": "601658",
+      "status": "ELIGIBLE",
+      "bars": 1712,
+      "marketOverlapDays": 788,
+      "regimeDays": {
+        "BULL": 216,
+        "BEAR": 197,
+        "SIDEWAYS": 375
+      }
+    },
+    {
+      "code": "002736",
+      "status": "ELIGIBLE",
+      "bars": 2901,
+      "marketOverlapDays": 778,
+      "regimeDays": {
+        "BULL": 216,
+        "BEAR": 190,
+        "SIDEWAYS": 372
+      }
+    },
+    {
+      "code": "601229",
+      "status": "ELIGIBLE",
+      "bars": 2460,
+      "marketOverlapDays": 788,
+      "regimeDays": {
+        "BULL": 216,
+        "BEAR": 197,
+        "SIDEWAYS": 375
+      }
+    },
+    {
+      "code": "601825",
+      "status": "ELIGIBLE",
+      "bars": 1300,
+      "marketOverlapDays": 788,
+      "regimeDays": {
+        "BULL": 216,
+        "BEAR": 197,
+        "SIDEWAYS": 375
+      }
+    },
+    {
+      "code": "600930",
+      "status": "ELIGIBLE",
+      "bars": 356,
+      "marketOverlapDays": 356,
+      "regimeDays": {
+        "BULL": 124,
+        "BEAR": 79,
+        "SIDEWAYS": 153
+      }
+    },
+    {
+      "code": "601868",
+      "status": "ELIGIBLE",
+      "bars": 1274,
+      "marketOverlapDays": 788,
+      "regimeDays": {
+        "BULL": 216,
+        "BEAR": 197,
+        "SIDEWAYS": 375
+      }
+    },
+    {
+      "code": "601138",
+      "status": "ELIGIBLE",
+      "bars": 2079,
+      "marketOverlapDays": 788,
+      "regimeDays": {
+        "BULL": 216,
+        "BEAR": 197,
+        "SIDEWAYS": 375
+      }
+    },
+    {
+      "code": "688017",
+      "status": "ELIGIBLE",
+      "bars": 1537,
+      "marketOverlapDays": 788,
+      "regimeDays": {
+        "BULL": 216,
+        "BEAR": 197,
+        "SIDEWAYS": 375
+      }
+    },
+    {
+      "code": "300604",
+      "status": "ELIGIBLE",
+      "bars": 2349,
+      "marketOverlapDays": 788,
+      "regimeDays": {
+        "BULL": 216,
+        "BEAR": 197,
+        "SIDEWAYS": 375
+      }
+    },
+    {
+      "code": "688012",
+      "status": "ELIGIBLE",
+      "bars": 1798,
+      "marketOverlapDays": 779,
+      "regimeDays": {
+        "BULL": 209,
+        "BEAR": 197,
+        "SIDEWAYS": 373
+      }
+    },
+    {
+      "code": "688008",
+      "status": "ELIGIBLE",
+      "bars": 1807,
+      "marketOverlapDays": 788,
+      "regimeDays": {
+        "BULL": 216,
+        "BEAR": 197,
+        "SIDEWAYS": 375
+      }
+    },
+    {
+      "code": "603501",
+      "status": "ELIGIBLE",
+      "bars": 2177,
+      "marketOverlapDays": 788,
+      "regimeDays": {
+        "BULL": 216,
+        "BEAR": 197,
+        "SIDEWAYS": 375
+      }
+    },
+    {
+      "code": "002371",
+      "status": "ELIGIBLE",
+      "bars": 3999,
+      "marketOverlapDays": 788,
+      "regimeDays": {
+        "BULL": 216,
+        "BEAR": 197,
+        "SIDEWAYS": 375
+      }
+    },
+    {
+      "code": "002938",
+      "status": "ELIGIBLE",
+      "bars": 2008,
+      "marketOverlapDays": 788,
+      "regimeDays": {
+        "BULL": 216,
+        "BEAR": 197,
+        "SIDEWAYS": 375
+      }
+    },
+    {
+      "code": "601699",
+      "status": "ELIGIBLE",
+      "bars": 4892,
+      "marketOverlapDays": 788,
+      "regimeDays": {
+        "BULL": 216,
+        "BEAR": 197,
+        "SIDEWAYS": 375
+      }
+    },
+    {
+      "code": "601991",
+      "status": "ELIGIBLE",
+      "bars": 4827,
+      "marketOverlapDays": 788,
+      "regimeDays": {
+        "BULL": 216,
+        "BEAR": 197,
+        "SIDEWAYS": 375
+      }
+    },
+    {
+      "code": "600985",
+      "status": "ELIGIBLE",
+      "bars": 5232,
+      "marketOverlapDays": 788,
+      "regimeDays": {
+        "BULL": 216,
+        "BEAR": 197,
+        "SIDEWAYS": 375
+      }
+    },
+    {
+      "code": "002049",
+      "status": "ELIGIBLE",
+      "bars": 4903,
+      "marketOverlapDays": 778,
+      "regimeDays": {
+        "BULL": 206,
+        "BEAR": 197,
+        "SIDEWAYS": 375
+      }
+    },
+    {
+      "code": "003816",
+      "status": "ELIGIBLE",
+      "bars": 1782,
+      "marketOverlapDays": 788,
+      "regimeDays": {
+        "BULL": 216,
+        "BEAR": 197,
+        "SIDEWAYS": 375
+      }
+    },
+    {
+      "code": "601985",
+      "status": "ELIGIBLE",
+      "bars": 2810,
+      "marketOverlapDays": 788,
+      "regimeDays": {
+        "BULL": 216,
+        "BEAR": 197,
+        "SIDEWAYS": 375
+      }
+    },
+    {
+      "code": "600674",
+      "status": "ELIGIBLE",
+      "bars": 7901,
+      "marketOverlapDays": 788,
+      "regimeDays": {
+        "BULL": 216,
+        "BEAR": 197,
+        "SIDEWAYS": 375
+      }
+    },
+    {
+      "code": "000725",
+      "status": "ELIGIBLE",
+      "bars": 6169,
+      "marketOverlapDays": 788,
+      "regimeDays": {
+        "BULL": 216,
+        "BEAR": 197,
+        "SIDEWAYS": 375
+      }
+    },
+    {
+      "code": "000723",
+      "status": "ELIGIBLE",
+      "bars": 6612,
+      "marketOverlapDays": 788,
+      "regimeDays": {
+        "BULL": 216,
+        "BEAR": 197,
+        "SIDEWAYS": 375
+      }
+    },
+    {
+      "code": "600066",
+      "status": "ELIGIBLE",
+      "bars": 7098,
+      "marketOverlapDays": 788,
+      "regimeDays": {
+        "BULL": 216,
+        "BEAR": 197,
+        "SIDEWAYS": 375
+      }
+    },
+    {
+      "code": "300476",
+      "status": "ELIGIBLE",
+      "bars": 2805,
+      "marketOverlapDays": 788,
+      "regimeDays": {
+        "BULL": 216,
+        "BEAR": 197,
+        "SIDEWAYS": 375
+      }
+    },
+    {
+      "code": "300408",
+      "status": "ELIGIBLE",
+      "bars": 2926,
+      "marketOverlapDays": 788,
+      "regimeDays": {
+        "BULL": 216,
+        "BEAR": 197,
+        "SIDEWAYS": 375
+      }
+    },
+    {
+      "code": "002384",
+      "status": "ELIGIBLE",
+      "bars": 3852,
+      "marketOverlapDays": 788,
+      "regimeDays": {
+        "BULL": 216,
+        "BEAR": 197,
+        "SIDEWAYS": 375
+      }
+    },
+    {
+      "code": "300394",
+      "status": "ELIGIBLE",
+      "bars": 2869,
+      "marketOverlapDays": 788,
+      "regimeDays": {
+        "BULL": 216,
+        "BEAR": 197,
+        "SIDEWAYS": 375
+      }
+    },
+    {
+      "code": "300502",
+      "status": "ELIGIBLE",
+      "bars": 2631,
+      "marketOverlapDays": 788,
+      "regimeDays": {
+        "BULL": 216,
+        "BEAR": 197,
+        "SIDEWAYS": 375
+      }
+    },
+    {
+      "code": "301308",
+      "status": "ELIGIBLE",
+      "bars": 1068,
+      "marketOverlapDays": 788,
+      "regimeDays": {
+        "BULL": 216,
+        "BEAR": 197,
+        "SIDEWAYS": 375
+      }
+    },
+    {
+      "code": "688005",
+      "status": "ELIGIBLE",
+      "bars": 1803,
+      "marketOverlapDays": 785,
+      "regimeDays": {
+        "BULL": 213,
+        "BEAR": 197,
+        "SIDEWAYS": 375
+      }
+    },
+    {
+      "code": "688002",
+      "status": "ELIGIBLE",
+      "bars": 1807,
+      "marketOverlapDays": 788,
+      "regimeDays": {
+        "BULL": 216,
+        "BEAR": 197,
+        "SIDEWAYS": 375
+      }
+    },
+    {
+      "code": "688001",
+      "status": "ELIGIBLE",
+      "bars": 1807,
+      "marketOverlapDays": 788,
+      "regimeDays": {
+        "BULL": 216,
+        "BEAR": 197,
+        "SIDEWAYS": 375
+      }
+    },
+    {
+      "code": "688981",
+      "status": "ELIGIBLE",
+      "bars": 1562,
+      "marketOverlapDays": 782,
+      "regimeDays": {
+        "BULL": 213,
+        "BEAR": 197,
+        "SIDEWAYS": 372
+      }
+    },
+    {
+      "code": "688256",
+      "status": "ELIGIBLE",
+      "bars": 1566,
+      "marketOverlapDays": 788,
+      "regimeDays": {
+        "BULL": 216,
+        "BEAR": 197,
+        "SIDEWAYS": 375
+      }
+    },
+    {
+      "code": "000100",
+      "status": "ELIGIBLE",
+      "bars": 4926,
+      "marketOverlapDays": 788,
+      "regimeDays": {
+        "BULL": 216,
+        "BEAR": 197,
+        "SIDEWAYS": 375
+      }
+    },
+    {
+      "code": "300433",
+      "status": "ELIGIBLE",
+      "bars": 2843,
+      "marketOverlapDays": 788,
+      "regimeDays": {
+        "BULL": 216,
+        "BEAR": 197,
+        "SIDEWAYS": 375
+      }
+    },
+    {
+      "code": "300115",
+      "status": "ELIGIBLE",
+      "bars": 3929,
+      "marketOverlapDays": 788,
+      "regimeDays": {
+        "BULL": 216,
+        "BEAR": 197,
+        "SIDEWAYS": 375
+      }
+    },
+    {
+      "code": "601869",
+      "status": "ELIGIBLE",
+      "bars": 2050,
+      "marketOverlapDays": 788,
+      "regimeDays": {
+        "BULL": 216,
+        "BEAR": 197,
+        "SIDEWAYS": 375
+      }
+    },
+    {
+      "code": "002241",
+      "status": "ELIGIBLE",
+      "bars": 4492,
+      "marketOverlapDays": 788,
+      "regimeDays": {
+        "BULL": 216,
+        "BEAR": 197,
+        "SIDEWAYS": 375
+      }
+    },
+    {
+      "code": "600498",
+      "status": "ELIGIBLE",
+      "bars": 5499,
+      "marketOverlapDays": 788,
+      "regimeDays": {
+        "BULL": 216,
+        "BEAR": 197,
+        "SIDEWAYS": 375
+      }
+    },
+    {
+      "code": "001376",
+      "status": "ELIGIBLE",
+      "bars": 767,
+      "marketOverlapDays": 767,
+      "regimeDays": {
+        "BULL": 216,
+        "BEAR": 192,
+        "SIDEWAYS": 359
+      }
+    },
+    {
+      "code": "600522",
+      "status": "ELIGIBLE",
+      "bars": 5741,
+      "marketOverlapDays": 788,
+      "regimeDays": {
+        "BULL": 216,
+        "BEAR": 197,
+        "SIDEWAYS": 375
+      }
+    },
+    {
+      "code": "300164",
+      "status": "ELIGIBLE",
+      "bars": 3570,
+      "marketOverlapDays": 788,
+      "regimeDays": {
+        "BULL": 216,
+        "BEAR": 197,
+        "SIDEWAYS": 375
+      }
+    },
+    {
+      "code": "000993",
+      "status": "ELIGIBLE",
+      "bars": 6323,
+      "marketOverlapDays": 788,
+      "regimeDays": {
+        "BULL": 216,
+        "BEAR": 197,
+        "SIDEWAYS": 375
+      }
+    }
+  ],
+  "status": "RESEARCH_ONLY"
+}
