@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
 # Manual refresh trigger: 2026-12-31 fix short-IPO history certification
-"""Refresh the 91-stock universe and calculate the selected V20 live signals.
+"""Refresh the active 88-stock universe and calculate the selected V20 live signals.
 Fetches full IPO-to-current adjusted history; no daily backtest is run."""
 import concurrent.futures, datetime as dt, json, math, time, urllib.parse, urllib.request, sys, threading
 from pathlib import Path
 
 POOL=json.loads(Path("stock-pool.json").read_text(encoding="utf-8"))["items"]
-BAOSTOCK_LOCK=threading.Lock()
+BAOSTOCK_SEMAPHORE=threading.Semaphore(4)
 BAOSTOCK_INIT_LOCK=threading.Lock()
 BAOSTOCK_READY=False
 UA="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/131.0 Safari/537.36"
@@ -254,7 +254,7 @@ def _run_isolated_process(target, args, timeout_seconds, label):
 def baostock(code, listing_date):
     # BaoStock uses a shared anonymous server session; serialize isolated
     # worker logins so concurrent processes cannot invalidate each other's session.
-    with BAOSTOCK_LOCK:
+    with BAOSTOCK_SEMAPHORE:
         return _run_isolated_process(
             _baostock_history_worker,(code,listing_date),90,
             "Baostock "+code+" 全历史采集"
@@ -457,7 +457,7 @@ def main():
     dates=[x["asOf"] for x in results]
     src={}
     for x in results:src[x["dataSource"]]=src.get(x["dataSource"],0)+1
-    payload={"ok":len(results)==len(POOL) and len(fails)==0,"version":"2026.12.31.36","activeStrategyVersion":"2026.12.31.6","asOf":min(dates) if dates else None,"generatedAt":dt.datetime.now(dt.timezone.utc).isoformat(),"poolCount":len(POOL),"valid":len(results),"fresh":fresh_count,"cached":cached_count,"unavailable":fails,"sourceSummary":src,"v20Eligible":sum(1 for x in results if x.get("v20Eligible")),"v20Pass":sum(1 for x in results if x.get("v20Pass")),"limitedHistory":sum(1 for x in results if len(x.get("history",[]))<260),"historyCertified":sum(1 for x in results if x.get("historyCoverage")=="上市以来前复权全历史" and len(x.get("history",[]))==x.get("historyBars")),"buySignals":sum(1 for x in results if x.get("buySignal")),"sellSignals":sum(1 for x in results if x.get("sellSignal")),"method":"个股V20：MA10上穿后三日确认；RSI14 46–66、量比1.15–1.75、CLV≥0.60、MA10偏离0–5%，权重20/25/45/10，评分≥0.40；成本初始止损3.5%+持仓最高收盘价移动止损6.5%；止损收盘确认、次日开盘执行。本任务只刷新行情和信号，不运行历史回测。","items":results}
+    payload={"ok":len(results)==len(POOL) and len(fails)==0,"version":"2026.12.31.37","activeStrategyVersion":"2026.12.31.6","asOf":min(dates) if dates else None,"generatedAt":dt.datetime.now(dt.timezone.utc).isoformat(),"poolCount":len(POOL),"valid":len(results),"fresh":fresh_count,"cached":cached_count,"unavailable":fails,"sourceSummary":src,"v20Eligible":sum(1 for x in results if x.get("v20Eligible")),"v20Pass":sum(1 for x in results if x.get("v20Pass")),"limitedHistory":sum(1 for x in results if len(x.get("history",[]))<260),"historyCertified":sum(1 for x in results if x.get("historyCoverage")=="上市以来前复权全历史" and len(x.get("history",[]))==x.get("historyBars")),"buySignals":sum(1 for x in results if x.get("buySignal")),"sellSignals":sum(1 for x in results if x.get("sellSignal")),"method":"个股V20：MA10上穿后三日确认；RSI14 46–66、量比1.15–1.75、CLV≥0.60、MA10偏离0–5%，权重20/25/45/10，评分≥0.40；成本初始止损3.5%+持仓最高收盘价移动止损6.5%；止损收盘确认、次日开盘执行。本任务只刷新行情和信号，不运行历史回测。","items":results}
     Path("stock-pool-data.json").write_text(json.dumps(payload,ensure_ascii=False,separators=(",",":"))+"\n",encoding="utf-8")
     print(json.dumps({"pool":len(POOL),"valid":len(results),"unavailable":len(fails),"asOf":payload["asOf"],"sources":src,"v20Eligible":payload["v20Eligible"],"v20Pass":payload["v20Pass"],"buySignals":payload["buySignals"],"sellSignals":payload["sellSignals"]},ensure_ascii=False),flush=True)
     return 0 if len(results)==len(POOL) and len(fails)==0 and all(x.get("historyCoverage")=="上市以来前复权全历史" and x.get("listingDate") and x.get("historyStart","") >= x.get("listingDate","") and len(x.get("history",[]))==x.get("historyBars",0) for x in results) else 1
