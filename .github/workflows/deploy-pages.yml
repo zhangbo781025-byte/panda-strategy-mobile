@@ -89,7 +89,7 @@ jobs:
           etf_fields = ("code","name","adjustment","strategyEligible","score","close","changePct","r5","r10","r20","volumeRatio","volatility","clv","asOf","buySignal","sellSignal")
           stock_fields = ("code","name","v20Pass","v20Score","score","close","changePct","r20","r5","rsi14","volumeRatio","clv","ma10GapPct","asOf","buySignal","sellSignal","prevClose")
           etfs = [{k:x.get(k) for k in etf_fields} for x in etf["items"]]
-          stocks = [{k:x.get(k) for k in stock_items if stock_certified and x.get("v20Pass") and x.get("v20Score") is not None]
+          stocks = [{k:x.get(k) for k in stock_fields} for x in stock_items if stock_certified and x.get("v20Pass") and x.get("v20Score") is not None]
           stocks.sort(key=lambda x:(float(x.get("v20Score") or 0),float(x.get("score") or 0),float(x.get("r20") or 0),float(x.get("r5") or 0)), reverse=True)
           vane = next(x for x in etf["items"] if str(x.get("code")) == "588110")
           bars = [x for x in vane.get("history",[]) if float(x.get("close") or 0)>0]
