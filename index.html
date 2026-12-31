@@ -1100,7 +1100,7 @@ async function pollEastmoney(manual=false){
   const q={};responses.flat().forEach(x=>{const price=Number(x.price),chg=Number(x.changePct);if(Number.isFinite(price)&&price>0)q[x.code]={...x,price,changePct:chg}});
   if(!Object.keys(q).length)throw Error("行情源未返回有效报价");
   window.EM_QUOTES=q;emLastOk=Date.now();save("panda_eastmoney_quotes",{quotes:q,at:emLastOk});paintIndexCards(q);if(window.STOCK_POOL_DATA?.items?.length)await runProfessionalScreener(false);renderDailyTop4();renderHold();holdingSignalAnalysis();renderResearch();collectStrategyAlerts();runAutoSimEngine("all");renderAutoSim();
-  const live=isChinaTradingTime();status.textContent=live?"实时行情已更新":"已获取最新可用行情（非盘中）";status.className="pill ok";
+  const live=isChinaTradingTime(),stockCodes=(window.STOCK_POOL_DATA?.items||[]).map(x=>String(x.code)),stockQuoted=stockCodes.filter(c=>q[c]).length;status.textContent=live?("88只个股实时行情 "+stockQuoted+"/"+stockCodes.length+" · 已重算评分排名"):"已获取最新可用行情（非盘中）";status.className=stockCodes.length&&stockQuoted<stockCodes.length?"pill warn":"pill ok";
   document.getElementById("emQuotes").innerHTML="<table><tr><th>标的</th><th>最新价</th><th>涨跌幅</th><th>行情源</th><th>行情时间</th></tr>"+["588110","SH000001","399006","SH000688",...holdings.map(x=>x.code)].filter((x,i,a)=>a.indexOf(x)===i&&q[x]).map(c=>{const x=q[c],v=x.changePct,names={"SH000001":"上证指数","SH000688":"科创50指数"};return "<tr><td>"+esc(c)+" "+esc(names[c]||resolveSecurityName(c,x.name))+"</td><td>"+money(x.price)+"</td><td class='"+(v>0?"up":v<0?"down":"flat")+"'>"+(v>0?"+":"")+v.toFixed(2)+"%</td><td>"+esc(x.source||"行情源")+"</td><td>"+esc(x.updateTime||"数据源时间未提供")+"</td></tr>"}).join("")+"</table>";
   document.getElementById("emTime").textContent=(live?"最近盘中刷新：":"手动刷新获取：")+new Date().toLocaleString()+" · 来源：东方财富优先，腾讯备用";
   const v=q["588110"];if(v){if(isChinaTradingTime()){document.getElementById("vane").textContent=money(v.price);document.getElementById("vaneDate").textContent="盘中实时 "+(v.changePct>0?"+":"")+v.changePct.toFixed(2)+"% · "+(v.source||"行情源");document.getElementById("vane").className="metric "+(v.changePct>0?"up":v.changePct<0?"down":"flat");applyVaneLiveQuote(v)}else restoreDailyVaneState()}
@@ -1310,7 +1310,7 @@ function manualRefresh(){
    const policy=await policyResponse.json();
    if(policy.status!=="ACTIVE_DASHBOARD_POLICY"||!policy.stock||!policy.etf)throw Error("策略参数文件未通过有效性校验");
    if(!(Number(policy.stock.initialStopPct)>0&&Number(policy.stock.trailingStopPct)>0&&Number(policy.etf.fixedStopPct)>0))throw Error("止损参数缺失或无效");
-   window.PANDA_RUNTIME_POLICY=policy;BASE.configVersion=policy.version;BASE.stockInitialStopPct=Number(policy.stock.initialStopPct);BASE.stockTrailingStopPct=Number(policy.stock.trailingStopPct);BASE.etfFixedStopPct=Number(policy.etf.fixedStopPct);
+   window.PANDA_RUNTIME_POLICY=policy;BASE.configVersion=policy.version;BASE.stockInitialStopPct=Number(policy.stock.initialStopPct);BASE.stockTrailingStopPct=Number(policy.stock.trailingStopPct);BASE.etfFixedStopPct=Number(policy.etf.fixedStopPct);if(typeof V20_SCORE_CACHE!=="undefined")V20_SCORE_CACHE.clear();
    if(btn)btn.textContent="刷新实时行情与推荐…";
    await pollEastmoney(true);
    const status=document.getElementById("emStatus");
