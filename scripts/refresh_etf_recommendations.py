@@ -343,48 +343,41 @@ def tencent_bars(code):
 
 
 def baostock_bars(code):
-    """Baostock ETF daily bars, explicitly requesting forward-adjusted prices."""
+    """Full forward-adjusted ETF history; caller owns one persistent session."""
     import baostock as bs
     market = "sh" if code.startswith(("5", "6", "9")) else "sz"
     bs_code = market + "." + code
     with BAOSTOCK_LOCK:
-        login = bs.login()
-        if login.error_code != "0":
-            raise RuntimeError("Baostock login failed: " + login.error_msg)
-        try:
-            rs = bs.query_history_k_data_plus(
-                bs_code,
-                "date,code,open,high,low,close,volume,amount,adjustflag,turn",
-                start_date="2005-01-01",
-                end_date=dt.date.today().isoformat(),
-                frequency="d",
-                adjustflag="2",
-            )
-            if rs.error_code != "0":
-                raise RuntimeError("Baostock query failed: " + rs.error_msg)
-            bars = []
-            while rs.next():
-                row = dict(zip(rs.fields, rs.get_row_data()))
-                close = float(row.get("close") or 0)
-                if close <= 0:
-                    continue
-                bars.append({
-                    "date": row["date"],
-                    "open": float(row.get("open") or close),
-                    "close": close,
-                    "high": float(row.get("high") or close),
-                    "low": float(row.get("low") or close),
-                    "volume": float(row.get("volume") or 0),
-                    "amount": float(row.get("amount") or 0),
-                    "turnover": float(row["turn"]) if row.get("turn") not in (None, "") else None,
-                    "source": "Baostock ETF日K",
-                    "adjustment": "前复权",
-                })
-            if len(bars) < 61:
-                raise RuntimeError(f"Baostock前复权有效日K不足61根：{len(bars)}")
-            return bars
-        finally:
-            bs.logout()
+        rs = bs.query_history_k_data_plus(
+            bs_code,
+            "date,code,open,high,low,close,volume,amount,adjustflag,turn",
+            start_date="1990-01-01",
+            end_date=dt.date.today().isoformat(),
+            frequency="d",
+            adjustflag="2",
+        )
+        if rs.error_code != "0":
+            raise RuntimeError("Baostock query failed: " + rs.error_msg)
+        bars = []
+        while rs.next():
+            row = dict(zip(rs.fields, rs.get_row_data()))
+            close = float(row.get("close") or 0)
+            if close <= 0:
+                continue
+            bars.append({
+                "date": row["date"], "open": float(row.get("open") or close),
+                "close": close, "high": float(row.get("high") or close),
+                "low": float(row.get("low") or close), "volume": float(row.get("volume") or 0),
+                "amount": float(row.get("amount") or 0),
+                "turnover": float(row["turn"]) if row.get("turn") not in (None, "") else None,
+                "source": "Baostock ETF日K", "adjustment": "前复权",
+            })
+        bars.sort(key=lambda x:x["date"])
+        if len(bars) < 61:
+            raise RuntimeError(f"Baostock前复权有效日K不足61根：{len(bars)}")
+        if len({x["date"] for x in bars}) != len(bars):
+            raise RuntimeError("ETF日线日期重复")
+        return bars
 
 
 def fetch_bars(item):
@@ -521,16 +514,23 @@ def apply_active_strategy(results):
 
 def main():
     results, failures = [], []
-    with concurrent.futures.ThreadPoolExecutor(max_workers=4) as pool:
-        futures = {pool.submit(fetch_bars, item): item for item in ETF_POOL}
-        for future in concurrent.futures.as_completed(futures):
-            item = futures[future]
-            try:
-                fetched_item, bars = future.result()
-                results.append(calculate(fetched_item, bars))
-            except Exception as exc:
-                failures.append({**item, "error": str(exc)})
-                print(f"[ETF-ERROR] {item['code']}: {exc}", file=sys.stderr)
+    import baostock as bs
+    login = bs.login()
+    if login.error_code != "0":
+        raise RuntimeError("Baostock login failed: " + login.error_msg)
+    try:
+        with concurrent.futures.ThreadPoolExecutor(max_workers=4) as pool:
+            futures = {pool.submit(fetch_bars, item): item for item in ETF_POOL}
+            for future in concurrent.futures.as_completed(futures):
+                item = futures[future]
+                try:
+                    fetched_item, bars = future.result()
+                    results.append(calculate(fetched_item, bars))
+                except Exception as exc:
+                    failures.append({**item, "error": str(exc)})
+                    print(f"[ETF-ERROR] {item['code']}: {exc}", file=sys.stderr)
+    finally:
+        bs.logout()
     if failures or len(results) != 44:
         print(f"ETF日线覆盖不完整：{len(results)}/44；失败{len(failures)}只", file=sys.stderr)
         for failure in failures:
