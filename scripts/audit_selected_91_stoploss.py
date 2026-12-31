@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Trade-level execution and drawdown audit for the selected 91-stock 7% stop study."""
+"""Trade-level execution and drawdown audit for the selected 88-stock 7% stop study."""
 import json, statistics
 from pathlib import Path
 import research_selected_91_stoploss as study
@@ -122,9 +122,9 @@ def main():
     dd=sorted([x["maxDrawdownPct"] for x in results if x["maxDrawdownPct"] is not None])
     med=lambda k: round(statistics.median([x[k] for x in results if x[k] is not None]),3) if any(x[k] is not None for x in results) else None
     stops=[t for x in results for t in x["tradeLog"] if t["exitReason"]=="stop"]
-    report={"version":"selected-91-stoploss-audit.1.1","dataAsOf":raw.get("asOf"),
+    report={"version":"selected-88-stoploss-audit.1.2","dataAsOf":raw.get("asOf"),
       "method":"Exact replay of the published V20 + fixed 7% close-confirmed, next-open stop rules and normal costs; per-stock all-in simulator.",
-      "requestedStocks":len(items),"dataCoverage":{"all91Present":len(items)==91,
+      "requestedStocks":len(items),"dataCoverage":{"allPoolStocksPresent":len(items)==len([x for x in raw.get("items",[]) if x.get("type")=="stock" and x.get("pool")=="user"]),
         "longHistoryEligible":eligible,"limitedHistoryStocks":len(limited_history),
         "excludedDataStocks":len(excluded_data),"limitedHistory":limited_history,
         "excludedData":excluded_data},

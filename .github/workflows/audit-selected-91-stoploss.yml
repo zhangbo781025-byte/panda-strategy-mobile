@@ -2,7 +2,7 @@ name: Selected 91 stock stop-loss execution audit
 on:
   workflow_dispatch:
   workflow_run:
-    workflows: ["Refresh 91-stock V20 Signals"]
+    workflows: ["Refresh 88-stock V20 Signals"]
     types: [completed]
 permissions:
   contents: write
@@ -18,16 +18,16 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - name: Require complete 91-stock data refresh
+      - name: Require complete 88-stock data refresh
         run: |
           python3 - <<'PY'
           import json
           d=json.load(open("stock-pool-data.json",encoding="utf-8"))
-          assert d.get("ok") is True, "91-stock refresh not marked successful"
-          assert d.get("poolCount")==91 and d.get("valid")==91, "91-stock data coverage incomplete"
-          assert d.get("fresh")==91 and d.get("cached",0)==0, "cached/partial stock data is not certification-ready"
+          assert d.get("ok") is True, "88-stock refresh not marked successful"
+          assert d.get("poolCount")==88 and d.get("valid")==88, "88-stock data coverage incomplete"
+          assert d.get("fresh")==88 and d.get("cached",0)==0, "cached/partial stock data is not certification-ready"
           assert not d.get("unavailable"), "unavailable stocks remain"
-          print("PASS: all 91 stocks have freshly refreshed data")
+          print("PASS: all 88 stocks have freshly refreshed data")
           PY
       - name: Compile and run execution audit
         run: |

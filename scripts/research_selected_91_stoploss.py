@@ -139,7 +139,7 @@ def main():
         raw_text=raw_text[:-2]
     raw=json.loads(raw_text)
     items=[x for x in raw.get("items",[]) if x.get("type")=="stock" and x.get("pool")=="user"]
-    if len(items)!=91: raise RuntimeError(f"Expected 91 stocks, got {len(items)}")
+    if not items: raise RuntimeError("No user-pool stocks found")
     filt=base.V20_FILTERS[V20_NAME]
     per_level={(str(x) if x is not None else "no_stop"):[] for x in STOP_LEVELS}
     audit=[]
@@ -186,8 +186,8 @@ def main():
           "returnChangePp":round(v["medianTotalReturnPct"]-baseline["medianTotalReturnPct"],2) if v.get("medianTotalReturnPct") is not None else None})
     ranked.sort(key=lambda x: (x.get("medianSharpe") if x.get("medianSharpe") is not None else -999,
       x.get("medianMaxDrawdownPct") if x.get("medianMaxDrawdownPct") is not None else -999),reverse=True)
-    report={"version":"selected-91-stoploss.1.0","generatedAt":dt.datetime.now(dt.timezone.utc).isoformat(),
-      "dataAsOf":raw.get("asOf"),"requestedStocks":91,"method":{
+    report={"version":"selected-88-stoploss.1.1","generatedAt":dt.datetime.now(dt.timezone.utc).isoformat(),
+      "dataAsOf":raw.get("asOf"),"requestedStocks":len(items),"method":{
       "entry":"V20_R01_T01_W01_S0.40; identical V20 confirmed-MA10 entry signals and filter for all variants.",
       "normalExit":"Two consecutive closes below MA10; execute next session open.",
       "stop":"Close at/below entry price*(1-stop threshold) confirms stop; execute next session open. Gap-down uses actual open. Locked limit-down delays execution until executable open.",
@@ -197,7 +197,7 @@ def main():
       "costs":{"buy":base.BUY_COST,"sell":base.SELL_COST,"commissionEachSide":0.00025,"transferEachSide":0.00001,"stampDutySell":0.0005,"slippageEachSide":0.001},
       "unit":"Each stock is independently backtested with the same capital-normalized single-stock simulator; statistics are cross-stock medians, not a combined portfolio.",
       "limitations":["Current user-selected universe; survivorship bias remains.","Limit-up/down and ST-specific price limits are approximated.","Minimum RMB 5 commission and market impact are not fully modeled."]},
-      "universe":{"requested":91,"audited":len(audit),"eligibleFullHistory":sum(x["status"]=="ELIGIBLE" for x in audit),
+      "universe":{"requested":len(items),"audited":len(audit),"eligibleFullHistory":sum(x["status"]=="ELIGIBLE" for x in audit),
         "limitedHistory":sum(x["status"]=="LIMITED_HISTORY" for x in audit),"errors":sum(x["status"]=="ERROR" for x in audit)},
       "summaryByStopLoss":summaries,"rankingBySharpe":ranked,"stocksByStopLoss":per_level,"dataQualityAudit":audit,"status":"RESEARCH_ONLY"}
     OUT.write_text(json.dumps(report,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")

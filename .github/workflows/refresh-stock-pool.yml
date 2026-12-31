@@ -1,4 +1,4 @@
-name: Refresh 91-stock V20 Signals
+name: Refresh 88-stock V20 Signals
 on:
   push:
     paths:
@@ -34,18 +34,18 @@ jobs:
         if: always()
         run: |
           python3 -c 'import json; d=json.load(open("stock-pool-data.json",encoding="utf-8")); print("Pool:",d.get("poolCount"),"Valid:",d.get("valid"),"Unavailable:",len(d.get("unavailable",[])),"AsOf:",d.get("asOf")); print("Sources:",d.get("sourceSummary")); print("V20 eligible:",d.get("v20Eligible"),"V20 pass:",d.get("v20Pass"),"Short sample retained:",d.get("limitedHistory"),"History certified:",d.get("historyCertified"),"Buy:",d.get("buySignals"),"Sell:",d.get("sellSignals")); [print("MISSING",x.get("code"),x.get("name"),x.get("error")) for x in d.get("unavailable",[])]'
-      - name: Require complete 91-stock forward-adjusted history
+      - name: Require complete 88-stock forward-adjusted history
         run: |
           python3 - <<'PY'
           import json
           d=json.load(open("stock-pool-data.json",encoding="utf-8"))
           assert d.get("ok") is True, "Stock data set is not fully valid"
-          assert d.get("poolCount")==91 and d.get("valid")==91 and d.get("fresh")==91 and d.get("cached",0)==0 and not d.get("unavailable"), "91-stock fresh data coverage incomplete"
+          assert d.get("poolCount")==88 and d.get("valid")==88 and d.get("fresh")==88 and d.get("cached",0)==0 and not d.get("unavailable"), "88-stock fresh data coverage incomplete"
           assert all(x.get("historyCoverage")=="上市以来前复权全历史" and x.get("historyBars",0)>=61 and x.get("historyStart") and x.get("listingDate") and x.get("historyStart") >= x.get("listingDate") for x in d["items"]), "Full-history coverage missing"
           assert all(len(x.get("history",[]))==x.get("historyBars") for x in d["items"]), "History count mismatch"
           assert all(x.get("turnoverRecentCoveragePct",0)==100 for x in d["items"]), "Recent 60-session turnover coverage incomplete"
           assert all((x.get("historyBars",0)>=260)==bool(x.get("v20Eligible")) for x in d["items"]), "V20 sample qualification mismatch"
-          print("PASS: 91/91 stocks have complete IPO-to-current adjusted history; short histories are retained but excluded from V20 until 260 bars.")
+          print("PASS: 88/88 stocks have complete IPO-to-current adjusted history; short histories are retained but excluded from V20 until 260 bars.")
           PY
       - name: Commit stock pool data and active V20 signals
         if: success() && hashFiles('stock-pool-data.json') != ''
@@ -56,7 +56,7 @@ jobs:
           if git diff --cached --quiet; then
             echo "Stock pool data unchanged."
           else
-            git commit -m "Refresh 91-stock V20 signals and daily bars"
+            git commit -m "Refresh 88-stock V20 signals and daily bars"
             git pull --rebase origin main
             git push
           fi
