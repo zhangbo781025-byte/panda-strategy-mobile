@@ -530,7 +530,7 @@ async function bootstrapDualPoolDashboard(force=false){
    status.stock="88/88已认证 · 每只最多320根近期日线";
    paintStatus();
    if(snap.market){window.PANDA_MARKET_SNAPSHOT=snap.market;paintMarketState(snap.market.state||"待确认")}
-   if(snap.dataVersion)pandaPublishedDataVersion=snap.dataVersion;stockFresh=true;
+   stockFresh=true;
    return snap;
   }catch(e){
    console.error("紧凑个股快照加载失败",e);
@@ -560,6 +560,7 @@ async function bootstrapDualPoolDashboard(force=false){
  paintStatus();
  if(results[0].status==="rejected"&&results[1].status==="rejected")throw Error("个股与ETF数据均未能通过认证");
  if(results[0].status==="fulfilled"&&window.STOCK_POOL_DATA?.compactSnapshot)await runProfessionalScreener(false);
+ if(stockFresh&&etfFresh&&window.PANDA_BOOTSTRAP_SNAPSHOT?.dataVersion)pandaPublishedDataVersion=window.PANDA_BOOTSTRAP_SNAPSHOT.dataVersion;
  renderDailyTop4();paintStatus();
  return {stock:results[0].status,etf:results[1].status,stockFresh,etfFresh,dataVersion:window.PANDA_BOOTSTRAP_SNAPSHOT?.dataVersion||null};
 }
