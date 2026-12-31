@@ -18,7 +18,7 @@ def get_json(url, referer=None):
 
 def eastmoney(code):
     market="1" if code.startswith(("5","6","9")) else "0"
-    p={"secid":f"{market}.{code}","fields1":"f1,f2,f3,f4,f5,f6","fields2":"f51,f52,f53,f54,f55,f56,f57,f58,f59,f60,f61","klt":"101","fqt":"1","end":"20500101","lmt":"760","ut":"7eea3edcaed734bea9cbfc24409ed989"}
+    p={"secid":f"{market}.{code}","fields1":"f1,f2,f3,f4,f5,f6","fields2":"f51,f52,f53,f54,f55,f56,f57,f58,f59,f60,f61","klt":"101","fqt":"1","end":"20500101","lmt":"100000","ut":"7eea3edcaed734bea9cbfc24409ed989"}
     errors=[]
     for host in ("https://push2his.eastmoney.com","https://push2delay.eastmoney.com","https://push2.eastmoney.com"):
         try:
@@ -31,7 +31,7 @@ def eastmoney(code):
                 c=float(a[2] or 0)
                 if c<=0: continue
                 bars.append({"date":a[0],"open":float(a[1] or c),"close":c,"high":float(a[3] or c),"low":float(a[4] or c),"volume":float(a[5] or 0),"amount":float(a[6] or 0),"turnover":float(a[10]) if len(a)>10 and a[10] else None,"source":"东方财富日K","adjustment":"前复权"})
-            if len(bars)>=60:return bars[-760:]
+            if len(bars)>=60:return bars
             errors.append(host+" bars="+str(len(bars)))
         except Exception as e: errors.append(host+" "+str(e))
     raise RuntimeError("东方财富失败: "+"; ".join(errors))
@@ -117,18 +117,23 @@ def baostock(code):
             raise RuntimeError("换手率存在缺失，不能通过完整数据校验")
         return bars,listing_date
 
-def fetch(item):
-    errors=[]
-    for fn in (baostock,):
-        for attempt in range(1):
-            try:
-                bars,listing_date=fn(item["code"])
-                item=dict(item,listingDate=listing_date)
-                return item,bars
-            except Exception as e:
-                errors.append(fn.__name__+": "+str(e))
-                if attempt==0:time.sleep(.4)
-    raise RuntimeError("；".join(errors))
+def fetch(item, listing_date):
+    bars=eastmoney(item["code"])
+    if not bars or len(bars)<61: raise RuntimeError("前复权全历史不足61根")
+    dates=[x["date"] for x in bars]
+    if len(dates)!=len(set(dates)) or any(dates[i]>=dates[i+1] for i in range(len(dates)-1)):
+        raise RuntimeError("日线日期重复或不递增")
+    ipo=dt.date.fromisoformat(listing_date);first=dt.date.fromisoformat(dates[0])
+    if first<ipo or (first-ipo).days>14:
+        raise RuntimeError("首根历史日K与上市日期不匹配：IPO="+listing_date+" first="+dates[0])
+    if any(x.get("volume",0)<=0 or x.get("amount",0)<=0 for x in bars):
+        raise RuntimeError("历史成交量或成交额存在空值")
+    if any(x.get("turnover") is None for x in bars):
+        raise RuntimeError("历史换手率存在缺失")
+    item=dict(item,listingDate=listing_date)
+    for x in bars:
+        x["source"]="东方财富前复权全历史日K"
+    return item,bars
 
 def avg(a):return sum(a)/len(a) if a else 0.0
 
@@ -164,7 +169,7 @@ def metrics(bars):
     eligible=bars[-1].get("adjustment")=="前复权"
     v20_pass=eligible and n>=260 and score>=.40
     return {
-        "asOf":bars[-1]["date"],"historyStart":bars[0]["date"],"historyBars":n,"historyCoverage":"Baostock前复权全历史","listingDate":it.get("listingDate"),"close":last,"changePct":(last/prev-1)*100,
+        "asOf":bars[-1]["date"],"historyStart":bars[0]["date"],"historyBars":n,"historyCoverage":"前复权全历史","listingDate":it.get("listingDate"),"close":last,"changePct":(last/prev-1)*100,
         "ma5":ma5,"ma10":ma10,"prevMa10":prev10,"ma20":ma20,"ma60":ma60,
         "r3":r(3),"r5":r(5),"r7":r(7),"r20":r(20),"r60":r(60),
         "rsi14":rsi,"volumeRatio":volume_ratio,"clv":clv,"ma10GapPct":ma10_gap,
@@ -184,22 +189,32 @@ def main():
         previous_by_code={}
     import baostock as bs
     login=bs.login()
-    if login.error_code!="0": raise RuntimeError("Baostock login failed: "+login.error_msg)
+    if login.error_code!="0": raise RuntimeError("Baostock上市日期核验登录失败: "+login.error_msg)
     try:
-        with concurrent.futures.ThreadPoolExecutor(max_workers=4) as ex:
-            fs={ex.submit(fetch,x):x for x in POOL}
-            for f in concurrent.futures.as_completed(fs):
-                item=fs[f]
-                try:
-                    it,bars=f.result()
-                    m=metrics(bars)
-                    results.append({**it,**m,"dataSource":bars[-1]["source"],"adjustment":bars[-1]["adjustment"],"history":bars})
-                    print("[OK]",it["code"],len(bars),bars[-1]["date"],flush=True)
-                except Exception as e:
-                    fails.append({**item,"error":str(e)})
-                    print("[FAIL]",item["code"],str(e),file=sys.stderr,flush=True)
+        basic=bs.query_stock_basic()
+        if basic.error_code!="0": raise RuntimeError("Baostock上市日期清单失败: "+basic.error_msg)
+        listing_dates={}
+        while basic.next():
+            row=dict(zip(basic.fields,basic.get_row_data()))
+            code=str(row.get("code") or "").split(".")[-1]
+            ipo=row.get("ipoDate")
+            if code and ipo: listing_dates[code]=ipo
     finally:
         bs.logout()
+    missing_ipo=[x for x in POOL if x["code"] not in listing_dates]
+    if missing_ipo: raise RuntimeError("以下证券缺少上市日期："+",".join(x["code"] for x in missing_ipo))
+    with concurrent.futures.ThreadPoolExecutor(max_workers=12) as ex:
+        fs={ex.submit(fetch,x,listing_dates[x["code"]]):x for x in POOL}
+        for f in concurrent.futures.as_completed(fs):
+            item=fs[f]
+            try:
+                it,bars=f.result()
+                m=metrics(bars)
+                results.append({**it,**m,"dataSource":bars[-1]["source"],"adjustment":bars[-1]["adjustment"],"history":bars})
+                print("[OK]",it["code"],len(bars),bars[-1]["date"],flush=True)
+            except Exception as e:
+                fails.append({**item,"error":str(e)})
+                print("[FAIL]",item["code"],str(e),file=sys.stderr,flush=True)
     cached_count=0
     for failed in fails:
         old=previous_by_code.get(failed["code"])
@@ -219,7 +234,7 @@ def main():
     dates=[x["asOf"] for x in results]
     src={}
     for x in results:src[x["dataSource"]]=src.get(x["dataSource"],0)+1
-    payload={"ok":len(results)==len(POOL) and len(fails)==0,"version":"2026.12.31.27","activeStrategyVersion":"2026.12.31.6","asOf":min(dates) if dates else None,"generatedAt":dt.datetime.now(dt.timezone.utc).isoformat(),"poolCount":len(POOL),"valid":len(results),"fresh":fresh_count,"cached":cached_count,"unavailable":fails,"sourceSummary":src,"v20Eligible":sum(1 for x in results if x.get("v20Eligible")),"v20Pass":sum(1 for x in results if x.get("v20Pass")),"buySignals":sum(1 for x in results if x.get("buySignal")),"sellSignals":sum(1 for x in results if x.get("sellSignal")),"method":"个股V20：MA10上穿后三日确认；RSI14 46–66、量比1.15–1.75、CLV≥0.60、MA10偏离0–5%，权重20/25/45/10，评分≥0.40；成本初始止损3.5%+持仓最高收盘价移动止损6.5%；止损收盘确认、次日开盘执行。本任务只刷新行情和计算信号，不运行历史回测。","items":results}
+    payload={"ok":len(results)==len(POOL) and len(fails)==0,"version":"2026.12.31.28","activeStrategyVersion":"2026.12.31.6","asOf":min(dates) if dates else None,"generatedAt":dt.datetime.now(dt.timezone.utc).isoformat(),"poolCount":len(POOL),"valid":len(results),"fresh":fresh_count,"cached":cached_count,"unavailable":fails,"sourceSummary":src,"v20Eligible":sum(1 for x in results if x.get("v20Eligible")),"v20Pass":sum(1 for x in results if x.get("v20Pass")),"buySignals":sum(1 for x in results if x.get("buySignal")),"sellSignals":sum(1 for x in results if x.get("sellSignal")),"method":"个股V20：MA10上穿后三日确认；RSI14 46–66、量比1.15–1.75、CLV≥0.60、MA10偏离0–5%，权重20/25/45/10，评分≥0.40；成本初始止损3.5%+持仓最高收盘价移动止损6.5%；止损收盘确认、次日开盘执行。本任务只刷新行情和计算信号，不运行历史回测。","items":results}
     Path("stock-pool-data.json").write_text(json.dumps(payload,ensure_ascii=False,separators=(",",":"))+"\n",encoding="utf-8")
     print(json.dumps({"pool":len(POOL),"valid":len(results),"unavailable":len(fails),"asOf":payload["asOf"],"sources":src,"v20Eligible":payload["v20Eligible"],"v20Pass":payload["v20Pass"],"buySignals":payload["buySignals"],"sellSignals":payload["sellSignals"]},ensure_ascii=False),flush=True)
     return 0 if len(results)==len(POOL) and len(fails)==0 and all(x.get("historyCoverage")=="Baostock前复权全历史" for x in results) else 1
