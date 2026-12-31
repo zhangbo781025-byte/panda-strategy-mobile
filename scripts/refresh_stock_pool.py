@@ -145,6 +145,15 @@ def baostock(code, listing_date):
         raise RuntimeError("历史换手率缺失："+",".join(missing))
     return bars
 
+def eastmoney_listing_date(code):
+    market="1" if code.startswith(("5","6","9")) else "0"
+    params={"secid":f"{market}.{code}","fields":"f57,f58,f189"}
+    data=(get_json("https://push2.eastmoney.com/api/qt/stock/get?"+urllib.parse.urlencode(params)).get("data") or {})
+    raw=str(data.get("f189") or "").strip()
+    if len(raw)==8 and raw.isdigit():
+        return dt.date(int(raw[:4]),int(raw[4:6]),int(raw[6:8])).isoformat()
+    raise RuntimeError("东方财富未返回有效上市日期 f189")
+
 def fetch(item, listing_date):
     # Prefer Eastmoney's full adjusted IPO-to-current history for fast refresh;
     # use Baostock only as fallback. Never merge partial series across providers.
@@ -233,30 +242,23 @@ def main():
     import baostock as bs
     login=bs.login()
     if login.error_code!="0":
-        raise RuntimeError("Baostock上市日期核验登录失败: "+login.error_msg)
+        raise RuntimeError("Baostock登录失败（仅用于东方财富历史接口异常时备用）："+login.error_msg)
     try:
-        basic=bs.query_stock_basic()
-        if basic.error_code!="0":
-            raise RuntimeError("Baostock上市日期清单失败: "+basic.error_msg)
-        listing_dates={}
-        while basic.next():
-            row=dict(zip(basic.fields,basic.get_row_data()))
-            code=str(row.get("code") or "").split(".")[-1]
-            ipo=row.get("ipoDate")
-            if code and ipo:
-                listing_dates[code]=ipo
-        missing_ipo=[x for x in POOL if x["code"] not in listing_dates]
-        if missing_ipo:
-            raise RuntimeError("以下证券缺少上市日期："+",".join(x["code"] for x in missing_ipo))
+        def fetch_one(item):
+            try:
+                listing_date=eastmoney_listing_date(item["code"])
+                return fetch(item,listing_date)
+            except Exception as exc:
+                raise RuntimeError("上市日期/全历史抓取失败："+str(exc))
         with concurrent.futures.ThreadPoolExecutor(max_workers=12) as ex:
-            fs={ex.submit(fetch,x,listing_dates[x["code"]]):x for x in POOL}
+            fs={ex.submit(fetch_one,x):x for x in POOL}
             for f in concurrent.futures.as_completed(fs):
                 item=fs[f]
                 try:
                     it,bars=f.result()
                     m=metrics(bars,it.get("listingDate"))
                     results.append({**it,**m,"dataSource":bars[-1]["source"],"adjustment":bars[-1]["adjustment"],"history":bars})
-                    print("[OK]",it["code"],len(bars),bars[-1]["date"],flush=True)
+                    print("[OK]",it["code"],len(bars),bars[-1]["date"],"IPO",it["listingDate"],flush=True)
                 except Exception as e:
                     fails.append({**item,"error":str(e)})
                     print("[FAIL]",item["code"],str(e),file=sys.stderr,flush=True)
@@ -281,8 +283,8 @@ def main():
     dates=[x["asOf"] for x in results]
     src={}
     for x in results:src[x["dataSource"]]=src.get(x["dataSource"],0)+1
-    payload={"ok":len(results)==len(POOL) and len(fails)==0,"version":"2026.12.31.31","activeStrategyVersion":"2026.12.31.6","asOf":min(dates) if dates else None,"generatedAt":dt.datetime.now(dt.timezone.utc).isoformat(),"poolCount":len(POOL),"valid":len(results),"fresh":fresh_count,"cached":cached_count,"unavailable":fails,"sourceSummary":src,"v20Eligible":sum(1 for x in results if x.get("v20Eligible")),"v20Pass":sum(1 for x in results if x.get("v20Pass")),"buySignals":sum(1 for x in results if x.get("buySignal")),"sellSignals":sum(1 for x in results if x.get("sellSignal")),"method":"个股V20：MA10上穿后三日确认；RSI14 46–66、量比1.15–1.75、CLV≥0.60、MA10偏离0–5%，权重20/25/45/10，评分≥0.40；成本初始止损3.5%+持仓最高收盘价移动止损6.5%；止损收盘确认、次日开盘执行。本任务只刷新行情和计算信号，不运行历史回测。","items":results}
-    Path("stock-pool-data.json").write_text(json.dumps(payload,ensure_ascii=False,separators=(",",":"))+"\n",encoding="utf-8")
+    payload={"ok":len(results)==len(POOL) and len(fails)==0,"version":"2026.12.31.32","activeStrategyVersion":"2026.12.31.6","asOf":min(dates) if dates else None,"generatedAt":dt.datetime.now(dt.timezone.utc).isoformat(),"poolCount":len(POOL),"valid":len(results),"fresh":fresh_count,"cached":cached_count,"unavailable":fails,"sourceSummary":src,"v20Eligible":sum(1 for x in results if x.get("v20Eligible")),"v20Pass":sum(1 for x in results if x.get("v20Pass")),"buySignals":sum(1 for x in results if x.get("buySignal")),"sellSignals":sum(1 for x in results if x.get("sellSignal")),"method":"个股V20：MA10上穿后三日确认；RSI14 46–66、量比1.15–1.75、CLV≥0.60、MA10偏离0–5%，权重20/25/45/10，评分≥0.40；成本初始止损3.5%+持仓最高收盘价移动止损6.5%；止损收盘确认、次日开盘执行。本任务只刷新行情和信号，不运行历史回测。","items":results}
+    Path("stock-pool-data.json").write_text(json.dumps(payload,ensure_ascii=False,separators=(",",":"))+"\\n",encoding="utf-8")
     print(json.dumps({"pool":len(POOL),"valid":len(results),"unavailable":len(fails),"asOf":payload["asOf"],"sources":src,"v20Eligible":payload["v20Eligible"],"v20Pass":payload["v20Pass"],"buySignals":payload["buySignals"],"sellSignals":payload["sellSignals"]},ensure_ascii=False),flush=True)
     return 0 if len(results)==len(POOL) and len(fails)==0 and all(x.get("historyCoverage")=="上市以来前复权全历史" and x.get("listingDate") and x.get("historyStart","") >= x.get("listingDate","") and len(x.get("history",[]))==x.get("historyBars",0) for x in results) else 1
 
