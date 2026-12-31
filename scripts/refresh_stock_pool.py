@@ -239,10 +239,13 @@ def _run_isolated_process(target, args, timeout_seconds, label):
 
 
 def baostock(code, listing_date):
-    return _run_isolated_process(
-        _baostock_history_worker,(code,listing_date),90,
-        "Baostock "+code+" 全历史采集"
-    )
+    # BaoStock uses a shared anonymous server session; serialize isolated
+    # worker logins so concurrent processes cannot invalidate each other's session.
+    with BAOSTOCK_LOCK:
+        return _run_isolated_process(
+            _baostock_history_worker,(code,listing_date),90,
+            "Baostock "+code+" 全历史采集"
+        )
 
 
 def baostock_listing_dates():
