@@ -1,5 +1,8 @@
 name: Panda Indicator and Market Regime Research
 on:
+  push:
+    paths:
+      - ".github/workflows/research-indicator-regimes.yml"
   schedule:
     - cron: "15 11 * * 1-5"
   workflow_run:
