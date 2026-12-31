@@ -1,0 +1,41 @@
+name: Stock stop parameter grid walk-forward
+on:
+  push:
+    paths:
+      - "stop-grid-trigger.txt"
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: panda-stock-stop-grid
+  cancel-in-progress: false
+jobs:
+  backtest:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Require certified fresh 88-stock universe
+        run: |
+          python3 - <<'PY'
+          import json
+          d=json.load(open("stock-pool-data.json",encoding="utf-8"))
+          assert d.get("ok") is True and d.get("poolCount")==88 and d.get("valid")==88
+          assert d.get("fresh")==88 and d.get("cached",0)==0 and not d.get("unavailable")
+          print("PASS: certified fresh 88-stock universe")
+          PY
+      - name: Compile and run stop parameter grid
+        run: |
+          python3 -m py_compile scripts/research_strategy_families.py scripts/research_indicator_regimes.py scripts/research_selected_41_ma10.py scripts/research_selected_91_stoploss.py scripts/stock_stop_grid_walkforward.py
+          python3 scripts/stock_stop_grid_walkforward.py
+      - name: Publish walk-forward report
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+users.noreply.github.com"
+          git add stock-stop-grid-walkforward.json
+          git commit -m "Publish stock stop parameter grid walk-forward results" || echo "No report changes"
+          git pull --rebase origin main
+          git push
