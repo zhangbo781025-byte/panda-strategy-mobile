@@ -66,6 +66,46 @@ jobs:
           (root / "sw.js").write_text(sw)
           PY
 
+      - name: Generate instant dashboard snapshot from validated strategy pools
+        run: |
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+          etf = json.loads(Path("recommendations.json").read_text(encoding="utf-8"))
+          stock = json.loads(Path("stock-pool-data.json").read_text(encoding="utf-8"))
+          assert len(etf.get("items", [])) == 44 and not etf.get("unavailable"), "ETF pool is incomplete"
+          assert len(stock.get("items", [])) >= 80 and stock.get("valid", 0) >= 80, "Stock pool has fewer than 80 valid rows"
+          etf_fields = ("code","name","adjustment","strategyEligible","score","close","changePct","r5","r10","r20","volumeRatio","volatility","clv","asOf","buySignal","sellSignal")
+          stock_fields = ("code","name","v20Pass","v20Score","score","close","changePct","r20","r5","rsi14","volumeRatio","clv","ma10GapPct","asOf","buySignal","sellSignal","prevClose")
+          etfs = [{k:x.get(k) for k in etf_fields} for x in etf["items"]]
+          stocks = [{k:x.get(k) for k in stock_fields} for x in stock["items"] if x.get("v20Pass") and x.get("v20Score") is not None]
+          stocks.sort(key=lambda x:(float(x.get("v20Score") or 0),float(x.get("score") or 0),float(x.get("r20") or 0),float(x.get("r5") or 0)), reverse=True)
+          vane = next(x for x in etf["items"] if str(x.get("code")) == "588110")
+          bars = [x for x in vane.get("history",[]) if float(x.get("close") or 0)>0]
+          closes = [float(x["close"]) for x in bars]
+          def ma(i,n): return sum(closes[i-n+1:i+1])/n
+          last=len(closes)-1
+          above=below=0
+          for i in range(last,8,-1):
+              if closes[i] > ma(i,10):
+                  if below: break
+                  above += 1
+              elif closes[i] < ma(i,10):
+                  if above: break
+                  below += 1
+              else: break
+          price=closes[-1]; ma10=ma(last,10); ma20=sum(closes[-20:])/20
+          state="牛市" if above>=2 else ("熊市" if below>=2 else "待确认")
+          snapshot={"asOf":etf.get("asOf") or stock.get("asOf"),"etf":etfs,"stocks":stocks,"stockValid":stock.get("valid"),"stockPoolCount":stock.get("poolCount",91),"market":{"asOf":bars[-1]["date"],"price":price,"ma10":ma10,"ma20":ma20,"above":above,"below":below,"state":state,"marketAllowed":above>=2 and price>ma20}}
+          Path("_site/dashboard-snapshot.json").write_text(json.dumps(snapshot,ensure_ascii=False,separators=(",",":")),encoding="utf-8")
+          html_path=Path("_site/index.html")
+          html=html_path.read_text(encoding="utf-8")
+          js="<script>window.PANDA_BOOTSTRAP_SNAPSHOT="+json.dumps(snapshot,ensure_ascii=False,separators=(",",":"))+";(function(){try{var s=window.PANDA_BOOTSTRAP_SNAPSHOT;if(!s)return;window.ETF_RECOMMENDATION_DATA={items:s.etf,asOf:s.asOf};window.STOCK_POOL_DATA={items:s.stocks,valid:s.stockValid,poolCount:s.stockPoolCount,asOf:s.asOf};PROFESSIONAL_PICK_ROWS=s.stocks.map(function(x){return Object.assign({},x,{last:Number(x.close),prev:Number(x.prevClose)||null,signalState:x.sellSignal?'sell':x.buySignal?'buy':'watch',tradeConfirmed:!!x.buySignal});});window.PANDA_MARKET_SNAPSHOT=s.market;var v=document.getElementById('vane'),d=document.getElementById('vaneDate');if(v)v.textContent=Number(s.market.price).toFixed(4);if(d)d.textContent=s.market.asOf+'收盘 · MA10 '+Number(s.market.ma10).toFixed(4)+' · MA20 '+Number(s.market.ma20).toFixed(4);if(typeof paintMarketState==='function')paintMarketState(s.market.state);if(typeof renderDailyTop4==='function')renderDailyTop4();var h=document.querySelector('#dailyTop4Panel .muted:last-child');if(h)h.textContent='即时快照：ETF 44/44 · 个股有效 '+s.stockValid+'/'+s.stockPoolCount+' · 日线 '+s.asOf+'；完整日线与详情正在后台更新。';}catch(e){console.error('熊猫策略即时快照加载失败',e)}})();</script>"
+          html=html.replace("</body>",js+"</body>")
+          html_path.write_text(html,encoding="utf-8")
+          print("Instant snapshot embedded:",len(etfs),"ETFs;",len(stocks),"V20 stocks;",state,bars[-1]["date"])
+          PY
+
       - name: Configure Pages
         uses: actions/configure-pages@v5
 
