@@ -1216,8 +1216,8 @@ async function pollPandaDataVersion(){
   if(d.version&&pandaDataVersionFingerprint&&d.version!==pandaDataVersionFingerprint){
    const status=document.getElementById("emStatus");
    if(status){status.textContent="检测到后台数据已更新，正在同步个股与ETF…";status.className="pill warn"}
-   await bootstrapDualPoolDashboard();
-   if(status){status.textContent="后台数据已同步："+(d.asOf||"最新数据");status.className="pill"}
+   location.replace(location.pathname+"?data="+encodeURIComponent(d.version));
+   return;
   }
   if(d.version)pandaDataVersionFingerprint=d.version;
  }catch(e){console.warn("后台数据版本检查暂不可用",e)}
