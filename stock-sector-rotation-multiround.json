@@ -1,6 +1,6 @@
 {
   "version": "stock-sector-rotation-multiround.12",
-  "generatedAt": "2027-01-01T08:22:21.166041+00:00",
+  "generatedAt": "2027-01-01T08:23:32.717936+00:00",
   "dataAsOf": "2026-12-30",
   "universe": {
     "requested": 88,
@@ -303,7 +303,9 @@
       "ROTATION_CONSENSUS_B60_NEUTRAL_DEF_RS58_W45",
       "ROTATION_CONSENSUS_B60_NEUTRAL_CASH_RS56_W30_EXIT_REGIME",
       "ROTATION_CONSENSUS_B60_NEUTRAL_CASH_RS56_W30_EXIT_RANK",
-      "ROTATION_CONSENSUS_B60_NEUTRAL_CASH_RS56_W30_EXIT_REGIME_RANK"
+      "ROTATION_CONSENSUS_B60_NEUTRAL_CASH_RS56_W30_EXIT_REGIME_RANK",
+      "ROTATION_CONSENSUS_B60_NEUTRAL_CASH_RS56_W30_EXIT_RANK2",
+      "ROTATION_CONSENSUS_B60_NEUTRAL_CASH_RS56_W30_EXIT_REGIME_RANK2"
     ],
     "stockLevelVariants": [
       "V20_ALL",
@@ -2915,6 +2917,42 @@
     },
     {
       "variant": "ROTATION_CONSENSUS_B60_NEUTRAL_CASH_RS56_W30_EXIT_REGIME_RANK",
+      "portfolio": {
+        "totalReturnPct": 17.6,
+        "annualizedReturnPct": 5.55,
+        "maxDrawdownPct": -35.0,
+        "sharpe": 0.383,
+        "trades": 120,
+        "winRatePct": 42.5,
+        "profitFactor": 1.413,
+        "portfolioSlots": 4,
+        "dateStart": "2023-11-17",
+        "dateEnd": "2026-12-30",
+        "buyFeesPctInitial": 4.8643,
+        "sellFeesPctInitial": 6.8461,
+        "totalFeesPctInitial": 11.7104
+      }
+    },
+    {
+      "variant": "ROTATION_CONSENSUS_B60_NEUTRAL_CASH_RS56_W30_EXIT_RANK2",
+      "portfolio": {
+        "totalReturnPct": 211.09,
+        "annualizedReturnPct": 45.98,
+        "maxDrawdownPct": -17.19,
+        "sharpe": 1.53,
+        "trades": 109,
+        "winRatePct": 41.28,
+        "profitFactor": 3.292,
+        "portfolioSlots": 4,
+        "dateStart": "2023-11-17",
+        "dateEnd": "2026-12-30",
+        "buyFeesPctInitial": 7.0346,
+        "sellFeesPctInitial": 10.228,
+        "totalFeesPctInitial": 17.2625
+      }
+    },
+    {
+      "variant": "ROTATION_CONSENSUS_B60_NEUTRAL_CASH_RS56_W30_EXIT_REGIME_RANK2",
       "portfolio": {
         "totalReturnPct": 17.6,
         "annualizedReturnPct": 5.55,
