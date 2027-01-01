@@ -1,1 +1,2 @@
 Multi-round bull/bear sector rotation study: compare 588110 MA10/MA20/MA50 regime confirmation, technology-in-bull and defensive-in-bear gates, MA10 momentum top40/top60 filters, and neutral-state all/cash/tech+defensive policies. Same certified 88-stock and 44-ETF synchronized data; signal-day-only inputs; next-session open execution; normal transaction costs; research only.
+market-session-previous-close-exit-signal-alignment-20270101
