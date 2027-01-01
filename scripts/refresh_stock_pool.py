@@ -425,8 +425,14 @@ def validate_adjusted_price_series(bars, code, provider_name):
         if prev<=0: raise RuntimeError(provider_name+" 前收盘价无效 "+str(code))
         change=close/prev-1
         max_jump=max(max_jump,abs(change))
-        # Skip the first ten sessions, where IPO/no-limit rules can cause large moves.
-        if i>=10 and abs(change)>0.35:
+        # Large moves before China's daily price-limit regime (1996-12-16)
+        # are not anomalous. Also do not call a multi-month suspension/data gap
+        # a one-day price jump: adjacent provider records may not be adjacent sessions.
+        previous_date=dt.date.fromisoformat(ordered[i-1]["date"])
+        current_date=dt.date.fromisoformat(bar["date"])
+        calendar_gap=(current_date-previous_date).days
+        modern_limit_regime=current_date>=dt.date(1996,12,16)
+        if i>=10 and modern_limit_regime and calendar_gap<=10 and abs(change)>0.35:
             suspicious.append({"previousDate":ordered[i-1]["date"],"date":bar["date"],
                 "previousClose":prev,"close":close,"changePct":round(change*100,3)})
     if suspicious:
