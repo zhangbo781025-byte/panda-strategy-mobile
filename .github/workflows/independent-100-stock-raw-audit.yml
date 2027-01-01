@@ -10,7 +10,7 @@ permissions:
   contents: write
 concurrency:
   group: panda-independent-100-stock-raw-audit
-  cancel-in-progress: false
+  cancel-in-progress: true
 jobs:
   raw-audit:
     runs-on: ubuntu-latest
