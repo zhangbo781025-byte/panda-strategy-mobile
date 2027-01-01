@@ -275,9 +275,12 @@ def main():
     vane = (vane_item or {}).get("history") or []
     if len(vane) < 180:
         raise RuntimeError(f"588110 adjusted ETF history insufficient: {len(vane)}")
+    vane = sorted(vane, key=lambda x: x["date"])
     features, audit = build_features(items)
     market = build_market(vane)
-    dates = sorted(set(d for rows in features.values() for d in rows))
+    all_dates = sorted(set(d for rows in features.values() for d in rows))
+    window_start, window_end = vane[0]["date"], vane[-1]["date"]
+    dates = [d for d in all_dates if window_start <= d <= window_end]
     if len(dates) < 180:
         raise RuntimeError("Common ETF date coverage insufficient")
     # Keep the common current 44-ETF universe and use all available historical bars.
