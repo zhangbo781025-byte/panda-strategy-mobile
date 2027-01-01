@@ -36,7 +36,10 @@ jobs:
           a={x["code"] for x in p["items"]}; b={x["code"] for x in old["items"]}
           assert len(a)==100 and len(a&b)==0 and sum(x["sleeve"]=="TECH" for x in p["items"])==50 and sum(x["sleeve"]=="DEF" for x in p["items"])==50
           assert d["ok"] and d["valid"]==100 and d["fresh"]==100 and not d["unavailable"]
-          r=json.load(open("independent-100-stock-backtest.json",encoding="utf-8"))\n          assert r["status"]=="RESEARCH_ONLY" and r["universe"]["eligible"]==100 and r["universe"]["oldPoolOverlap"]==0\n          assert r["comparisons"]["ROUND12_CANDIDATE"]["totalReturnPct"] is not None\n          print("PASS: independent 100, histories certified, round-12 candidate backtested")
+          r=json.load(open("independent-100-stock-backtest.json",encoding="utf-8"))
+          assert r["status"]=="RESEARCH_ONLY" and r["universe"]["eligible"]==100 and r["universe"]["oldPoolOverlap"]==0
+          assert r["comparisons"]["ROUND12_CANDIDATE"]["totalReturnPct"] is not None
+          print("PASS: independent 100, histories certified, round-12 candidate backtested")
           PY
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
