@@ -1,6 +1,6 @@
 {
-  "version": "stock-sector-rotation-multiround.6",
-  "generatedAt": "2027-01-01T02:46:15.138817+00:00",
+  "version": "stock-sector-rotation-multiround.7",
+  "generatedAt": "2027-01-01T02:48:04.545134+00:00",
   "dataAsOf": "2026-12-30",
   "universe": {
     "requested": 88,
@@ -100,7 +100,11 @@
       "ROTATION_BREADTH_NEUTRAL_TECHDEF",
       "ROTATION_CONSENSUS_GATE",
       "ROTATION_CONSENSUS_NEUTRAL_CASH",
-      "ROTATION_CONSENSUS_NEUTRAL_TECHDEF"
+      "ROTATION_CONSENSUS_NEUTRAL_TECHDEF",
+      "ROTATION_CONSENSUS_NEUTRAL_CASH_RS25",
+      "ROTATION_CONSENSUS_NEUTRAL_CASH_RS35",
+      "ROTATION_CONSENSUS_NEUTRAL_CASH_RS45",
+      "ROTATION_CONSENSUS_NEUTRAL_CASH_RS55"
     ],
     "stockLevelVariants": [
       "V20_ALL",
@@ -133,7 +137,8 @@
       "MA10 neutral all/cash/tech+defensive",
       "broad stock breadth versus 588110 regime",
       "compare 20-day/60-day momentum weights around the 35% selection threshold",
-      "require 588110 and stock breadth to agree before directional sector switching"
+      "require 588110 and stock breadth to agree before directional sector switching",
+      "combine consensus regime with top25/top35/top45/top55 full-sleeve momentum ranking"
     ],
     "selectionTiming": "All market state and momentum ranks use the confirmed signal-day close; next-session open execution; no future execution-day close is used",
     "costModel": "Normal transaction cost only; buy and sell costs use the existing base configuration",
@@ -835,6 +840,78 @@
         "buyFeesPctInitial": 11.1119,
         "sellFeesPctInitial": 15.6538,
         "totalFeesPctInitial": 26.7657
+      }
+    },
+    {
+      "variant": "ROTATION_CONSENSUS_NEUTRAL_CASH_RS25",
+      "portfolio": {
+        "totalReturnPct": 199.1,
+        "annualizedReturnPct": 44.08,
+        "maxDrawdownPct": -17.93,
+        "sharpe": 1.438,
+        "trades": 126,
+        "winRatePct": 42.06,
+        "profitFactor": 2.734,
+        "portfolioSlots": 4,
+        "dateStart": "2023-11-17",
+        "dateEnd": "2026-12-30",
+        "buyFeesPctInitial": 6.5823,
+        "sellFeesPctInitial": 9.5732,
+        "totalFeesPctInitial": 16.1556
+      }
+    },
+    {
+      "variant": "ROTATION_CONSENSUS_NEUTRAL_CASH_RS35",
+      "portfolio": {
+        "totalReturnPct": 199.1,
+        "annualizedReturnPct": 44.08,
+        "maxDrawdownPct": -17.93,
+        "sharpe": 1.438,
+        "trades": 126,
+        "winRatePct": 42.06,
+        "profitFactor": 2.734,
+        "portfolioSlots": 4,
+        "dateStart": "2023-11-17",
+        "dateEnd": "2026-12-30",
+        "buyFeesPctInitial": 6.5823,
+        "sellFeesPctInitial": 9.5732,
+        "totalFeesPctInitial": 16.1556
+      }
+    },
+    {
+      "variant": "ROTATION_CONSENSUS_NEUTRAL_CASH_RS45",
+      "portfolio": {
+        "totalReturnPct": 199.1,
+        "annualizedReturnPct": 44.08,
+        "maxDrawdownPct": -17.93,
+        "sharpe": 1.438,
+        "trades": 126,
+        "winRatePct": 42.06,
+        "profitFactor": 2.734,
+        "portfolioSlots": 4,
+        "dateStart": "2023-11-17",
+        "dateEnd": "2026-12-30",
+        "buyFeesPctInitial": 6.5823,
+        "sellFeesPctInitial": 9.5732,
+        "totalFeesPctInitial": 16.1556
+      }
+    },
+    {
+      "variant": "ROTATION_CONSENSUS_NEUTRAL_CASH_RS55",
+      "portfolio": {
+        "totalReturnPct": 199.1,
+        "annualizedReturnPct": 44.08,
+        "maxDrawdownPct": -17.93,
+        "sharpe": 1.438,
+        "trades": 126,
+        "winRatePct": 42.06,
+        "profitFactor": 2.734,
+        "portfolioSlots": 4,
+        "dateStart": "2023-11-17",
+        "dateEnd": "2026-12-30",
+        "buyFeesPctInitial": 6.5823,
+        "sellFeesPctInitial": 9.5732,
+        "totalFeesPctInitial": 16.1556
       }
     }
   ],
