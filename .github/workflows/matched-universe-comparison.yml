@@ -2,9 +2,7 @@ name: Matched universe comparison
 on:
   push:
     paths:
-      - ".github/workflows/matched-universe-comparison.yml"
       - "scripts/matched_universe_comparison.py"
-      - "scripts/backtest_independent_100_stock.py"
       - "scripts/stock_sector_rotation_multiround.py"
   workflow_dispatch:
 permissions:
