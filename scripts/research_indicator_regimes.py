@@ -243,7 +243,10 @@ def main():
     if not audit.get("passed") or len(items)<50:
         raise RuntimeError("Indicator research blocked by stock data quality gate: "+json.dumps(audit,ensure_ascii=False))
     # Broad-index history is independently fetched and validated; legacy marketVane length is not a proxy.
-    expected_market_dates=[x.get("date") for x in market if x.get("date")]
+    # Use eligible stocks' actual trading calendar, not the legacy 588110/vane series,
+    # which can be stale and truncate broad-index regimes to an old year.
+    expected_market_dates=sorted({engine.normalize_market_date(bar.get("date"))
+        for item in items for bar in (item.get("history") or []) if bar.get("date")})
     broad_code,broad,broad_source=engine.fetch_broad_market_index(expected_market_dates)
     if len(broad)<700:
         raise RuntimeError("Broad-market index history below 700 certified sessions: "+str(len(broad)))
