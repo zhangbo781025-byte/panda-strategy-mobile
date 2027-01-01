@@ -1,1 +1,1 @@
-strict-sector-classification-2027-01-01
+strict-sector-walkforward-coststress-2027-01-01
