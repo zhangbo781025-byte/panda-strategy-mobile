@@ -10,9 +10,36 @@ ROOT=Path(__file__).resolve().parents[1]
 SEED=20270101
 OLD=json.loads((ROOT/"stock-pool.json").read_text(encoding="utf-8"))
 OLD_CODES={str(x["code"]).zfill(6) for x in OLD["items"]}
-OFFENSIVE=("C39","I63","I64","I65","半导体","元器件","光学光电子","通信设备","软件开发","计算机设备","消费电子","电子化学品","互联网服务","IT服务","游戏","通信服务")
-DEFENSIVE=("J66","货币金融服务","银行","保险","电力","公用事业","煤炭开采","石油和天然气开采","石油加工","天然气","港口","水上运输","铁路运输","道路运输","航空运输","高速公路","水务","环保","燃气")
+OFFENSIVE=("C39","计算机、通信和其他电子设备制造业",
+            "I63","电信、广播电视和卫星传输服务业","通信服务","通信设备",
+            "I64","互联网和相关服务业","互联网服务",
+            "I65","软件和信息技术服务业","软件开发","IT服务","游戏",
+            "半导体","元器件","光学光电子","计算机设备","消费电子","电子化学品")
+DEFENSIVE=("J66","货币金融服务","货币金融服务业","银行","银行业",
+           "保险","保险业","电力","电力、热力生产和供应业","公用事业",
+           "煤炭开采","煤炭开采和洗选业","石油和天然气开采","石油天然气开采业",
+           "石油加工","石油、煤炭及其他燃料加工业","天然气","港口","水上运输",
+           "铁路运输","道路运输","航空运输","高速公路","水务","环保","燃气")
 def norm(v): return str(v).strip()
+def industry_group(industry,sleeve):
+    if sleeve=="TECH":
+        rules=[
+          ("TECH_ELECTRONIC_MANUFACTURING",("C39","计算机、通信和其他电子设备制造业","半导体","元器件","光学光电子","消费电子")),
+          ("TECH_TELECOM",("I63","电信、广播电视和卫星传输服务业","通信服务","通信设备")),
+          ("TECH_INTERNET",("I64","互联网和相关服务业","互联网服务")),
+          ("TECH_SOFTWARE",("I65","软件和信息技术服务业","软件开发","IT服务","游戏"))
+        ]
+    else:
+        rules=[
+          ("DEF_BANK",("J66","货币金融服务","银行")),
+          ("DEF_INSURANCE",("保险",)),
+          ("DEF_POWER_UTILITIES",("电力","公用事业","水务","环保","燃气","天然气")),
+          ("DEF_ENERGY",("煤炭","石油","燃料")),
+          ("DEF_TRANSPORT",("港口","水上运输","铁路运输","道路运输","航空运输","高速公路"))
+        ]
+    for group,keywords in rules:
+        if any(k in industry for k in keywords): return group
+    return "TECH_OTHER" if sleeve=="TECH" else "DEF_OTHER"
 def reconnect():
     try: bs.logout()
     except Exception: pass
@@ -83,7 +110,7 @@ def main():
                 elif any(k in industry for k in DEFENSIVE): sleeve="DEF"
                 else: sleeve=None
                 if sleeve:
-                    grouped[sleeve].append(dict(item,industry=industry,industryStandard=standard,sleeve=sleeve))
+                    grouped[sleeve].append(dict(item,industry=industry,industryGroup=industry_group(industry,sleeve),industryStandard=standard,sleeve=sleeve))
             if industry_checked%50==0:
                 print(f"行业分类进度：已查{industry_checked}只，进攻候选{len(grouped['TECH'])}只，防御候选{len(grouped['DEF'])}只",flush=True)
             if len(grouped["TECH"])>=100 and len(grouped["DEF"])>=100:
@@ -155,8 +182,8 @@ def main():
             item["history"]=[b for b in item["history"] if b["date"]<=asof]
         poolout={"version":"independent-100-v2","seed":SEED,"asOf":asof,"count":100,"oldPoolCount":len(OLD_CODES),"oldPoolOverlap":0,
           "industryCandidatesChecked":industry_checked,"selectionMethod":"Seeded random candidate order; 50 TECH + 50 DEF; round-robin industry sampling capped at 20 per Baostock industry; minimum 3 industries per sleeve",
-          "classificationRules":{"TECH":list(OFFENSIVE),"DEF":list(DEFENSIVE),"excludedAmbiguous":["通用设备制造业","专用设备制造业","其他运输设备制造业","石油煤炭及其他燃料加工业","能源金属"],"maxPerIndustry":20,"minimumIndustriesPerSleeve":3,"industryCodeNotes":{"C39":"计算机、通信和其他电子设备制造业（宽口径，设行业数量上限）","I63":"电信、广播电视和卫星传输服务业","I64":"互联网和相关服务业","I65":"软件和信息技术服务业","J66":"货币金融服务业（银行）"}},
-          "items":[{k:x[k] for k in ("code","name","industry","industryStandard","sleeve")} for x in selected]}
+          "classificationRules":{"TECH":list(OFFENSIVE),"DEF":list(DEFENSIVE),"excludedAmbiguous":["通用设备制造业","专用设备制造业","其他运输设备制造业","石油煤炭及其他燃料加工业","能源金属"],"maxPerIndustry":20,"minimumIndustriesPerSleeve":3,"industryGroupNotes":{"TECH_ELECTRONIC_MANUFACTURING":"CSRC C39 remains a broad hardware/electronics bucket; chip and optical subsegments are not independently identified by this source","TECH_TELECOM":"I63 telecom transmission services","TECH_INTERNET":"I64 internet services","TECH_SOFTWARE":"I65 software and IT services"},"industryCodeNotes":{"C39":"计算机、通信和其他电子设备制造业（宽口径，设行业数量上限）","I63":"电信、广播电视和卫星传输服务业","I64":"互联网和相关服务业","I65":"软件和信息技术服务业","J66":"货币金融服务业（银行）"}},
+          "items":[{k:x[k] for k in ("code","name","industry","industryGroup","industryStandard","sleeve")} for x in selected]}
         dataout={"version":"independent-100-data-v2","ok":True,"asOf":asof,"poolCount":100,"valid":len(data),"fresh":len(data),"cached":0,"unavailable":[],"items":data}
         (ROOT/"independent-100-stock-pool.json").write_text(json.dumps(poolout,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
         (ROOT/"independent-100-stock-data.json").write_text(json.dumps(dataout,ensure_ascii=False,separators=(",",":"))+"\n",encoding="utf-8")
