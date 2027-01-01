@@ -1,0 +1,1329 @@
+{
+  "version": "stock-sector-rotation-multiround.1",
+  "generatedAt": "2027-01-01T02:38:37.494728+00:00",
+  "dataAsOf": "2026-12-30",
+  "universe": {
+    "requested": 88,
+    "eligible": 76,
+    "excluded": 12,
+    "errors": 0,
+    "tech": 30,
+    "defensive": 39,
+    "other": 7
+  },
+  "marketRegimes": {
+    "ma10": {
+      "bars": 807,
+      "start": "2023-08-31",
+      "end": "2026-12-30",
+      "days": {
+        "BULL": 343,
+        "BEAR": 330,
+        "SIDEWAYS": 124
+      }
+    },
+    "ma20": {
+      "bars": 807,
+      "start": "2023-08-31",
+      "end": "2026-12-30",
+      "days": {
+        "BULL": 365,
+        "BEAR": 332,
+        "SIDEWAYS": 90
+      }
+    },
+    "ma50": {
+      "bars": 807,
+      "start": "2023-08-31",
+      "end": "2026-12-30",
+      "days": {
+        "BULL": 388,
+        "BEAR": 314,
+        "SIDEWAYS": 55
+      }
+    }
+  },
+  "method": {
+    "entry": "V20 MA10 confirmation and original exits; next-session open execution",
+    "rotation": "588110 only: compare two consecutive closes with MA10/MA20/MA50 respectively; BULL permits TECH, BEAR permits DEF; compare MA10 neutral-state variants: all sectors, cash, or TECH+DEF; signal-day close, next-session open execution",
+    "crossSectionalRank": "Among same-day V20 entry candidates allowed by the regime, rank 45% 20-day + 55% 60-day momentum; trend confirmation breaks ties; no future data",
+    "variants": [
+      "V20_ALL",
+      "ROTATION_GATE",
+      "ROTATION_MA20_GATE",
+      "ROTATION_MA50_GATE",
+      "ROTATION_MA10_RS40",
+      "ROTATION_MA10_RS60",
+      "ROTATION_MA10_NEUTRAL_CASH",
+      "ROTATION_MA10_NEUTRAL_TECHDEF"
+    ],
+    "stockLevelVariants": [
+      "V20_ALL",
+      "ROTATION_GATE",
+      "ROTATION_RS_TOP25",
+      "ROTATION_RS_TOP40",
+      "ROTATION_RS_TOP60",
+      "ROTATION_RS_TREND_TOP40"
+    ],
+    "thresholds": [
+      0.25,
+      0.4,
+      0.6
+    ],
+    "rounds": [
+      "MA10 regime baseline",
+      "MA20 regime threshold",
+      "MA50 regime threshold",
+      "MA10 plus cross-sectional momentum top40/top60",
+      "MA10 neutral all/cash/tech+defensive"
+    ],
+    "selectionTiming": "All market state and momentum ranks use the confirmed signal-day close; next-session open execution; no future execution-day close is used",
+    "costModel": "Normal transaction cost only; buy and sell costs use the existing base configuration",
+    "aggregation": "Cross-stock median plus four-slot equal-capital portfolio on the common 588110 history window; research only",
+    "limitations": [
+      "Current selected-stock universe survivorship bias",
+      "Sector membership is fixed by current classification",
+      "Momentum ranks are within daily entry candidates, not a live investable pooled portfolio"
+    ]
+  },
+  "results": [
+    {
+      "variant": "V20_ALL",
+      "costMultiplier": 1.0,
+      "full": {
+        "stocks": 76,
+        "trades": 9044,
+        "median_totalReturnPct": 30.91,
+        "median_annualizedReturnPct": 3.58,
+        "median_maxDrawdownPct": -58.505,
+        "median_sharpe": 0.274,
+        "median_winRatePct": 35.545
+      }
+    },
+    {
+      "variant": "ROTATION_GATE",
+      "costMultiplier": 1.0,
+      "full": {
+        "stocks": 76,
+        "trades": 1259,
+        "median_totalReturnPct": 15.255,
+        "median_annualizedReturnPct": 0.85,
+        "median_maxDrawdownPct": -25.815,
+        "median_sharpe": 0.183,
+        "median_winRatePct": 38.46
+      }
+    },
+    {
+      "variant": "ROTATION_RS_TOP25",
+      "costMultiplier": 1.0,
+      "full": {
+        "stocks": 76,
+        "trades": 211,
+        "median_totalReturnPct": 0.0,
+        "median_annualizedReturnPct": 0.0,
+        "median_maxDrawdownPct": -11.06,
+        "median_sharpe": 0.028,
+        "median_winRatePct": 33.33
+      }
+    },
+    {
+      "variant": "ROTATION_RS_TOP40",
+      "costMultiplier": 1.0,
+      "full": {
+        "stocks": 76,
+        "trades": 395,
+        "median_totalReturnPct": 0.45,
+        "median_annualizedReturnPct": 0.025,
+        "median_maxDrawdownPct": -14.61,
+        "median_sharpe": 0.077,
+        "median_winRatePct": 33.33
+      }
+    },
+    {
+      "variant": "ROTATION_RS_TOP60",
+      "costMultiplier": 1.0,
+      "full": {
+        "stocks": 76,
+        "trades": 653,
+        "median_totalReturnPct": 6.615,
+        "median_annualizedReturnPct": 0.445,
+        "median_maxDrawdownPct": -20.34,
+        "median_sharpe": 0.123,
+        "median_winRatePct": 40.0
+      }
+    },
+    {
+      "variant": "ROTATION_RS_TREND_TOP40",
+      "costMultiplier": 1.0,
+      "full": {
+        "stocks": 76,
+        "trades": 287,
+        "median_totalReturnPct": 0.0,
+        "median_annualizedReturnPct": 0.0,
+        "median_maxDrawdownPct": -11.54,
+        "median_sharpe": 0.044,
+        "median_winRatePct": 33.33
+      }
+    }
+  ],
+  "portfolioResults": [
+    {
+      "variant": "V20_ALL",
+      "portfolio": {
+        "totalReturnPct": 218.19,
+        "annualizedReturnPct": 47.08,
+        "maxDrawdownPct": -27.77,
+        "sharpe": 1.339,
+        "trades": 273,
+        "winRatePct": 39.56,
+        "profitFactor": 1.763,
+        "portfolioSlots": 4,
+        "dateStart": "2023-11-17",
+        "dateEnd": "2026-12-30",
+        "buyFeesPctInitial": 17.4982,
+        "sellFeesPctInitial": 24.9006,
+        "totalFeesPctInitial": 42.3989
+      }
+    },
+    {
+      "variant": "ROTATION_GATE",
+      "portfolio": {
+        "totalReturnPct": 142.61,
+        "annualizedReturnPct": 34.37,
+        "maxDrawdownPct": -27.07,
+        "sharpe": 1.16,
+        "trades": 252,
+        "winRatePct": 40.08,
+        "profitFactor": 1.636,
+        "portfolioSlots": 4,
+        "dateStart": "2023-11-17",
+        "dateEnd": "2026-12-30",
+        "buyFeesPctInitial": 12.133,
+        "sellFeesPctInitial": 17.2504,
+        "totalFeesPctInitial": 29.3834
+      }
+    },
+    {
+      "variant": "ROTATION_MA20_GATE",
+      "portfolio": {
+        "totalReturnPct": 86.75,
+        "annualizedReturnPct": 23.15,
+        "maxDrawdownPct": -37.5,
+        "sharpe": 0.823,
+        "trades": 250,
+        "winRatePct": 40.8,
+        "profitFactor": 1.454,
+        "portfolioSlots": 4,
+        "dateStart": "2023-11-17",
+        "dateEnd": "2026-12-30",
+        "buyFeesPctInitial": 11.0217,
+        "sellFeesPctInitial": 15.5948,
+        "totalFeesPctInitial": 26.6165
+      }
+    },
+    {
+      "variant": "ROTATION_MA50_GATE",
+      "portfolio": {
+        "totalReturnPct": 101.79,
+        "annualizedReturnPct": 26.37,
+        "maxDrawdownPct": -32.71,
+        "sharpe": 0.879,
+        "trades": 256,
+        "winRatePct": 37.11,
+        "profitFactor": 1.463,
+        "portfolioSlots": 4,
+        "dateStart": "2023-11-17",
+        "dateEnd": "2026-12-30",
+        "buyFeesPctInitial": 11.9024,
+        "sellFeesPctInitial": 16.8554,
+        "totalFeesPctInitial": 28.7578
+      }
+    },
+    {
+      "variant": "ROTATION_MA10_RS40",
+      "portfolio": {
+        "totalReturnPct": 78.33,
+        "annualizedReturnPct": 21.27,
+        "maxDrawdownPct": -37.1,
+        "sharpe": 0.782,
+        "trades": 210,
+        "winRatePct": 35.71,
+        "profitFactor": 1.46,
+        "portfolioSlots": 4,
+        "dateStart": "2023-11-17",
+        "dateEnd": "2026-12-30",
+        "buyFeesPctInitial": 11.137,
+        "sellFeesPctInitial": 15.7417,
+        "totalFeesPctInitial": 26.8787
+      }
+    },
+    {
+      "variant": "ROTATION_MA10_RS60",
+      "portfolio": {
+        "totalReturnPct": 92.49,
+        "annualizedReturnPct": 24.4,
+        "maxDrawdownPct": -28.96,
+        "sharpe": 0.892,
+        "trades": 246,
+        "winRatePct": 36.18,
+        "profitFactor": 1.451,
+        "portfolioSlots": 4,
+        "dateStart": "2023-11-17",
+        "dateEnd": "2026-12-30",
+        "buyFeesPctInitial": 12.8555,
+        "sellFeesPctInitial": 18.1742,
+        "totalFeesPctInitial": 31.0297
+      }
+    },
+    {
+      "variant": "ROTATION_MA10_NEUTRAL_CASH",
+      "portfolio": {
+        "totalReturnPct": 121.86,
+        "annualizedReturnPct": 30.42,
+        "maxDrawdownPct": -26.28,
+        "sharpe": 1.058,
+        "trades": 232,
+        "winRatePct": 42.24,
+        "profitFactor": 1.599,
+        "portfolioSlots": 4,
+        "dateStart": "2023-11-17",
+        "dateEnd": "2026-12-30",
+        "buyFeesPctInitial": 10.3466,
+        "sellFeesPctInitial": 14.7109,
+        "totalFeesPctInitial": 25.0575
+      }
+    },
+    {
+      "variant": "ROTATION_MA10_NEUTRAL_TECHDEF",
+      "portfolio": {
+        "totalReturnPct": 129.6,
+        "annualizedReturnPct": 31.92,
+        "maxDrawdownPct": -26.84,
+        "sharpe": 1.097,
+        "trades": 250,
+        "winRatePct": 40.0,
+        "profitFactor": 1.628,
+        "portfolioSlots": 4,
+        "dateStart": "2023-11-17",
+        "dateEnd": "2026-12-30",
+        "buyFeesPctInitial": 11.6695,
+        "sellFeesPctInitial": 16.5781,
+        "totalFeesPctInitial": 28.2476
+      }
+    }
+  ],
+  "errors": [],
+  "stockAudit": [
+    {
+      "code": "601628",
+      "status": "ELIGIBLE",
+      "bars": 4846,
+      "reasons": []
+    },
+    {
+      "code": "601601",
+      "status": "EXCLUDED",
+      "bars": 4526,
+      "reasons": [
+        "invalid_ohlc"
+      ]
+    },
+    {
+      "code": "601318",
+      "status": "EXCLUDED",
+      "bars": 3642,
+      "reasons": [
+        "invalid_ohlc"
+      ]
+    },
+    {
+      "code": "601225",
+      "status": "ELIGIBLE",
+      "bars": 3142,
+      "reasons": []
+    },
+    {
+      "code": "600905",
+      "status": "ELIGIBLE",
+      "bars": 1349,
+      "reasons": []
+    },
+    {
+      "code": "600050",
+      "status": "ELIGIBLE",
+      "bars": 5745,
+      "reasons": []
+    },
+    {
+      "code": "600886",
+      "status": "ELIGIBLE",
+      "bars": 7227,
+      "reasons": []
+    },
+    {
+      "code": "000983",
+      "status": "ELIGIBLE",
+      "bars": 6351,
+      "reasons": []
+    },
+    {
+      "code": "600015",
+      "status": "ELIGIBLE",
+      "bars": 5560,
+      "reasons": []
+    },
+    {
+      "code": "600036",
+      "status": "ELIGIBLE",
+      "bars": 5932,
+      "reasons": []
+    },
+    {
+      "code": "601898",
+      "status": "ELIGIBLE",
+      "bars": 4584,
+      "reasons": []
+    },
+    {
+      "code": "603019",
+      "status": "ELIGIBLE",
+      "bars": 2928,
+      "reasons": []
+    },
+    {
+      "code": "688041",
+      "status": "ELIGIBLE",
+      "bars": 1053,
+      "reasons": []
+    },
+    {
+      "code": "000651",
+      "status": "ELIGIBLE",
+      "bars": 7081,
+      "reasons": []
+    },
+    {
+      "code": "601398",
+      "status": "ELIGIBLE",
+      "bars": 4883,
+      "reasons": []
+    },
+    {
+      "code": "601288",
+      "status": "ELIGIBLE",
+      "bars": 3995,
+      "reasons": []
+    },
+    {
+      "code": "000858",
+      "status": "ELIGIBLE",
+      "bars": 6819,
+      "reasons": []
+    },
+    {
+      "code": "601528",
+      "status": "ELIGIBLE",
+      "bars": 1339,
+      "reasons": []
+    },
+    {
+      "code": "601988",
+      "status": "EXCLUDED",
+      "bars": 4081,
+      "reasons": [
+        "invalid_ohlc"
+      ]
+    },
+    {
+      "code": "000568",
+      "status": "ELIGIBLE",
+      "bars": 7807,
+      "reasons": []
+    },
+    {
+      "code": "600887",
+      "status": "ELIGIBLE",
+      "bars": 7368,
+      "reasons": []
+    },
+    {
+      "code": "601088",
+      "status": "EXCLUDED",
+      "bars": 3165,
+      "reasons": [
+        "invalid_ohlc"
+      ]
+    },
+    {
+      "code": "601939",
+      "status": "EXCLUDED",
+      "bars": 3360,
+      "reasons": [
+        "invalid_ohlc"
+      ]
+    },
+    {
+      "code": "601187",
+      "status": "ELIGIBLE",
+      "bars": 1501,
+      "reasons": []
+    },
+    {
+      "code": "600348",
+      "status": "ELIGIBLE",
+      "bars": 5624,
+      "reasons": []
+    },
+    {
+      "code": "000157",
+      "status": "ELIGIBLE",
+      "bars": 6223,
+      "reasons": []
+    },
+    {
+      "code": "600039",
+      "status": "ELIGIBLE",
+      "bars": 5628,
+      "reasons": []
+    },
+    {
+      "code": "600900",
+      "status": "ELIGIBLE",
+      "bars": 5192,
+      "reasons": []
+    },
+    {
+      "code": "601728",
+      "status": "ELIGIBLE",
+      "bars": 1299,
+      "reasons": []
+    },
+    {
+      "code": "600938",
+      "status": "ELIGIBLE",
+      "bars": 1140,
+      "reasons": []
+    },
+    {
+      "code": "600011",
+      "status": "EXCLUDED",
+      "bars": 5706,
+      "reasons": [
+        "invalid_ohlc"
+      ]
+    },
+    {
+      "code": "601857",
+      "status": "ELIGIBLE",
+      "bars": 4648,
+      "reasons": []
+    },
+    {
+      "code": "600795",
+      "status": "ELIGIBLE",
+      "bars": 7050,
+      "reasons": []
+    },
+    {
+      "code": "601668",
+      "status": "EXCLUDED",
+      "bars": 3269,
+      "reasons": [
+        "invalid_ohlc"
+      ]
+    },
+    {
+      "code": "600025",
+      "status": "ELIGIBLE",
+      "bars": 2194,
+      "reasons": []
+    },
+    {
+      "code": "600941",
+      "status": "ELIGIBLE",
+      "bars": 1209,
+      "reasons": []
+    },
+    {
+      "code": "000552",
+      "status": "EXCLUDED",
+      "bars": 6654,
+      "reasons": [
+        "invalid_ohlc"
+      ]
+    },
+    {
+      "code": "600740",
+      "status": "EXCLUDED",
+      "bars": 7148,
+      "reasons": [
+        "invalid_ohlc"
+      ]
+    },
+    {
+      "code": "688036",
+      "status": "ELIGIBLE",
+      "bars": 1758,
+      "reasons": []
+    },
+    {
+      "code": "603296",
+      "status": "ELIGIBLE",
+      "bars": 824,
+      "reasons": []
+    },
+    {
+      "code": "002475",
+      "status": "ELIGIBLE",
+      "bars": 3927,
+      "reasons": []
+    },
+    {
+      "code": "601319",
+      "status": "ELIGIBLE",
+      "bars": 1971,
+      "reasons": []
+    },
+    {
+      "code": "601336",
+      "status": "ELIGIBLE",
+      "bars": 3625,
+      "reasons": []
+    },
+    {
+      "code": "601658",
+      "status": "ELIGIBLE",
+      "bars": 1712,
+      "reasons": []
+    },
+    {
+      "code": "002736",
+      "status": "ELIGIBLE",
+      "bars": 2901,
+      "reasons": []
+    },
+    {
+      "code": "601229",
+      "status": "ELIGIBLE",
+      "bars": 2460,
+      "reasons": []
+    },
+    {
+      "code": "601825",
+      "status": "ELIGIBLE",
+      "bars": 1300,
+      "reasons": []
+    },
+    {
+      "code": "600930",
+      "status": "ELIGIBLE",
+      "bars": 356,
+      "reasons": []
+    },
+    {
+      "code": "601868",
+      "status": "ELIGIBLE",
+      "bars": 1274,
+      "reasons": []
+    },
+    {
+      "code": "601138",
+      "status": "ELIGIBLE",
+      "bars": 2079,
+      "reasons": []
+    },
+    {
+      "code": "688017",
+      "status": "ELIGIBLE",
+      "bars": 1537,
+      "reasons": []
+    },
+    {
+      "code": "300604",
+      "status": "ELIGIBLE",
+      "bars": 2349,
+      "reasons": []
+    },
+    {
+      "code": "688012",
+      "status": "ELIGIBLE",
+      "bars": 1798,
+      "reasons": []
+    },
+    {
+      "code": "688008",
+      "status": "ELIGIBLE",
+      "bars": 1807,
+      "reasons": []
+    },
+    {
+      "code": "603501",
+      "status": "ELIGIBLE",
+      "bars": 2177,
+      "reasons": []
+    },
+    {
+      "code": "002371",
+      "status": "ELIGIBLE",
+      "bars": 3999,
+      "reasons": []
+    },
+    {
+      "code": "002938",
+      "status": "ELIGIBLE",
+      "bars": 2008,
+      "reasons": []
+    },
+    {
+      "code": "601699",
+      "status": "ELIGIBLE",
+      "bars": 4892,
+      "reasons": []
+    },
+    {
+      "code": "601991",
+      "status": "ELIGIBLE",
+      "bars": 4827,
+      "reasons": []
+    },
+    {
+      "code": "600985",
+      "status": "ELIGIBLE",
+      "bars": 5232,
+      "reasons": []
+    },
+    {
+      "code": "002049",
+      "status": "ELIGIBLE",
+      "bars": 4903,
+      "reasons": []
+    },
+    {
+      "code": "003816",
+      "status": "ELIGIBLE",
+      "bars": 1782,
+      "reasons": []
+    },
+    {
+      "code": "601985",
+      "status": "ELIGIBLE",
+      "bars": 2810,
+      "reasons": []
+    },
+    {
+      "code": "600674",
+      "status": "ELIGIBLE",
+      "bars": 7901,
+      "reasons": []
+    },
+    {
+      "code": "000725",
+      "status": "ELIGIBLE",
+      "bars": 6169,
+      "reasons": []
+    },
+    {
+      "code": "000723",
+      "status": "ELIGIBLE",
+      "bars": 6612,
+      "reasons": []
+    },
+    {
+      "code": "600066",
+      "status": "ELIGIBLE",
+      "bars": 7098,
+      "reasons": []
+    },
+    {
+      "code": "300476",
+      "status": "EXCLUDED",
+      "bars": 2805,
+      "reasons": [
+        "not_current_common_session"
+      ]
+    },
+    {
+      "code": "300408",
+      "status": "ELIGIBLE",
+      "bars": 2926,
+      "reasons": []
+    },
+    {
+      "code": "002384",
+      "status": "ELIGIBLE",
+      "bars": 3852,
+      "reasons": []
+    },
+    {
+      "code": "300394",
+      "status": "ELIGIBLE",
+      "bars": 2869,
+      "reasons": []
+    },
+    {
+      "code": "300502",
+      "status": "ELIGIBLE",
+      "bars": 2631,
+      "reasons": []
+    },
+    {
+      "code": "301308",
+      "status": "ELIGIBLE",
+      "bars": 1068,
+      "reasons": []
+    },
+    {
+      "code": "688005",
+      "status": "ELIGIBLE",
+      "bars": 1803,
+      "reasons": []
+    },
+    {
+      "code": "688002",
+      "status": "ELIGIBLE",
+      "bars": 1807,
+      "reasons": []
+    },
+    {
+      "code": "688001",
+      "status": "ELIGIBLE",
+      "bars": 1807,
+      "reasons": []
+    },
+    {
+      "code": "688981",
+      "status": "ELIGIBLE",
+      "bars": 1562,
+      "reasons": []
+    },
+    {
+      "code": "688256",
+      "status": "ELIGIBLE",
+      "bars": 1566,
+      "reasons": []
+    },
+    {
+      "code": "000100",
+      "status": "EXCLUDED",
+      "bars": 4926,
+      "reasons": [
+        "invalid_ohlc"
+      ]
+    },
+    {
+      "code": "300433",
+      "status": "ELIGIBLE",
+      "bars": 2843,
+      "reasons": []
+    },
+    {
+      "code": "300115",
+      "status": "ELIGIBLE",
+      "bars": 3929,
+      "reasons": []
+    },
+    {
+      "code": "601869",
+      "status": "ELIGIBLE",
+      "bars": 2050,
+      "reasons": []
+    },
+    {
+      "code": "002241",
+      "status": "ELIGIBLE",
+      "bars": 4492,
+      "reasons": []
+    },
+    {
+      "code": "600498",
+      "status": "EXCLUDED",
+      "bars": 5499,
+      "reasons": [
+        "invalid_ohlc"
+      ]
+    },
+    {
+      "code": "001376",
+      "status": "ELIGIBLE",
+      "bars": 767,
+      "reasons": []
+    },
+    {
+      "code": "600522",
+      "status": "ELIGIBLE",
+      "bars": 5741,
+      "reasons": []
+    },
+    {
+      "code": "300164",
+      "status": "ELIGIBLE",
+      "bars": 3570,
+      "reasons": []
+    },
+    {
+      "code": "000993",
+      "status": "ELIGIBLE",
+      "bars": 6323,
+      "reasons": []
+    }
+  ],
+  "calculationAudit": [
+    {
+      "code": "601628",
+      "status": "ELIGIBLE",
+      "sector": "DEF",
+      "bars": 4846
+    },
+    {
+      "code": "601225",
+      "status": "ELIGIBLE",
+      "sector": "DEF",
+      "bars": 3142
+    },
+    {
+      "code": "600905",
+      "status": "ELIGIBLE",
+      "sector": "DEF",
+      "bars": 1349
+    },
+    {
+      "code": "600050",
+      "status": "ELIGIBLE",
+      "sector": "DEF",
+      "bars": 5745
+    },
+    {
+      "code": "600886",
+      "status": "ELIGIBLE",
+      "sector": "DEF",
+      "bars": 7227
+    },
+    {
+      "code": "000983",
+      "status": "ELIGIBLE",
+      "sector": "DEF",
+      "bars": 6351
+    },
+    {
+      "code": "600015",
+      "status": "ELIGIBLE",
+      "sector": "DEF",
+      "bars": 5560
+    },
+    {
+      "code": "600036",
+      "status": "ELIGIBLE",
+      "sector": "DEF",
+      "bars": 5932
+    },
+    {
+      "code": "601898",
+      "status": "ELIGIBLE",
+      "sector": "DEF",
+      "bars": 4584
+    },
+    {
+      "code": "603019",
+      "status": "ELIGIBLE",
+      "sector": "TECH",
+      "bars": 2928
+    },
+    {
+      "code": "688041",
+      "status": "ELIGIBLE",
+      "sector": "TECH",
+      "bars": 1053
+    },
+    {
+      "code": "000651",
+      "status": "ELIGIBLE",
+      "sector": "OTHER",
+      "bars": 7081
+    },
+    {
+      "code": "601398",
+      "status": "ELIGIBLE",
+      "sector": "DEF",
+      "bars": 4883
+    },
+    {
+      "code": "601288",
+      "status": "ELIGIBLE",
+      "sector": "DEF",
+      "bars": 3995
+    },
+    {
+      "code": "000858",
+      "status": "ELIGIBLE",
+      "sector": "OTHER",
+      "bars": 6819
+    },
+    {
+      "code": "601528",
+      "status": "ELIGIBLE",
+      "sector": "DEF",
+      "bars": 1339
+    },
+    {
+      "code": "000568",
+      "status": "ELIGIBLE",
+      "sector": "OTHER",
+      "bars": 7807
+    },
+    {
+      "code": "600887",
+      "status": "ELIGIBLE",
+      "sector": "OTHER",
+      "bars": 7368
+    },
+    {
+      "code": "601187",
+      "status": "ELIGIBLE",
+      "sector": "DEF",
+      "bars": 1501
+    },
+    {
+      "code": "600348",
+      "status": "ELIGIBLE",
+      "sector": "DEF",
+      "bars": 5624
+    },
+    {
+      "code": "000157",
+      "status": "ELIGIBLE",
+      "sector": "OTHER",
+      "bars": 6223
+    },
+    {
+      "code": "600039",
+      "status": "ELIGIBLE",
+      "sector": "DEF",
+      "bars": 5628
+    },
+    {
+      "code": "600900",
+      "status": "ELIGIBLE",
+      "sector": "DEF",
+      "bars": 5192
+    },
+    {
+      "code": "601728",
+      "status": "ELIGIBLE",
+      "sector": "DEF",
+      "bars": 1299
+    },
+    {
+      "code": "600938",
+      "status": "ELIGIBLE",
+      "sector": "DEF",
+      "bars": 1140
+    },
+    {
+      "code": "601857",
+      "status": "ELIGIBLE",
+      "sector": "DEF",
+      "bars": 4648
+    },
+    {
+      "code": "600795",
+      "status": "ELIGIBLE",
+      "sector": "DEF",
+      "bars": 7050
+    },
+    {
+      "code": "600025",
+      "status": "ELIGIBLE",
+      "sector": "DEF",
+      "bars": 2194
+    },
+    {
+      "code": "600941",
+      "status": "ELIGIBLE",
+      "sector": "DEF",
+      "bars": 1209
+    },
+    {
+      "code": "688036",
+      "status": "ELIGIBLE",
+      "sector": "TECH",
+      "bars": 1758
+    },
+    {
+      "code": "603296",
+      "status": "ELIGIBLE",
+      "sector": "TECH",
+      "bars": 824
+    },
+    {
+      "code": "002475",
+      "status": "ELIGIBLE",
+      "sector": "TECH",
+      "bars": 3927
+    },
+    {
+      "code": "601319",
+      "status": "ELIGIBLE",
+      "sector": "DEF",
+      "bars": 1971
+    },
+    {
+      "code": "601336",
+      "status": "ELIGIBLE",
+      "sector": "DEF",
+      "bars": 3625
+    },
+    {
+      "code": "601658",
+      "status": "ELIGIBLE",
+      "sector": "DEF",
+      "bars": 1712
+    },
+    {
+      "code": "002736",
+      "status": "ELIGIBLE",
+      "sector": "OTHER",
+      "bars": 2901
+    },
+    {
+      "code": "601229",
+      "status": "ELIGIBLE",
+      "sector": "DEF",
+      "bars": 2460
+    },
+    {
+      "code": "601825",
+      "status": "ELIGIBLE",
+      "sector": "DEF",
+      "bars": 1300
+    },
+    {
+      "code": "600930",
+      "status": "ELIGIBLE",
+      "sector": "DEF",
+      "bars": 356
+    },
+    {
+      "code": "601868",
+      "status": "ELIGIBLE",
+      "sector": "DEF",
+      "bars": 1274
+    },
+    {
+      "code": "601138",
+      "status": "ELIGIBLE",
+      "sector": "TECH",
+      "bars": 2079
+    },
+    {
+      "code": "688017",
+      "status": "ELIGIBLE",
+      "sector": "TECH",
+      "bars": 1537
+    },
+    {
+      "code": "300604",
+      "status": "ELIGIBLE",
+      "sector": "TECH",
+      "bars": 2349
+    },
+    {
+      "code": "688012",
+      "status": "ELIGIBLE",
+      "sector": "TECH",
+      "bars": 1798
+    },
+    {
+      "code": "688008",
+      "status": "ELIGIBLE",
+      "sector": "TECH",
+      "bars": 1807
+    },
+    {
+      "code": "603501",
+      "status": "ELIGIBLE",
+      "sector": "TECH",
+      "bars": 2177
+    },
+    {
+      "code": "002371",
+      "status": "ELIGIBLE",
+      "sector": "TECH",
+      "bars": 3999
+    },
+    {
+      "code": "002938",
+      "status": "ELIGIBLE",
+      "sector": "TECH",
+      "bars": 2008
+    },
+    {
+      "code": "601699",
+      "status": "ELIGIBLE",
+      "sector": "DEF",
+      "bars": 4892
+    },
+    {
+      "code": "601991",
+      "status": "ELIGIBLE",
+      "sector": "DEF",
+      "bars": 4827
+    },
+    {
+      "code": "600985",
+      "status": "ELIGIBLE",
+      "sector": "DEF",
+      "bars": 5232
+    },
+    {
+      "code": "002049",
+      "status": "ELIGIBLE",
+      "sector": "TECH",
+      "bars": 4903
+    },
+    {
+      "code": "003816",
+      "status": "ELIGIBLE",
+      "sector": "DEF",
+      "bars": 1782
+    },
+    {
+      "code": "601985",
+      "status": "ELIGIBLE",
+      "sector": "DEF",
+      "bars": 2810
+    },
+    {
+      "code": "600674",
+      "status": "ELIGIBLE",
+      "sector": "DEF",
+      "bars": 7901
+    },
+    {
+      "code": "000725",
+      "status": "ELIGIBLE",
+      "sector": "TECH",
+      "bars": 6169
+    },
+    {
+      "code": "000723",
+      "status": "ELIGIBLE",
+      "sector": "DEF",
+      "bars": 6612
+    },
+    {
+      "code": "600066",
+      "status": "ELIGIBLE",
+      "sector": "OTHER",
+      "bars": 7098
+    },
+    {
+      "code": "300408",
+      "status": "ELIGIBLE",
+      "sector": "TECH",
+      "bars": 2926
+    },
+    {
+      "code": "002384",
+      "status": "ELIGIBLE",
+      "sector": "TECH",
+      "bars": 3852
+    },
+    {
+      "code": "300394",
+      "status": "ELIGIBLE",
+      "sector": "TECH",
+      "bars": 2869
+    },
+    {
+      "code": "300502",
+      "status": "ELIGIBLE",
+      "sector": "TECH",
+      "bars": 2631
+    },
+    {
+      "code": "301308",
+      "status": "ELIGIBLE",
+      "sector": "TECH",
+      "bars": 1068
+    },
+    {
+      "code": "688005",
+      "status": "ELIGIBLE",
+      "sector": "TECH",
+      "bars": 1803
+    },
+    {
+      "code": "688002",
+      "status": "ELIGIBLE",
+      "sector": "TECH",
+      "bars": 1807
+    },
+    {
+      "code": "688001",
+      "status": "ELIGIBLE",
+      "sector": "TECH",
+      "bars": 1807
+    },
+    {
+      "code": "688981",
+      "status": "ELIGIBLE",
+      "sector": "TECH",
+      "bars": 1562
+    },
+    {
+      "code": "688256",
+      "status": "ELIGIBLE",
+      "sector": "TECH",
+      "bars": 1566
+    },
+    {
+      "code": "300433",
+      "status": "ELIGIBLE",
+      "sector": "TECH",
+      "bars": 2843
+    },
+    {
+      "code": "300115",
+      "status": "ELIGIBLE",
+      "sector": "TECH",
+      "bars": 3929
+    },
+    {
+      "code": "601869",
+      "status": "ELIGIBLE",
+      "sector": "TECH",
+      "bars": 2050
+    },
+    {
+      "code": "002241",
+      "status": "ELIGIBLE",
+      "sector": "TECH",
+      "bars": 4492
+    },
+    {
+      "code": "001376",
+      "status": "ELIGIBLE",
+      "sector": "DEF",
+      "bars": 767
+    },
+    {
+      "code": "600522",
+      "status": "ELIGIBLE",
+      "sector": "TECH",
+      "bars": 5741
+    },
+    {
+      "code": "300164",
+      "status": "ELIGIBLE",
+      "sector": "DEF",
+      "bars": 3570
+    },
+    {
+      "code": "000993",
+      "status": "ELIGIBLE",
+      "sector": "DEF",
+      "bars": 6323
+    }
+  ],
+  "status": "RESEARCH_ONLY"
+}
