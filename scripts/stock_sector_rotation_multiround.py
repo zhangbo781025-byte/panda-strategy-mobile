@@ -72,13 +72,14 @@ def run_portfolio(prepared, labels_by_period, ranks_by_weight, consensus_ranks_b
     rank_cutoff=rank_exit_cutoff(variant)
     cash=1.0; positions={}; pending_exit=set(); equity=[]; trade_returns=[]
     buy_fees=0.0; sell_fees=0.0
+    market_prev={date(dates[i]):date(dates[i-1]) for i in range(1,len(dates))}
     for day in dates:
         sold_today=set()
         # Confirmed MA10 exits execute at the next session open.
         for code in list(positions):
             p=prepared[code]
             exit_signal=(day in p["sell"] or code in pending_exit)
-            signal_day=p.get("prevDate",{}).get(day)
+            signal_day=market_prev.get(date(day))
             state=labels.get(signal_day,"UNKNOWN") if signal_day else "UNKNOWN"
             sector=p["sector"]
             if exit_regime and ((state=="BULL" and sector!="TECH") or (state=="BEAR" and sector!="DEF") or (state=="SIDEWAYS" and "NEUTRAL_CASH" in variant)):
