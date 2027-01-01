@@ -56,7 +56,8 @@ def fetch_broad_market_index(expected_dates=None):
                 symbol = "sh." + code
                 rs = bs.query_history_k_data_plus(
                     symbol, "date,code,open,high,low,close,volume,amount,pctChg",
-                    start_date="2018-01-01", end_date=dt.date.today().isoformat(),
+                    start_date=min(expected) if expected else "2018-01-01",
+                    end_date=dt.date.today().isoformat(),
                     frequency="d", adjustflag="3"
                 )
                 if rs.error_code != "0":
