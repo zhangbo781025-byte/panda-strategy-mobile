@@ -124,7 +124,20 @@ def main():
         # Query only a bounded randomized sample, rather than requesting industry for every listed company.
         grouped={"TECH":[],"DEF":[]}
         industry_checked=0
-        for item in candidates:
+        progress_path=ROOT/"independent-100-stock-pool-progress.json"
+        start_candidate=0
+        if progress_path.exists():
+            try:
+                saved=json.loads(progress_path.read_text(encoding="utf-8"))
+                if saved.get("seed")==SEED and saved.get("phase")=="industry":
+                    grouped=saved.get("grouped",grouped)
+                    industry_checked=int(saved.get("industryChecked",0))
+                    start_candidate=int(saved.get("nextCandidate",0))
+                    print(f"恢复行业分类断点：从候选{start_candidate+1}/{len(candidates)}继续，已认证{industry_checked}只",flush=True)
+            except Exception as exc:
+                print(f"忽略损坏的行业分类断点：{exc}",flush=True)
+        for candidate_index,item in enumerate(candidates):
+            if candidate_index < start_candidate: continue
             code=item["code"]
             full=("sh." if code.startswith(("6","9")) else "sz.")+code
             def read_industry():
@@ -154,8 +167,9 @@ def main():
                 else: sleeve=None
                 if sleeve:
                     grouped[sleeve].append(dict(item,industry=industry,industryGroup=industry_group(industry,sleeve),industryStandard=standard,sleeve=sleeve))
-            if industry_checked%50==0:
+            if industry_checked%10==0:
                 print(f"行业分类进度：已查{industry_checked}只，进攻候选{len(grouped['TECH'])}只，防御候选{len(grouped['DEF'])}只",flush=True)
+                progress_path.write_text(json.dumps({"seed":SEED,"phase":"industry","nextCandidate":candidate_index+1,"industryChecked":industry_checked,"grouped":grouped},ensure_ascii=False),encoding="utf-8")
             if len(grouped["TECH"])>=100 and len(grouped["DEF"])>=100:
                 break
         if len(grouped["TECH"])<50 or len(grouped["DEF"])<50:
@@ -219,7 +233,21 @@ def main():
         print("阶段2/3：下载100只股票历史行情（2018年起），逐只显示进度",flush=True)
         data=[]; rejected=[]
         end=date.today().isoformat()
+        saved_history={}
+        if progress_path.exists():
+            try:
+                saved=json.loads(progress_path.read_text(encoding="utf-8"))
+                if saved.get("seed")==SEED and saved.get("phase")=="history" and saved.get("selectedCodes")==[x["code"] for x in selected]:
+                    saved_history={x["code"]:x for x in saved.get("data",[])}
+                    rejected=list(saved.get("rejected",[]))
+                    print(f"恢复历史行情断点：已缓存{len(saved_history)}只，已记录不合格{len(rejected)}只",flush=True)
+            except Exception as exc:
+                print(f"忽略损坏的历史行情断点：{exc}",flush=True)
         for n,item in enumerate(selected,1):
+            if item["code"] in saved_history:
+                data.append(saved_history[item["code"]])
+                print(f"历史行情进度：{n}/100，恢复缓存{len(data)}，不合格{len(rejected)}，当前{item['code']}",flush=True)
+                continue
             code=item["code"]
             full=("sh." if code.startswith(("6","9")) else "sz.")+code
             def read_history():
@@ -246,6 +274,8 @@ def main():
             else:
                 data.append(dict(item,adjustment="前复权",history=rows))
             print(f"历史行情进度：{n}/100，成功{len(data)}，不合格{len(rejected)}，当前{code} {last or '无数据'}",flush=True)
+            if n%5==0 or n==100:
+                progress_path.write_text(json.dumps({"seed":SEED,"phase":"history","selectedCodes":[x["code"] for x in selected],"data":data,"rejected":rejected},ensure_ascii=False,separators=(",",":")),encoding="utf-8")
         if rejected:
             raise RuntimeError("History certification failed: "+json.dumps(rejected,ensure_ascii=False))
         asof=min(x["history"][-1]["date"] for x in data)
