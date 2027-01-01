@@ -91,12 +91,26 @@ def main():
     def_result=rot.run_portfolio({k:v for k,v in prepared.items() if k in defensive},labels_by_period,ranks_by_weight,consensus_ranks,filt,VARIANT,dates)
     # Discovery grid only: these variants are not eligible for production until untouched
     # walk-forward folds and cost/slippage stress tests pass.
+    # Chronological holdout: first 70% is discovery; final 30% is untouched validation.
+    split=max(1,min(len(dates)-1,int(len(dates)*0.70)))
+    discovery_dates=dates[:split]
+    holdout_dates=dates[split:]
     grid=[]
+    original_costs=(base.BUY_COST,base.SELL_COST)
     for threshold in (45,48,50,52,54,56,58,60,62,65,70):
         for weight in (30,45):
             variant=f"ROTATION_CONSENSUS_B60_NEUTRAL_CASH_RS{threshold}_W{weight}"
-            result=rot.run_portfolio(prepared,labels_by_period,ranks_by_weight,consensus_ranks,filt,variant,dates)
-            grid.append({"variant":variant,**result})
+            full=rot.run_portfolio(prepared,labels_by_period,ranks_by_weight,consensus_ranks,filt,variant,dates)
+            discovery=rot.run_portfolio(prepared,labels_by_period,ranks_by_weight,consensus_ranks,filt,variant,discovery_dates)
+            holdout=rot.run_portfolio(prepared,labels_by_period,ranks_by_weight,consensus_ranks,filt,variant,holdout_dates)
+            stress=[]
+            for multiplier in (1.0,1.5,2.0):
+                base.BUY_COST=original_costs[0]*multiplier
+                base.SELL_COST=original_costs[1]*multiplier
+                stress.append({"costMultiplier":multiplier,**rot.run_portfolio(prepared,labels_by_period,ranks_by_weight,consensus_ranks,filt,variant,holdout_dates)})
+            base.BUY_COST,base.SELL_COST=original_costs
+            grid.append({"variant":variant,"fullSample":full,"discovery70":discovery,"holdout30":holdout,"holdoutCostStress":stress})
+    base.BUY_COST,base.SELL_COST=original_costs
     sector_audit={}
     for item in pool["items"]:
         key=f'{item["sleeve"]}|{item["industry"]}'
@@ -106,6 +120,7 @@ def main():
       "window":{"start":dates[0],"end":dates[-1],"sessions":len(dates)},
       "strategy":{"variant":VARIANT,"entryExit":"V20 MA10 confirmation; next-session open","regime":"588110 MA10 and independent 100-stock breadth must agree; 60/40 thresholds; otherwise sideways cash","rank":"20d/60d momentum 30/70; top 56 percentile within active sleeve","costModel":"base BUY_COST and SELL_COST; same as round 12"},
       "comparisons":{"V20_ALL":base_result,"ROUND12_CANDIDATE":candidate,"TECH_ONLY":tech_result,"DEFENSIVE_ONLY":def_result},
+      "walkForward":{"method":"chronological 70% discovery / final 30% untouched holdout","discoveryEnd":discovery_dates[-1],"holdoutStart":holdout_dates[0],"holdoutEnd":holdout_dates[-1],"sessions":{"discovery":len(discovery_dates),"holdout":len(holdout_dates)},"costStressMultipliers":[1.0,1.5,2.0]},
       "discoveryGrid":grid,
       "sectorClassificationAudit":sector_audit,
       "regimeAudit":{"588110":regime_audit,"breadth":breadth_audit,"consensus":consensus_audit},
