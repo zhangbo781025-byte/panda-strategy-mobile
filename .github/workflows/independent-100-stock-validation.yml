@@ -1,0 +1,44 @@
+name: Independent 100-stock pool build and certification
+on:
+  push:
+    paths:
+      - "scripts/build_independent_100_stock_pool.py"
+      - "independent-100-stock-pool-trigger.txt"
+      - ".github/workflows/independent-100-stock-validation.yml"
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: panda-independent-100-stock
+  cancel-in-progress: false
+jobs:
+  build-pool:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install market data clients
+        run: python -m pip install --disable-pip-version-check akshare baostock
+      - name: Build independent pool and download certified histories
+        run: python scripts/build_independent_100_stock_pool.py
+      - name: Validate output and publish research inputs
+        run: |
+          python - <<'PY'
+          import json
+          p=json.load(open("independent-100-stock-pool.json",encoding="utf-8"))
+          d=json.load(open("independent-100-stock-data.json",encoding="utf-8"))
+          old=json.load(open("stock-pool.json",encoding="utf-8"))
+          a={x["code"] for x in p["items"]}; b={x["code"] for x in old["items"]}
+          assert len(a)==100 and len(a&b)==0 and sum(x["sleeve"]=="TECH" for x in p["items"])==50 and sum(x["sleeve"]=="DEF" for x in p["items"])==50
+          assert d["ok"] and d["valid"]==100 and d["fresh"]==100 and not d["unavailable"]
+          print("PASS: independent 100, 50 TECH + 50 DEF, zero overlap; histories certified")
+          PY
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add independent-100-stock-pool.json independent-100-stock-data.json
+          git diff --cached --quiet && exit 0
+          git commit -m "Build and certify independent 100-stock research universe"
+          git push origin HEAD:main
