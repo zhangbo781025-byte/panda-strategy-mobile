@@ -41,8 +41,25 @@ def walk_forward(prepared, labels_by_period, ranks_by_weight, consensus_ranks, f
         # Use three pre-registered rotation policies to avoid dependence on
         # a single exit rule when building the shortlist.
         filter_probe_variants=[VARIANT,VARIANT+"_EXIT_RANK2",VARIANT+"_EXIT_REGIME_RANK2"]
-        screened=[]
+        # The full indicator library contains thousands of weight-grid
+        # combinations. Use a deterministic, stratified pre-registered sample
+        # for walk-forward to keep runtime bounded without selecting by OOS data.
+        filter_banks={}
         for filter_name,filter_fn in filter_functions.items():
+            bank_name=filter_name.split(":",1)[0]
+            filter_banks.setdefault(bank_name,[]).append((filter_name,filter_fn))
+        wf_filter_candidates={}
+        for bank_name,entries in sorted(filter_banks.items()):
+            entries=sorted(entries,key=lambda x:x[0])
+            cap=12
+            if len(entries)<=cap:
+                chosen=entries
+            else:
+                indices=sorted({round(i*(len(entries)-1)/(cap-1)) for i in range(cap)})
+                chosen=[entries[i] for i in indices]
+            wf_filter_candidates.update(chosen)
+        screened=[]
+        for filter_name,filter_fn in wf_filter_candidates.items():
             best=None
             for probe_variant in filter_probe_variants:
                 m=rot.run_portfolio(prepared,labels_by_period,ranks_by_weight,consensus_ranks,
@@ -102,6 +119,7 @@ def walk_forward(prepared, labels_by_period, ranks_by_weight, consensus_ranks, f
         folds.append({"fold":fold_no+1,"trainStart":train_dates[0],"trainEnd":train_dates[-1],
           "oosStart":test_dates[0],"oosEnd":test_dates[-1],"selectedVariant":variant,
           "selectedFilter":selected_filter_name,
+          "walkForwardFilterCandidates":len(wf_filter_candidates),
           "trainingFilterShortlist":[x[4] for x in screened[:6]],
           "selectedTrainingGatePassed":bool(selected and selected[0]==1),
           "selectedOOSGatePassed":oos_gate,"trainingMetrics":train_metrics,
@@ -109,7 +127,7 @@ def walk_forward(prepared, labels_by_period, ranks_by_weight, consensus_ranks, f
           "round12ReferenceOOS":baseline,"round12ReferenceOOSCostStress":baseline_stress})
     base.BUY_COST,base.SELL_COST=original
     overall_gate=all(x["selectedOOSGatePassed"] for x in folds)
-    return {"method":"3 expanding-window folds; each fold selects indicator filter and rotation parameters on prior history only; OOS blocks are sequential and non-overlapping; each fold starts in cash",
+    return {"method":"3 expanding-window folds; each fold screens a deterministic stratified sample of at most 12 filters per indicator bank using training history only, then selects filter and rotation parameters; OOS blocks are sequential and non-overlapping; each fold starts in cash",
       "initialTrainingSessions":first_test,"folds":folds,"overallOOSGatePassed":overall_gate,
       "selectionRule":"Within each training fold, shortlist up to six indicator filters using only training performance, then jointly select filter and rotation variant by Sharpe among positive-return candidates with max drawdown >= -35% and >=8 trades; OOS gate additionally requires positive annualized return, max drawdown >= -35%, at least 3 trades, and positive annualized return at 2x transaction cost",
       "costStressMultipliers":[1.0,1.5,2.0]}
