@@ -52,10 +52,13 @@ def prepare(items, sleeve_field, old=False):
           "prevDate":{rot.date(rows[i]["date"]):rot.date(rows[i-1]["date"]) if i else None for i in range(len(rows))}}
     return prepared,exclusions
 
-def replay(name, data, pool, etf, dates):
-    items=[x for x in data.get("items",[]) if x.get("type")=="stock" and (x.get("pool")=="user" or name=="independent100")]
-    if name=="independent100":
-        items=[x for x in data.get("items",[]) if x.get("code") in {y.get("code") for y in pool.get("items",[])}]
+def replay(name, data, pool, etf, dates, frozen_old_codes=None):
+    pool_codes={str(y.get("code")).zfill(6) for y in pool.get("items",[])}
+    if name=="legacy88":
+        allowed=set(frozen_old_codes or [])
+        items=[x for x in data.get("items",[]) if x.get("type")=="stock" and x.get("pool")=="user" and str(x.get("code")).zfill(6) in allowed]
+    else:
+        items=[x for x in data.get("items",[]) if str(x.get("code")).zfill(6) in pool_codes]
     prepared,excluded=prepare(items,"sleeve",old=(name=="legacy88"))
     if len(prepared)<70: raise RuntimeError(f"{name}: only {len(prepared)} valid stocks")
     labels10,regime_audit=rot.make_regimes(etf,10)
@@ -79,6 +82,7 @@ def replay(name, data, pool, etf, dates):
 def main():
     old=json.loads(OLD_DATA.read_text(encoding="utf-8"))
     old_pool=json.loads(OLD_POOL.read_text(encoding="utf-8"))
+    frozen=json.loads((ROOT/"research/round12-frozen-eligible-universe.json").read_text(encoding="utf-8"))
     new=json.loads(NEW_DATA.read_text(encoding="utf-8"))
     new_pool=json.loads(NEW_POOL.read_text(encoding="utf-8"))
     etf=json.loads(ETF.read_text(encoding="utf-8"))
@@ -87,10 +91,11 @@ def main():
     vane=next(x for x in etf["items"] if str(x.get("code"))=="588110")
     dates=sorted({rot.date(x["date"]) for x in vane["history"] if start<=rot.date(x["date"])<=end})
     if not dates or dates[0]!=start or dates[-1]!=end: raise RuntimeError("588110 calendar does not cover frozen Round-12 window")
-    a=replay("legacy88",old,old_pool,etf,dates)
+    a=replay("legacy88",old,old_pool,etf,dates,frozen["eligibleCodes"])
     b=replay("independent100",new,new_pool,etf,dates)
     report={"version":"matched-universe-comparison-v1","status":"RESEARCH_ONLY",
       "window":{"start":dates[0],"end":dates[-1],"sessions":len(dates)},
+      "frozenOldUniverse":{"requested":frozen["requested"],"eligible":frozen["eligible"],"tech":len(frozen["tech"]),"defensive":len(frozen["defensive"]),"other":len(frozen["other"]),"sourceDataAsOf":frozen["sourceDataAsOf"]},
       "conditions":{"engine":"stock_sector_rotation_multiround.run_portfolio","variant":VARIANT,
         "signal":"same MA10 two-close confirmation; signal close then next observed stock session open",
         "cost":"same base BUY_COST/SELL_COST","benchmark":"same 588110 MA10 regime",
