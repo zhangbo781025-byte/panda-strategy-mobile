@@ -26,10 +26,8 @@ jobs:
           if raw.endswith("\\n"): raw=raw[:-2]
           d=json.loads(raw)
           etfs=[x for x in d.get("items",[]) if x.get("adjustment")=="前复权" and len(x.get("history") or [])>=61]
-          raw=open("stock-pool-data.json",encoding="utf-8").read()
-          if raw.endswith("\\n"): raw=raw[:-2]
-          m=json.loads(raw)
-          vane=m.get("marketVane") or []
+          v=next((x for x in etfs if str(x.get("code"))=="588110"),None)
+          vane=(v or {}).get("history") or []
           print("Adjusted ETF histories:",len(etfs),"588110 bars:",len(vane),"asOf:",d.get("asOf"))
           if len(etfs)!=44 or len(vane)<180: sys.exit("Require all 44 forward-adjusted ETF histories (minimum 61 bars) and sufficient 588110 market history")
           PY
