@@ -271,10 +271,10 @@ def main():
     items = [x for x in source.get("items", []) if x.get("adjustment") == "前复权" and len(x.get("history") or []) >= 61]
     if len(items) < 30:
         raise RuntimeError(f"Adjusted ETF histories insufficient: {len(items)}")
-    stock = read_json_compat("stock-pool-data.json")
-    vane = stock.get("marketVane") or []
+    vane_item = next((x for x in items if str(x.get("code")) == "588110"), None)
+    vane = (vane_item or {}).get("history") or []
     if len(vane) < 180:
-        raise RuntimeError(f"588110 market vane insufficient: {len(vane)}")
+        raise RuntimeError(f"588110 adjusted ETF history insufficient: {len(vane)}")
     features, audit = build_features(items)
     market = build_market(vane)
     dates = sorted(set(d for rows in features.values() for d in rows))
