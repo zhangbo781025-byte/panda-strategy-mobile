@@ -10,8 +10,8 @@ ROOT=Path(__file__).resolve().parents[1]
 SEED=20270101
 OLD=json.loads((ROOT/"stock-pool.json").read_text(encoding="utf-8"))
 OLD_CODES={str(x["code"]).zfill(6) for x in OLD["items"]}
-OFFENSIVE=("半导体","元器件","光学光电子","通信设备","软件开发","计算机设备","消费电子","电子化学品","互联网服务","IT服务","游戏","通信服务","电子")
-DEFENSIVE=("银行","保险","电力","公用事业","煤炭开采","石油和天然气开采","石油加工","天然气","港口","水上运输","铁路运输","道路运输","航空运输","高速公路","水务","环保","燃气")
+OFFENSIVE=("C39","I63","I64","I65","半导体","元器件","光学光电子","通信设备","软件开发","计算机设备","消费电子","电子化学品","互联网服务","IT服务","游戏","通信服务")
+DEFENSIVE=("J66","货币金融服务","银行","保险","电力","公用事业","煤炭开采","石油和天然气开采","石油加工","天然气","港口","水上运输","铁路运输","道路运输","航空运输","高速公路","水务","环保","燃气")
 def norm(v): return str(v).strip()
 def reconnect():
     try: bs.logout()
@@ -83,13 +83,17 @@ def main():
             pool=grouped[sleeve]
             by_industry={}
             for item in pool: by_industry.setdefault(item["industry"],[]).append(item)
+            # Prevent a single broad CSRC/Baostock industry from dominating a sleeve.
             for rows in by_industry.values(): rng.shuffle(rows)
             industries=list(by_industry); rng.shuffle(industries)
+            max_per_industry=20
+            if len(industries)<3: raise RuntimeError(f"{sleeve}可用行业少于3类，拒绝伪装成分散股票池：{industries}")
             picked=[]
             while len(picked)<50:
                 moved=False
                 for industry in industries:
-                    if by_industry[industry]:
+                    already=sum(1 for x in picked if x["industry"]==industry)
+                    if by_industry[industry] and already<max_per_industry:
                         picked.append(by_industry[industry].pop()); moved=True
                         if len(picked)==50: break
                 if not moved: break
@@ -135,8 +139,8 @@ def main():
         for item in data:
             item["history"]=[b for b in item["history"] if b["date"]<=asof]
         poolout={"version":"independent-100-v2","seed":SEED,"asOf":asof,"count":100,"oldPoolCount":len(OLD_CODES),"oldPoolOverlap":0,
-          "industryCandidatesChecked":industry_checked,"selectionMethod":"Seeded random candidate order; industry-balanced 50 TECH + 50 DEF; strict industry keyword whitelist",
-          "classificationRules":{"TECH":list(OFFENSIVE),"DEF":list(DEFENSIVE),"excludedAmbiguous":["通用设备制造业","专用设备制造业","其他运输设备制造业","石油煤炭及其他燃料加工业","能源金属"]},
+          "industryCandidatesChecked":industry_checked,"selectionMethod":"Seeded random candidate order; 50 TECH + 50 DEF; round-robin industry sampling capped at 20 per Baostock industry; minimum 3 industries per sleeve",
+          "classificationRules":{"TECH":list(OFFENSIVE),"DEF":list(DEFENSIVE),"excludedAmbiguous":["通用设备制造业","专用设备制造业","其他运输设备制造业","石油煤炭及其他燃料加工业","能源金属"],"maxPerIndustry":20,"minimumIndustriesPerSleeve":3,"industryCodeNotes":{"C39":"计算机、通信和其他电子设备制造业（宽口径，设行业数量上限）","I63":"电信、广播电视和卫星传输服务业","I64":"互联网和相关服务业","I65":"软件和信息技术服务业","J66":"货币金融服务业（银行）"}},
           "items":[{k:x[k] for k in ("code","name","industry","sleeve")} for x in selected]}
         dataout={"version":"independent-100-data-v2","ok":True,"asOf":asof,"poolCount":100,"valid":len(data),"fresh":len(data),"cached":0,"unavailable":[],"items":data}
         (ROOT/"independent-100-stock-pool.json").write_text(json.dumps(poolout,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
