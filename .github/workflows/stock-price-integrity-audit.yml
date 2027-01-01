@@ -1,0 +1,47 @@
+name: Stock price integrity audit
+on:
+  push:
+    paths:
+      - "scripts/audit_price_integrity.py"
+      - "independent-100-stock-data.json"
+      - "stock-pool-data.json"
+      - "independent-100-stock-pool.json"
+      - "stock-pool.json"
+      - "recommendations.json"
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: panda-price-integrity-audit
+  cancel-in-progress: false
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Run internal consistency audit
+        run: |
+          python -m py_compile scripts/audit_price_integrity.py
+          python -u scripts/audit_price_integrity.py
+      - name: Publish audit report
+        run: |
+          python - <<'PY'
+          import json
+          r=json.load(open("price-integrity-audit.json",encoding="utf-8"))
+          assert r["poolMembership"]["independent100"]==100
+          assert r["independent100"]["aggregate"]["stocks"]==100
+          assert r["legacy"]["aggregate"]["stocks"]>0
+          print(json.dumps({"poolMembership":r["poolMembership"],
+            "independent100":r["independent100"]["aggregate"],
+            "legacy":r["legacy"]["aggregate"]},ensure_ascii=False))
+          PY
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+users.noreply.github.com"
+          git add price-integrity-audit.json
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m "Publish stock price integrity audit"
+          git push origin HEAD:main
