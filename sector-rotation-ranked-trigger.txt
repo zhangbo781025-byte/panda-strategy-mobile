@@ -1,1 +1,1 @@
-Rerun sector rotation with the same strict forward-adjusted OHLC and common-session stock data certification as the auxiliary factor group; compare only valid stocks.
+Rerun rotation after eliminating execution-day look-ahead, applying only normal transaction costs, removing split-based reporting, and adding a four-slot portfolio directly comparable with stock/ETF portfolio tests.
