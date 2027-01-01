@@ -67,34 +67,48 @@
       }
     },
     "frozenRound12": {
-      "totalReturnPct": 217.83,
-      "annualizedReturnPct": 47.03,
+      "totalReturnPct": 217.26,
+      "annualizedReturnPct": 46.94,
       "maxDrawdownPct": -20.95,
-      "sharpe": 1.543,
+      "sharpe": 1.555,
       "trades": 109,
       "winRatePct": 42.2,
-      "profitFactor": 3.017,
+      "profitFactor": 3.009,
       "portfolioSlots": 4,
+      "executionAudit": {
+        "rawLimitChecks": 0,
+        "fallbackLimitChecks": 219,
+        "blockedLimitUpBuys": 1,
+        "blockedLimitDownSells": 0,
+        "intradayHighLowLookaheadRemoved": true
+      },
       "dateStart": "2023-11-17",
       "dateEnd": "2026-12-30",
-      "buyFeesPctInitial": 6.4667,
-      "sellFeesPctInitial": 9.4442,
-      "totalFeesPctInitial": 15.9109
+      "buyFeesPctInitial": 6.4613,
+      "sellFeesPctInitial": 9.4356,
+      "totalFeesPctInitial": 15.8969
     },
     "V20_ALL": {
-      "totalReturnPct": 123.44,
-      "annualizedReturnPct": 30.73,
+      "totalReturnPct": 122.33,
+      "annualizedReturnPct": 30.52,
       "maxDrawdownPct": -31.43,
-      "sharpe": 0.982,
+      "sharpe": 0.976,
       "trades": 279,
       "winRatePct": 37.99,
-      "profitFactor": 1.497,
+      "profitFactor": 1.494,
       "portfolioSlots": 4,
+      "executionAudit": {
+        "rawLimitChecks": 0,
+        "fallbackLimitChecks": 555,
+        "blockedLimitUpBuys": 0,
+        "blockedLimitDownSells": 1,
+        "intradayHighLowLookaheadRemoved": true
+      },
       "dateStart": "2023-11-17",
       "dateEnd": "2026-12-30",
-      "buyFeesPctInitial": 14.3051,
-      "sellFeesPctInitial": 20.2598,
-      "totalFeesPctInitial": 34.5649
+      "buyFeesPctInitial": 14.2383,
+      "sellFeesPctInitial": 20.1642,
+      "totalFeesPctInitial": 34.4025
     }
   },
   "independent100": {
@@ -149,6 +163,13 @@
       "winRatePct": 37.82,
       "profitFactor": 1.168,
       "portfolioSlots": 4,
+      "executionAudit": {
+        "rawLimitChecks": 0,
+        "fallbackLimitChecks": 308,
+        "blockedLimitUpBuys": 0,
+        "blockedLimitDownSells": 0,
+        "intradayHighLowLookaheadRemoved": true
+      },
       "dateStart": "2023-11-17",
       "dateEnd": "2026-12-30",
       "buyFeesPctInitial": 5.0735,
@@ -156,19 +177,26 @@
       "totalFeesPctInitial": 12.2017
     },
     "V20_ALL": {
-      "totalReturnPct": -76.79,
-      "annualizedReturnPct": -38.54,
+      "totalReturnPct": -77.03,
+      "annualizedReturnPct": -38.76,
       "maxDrawdownPct": -78.14,
-      "sharpe": -1.448,
+      "sharpe": -1.459,
       "trades": 305,
       "winRatePct": 30.16,
-      "profitFactor": 0.579,
+      "profitFactor": 0.577,
       "portfolioSlots": 4,
+      "executionAudit": {
+        "rawLimitChecks": 0,
+        "fallbackLimitChecks": 607,
+        "blockedLimitUpBuys": 1,
+        "blockedLimitDownSells": 0,
+        "intradayHighLowLookaheadRemoved": true
+      },
       "dateStart": "2023-11-17",
       "dateEnd": "2026-12-30",
-      "buyFeesPctInitial": 6.9329,
-      "sellFeesPctInitial": 9.5779,
-      "totalFeesPctInitial": 16.5107
+      "buyFeesPctInitial": 6.8668,
+      "sellFeesPctInitial": 9.4849,
+      "totalFeesPctInitial": 16.3516
     }
   },
   "interpretation": "Universe-specific breadth and cross-sectional ranks intentionally recomputed within each pool; this isolates the effect of replacing the universe under the same engine and calendar, not an identical daily signal stream."
