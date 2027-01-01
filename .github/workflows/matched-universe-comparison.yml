@@ -3,7 +3,6 @@ on:
   push:
     paths:
       - "scripts/matched_universe_comparison.py"
-      - "scripts/stock_sector_rotation_multiround.py"
   workflow_dispatch:
 permissions:
   contents: write
