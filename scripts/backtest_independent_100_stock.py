@@ -115,6 +115,8 @@ def main():
         raise RuntimeError("Frozen round-12 reference variant does not match the validated strategy code")
     etf=json.loads(ETF.read_text(encoding="utf-8"))
     raw_audit=json.loads(RAW_AUDIT.read_text(encoding="utf-8"))
+    ref_start=round12["portfolioMetrics"]["dateStart"]
+    ref_end=round12["portfolioMetrics"]["dateEnd"]
     raw_by_code={str(x["code"]).zfill(6):{rot.date(b["date"]):b for b in x.get("rawHistory",[])}
                  for x in raw_audit.get("stocks",[])}
     if raw_audit.get("status")!="RAW_FETCHED_REQUIRES_REVIEW" or len(raw_by_code)!=100:
@@ -154,11 +156,14 @@ def main():
             r60=(closes[i]/closes[i-60]-1)*100 if i>=60 else None
             bydate[d]={"row":row,"r20":r20,"r60":r60,"trend":bool(row.get("ma20") and row.get("ma60") and row["close"]>row["ma20"]>row["ma60"])}
         raw_map=raw_by_code.get(str(code).zfill(6),{})
-        observed_dates={rot.date(x["date"]) for x in rows}
+        observed_dates={rot.date(x["date"]) for x in rows if ref_start <= rot.date(x["date"]) <= ref_end}
         missing_raw=sorted(observed_dates-set(raw_map))
         if missing_raw:
-            raise RuntimeError(f"{code}: raw execution reference missing {len(missing_raw)} aligned dates; first={missing_raw[:5]}")
-        prepared[code]={"rows":rows,"buy":buy,"sell":sell,"bydate":bydate,"sector":item["sleeve"],
+            raise RuntimeError(f"{code}: raw execution reference missing {len(missing_raw)} backtest-window dates; first={missing_raw[:5]}")
+        missing_fields=[d for d in observed_dates if not raw_map[d].get("open") or not raw_map[d].get("preclose")]
+        if missing_fields:
+            raise RuntimeError(f"{code}: raw execution reference missing open/preclose on {len(missing_fields)} backtest-window dates; first={missing_fields[:5]}")
+        prepared[code]={"rows":rows,"buy":buy,"sell":sell,"bydate":bydate,"sector":item["sleeve"],"requireRaw":True,
           "prevClose":{rot.date(rows[i]["date"]):float(rows[i-1]["close"]) if i else None for i in range(len(rows))},
           "prevDate":{rot.date(rows[i]["date"]):rot.date(rows[i-1]["date"]) if i else None for i in range(len(rows))},
           "rawByDate":raw_map}
@@ -190,8 +195,6 @@ def main():
     # Use the full benchmark trading calendar; individual suspensions remain represented as missing stock bars.
     dates=sorted(set(consensus)&set(labels10))
     # Fair comparison: exactly match the frozen Round-12 reference date window.
-    ref_start=round12["portfolioMetrics"]["dateStart"]
-    ref_end=round12["portfolioMetrics"]["dateEnd"]
     dates=[d for d in dates if ref_start<=d<=ref_end]
     if not dates or dates[0]!=ref_start or dates[-1]!=ref_end:
         raise RuntimeError(f"Cannot reproduce frozen Round-12 date window {ref_start}..{ref_end}; got {dates[0] if dates else None}..{dates[-1] if dates else None}")
