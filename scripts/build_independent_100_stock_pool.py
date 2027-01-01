@@ -14,21 +14,31 @@ OFFENSIVE=("半导体","元器件","光学光电子","通信设备","软件开�
 DEFENSIVE=("银行","保险","电力","公用事业","煤炭","石油","天然气","港口","航运","铁路","高速公路","交通运输","水务","环保","燃气","能源金属")
 def norm(v): return str(v).strip()
 def main():
-    spot=ak.stock_zh_a_spot_em()
-    cols={str(c):c for c in spot.columns}
-    codecol=next(cols[x] for x in ("代码","股票代码") if x in cols)
-    namecol=next(cols[x] for x in ("名称","股票名称") if x in cols)
-    indcol=next(cols[x] for x in ("行业",) if x in cols)
+    lg=bs.login()
+    if lg.error_code!="0": raise RuntimeError("Baostock login failed: "+lg.error_msg)
     records=[]
-    for _,r in spot.iterrows():
-        code=norm(r[codecol]).zfill(6); name=norm(r[namecol]); industry=norm(r[indcol])
-        if not re.fullmatch(r"\\d{6}",code) or code in OLD_CODES: continue
-        if "ST" in name.upper() or "退" in name or "*" in name: continue
-        if code.startswith(("4","8")): continue
-        if any(k in industry for k in OFFENSIVE): sleeve="TECH"
-        elif any(k in industry for k in DEFENSIVE): sleeve="DEF"
-        else: continue
-        records.append({"code":code,"name":name,"industry":industry,"sleeve":sleeve})
+    try:
+        basic=bs.query_stock_basic()
+        while basic.error_code=="0" and basic.next():
+            code,name,ipo,out_date,stock_type,status=basic.get_row_data()
+            code=norm(code); name=norm(name)
+            if not code or code[-6:] in OLD_CODES or stock_type!="1" or status!="1": continue
+            short=code[-6:]
+            if not re.fullmatch(r"\\d{6}",short) or short.startswith(("4","8")): continue
+            if "ST" in name.upper() or "退" in name or "*" in name: continue
+            if not ipo or ipo>"2022-01-01": continue
+            ind=bs.query_stock_industry(code)
+            if ind.error_code!="0" or not ind.next(): continue
+            vals=ind.get_row_data()
+            industry=norm(vals[2] if len(vals)>2 else "")
+            if any(k in industry for k in OFFENSIVE): sleeve="TECH"
+            elif any(k in industry for k in DEFENSIVE): sleeve="DEF"
+            else: continue
+            records.append({"code":short,"name":name,"industry":industry,"sleeve":sleeve,"ipoDate":ipo})
+        if basic.error_code!="0": raise RuntimeError("Baostock stock-basic failed: "+basic.error_msg)
+    except Exception:
+        bs.logout()
+        raise
     rng=random.Random(SEED)
     selected=[]
     for sleeve in ("TECH","DEF"):
@@ -49,8 +59,6 @@ def main():
             raise RuntimeError(f"{sleeve} eligible supply insufficient: {sum(x['sleeve']==sleeve for x in selected)} / 50")
     codes=[x["code"] for x in selected]
     if len(codes)!=100 or len(set(codes))!=100 or set(codes)&OLD_CODES: raise RuntimeError("pool uniqueness / old-pool exclusion failed")
-    lg=bs.login()
-    if lg.error_code!="0": raise RuntimeError("Baostock login failed: "+lg.error_msg)
     try:
         data=[]; rejected=[]
         end=date.today().isoformat()
