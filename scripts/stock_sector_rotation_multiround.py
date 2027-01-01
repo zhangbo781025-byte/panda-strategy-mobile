@@ -47,7 +47,7 @@ def agg(rows,field):
     for k in keys: out["median_"+k]=med([x.get(k) for x in xs])
     return out
 def run_portfolio(prepared, labels_by_period, ranks, filt, variant, dates):
-    period = 20 if "MA20" in variant else 50 if "MA50" in variant else 10
+    period = 0 if "BREADTH" in variant else 20 if "MA20" in variant else 50 if "MA50" in variant else 10
     labels = labels_by_period[period]
     cash=1.0; positions={}; pending_exit=set(); equity=[]; trade_returns=[]
     buy_fees=0.0; sell_fees=0.0
@@ -132,6 +132,32 @@ def run_portfolio(prepared, labels_by_period, ranks, filt, variant, dates):
       "totalFeesPctInitial":round((buy_fees+sell_fees)*100,4)})
     return stats
 
+def make_breadth_regime(prepared, min_coverage=70):
+    # Broad-market proxy: fraction of eligible stocks closing above their own MA10.
+    by_day={}
+    for p in prepared.values():
+        for row in p["rows"]:
+            ma=row.get("ma10")
+            if ma is None: continue
+            d=date(row["date"])
+            by_day.setdefault(d,[]).append(float(row["close"])>float(ma))
+    dates=sorted(by_day)
+    ratios={d:sum(by_day[d])/len(by_day[d]) for d in dates if len(by_day[d])>=min_coverage}
+    valid_dates=sorted(ratios)
+    labels={}
+    for i,d in enumerate(valid_dates):
+        if i==0:
+            labels[d]="UNKNOWN"; continue
+        today=ratios[d]; prior=ratios[valid_dates[i-1]]
+        if today>=0.60 and prior>=0.60: state="BULL"
+        elif today<=0.40 and prior<=0.40: state="BEAR"
+        else: state="SIDEWAYS"
+        labels[d]=state
+    return labels,{"basis":"share of eligible stocks closing above own MA10","minCoverage":min_coverage,
+      "days":len(labels),"start":valid_dates[0] if valid_dates else None,"end":valid_dates[-1] if valid_dates else None,
+      "bull":sum(v=="BULL" for v in labels.values()),"bear":sum(v=="BEAR" for v in labels.values()),
+      "sideways":sum(v=="SIDEWAYS" for v in labels.values())}
+
 def main():
     stock=json.loads(STOCK.read_text()); pool=json.loads(POOL.read_text()); etf=json.loads(ETF.read_text())
     items=[x for x in stock.get("items",[]) if x.get("type")=="stock" and x.get("pool")=="user"]
@@ -193,6 +219,9 @@ def main():
             feat=bydate.get(signal_day)
             if allowed and feat and feat["score"] is not None:
                 candidate_scores.setdefault(execution_day,[]).append((code,feat["score"],feat["trend"],state))
+    breadth_labels,breadth_audit=make_breadth_regime(prepared)
+    labels_by_period[0]=breadth_labels
+    regime_audit["stock_breadth_ma10"]=breadth_audit
     # Daily percentile rank across all eligible stocks in the currently allowed sector sleeve.
     ranks={}
     for d,vals in candidate_scores.items():
@@ -202,7 +231,7 @@ def main():
             ranks[(code,d)]={"rankPct":(i+1)/n,"score":score,"trend":trend,"state":state,"universe":n}
     variants=["V20_ALL","ROTATION_GATE","ROTATION_RS_TOP25","ROTATION_RS_TOP40","ROTATION_RS_TOP60","ROTATION_RS_TREND_TOP40"]
     portfolio_variants=["V20_ALL","ROTATION_GATE","ROTATION_MA20_GATE","ROTATION_MA50_GATE",
-      "ROTATION_MA10_RS10","ROTATION_MA10_RS15","ROTATION_MA10_RS20","ROTATION_MA10_RS25","ROTATION_MA10_RS30","ROTATION_MA10_RS35","ROTATION_MA10_RS40","ROTATION_MA10_RS45","ROTATION_MA10_RS50","ROTATION_MA10_RS55","ROTATION_MA10_RS60","ROTATION_MA10_RS65","ROTATION_MA10_RS70","ROTATION_MA10_NEUTRAL_CASH","ROTATION_MA10_NEUTRAL_TECHDEF"]
+      "ROTATION_MA10_RS10","ROTATION_MA10_RS15","ROTATION_MA10_RS20","ROTATION_MA10_RS25","ROTATION_MA10_RS30","ROTATION_MA10_RS35","ROTATION_MA10_RS40","ROTATION_MA10_RS45","ROTATION_MA10_RS50","ROTATION_MA10_RS55","ROTATION_MA10_RS60","ROTATION_MA10_RS65","ROTATION_MA10_RS70","ROTATION_MA10_NEUTRAL_CASH","ROTATION_MA10_NEUTRAL_TECHDEF","ROTATION_BREADTH_GATE","ROTATION_BREADTH_NEUTRAL_CASH","ROTATION_BREADTH_NEUTRAL_TECHDEF"]
     buckets={(v,c,"full"):[] for v in variants for c in COSTS}
     audit=[]; eligible=0; errors=[]
     for code,p in prepared.items():
@@ -241,9 +270,9 @@ def main():
     shared_start=max(min(x) for x in labels_by_period.values() if x)
     common_dates=sorted({d for p in prepared.values() for d in p["bydate"] if d in all_label_dates and d>=shared_start})
     portfolio_results=[{"variant":v,"portfolio":run_portfolio(prepared,labels_by_period,ranks,filt,v,common_dates)} for v in portfolio_variants]
-    report={"version":"stock-sector-rotation-multiround.3","generatedAt":dt.datetime.now(dt.timezone.utc).isoformat(),"dataAsOf":stock.get("asOf"),
+    report={"version":"stock-sector-rotation-multiround.4","generatedAt":dt.datetime.now(dt.timezone.utc).isoformat(),"dataAsOf":stock.get("asOf"),
       "universe":{"requested":88,"eligible":eligible,"excluded":88-eligible,"errors":len(errors),"tech":len(eligible_codes&TECH),"defensive":len(eligible_codes&DEF),"other":len(eligible_codes-TECH-DEF)},
-      "marketRegimes":regime_audit,"method":{"entry":"V20 MA10 confirmation and original exits; next-session open execution","rotation":"588110 only: compare two consecutive closes with MA10/MA20/MA50 respectively; BULL permits TECH, BEAR permits DEF; compare MA10 neutral-state variants: all sectors, cash, or TECH+DEF; signal-day close, next-session open execution","crossSectionalRank":"Rank the full eligible TECH sleeve in BULL or DEF sleeve in BEAR each day using 45% 20-day + 55% 60-day momentum; trend confirmation breaks ties; apply the percentile filter only to MA10-confirmed entry signals; no future data","variants":portfolio_variants,"stockLevelVariants":variants,"thresholds":list(THRESHOLDS),"rounds":["MA10 regime baseline","MA20 regime threshold","MA50 regime threshold","MA10 plus full-sleeve cross-sectional momentum percentile grid top10 through top70 in 5-point steps","MA10 neutral all/cash/tech+defensive"],"selectionTiming":"All market state and momentum ranks use the confirmed signal-day close; next-session open execution; no future execution-day close is used","costModel":"Normal transaction cost only; buy and sell costs use the existing base configuration","aggregation":"Cross-stock median plus four-slot equal-capital portfolio on the common 588110 history window; research only","limitations":["Current selected-stock universe survivorship bias","Sector membership is fixed by current classification","Momentum ranks are within daily entry candidates, not a live investable pooled portfolio"]},
+      "marketRegimes":regime_audit,"method":{"entry":"V20 MA10 confirmation and original exits; next-session open execution","rotation":"Compare 588110 MA10/MA20/MA50 two-close regimes with a broad stock-breadth regime (>=60% of eligible stocks above own MA10 for two sessions = BULL; <=40% = BEAR); BULL permits TECH, BEAR permits DEF; test neutral-state all/cash/TECH+DEF; signal-day close, next-session open execution","crossSectionalRank":"Rank the full eligible TECH sleeve in BULL or DEF sleeve in BEAR each day using 45% 20-day + 55% 60-day momentum; trend confirmation breaks ties; apply the percentile filter only to MA10-confirmed entry signals; no future data","variants":portfolio_variants,"stockLevelVariants":variants,"thresholds":list(THRESHOLDS),"rounds":["MA10 regime baseline","MA20 regime threshold","MA50 regime threshold","MA10 plus full-sleeve cross-sectional momentum percentile grid top10 through top70 in 5-point steps","MA10 neutral all/cash/tech+defensive","broad stock breadth versus 588110 regime"],"selectionTiming":"All market state and momentum ranks use the confirmed signal-day close; next-session open execution; no future execution-day close is used","costModel":"Normal transaction cost only; buy and sell costs use the existing base configuration","aggregation":"Cross-stock median plus four-slot equal-capital portfolio on the common 588110 history window; research only","limitations":["Current selected-stock universe survivorship bias","Sector membership is fixed by current classification","Momentum ranks are within daily entry candidates, not a live investable pooled portfolio"]},
       "results":results,"portfolioResults":portfolio_results,"errors":errors,"stockAudit":data_audit,"calculationAudit":audit,"status":"RESEARCH_ONLY"}
     OUT.write_text(json.dumps(report,ensure_ascii=False,indent=2)+"\n")
     print(json.dumps({"universe":report["universe"],"marketRegimes":regime_audit,"results":results,"portfolioResults":portfolio_results},ensure_ascii=False),flush=True)
