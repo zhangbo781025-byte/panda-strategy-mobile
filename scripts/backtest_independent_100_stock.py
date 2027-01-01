@@ -343,8 +343,24 @@ def main():
             except (KeyError,TypeError,ValueError,AttributeError):
                 continue
             filter_functions[qualified_name]=fn
+    # Coarse-to-fine screening: the full 6k+ rule library is retained, but
+    # only a deterministic stratified sample (up to 32 per bank) is simulated
+    # in the first pass. This avoids thousands of near-duplicate full portfolio
+    # replays; the shortlisted filters still receive the full 108-variant grid
+    # and untouched holdout evaluation.
+    screen_filter_names=[]
+    screen_cap_per_bank=32
+    for bank_name,bank in filter_banks:
+        names=sorted(name for name in filter_functions if name.startswith(bank_name+":"))
+        if len(names)<=screen_cap_per_bank:
+            chosen=names
+        else:
+            indices=sorted({round(i*(len(names)-1)/(screen_cap_per_bank-1)) for i in range(screen_cap_per_bank)})
+            chosen=[names[i] for i in indices]
+        screen_filter_names.extend(chosen)
     filter_screen=[]
-    for filter_name,filter_fn in filter_functions.items():
+    for filter_name in screen_filter_names:
+        filter_fn=filter_functions[filter_name]
         m=rot.run_portfolio(prepared,labels_by_period,ranks_by_weight,consensus_ranks,filter_fn,VARIANT,discovery_dates)
         if (m.get("annualizedReturnPct") is not None and m.get("annualizedReturnPct")>0
             and m.get("maxDrawdownPct",-100)>=-35 and m.get("trades",0)>=8 and m.get("sharpe") is not None):
@@ -374,7 +390,9 @@ def main():
         base.BUY_COST,base.SELL_COST=original_costs
 
     multi_indicator_search={"filterBanks":[{"name":n,"filters":len(b)} for n,b in filter_banks],
-      "candidateFilterCount":len(filter_functions),"discoveryEligibleFilters":len(filter_screen),
+      "candidateFilterCount":len(filter_functions),"screenedFilterCount":len(screen_filter_names),
+      "screeningMethod":"deterministic stratified sample up to 32 filters per indicator bank; full library retained; discovery-only screening",
+      "discoveryEligibleFilters":len(filter_screen),
       "shortlist":[{"filter":x["filter"],"metrics":x["metrics"]} for x in filter_shortlist],
       "testedFilterVariantPairs":len(filter_variant_grid),"selectedDiscoveryCandidate":indicator_selected,
       "holdout30":indicator_holdout,"holdoutCostStress":indicator_stress,
