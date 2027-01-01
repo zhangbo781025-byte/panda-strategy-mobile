@@ -225,8 +225,17 @@ def main():
   else: items.append(item)
  audit={"passed":len(items)>=50,"rawItemCount":len(raw_items),"eligibleItemCount":len(items),"excludedItemCount":len(excluded),"targetDate":target,"excluded":excluded,"issues":[] if len(items)>=50 else ["eligible stock universe below 50"],"policy":"Modal latest completed session; >=260 bars, forward-adjusted, valid OHLC, common session."}
  if not audit.get("passed") or len(items)<50: raise RuntimeError("Universe gate failed: "+json.dumps(audit))
- broad_code,broad,source=engine.fetch_broad_market_index([bar.get("date") for item in items for bar in (item.get("history") or [])])
- regimes=ind.market_regimes(broad)
+ # Benchmark regime labels are supplementary diagnostics for this factor-only study.
+ # Do not let a separate broad-index data-source failure block the MA10 factor backtest.
+ # Market-rotation research must use the project's 588110 vane history in its own workflow.
+ regime_source={"status":"unavailable","code":None,"provider":None,"reason":None}
+ regimes={}
+ try:
+  broad_code,broad,source=engine.fetch_broad_market_index([bar.get("date") for item in items for bar in (item.get("history") or [])])
+  regimes=ind.market_regimes(broad)
+  regime_source={"status":"available","code":broad_code,"provider":source,"reason":None}
+ except Exception as exc:
+  regime_source["reason"]=str(exc)[:1600]
  bycode={};dates_all=set();buy_events={};sell_events={}
  for item in items:
   bars=sorted(item.get("history") or [],key=lambda x:engine.normalize_market_date(x.get("date")))
@@ -323,12 +332,12 @@ def main():
  correlation=corr_report(bycode)
  ranked=sorted([{"filter":k,**v} for k,v in results.items()],key=lambda x:x.get("sharpe") if x.get("sharpe") is not None else -999,reverse=True)
  report={"version":"ma10-auxiliary-factor-research.10","generatedAt":dt.datetime.now(dt.timezone.utc).isoformat(),
- "dataAsOf":raw.get("asOf"),"universe":{"stocks":len(bycode),"sessions":len(dates),"start":dates[0],"end":dates[-1],"regimeCoveragePct":regime_coverage_pct,"eligibleAudit":audit},
+ "dataAsOf":raw.get("asOf"),"universe":{"stocks":len(bycode),"sessions":len(dates),"start":dates[0],"end":dates[-1],"regimeCoveragePct":regime_coverage_pct,"regimeSource":regime_source,"eligibleAudit":audit},
  "method":{"entry":"Only prior close <= MA10 then two consecutive closes > MA10; fill next session open.",
  "exit":"Only two consecutive closes < MA10; fill next session open. No indicator can trigger exits.",
  "auxiliary":"Filters only gate entry candidates after MA10 confirmation.",
  "costs":{"model":"Net of estimated transaction costs on every entry and exit; equity is marked to net liquidation value.","commission":"0.025% each side (assumption; replace with user's actual broker rate when known)","transferFee":"0.001% each side","stampDuty":"0.05% sell side, based on current reduced A-share securities stamp duty","slippage":"0.10% each side (assumption)","buyAllIn":"0.126% per buy","sellAllIn":"0.176% per sell","minimumCommission":"RMB 5 minimum not modeled because portfolio is normalized; this may understate costs for small orders."},
- "validation":"Single full-history comparison; no train/validation/test split per user request. Uses the union of stock trading dates; benchmark regime labels are unknown where the index has no matching date.",
+ "validation":"Single full-history comparison; no train/validation/test split per user request. Uses the union of stock trading dates. Broad-index regime labels are supplementary only; if benchmark data validation fails, the MA10 factor backtest still runs and regime breakdown remains unknown. Market-rotation results are not inferred from this report.",
  "portfolio":"Four equal-capital slots; breakout strength ranking; idle cash retained.",
  "chipProxy":"60-session volume-weighted closing-price distribution. Approximation only; not actual exchange chip distribution.",
  "PE":"Not calculated: current historical daily dataset contains no point-in-time PE series; current PE cannot be backfilled as historical PE."},
