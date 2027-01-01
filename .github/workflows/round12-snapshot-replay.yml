@@ -1,0 +1,51 @@
+name: Round-12 immutable snapshot replay
+on:
+  push:
+    paths:
+      - ".github/workflows/round12-snapshot-replay.yml"
+      - "scripts/audit_round12_snapshot_replay.py"
+      - "independent-100-stock-data.json"
+      - "independent-100-stock-pool.json"
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: panda-round12-snapshot-replay
+  cancel-in-progress: false
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Restore immutable Round-12 source snapshot
+        run: |
+          git worktree add --detach /tmp/round12-snapshot 291cb15142873add43b1f7b81f2c969b772a3dce
+      - name: Replay original and current engines on frozen data
+        run: |
+          python -m py_compile scripts/audit_round12_snapshot_replay.py
+          python -u scripts/audit_round12_snapshot_replay.py --snapshot-root /tmp/round12-snapshot
+      - name: Publish snapshot replay report
+        run: |
+          python - <<'PY'
+          import json
+          r=json.load(open("round12-snapshot-replay.json",encoding="utf-8"))
+          assert r["oldSnapshotOldEngine"]["universe"]==76
+          assert r["new100CurrentEngine"]["universe"]==100
+          print(json.dumps(r["comparisons"],ensure_ascii=False))
+          PY
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+users.noreply.github.com"
+          git add round12-snapshot-replay.json
+          git commit -m "Publish immutable Round-12 snapshot replay" || exit 0
+          for attempt in 1 2 3; do
+            if git push origin HEAD:main; then exit 0; fi
+            git fetch origin main
+            git rebase origin/main
+          done
+          exit 1
