@@ -8,7 +8,7 @@ permissions:
   contents: write
 concurrency:
   group: panda-independent-100-stock-v2
-  cancel-in-progress: false
+  cancel-in-progress: true
 jobs:
   build-pool:
     runs-on: ubuntu-latest
@@ -63,4 +63,5 @@ jobs:
           git add independent-100-stock-pool.json independent-100-stock-data.json independent-100-stock-backtest.json
           git diff --cached --quiet && exit 0
           git commit -m "Build and certify independent 100-stock research universe"
+          git pull --rebase origin main
           git push origin HEAD:main
