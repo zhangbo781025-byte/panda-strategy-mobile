@@ -1,6 +1,6 @@
 {
   "version": "etf-ma10-current-window-validation.1",
-  "generatedAt": "2027-01-01T02:09:04.562148+00:00",
+  "generatedAt": "2027-01-01T02:09:47.733318+00:00",
   "dataAsOf": "2026-12-30",
   "universe": {
     "requested": 44,
@@ -8,26 +8,26 @@
     "588110Bars": 807,
     "588110Start": "2023-08-31",
     "588110End": "2026-12-30",
-    "dateStart": "2010-08-25",
+    "dateStart": "2023-08-31",
     "dateEnd": "2026-12-30",
-    "sessions": 3970
+    "sessions": 807
   },
   "method": {
     "portfolioSlots": 4,
     "entryExit": "two consecutive closes above/below MA10; next-session open",
     "costs": "ETF buy/sell cost 0.125% each side; normal costs only",
-    "scope": "108-config local validation of the prior full-search leader on the corrected 807-bar 588110 history; not a replacement for the prior exhaustive search"
+    "scope": "109-config local validation of the prior full-search leader on the corrected 588110 common window; 44-ETF four-slot portfolio, no pre-window positions; not a replacement for the prior exhaustive search"
   },
   "baselinePureMA10Top4": {
-    "totalReturnPct": 53.16,
-    "annualizedReturnPct": 2.72,
+    "totalReturnPct": 32.08,
+    "annualizedReturnPct": 9.0,
     "maxDrawdownPct": -54.88,
-    "sharpe": 0.214,
-    "trades": 1139,
-    "winRatePct": 34.94,
-    "positiveTrades": 398,
+    "sharpe": 0.37,
+    "trades": 358,
+    "winRatePct": 32.68,
+    "positiveTrades": 117,
     "stopLossExecutions": 0,
-    "equityEnd": 1.53158
+    "equityEnd": 1.320767
   },
   "previousFullSearchLeaderOnCurrentData": {
     "config": {
@@ -42,15 +42,15 @@
       "clv_min": 0.55
     },
     "totalReturnPct": 16.52,
-    "annualizedReturnPct": 0.97,
+    "annualizedReturnPct": 4.85,
     "maxDrawdownPct": -27.81,
-    "sharpe": 0.148,
+    "sharpe": 0.328,
     "trades": 133,
     "winRatePct": 38.35,
     "positiveTrades": 51,
     "stopLossExecutions": 0,
     "equityEnd": 1.165177,
-    "objective": 6.8013
+    "objective": 6.8193
   },
   "bestByReturn": {
     "config": {
@@ -65,15 +65,15 @@
       "clv_min": 0.55
     },
     "totalReturnPct": 24.6,
-    "annualizedReturnPct": 1.39,
+    "annualizedReturnPct": 7.05,
     "maxDrawdownPct": -29.84,
-    "sharpe": 0.186,
+    "sharpe": 0.413,
     "trades": 133,
     "winRatePct": 37.59,
     "positiveTrades": 50,
     "stopLossExecutions": 0,
     "equityEnd": 1.245959,
-    "objective": 14.1746
+    "objective": 14.1973
   },
   "bestByObjective": {
     "config": {
@@ -88,15 +88,15 @@
       "clv_min": 0.55
     },
     "totalReturnPct": 24.6,
-    "annualizedReturnPct": 1.39,
+    "annualizedReturnPct": 7.05,
     "maxDrawdownPct": -29.84,
-    "sharpe": 0.186,
+    "sharpe": 0.413,
     "trades": 133,
     "winRatePct": 37.59,
     "positiveTrades": 50,
     "stopLossExecutions": 0,
     "equityEnd": 1.245959,
-    "objective": 14.1746
+    "objective": 14.1973
   },
   "bestBySharpe": {
     "config": {
@@ -111,15 +111,15 @@
       "clv_min": 0.55
     },
     "totalReturnPct": 24.6,
-    "annualizedReturnPct": 1.39,
+    "annualizedReturnPct": 7.05,
     "maxDrawdownPct": -29.84,
-    "sharpe": 0.186,
+    "sharpe": 0.413,
     "trades": 133,
     "winRatePct": 37.59,
     "positiveTrades": 50,
     "stopLossExecutions": 0,
     "equityEnd": 1.245959,
-    "objective": 14.1746
+    "objective": 14.1973
   },
   "configurationsTested": 109,
   "audit": [
