@@ -22,9 +22,28 @@ jobs:
         run: python -m pip install --disable-pip-version-check baostock
       - name: Compile research scripts
         run: python -m py_compile scripts/build_independent_100_stock_pool.py scripts/backtest_independent_100_stock.py scripts/stock_sector_rotation_multiround.py
+      - name: Restore pool-build checkpoints
+        uses: actions/cache@v4
+        with:
+          path: |
+            independent-100-stock-industry-progress.json
+            independent-100-stock-history-progress.json
+          key: independent-pool-progress-v2-${{ github.ref_name }}-${{ github.run_id }}
+          restore-keys: |
+            independent-pool-progress-v2-${{ github.ref_name }}-
       - name: Build independent pool and download certified histories
         timeout-minutes: 55
         run: python -u scripts/build_independent_100_stock_pool.py
+      - name: Preserve pool-build checkpoints
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: independent-pool-progress-${{ github.run_id }}
+          path: |
+            independent-100-stock-industry-progress.json
+            independent-100-stock-history-progress.json
+          if-no-files-found: ignore
+          retention-days: 7
       - name: Run independent round-12 validation backtest
         run: python -u scripts/backtest_independent_100_stock.py
       - name: Validate output and publish research inputs
