@@ -60,8 +60,10 @@ def run_one(engine,prepared,etf,dates_override=None):
     shared_start=max(min(x) for x in labels_by_period.values() if x)
     exact_dates=sorted({d for p in prepared.values() for d in p['bydate'] if d in all_label_dates and d>=shared_start})
     dates=dates_override if dates_override is not None else exact_dates
-    if dates[0]!=exact_dates[0] or dates[-1]!=exact_dates[-1]:
-        raise RuntimeError('Replay date boundaries differ from original engine calendar')
+    if dates_override is not None:
+        missing_dates=sorted(set(dates)-set(exact_dates))
+        if missing_dates:
+            raise RuntimeError(f'Universe is missing {len(missing_dates)} dates from the frozen replay calendar; first={missing_dates[:5]}')
     ranks={w:rank_days(prepared,consensus60,w) for w in (.30,.45,.60,.75)}
     filt=base.V20_FILTERS[current.V20]
     return engine.run_portfolio(prepared,labels_by_period,ranks,{60:ranks},filt,VARIANT,dates),exact_dates
