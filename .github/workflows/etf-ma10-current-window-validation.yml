@@ -1,0 +1,33 @@
+name: ETF MA10 current-window validation
+on:
+  push:
+    paths:
+      - "scripts/research_etf_ma10_fast_compare.py"
+      - ".github/workflows/etf-ma10-current-window-validation.yml"
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: panda-etf-ma10-current-window-validation
+  cancel-in-progress: false
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Run current 44-ETF validation
+        run: |
+          python3 -m py_compile scripts/research_etf_ma10.py scripts/research_etf_ma10_fast_compare.py
+          python3 scripts/research_etf_ma10_fast_compare.py
+      - name: Publish validation report
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add etf-ma10-current-window-validation.json
+          git commit -m "Publish current-window ETF MA10 validation" || echo "No report changes"
+          git pull --rebase origin main
+          git push
