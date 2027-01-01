@@ -52,7 +52,9 @@ jobs:
           assert set(r["comparisons"]["NEW_EXIT_CANDIDATES"]) == {
               "ROTATION_CONSENSUS_B60_NEUTRAL_CASH_RS56_W30_EXIT_REGIME",
               "ROTATION_CONSENSUS_B60_NEUTRAL_CASH_RS56_W30_EXIT_RANK",
-              "ROTATION_CONSENSUS_B60_NEUTRAL_CASH_RS56_W30_EXIT_REGIME_RANK"
+              "ROTATION_CONSENSUS_B60_NEUTRAL_CASH_RS56_W30_EXIT_REGIME_RANK",
+              "ROTATION_CONSENSUS_B60_NEUTRAL_CASH_RS56_W30_EXIT_RANK2",
+              "ROTATION_CONSENSUS_B60_NEUTRAL_CASH_RS56_W30_EXIT_REGIME_RANK2"
           }
           print("PASS: independent 100, histories certified, frozen round-12 baseline and 3-fold walk-forward validated")
           PY
