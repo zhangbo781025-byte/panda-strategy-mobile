@@ -3,6 +3,12 @@ on:
   push:
     paths:
       - ".github/workflows/research-indicator-regimes.yml"
+      - "scripts/research_strategy_families.py"
+      - "scripts/research_indicator_regimes.py"
+      - "scripts/research_indicator_portfolios.py"
+      - "scripts/research_ma10_filters.py"
+      - "scripts/research_ma10_walkforward.py"
+      - "stock-pool-data.json"
   schedule:
     - cron: "15 11 * * 1-5"
   workflow_run:
