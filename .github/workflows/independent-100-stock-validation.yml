@@ -3,6 +3,7 @@ on:
   push:
     paths:
       - "scripts/build_independent_100_stock_pool.py"
+      - "scripts/backtest_independent_100_stock.py"
       - "independent-100-stock-pool-trigger.txt"
       - ".github/workflows/independent-100-stock-validation.yml"
   workflow_dispatch:
