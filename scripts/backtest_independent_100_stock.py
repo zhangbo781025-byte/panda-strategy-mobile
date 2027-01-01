@@ -270,6 +270,69 @@ def main():
         "holdout30":holdout_result,"holdoutCostStress":holdout_stress,
         "rankingRule":"Training/discovery Sharpe among positive-return candidates with drawdown >= -35% and at least 8 trades; holdout is not used for selection"}
     base.BUY_COST,base.SELL_COST=original_costs
+
+    # Second research round: compare interpretable RSI/volume/turnover/MACD/KDJ
+    # and V20 quality filters on the same independent universe. Screening and
+    # variant selection use discovery dates only; the final 30% remains untouched.
+    filter_banks=[
+      ("classic",getattr(base,"FILTERS",{})),
+      ("dense_rsi_volume_turnover",getattr(base,"GRID_FILTERS",{})),
+      ("weighted_indicator",getattr(base,"WEIGHTED_FILTERS",{})),
+      ("v20_quality",getattr(base,"V20_FILTERS",{})),
+    ]
+    probe={"date":"2000-01-01","bar":{"open":10,"high":11,"low":9,"close":10.5},
+      "close":10.5,"ma10":10,"ma20":9.8,"ma60":9.5,"rsi":55,"vr":1.3,"tr":1.3,
+      "macd_rising":True,"macd_bull":True,"macd_hist_positive":True,"rsi_rising":True,
+      "kdj_bull":True,"trend_bull":True,"bullish_volume":True,"clv":0.8,
+      "body_atr":0.6,"atr_pct":3.0,"ma10_gap":2.0,"ret5":3.0,"ret3":2.0,
+      "ret7":4.0,"ret20":8.0,"ma5":10.2,"amount20":1000000,
+      "volatility":20.0,"turnover_raw":3.0,"kdj_score":1.0,"k":60.0,"d":50.0}
+    filter_functions={}
+    for bank_name,bank in filter_banks:
+        for filter_name,fn in bank.items():
+            qualified_name=f"{bank_name}:{filter_name}"
+            try:
+                fn(probe)
+            except (KeyError,TypeError,ValueError,AttributeError):
+                continue
+            filter_functions[qualified_name]=fn
+    filter_screen=[]
+    for filter_name,filter_fn in filter_functions.items():
+        m=rot.run_portfolio(prepared,labels_by_period,ranks_by_weight,consensus_ranks,filter_fn,VARIANT,discovery_dates)
+        if (m.get("annualizedReturnPct") is not None and m.get("annualizedReturnPct")>0
+            and m.get("maxDrawdownPct",-100)>=-35 and m.get("trades",0)>=8 and m.get("sharpe") is not None):
+            filter_screen.append({"filter":filter_name,"metrics":m})
+    filter_screen.sort(key=lambda x:(x["metrics"]["sharpe"],x["metrics"]["annualizedReturnPct"],x["metrics"]["maxDrawdownPct"]),reverse=True)
+    filter_shortlist=filter_screen[:6]
+    filter_variant_grid=[]
+    for candidate_filter in filter_shortlist:
+        filter_fn=filter_functions[candidate_filter["filter"]]
+        for variant in candidate_variants:
+            m=rot.run_portfolio(prepared,labels_by_period,ranks_by_weight,consensus_ranks,filter_fn,variant,discovery_dates)
+            eligible=(m.get("annualizedReturnPct") is not None and m.get("annualizedReturnPct")>0
+              and m.get("maxDrawdownPct",-100)>=-35 and m.get("trades",0)>=8 and m.get("sharpe") is not None)
+            if eligible:
+                filter_variant_grid.append({"filter":candidate_filter["filter"],"variant":variant,"discovery70":m})
+    filter_variant_grid.sort(key=lambda x:(x["discovery70"]["sharpe"],x["discovery70"]["annualizedReturnPct"],x["discovery70"]["maxDrawdownPct"]),reverse=True)
+    indicator_selected=filter_variant_grid[0] if filter_variant_grid else None
+    indicator_holdout=None; indicator_stress=[]
+    if indicator_selected:
+        selected_filter=filter_functions[indicator_selected["filter"]]
+        selected_variant=indicator_selected["variant"]
+        indicator_holdout=rot.run_portfolio(prepared,labels_by_period,ranks_by_weight,consensus_ranks,selected_filter,selected_variant,holdout_dates)
+        for multiplier in (1.0,1.5,2.0):
+            base.BUY_COST=original_costs[0]*multiplier; base.SELL_COST=original_costs[1]*multiplier
+            indicator_stress.append({"costMultiplier":multiplier,
+              **rot.run_portfolio(prepared,labels_by_period,ranks_by_weight,consensus_ranks,selected_filter,selected_variant,holdout_dates)})
+        base.BUY_COST,base.SELL_COST=original_costs
+
+    multi_indicator_search={"filterBanks":[{"name":n,"filters":len(b)} for n,b in filter_banks],
+      "candidateFilterCount":len(filter_functions),"discoveryEligibleFilters":len(filter_screen),
+      "shortlist":[{"filter":x["filter"],"metrics":x["metrics"]} for x in filter_shortlist],
+      "testedFilterVariantPairs":len(filter_variant_grid),"selectedDiscoveryCandidate":indicator_selected,
+      "holdout30":indicator_holdout,"holdoutCostStress":indicator_stress,
+      "selectionRule":"Screen filters and 108 rotation variants using discovery70 only; require positive annualized return, max drawdown >= -35%, and >=8 trades; final 30% is not used for selection"}
+    base.BUY_COST,base.SELL_COST=original_costs
     sector_audit={}
     for item in pool["items"]:
         key=f'{item["sleeve"]}|{item.get("industryGroup","unknown")}'
@@ -296,6 +359,7 @@ def main():
       "walkForward":walk_forward(prepared,labels_by_period,ranks_by_weight,consensus_ranks,filt,dates,candidate_variants),
       "diagnostic70_30":{"discoveryEnd":discovery_dates[-1],"holdoutStart":holdout_dates[0],"holdoutEnd":holdout_dates[-1],
         "sessions":{"discovery":len(discovery_dates),"holdout":len(holdout_dates)}},
+      "multiIndicatorSearch":multi_indicator_search,
       "parameterSearch":{"bands":[55,60,65],"rankCutoffs":[52,56,60],"momentumWeightsPct":[30,45,60],
         "exitPolicies":["BASE","EXIT_RANK","EXIT_RANK2","EXIT_REGIME_RANK2"],
         "candidateCount":len(candidate_variants),"discoveryGrid":grid,"discoverySelection":diagnostic_grid},
