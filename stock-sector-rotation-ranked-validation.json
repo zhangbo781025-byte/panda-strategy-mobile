@@ -1,6 +1,6 @@
 {
-  "version": "stock-sector-rotation-ranked-validation.3",
-  "generatedAt": "2027-01-01T02:02:54.923758+00:00",
+  "version": "stock-sector-rotation-ranked-validation.4",
+  "generatedAt": "2027-01-01T02:04:20.624930+00:00",
   "dataAsOf": "2026-12-30",
   "universe": {
     "requested": 88,
@@ -16,14 +16,14 @@
     "start": "2023-08-31",
     "end": "2026-12-30",
     "days": {
-      "BULL": 216,
-      "BEAR": 197,
-      "SIDEWAYS": 375
+      "BULL": 343,
+      "BEAR": 330,
+      "SIDEWAYS": 124
     }
   },
   "method": {
     "entry": "V20 MA10 confirmation and original exits; next-session open execution",
-    "rotation": "BULL permits technology, BEAR permits defensive, SIDEWAYS permits all; new entries only",
+    "rotation": "588110 only: two consecutive closes above its MA10 = BULL/technology; two consecutive closes below MA10 = BEAR/defensive; otherwise SIDEWAYS/all; state is read at signal-day close; new entries only",
     "crossSectionalRank": "Among same-day V20 entry candidates allowed by the regime, rank 45% 20-day + 55% 60-day momentum; trend confirmation breaks ties; no future data",
     "variants": [
       "V20_ALL",
@@ -66,12 +66,12 @@
       "costMultiplier": 1.0,
       "full": {
         "stocks": 76,
-        "trades": 1562,
-        "median_totalReturnPct": 13.155,
-        "median_annualizedReturnPct": 0.75,
-        "median_maxDrawdownPct": -26.66,
-        "median_sharpe": 0.162,
-        "median_winRatePct": 36.84
+        "trades": 1259,
+        "median_totalReturnPct": 15.255,
+        "median_annualizedReturnPct": 0.85,
+        "median_maxDrawdownPct": -25.815,
+        "median_sharpe": 0.183,
+        "median_winRatePct": 38.46
       }
     },
     {
@@ -79,11 +79,11 @@
       "costMultiplier": 1.0,
       "full": {
         "stocks": 76,
-        "trades": 307,
+        "trades": 211,
         "median_totalReturnPct": 0.0,
         "median_annualizedReturnPct": 0.0,
-        "median_maxDrawdownPct": -12.42,
-        "median_sharpe": 0.019,
+        "median_maxDrawdownPct": -11.06,
+        "median_sharpe": 0.028,
         "median_winRatePct": 33.33
       }
     },
@@ -92,12 +92,12 @@
       "costMultiplier": 1.0,
       "full": {
         "stocks": 76,
-        "trades": 536,
-        "median_totalReturnPct": 1.03,
-        "median_annualizedReturnPct": 0.07,
-        "median_maxDrawdownPct": -16.25,
-        "median_sharpe": 0.06,
-        "median_winRatePct": 37.5
+        "trades": 395,
+        "median_totalReturnPct": 0.45,
+        "median_annualizedReturnPct": 0.025,
+        "median_maxDrawdownPct": -14.61,
+        "median_sharpe": 0.077,
+        "median_winRatePct": 33.33
       }
     },
     {
@@ -105,12 +105,12 @@
       "costMultiplier": 1.0,
       "full": {
         "stocks": 76,
-        "trades": 856,
-        "median_totalReturnPct": 5.835,
-        "median_annualizedReturnPct": 0.34,
-        "median_maxDrawdownPct": -22.015,
-        "median_sharpe": 0.104,
-        "median_winRatePct": 37.5
+        "trades": 653,
+        "median_totalReturnPct": 6.615,
+        "median_annualizedReturnPct": 0.445,
+        "median_maxDrawdownPct": -20.34,
+        "median_sharpe": 0.123,
+        "median_winRatePct": 40.0
       }
     },
     {
@@ -118,12 +118,12 @@
       "costMultiplier": 1.0,
       "full": {
         "stocks": 76,
-        "trades": 415,
-        "median_totalReturnPct": -0.375,
-        "median_annualizedReturnPct": -0.035,
-        "median_maxDrawdownPct": -14.65,
-        "median_sharpe": 0.007,
-        "median_winRatePct": 36.93
+        "trades": 287,
+        "median_totalReturnPct": 0.0,
+        "median_annualizedReturnPct": 0.0,
+        "median_maxDrawdownPct": -11.54,
+        "median_sharpe": 0.044,
+        "median_winRatePct": 33.33
       }
     }
   ],
@@ -131,109 +131,109 @@
     {
       "variant": "V20_ALL",
       "portfolio": {
-        "totalReturnPct": 255.15,
-        "annualizedReturnPct": 50.05,
+        "totalReturnPct": 251.28,
+        "annualizedReturnPct": 48.85,
         "maxDrawdownPct": -27.77,
-        "sharpe": 1.4,
-        "trades": 284,
-        "winRatePct": 39.08,
-        "profitFactor": 1.789,
+        "sharpe": 1.376,
+        "trades": 286,
+        "winRatePct": 40.21,
+        "profitFactor": 1.792,
         "portfolioSlots": 4,
-        "dateStart": "2023-09-27",
+        "dateStart": "2023-09-14",
         "dateEnd": "2026-12-30",
-        "buyFeesPctInitial": 19.8146,
-        "sellFeesPctInitial": 28.2112,
-        "totalFeesPctInitial": 48.0258
+        "buyFeesPctInitial": 19.6872,
+        "sellFeesPctInitial": 28.0258,
+        "totalFeesPctInitial": 47.7129
       }
     },
     {
       "variant": "ROTATION_GATE",
       "portfolio": {
-        "totalReturnPct": 141.52,
-        "annualizedReturnPct": 32.62,
-        "maxDrawdownPct": -38.54,
-        "sharpe": 1.053,
-        "trades": 276,
-        "winRatePct": 38.77,
-        "profitFactor": 1.562,
+        "totalReturnPct": 149.49,
+        "annualizedReturnPct": 33.57,
+        "maxDrawdownPct": -27.07,
+        "sharpe": 1.142,
+        "trades": 270,
+        "winRatePct": 38.89,
+        "profitFactor": 1.607,
         "portfolioSlots": 4,
-        "dateStart": "2023-09-27",
+        "dateStart": "2023-09-14",
         "dateEnd": "2026-12-30",
-        "buyFeesPctInitial": 14.4997,
-        "sellFeesPctInitial": 20.5644,
-        "totalFeesPctInitial": 35.0641
+        "buyFeesPctInitial": 13.0004,
+        "sellFeesPctInitial": 18.4777,
+        "totalFeesPctInitial": 31.4781
       }
     },
     {
       "variant": "ROTATION_RS_TOP25",
       "portfolio": {
-        "totalReturnPct": 19.57,
-        "annualizedReturnPct": 5.89,
-        "maxDrawdownPct": -35.5,
-        "sharpe": 0.342,
-        "trades": 205,
-        "winRatePct": 33.66,
-        "profitFactor": 1.165,
+        "totalReturnPct": 107.64,
+        "annualizedReturnPct": 26.03,
+        "maxDrawdownPct": -29.87,
+        "sharpe": 0.948,
+        "trades": 167,
+        "winRatePct": 35.93,
+        "profitFactor": 1.729,
         "portfolioSlots": 4,
-        "dateStart": "2023-09-27",
+        "dateStart": "2023-09-14",
         "dateEnd": "2026-12-30",
-        "buyFeesPctInitial": 7.847,
-        "sellFeesPctInitial": 11.0285,
-        "totalFeesPctInitial": 18.8755
+        "buyFeesPctInitial": 8.4778,
+        "sellFeesPctInitial": 12.0677,
+        "totalFeesPctInitial": 20.5455
       }
     },
     {
       "variant": "ROTATION_RS_TOP40",
       "portfolio": {
-        "totalReturnPct": 45.75,
-        "annualizedReturnPct": 12.82,
-        "maxDrawdownPct": -32.22,
-        "sharpe": 0.545,
-        "trades": 240,
-        "winRatePct": 35.42,
-        "profitFactor": 1.305,
+        "totalReturnPct": 76.69,
+        "annualizedReturnPct": 19.75,
+        "maxDrawdownPct": -37.1,
+        "sharpe": 0.748,
+        "trades": 218,
+        "winRatePct": 35.32,
+        "profitFactor": 1.445,
         "portfolioSlots": 4,
-        "dateStart": "2023-09-27",
+        "dateStart": "2023-09-14",
         "dateEnd": "2026-12-30",
-        "buyFeesPctInitial": 10.1537,
-        "sellFeesPctInitial": 14.3065,
-        "totalFeesPctInitial": 24.4602
+        "buyFeesPctInitial": 11.2822,
+        "sellFeesPctInitial": 15.9422,
+        "totalFeesPctInitial": 27.2244
       }
     },
     {
       "variant": "ROTATION_RS_TOP60",
       "portfolio": {
-        "totalReturnPct": 49.71,
-        "annualizedReturnPct": 13.79,
-        "maxDrawdownPct": -47.47,
-        "sharpe": 0.568,
-        "trades": 268,
-        "winRatePct": 38.06,
-        "profitFactor": 1.295,
+        "totalReturnPct": 85.89,
+        "annualizedReturnPct": 21.69,
+        "maxDrawdownPct": -28.96,
+        "sharpe": 0.826,
+        "trades": 260,
+        "winRatePct": 35.0,
+        "profitFactor": 1.417,
         "portfolioSlots": 4,
-        "dateStart": "2023-09-27",
+        "dateStart": "2023-09-14",
         "dateEnd": "2026-12-30",
-        "buyFeesPctInitial": 12.4438,
-        "sellFeesPctInitial": 17.522,
-        "totalFeesPctInitial": 29.9658
+        "buyFeesPctInitial": 12.8486,
+        "sellFeesPctInitial": 18.153,
+        "totalFeesPctInitial": 31.0016
       }
     },
     {
       "variant": "ROTATION_RS_TREND_TOP40",
       "portfolio": {
-        "totalReturnPct": 36.71,
-        "annualizedReturnPct": 10.53,
-        "maxDrawdownPct": -35.63,
-        "sharpe": 0.479,
-        "trades": 227,
-        "winRatePct": 35.68,
-        "profitFactor": 1.28,
+        "totalReturnPct": 43.86,
+        "annualizedReturnPct": 12.2,
+        "maxDrawdownPct": -30.12,
+        "sharpe": 0.548,
+        "trades": 198,
+        "winRatePct": 33.84,
+        "profitFactor": 1.36,
         "portfolioSlots": 4,
-        "dateStart": "2023-09-27",
+        "dateStart": "2023-09-14",
         "dateEnd": "2026-12-30",
-        "buyFeesPctInitial": 9.0805,
-        "sellFeesPctInitial": 12.7869,
-        "totalFeesPctInitial": 21.8674
+        "buyFeesPctInitial": 8.3577,
+        "sellFeesPctInitial": 11.7869,
+        "totalFeesPctInitial": 20.1446
       }
     }
   ],
