@@ -14,12 +14,14 @@ def main():
     if len(items)!=44:
         raise RuntimeError(f"Expected 44 forward-adjusted ETF histories, got {len(items)}")
     vane_item=next((x for x in items if str(x.get("code"))=="588110"),None)
-    vane=(vane_item or {}).get("history") or []
+    vane=sorted((vane_item or {}).get("history") or [],key=lambda x:x["date"])
     if len(vane)<180:
         raise RuntimeError(f"588110 history insufficient: {len(vane)}")
     features,audit=etf.build_features(items)
     market=etf.build_market(vane)
-    dates=sorted(set(d for rows in features.values() for d in rows))
+    all_dates=sorted(set(d for rows in features.values() for d in rows))
+    window_start=vane[0]["date"]; window_end=vane[-1]["date"]
+    dates=[d for d in all_dates if window_start<=d<=window_end]
     baseline={"min_amount20":0,"min_amount_ratio":0,"max_volatility":999,
               "rsi_band":None,"market":"none","score":"balanced"}
     previous_best={"min_amount20":25000000,"min_amount_ratio":0.9,"max_volatility":43,
@@ -52,7 +54,7 @@ def main():
         "dateStart":dates[0],"dateEnd":dates[-1],"sessions":len(dates)},
       "method":{"portfolioSlots":4,"entryExit":"two consecutive closes above/below MA10; next-session open",
         "costs":"ETF buy/sell cost 0.125% each side; normal costs only",
-        "scope":"108-config local validation of the prior full-search leader on the corrected 807-bar 588110 history; not a replacement for the prior exhaustive search"},
+        "scope":"109-config local validation of the prior full-search leader on the corrected 588110 common window; 44-ETF four-slot portfolio, no pre-window positions; not a replacement for the prior exhaustive search"},
       "baselinePureMA10Top4":baseline_stats,
       "previousFullSearchLeaderOnCurrentData":next((x for x in evaluated if x["config"]==previous_best),None),
       "bestByReturn":max(evaluated,key=lambda x:x["totalReturnPct"]),
