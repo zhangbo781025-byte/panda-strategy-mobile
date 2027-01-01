@@ -2,13 +2,8 @@ name: Independent 100-stock parameter optimization
 on:
   push:
     paths:
-      - ".github/workflows/independent-100-stock-optimization.yml"
       - "scripts/backtest_independent_100_stock.py"
       - "scripts/stock_sector_rotation_multiround.py"
-  workflow_run:
-    workflows: ["Independent raw stock price cross-check"]
-    types: [completed]
-    branches: [main]
   workflow_dispatch:
 permissions:
   contents: write
@@ -17,7 +12,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   optimize:
-    if: github.event_name == 'workflow_dispatch' || github.event_name == 'push' || github.event.workflow_run.conclusion == 'success'
+    if: github.event_name == 'workflow_dispatch' || github.event_name == 'push'
     runs-on: ubuntu-latest
     timeout-minutes: 35
     steps:
