@@ -72,8 +72,8 @@ def replay(name, data, pool, etf, dates):
         "OTHER":sum(x["sector"]=="OTHER" for x in prepared.values())},
       "exclusions":excluded,
       "market":{"588110":regime_audit,"breadth":breadth_audit,"consensus":consensus_audit},
-      "frozenRound12":rot.run_portfolio(prepared,labels,ranks[0.45],{60:ranks},filt,VARIANT,run_dates),
-      "V20_ALL":rot.run_portfolio(prepared,labels,ranks[0.45],{60:ranks},filt,"V20_ALL",run_dates)}
+      "frozenRound12":rot.run_portfolio(prepared,labels,ranks,{60:ranks},filt,VARIANT,run_dates),
+      "V20_ALL":rot.run_portfolio(prepared,labels,ranks,{60:ranks},filt,"V20_ALL",run_dates)}
     return result
 
 def main():
