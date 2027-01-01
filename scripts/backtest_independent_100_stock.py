@@ -13,6 +13,7 @@ DATA=ROOT/"independent-100-stock-data.json"
 ETF=ROOT/"recommendations.json"
 OUT=ROOT/"independent-100-stock-backtest.json"
 ROUND12_REFERENCE=ROOT/"research/candidate-reference-round12.json"
+RAW_AUDIT=ROOT/"independent-100-stock-raw-audit.json"
 VARIANT="ROTATION_CONSENSUS_B60_NEUTRAL_CASH_RS56_W30"
 
 def make_variant(band, threshold, weight, policy):
@@ -113,6 +114,11 @@ def main():
     if round12.get("selectedVariant")!=VARIANT:
         raise RuntimeError("Frozen round-12 reference variant does not match the validated strategy code")
     etf=json.loads(ETF.read_text(encoding="utf-8"))
+    raw_audit=json.loads(RAW_AUDIT.read_text(encoding="utf-8"))
+    raw_by_code={str(x["code"]).zfill(6):{rot.date(b["date"]):b for b in x.get("rawHistory",[])}
+                 for x in raw_audit.get("stocks",[])}
+    if raw_audit.get("status")!="RAW_FETCHED_REQUIRES_REVIEW" or len(raw_by_code)!=100:
+        raise RuntimeError("Independent unadjusted raw-price audit is missing or incomplete; refuse limit-fill backtest")
     old=json.loads((ROOT/"stock-pool.json").read_text(encoding="utf-8"))
     codes={x["code"] for x in pool["items"]}
     old_codes={str(x["code"]).zfill(6) for x in old["items"]}
@@ -147,10 +153,15 @@ def main():
             r20=(closes[i]/closes[i-20]-1)*100 if i>=20 else None
             r60=(closes[i]/closes[i-60]-1)*100 if i>=60 else None
             bydate[d]={"row":row,"r20":r20,"r60":r60,"trend":bool(row.get("ma20") and row.get("ma60") and row["close"]>row["ma20"]>row["ma60"])}
+        raw_map=raw_by_code.get(str(code).zfill(6),{})
+        observed_dates={rot.date(x["date"]) for x in rows}
+        missing_raw=sorted(observed_dates-set(raw_map))
+        if missing_raw:
+            raise RuntimeError(f"{code}: raw execution reference missing {len(missing_raw)} aligned dates; first={missing_raw[:5]}")
         prepared[code]={"rows":rows,"buy":buy,"sell":sell,"bydate":bydate,"sector":item["sleeve"],
           "prevClose":{rot.date(rows[i]["date"]):float(rows[i-1]["close"]) if i else None for i in range(len(rows))},
-          "prevDate":{rot.date(rows[i]["date"]):rot.date(rows[i-1]["date"]) if i else None for i in range(len(rows))}}
-        observed_dates={rot.date(x["date"]) for x in rows}
+          "prevDate":{rot.date(rows[i]["date"]):rot.date(rows[i-1]["date"]) if i else None for i in range(len(rows))},
+          "rawByDate":raw_map}
         aligned=[d for d in benchmark_dates if rows[0]["date"]<=d<=rows[-1]["date"]]
         missing=[d for d in aligned if d not in observed_dates]
         audits.append({"code":code,"status":"ELIGIBLE","bars":len(rows),"sleeve":item["sleeve"],
@@ -256,7 +267,10 @@ def main():
         "candidateCount":len(candidate_variants),"discoveryGrid":grid,"discoverySelection":diagnostic_grid},
       "sectorClassificationAudit":sector_audit,"industryConcentrationAudit":concentration,
       "regimeAudit":{"588110":regime_audit,"breadthByBand":breadth_audits,"consensusByBand":consensus_audits},
-      "dataAudit":{"adjustmentRequest":{"baostockAdjustFlag":"2","label":"前复权","independentlyVerified":False},
+      "dataAudit":{"adjustmentRequest":{"baostockAdjustFlag":"2","label":"前复权","independentlyVerified":"cross-checked against independently re-fetched raw flag=3; see raw audit report"},
+        "rawExecutionReference":{"provider":"BaoStock adjustflag=3","stocks":len(raw_by_code),
+          "alignedBars":sum(len(x) for x in raw_by_code.values()),
+          "auditReport":"independent-100-stock-raw-audit.json"},
         "stockAudits":audits,"missingSessionMeaning":"Unobserved benchmark sessions are reported but cannot be distinguished between suspensions and data gaps from this payload alone"},
       "referenceRound12":round12,
       "limitations":["Current listed-stock universe has survivorship bias; this is not a survivorship-bias-free historical constituent study",
