@@ -1,0 +1,73 @@
+name: Independent 100-stock parameter optimization
+on:
+  push:
+    paths:
+      - ".github/workflows/independent-100-stock-optimization.yml"
+      - "scripts/backtest_independent_100_stock.py"
+      - "scripts/stock_sector_rotation_multiround.py"
+      - "independent-100-stock-pool.json"
+      - "independent-100-stock-data.json"
+      - "independent-100-stock-pool-trigger.txt"
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: panda-independent-100-stock-optimization
+  cancel-in-progress: false
+jobs:
+  optimize:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Validate source and frozen reference
+        run: |
+          python -m py_compile scripts/backtest_independent_100_stock.py scripts/stock_sector_rotation_multiround.py
+          python - <<'PY'
+          import json
+          p=json.load(open("independent-100-stock-pool.json",encoding="utf-8"))
+          d=json.load(open("independent-100-stock-data.json",encoding="utf-8"))
+          r=json.load(open("research/candidate-reference-round12.json",encoding="utf-8"))
+          assert len(p["items"])==100 and p["oldPoolOverlap"]==0
+          assert d["ok"] and d["valid"]==100 and d["fresh"]==100
+          assert r["selectedVariant"]=="ROTATION_CONSENSUS_B60_NEUTRAL_CASH_RS56_W30"
+          print("PASS: independent pool, full histories and frozen Round-12 reference")
+          PY
+      - name: Run independent parameter search and walk-forward
+        run: python -u scripts/backtest_independent_100_stock.py
+      - name: Validate OOS and publish report
+        run: |
+          python - <<'PY'
+          import json
+          r=json.load(open("independent-100-stock-backtest.json",encoding="utf-8"))
+          assert r["status"]=="RESEARCH_ONLY"
+          assert r["universe"]["eligible"]==100 and r["universe"]["oldPoolOverlap"]==0
+          assert r["parameterSearch"]["candidateCount"]==108
+          assert len(r["walkForward"]["folds"])==3
+          assert all(len(x["selectedOOSCostStress"])==3 for x in r["walkForward"]["folds"] if x["selectedVariant"])
+          print("PASS: 108 variants, 3 expanding-window folds and 1x/1.5x/2x cost stress")
+          print(json.dumps({"baseline":r["comparisons"]["ROUND12_FROZEN_REFERENCE"],
+            "overallOOSGatePassed":r["walkForward"]["overallOOSGatePassed"],
+            "selected":r["parameterSearch"]["discoverySelection"],
+            "folds":[{"fold":x["fold"],"variant":x["selectedVariant"],
+              "oos":x["selectedOOS"],"oosGate":x["selectedOOSGatePassed"]} for x in r["walkForward"]["folds"]]},
+            ensure_ascii=False))
+          PY
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+users.noreply.github.com"
+          git add independent-100-stock-backtest.json
+          if git diff --cached --quiet; then
+            echo "Independent 100-stock optimization report unchanged."
+            exit 0
+          fi
+          git commit -m "Publish independent 100-stock parameter optimization"
+          for attempt in 1 2 3; do
+            if git push origin HEAD:main; then exit 0; fi
+            git fetch origin main
+            git rebase origin/main
+          done
+          echo "Unable to publish optimization report after three rebase attempts" >&2
+          exit 1
