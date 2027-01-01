@@ -40,6 +40,49 @@ def industry_group(industry,sleeve):
     for group,keywords in rules:
         if any(k in industry for k in keywords): return group
     return "TECH_OTHER" if sleeve=="TECH" else "DEF_OTHER"
+
+def map_eastmoney_industry_groups(grouped):
+    """Use Eastmoney's finer industry-board membership to diversify broad CSRC sectors."""
+    import akshare as ak
+    boards=ak.stock_board_industry_name_em()
+    name_col="板块名称" if "板块名称" in boards.columns else None
+    if not name_col:
+        raise RuntimeError("东方财富行业板块列表缺少板块名称字段，拒绝用粗分类冒充细分行业")
+    code_col="板块代码" if "板块代码" in boards.columns else None
+    tech_keys=("半导体","元件","光学光电子","消费电子","电子化学品","通信设备","软件开发","IT服务","互联网服务","游戏","通信服务","计算机设备")
+    def_keys=("银行","保险","电力","公用事业","煤炭","石油","燃气","港口","航运","铁路","公路","航空","机场","环保","水务")
+    mapping={}; audit={"provider":"Eastmoney industry board constituents via AKShare","boardsQueried":[],"unmappedBySleeve":{}}
+    targets=[]
+    for _,row in boards.iterrows():
+        name=norm(row[name_col])
+        sleeve="TECH" if any(k in name for k in tech_keys) else "DEF" if any(k in name for k in def_keys) else None
+        if sleeve: targets.append((sleeve,name))
+    if not targets:
+        raise RuntimeError("东方财富未返回可识别的科技/防御细分行业板块")
+    for sleeve,name in targets:
+        def fetch():
+            return ak.stock_board_industry_cons_em(symbol=name)
+        frame=request_with_retry(fetch,"Eastmoney industry constituents "+name)
+        code_field=next((c for c in ("代码","股票代码","证券代码") if c in frame.columns),None)
+        if not code_field: continue
+        for code in frame[code_field].astype(str).str.zfill(6):
+            mapping.setdefault((sleeve,code),[]).append(name)
+        audit["boardsQueried"].append(name)
+        time.sleep(0.15)
+    for sleeve,rows in grouped.items():
+        unmapped=[]
+        for item in rows:
+            names=mapping.get((sleeve,str(item["code"]).zfill(6)),[])
+            if names:
+                # Prefer the most specific board name over broad umbrella boards.
+                chosen=sorted(set(names),key=lambda n:(len(n),n))[0]
+                item["industryGroup"]="EM:"+chosen
+                item["industryGroupSource"]="Eastmoney industry board"
+            else:
+                item["industryGroupSource"]="CSRC/BaoStock fallback"
+                unmapped.append(item["code"])
+        audit["unmappedBySleeve"][sleeve]=unmapped
+    return audit
 def reconnect():
     try: bs.logout()
     except Exception: pass
@@ -120,11 +163,13 @@ def main():
         standards={x["industryStandard"] for rows in grouped.values() for x in rows}
         if len(standards)!=1:
             raise RuntimeError("行业分类标准不一致，拒绝混合抽样："+json.dumps(sorted(standards),ensure_ascii=False))
+        print("阶段1.5/3：使用东方财富行业板块补充分散科技细分行业",flush=True)
+        industry_group_audit=map_eastmoney_industry_groups(grouped)
         selected=[]
         for sleeve in ("TECH","DEF"):
             pool=grouped[sleeve]
             by_industry={}
-            for item in pool: by_industry.setdefault(item["industry"],[]).append(item)
+            for item in pool: by_industry.setdefault(item["industryGroup"],[]).append(item)
             # Prevent a single broad CSRC/Baostock industry from dominating a sleeve.
             for rows in by_industry.values(): rng.shuffle(rows)
             industries=list(by_industry); rng.shuffle(industries)
@@ -134,7 +179,7 @@ def main():
             while len(picked)<50:
                 moved=False
                 for industry in industries:
-                    already=sum(1 for x in picked if x["industry"]==industry)
+                    already=sum(1 for x in picked if x["industryGroup"]==industry)
                     if by_industry[industry] and already<max_per_industry:
                         picked.append(by_industry[industry].pop()); moved=True
                         if len(picked)==50: break
@@ -181,8 +226,8 @@ def main():
         for item in data:
             item["history"]=[b for b in item["history"] if b["date"]<=asof]
         poolout={"version":"independent-100-v2","seed":SEED,"asOf":asof,"count":100,"oldPoolCount":len(OLD_CODES),"oldPoolOverlap":0,
-          "industryCandidatesChecked":industry_checked,"selectionMethod":"Seeded random candidate order; 50 TECH + 50 DEF; round-robin industry sampling capped at 20 per Baostock industry; minimum 3 industries per sleeve",
-          "classificationRules":{"TECH":list(OFFENSIVE),"DEF":list(DEFENSIVE),"excludedAmbiguous":["通用设备制造业","专用设备制造业","其他运输设备制造业","石油煤炭及其他燃料加工业","能源金属"],"maxPerIndustry":20,"minimumIndustriesPerSleeve":3,"industryGroupNotes":{"TECH_ELECTRONIC_MANUFACTURING":"CSRC C39 remains a broad hardware/electronics bucket; chip and optical subsegments are not independently identified by this source","TECH_TELECOM":"I63 telecom transmission services","TECH_INTERNET":"I64 internet services","TECH_SOFTWARE":"I65 software and IT services"},"industryCodeNotes":{"C39":"计算机、通信和其他电子设备制造业（宽口径，设行业数量上限）","I63":"电信、广播电视和卫星传输服务业","I64":"互联网和相关服务业","I65":"软件和信息技术服务业","J66":"货币金融服务业（银行）"}},
+          "industryCandidatesChecked":industry_checked,"selectionMethod":"Seeded random candidate order; 50 TECH + 50 DEF; round-robin sampling capped at 20 per Eastmoney fine industry group; minimum 3 groups per sleeve",
+          "classificationRules":{"TECH":list(OFFENSIVE),"DEF":list(DEFENSIVE),"excludedAmbiguous":["通用设备制造业","专用设备制造业","其他运输设备制造业","石油煤炭及其他燃料加工业","能源金属"],"maxPerIndustry":20,"minimumIndustriesPerSleeve":3,"industryGroupProviderAudit":industry_group_audit,"industryGroupNotes":{"TECH_ELECTRONIC_MANUFACTURING":"CSRC C39 remains a broad hardware/electronics bucket; chip and optical subsegments are not independently identified by this source","TECH_TELECOM":"I63 telecom transmission services","TECH_INTERNET":"I64 internet services","TECH_SOFTWARE":"I65 software and IT services"},"industryCodeNotes":{"C39":"计算机、通信和其他电子设备制造业（宽口径，设行业数量上限）","I63":"电信、广播电视和卫星传输服务业","I64":"互联网和相关服务业","I65":"软件和信息技术服务业","J66":"货币金融服务业（银行）"}},
           "items":[{k:x[k] for k in ("code","name","industry","industryGroup","industryStandard","sleeve")} for x in selected]}
         dataout={"version":"independent-100-data-v2","ok":True,"asOf":asof,"poolCount":100,"valid":len(data),"fresh":len(data),"cached":0,"unavailable":[],"items":data}
         (ROOT/"independent-100-stock-pool.json").write_text(json.dumps(poolout,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
