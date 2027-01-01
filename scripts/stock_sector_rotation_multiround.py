@@ -69,6 +69,7 @@ def run_portfolio(prepared, labels_by_period, ranks_by_weight, consensus_ranks_b
     ranks = consensus_ranks_by_band[band if band is not None else 60][rank_weight] if ("CONSENSUS" in variant and "_RS" in variant) else ranks_by_weight[rank_weight]
     exit_regime="_EXIT_REGIME" in variant
     exit_rank="_EXIT_RANK" in variant
+    exit_rank_confirm=2 if "_EXIT_RANK2" in variant else 1
     rank_cutoff=rank_exit_cutoff(variant)
     cash=1.0; positions={}; pending_exit=set(); equity=[]; trade_returns=[]
     buy_fees=0.0; sell_fees=0.0
@@ -88,7 +89,14 @@ def run_portfolio(prepared, labels_by_period, ranks_by_weight, consensus_ranks_b
                 # ranks are keyed by execution day, but contain only features from
                 # the preceding signal-day close (rank_days follows this contract).
                 held_rank=ranks.get((code,date(day)))
-                if held_rank and held_rank.get("rankPct",1)>rank_cutoff: exit_signal=True
+                if held_rank:
+                    if held_rank.get("rankPct",1)>rank_cutoff:
+                        p["rankExitStreak"]=p.get("rankExitStreak",0)+1
+                    else:
+                        p["rankExitStreak"]=0
+                    if p["rankExitStreak"]>=exit_rank_confirm: exit_signal=True
+                else:
+                    p["rankExitStreak"]=0
             if not exit_signal: continue
             f=p["bydate"].get(day); row=f["row"] if f else None
             if not row: pending_exit.add(code); continue
@@ -158,7 +166,7 @@ def run_portfolio(prepared, labels_by_period, ranks_by_weight, consensus_ranks_b
             shares=budget/(op*(1+base.BUY_COST))
             notional=shares*op; fee=notional*base.BUY_COST
             buy_fees+=fee; cash-=notional+fee
-            positions[code]={"shares":shares,"capital":notional+fee,"entryDate":day,"last_close":op}
+            positions[code]={"shares":shares,"capital":notional+fee,"entryDate":day,"last_close":op,"rankExitStreak":0}
         for code,pos in positions.items():
             f=prepared[code]["bydate"].get(day)
             if f: pos["last_close"]=f["row"]["close"]
@@ -386,7 +394,9 @@ def main():
       "ROTATION_CONSENSUS_B60_NEUTRAL_DEF_RS58_W45",
       "ROTATION_CONSENSUS_B60_NEUTRAL_CASH_RS56_W30_EXIT_REGIME",
       "ROTATION_CONSENSUS_B60_NEUTRAL_CASH_RS56_W30_EXIT_RANK",
-      "ROTATION_CONSENSUS_B60_NEUTRAL_CASH_RS56_W30_EXIT_REGIME_RANK"
+      "ROTATION_CONSENSUS_B60_NEUTRAL_CASH_RS56_W30_EXIT_REGIME_RANK",
+      "ROTATION_CONSENSUS_B60_NEUTRAL_CASH_RS56_W30_EXIT_RANK2",
+      "ROTATION_CONSENSUS_B60_NEUTRAL_CASH_RS56_W30_EXIT_REGIME_RANK2"
     ]
     buckets={(v,c,"full"):[] for v in variants for c in COSTS}
     audit=[]; eligible=0; errors=[]
