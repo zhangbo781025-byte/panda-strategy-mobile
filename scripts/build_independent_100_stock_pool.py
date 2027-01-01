@@ -176,6 +176,12 @@ def main():
             max_per_industry=20
             if len(industries)<3: raise RuntimeError(f"{sleeve}可用行业少于3类，拒绝伪装成分散股票池：{industries}")
             picked=[]
+            if sleeve=="DEF":
+                bank_rows=[x for x in pool if any(k in x["industry"] for k in ("J66","货币金融服务","银行"))]
+                if len(bank_rows)<5:
+                    raise RuntimeError(f"防御池银行/货币金融服务候选不足5只：{len(bank_rows)}")
+                rng.shuffle(bank_rows)
+                picked.extend(bank_rows[:5])
             while len(picked)<50:
                 moved=False
                 for industry in industries:
@@ -226,8 +232,8 @@ def main():
         for item in data:
             item["history"]=[b for b in item["history"] if b["date"]<=asof]
         poolout={"version":"independent-100-v2","seed":SEED,"asOf":asof,"count":100,"oldPoolCount":len(OLD_CODES),"oldPoolOverlap":0,
-          "industryCandidatesChecked":industry_checked,"selectionMethod":"Seeded random candidate order; 50 TECH + 50 DEF; round-robin sampling capped at 20 per Eastmoney fine industry group; minimum 3 groups per sleeve",
-          "classificationRules":{"TECH":list(OFFENSIVE),"DEF":list(DEFENSIVE),"excludedAmbiguous":["通用设备制造业","专用设备制造业","其他运输设备制造业","石油煤炭及其他燃料加工业","能源金属"],"maxPerIndustry":20,"minimumIndustriesPerSleeve":3,"industryGroupProviderAudit":industry_group_audit,"industryGroupNotes":{"TECH_ELECTRONIC_MANUFACTURING":"CSRC C39 remains a broad hardware/electronics bucket; chip and optical subsegments are not independently identified by this source","TECH_TELECOM":"I63 telecom transmission services","TECH_INTERNET":"I64 internet services","TECH_SOFTWARE":"I65 software and IT services"},"industryCodeNotes":{"C39":"计算机、通信和其他电子设备制造业（宽口径，设行业数量上限）","I63":"电信、广播电视和卫星传输服务业","I64":"互联网和相关服务业","I65":"软件和信息技术服务业","J66":"货币金融服务业（银行）"}},
+          "industryCandidatesChecked":industry_checked,"bankStockCount":sum(1 for x in selected if x["sleeve"]=="DEF" and any(k in x["industry"] for k in ("J66","货币金融服务","银行"))),"selectionMethod":"Seeded random candidate order; 50 TECH + 50 DEF; round-robin sampling capped at 20 per Eastmoney fine industry group; minimum 3 groups per sleeve",
+          "classificationRules":{"TECH":list(OFFENSIVE),"DEF":list(DEFENSIVE),"excludedAmbiguous":["通用设备制造业","专用设备制造业","其他运输设备制造业","石油煤炭及其他燃料加工业","能源金属"],"maxPerIndustry":20,"minimumIndustriesPerSleeve":3,"minimumBankStocks":5,"industryGroupProviderAudit":industry_group_audit,"industryGroupNotes":{"TECH_ELECTRONIC_MANUFACTURING":"CSRC C39 remains a broad hardware/electronics bucket; chip and optical subsegments are not independently identified by this source","TECH_TELECOM":"I63 telecom transmission services","TECH_INTERNET":"I64 internet services","TECH_SOFTWARE":"I65 software and IT services"},"industryCodeNotes":{"C39":"计算机、通信和其他电子设备制造业（宽口径，设行业数量上限）","I63":"电信、广播电视和卫星传输服务业","I64":"互联网和相关服务业","I65":"软件和信息技术服务业","J66":"货币金融服务业（银行）"}},
           "items":[{k:x[k] for k in ("code","name","industry","industryGroup","industryStandard","sleeve")} for x in selected]}
         dataout={"version":"independent-100-data-v2","ok":True,"asOf":asof,"poolCount":100,"valid":len(data),"fresh":len(data),"cached":0,"unavailable":[],"items":data}
         (ROOT/"independent-100-stock-pool.json").write_text(json.dumps(poolout,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
