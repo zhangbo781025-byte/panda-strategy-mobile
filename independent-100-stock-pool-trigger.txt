@@ -13,3 +13,5 @@ fine-industry-map-bank-floor-20cap-walkforward-gates-market-session-exits-202701
 walkforward-rank-exit-confirmation-2day-20270101
 
 rebuild-latest-head-after-publish-race-fix-20270101
+
+fallback-to-verified-csrc-when-eastmoney-rate-limited-20270101
