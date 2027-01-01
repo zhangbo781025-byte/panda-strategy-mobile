@@ -46,6 +46,12 @@ jobs:
           assert r["universe"]["eligible"]==100 and r["universe"]["oldPoolOverlap"]==0
           assert r["parameterSearch"]["candidateCount"]==108
           assert len(r["walkForward"]["folds"])==3
+          indicator=r["multiIndicatorSearch"]
+          assert indicator["candidateFilterCount"]>=1000
+          assert len(indicator["shortlist"])==6
+          assert indicator["testedFilterVariantPairs"]>0
+          if indicator["selectedDiscoveryCandidate"]:
+            assert len(indicator["holdoutCostStress"])==3
           baseline_audit=r["comparisons"]["ROUND12_FROZEN_REFERENCE"]["executionAudit"]
           assert baseline_audit["rawLimitChecks"]>0 and baseline_audit["fallbackLimitChecks"]==0
           assert all(x["selectedOOS"]["executionAudit"]["rawLimitChecks"]>0 and
