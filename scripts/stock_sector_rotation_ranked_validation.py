@@ -23,14 +23,16 @@ def make_regimes(etf):
     if len(bars)<260: raise RuntimeError("588110历史不足")
     c=[float(x["close"]) for x in bars]; raw=[]
     for i in range(len(c)):
-        if i<19: raw.append("UNKNOWN"); continue
-        m10=sum(c[i-9:i+1])/10; m20=sum(c[i-19:i+1])/20
-        raw.append("BULL" if c[i]>m10 and m10>m20 else "BEAR" if c[i]<m10 and m10<m20 else "SIDEWAYS")
+        if i<10: raw.append("UNKNOWN"); continue
+        m10_today=sum(c[i-9:i+1])/10
+        m10_prev=sum(c[i-10:i])/10
+        if c[i]>m10_today and c[i-1]>m10_prev: state="BULL"
+        elif c[i]<m10_today and c[i-1]<m10_prev: state="BEAR"
+        else: state="SIDEWAYS"
+        raw.append(state)
     labels={}
     for i,b in enumerate(bars):
-        s=raw[i]
-        if s in ("BULL","BEAR") and (i==0 or raw[i-1]!=s): s="SIDEWAYS"
-        if s!="UNKNOWN": labels[date(b["date"])]=s
+        if raw[i]!="UNKNOWN": labels[date(b["date"])]=raw[i]
     return labels,{"bars":len(bars),"start":bars[0]["date"],"end":bars[-1]["date"],"days":{s:sum(v==s for v in labels.values()) for s in ("BULL","BEAR","SIDEWAYS")}}
 def med(xs):
     xs=[x for x in xs if x is not None]
@@ -224,9 +226,9 @@ def main():
     eligible_codes=set(prepared)
     common_dates=sorted({d for p in prepared.values() for d in p["bydate"] if d in labels})
     portfolio_results=[{"variant":v,"portfolio":run_portfolio(prepared,labels,ranks,filt,v,common_dates)} for v in variants]
-    report={"version":"stock-sector-rotation-ranked-validation.3","generatedAt":dt.datetime.now(dt.timezone.utc).isoformat(),"dataAsOf":stock.get("asOf"),
+    report={"version":"stock-sector-rotation-ranked-validation.4","generatedAt":dt.datetime.now(dt.timezone.utc).isoformat(),"dataAsOf":stock.get("asOf"),
       "universe":{"requested":88,"eligible":eligible,"excluded":88-eligible,"errors":len(errors),"tech":len(eligible_codes&TECH),"defensive":len(eligible_codes&DEF),"other":len(eligible_codes-TECH-DEF)},
-      "marketRegimes":regime_audit,"method":{"entry":"V20 MA10 confirmation and original exits; next-session open execution","rotation":"BULL permits technology, BEAR permits defensive, SIDEWAYS permits all; new entries only","crossSectionalRank":"Among same-day V20 entry candidates allowed by the regime, rank 45% 20-day + 55% 60-day momentum; trend confirmation breaks ties; no future data","variants":variants,"thresholds":list(THRESHOLDS),"selectionTiming":"All market state and momentum ranks use the confirmed signal-day close; next-session open execution; no future execution-day close is used","costModel":"Normal transaction cost only; buy and sell costs use the existing base configuration","aggregation":"Cross-stock median plus four-slot equal-capital portfolio on the common 588110 history window; research only","limitations":["Current selected-stock universe survivorship bias","Sector membership is fixed by current classification","Momentum ranks are within daily entry candidates, not a live investable pooled portfolio"]},
+      "marketRegimes":regime_audit,"method":{"entry":"V20 MA10 confirmation and original exits; next-session open execution","rotation":"588110 only: two consecutive closes above its MA10 = BULL/technology; two consecutive closes below MA10 = BEAR/defensive; otherwise SIDEWAYS/all; state is read at signal-day close; new entries only","crossSectionalRank":"Among same-day V20 entry candidates allowed by the regime, rank 45% 20-day + 55% 60-day momentum; trend confirmation breaks ties; no future data","variants":variants,"thresholds":list(THRESHOLDS),"selectionTiming":"All market state and momentum ranks use the confirmed signal-day close; next-session open execution; no future execution-day close is used","costModel":"Normal transaction cost only; buy and sell costs use the existing base configuration","aggregation":"Cross-stock median plus four-slot equal-capital portfolio on the common 588110 history window; research only","limitations":["Current selected-stock universe survivorship bias","Sector membership is fixed by current classification","Momentum ranks are within daily entry candidates, not a live investable pooled portfolio"]},
       "results":results,"portfolioResults":portfolio_results,"errors":errors,"stockAudit":data_audit,"calculationAudit":audit,"status":"RESEARCH_ONLY"}
     OUT.write_text(json.dumps(report,ensure_ascii=False,indent=2)+"\n")
     print(json.dumps({"universe":report["universe"],"marketRegimes":regime_audit,"results":results,"portfolioResults":portfolio_results},ensure_ascii=False),flush=True)
