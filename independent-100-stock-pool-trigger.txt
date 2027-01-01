@@ -9,3 +9,5 @@ fixed-industry-fields-and-walkforward-2027-01-01
 cscr-tech-subgroups-full-name-map-20270101
 
 fine-industry-map-bank-floor-20cap-walkforward-gates-market-session-exits-20270101
+
+walkforward-rank-exit-confirmation-2day-20270101
