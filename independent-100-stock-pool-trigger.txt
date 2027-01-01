@@ -5,3 +5,5 @@ retry-timeout-retry-v3-20270101
 修复版：行业分散+J66银行覆盖+持仓风向/排名退出对照+成本压力测试
 
 fixed-industry-fields-and-walkforward-2027-01-01
+
+cscr-tech-subgroups-full-name-map-20270101
