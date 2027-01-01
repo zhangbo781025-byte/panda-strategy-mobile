@@ -88,7 +88,7 @@ def run_portfolio(prepared, labels_by_period, ranks_by_weight, filt, variant, da
             elif neutral and "NEUTRAL_CASH" in variant: allowed=False
             elif neutral and "NEUTRAL_TECHDEF" in variant: allowed=sector in ("TECH","DEF")
             else: allowed=(neutral or state=="BULL" and sector=="TECH" or state=="BEAR" and sector=="DEF")
-            rk=ranks_by_weight[0.45].get((code,date(day)))
+            rk=ranks.get((code,date(day)))
             if not allowed: continue
             base_variant=variant.split("_W")[0]
             threshold_map={"ROTATION_MA10_RS10":0.10,"ROTATION_MA10_RS15":0.15,"ROTATION_MA10_RS20":0.20,"ROTATION_MA10_RS25":0.25,"ROTATION_MA10_RS30":0.30,"ROTATION_MA10_RS35":0.35,"ROTATION_MA10_RS40":0.40,"ROTATION_MA10_RS45":0.45,"ROTATION_MA10_RS50":0.50,"ROTATION_MA10_RS55":0.55,"ROTATION_MA10_RS60":0.60,"ROTATION_MA10_RS65":0.65,"ROTATION_MA10_RS70":0.70}
@@ -238,6 +238,7 @@ def main():
             for i,(code,score,trend,state) in enumerate(ordered):
                 ranks[(code,d)]={"rankPct":(i+1)/n,"score":score,"trend":trend,"state":state,"universe":n}
         ranks_by_weight[w]=ranks
+    ranks=ranks_by_weight[0.45]
     variants=["V20_ALL","ROTATION_GATE","ROTATION_RS_TOP25","ROTATION_RS_TOP40","ROTATION_RS_TOP60","ROTATION_RS_TREND_TOP40"]
     portfolio_variants=["V20_ALL","ROTATION_GATE","ROTATION_MA20_GATE","ROTATION_MA50_GATE",
       "ROTATION_MA10_RS10","ROTATION_MA10_RS15","ROTATION_MA10_RS20","ROTATION_MA10_RS25","ROTATION_MA10_RS30","ROTATION_MA10_RS35","ROTATION_MA10_RS40","ROTATION_MA10_RS45","ROTATION_MA10_RS50","ROTATION_MA10_RS55","ROTATION_MA10_RS60","ROTATION_MA10_RS65","ROTATION_MA10_RS70","ROTATION_MA10_NEUTRAL_CASH","ROTATION_MA10_NEUTRAL_TECHDEF","ROTATION_MA10_RS30_W30","ROTATION_MA10_RS35_W30","ROTATION_MA10_RS40_W30",
