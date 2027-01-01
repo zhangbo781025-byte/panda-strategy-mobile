@@ -54,7 +54,7 @@ def main():
                     selected.append(groups[ind].pop()); progressed=True
                     if sum(x["sleeve"]==sleeve for x in selected)==50: break
             if not progressed: break
-        if sum(x["sleeve"]==sleeve for x in selected)!=(50 if sleeve=="TECH" else 100):
+        if sum(x["sleeve"]==sleeve for x in selected)!=50:
             raise RuntimeError(f"{sleeve} eligible supply insufficient: {sum(x['sleeve']==sleeve for x in selected)} / 50")
     codes=[x["code"] for x in selected]
     if len(codes)!=100 or len(set(codes))!=100 or set(codes)&OLD_CODES: raise RuntimeError("pool uniqueness / old-pool exclusion failed")
