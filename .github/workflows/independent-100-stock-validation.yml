@@ -8,7 +8,7 @@ permissions:
   contents: write
 concurrency:
   group: panda-independent-100-stock-v2
-  cancel-in-progress: true
+  cancel-in-progress: false
 jobs:
   build-pool:
     runs-on: ubuntu-latest
@@ -63,5 +63,14 @@ jobs:
           git add independent-100-stock-pool.json independent-100-stock-data.json independent-100-stock-backtest.json
           git diff --cached --quiet && exit 0
           git commit -m "Build and certify independent 100-stock research universe"
-          git pull --rebase origin main
-          git push origin HEAD:main
+          # Other research workflows may publish while this long build is running.
+          # Rebase and retry instead of losing a valid research result to a push race.
+          for attempt in 1 2 3; do
+            if git push origin HEAD:main; then
+              exit 0
+            fi
+            git fetch origin main
+            git rebase origin/main
+          done
+          echo "Unable to publish after three rebase attempts" >&2
+          exit 1
