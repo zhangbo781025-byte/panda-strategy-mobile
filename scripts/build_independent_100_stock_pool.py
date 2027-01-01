@@ -244,10 +244,14 @@ def main():
                     print(f"恢复历史行情断点：已缓存{len(saved_history)}只，已记录不合格{len(rejected)}只",flush=True)
             except Exception as exc:
                 print(f"忽略损坏的历史行情断点：{exc}",flush=True)
+        saved_rejected_codes={x["code"] for x in rejected}
         for n,item in enumerate(selected,1):
             if item["code"] in saved_history:
                 data.append(saved_history[item["code"]])
                 print(f"历史行情进度：{n}/100，恢复缓存{len(data)}，不合格{len(rejected)}，当前{item['code']}",flush=True)
+                continue
+            if item["code"] in saved_rejected_codes:
+                print(f"历史行情进度：{n}/100，恢复不合格记录{len(rejected)}，当前{item['code']}",flush=True)
                 continue
             code=item["code"]
             full=("sh." if code.startswith(("6","9")) else "sz.")+code
