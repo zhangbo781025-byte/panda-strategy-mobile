@@ -118,11 +118,25 @@ def main():
  # Fixed calendar-year, non-overlapping periods. All prior bars remain
  # available for indicator warm-up; each portfolio starts flat at its boundary.
  n=len(dates)
- periods={"train":[d for d in dates if d<="2024-12-31"],
-          "validation":[d for d in dates if "2025-01-01"<=d<="2025-12-31"],
-          "test":[d for d in dates if "2026-01-01"<=d<="2026-12-31"]}
+ # Split by parsed calendar year, not lexicographic string boundaries.
+ # Source dates can arrive as YYYYMMDD, YYYY-MM-DD, or non-zero-padded
+ # YYYY-M-D; normalize first so validation/test windows cannot silently vanish.
+ def calendar_year(value):
+  text=str(value).strip()
+  match=__import__("re").match(r"^(\\d{4})",text)
+  if not match:
+   raise ValueError("Unparseable trading date: "+repr(value))
+  return int(match.group(1))
+ year_counts={}
+ for day in dates:
+  year=calendar_year(day);year_counts[year]=year_counts.get(year,0)+1
+ periods={"train":[d for d in dates if calendar_year(d)<=2024],
+          "validation":[d for d in dates if calendar_year(d)==2025],
+          "test":[d for d in dates if calendar_year(d)==2026]}
  if min(len(v) for v in periods.values())<60:
-  raise RuntimeError("Insufficient calendar-year split coverage: "+str({k:len(v) for k,v in periods.items()}))
+  raise RuntimeError("Insufficient calendar-year split coverage: "+str({
+   "counts":{k:len(v) for k,v in periods.items()},"yearCounts":year_counts,
+   "dateRange":[dates[0],dates[-1]],"samples":dates[:3]+dates[-3:]}))
  def run(name,period,cost_mult=1):
   ds=period;allowed=set(ds);cash=1.;positions={};eq=[];trades=[]
   fee_b=BUY_FEE*cost_mult;fee_s=SELL_FEE*cost_mult;sl=SLIP*cost_mult
@@ -179,7 +193,7 @@ def main():
    results[name][period+"_cost3x"]=run(name,ds,3)
  ranked=sorted([{"filter":k,**v["train"]} for k,v in results.items()],
    key=lambda x:(x.get("sharpe") if x.get("sharpe") is not None else -999),reverse=True)
- report={"version":"ma10-walkforward-research.1","generatedAt":dt.datetime.now(dt.timezone.utc).isoformat(),
+ report={"version":"ma10-walkforward-research.2","generatedAt":dt.datetime.now(dt.timezone.utc).isoformat(),
   "dataAsOf":raw.get("asOf"),"universe":{"stocks":len(bycode),"rawItems":len(raw.get("items") or []),
   "eligibleAudit":audit,"sessions":n,"periods":{k:{"start":v[0],"end":v[-1],"sessions":len(v)} for k,v in periods.items()}},
   "marketIndex":{"code":broad_code,"source":source},
