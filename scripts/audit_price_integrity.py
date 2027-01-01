@@ -58,7 +58,7 @@ def audit_dataset(name, doc, benchmark_dates):
           "benchmarkDateGaps":len(gaps),"largeDailyMovesOver20Pct":large[:12],
           "pctChgMismatchOver3pp":mismatch[:12],
           "topMismatchCount":len(mismatch),"dataStatus":item.get("dataStatus")})
-    rows.sort(key=lambda x:(x["topMismatchCount"],x["benchmarkDateGaps"],x["largeDailyMovesOver20Pct"] and len(x["largeDailyMovesOver20Pct"])),reverse=True)
+    rows.sort(key=lambda x:(x["topMismatchCount"],x["benchmarkDateGaps"],len(x["largeDailyMovesOver20Pct"])),reverse=True)
     return {"dataset":name,"aggregate":aggregate,"stocks":rows,"codes":sorted(all_codes)}
 
 def main():
