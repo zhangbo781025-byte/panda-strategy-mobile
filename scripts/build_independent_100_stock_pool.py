@@ -194,6 +194,11 @@ def main():
                     raise RuntimeError(f"防御池银行/货币金融服务候选不足5只：{len(bank_rows)}")
                 rng.shuffle(bank_rows)
                 picked.extend(bank_rows[:5])
+                # Bank stocks were pre-seeded; remove them from sector queues so
+                # the round-robin sampler cannot select the same code twice.
+                preselected_codes={x["code"] for x in picked}
+                for industry in by_industry:
+                    by_industry[industry]=[x for x in by_industry[industry] if x["code"] not in preselected_codes]
             while len(picked)<50:
                 moved=False
                 for industry in industries:
@@ -205,8 +210,13 @@ def main():
             if len(picked)!=50: raise RuntimeError(f"{sleeve}行业分散抽样不足50只")
             selected.extend(picked)
         codes=[x["code"] for x in selected]
-        if len(codes)!=100 or len(set(codes))!=100 or set(codes)&OLD_CODES:
-            raise RuntimeError("pool uniqueness / old-pool exclusion failed")
+        duplicate_codes=sorted({x for x in codes if codes.count(x)>1})
+        old_pool_overlap=sorted(set(codes)&OLD_CODES)
+        if len(codes)!=100 or duplicate_codes or old_pool_overlap:
+            raise RuntimeError("pool uniqueness / old-pool exclusion failed: "+json.dumps({
+                "selectedCount":len(codes),"uniqueCount":len(set(codes)),
+                "duplicates":duplicate_codes,"oldPoolOverlap":old_pool_overlap
+            },ensure_ascii=False))
 
         print("阶段2/3：下载100只股票历史行情（2018年起），逐只显示进度",flush=True)
         data=[]; rejected=[]
