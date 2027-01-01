@@ -73,7 +73,9 @@ def execution_limit_context(code, day, raw_bar, adjusted_open, adjusted_prev):
                 if str(code).startswith("688"):
                     pct=0.20
                 elif str(code).startswith("300"):
-                    pct=0.20 if str(day)>="2020-08-24" else 0.10
+                    if str(day)>="2020-08-24": pct=0.20
+                    elif str(raw_bar.get("isST","")).strip() in ("1","true","True"): pct=0.05
+                    else: pct=0.10
                 elif str(raw_bar.get("isST","")).strip() in ("1","true","True"):
                     pct=0.05
                 else:
