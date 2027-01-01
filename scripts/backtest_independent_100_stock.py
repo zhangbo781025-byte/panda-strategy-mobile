@@ -71,14 +71,19 @@ def walk_forward(prepared, labels_by_period, ranks_by_weight, consensus_ranks, f
             train_metrics=selected[5]
         else:
             variant=None; oos=None; stress=[]; train_metrics=None
+        stress_2x=next((x for x in stress if x["costMultiplier"]==2.0),None)
+        oos_gate=bool(selected and selected[0]==1 and oos and
+          oos.get("annualizedReturnPct",0)>0 and oos.get("maxDrawdownPct",-100)>=-35 and
+          oos.get("trades",0)>=3 and stress_2x and stress_2x.get("annualizedReturnPct",0)>0)
         folds.append({"fold":fold_no+1,"trainStart":train_dates[0],"trainEnd":train_dates[-1],
           "oosStart":test_dates[0],"oosEnd":test_dates[-1],"selectedVariant":variant,
-          "selectedGatePassed":bool(selected and selected[0]==1),
+          "selectedTrainingGatePassed":bool(selected and selected[0]==1),"selectedOOSGatePassed":oos_gate,
           "trainingMetrics":train_metrics,"selectedOOS":oos,"selectedOOSCostStress":stress,
           "round12ReferenceOOS":baseline,"round12ReferenceOOSCostStress":baseline_stress})
-    return {"method":"3 expanding-window folds; each fold selects on prior history only; OOS blocks are sequential and non-overlapping",
-      "initialTrainingSessions":first_test,"folds":folds,
-      "selectionRule":"Maximize training Sharpe among variants with positive annualized return, max drawdown >= -35%, and >=8 trades; if none pass, highest Sharpe is reported but remains gate-failed",
+    overall_gate=all(x["selectedOOSGatePassed"] for x in folds)
+    return {"method":"3 expanding-window folds; each fold selects on prior history only; OOS blocks are sequential and non-overlapping; each fold starts in cash",
+      "initialTrainingSessions":first_test,"folds":folds,"overallOOSGatePassed":overall_gate,
+      "selectionRule":"Maximize training Sharpe among variants with positive annualized return, max drawdown >= -35%, and >=8 trades; OOS gate additionally requires positive annualized return, max drawdown >= -35%, at least 3 trades, and positive annualized return at 2x transaction cost",
       "costStressMultipliers":[1.0,1.5,2.0]}
 
 def rank_days(prepared, labels, weight):
@@ -198,15 +203,17 @@ def main():
     base.BUY_COST,base.SELL_COST=original_costs
     sector_audit={}
     for item in pool["items"]:
-        key=f'{item["sleeve"]}|{item.get("industryStandard","unknown")}|{item["industry"]}'
+        key=f'{item["sleeve"]}|{item.get("industryGroup","unknown")}'
         sector_audit[key]=sector_audit.get(key,0)+1
     concentration={}
     for sleeve in ("TECH","DEF"):
         counts=[v for k,v in sector_audit.items() if k.startswith(sleeve+"|")]
-        concentration[sleeve]={"industryCount":len(counts),"maxIndustryCount":max(counts) if counts else 0,
-          "maxIndustrySharePct":round(100*max(counts)/50,2) if counts else None}
+        concentration[sleeve]={"industryGroupCount":len(counts),"maxGroupCount":max(counts) if counts else 0,
+          "maxGroupSharePct":round(100*max(counts)/50,2) if counts else None}
         if sum(counts)!=50 or (counts and max(counts)>20) or len(counts)<3:
-            raise RuntimeError(f"Industry concentration audit failed for {sleeve}: {concentration[sleeve]}")
+            raise RuntimeError(f"Industry-group concentration audit failed for {sleeve}: {concentration[sleeve]}")
+    bank_count=sum(1 for x in pool["items"] if x["sleeve"]=="DEF" and any(k in x["industry"] for k in ("J66","货币金融服务","银行")))
+    if bank_count<5: raise RuntimeError(f"Defensive sleeve has insufficient bank/monetary-finance coverage: {bank_count}")
     report={"version":"independent-100-backtest-v1","status":"RESEARCH_ONLY","poolVersion":pool["version"],"seed":pool["seed"],"asOf":stock["asOf"],
       "universe":{"requested":100,"eligible":len(prepared),"excluded":100-len(prepared),"tech":len(tech),"defensive":len(defensive),"oldPoolOverlap":0},
       "window":{"start":dates[0],"end":dates[-1],"sessions":len(dates)},
