@@ -46,6 +46,21 @@ def agg(rows,field):
     out={"stocks":len(xs),"trades":sum(x.get("trades",0) for x in xs)}
     for k in keys: out["median_"+k]=med([x.get(k) for x in xs])
     return out
+def rank_exit_cutoff(variant):
+    """Return the same cross-sectional percentile used by entry for rank-based exits."""
+    if "_EXIT_RANK" not in variant:
+        return None
+    if "_RS" not in variant:
+        raise ValueError(f"Rank exit requires an explicit _RS percentile: {variant}")
+    raw=variant.split("_RS",1)[1].split("_",1)[0]
+    try:
+        cutoff=int(raw)/100
+    except ValueError as exc:
+        raise ValueError(f"Invalid rank-exit percentile in variant: {variant}") from exc
+    if not 0 < cutoff <= 1:
+        raise ValueError(f"Rank-exit percentile out of range: {cutoff}")
+    return cutoff
+
 def run_portfolio(prepared, labels_by_period, ranks_by_weight, consensus_ranks_by_band, filt, variant, dates):
     band = int(variant.split("_B",1)[1].split("_",1)[0]) if "CONSENSUS_B" in variant else None
     period = band if band is not None else 1 if "CONSENSUS" in variant else 0 if "BREADTH" in variant else 20 if "MA20" in variant else 50 if "MA50" in variant else 10
@@ -54,6 +69,7 @@ def run_portfolio(prepared, labels_by_period, ranks_by_weight, consensus_ranks_b
     ranks = consensus_ranks_by_band[band if band is not None else 60][rank_weight] if ("CONSENSUS" in variant and "_RS" in variant) else ranks_by_weight[rank_weight]
     exit_regime="_EXIT_REGIME" in variant
     exit_rank="_EXIT_RANK" in variant
+    rank_cutoff=rank_exit_cutoff(variant)
     cash=1.0; positions={}; pending_exit=set(); equity=[]; trade_returns=[]
     buy_fees=0.0; sell_fees=0.0
     for day in dates:
@@ -68,8 +84,10 @@ def run_portfolio(prepared, labels_by_period, ranks_by_weight, consensus_ranks_b
             if exit_regime and ((state=="BULL" and sector!="TECH") or (state=="BEAR" and sector!="DEF") or (state=="SIDEWAYS" and "NEUTRAL_CASH" in variant)):
                 exit_signal=True
             if exit_rank:
+                # ranks are keyed by execution day, but contain only features from
+                # the preceding signal-day close (rank_days follows this contract).
                 held_rank=ranks.get((code,date(day)))
-                if held_rank and held_rank.get("rankPct",1)>0.56: exit_signal=True
+                if held_rank and held_rank.get("rankPct",1)>rank_cutoff: exit_signal=True
             if not exit_signal: continue
             f=p["bydate"].get(day); row=f["row"] if f else None
             if not row: pending_exit.add(code); continue
