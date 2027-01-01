@@ -52,6 +52,8 @@ def run_portfolio(prepared, labels_by_period, ranks_by_weight, consensus_ranks_b
     labels = labels_by_period[period]
     rank_weight = 0.30 if "_W30" in variant else 0.60 if "_W60" in variant else 0.75 if "_W75" in variant else 0.45
     ranks = consensus_ranks_by_band[band if band is not None else 60][rank_weight] if ("CONSENSUS" in variant and "_RS" in variant) else ranks_by_weight[rank_weight]
+    exit_regime="_EXIT_REGIME" in variant
+    exit_rank="_EXIT_RANK" in variant
     cash=1.0; positions={}; pending_exit=set(); equity=[]; trade_returns=[]
     buy_fees=0.0; sell_fees=0.0
     for day in dates:
@@ -59,7 +61,16 @@ def run_portfolio(prepared, labels_by_period, ranks_by_weight, consensus_ranks_b
         # Confirmed MA10 exits execute at the next session open.
         for code in list(positions):
             p=prepared[code]
-            if day not in p["sell"] and code not in pending_exit: continue
+            exit_signal=(day in p["sell"] or code in pending_exit)
+            signal_day=p.get("prevDate",{}).get(day)
+            state=labels.get(signal_day,"UNKNOWN") if signal_day else "UNKNOWN"
+            sector=p["sector"]
+            if exit_regime and ((state=="BULL" and sector!="TECH") or (state=="BEAR" and sector!="DEF") or (state=="SIDEWAYS" and "NEUTRAL_CASH" in variant)):
+                exit_signal=True
+            if exit_rank:
+                held_rank=ranks.get((code,date(day)))
+                if held_rank and held_rank.get("rankPct",1)>0.56: exit_signal=True
+            if not exit_signal: continue
             f=p["bydate"].get(day); row=f["row"] if f else None
             if not row: pending_exit.add(code); continue
             op=float(row["bar"].get("open") or 0)
