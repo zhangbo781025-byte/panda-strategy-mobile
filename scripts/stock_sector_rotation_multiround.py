@@ -88,6 +88,8 @@ def run_portfolio(prepared, labels_by_period, ranks_by_weight, consensus_ranks_b
             if variant=="V20_ALL": allowed=True
             elif neutral and "NEUTRAL_CASH" in variant: allowed=False
             elif neutral and "NEUTRAL_TECHDEF" in variant: allowed=sector in ("TECH","DEF")
+            elif neutral and "NEUTRAL_TECH" in variant: allowed=sector=="TECH"
+            elif neutral and "NEUTRAL_DEF" in variant: allowed=sector=="DEF"
             else: allowed=(neutral or state=="BULL" and sector=="TECH" or state=="BEAR" and sector=="DEF")
             rk=ranks.get((code,date(day)))
             if not allowed: continue
@@ -311,7 +313,47 @@ def main():
       "ROTATION_CONSENSUS_B58_NEUTRAL_CASH_RS56_W30","ROTATION_CONSENSUS_B58_NEUTRAL_CASH_RS58_W30","ROTATION_CONSENSUS_B58_NEUTRAL_CASH_RS60_W30","ROTATION_CONSENSUS_B58_NEUTRAL_CASH_RS56_W45","ROTATION_CONSENSUS_B58_NEUTRAL_CASH_RS58_W45","ROTATION_CONSENSUS_B58_NEUTRAL_CASH_RS60_W45",
       "ROTATION_CONSENSUS_B60_NEUTRAL_CASH_RS56_W30","ROTATION_CONSENSUS_B60_NEUTRAL_CASH_RS58_W30","ROTATION_CONSENSUS_B60_NEUTRAL_CASH_RS60_W30","ROTATION_CONSENSUS_B60_NEUTRAL_CASH_RS56_W45","ROTATION_CONSENSUS_B60_NEUTRAL_CASH_RS58_W45","ROTATION_CONSENSUS_B60_NEUTRAL_CASH_RS60_W45",
       "ROTATION_CONSENSUS_B62_NEUTRAL_CASH_RS56_W30","ROTATION_CONSENSUS_B62_NEUTRAL_CASH_RS58_W30","ROTATION_CONSENSUS_B62_NEUTRAL_CASH_RS60_W30","ROTATION_CONSENSUS_B62_NEUTRAL_CASH_RS56_W45","ROTATION_CONSENSUS_B62_NEUTRAL_CASH_RS58_W45","ROTATION_CONSENSUS_B62_NEUTRAL_CASH_RS60_W45",
-      "ROTATION_CONSENSUS_B65_NEUTRAL_CASH_RS56_W30","ROTATION_CONSENSUS_B65_NEUTRAL_CASH_RS58_W30","ROTATION_CONSENSUS_B65_NEUTRAL_CASH_RS60_W30","ROTATION_CONSENSUS_B65_NEUTRAL_CASH_RS56_W45","ROTATION_CONSENSUS_B65_NEUTRAL_CASH_RS58_W45","ROTATION_CONSENSUS_B65_NEUTRAL_CASH_RS60_W45"
+      "ROTATION_CONSENSUS_B65_NEUTRAL_CASH_RS56_W30","ROTATION_CONSENSUS_B65_NEUTRAL_CASH_RS58_W30","ROTATION_CONSENSUS_B65_NEUTRAL_CASH_RS60_W30","ROTATION_CONSENSUS_B65_NEUTRAL_CASH_RS56_W45","ROTATION_CONSENSUS_B65_NEUTRAL_CASH_RS58_W45","ROTATION_CONSENSUS_B65_NEUTRAL_CASH_RS60_W45",
+      "ROTATION_CONSENSUS_B55_NEUTRAL_CASH_RS56_W30",
+      "ROTATION_CONSENSUS_B55_NEUTRAL_CASH_RS56_W45",
+      "ROTATION_CONSENSUS_B55_NEUTRAL_CASH_RS58_W30",
+      "ROTATION_CONSENSUS_B55_NEUTRAL_CASH_RS58_W45",
+      "ROTATION_CONSENSUS_B55_NEUTRAL_ALL_RS56_W30",
+      "ROTATION_CONSENSUS_B55_NEUTRAL_ALL_RS56_W45",
+      "ROTATION_CONSENSUS_B55_NEUTRAL_ALL_RS58_W30",
+      "ROTATION_CONSENSUS_B55_NEUTRAL_ALL_RS58_W45",
+      "ROTATION_CONSENSUS_B55_NEUTRAL_TECHDEF_RS56_W30",
+      "ROTATION_CONSENSUS_B55_NEUTRAL_TECHDEF_RS56_W45",
+      "ROTATION_CONSENSUS_B55_NEUTRAL_TECHDEF_RS58_W30",
+      "ROTATION_CONSENSUS_B55_NEUTRAL_TECHDEF_RS58_W45",
+      "ROTATION_CONSENSUS_B55_NEUTRAL_TECH_RS56_W30",
+      "ROTATION_CONSENSUS_B55_NEUTRAL_TECH_RS56_W45",
+      "ROTATION_CONSENSUS_B55_NEUTRAL_TECH_RS58_W30",
+      "ROTATION_CONSENSUS_B55_NEUTRAL_TECH_RS58_W45",
+      "ROTATION_CONSENSUS_B55_NEUTRAL_DEF_RS56_W30",
+      "ROTATION_CONSENSUS_B55_NEUTRAL_DEF_RS56_W45",
+      "ROTATION_CONSENSUS_B55_NEUTRAL_DEF_RS58_W30",
+      "ROTATION_CONSENSUS_B55_NEUTRAL_DEF_RS58_W45",
+      "ROTATION_CONSENSUS_B60_NEUTRAL_CASH_RS56_W30",
+      "ROTATION_CONSENSUS_B60_NEUTRAL_CASH_RS56_W45",
+      "ROTATION_CONSENSUS_B60_NEUTRAL_CASH_RS58_W30",
+      "ROTATION_CONSENSUS_B60_NEUTRAL_CASH_RS58_W45",
+      "ROTATION_CONSENSUS_B60_NEUTRAL_ALL_RS56_W30",
+      "ROTATION_CONSENSUS_B60_NEUTRAL_ALL_RS56_W45",
+      "ROTATION_CONSENSUS_B60_NEUTRAL_ALL_RS58_W30",
+      "ROTATION_CONSENSUS_B60_NEUTRAL_ALL_RS58_W45",
+      "ROTATION_CONSENSUS_B60_NEUTRAL_TECHDEF_RS56_W30",
+      "ROTATION_CONSENSUS_B60_NEUTRAL_TECHDEF_RS56_W45",
+      "ROTATION_CONSENSUS_B60_NEUTRAL_TECHDEF_RS58_W30",
+      "ROTATION_CONSENSUS_B60_NEUTRAL_TECHDEF_RS58_W45",
+      "ROTATION_CONSENSUS_B60_NEUTRAL_TECH_RS56_W30",
+      "ROTATION_CONSENSUS_B60_NEUTRAL_TECH_RS56_W45",
+      "ROTATION_CONSENSUS_B60_NEUTRAL_TECH_RS58_W30",
+      "ROTATION_CONSENSUS_B60_NEUTRAL_TECH_RS58_W45",
+      "ROTATION_CONSENSUS_B60_NEUTRAL_DEF_RS56_W30",
+      "ROTATION_CONSENSUS_B60_NEUTRAL_DEF_RS56_W45",
+      "ROTATION_CONSENSUS_B60_NEUTRAL_DEF_RS58_W30",
+      "ROTATION_CONSENSUS_B60_NEUTRAL_DEF_RS58_W45"
     ]
     buckets={(v,c,"full"):[] for v in variants for c in COSTS}
     audit=[]; eligible=0; errors=[]
@@ -351,9 +393,9 @@ def main():
     shared_start=max(min(x) for x in labels_by_period.values() if x)
     common_dates=sorted({d for p in prepared.values() for d in p["bydate"] if d in all_label_dates and d>=shared_start})
     portfolio_results=[{"variant":v,"portfolio":run_portfolio(prepared,labels_by_period,ranks_by_weight,consensus_ranks_by_band,filt,v,common_dates)} for v in portfolio_variants]
-    report={"version":"stock-sector-rotation-multiround.11","generatedAt":dt.datetime.now(dt.timezone.utc).isoformat(),"dataAsOf":stock.get("asOf"),
+    report={"version":"stock-sector-rotation-multiround.12","generatedAt":dt.datetime.now(dt.timezone.utc).isoformat(),"dataAsOf":stock.get("asOf"),
       "universe":{"requested":88,"eligible":eligible,"excluded":88-eligible,"errors":len(errors),"tech":len(eligible_codes&TECH),"defensive":len(eligible_codes&DEF),"other":len(eligible_codes-TECH-DEF)},
-      "marketRegimes":regime_audit,"method":{"entry":"V20 MA10 confirmation and original exits; next-session open execution","rotation":"Compare 588110 MA10/MA20/MA50 two-close regimes with broad stock breadth (>=60% of eligible stocks above own MA10 for two sessions = BULL; <=40% = BEAR); also test consensus where 588110 and breadth must agree, otherwise SIDEWAYS; BULL permits TECH, BEAR permits DEF; signal-day close, next-session open execution","crossSectionalRank":"Rank the full eligible active-sector sleeve daily using 20/60-day momentum weights of 30/70, 45/55, 60/40, or 75/25; trend confirmation breaks ties; apply percentile filters only to MA10-confirmed entry signals; no future data","variants":portfolio_variants,"stockLevelVariants":variants,"thresholds":list(THRESHOLDS),"rounds":["MA10 regime baseline","MA20 regime threshold","MA50 regime threshold","MA10 plus full-sleeve cross-sectional momentum percentile grid top10 through top70 in 5-point steps","MA10 neutral all/cash/tech+defensive","broad stock breadth versus 588110 regime","compare 20-day/60-day momentum weights around the 35% selection threshold","require 588110 and stock breadth to agree before directional sector switching","consensus regime breadth confirmation threshold grid 55/45, 58/42, 60/40, 62/38, 65/35; test MA10 confirmation with relative-strength top56/top58/top60 and 20/60-day momentum weights 30/70 and 45/55"],"selectionTiming":"All market state and momentum ranks use the confirmed signal-day close; next-session open execution; no future execution-day close is used","costModel":"Normal transaction cost only; buy and sell costs use the existing base configuration","aggregation":"Cross-stock median plus four-slot equal-capital portfolio on the common 588110 history window; research only","limitations":["Current selected-stock universe survivorship bias","Sector membership is fixed by current classification","Momentum ranks are within daily entry candidates, not a live investable pooled portfolio"]},
+      "marketRegimes":regime_audit,"method":{"entry":"V20 MA10 confirmation and original exits; next-session open execution","rotation":"Compare 588110 MA10/MA20/MA50 two-close regimes with broad stock breadth (>=60% of eligible stocks above own MA10 for two sessions = BULL; <=40% = BEAR); also test consensus where 588110 and breadth must agree, otherwise SIDEWAYS; BULL permits TECH, BEAR permits DEF; signal-day close, next-session open execution","crossSectionalRank":"Rank the full eligible active-sector sleeve daily using 20/60-day momentum weights of 30/70, 45/55, 60/40, or 75/25; trend confirmation breaks ties; apply percentile filters only to MA10-confirmed entry signals; no future data","variants":portfolio_variants,"stockLevelVariants":variants,"thresholds":list(THRESHOLDS),"rounds":["MA10 regime baseline","MA20 regime threshold","MA50 regime threshold","MA10 plus full-sleeve cross-sectional momentum percentile grid top10 through top70 in 5-point steps","MA10 neutral all/cash/tech+defensive","broad stock breadth versus 588110 regime","compare 20-day/60-day momentum weights around the 35% selection threshold","require 588110 and stock breadth to agree before directional sector switching","consensus regime breadth confirmation threshold grid 55/45, 58/42, 60/40, 62/38, 65/35; test MA10 confirmation with relative-strength top56/top58/top60 and 20/60-day momentum weights 30/70 and 45/55; compare neutral-state cash, all-sector, tech+defensive, tech-only and defensive-only policies under 55/45 and 60/40 breadth consensus"],"selectionTiming":"All market state and momentum ranks use the confirmed signal-day close; next-session open execution; no future execution-day close is used","costModel":"Normal transaction cost only; buy and sell costs use the existing base configuration","aggregation":"Cross-stock median plus four-slot equal-capital portfolio on the common 588110 history window; research only","limitations":["Current selected-stock universe survivorship bias","Sector membership is fixed by current classification","Momentum ranks are within daily entry candidates, not a live investable pooled portfolio"]},
       "results":results,"portfolioResults":portfolio_results,"errors":errors,"stockAudit":data_audit,"calculationAudit":audit,"status":"RESEARCH_ONLY"}
     OUT.write_text(json.dumps(report,ensure_ascii=False,indent=2)+"\n")
     print(json.dumps({"universe":report["universe"],"marketRegimes":regime_audit,"results":results,"portfolioResults":portfolio_results},ensure_ascii=False),flush=True)
