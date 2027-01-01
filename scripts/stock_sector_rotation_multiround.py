@@ -50,7 +50,7 @@ def run_portfolio(prepared, labels_by_period, ranks_by_weight, consensus_ranks, 
     period = 1 if "CONSENSUS" in variant else 0 if "BREADTH" in variant else 20 if "MA20" in variant else 50 if "MA50" in variant else 10
     labels = labels_by_period[period]
     rank_weight = 0.30 if "_W30" in variant else 0.60 if "_W60" in variant else 0.75 if "_W75" in variant else 0.45
-    ranks = consensus_ranks if "CONSENSUS_RS" in variant else ranks_by_weight[rank_weight]
+    ranks = consensus_ranks if ("CONSENSUS" in variant and "_RS" in variant) else ranks_by_weight[rank_weight]
     cash=1.0; positions={}; pending_exit=set(); equity=[]; trade_returns=[]
     buy_fees=0.0; sell_fees=0.0
     for day in dates:
@@ -92,7 +92,7 @@ def run_portfolio(prepared, labels_by_period, ranks_by_weight, consensus_ranks, 
             if not allowed: continue
             base_variant=variant.split("_W")[0]
             threshold_map={"ROTATION_MA10_RS10":0.10,"ROTATION_MA10_RS15":0.15,"ROTATION_MA10_RS20":0.20,"ROTATION_MA10_RS25":0.25,"ROTATION_MA10_RS30":0.30,"ROTATION_MA10_RS35":0.35,"ROTATION_MA10_RS40":0.40,"ROTATION_MA10_RS45":0.45,"ROTATION_MA10_RS50":0.50,"ROTATION_MA10_RS55":0.55,"ROTATION_MA10_RS60":0.60,"ROTATION_MA10_RS65":0.65,"ROTATION_MA10_RS70":0.70}
-            if "CONSENSUS_RS" in variant:
+            if "CONSENSUS" in variant and "_RS" in variant:
                 threshold=int(variant.rsplit("RS",1)[1])/100
                 ranked=True
             elif base_variant in threshold_map:
