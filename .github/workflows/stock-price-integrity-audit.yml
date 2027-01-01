@@ -2,6 +2,7 @@ name: Stock price integrity audit
 on:
   push:
     paths:
+      - ".github/workflows/stock-price-integrity-audit.yml"
       - "scripts/audit_price_integrity.py"
       - "independent-100-stock-data.json"
       - "stock-pool-data.json"
