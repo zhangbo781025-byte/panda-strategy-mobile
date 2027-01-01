@@ -61,6 +61,37 @@ def rank_exit_cutoff(variant):
         raise ValueError(f"Rank-exit percentile out of range: {cutoff}")
     return cutoff
 
+def execution_limit_context(code, day, raw_bar, adjusted_open, adjusted_prev):
+    """Return limit thresholds using unadjusted prior close whenever available."""
+    raw_bar = raw_bar or {}
+    raw_prev = raw_bar.get("preclose")
+    raw_open = raw_bar.get("open")
+    if raw_prev is not None and raw_open is not None:
+        try:
+            prev=float(raw_prev); op=float(raw_open)
+            if prev>0 and op>0:
+                if str(code).startswith("688"):
+                    pct=0.20
+                elif str(code).startswith("300"):
+                    pct=0.20 if str(day)>="2020-08-24" else 0.10
+                elif str(raw_bar.get("isST","")).strip() in ("1","true","True"):
+                    pct=0.05
+                else:
+                    pct=0.10
+                return op, round(prev*(1+pct)+1e-8,2), round(prev*(1-pct)+1e-8,2), True
+        except (TypeError,ValueError):
+            pass
+    # Conservative fallback: never use intraday high/low to infer an opening fill.
+    try:
+        op=float(adjusted_open); prev=float(adjusted_prev)
+        if op>0 and prev>0:
+            pct=0.20 if str(code).startswith(("300","688")) else 0.10
+            return op, prev*(1+pct), prev*(1-pct), False
+    except (TypeError,ValueError):
+        pass
+    return None,None,None,False
+
+
 def run_portfolio(prepared, labels_by_period, ranks_by_weight, consensus_ranks_by_band, filt, variant, dates):
     band = int(variant.split("_B",1)[1].split("_",1)[0]) if "CONSENSUS_B" in variant else None
     period = band if band is not None else 1 if "CONSENSUS" in variant else 0 if "BREADTH" in variant else 20 if "MA20" in variant else 50 if "MA50" in variant else 10
@@ -74,6 +105,8 @@ def run_portfolio(prepared, labels_by_period, ranks_by_weight, consensus_ranks_b
     rank_cutoff=rank_exit_cutoff(variant)
     cash=1.0; positions={}; pending_exit=set(); equity=[]; trade_returns=[]
     buy_fees=0.0; sell_fees=0.0
+    raw_limit_checks=0; fallback_limit_checks=0
+    blocked_limit_up_buys=0; blocked_limit_down_sells=0
     market_prev={date(dates[i]):date(dates[i-1]) for i in range(1,len(dates))}
     for day in dates:
         sold_today=set()
@@ -104,12 +137,14 @@ def run_portfolio(prepared, labels_by_period, ranks_by_weight, consensus_ranks_b
             op=float(row["bar"].get("open") or 0)
             prev=p["prevClose"].get(day)
             if op<=0 or not prev: pending_exit.add(code); continue
-            limit_pct=0.195 if code.startswith(("300","688")) else 0.095
-            lower=prev*(1-limit_pct)
-            high=float(row["bar"].get("high") or row["close"])
-            low=float(row["bar"].get("low") or row["close"])
-            locked_down=(op<=lower*1.001 and high<=lower*1.001 and low>=lower*0.999)
+            raw_bar=p.get("rawByDate",{}).get(date(day))
+            limit_open,upper,lower,used_raw=execution_limit_context(code,day,raw_bar,op,prev)
+            if used_raw: raw_limit_checks+=1
+            else: fallback_limit_checks+=1
+            # Do not use the day's later high/low to infer whether an opening order filled.
+            locked_down=(limit_open is not None and limit_open<=lower+0.011)
             if locked_down:
+                blocked_limit_down_sells+=1
                 pending_exit.add(code); continue
             pos=positions.pop(code); notional=pos["shares"]*op
             fee=notional*base.SELL_COST; sell_fees+=fee
@@ -156,12 +191,16 @@ def run_portfolio(prepared, labels_by_period, ranks_by_weight, consensus_ranks_b
             if not row: continue
             op=float(row["bar"].get("open") or 0); prev=float(signal["close"])
             if op<=0 or prev<=0: continue
-            limit_pct=0.195 if code.startswith(("300","688")) else 0.095
-            upper=prev*(1+limit_pct)
-            high=float(row["bar"].get("high") or row["close"])
-            low=float(row["bar"].get("low") or row["close"])
-            locked_up=(op>=upper*0.999 and low>=upper*0.999 and high<=upper*1.001)
-            if locked_up: continue
+            raw_bar=p.get("rawByDate",{}).get(date(day))
+            limit_open,upper,lower,used_raw=execution_limit_context(code,day,raw_bar,op,prev)
+            if used_raw: raw_limit_checks+=1
+            else: fallback_limit_checks+=1
+            # An opening print at the upper limit is not assumed executable;
+            # intraday unlocking cannot be back-projected into an open fill.
+            locked_up=(limit_open is not None and limit_open>=upper-0.011)
+            if locked_up:
+                blocked_limit_up_buys+=1
+                continue
             equity_open=cash+sum(x["shares"]*x["last_close"] for x in positions.values())
             budget=min(cash,equity_open/4)
             shares=budget/(op*(1+base.BUY_COST))
@@ -180,6 +219,9 @@ def run_portfolio(prepared, labels_by_period, ranks_by_weight, consensus_ranks_b
             trade_returns.append(((notional-fee)/pos["capital"]-1)*100)
     stats=base.calc_stats(equity,trade_returns,len(equity)) if equity else {"totalReturnPct":None}
     stats.update({"trades":len(trade_returns),"portfolioSlots":4,
+      "executionAudit":{"rawLimitChecks":raw_limit_checks,"fallbackLimitChecks":fallback_limit_checks,
+        "blockedLimitUpBuys":blocked_limit_up_buys,"blockedLimitDownSells":blocked_limit_down_sells,
+        "intradayHighLowLookaheadRemoved":True},
       "dateStart":dates[0] if dates else None,"dateEnd":dates[-1] if dates else None,
       "buyFeesPctInitial":round(buy_fees*100,4),"sellFeesPctInitial":round(sell_fees*100,4),
       "totalFeesPctInitial":round((buy_fees+sell_fees)*100,4)})
