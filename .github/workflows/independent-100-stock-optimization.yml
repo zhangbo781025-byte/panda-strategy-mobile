@@ -52,6 +52,17 @@ jobs:
           assert indicator["testedFilterVariantPairs"]>0
           if indicator["selectedDiscoveryCandidate"]:
             assert len(indicator["holdoutCostStress"])==3
+            assert indicator["holdoutCostStress"][-1]["executionAudit"]["rawLimitChecks"]>0
+            assert indicator["holdoutCostStress"][-1]["executionAudit"]["fallbackLimitChecks"]==0
+          regimes=r["marketRegimeComparison"]
+          assert set(regimes)=={"10","20","50"}
+          for period in regimes.values():
+            assert period["discoveryCandidatesPerFilter"]==108
+            for result in period["filters"].values():
+              if result["selectedDiscovery"]:
+                assert len(result["holdoutCostStress"])==3
+                assert result["holdoutCostStress"][-1]["executionAudit"]["rawLimitChecks"]>0
+                assert result["holdoutCostStress"][-1]["executionAudit"]["fallbackLimitChecks"]==0
           baseline_audit=r["comparisons"]["ROUND12_FROZEN_REFERENCE"]["executionAudit"]
           assert baseline_audit["rawLimitChecks"]>0 and baseline_audit["fallbackLimitChecks"]==0
           assert all(x["selectedOOS"]["executionAudit"]["rawLimitChecks"]>0 and
