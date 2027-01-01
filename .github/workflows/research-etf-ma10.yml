@@ -8,7 +8,7 @@ on:
 permissions:
   contents: write
 concurrency:
-  group: panda-etf-ma10-research
+  group: panda-etf-ma10-common-window
   cancel-in-progress: true
 jobs:
   research:
