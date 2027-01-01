@@ -1,6 +1,6 @@
 {
-  "version": "ma10-auxiliary-factor-research.10",
-  "generatedAt": "2027-01-01T01:48:35.167637+00:00",
+  "version": "ma10-auxiliary-factor-research.11",
+  "generatedAt": "2027-01-01T02:06:23.776000+00:00",
   "dataAsOf": "2026-12-30",
   "universe": {
     "stocks": 76,
@@ -12,7 +12,7 @@
       "status": "unavailable",
       "code": null,
       "provider": null,
-      "reason": "无法取得中证全指/上证指数有效历史日线：000985 https://push2his.eastmoney.com overlap=66.0% quality={\"bars\": 5343, \"uniqueDates\": 5343, \"maxAbsDailyCloseChangePct\": 9.635439110574872, \"maxAbsOvernightGapPct\": 11.590963654480667}；000985 https://push2delay.eastmoney.com bars=0；000985 https://push2.eastmoney.com bars=0；000985 Tencent bars=0；000985 Sina overlap=14.6% quality={\"bars\": 1180, \"uniqueDates\": 1180, \"maxAbsDailyCloseChangePct\": 8.187618036437438, \"maxAbsOvernightGapPct\": 7.390230998515213}；000001 https://push2his.eastmoney.com overlap=100.0% quality={\"bars\": 8797, \"uniqueDates\": 8797, \"maxAbsDailyCloseChangePct\": 105.26912915930566, \"maxAbsOvernightGapPct\": 104.26911295158754}；000001 https://push2delay.eastmoney.com bars=0；000001 https://push2.eastmoney.com bars=0；000001 Tencent bars=0；000001 Sina overlap=100.0% quality={\"bars\": 8797, \"uniqueDates\": 8797, \"maxAbsDailyCloseChangePct\": 105.26912915930566, \"maxAbsOvernightGapPct\": 104.26911295158754}"
+      "reason": "无法取得中证全指/上证指数有效历史日线：000985 https://push2his.eastmoney.com Remote end closed connection without response；000985 https://push2delay.eastmoney.com HTTP Error 502: Bad Gateway；000985 https://push2.eastmoney.com HTTP Error 502: Bad Gateway；000985 Tencent bars=0；000985 Sina overlap=14.6% quality={\"bars\": 1180, \"uniqueDates\": 1180, \"maxAbsDailyCloseChangePct\": 8.187618036437438, \"maxAbsOvernightGapPct\": 7.390230998515213}；000001 https://push2his.eastmoney.com Remote end closed connection without response；000001 https://push2delay.eastmoney.com HTTP Error 502: Bad Gateway；000001 https://push2.eastmoney.com HTTP Error 502: Bad Gateway；000001 Tencent bars=0；000001 Sina overlap=100.0% quality={\"bars\": 8797, \"uniqueDates\": 8797, \"maxAbsDailyCloseChangePct\": 105.26912915930566, \"maxAbsOvernightGapPct\": 104.26911295158754}"
     },
     "eligibleAudit": {
       "passed": true,
@@ -32485,6 +32485,111 @@
       "estimatedTotalFeesPctOfInitialCapital": 92.809,
       "costModel": "buy 0.126%; sell 0.176%; includes assumed slippage"
     }
+  },
+  "commonWindowComparison": {
+    "start": "2023-08-31",
+    "end": "2026-12-30",
+    "sessions": 807,
+    "universeStocks": 76,
+    "portfolioSlots": 4,
+    "results": {
+      "MA10基准": {
+        "totalReturnPct": 75.93,
+        "annualizedReturnPct": 19.29,
+        "maxDrawdownPct": -21.01,
+        "sharpe": 0.787,
+        "trades": 318,
+        "winRatePct": 36.48,
+        "profitFactor": 1.312,
+        "marketRegimeReturnsPct": {
+          "bull": null,
+          "bear": null,
+          "sideways": null,
+          "unknown": 75.93
+        },
+        "estimatedBuyFeesPctOfInitialCapital": 9.6542,
+        "estimatedSellFeesPctOfInitialCapital": 13.6599,
+        "estimatedTotalFeesPctOfInitialCapital": 23.3141,
+        "costModel": "buy 0.126%; sell 0.176%; includes assumed slippage"
+      },
+      "量比1.2-1.8": {
+        "totalReturnPct": 199.33,
+        "annualizedReturnPct": 40.83,
+        "maxDrawdownPct": -13.19,
+        "sharpe": 1.751,
+        "trades": 258,
+        "winRatePct": 42.64,
+        "profitFactor": 2.196,
+        "marketRegimeReturnsPct": {
+          "bull": null,
+          "bear": null,
+          "sideways": null,
+          "unknown": 199.33
+        },
+        "estimatedBuyFeesPctOfInitialCapital": 8.0651,
+        "estimatedSellFeesPctOfInitialCapital": 11.651,
+        "estimatedTotalFeesPctOfInitialCapital": 19.7161,
+        "costModel": "buy 0.126%; sell 0.176%; includes assumed slippage"
+      },
+      "RSI42-65+量比1.05-1.6": {
+        "totalReturnPct": 117.58,
+        "annualizedReturnPct": 27.48,
+        "maxDrawdownPct": -16.9,
+        "sharpe": 1.237,
+        "trades": 271,
+        "winRatePct": 43.17,
+        "profitFactor": 1.711,
+        "marketRegimeReturnsPct": {
+          "bull": null,
+          "bear": null,
+          "sideways": null,
+          "unknown": 117.58
+        },
+        "estimatedBuyFeesPctOfInitialCapital": 8.4903,
+        "estimatedSellFeesPctOfInitialCapital": 12.1027,
+        "estimatedTotalFeesPctOfInitialCapital": 20.593,
+        "costModel": "buy 0.126%; sell 0.176%; includes assumed slippage"
+      },
+      "RSI47-67+量比1.2-1.75+换手比1.1-1.7": {
+        "totalReturnPct": 155.49,
+        "annualizedReturnPct": 34.03,
+        "maxDrawdownPct": -15.31,
+        "sharpe": 1.524,
+        "trades": 236,
+        "winRatePct": 43.22,
+        "profitFactor": 2.064,
+        "marketRegimeReturnsPct": {
+          "bull": null,
+          "bear": null,
+          "sideways": null,
+          "unknown": 155.49
+        },
+        "estimatedBuyFeesPctOfInitialCapital": 7.363,
+        "estimatedSellFeesPctOfInitialCapital": 10.5901,
+        "estimatedTotalFeesPctOfInitialCapital": 17.9531,
+        "costModel": "buy 0.126%; sell 0.176%; includes assumed slippage"
+      },
+      "RSI48-66+量比1.1-1.7+换手比1.2-1.75": {
+        "totalReturnPct": 167.36,
+        "annualizedReturnPct": 35.95,
+        "maxDrawdownPct": -14.96,
+        "sharpe": 1.557,
+        "trades": 230,
+        "winRatePct": 44.78,
+        "profitFactor": 2.149,
+        "marketRegimeReturnsPct": {
+          "bull": null,
+          "bear": null,
+          "sideways": null,
+          "unknown": 167.36
+        },
+        "estimatedBuyFeesPctOfInitialCapital": 7.141,
+        "estimatedSellFeesPctOfInitialCapital": 10.2999,
+        "estimatedTotalFeesPctOfInitialCapital": 17.4409,
+        "costModel": "buy 0.126%; sell 0.176%; includes assumed slippage"
+      }
+    },
+    "note": "Same 4-slot equal-capital portfolio model and normal transaction costs; pre-window positions reset to cash; MA10 features retain full-history warmup."
   },
   "rankingBySharpe": [
     {
