@@ -1,5 +1,10 @@
 name: Independent 100-stock parameter optimization
 on:
+  push:
+    paths:
+      - ".github/workflows/independent-100-stock-optimization.yml"
+      - "scripts/backtest_independent_100_stock.py"
+      - "scripts/stock_sector_rotation_multiround.py"
   workflow_run:
     workflows: ["Independent raw stock price cross-check"]
     types: [completed]
@@ -12,7 +17,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   optimize:
-    if: github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success'
+    if: github.event_name == 'workflow_dispatch' || github.event_name == 'push' || github.event.workflow_run.conclusion == 'success'
     runs-on: ubuntu-latest
     timeout-minutes: 35
     steps:
@@ -46,6 +51,11 @@ jobs:
           assert r["universe"]["eligible"]==100 and r["universe"]["oldPoolOverlap"]==0
           assert r["parameterSearch"]["candidateCount"]==108
           assert len(r["walkForward"]["folds"])==3
+          baseline_audit=r["comparisons"]["ROUND12_FROZEN_REFERENCE"]["executionAudit"]
+          assert baseline_audit["rawLimitChecks"]>0 and baseline_audit["fallbackLimitChecks"]==0
+          assert all(x["selectedOOS"]["executionAudit"]["rawLimitChecks"]>0 and
+            x["selectedOOS"]["executionAudit"]["fallbackLimitChecks"]==0
+            for x in r["walkForward"]["folds"] if x["selectedVariant"])
           assert all(len(x["selectedOOSCostStress"])==3 for x in r["walkForward"]["folds"] if x["selectedVariant"])
           print("PASS: 108 variants, 3 expanding-window folds and 1x/1.5x/2x cost stress")
           print(json.dumps({"baseline":r["comparisons"]["ROUND12_FROZEN_REFERENCE"],
