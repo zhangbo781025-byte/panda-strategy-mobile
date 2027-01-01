@@ -163,8 +163,20 @@ def main():
         standards={x["industryStandard"] for rows in grouped.values() for x in rows}
         if len(standards)!=1:
             raise RuntimeError("行业分类标准不一致，拒绝混合抽样："+json.dumps(sorted(standards),ensure_ascii=False))
-        print("阶段1.5/3：使用东方财富行业板块补充分散科技细分行业",flush=True)
-        industry_group_audit=map_eastmoney_industry_groups(grouped)
+        print("阶段1.5/3：尝试细分行业映射；接口不可用时回退到已核验的BaoStock/证监会行业分类",flush=True)
+        try:
+            industry_group_audit=map_eastmoney_industry_groups(grouped)
+            industry_group_audit["fallbackMode"]="Eastmoney mapping available; CSRC/BaoStock used for unmapped constituents"
+        except Exception as exc:
+            industry_group_audit={
+                "provider":"BaoStock actual industry field; Eastmoney unavailable",
+                "fallbackMode":"CSRC_BAOSTOCK_ONLY",
+                "eastmoneyError":str(exc)[:1200],
+                "boardsQueried":[],
+                "unmappedBySleeve":{},
+                "note":"No synthetic fine-industry labels were created; only actual industry strings/codes are used."
+            }
+            print("警告：东方财富细分行业接口不可用，切换到BaoStock/证监会行业分类：",str(exc)[:500],flush=True)
         selected=[]
         for sleeve in ("TECH","DEF"):
             pool=grouped[sleeve]
