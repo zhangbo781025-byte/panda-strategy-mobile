@@ -33,6 +33,8 @@ jobs:
         run: |
           git fetch origin main
           git reset --hard origin/main
+      - name: Install validated index data client
+        run: python3 -m pip install --disable-pip-version-check baostock
       - name: Validate and run event and portfolio research
         run: |
           python3 -m py_compile scripts/research_strategy_families.py scripts/research_indicator_regimes.py scripts/research_indicator_portfolios.py scripts/research_ma10_filters.py scripts/research_ma10_walkforward.py
