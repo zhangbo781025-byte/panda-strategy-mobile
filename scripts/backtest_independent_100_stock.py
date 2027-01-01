@@ -35,7 +35,7 @@ def walk_forward(prepared, labels_by_period, ranks_by_weight, consensus_ranks, f
         train_dates=dates[:start]
         test_dates=dates[start:end]
         variants=[make_variant(t,w,p) for t in (45,50,56,60,65) for w in (30,45)
-                  for p in ("BASE","EXIT_REGIME","EXIT_RANK","EXIT_REGIME_RANK")]
+                  for p in ("BASE","EXIT_REGIME","EXIT_RANK","EXIT_REGIME_RANK","EXIT_RANK2","EXIT_REGIME_RANK2")]
         scored=[]
         for variant in variants:
             m=rot.run_portfolio(prepared,labels_by_period,ranks_by_weight,consensus_ranks,filt,variant,train_dates)
@@ -173,7 +173,7 @@ def main():
     base_result=rot.run_portfolio(prepared,labels_by_period,ranks_by_weight,consensus_ranks,filt,"V20_ALL",dates)
     round12_baseline=rot.run_portfolio(prepared,labels_by_period,ranks_by_weight,consensus_ranks,filt,VARIANT,dates)
     exit_results={}
-    for policy in ("EXIT_REGIME","EXIT_RANK","EXIT_REGIME_RANK"):
+    for policy in ("EXIT_REGIME","EXIT_RANK","EXIT_REGIME_RANK","EXIT_RANK2","EXIT_REGIME_RANK2"):
         name=VARIANT+"_"+policy
         exit_results[name]=rot.run_portfolio(prepared,labels_by_period,ranks_by_weight,consensus_ranks,filt,name,dates)
     tech_result=rot.run_portfolio({k:v for k,v in prepared.items() if k in tech},labels_by_period,ranks_by_weight,consensus_ranks,filt,VARIANT,dates)
