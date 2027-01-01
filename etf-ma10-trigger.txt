@@ -1,1 +1,1 @@
-Run fresh 44-ETF MA10 strategy optimization using current certified adjusted histories and 588110 regime data. Compare against pure MA10 baseline; publish complete research-only report.
+Rerun after correcting the 588110 history source: read the certified 807-bar forward-adjusted history from recommendations.json; validate all 44 ETF histories and publish the new optimization comparison.
