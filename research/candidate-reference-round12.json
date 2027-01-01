@@ -1,0 +1,58 @@
+{
+  "schemaVersion": "1.0",
+  "name": "第12轮牛熊行业轮动优选候选参考方案",
+  "status": "RESEARCH_ONLY_NOT_PRODUCTION",
+  "source": {
+    "report": "stock-sector-rotation-multiround.json",
+    "reportVersion": "stock-sector-rotation-multiround.12",
+    "dataAsOf": "2026-12-30",
+    "generatedAt": "2027-01-01T02:58:15.102944+00:00",
+    "baselineRunId": "53079015974"
+  },
+  "selectedVariant": "ROTATION_CONSENSUS_B60_NEUTRAL_CASH_RS56_W30",
+  "portfolioMetrics": {
+    "totalReturnPct": 249,
+    "annualizedReturnPct": 51.69,
+    "maxDrawdownPct": -15.25,
+    "sharpe": 1.654,
+    "trades": 106,
+    "winRatePct": 42.45,
+    "profitFactor": 3.359,
+    "dateStart": "2023-11-17",
+    "dateEnd": "2026-12-30"
+  },
+  "rules": {
+    "regime": {
+      "primary": "588110 MA10 two consecutive closes",
+      "breadth": "eligible-universe close above own MA10; at least 70 eligible stocks; two consecutive sessions >=60% for BULL and <=40% for BEAR",
+      "consensus": "588110 and breadth must agree; disagreement => SIDEWAYS"
+    },
+    "universe": {
+      "bull": "TECH offensive sleeve only",
+      "bear": "DEF defensive sleeve only",
+      "sideways": "CASH"
+    },
+    "crossSectionalRank": {
+      "metric": "20-day return * 0.30 + 60-day return * 0.70",
+      "selection": "top 56th percentile of eligible active-regime sleeve"
+    },
+    "stockSignal": "Existing V20 MA10 confirmation and original exits; execute at next session open",
+    "execution": "Signal-day close for state/rank; next-session open execution; no execution-day close lookahead",
+    "costs": "Existing base script buy/sell cost configuration; normal cost multiplier 1.0"
+  },
+  "audit": {
+    "originalPool": 88,
+    "eligible": 76,
+    "excluded": 12,
+    "tech": 30,
+    "defensive": 39,
+    "other": 7,
+    "limitations": [
+      "Survivorship bias in current selected-stock universe",
+      "Fixed current sector classification",
+      "Cross-sectional ranking is among daily entry candidates, not a fully live investable pool",
+      "Not yet validated on independent 100-stock universe"
+    ]
+  },
+  "instruction": "Reference candidate only. Do not replace production desktop strategy or trigger live orders until independently revalidated on the separate 100-stock pool."
+}
