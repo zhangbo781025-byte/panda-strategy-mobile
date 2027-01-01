@@ -69,7 +69,7 @@ def main():
                     rows.append(row)
                 except (ValueError,TypeError): continue
             rows.sort(key=lambda z:z["date"])
-            if len(rows)<260 or not rows or rows[-1]["date"]<end[:4]+"-01-01":
+            if len(rows)<260 or not rows or (date.today()-date.fromisoformat(rows[-1]["date"])).days>10:
                 rejected.append({"code":x["code"],"name":x["name"],"bars":len(rows),"lastDate":rows[-1]["date"] if rows else None,"reason":"insufficient_or_stale_history"})
             else:
                 data.append(dict(x,adjustment="前复权",history=rows))
