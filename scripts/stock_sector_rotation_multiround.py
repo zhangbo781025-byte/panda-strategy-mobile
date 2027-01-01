@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Cross-sectional, point-in-time sector rotation and stock selection validation."""
 import datetime as dt, json, math, statistics
+from decimal import Decimal, ROUND_HALF_UP
 from pathlib import Path
 import research_selected_41_ma10 as base
 import research_selected_91_stoploss as study
@@ -62,7 +63,9 @@ def rank_exit_cutoff(variant):
     return cutoff
 
 def execution_limit_context(code, day, raw_bar, adjusted_open, adjusted_prev):
-    """Return limit thresholds using unadjusted prior close whenever available."""
+    """Return exchange-tick-rounded limit thresholds from unadjusted raw prices."""
+    def tick_price(value):
+        return float(Decimal(str(value)).quantize(Decimal("0.01"), rounding=ROUND_HALF_UP))
     raw_bar = raw_bar or {}
     raw_prev = raw_bar.get("preclose")
     raw_open = raw_bar.get("open")
@@ -80,7 +83,7 @@ def execution_limit_context(code, day, raw_bar, adjusted_open, adjusted_prev):
                     pct=0.05
                 else:
                     pct=0.10
-                return op, round(prev*(1+pct)+1e-8,2), round(prev*(1-pct)+1e-8,2), True
+                return op, tick_price(prev*(1+pct)), tick_price(prev*(1-pct)), True
         except (TypeError,ValueError):
             pass
     # Conservative fallback: never use intraday high/low to infer an opening fill.
@@ -88,7 +91,7 @@ def execution_limit_context(code, day, raw_bar, adjusted_open, adjusted_prev):
         op=float(adjusted_open); prev=float(adjusted_prev)
         if op>0 and prev>0:
             pct=0.20 if str(code).startswith(("300","688")) else 0.10
-            return op, prev*(1+pct), prev*(1-pct), False
+            return op, tick_price(prev*(1+pct)), tick_price(prev*(1-pct)), False
     except (TypeError,ValueError):
         pass
     return None,None,None,False
@@ -148,7 +151,7 @@ def run_portfolio(prepared, labels_by_period, ranks_by_weight, consensus_ranks_b
             if used_raw: raw_limit_checks+=1
             else: fallback_limit_checks+=1
             # Do not use the day's later high/low to infer whether an opening order filled.
-            locked_down=(limit_open is not None and limit_open<=lower+0.011)
+            locked_down=(limit_open is not None and limit_open<=lower+0.001)
             if locked_down:
                 blocked_limit_down_sells+=1
                 pending_exit.add(code); continue
@@ -175,7 +178,7 @@ def run_portfolio(prepared, labels_by_period, ranks_by_weight, consensus_ranks_b
             if not allowed: continue
             base_variant=variant.split("_W")[0]
             threshold_map={"ROTATION_MA10_RS10":0.10,"ROTATION_MA10_RS15":0.15,"ROTATION_MA10_RS20":0.20,"ROTATION_MA10_RS25":0.25,"ROTATION_MA10_RS30":0.30,"ROTATION_MA10_RS35":0.35,"ROTATION_MA10_RS40":0.40,"ROTATION_MA10_RS45":0.45,"ROTATION_MA10_RS50":0.50,"ROTATION_MA10_RS55":0.55,"ROTATION_MA10_RS60":0.60,"ROTATION_MA10_RS65":0.65,"ROTATION_MA10_RS70":0.70}
-            if "CONSENSUS" in variant and "_RS" in variant:
+            if "_RS" in variant:
                 threshold=int(variant.rsplit("RS",1)[1].split("_")[0])/100
                 ranked=True
             elif base_variant in threshold_map:
@@ -207,7 +210,7 @@ def run_portfolio(prepared, labels_by_period, ranks_by_weight, consensus_ranks_b
             else: fallback_limit_checks+=1
             # An opening print at the upper limit is not assumed executable;
             # intraday unlocking cannot be back-projected into an open fill.
-            locked_up=(limit_open is not None and limit_open>=upper-0.011)
+            locked_up=(limit_open is not None and limit_open>=upper-0.001)
             if locked_up:
                 blocked_limit_up_buys+=1
                 continue
