@@ -94,8 +94,13 @@ def run_portfolio(prepared, labels_by_period, ranks_by_weight, consensus_ranks, 
             threshold_map={"ROTATION_MA10_RS10":0.10,"ROTATION_MA10_RS15":0.15,"ROTATION_MA10_RS20":0.20,"ROTATION_MA10_RS25":0.25,"ROTATION_MA10_RS30":0.30,"ROTATION_MA10_RS35":0.35,"ROTATION_MA10_RS40":0.40,"ROTATION_MA10_RS45":0.45,"ROTATION_MA10_RS50":0.50,"ROTATION_MA10_RS55":0.55,"ROTATION_MA10_RS60":0.60,"ROTATION_MA10_RS65":0.65,"ROTATION_MA10_RS70":0.70}
             if "CONSENSUS_RS" in variant:
                 threshold=int(variant.rsplit("RS",1)[1])/100
+                ranked=True
             elif base_variant in threshold_map:
                 threshold=threshold_map[base_variant]
+                ranked=True
+            else:
+                ranked=False
+            if ranked:
                 if not rk or rk["rankPct"]>threshold: continue
                 candidates.append((rk["rankPct"],-(rk["score"] or -999),code,signal))
             else:
