@@ -1,14 +1,15 @@
 {
-  "version": "stock-sector-rotation-ranked-validation.1",
-  "generatedAt": "2027-01-01T01:58:06.583513+00:00",
+  "version": "stock-sector-rotation-ranked-validation.2",
+  "generatedAt": "2027-01-01T01:59:56.615616+00:00",
   "dataAsOf": "2026-12-30",
   "universe": {
     "requested": 88,
-    "eligible": 88,
+    "eligible": 76,
+    "excluded": 12,
     "errors": 0,
-    "tech": 33,
-    "defensive": 47,
-    "other": 8
+    "tech": 30,
+    "defensive": 39,
+    "other": 7
   },
   "marketRegimes": {
     "bars": 807,
@@ -55,60 +56,60 @@
       "variant": "V20_ALL",
       "costMultiplier": 1.0,
       "full": {
-        "stocks": 88,
-        "trades": 10916,
-        "median_totalReturnPct": 24.0,
-        "median_annualizedReturnPct": 1.62,
-        "median_maxDrawdownPct": -62.15,
-        "median_sharpe": 0.276,
+        "stocks": 76,
+        "trades": 9044,
+        "median_totalReturnPct": 30.91,
+        "median_annualizedReturnPct": 3.58,
+        "median_maxDrawdownPct": -58.505,
+        "median_sharpe": 0.274,
         "median_winRatePct": 35.545
       },
       "inSample": {
-        "stocks": 88,
-        "trades": 7590,
-        "median_totalReturnPct": 2.74,
-        "median_annualizedReturnPct": 0.455,
-        "median_maxDrawdownPct": -58.305,
-        "median_sharpe": 0.235,
-        "median_winRatePct": 35.455
+        "stocks": 76,
+        "trades": 6292,
+        "median_totalReturnPct": 24.62,
+        "median_annualizedReturnPct": 1.745,
+        "median_maxDrawdownPct": -56.65,
+        "median_sharpe": 0.195,
+        "median_winRatePct": 35.49
       },
       "outOfSample": {
-        "stocks": 88,
-        "trades": 3296,
+        "stocks": 76,
+        "trades": 2724,
         "median_totalReturnPct": 7.33,
         "median_annualizedReturnPct": 1.475,
-        "median_maxDrawdownPct": -34.89,
+        "median_maxDrawdownPct": -34.81,
         "median_sharpe": 0.205,
-        "median_winRatePct": 36.36
+        "median_winRatePct": 36.475
       }
     },
     {
       "variant": "V20_ALL",
       "costMultiplier": 1.5,
       "full": {
-        "stocks": 88,
-        "trades": 10916,
-        "median_totalReturnPct": 4.16,
-        "median_annualizedReturnPct": 0.345,
-        "median_maxDrawdownPct": -65.795,
-        "median_sharpe": 0.239,
-        "median_winRatePct": 34.91
+        "stocks": 76,
+        "trades": 9044,
+        "median_totalReturnPct": 21.495,
+        "median_annualizedReturnPct": 2.25,
+        "median_maxDrawdownPct": -60.535,
+        "median_sharpe": 0.226,
+        "median_winRatePct": 34.65
       },
       "inSample": {
-        "stocks": 88,
-        "trades": 7590,
-        "median_totalReturnPct": -4.665,
-        "median_annualizedReturnPct": -0.775,
-        "median_maxDrawdownPct": -60.31,
-        "median_sharpe": 0.2,
-        "median_winRatePct": 34.455
+        "stocks": 76,
+        "trades": 6292,
+        "median_totalReturnPct": 3.965,
+        "median_annualizedReturnPct": 0.44,
+        "median_maxDrawdownPct": -58.915,
+        "median_sharpe": 0.138,
+        "median_winRatePct": 34.38
       },
       "outOfSample": {
-        "stocks": 88,
-        "trades": 3296,
+        "stocks": 76,
+        "trades": 2724,
         "median_totalReturnPct": 0.835,
         "median_annualizedReturnPct": 0.21,
-        "median_maxDrawdownPct": -36.57,
+        "median_maxDrawdownPct": -36.49,
         "median_sharpe": 0.131,
         "median_winRatePct": 35.175
       }
@@ -117,26 +118,26 @@
       "variant": "V20_ALL",
       "costMultiplier": 2.0,
       "full": {
-        "stocks": 88,
-        "trades": 10916,
-        "median_totalReturnPct": -6.66,
-        "median_annualizedReturnPct": -0.915,
-        "median_maxDrawdownPct": -67.185,
-        "median_sharpe": 0.189,
+        "stocks": 76,
+        "trades": 9044,
+        "median_totalReturnPct": 10.735,
+        "median_annualizedReturnPct": 0.93,
+        "median_maxDrawdownPct": -62.805,
+        "median_sharpe": 0.17,
         "median_winRatePct": 34.12
       },
       "inSample": {
-        "stocks": 88,
-        "trades": 7590,
-        "median_totalReturnPct": -12.82,
-        "median_annualizedReturnPct": -1.985,
-        "median_maxDrawdownPct": -61.735,
-        "median_sharpe": 0.166,
-        "median_winRatePct": 33.905
+        "stocks": 76,
+        "trades": 6292,
+        "median_totalReturnPct": -8.465,
+        "median_annualizedReturnPct": -0.825,
+        "median_maxDrawdownPct": -60.2,
+        "median_sharpe": 0.071,
+        "median_winRatePct": 33.61
       },
       "outOfSample": {
-        "stocks": 88,
-        "trades": 3296,
+        "stocks": 76,
+        "trades": 2724,
         "median_totalReturnPct": -2.33,
         "median_annualizedReturnPct": -0.955,
         "median_maxDrawdownPct": -38.005,
@@ -148,16 +149,16 @@
       "variant": "ROTATION_GATE",
       "costMultiplier": 1.0,
       "full": {
-        "stocks": 88,
-        "trades": 1806,
-        "median_totalReturnPct": 21.065,
-        "median_annualizedReturnPct": 0.98,
-        "median_maxDrawdownPct": -25.895,
-        "median_sharpe": 0.171,
-        "median_winRatePct": 39.565
+        "stocks": 76,
+        "trades": 1548,
+        "median_totalReturnPct": 20.935,
+        "median_annualizedReturnPct": 0.96,
+        "median_maxDrawdownPct": -26.215,
+        "median_sharpe": 0.166,
+        "median_winRatePct": 38.675
       },
       "inSample": {
-        "stocks": 88,
+        "stocks": 76,
         "trades": 243,
         "median_totalReturnPct": 0.0,
         "median_annualizedReturnPct": 0.0,
@@ -166,29 +167,29 @@
         "median_winRatePct": 0.0
       },
       "outOfSample": {
-        "stocks": 88,
-        "trades": 1550,
-        "median_totalReturnPct": 16.855,
-        "median_annualizedReturnPct": 3.085,
-        "median_maxDrawdownPct": -25.185,
-        "median_sharpe": 0.293,
-        "median_winRatePct": 37.98
+        "stocks": 76,
+        "trades": 1292,
+        "median_totalReturnPct": 14.5,
+        "median_annualizedReturnPct": 2.845,
+        "median_maxDrawdownPct": -25.605,
+        "median_sharpe": 0.289,
+        "median_winRatePct": 37.5
       }
     },
     {
       "variant": "ROTATION_GATE",
       "costMultiplier": 1.5,
       "full": {
-        "stocks": 88,
-        "trades": 1806,
-        "median_totalReturnPct": 16.92,
-        "median_annualizedReturnPct": 0.805,
-        "median_maxDrawdownPct": -27.32,
-        "median_sharpe": 0.144,
-        "median_winRatePct": 38.675
+        "stocks": 76,
+        "trades": 1548,
+        "median_totalReturnPct": 16.68,
+        "median_annualizedReturnPct": 0.775,
+        "median_maxDrawdownPct": -27.435,
+        "median_sharpe": 0.142,
+        "median_winRatePct": 37.8
       },
       "inSample": {
-        "stocks": 88,
+        "stocks": 76,
         "trades": 243,
         "median_totalReturnPct": 0.0,
         "median_annualizedReturnPct": 0.0,
@@ -197,29 +198,29 @@
         "median_winRatePct": 0.0
       },
       "outOfSample": {
-        "stocks": 88,
-        "trades": 1550,
-        "median_totalReturnPct": 13.8,
-        "median_annualizedReturnPct": 2.57,
-        "median_maxDrawdownPct": -25.87,
-        "median_sharpe": 0.26,
-        "median_winRatePct": 37.8
+        "stocks": 76,
+        "trades": 1292,
+        "median_totalReturnPct": 11.505,
+        "median_annualizedReturnPct": 2.345,
+        "median_maxDrawdownPct": -26.18,
+        "median_sharpe": 0.259,
+        "median_winRatePct": 36.605
       }
     },
     {
       "variant": "ROTATION_GATE",
       "costMultiplier": 2.0,
       "full": {
-        "stocks": 88,
-        "trades": 1806,
-        "median_totalReturnPct": 13.275,
-        "median_annualizedReturnPct": 0.64,
-        "median_maxDrawdownPct": -28.455,
-        "median_sharpe": 0.126,
-        "median_winRatePct": 37.5
+        "stocks": 76,
+        "trades": 1548,
+        "median_totalReturnPct": 13.135,
+        "median_annualizedReturnPct": 0.605,
+        "median_maxDrawdownPct": -28.665,
+        "median_sharpe": 0.123,
+        "median_winRatePct": 36.93
       },
       "inSample": {
-        "stocks": 88,
+        "stocks": 76,
         "trades": 243,
         "median_totalReturnPct": 0.0,
         "median_annualizedReturnPct": 0.0,
@@ -228,43 +229,43 @@
         "median_winRatePct": 0.0
       },
       "outOfSample": {
-        "stocks": 88,
-        "trades": 1550,
-        "median_totalReturnPct": 11.235,
-        "median_annualizedReturnPct": 2.035,
-        "median_maxDrawdownPct": -26.425,
-        "median_sharpe": 0.227,
-        "median_winRatePct": 37.5
+        "stocks": 76,
+        "trades": 1292,
+        "median_totalReturnPct": 9.425,
+        "median_annualizedReturnPct": 1.765,
+        "median_maxDrawdownPct": -26.66,
+        "median_sharpe": 0.225,
+        "median_winRatePct": 36.605
       }
     },
     {
       "variant": "ROTATION_RS_TOP25",
       "costMultiplier": 1.0,
       "full": {
-        "stocks": 88,
-        "trades": 378,
-        "median_totalReturnPct": 0.0,
-        "median_annualizedReturnPct": 0.0,
-        "median_maxDrawdownPct": -13.29,
-        "median_sharpe": 0.009,
-        "median_winRatePct": 40.0
+        "stocks": 76,
+        "trades": 313,
+        "median_totalReturnPct": 0.28,
+        "median_annualizedReturnPct": 0.01,
+        "median_maxDrawdownPct": -12.58,
+        "median_sharpe": 0.043,
+        "median_winRatePct": 45.0
       },
       "inSample": {
-        "stocks": 88,
-        "trades": 53,
+        "stocks": 76,
+        "trades": 56,
         "median_totalReturnPct": 0.0,
         "median_annualizedReturnPct": 0.0,
         "median_maxDrawdownPct": 0.0,
-        "median_sharpe": 0.021,
+        "median_sharpe": 0.055,
         "median_winRatePct": 0.0
       },
       "outOfSample": {
-        "stocks": 88,
-        "trades": 321,
-        "median_totalReturnPct": -0.82,
-        "median_annualizedReturnPct": -0.135,
-        "median_maxDrawdownPct": -12.66,
-        "median_sharpe": -0.026,
+        "stocks": 76,
+        "trades": 253,
+        "median_totalReturnPct": 0.0,
+        "median_annualizedReturnPct": 0.0,
+        "median_maxDrawdownPct": -11.815,
+        "median_sharpe": 0.016,
         "median_winRatePct": 33.33
       }
     },
@@ -272,30 +273,30 @@
       "variant": "ROTATION_RS_TOP25",
       "costMultiplier": 1.5,
       "full": {
-        "stocks": 88,
-        "trades": 378,
-        "median_totalReturnPct": -0.135,
-        "median_annualizedReturnPct": -0.005,
-        "median_maxDrawdownPct": -13.705,
-        "median_sharpe": 0.002,
+        "stocks": 76,
+        "trades": 313,
+        "median_totalReturnPct": 0.0,
+        "median_annualizedReturnPct": 0.0,
+        "median_maxDrawdownPct": -12.675,
+        "median_sharpe": 0.031,
         "median_winRatePct": 33.33
       },
       "inSample": {
-        "stocks": 88,
-        "trades": 53,
+        "stocks": 76,
+        "trades": 56,
         "median_totalReturnPct": 0.0,
         "median_annualizedReturnPct": 0.0,
         "median_maxDrawdownPct": 0.0,
-        "median_sharpe": 0.01,
+        "median_sharpe": 0.046,
         "median_winRatePct": 0.0
       },
       "outOfSample": {
-        "stocks": 88,
-        "trades": 321,
-        "median_totalReturnPct": -1.195,
-        "median_annualizedReturnPct": -0.195,
-        "median_maxDrawdownPct": -12.79,
-        "median_sharpe": -0.057,
+        "stocks": 76,
+        "trades": 253,
+        "median_totalReturnPct": -0.17,
+        "median_annualizedReturnPct": -0.02,
+        "median_maxDrawdownPct": -11.88,
+        "median_sharpe": 0.003,
         "median_winRatePct": 33.33
       }
     },
@@ -303,30 +304,30 @@
       "variant": "ROTATION_RS_TOP25",
       "costMultiplier": 2.0,
       "full": {
-        "stocks": 88,
-        "trades": 378,
-        "median_totalReturnPct": -0.485,
-        "median_annualizedReturnPct": -0.025,
-        "median_maxDrawdownPct": -13.83,
-        "median_sharpe": -0.006,
+        "stocks": 76,
+        "trades": 313,
+        "median_totalReturnPct": 0.0,
+        "median_annualizedReturnPct": 0.0,
+        "median_maxDrawdownPct": -12.87,
+        "median_sharpe": 0.026,
         "median_winRatePct": 33.33
       },
       "inSample": {
-        "stocks": 88,
-        "trades": 53,
+        "stocks": 76,
+        "trades": 56,
         "median_totalReturnPct": 0.0,
         "median_annualizedReturnPct": 0.0,
         "median_maxDrawdownPct": 0.0,
-        "median_sharpe": -0.003,
+        "median_sharpe": 0.037,
         "median_winRatePct": 0.0
       },
       "outOfSample": {
-        "stocks": 88,
-        "trades": 321,
-        "median_totalReturnPct": -1.565,
-        "median_annualizedReturnPct": -0.275,
-        "median_maxDrawdownPct": -13.1,
-        "median_sharpe": -0.083,
+        "stocks": 76,
+        "trades": 253,
+        "median_totalReturnPct": -0.62,
+        "median_annualizedReturnPct": -0.075,
+        "median_maxDrawdownPct": -12.09,
+        "median_sharpe": -0.011,
         "median_winRatePct": 33.33
       }
     },
@@ -334,110 +335,110 @@
       "variant": "ROTATION_RS_TOP40",
       "costMultiplier": 1.0,
       "full": {
-        "stocks": 88,
-        "trades": 656,
-        "median_totalReturnPct": 6.405,
-        "median_annualizedReturnPct": 0.33,
-        "median_maxDrawdownPct": -15.995,
-        "median_sharpe": 0.127,
+        "stocks": 76,
+        "trades": 531,
+        "median_totalReturnPct": 1.54,
+        "median_annualizedReturnPct": 0.09,
+        "median_maxDrawdownPct": -16.955,
+        "median_sharpe": 0.066,
         "median_winRatePct": 40.0
       },
       "inSample": {
-        "stocks": 88,
-        "trades": 90,
+        "stocks": 76,
+        "trades": 86,
         "median_totalReturnPct": 0.0,
         "median_annualizedReturnPct": 0.0,
         "median_maxDrawdownPct": 0.0,
-        "median_sharpe": 0.313,
+        "median_sharpe": 0.12,
         "median_winRatePct": 0.0
       },
       "outOfSample": {
-        "stocks": 88,
-        "trades": 561,
-        "median_totalReturnPct": 0.45,
-        "median_annualizedReturnPct": 0.19,
-        "median_maxDrawdownPct": -15.4,
-        "median_sharpe": 0.088,
-        "median_winRatePct": 37.5
+        "stocks": 76,
+        "trades": 440,
+        "median_totalReturnPct": -0.005,
+        "median_annualizedReturnPct": 0.0,
+        "median_maxDrawdownPct": -15.555,
+        "median_sharpe": 0.046,
+        "median_winRatePct": 33.33
       }
     },
     {
       "variant": "ROTATION_RS_TOP40",
       "costMultiplier": 1.5,
       "full": {
-        "stocks": 88,
-        "trades": 656,
-        "median_totalReturnPct": 5.34,
-        "median_annualizedReturnPct": 0.28,
-        "median_maxDrawdownPct": -16.485,
-        "median_sharpe": 0.116,
-        "median_winRatePct": 40.0
+        "stocks": 76,
+        "trades": 531,
+        "median_totalReturnPct": 0.35,
+        "median_annualizedReturnPct": 0.04,
+        "median_maxDrawdownPct": -17.145,
+        "median_sharpe": 0.052,
+        "median_winRatePct": 39.23
       },
       "inSample": {
-        "stocks": 88,
-        "trades": 90,
+        "stocks": 76,
+        "trades": 86,
         "median_totalReturnPct": 0.0,
         "median_annualizedReturnPct": 0.0,
         "median_maxDrawdownPct": 0.0,
-        "median_sharpe": 0.299,
+        "median_sharpe": 0.1,
         "median_winRatePct": 0.0
       },
       "outOfSample": {
-        "stocks": 88,
-        "trades": 561,
-        "median_totalReturnPct": -0.185,
-        "median_annualizedReturnPct": -0.055,
-        "median_maxDrawdownPct": -15.53,
-        "median_sharpe": 0.048,
-        "median_winRatePct": 37.5
+        "stocks": 76,
+        "trades": 440,
+        "median_totalReturnPct": -0.625,
+        "median_annualizedReturnPct": -0.205,
+        "median_maxDrawdownPct": -15.85,
+        "median_sharpe": 0.028,
+        "median_winRatePct": 33.33
       }
     },
     {
       "variant": "ROTATION_RS_TOP40",
       "costMultiplier": 2.0,
       "full": {
-        "stocks": 88,
-        "trades": 656,
-        "median_totalReturnPct": 4.39,
-        "median_annualizedReturnPct": 0.245,
-        "median_maxDrawdownPct": -16.795,
-        "median_sharpe": 0.103,
-        "median_winRatePct": 40.0
+        "stocks": 76,
+        "trades": 531,
+        "median_totalReturnPct": -0.315,
+        "median_annualizedReturnPct": -0.015,
+        "median_maxDrawdownPct": -17.33,
+        "median_sharpe": 0.032,
+        "median_winRatePct": 39.23
       },
       "inSample": {
-        "stocks": 88,
-        "trades": 90,
+        "stocks": 76,
+        "trades": 86,
         "median_totalReturnPct": 0.0,
         "median_annualizedReturnPct": 0.0,
         "median_maxDrawdownPct": 0.0,
-        "median_sharpe": 0.284,
+        "median_sharpe": 0.08,
         "median_winRatePct": 0.0
       },
       "outOfSample": {
-        "stocks": 88,
-        "trades": 561,
-        "median_totalReturnPct": -0.635,
-        "median_annualizedReturnPct": -0.13,
-        "median_maxDrawdownPct": -15.655,
-        "median_sharpe": 0.019,
-        "median_winRatePct": 37.5
+        "stocks": 76,
+        "trades": 440,
+        "median_totalReturnPct": -1.3,
+        "median_annualizedReturnPct": -0.48,
+        "median_maxDrawdownPct": -16.36,
+        "median_sharpe": -0.017,
+        "median_winRatePct": 33.33
       }
     },
     {
       "variant": "ROTATION_RS_TOP60",
       "costMultiplier": 1.0,
       "full": {
-        "stocks": 88,
-        "trades": 1022,
-        "median_totalReturnPct": 8.96,
-        "median_annualizedReturnPct": 0.555,
-        "median_maxDrawdownPct": -20.69,
-        "median_sharpe": 0.145,
-        "median_winRatePct": 41.67
+        "stocks": 76,
+        "trades": 866,
+        "median_totalReturnPct": 9.715,
+        "median_annualizedReturnPct": 0.625,
+        "median_maxDrawdownPct": -21.98,
+        "median_sharpe": 0.143,
+        "median_winRatePct": 39.23
       },
       "inSample": {
-        "stocks": 88,
-        "trades": 134,
+        "stocks": 76,
+        "trades": 132,
         "median_totalReturnPct": 0.0,
         "median_annualizedReturnPct": 0.0,
         "median_maxDrawdownPct": 0.0,
@@ -445,30 +446,30 @@
         "median_winRatePct": 0.0
       },
       "outOfSample": {
-        "stocks": 88,
-        "trades": 878,
-        "median_totalReturnPct": 5.645,
-        "median_annualizedReturnPct": 1.135,
-        "median_maxDrawdownPct": -18.955,
-        "median_sharpe": 0.207,
-        "median_winRatePct": 40.835
+        "stocks": 76,
+        "trades": 725,
+        "median_totalReturnPct": 5.085,
+        "median_annualizedReturnPct": 1.05,
+        "median_maxDrawdownPct": -19.66,
+        "median_sharpe": 0.209,
+        "median_winRatePct": 37.98
       }
     },
     {
       "variant": "ROTATION_RS_TOP60",
       "costMultiplier": 1.5,
       "full": {
-        "stocks": 88,
-        "trades": 1022,
-        "median_totalReturnPct": 6.715,
-        "median_annualizedReturnPct": 0.405,
-        "median_maxDrawdownPct": -21.12,
-        "median_sharpe": 0.122,
-        "median_winRatePct": 41.425
+        "stocks": 76,
+        "trades": 866,
+        "median_totalReturnPct": 8.395,
+        "median_annualizedReturnPct": 0.475,
+        "median_maxDrawdownPct": -22.77,
+        "median_sharpe": 0.126,
+        "median_winRatePct": 37.98
       },
       "inSample": {
-        "stocks": 88,
-        "trades": 134,
+        "stocks": 76,
+        "trades": 132,
         "median_totalReturnPct": 0.0,
         "median_annualizedReturnPct": 0.0,
         "median_maxDrawdownPct": 0.0,
@@ -476,30 +477,30 @@
         "median_winRatePct": 0.0
       },
       "outOfSample": {
-        "stocks": 88,
-        "trades": 878,
-        "median_totalReturnPct": 4.535,
-        "median_annualizedReturnPct": 0.89,
-        "median_maxDrawdownPct": -19.745,
-        "median_sharpe": 0.159,
-        "median_winRatePct": 40.835
+        "stocks": 76,
+        "trades": 725,
+        "median_totalReturnPct": 3.705,
+        "median_annualizedReturnPct": 0.79,
+        "median_maxDrawdownPct": -20.185,
+        "median_sharpe": 0.168,
+        "median_winRatePct": 37.5
       }
     },
     {
       "variant": "ROTATION_RS_TOP60",
       "costMultiplier": 2.0,
       "full": {
-        "stocks": 88,
-        "trades": 1022,
-        "median_totalReturnPct": 5.015,
-        "median_annualizedReturnPct": 0.305,
-        "median_maxDrawdownPct": -21.74,
-        "median_sharpe": 0.103,
-        "median_winRatePct": 40.0
+        "stocks": 76,
+        "trades": 866,
+        "median_totalReturnPct": 7.09,
+        "median_annualizedReturnPct": 0.355,
+        "median_maxDrawdownPct": -23.235,
+        "median_sharpe": 0.109,
+        "median_winRatePct": 36.93
       },
       "inSample": {
-        "stocks": 88,
-        "trades": 134,
+        "stocks": 76,
+        "trades": 132,
         "median_totalReturnPct": 0.0,
         "median_annualizedReturnPct": 0.0,
         "median_maxDrawdownPct": 0.0,
@@ -507,74 +508,74 @@
         "median_winRatePct": 0.0
       },
       "outOfSample": {
-        "stocks": 88,
-        "trades": 878,
-        "median_totalReturnPct": 3.18,
-        "median_annualizedReturnPct": 0.635,
-        "median_maxDrawdownPct": -20.425,
-        "median_sharpe": 0.129,
-        "median_winRatePct": 40.0
+        "stocks": 76,
+        "trades": 725,
+        "median_totalReturnPct": 2.405,
+        "median_annualizedReturnPct": 0.535,
+        "median_maxDrawdownPct": -21.175,
+        "median_sharpe": 0.127,
+        "median_winRatePct": 36.36
       }
     },
     {
       "variant": "ROTATION_RS_TREND_TOP40",
       "costMultiplier": 1.0,
       "full": {
-        "stocks": 88,
-        "trades": 495,
-        "median_totalReturnPct": 2.03,
-        "median_annualizedReturnPct": 0.18,
-        "median_maxDrawdownPct": -13.215,
-        "median_sharpe": 0.068,
-        "median_winRatePct": 44.945
+        "stocks": 76,
+        "trades": 394,
+        "median_totalReturnPct": -0.3,
+        "median_annualizedReturnPct": -0.025,
+        "median_maxDrawdownPct": -14.215,
+        "median_sharpe": 0.007,
+        "median_winRatePct": 40.0
       },
       "inSample": {
-        "stocks": 88,
-        "trades": 67,
+        "stocks": 76,
+        "trades": 64,
         "median_totalReturnPct": 0.0,
         "median_annualizedReturnPct": 0.0,
         "median_maxDrawdownPct": 0.0,
-        "median_sharpe": -0.079,
+        "median_sharpe": -0.103,
         "median_winRatePct": 0.0
       },
       "outOfSample": {
-        "stocks": 88,
-        "trades": 425,
-        "median_totalReturnPct": 0.0,
-        "median_annualizedReturnPct": 0.0,
-        "median_maxDrawdownPct": -12.8,
-        "median_sharpe": 0.071,
-        "median_winRatePct": 41.43
+        "stocks": 76,
+        "trades": 327,
+        "median_totalReturnPct": -0.3,
+        "median_annualizedReturnPct": -0.075,
+        "median_maxDrawdownPct": -12.97,
+        "median_sharpe": -0.007,
+        "median_winRatePct": 40.0
       }
     },
     {
       "variant": "ROTATION_RS_TREND_TOP40",
       "costMultiplier": 1.5,
       "full": {
-        "stocks": 88,
-        "trades": 495,
-        "median_totalReturnPct": 1.335,
-        "median_annualizedReturnPct": 0.125,
-        "median_maxDrawdownPct": -13.415,
-        "median_sharpe": 0.061,
+        "stocks": 76,
+        "trades": 394,
+        "median_totalReturnPct": -0.745,
+        "median_annualizedReturnPct": -0.05,
+        "median_maxDrawdownPct": -14.445,
+        "median_sharpe": -0.006,
         "median_winRatePct": 40.0
       },
       "inSample": {
-        "stocks": 88,
-        "trades": 67,
+        "stocks": 76,
+        "trades": 64,
         "median_totalReturnPct": 0.0,
         "median_annualizedReturnPct": 0.0,
         "median_maxDrawdownPct": 0.0,
-        "median_sharpe": -0.093,
+        "median_sharpe": -0.118,
         "median_winRatePct": 0.0
       },
       "outOfSample": {
-        "stocks": 88,
-        "trades": 425,
-        "median_totalReturnPct": 0.0,
-        "median_annualizedReturnPct": 0.0,
-        "median_maxDrawdownPct": -12.8,
-        "median_sharpe": 0.046,
+        "stocks": 76,
+        "trades": 327,
+        "median_totalReturnPct": -0.825,
+        "median_annualizedReturnPct": -0.17,
+        "median_maxDrawdownPct": -13.17,
+        "median_sharpe": -0.033,
         "median_winRatePct": 40.0
       }
     },
@@ -582,30 +583,30 @@
       "variant": "ROTATION_RS_TREND_TOP40",
       "costMultiplier": 2.0,
       "full": {
-        "stocks": 88,
-        "trades": 495,
-        "median_totalReturnPct": 0.65,
-        "median_annualizedReturnPct": 0.06,
-        "median_maxDrawdownPct": -13.61,
-        "median_sharpe": 0.05,
+        "stocks": 76,
+        "trades": 394,
+        "median_totalReturnPct": -1.045,
+        "median_annualizedReturnPct": -0.08,
+        "median_maxDrawdownPct": -14.51,
+        "median_sharpe": -0.016,
         "median_winRatePct": 40.0
       },
       "inSample": {
-        "stocks": 88,
-        "trades": 67,
+        "stocks": 76,
+        "trades": 64,
         "median_totalReturnPct": 0.0,
         "median_annualizedReturnPct": 0.0,
         "median_maxDrawdownPct": 0.0,
-        "median_sharpe": -0.107,
+        "median_sharpe": -0.134,
         "median_winRatePct": 0.0
       },
       "outOfSample": {
-        "stocks": 88,
-        "trades": 425,
-        "median_totalReturnPct": 0.0,
-        "median_annualizedReturnPct": 0.0,
-        "median_maxDrawdownPct": -12.805,
-        "median_sharpe": 0.017,
+        "stocks": 76,
+        "trades": 327,
+        "median_totalReturnPct": -1.345,
+        "median_annualizedReturnPct": -0.26,
+        "median_maxDrawdownPct": -13.365,
+        "median_sharpe": -0.043,
         "median_winRatePct": 40.0
       }
     }
@@ -615,23 +616,563 @@
     {
       "code": "601628",
       "status": "ELIGIBLE",
-      "sector": "DEF",
       "bars": 4846,
-      "splitDate": "2020-12-31"
+      "reasons": []
     },
     {
       "code": "601601",
-      "status": "ELIGIBLE",
-      "sector": "DEF",
+      "status": "EXCLUDED",
       "bars": 4526,
-      "splitDate": "2021-05-28"
+      "reasons": [
+        "invalid_ohlc"
+      ]
     },
     {
       "code": "601318",
+      "status": "EXCLUDED",
+      "bars": 3642,
+      "reasons": [
+        "invalid_ohlc"
+      ]
+    },
+    {
+      "code": "601225",
+      "status": "ELIGIBLE",
+      "bars": 3142,
+      "reasons": []
+    },
+    {
+      "code": "600905",
+      "status": "ELIGIBLE",
+      "bars": 1349,
+      "reasons": []
+    },
+    {
+      "code": "600050",
+      "status": "ELIGIBLE",
+      "bars": 5745,
+      "reasons": []
+    },
+    {
+      "code": "600886",
+      "status": "ELIGIBLE",
+      "bars": 7227,
+      "reasons": []
+    },
+    {
+      "code": "000983",
+      "status": "ELIGIBLE",
+      "bars": 6351,
+      "reasons": []
+    },
+    {
+      "code": "600015",
+      "status": "ELIGIBLE",
+      "bars": 5560,
+      "reasons": []
+    },
+    {
+      "code": "600036",
+      "status": "ELIGIBLE",
+      "bars": 5932,
+      "reasons": []
+    },
+    {
+      "code": "601898",
+      "status": "ELIGIBLE",
+      "bars": 4584,
+      "reasons": []
+    },
+    {
+      "code": "603019",
+      "status": "ELIGIBLE",
+      "bars": 2928,
+      "reasons": []
+    },
+    {
+      "code": "688041",
+      "status": "ELIGIBLE",
+      "bars": 1053,
+      "reasons": []
+    },
+    {
+      "code": "000651",
+      "status": "ELIGIBLE",
+      "bars": 7081,
+      "reasons": []
+    },
+    {
+      "code": "601398",
+      "status": "ELIGIBLE",
+      "bars": 4883,
+      "reasons": []
+    },
+    {
+      "code": "601288",
+      "status": "ELIGIBLE",
+      "bars": 3995,
+      "reasons": []
+    },
+    {
+      "code": "000858",
+      "status": "ELIGIBLE",
+      "bars": 6819,
+      "reasons": []
+    },
+    {
+      "code": "601528",
+      "status": "ELIGIBLE",
+      "bars": 1339,
+      "reasons": []
+    },
+    {
+      "code": "601988",
+      "status": "EXCLUDED",
+      "bars": 4081,
+      "reasons": [
+        "invalid_ohlc"
+      ]
+    },
+    {
+      "code": "000568",
+      "status": "ELIGIBLE",
+      "bars": 7807,
+      "reasons": []
+    },
+    {
+      "code": "600887",
+      "status": "ELIGIBLE",
+      "bars": 7368,
+      "reasons": []
+    },
+    {
+      "code": "601088",
+      "status": "EXCLUDED",
+      "bars": 3165,
+      "reasons": [
+        "invalid_ohlc"
+      ]
+    },
+    {
+      "code": "601939",
+      "status": "EXCLUDED",
+      "bars": 3360,
+      "reasons": [
+        "invalid_ohlc"
+      ]
+    },
+    {
+      "code": "601187",
+      "status": "ELIGIBLE",
+      "bars": 1501,
+      "reasons": []
+    },
+    {
+      "code": "600348",
+      "status": "ELIGIBLE",
+      "bars": 5624,
+      "reasons": []
+    },
+    {
+      "code": "000157",
+      "status": "ELIGIBLE",
+      "bars": 6223,
+      "reasons": []
+    },
+    {
+      "code": "600039",
+      "status": "ELIGIBLE",
+      "bars": 5628,
+      "reasons": []
+    },
+    {
+      "code": "600900",
+      "status": "ELIGIBLE",
+      "bars": 5192,
+      "reasons": []
+    },
+    {
+      "code": "601728",
+      "status": "ELIGIBLE",
+      "bars": 1299,
+      "reasons": []
+    },
+    {
+      "code": "600938",
+      "status": "ELIGIBLE",
+      "bars": 1140,
+      "reasons": []
+    },
+    {
+      "code": "600011",
+      "status": "EXCLUDED",
+      "bars": 5706,
+      "reasons": [
+        "invalid_ohlc"
+      ]
+    },
+    {
+      "code": "601857",
+      "status": "ELIGIBLE",
+      "bars": 4648,
+      "reasons": []
+    },
+    {
+      "code": "600795",
+      "status": "ELIGIBLE",
+      "bars": 7050,
+      "reasons": []
+    },
+    {
+      "code": "601668",
+      "status": "EXCLUDED",
+      "bars": 3269,
+      "reasons": [
+        "invalid_ohlc"
+      ]
+    },
+    {
+      "code": "600025",
+      "status": "ELIGIBLE",
+      "bars": 2194,
+      "reasons": []
+    },
+    {
+      "code": "600941",
+      "status": "ELIGIBLE",
+      "bars": 1209,
+      "reasons": []
+    },
+    {
+      "code": "000552",
+      "status": "EXCLUDED",
+      "bars": 6654,
+      "reasons": [
+        "invalid_ohlc"
+      ]
+    },
+    {
+      "code": "600740",
+      "status": "EXCLUDED",
+      "bars": 7148,
+      "reasons": [
+        "invalid_ohlc"
+      ]
+    },
+    {
+      "code": "688036",
+      "status": "ELIGIBLE",
+      "bars": 1758,
+      "reasons": []
+    },
+    {
+      "code": "603296",
+      "status": "ELIGIBLE",
+      "bars": 824,
+      "reasons": []
+    },
+    {
+      "code": "002475",
+      "status": "ELIGIBLE",
+      "bars": 3927,
+      "reasons": []
+    },
+    {
+      "code": "601319",
+      "status": "ELIGIBLE",
+      "bars": 1971,
+      "reasons": []
+    },
+    {
+      "code": "601336",
+      "status": "ELIGIBLE",
+      "bars": 3625,
+      "reasons": []
+    },
+    {
+      "code": "601658",
+      "status": "ELIGIBLE",
+      "bars": 1712,
+      "reasons": []
+    },
+    {
+      "code": "002736",
+      "status": "ELIGIBLE",
+      "bars": 2901,
+      "reasons": []
+    },
+    {
+      "code": "601229",
+      "status": "ELIGIBLE",
+      "bars": 2460,
+      "reasons": []
+    },
+    {
+      "code": "601825",
+      "status": "ELIGIBLE",
+      "bars": 1300,
+      "reasons": []
+    },
+    {
+      "code": "600930",
+      "status": "ELIGIBLE",
+      "bars": 356,
+      "reasons": []
+    },
+    {
+      "code": "601868",
+      "status": "ELIGIBLE",
+      "bars": 1274,
+      "reasons": []
+    },
+    {
+      "code": "601138",
+      "status": "ELIGIBLE",
+      "bars": 2079,
+      "reasons": []
+    },
+    {
+      "code": "688017",
+      "status": "ELIGIBLE",
+      "bars": 1537,
+      "reasons": []
+    },
+    {
+      "code": "300604",
+      "status": "ELIGIBLE",
+      "bars": 2349,
+      "reasons": []
+    },
+    {
+      "code": "688012",
+      "status": "ELIGIBLE",
+      "bars": 1798,
+      "reasons": []
+    },
+    {
+      "code": "688008",
+      "status": "ELIGIBLE",
+      "bars": 1807,
+      "reasons": []
+    },
+    {
+      "code": "603501",
+      "status": "ELIGIBLE",
+      "bars": 2177,
+      "reasons": []
+    },
+    {
+      "code": "002371",
+      "status": "ELIGIBLE",
+      "bars": 3999,
+      "reasons": []
+    },
+    {
+      "code": "002938",
+      "status": "ELIGIBLE",
+      "bars": 2008,
+      "reasons": []
+    },
+    {
+      "code": "601699",
+      "status": "ELIGIBLE",
+      "bars": 4892,
+      "reasons": []
+    },
+    {
+      "code": "601991",
+      "status": "ELIGIBLE",
+      "bars": 4827,
+      "reasons": []
+    },
+    {
+      "code": "600985",
+      "status": "ELIGIBLE",
+      "bars": 5232,
+      "reasons": []
+    },
+    {
+      "code": "002049",
+      "status": "ELIGIBLE",
+      "bars": 4903,
+      "reasons": []
+    },
+    {
+      "code": "003816",
+      "status": "ELIGIBLE",
+      "bars": 1782,
+      "reasons": []
+    },
+    {
+      "code": "601985",
+      "status": "ELIGIBLE",
+      "bars": 2810,
+      "reasons": []
+    },
+    {
+      "code": "600674",
+      "status": "ELIGIBLE",
+      "bars": 7901,
+      "reasons": []
+    },
+    {
+      "code": "000725",
+      "status": "ELIGIBLE",
+      "bars": 6169,
+      "reasons": []
+    },
+    {
+      "code": "000723",
+      "status": "ELIGIBLE",
+      "bars": 6612,
+      "reasons": []
+    },
+    {
+      "code": "600066",
+      "status": "ELIGIBLE",
+      "bars": 7098,
+      "reasons": []
+    },
+    {
+      "code": "300476",
+      "status": "EXCLUDED",
+      "bars": 2805,
+      "reasons": [
+        "not_current_common_session"
+      ]
+    },
+    {
+      "code": "300408",
+      "status": "ELIGIBLE",
+      "bars": 2926,
+      "reasons": []
+    },
+    {
+      "code": "002384",
+      "status": "ELIGIBLE",
+      "bars": 3852,
+      "reasons": []
+    },
+    {
+      "code": "300394",
+      "status": "ELIGIBLE",
+      "bars": 2869,
+      "reasons": []
+    },
+    {
+      "code": "300502",
+      "status": "ELIGIBLE",
+      "bars": 2631,
+      "reasons": []
+    },
+    {
+      "code": "301308",
+      "status": "ELIGIBLE",
+      "bars": 1068,
+      "reasons": []
+    },
+    {
+      "code": "688005",
+      "status": "ELIGIBLE",
+      "bars": 1803,
+      "reasons": []
+    },
+    {
+      "code": "688002",
+      "status": "ELIGIBLE",
+      "bars": 1807,
+      "reasons": []
+    },
+    {
+      "code": "688001",
+      "status": "ELIGIBLE",
+      "bars": 1807,
+      "reasons": []
+    },
+    {
+      "code": "688981",
+      "status": "ELIGIBLE",
+      "bars": 1562,
+      "reasons": []
+    },
+    {
+      "code": "688256",
+      "status": "ELIGIBLE",
+      "bars": 1566,
+      "reasons": []
+    },
+    {
+      "code": "000100",
+      "status": "EXCLUDED",
+      "bars": 4926,
+      "reasons": [
+        "invalid_ohlc"
+      ]
+    },
+    {
+      "code": "300433",
+      "status": "ELIGIBLE",
+      "bars": 2843,
+      "reasons": []
+    },
+    {
+      "code": "300115",
+      "status": "ELIGIBLE",
+      "bars": 3929,
+      "reasons": []
+    },
+    {
+      "code": "601869",
+      "status": "ELIGIBLE",
+      "bars": 2050,
+      "reasons": []
+    },
+    {
+      "code": "002241",
+      "status": "ELIGIBLE",
+      "bars": 4492,
+      "reasons": []
+    },
+    {
+      "code": "600498",
+      "status": "EXCLUDED",
+      "bars": 5499,
+      "reasons": [
+        "invalid_ohlc"
+      ]
+    },
+    {
+      "code": "001376",
+      "status": "ELIGIBLE",
+      "bars": 767,
+      "reasons": []
+    },
+    {
+      "code": "600522",
+      "status": "ELIGIBLE",
+      "bars": 5741,
+      "reasons": []
+    },
+    {
+      "code": "300164",
+      "status": "ELIGIBLE",
+      "bars": 3570,
+      "reasons": []
+    },
+    {
+      "code": "000993",
+      "status": "ELIGIBLE",
+      "bars": 6323,
+      "reasons": []
+    }
+  ],
+  "calculationAudit": [
+    {
+      "code": "601628",
       "status": "ELIGIBLE",
       "sector": "DEF",
-      "bars": 3642,
-      "splitDate": "2022-07-01"
+      "bars": 4846,
+      "splitDate": "2020-12-31"
     },
     {
       "code": "601225",
@@ -739,13 +1280,6 @@
       "splitDate": "2025-05-12"
     },
     {
-      "code": "601988",
-      "status": "ELIGIBLE",
-      "sector": "DEF",
-      "bars": 4081,
-      "splitDate": "2021-12-13"
-    },
-    {
       "code": "000568",
       "status": "ELIGIBLE",
       "sector": "OTHER",
@@ -758,20 +1292,6 @@
       "sector": "OTHER",
       "bars": 7368,
       "splitDate": "2017-11-22"
-    },
-    {
-      "code": "601088",
-      "status": "ELIGIBLE",
-      "sector": "DEF",
-      "bars": 3165,
-      "splitDate": "2023-01-13"
-    },
-    {
-      "code": "601939",
-      "status": "ELIGIBLE",
-      "sector": "DEF",
-      "bars": 3360,
-      "splitDate": "2022-11-07"
     },
     {
       "code": "601187",
@@ -823,13 +1343,6 @@
       "splitDate": "2025-08-05"
     },
     {
-      "code": "600011",
-      "status": "ELIGIBLE",
-      "sector": "DEF",
-      "bars": 5706,
-      "splitDate": "2019-12-10"
-    },
-    {
       "code": "601857",
       "status": "ELIGIBLE",
       "sector": "DEF",
@@ -844,13 +1357,6 @@
       "splitDate": "2018-04-17"
     },
     {
-      "code": "601668",
-      "status": "ELIGIBLE",
-      "sector": "OTHER",
-      "bars": 3269,
-      "splitDate": "2022-12-14"
-    },
-    {
       "code": "600025",
       "status": "ELIGIBLE",
       "sector": "DEF",
@@ -863,20 +1369,6 @@
       "sector": "DEF",
       "bars": 1209,
       "splitDate": "2025-07-07"
-    },
-    {
-      "code": "000552",
-      "status": "ELIGIBLE",
-      "sector": "DEF",
-      "bars": 6654,
-      "splitDate": "2018-09-04"
-    },
-    {
-      "code": "600740",
-      "status": "ELIGIBLE",
-      "sector": "DEF",
-      "bars": 7148,
-      "splitDate": "2018-03-02"
     },
     {
       "code": "688036",
@@ -1082,13 +1574,6 @@
       "splitDate": "2018-03-22"
     },
     {
-      "code": "300476",
-      "status": "ELIGIBLE",
-      "sector": "TECH",
-      "bars": 2805,
-      "splitDate": "2023-07-14"
-    },
-    {
       "code": "300408",
       "status": "ELIGIBLE",
       "sector": "TECH",
@@ -1159,13 +1644,6 @@
       "splitDate": "2025-01-22"
     },
     {
-      "code": "000100",
-      "status": "ELIGIBLE",
-      "sector": "TECH",
-      "bars": 4926,
-      "splitDate": "2020-11-27"
-    },
-    {
       "code": "300433",
       "status": "ELIGIBLE",
       "sector": "TECH",
@@ -1192,13 +1670,6 @@
       "sector": "TECH",
       "bars": 4492,
       "splitDate": "2021-06-11"
-    },
-    {
-      "code": "600498",
-      "status": "ELIGIBLE",
-      "sector": "TECH",
-      "bars": 5499,
-      "splitDate": "2020-03-16"
     },
     {
       "code": "001376",
