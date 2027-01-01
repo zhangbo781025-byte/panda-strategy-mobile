@@ -60,24 +60,39 @@ def main():
             def read_industry():
                 q=bs.query_stock_industry(full)
                 if q.error_code!="0": raise RuntimeError(q.error_msg)
-                return q.get_row_data() if q.next() else []
+                if not q.next(): return {}
+                fields=list(q.fields)
+                row=q.get_row_data()
+                record=dict(zip(fields,row))
+                # BaoStock returns both "industry" and "industryClassification".
+                # Never confuse the classification standard with the actual industry.
+                industry=norm(record.get("industry",""))
+                standard=norm(record.get("industryClassification",""))
+                return {"industry":industry,"industryClassification":standard,"updateDate":record.get("updateDate","")}
             vals=request_with_retry(read_industry,f"industry {full}")
             industry_checked+=1
             if vals:
-                industry=norm(vals[3] if len(vals)>3 else "")
-                # Keep sleeves economically coherent: do not classify generic machinery,
-                # aerospace/transport-equipment manufacturing, or fuel-processing as defensive.
+                industry=norm(vals.get("industry",""))
+                standard=norm(vals.get("industryClassification",""))
+                # The rules below support the CSRC industry-code form (C39/I63/I64/I65/J66)
+                # and Shenwan level-1 names. Reject unknown/mixed standards rather than
+                # silently treating the standard label as an industry name.
+                if not industry or standard not in ("证监会行业分类","申万一级行业"):
+                    continue
                 if any(k in industry for k in OFFENSIVE): sleeve="TECH"
                 elif any(k in industry for k in DEFENSIVE): sleeve="DEF"
                 else: sleeve=None
                 if sleeve:
-                    grouped[sleeve].append(dict(item,industry=industry,sleeve=sleeve))
+                    grouped[sleeve].append(dict(item,industry=industry,industryStandard=standard,sleeve=sleeve))
             if industry_checked%50==0:
                 print(f"行业分类进度：已查{industry_checked}只，进攻候选{len(grouped['TECH'])}只，防御候选{len(grouped['DEF'])}只",flush=True)
             if len(grouped["TECH"])>=100 and len(grouped["DEF"])>=100:
                 break
         if len(grouped["TECH"])<50 or len(grouped["DEF"])<50:
             raise RuntimeError("行业候选不足："+json.dumps({k:len(v) for k,v in grouped.items()},ensure_ascii=False))
+        standards={x["industryStandard"] for rows in grouped.values() for x in rows}
+        if len(standards)!=1:
+            raise RuntimeError("行业分类标准不一致，拒绝混合抽样："+json.dumps(sorted(standards),ensure_ascii=False))
         selected=[]
         for sleeve in ("TECH","DEF"):
             pool=grouped[sleeve]
@@ -141,7 +156,7 @@ def main():
         poolout={"version":"independent-100-v2","seed":SEED,"asOf":asof,"count":100,"oldPoolCount":len(OLD_CODES),"oldPoolOverlap":0,
           "industryCandidatesChecked":industry_checked,"selectionMethod":"Seeded random candidate order; 50 TECH + 50 DEF; round-robin industry sampling capped at 20 per Baostock industry; minimum 3 industries per sleeve",
           "classificationRules":{"TECH":list(OFFENSIVE),"DEF":list(DEFENSIVE),"excludedAmbiguous":["通用设备制造业","专用设备制造业","其他运输设备制造业","石油煤炭及其他燃料加工业","能源金属"],"maxPerIndustry":20,"minimumIndustriesPerSleeve":3,"industryCodeNotes":{"C39":"计算机、通信和其他电子设备制造业（宽口径，设行业数量上限）","I63":"电信、广播电视和卫星传输服务业","I64":"互联网和相关服务业","I65":"软件和信息技术服务业","J66":"货币金融服务业（银行）"}},
-          "items":[{k:x[k] for k in ("code","name","industry","sleeve")} for x in selected]}
+          "items":[{k:x[k] for k in ("code","name","industry","industryStandard","sleeve")} for x in selected]}
         dataout={"version":"independent-100-data-v2","ok":True,"asOf":asof,"poolCount":100,"valid":len(data),"fresh":len(data),"cached":0,"unavailable":[],"items":data}
         (ROOT/"independent-100-stock-pool.json").write_text(json.dumps(poolout,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
         (ROOT/"independent-100-stock-data.json").write_text(json.dumps(dataout,ensure_ascii=False,separators=(",",":"))+"\n",encoding="utf-8")
