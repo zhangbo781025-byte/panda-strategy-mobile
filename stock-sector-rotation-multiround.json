@@ -1,6 +1,6 @@
 {
-  "version": "stock-sector-rotation-multiround.2",
-  "generatedAt": "2027-01-01T02:40:25.855597+00:00",
+  "version": "stock-sector-rotation-multiround.3",
+  "generatedAt": "2027-01-01T02:41:23.958320+00:00",
   "dataAsOf": "2026-12-30",
   "universe": {
     "requested": 88,
@@ -52,11 +52,19 @@
       "ROTATION_GATE",
       "ROTATION_MA20_GATE",
       "ROTATION_MA50_GATE",
+      "ROTATION_MA10_RS10",
+      "ROTATION_MA10_RS15",
+      "ROTATION_MA10_RS20",
       "ROTATION_MA10_RS25",
+      "ROTATION_MA10_RS30",
+      "ROTATION_MA10_RS35",
       "ROTATION_MA10_RS40",
+      "ROTATION_MA10_RS45",
       "ROTATION_MA10_RS50",
+      "ROTATION_MA10_RS55",
       "ROTATION_MA10_RS60",
-      "ROTATION_MA10_RS75",
+      "ROTATION_MA10_RS65",
+      "ROTATION_MA10_RS70",
       "ROTATION_MA10_NEUTRAL_CASH",
       "ROTATION_MA10_NEUTRAL_TECHDEF"
     ],
@@ -69,15 +77,25 @@
       "ROTATION_RS_TREND_TOP40"
     ],
     "thresholds": [
+      0.1,
+      0.15,
+      0.2,
       0.25,
+      0.3,
+      0.35,
       0.4,
-      0.6
+      0.45,
+      0.5,
+      0.55,
+      0.6,
+      0.65,
+      0.7
     ],
     "rounds": [
       "MA10 regime baseline",
       "MA20 regime threshold",
       "MA50 regime threshold",
-      "MA10 plus full-sleeve cross-sectional momentum top25/top40/top50/top60/top75",
+      "MA10 plus full-sleeve cross-sectional momentum percentile grid top10 through top70 in 5-point steps",
       "MA10 neutral all/cash/tech+defensive"
     ],
     "selectionTiming": "All market state and momentum ranks use the confirmed signal-day close; next-session open execution; no future execution-day close is used",
@@ -243,6 +261,60 @@
       }
     },
     {
+      "variant": "ROTATION_MA10_RS10",
+      "portfolio": {
+        "totalReturnPct": 32.79,
+        "annualizedReturnPct": 9.91,
+        "maxDrawdownPct": -26.46,
+        "sharpe": 0.493,
+        "trades": 99,
+        "winRatePct": 36.36,
+        "profitFactor": 1.458,
+        "portfolioSlots": 4,
+        "dateStart": "2023-11-17",
+        "dateEnd": "2026-12-30",
+        "buyFeesPctInitial": 3.9613,
+        "sellFeesPctInitial": 5.6078,
+        "totalFeesPctInitial": 9.569
+      }
+    },
+    {
+      "variant": "ROTATION_MA10_RS15",
+      "portfolio": {
+        "totalReturnPct": 64.2,
+        "annualizedReturnPct": 17.98,
+        "maxDrawdownPct": -28.75,
+        "sharpe": 0.716,
+        "trades": 145,
+        "winRatePct": 35.17,
+        "profitFactor": 1.577,
+        "portfolioSlots": 4,
+        "dateStart": "2023-11-17",
+        "dateEnd": "2026-12-30",
+        "buyFeesPctInitial": 6.0685,
+        "sellFeesPctInitial": 8.6154,
+        "totalFeesPctInitial": 14.6839
+      }
+    },
+    {
+      "variant": "ROTATION_MA10_RS20",
+      "portfolio": {
+        "totalReturnPct": 216.46,
+        "annualizedReturnPct": 46.82,
+        "maxDrawdownPct": -24.66,
+        "sharpe": 1.343,
+        "trades": 178,
+        "winRatePct": 38.76,
+        "profitFactor": 2.206,
+        "portfolioSlots": 4,
+        "dateStart": "2023-11-17",
+        "dateEnd": "2026-12-30",
+        "buyFeesPctInitial": 10.3184,
+        "sellFeesPctInitial": 14.8382,
+        "totalFeesPctInitial": 25.1566
+      }
+    },
+    {
       "variant": "ROTATION_MA10_RS25",
       "portfolio": {
         "totalReturnPct": 243.18,
@@ -258,6 +330,42 @@
         "buyFeesPctInitial": 11.89,
         "sellFeesPctInitial": 17.0873,
         "totalFeesPctInitial": 28.9773
+      }
+    },
+    {
+      "variant": "ROTATION_MA10_RS30",
+      "portfolio": {
+        "totalReturnPct": 221.42,
+        "annualizedReturnPct": 47.58,
+        "maxDrawdownPct": -31.41,
+        "sharpe": 1.33,
+        "trades": 207,
+        "winRatePct": 37.2,
+        "profitFactor": 2.087,
+        "portfolioSlots": 4,
+        "dateStart": "2023-11-17",
+        "dateEnd": "2026-12-30",
+        "buyFeesPctInitial": 14.1955,
+        "sellFeesPctInitial": 20.2791,
+        "totalFeesPctInitial": 34.4746
+      }
+    },
+    {
+      "variant": "ROTATION_MA10_RS35",
+      "portfolio": {
+        "totalReturnPct": 303.28,
+        "annualizedReturnPct": 59.17,
+        "maxDrawdownPct": -22.12,
+        "sharpe": 1.583,
+        "trades": 220,
+        "winRatePct": 39.55,
+        "profitFactor": 2.238,
+        "portfolioSlots": 4,
+        "dateStart": "2023-11-17",
+        "dateEnd": "2026-12-30",
+        "buyFeesPctInitial": 16.3753,
+        "sellFeesPctInitial": 23.4773,
+        "totalFeesPctInitial": 39.8526
       }
     },
     {
@@ -279,6 +387,24 @@
       }
     },
     {
+      "variant": "ROTATION_MA10_RS45",
+      "portfolio": {
+        "totalReturnPct": 270.25,
+        "annualizedReturnPct": 54.7,
+        "maxDrawdownPct": -35.09,
+        "sharpe": 1.544,
+        "trades": 242,
+        "winRatePct": 36.36,
+        "profitFactor": 2.022,
+        "portfolioSlots": 4,
+        "dateStart": "2023-11-17",
+        "dateEnd": "2026-12-30",
+        "buyFeesPctInitial": 18.9451,
+        "sellFeesPctInitial": 27.0195,
+        "totalFeesPctInitial": 45.9645
+      }
+    },
+    {
       "variant": "ROTATION_MA10_RS50",
       "portfolio": {
         "totalReturnPct": 235.5,
@@ -294,6 +420,24 @@
         "buyFeesPctInitial": 16.709,
         "sellFeesPctInitial": 23.8253,
         "totalFeesPctInitial": 40.5343
+      }
+    },
+    {
+      "variant": "ROTATION_MA10_RS55",
+      "portfolio": {
+        "totalReturnPct": 253.12,
+        "annualizedReturnPct": 52.28,
+        "maxDrawdownPct": -29.81,
+        "sharpe": 1.562,
+        "trades": 241,
+        "winRatePct": 36.51,
+        "profitFactor": 1.925,
+        "portfolioSlots": 4,
+        "dateStart": "2023-11-17",
+        "dateEnd": "2026-12-30",
+        "buyFeesPctInitial": 16.4275,
+        "sellFeesPctInitial": 23.462,
+        "totalFeesPctInitial": 39.8895
       }
     },
     {
@@ -315,21 +459,39 @@
       }
     },
     {
-      "variant": "ROTATION_MA10_RS75",
+      "variant": "ROTATION_MA10_RS65",
       "portfolio": {
-        "totalReturnPct": 155.6,
-        "annualizedReturnPct": 36.73,
-        "maxDrawdownPct": -31.87,
-        "sharpe": 1.234,
-        "trades": 264,
-        "winRatePct": 36.36,
-        "profitFactor": 1.756,
+        "totalReturnPct": 222.45,
+        "annualizedReturnPct": 47.74,
+        "maxDrawdownPct": -29.38,
+        "sharpe": 1.482,
+        "trades": 253,
+        "winRatePct": 35.57,
+        "profitFactor": 1.892,
         "portfolioSlots": 4,
         "dateStart": "2023-11-17",
         "dateEnd": "2026-12-30",
-        "buyFeesPctInitial": 13.8825,
-        "sellFeesPctInitial": 19.7244,
-        "totalFeesPctInitial": 33.6069
+        "buyFeesPctInitial": 15.7349,
+        "sellFeesPctInitial": 22.4377,
+        "totalFeesPctInitial": 38.1726
+      }
+    },
+    {
+      "variant": "ROTATION_MA10_RS70",
+      "portfolio": {
+        "totalReturnPct": 191.28,
+        "annualizedReturnPct": 42.81,
+        "maxDrawdownPct": -27.88,
+        "sharpe": 1.363,
+        "trades": 259,
+        "winRatePct": 36.68,
+        "profitFactor": 1.846,
+        "portfolioSlots": 4,
+        "dateStart": "2023-11-17",
+        "dateEnd": "2026-12-30",
+        "buyFeesPctInitial": 14.5839,
+        "sellFeesPctInitial": 20.77,
+        "totalFeesPctInitial": 35.3539
       }
     },
     {
