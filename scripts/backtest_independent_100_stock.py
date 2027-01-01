@@ -53,6 +53,12 @@ def walk_forward(prepared, labels_by_period, ranks_by_weight, consensus_ranks, f
         else:
             selected=max(scored,key=lambda x:(x[0],x[1],x[2],x[3]))
         baseline=rot.run_portfolio(prepared,labels_by_period,ranks_by_weight,consensus_ranks,filt,VARIANT,test_dates)
+        baseline_stress=[]
+        original=(base.BUY_COST,base.SELL_COST)
+        for mult in (1.0,1.5,2.0):
+            base.BUY_COST=original[0]*mult; base.SELL_COST=original[1]*mult
+            baseline_stress.append({"costMultiplier":mult,**rot.run_portfolio(prepared,labels_by_period,ranks_by_weight,consensus_ranks,filt,VARIANT,test_dates)})
+        base.BUY_COST,base.SELL_COST=original
         if selected:
             variant=selected[4]
             oos=rot.run_portfolio(prepared,labels_by_period,ranks_by_weight,consensus_ranks,filt,variant,test_dates)
@@ -67,8 +73,9 @@ def walk_forward(prepared, labels_by_period, ranks_by_weight, consensus_ranks, f
             variant=None; oos=None; stress=[]; train_metrics=None
         folds.append({"fold":fold_no+1,"trainStart":train_dates[0],"trainEnd":train_dates[-1],
           "oosStart":test_dates[0],"oosEnd":test_dates[-1],"selectedVariant":variant,
+          "selectedGatePassed":bool(selected and selected[0]==1),
           "trainingMetrics":train_metrics,"selectedOOS":oos,"selectedOOSCostStress":stress,
-          "round12ReferenceOOS":baseline})
+          "round12ReferenceOOS":baseline,"round12ReferenceOOSCostStress":baseline_stress})
     return {"method":"3 expanding-window folds; each fold selects on prior history only; OOS blocks are sequential and non-overlapping",
       "initialTrainingSessions":first_test,"folds":folds,
       "selectionRule":"Maximize training Sharpe among variants with positive annualized return, max drawdown >= -35%, and >=8 trades; if none pass, highest Sharpe is reported but remains gate-failed",
