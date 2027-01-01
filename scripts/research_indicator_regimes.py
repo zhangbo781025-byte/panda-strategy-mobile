@@ -240,9 +240,13 @@ def main():
     stock=json.loads((ROOT/"stock-pool-data.json").read_text(encoding="utf-8"))
     items,audit=engine.prepare_stock_research_universe(stock)
     market=stock.get("marketVane") or []
-    if not audit.get("passed") or len(items)<50 or len(market)<700:
-        raise RuntimeError("Indicator research blocked by stock/market data quality gate: "+json.dumps(audit,ensure_ascii=False))
-    broad_code,broad,broad_source=engine.fetch_broad_market_index([x.get("date") for x in market])
+    if not audit.get("passed") or len(items)<50:
+        raise RuntimeError("Indicator research blocked by stock data quality gate: "+json.dumps(audit,ensure_ascii=False))
+    # Broad-index history is independently fetched and validated; legacy marketVane length is not a proxy.
+    expected_market_dates=[x.get("date") for x in market if x.get("date")]
+    broad_code,broad,broad_source=engine.fetch_broad_market_index(expected_market_dates)
+    if len(broad)<700:
+        raise RuntimeError("Broad-market index history below 700 certified sessions: "+str(len(broad)))
     regimes=market_regimes(broad)
     families=("volume_surge","turnover_surge","rsi14","kdj","macd","volume_rsi","volume_macd","turnover_rsi","kdj_macd","volume_turnover_macd",
         "volume_surge_1_2","volume_surge_2_0","volume_surge_2_5",
@@ -254,14 +258,20 @@ def main():
     raw_bars=[bar for item in items for bar in (item.get("history") or [])]
     valid_turnover=sum(1 for bar in raw_bars if bar.get("turnover") not in (None, "", 0, "0") and float(bar.get("turnover")) > 0)
     turnover_pct=valid_turnover/len(raw_bars)*100 if raw_bars else 0
-    if turnover_pct < 95:
-        raise RuntimeError("Turnover history coverage below 95%: "+str(valid_turnover)+"/"+str(len(raw_bars))+" ("+str(round(turnover_pct,2))+"%). Refusing to publish turnover-indicator results.")
+    turnover_coverage_passed = turnover_pct >= 95
+    # Incomplete turnover data blocks only turnover-dependent families; no values are fabricated.
+    turnover_families = {f for f in families if "turnover" in f}
+    skipped_turnover_families = sorted(turnover_families) if not turnover_coverage_passed else []
     report={"version":"indicator-regime-research.3","generatedAt":dt.datetime.now(dt.timezone.utc).isoformat(),
         "dataAsOf":audit.get("targetDate"),"universeAudit":audit,"marketIndex":{"code":broad_code,"source":broad_source},
         "regimeCounts":{k:list(regimes.values()).count(k) for k in ("bull","bear","sideways","unknown")},
         "method":{"signal":"daily close signal; next session open entry","exit":"opposite indicator signal, 2.5x signal-date ATR stop, or final available close","cost":"stock buy 0.125%, sell 0.175%","marketRegime":"broad index: close/MA20/MA60 and MA20 slope; point-in-time only"},
-        "turnoverCoverage":None,"results":{},"status":"RESEARCH_ONLY"}
+        "turnoverCoverage":{"validBars":valid_turnover,"totalBars":len(raw_bars),"coveragePct":round(turnover_pct,2),"passed":turnover_coverage_passed},
+        "skippedTurnoverFamilies":skipped_turnover_families,"results":{},"status":"RESEARCH_ONLY"}
     for family in families:
+        if family in skipped_turnover_families:
+            report["results"][family]={"status":"BLOCKED_TURNOVER_COVERAGE","all":summarize([]),"byRegime":{},"exitReasons":{}}
+            continue
         trades,tv,tt=collect_trades(items,regimes,family)
         report["results"][family]={"all":summarize(trades),"byRegime":{
             r:summarize([x for x in trades if x["entryRegime"]==r]) for r in ("bull","bear","sideways","unknown")},
@@ -270,7 +280,7 @@ def main():
     # Research gate: minimum trade count and positive mean across every major regime;
     # promotion is intentionally impossible until a later untouched forward validation.
     report["limitations"]=["Current surviving-stock universe only; historical delisted/ST constituents are not reconstructed.",
-        "Turnover-rate history passed a 95% minimum coverage gate; report includes only rows with valid positive turnover values.",
+        "Turnover-dependent families require at least 95% valid positive turnover coverage; otherwise only those families are blocked without backfilling.",
         "Per-trade event study is not a portfolio equity curve and cannot be interpreted as deployable strategy performance.",
         "Expanded threshold grid is exploratory; winsorized mean is a sensitivity statistic, not a tradable return. All candidates require portfolio-level walk-forward confirmation."]
     OUT.write_text(json.dumps(report,ensure_ascii=False,indent=2),encoding="utf-8")
