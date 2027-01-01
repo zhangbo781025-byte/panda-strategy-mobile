@@ -272,9 +272,10 @@ def main():
  if len(dates)<500:raise RuntimeError("Insufficient stock sessions: "+str(len(dates)))
  regime_coverage_pct=round(sum(1 for d in dates if d in regimes)/len(dates)*100,2) if dates else 0
  regimes={d:regimes.get(d,"unknown") for d in dates}
- def run(filter_fn):
+ def run(filter_fn,date_list=None):
+  active_dates=date_list or dates
   cash=1.;pos={};eq=[];trades=[];total_buy_fees=0.;total_sell_fees=0.
-  for day in dates:
+  for day in active_dates:
    sold_today=set()
    for code in sell_events.get(day,[]):
     if code not in pos:continue
@@ -303,8 +304,8 @@ def main():
     pos[code]={"shares":shares,"capital":notional+buy_fee,"date":day}
    nav=cash+sum(p["shares"]*(bycode[c].get(day,{}).get("close") or p["capital"]/p["shares"])*(1-SELL_COST_RATE) for c,p in pos.items())
    eq.append(nav)
-  if dates:
-   day=dates[-1]
+  if active_dates:
+   day=active_dates[-1]
    for code,p in pos.items():
     row=bycode[code].get(day);px=row["close"] if row else p["capital"]/p["shares"]
     notional=p["shares"]*px;sell_fee=notional*SELL_COST_RATE
@@ -312,13 +313,27 @@ def main():
     trades.append({"code":code,"entryDate":p["date"],"exitDate":day,
       "returnPct":((notional-sell_fee)/p["capital"]-1)*100,"reason":"期末按净清算价值估值",
       "entryCost":round(p["capital"],8),"exitNotional":round(notional,8),"sellFees":round(sell_fee,8)})
-  result=stats(eq,trades,dates,regimes)
+  result=stats(eq,trades,active_dates,regimes)
   result["estimatedBuyFeesPctOfInitialCapital"]=round(total_buy_fees*100,4)
   result["estimatedSellFeesPctOfInitialCapital"]=round(total_sell_fees*100,4)
   result["estimatedTotalFeesPctOfInitialCapital"]=round((total_buy_fees+total_sell_fees)*100,4)
   result["costModel"]="buy 0.126%; sell 0.176%; includes assumed slippage"
   return result
  results={k:run(v) for k,v in FILTERS.items()}
+ # Comparable portfolio window: align stock-factor research with the certified 588110/ETF history.
+ etf_raw=json.loads((ROOT/"recommendations.json").read_text(encoding="utf-8"))
+ vane=next((x for x in etf_raw.get("items",[]) if str(x.get("code"))=="588110"),None)
+ vane_bars=sorted((vane or {}).get("history") or [],key=lambda x:engine.normalize_market_date(x.get("date")))
+ common_start=engine.normalize_market_date(vane_bars[0]["date"]) if vane_bars else None
+ common_end=engine.normalize_market_date(vane_bars[-1]["date"]) if vane_bars else None
+ common_dates=[d for d in dates if common_start and common_start<=d<=common_end]
+ common_filter_names=["MA10基准","量比1.2-1.8","RSI42-65+量比1.05-1.6",
+  "RSI47-67+量比1.2-1.75+换手比1.1-1.7",
+  "RSI48-66+量比1.1-1.7+换手比1.2-1.75"]
+ common_window_results={name:run(FILTERS[name],common_dates) for name in common_filter_names if name in FILTERS}
+ common_window={"start":common_start,"end":common_end,"sessions":len(common_dates),
+  "universeStocks":len(bycode),"portfolioSlots":SLOTS,"results":common_window_results,
+  "note":"Same 4-slot equal-capital portfolio model and normal transaction costs; pre-window positions reset to cash; MA10 features retain full-history warmup."}
  # Conditional diagnostics: overlap is measured only on actual MA10-confirmed entry events,
  # not across every stock-day in the universe.
  event_rows=[e["signal"] for day,events in buy_events.items() for e in events]
@@ -331,7 +346,7 @@ def main():
  conditional_overlap={"ma10BuyEvents":len(event_rows),"volumeBandEvents":len(vol_keys),"turnoverBandEvents":len(turn_keys),"bothBandsEvents":len(overlap_keys),"jaccardPct":round(len(overlap_keys)/len(vol_keys|turn_keys)*100,2) if vol_keys|turn_keys else None,"volumeCoverageByTurnoverPct":round(len(overlap_keys)/len(vol_keys)*100,2) if vol_keys else None,"turnoverCoverageByVolumePct":round(len(overlap_keys)/len(turn_keys)*100,2) if turn_keys else None}
  correlation=corr_report(bycode)
  ranked=sorted([{"filter":k,**v} for k,v in results.items()],key=lambda x:x.get("sharpe") if x.get("sharpe") is not None else -999,reverse=True)
- report={"version":"ma10-auxiliary-factor-research.10","generatedAt":dt.datetime.now(dt.timezone.utc).isoformat(),
+ report={"version":"ma10-auxiliary-factor-research.11","generatedAt":dt.datetime.now(dt.timezone.utc).isoformat(),
  "dataAsOf":raw.get("asOf"),"universe":{"stocks":len(bycode),"sessions":len(dates),"start":dates[0],"end":dates[-1],"regimeCoveragePct":regime_coverage_pct,"regimeSource":regime_source,"eligibleAudit":audit},
  "method":{"entry":"Only prior close <= MA10 then two consecutive closes > MA10; fill next session open.",
  "exit":"Only two consecutive closes < MA10; fill next session open. No indicator can trigger exits.",
@@ -341,7 +356,7 @@ def main():
  "portfolio":"Four equal-capital slots; breakout strength ranking; idle cash retained.",
  "chipProxy":"60-session volume-weighted closing-price distribution. Approximation only; not actual exchange chip distribution.",
  "PE":"Not calculated: current historical daily dataset contains no point-in-time PE series; current PE cannot be backfilled as historical PE."},
- "correlationAndOverlap":correlation,"ma10EntryEventOverlap":conditional_overlap,"filters":list(FILTERS),"results":results,"rankingBySharpe":ranked,
+ "correlationAndOverlap":correlation,"ma10EntryEventOverlap":conditional_overlap,"filters":list(FILTERS),"results":results,"commonWindowComparison":common_window,"rankingBySharpe":ranked,
  "rankingByReturn":sorted([{"filter":k,**v} for k,v in results.items()],key=lambda x:x.get("totalReturnPct",-999),reverse=True),
  "rankingByDrawdown":sorted([{"filter":k,**v} for k,v in results.items()],key=lambda x:x.get("maxDrawdownPct",0),reverse=True),
  "limitations":["Surviving-stock universe only; delisted/ST history not reconstructed.",
