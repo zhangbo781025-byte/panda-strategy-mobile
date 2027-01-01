@@ -43,6 +43,51 @@ def fetch_broad_market_index(expected_dates=None):
     def overlap_pct(bars):
         dates = {normalize_market_date(x.get("date")) for x in bars}
         return len(expected & dates)/len(expected)*100 if expected else 100.0
+    # Prefer BaoStock's dedicated daily index endpoint. Previous Sina fallback
+    # could return distorted/incorrect index bars; keep strict OHLC/jump/coverage
+    # gates and never silently accept a partial calendar.
+    try:
+        import baostock as bs
+        login = bs.login()
+        if login.error_code != "0":
+            raise RuntimeError("BaoStock login failed: " + login.error_msg)
+        try:
+            for code in ("000985", "000001"):
+                symbol = "sh." + code
+                rs = bs.query_history_k_data_plus(
+                    symbol, "date,code,open,high,low,close,volume,amount,pctChg",
+                    start_date="2018-01-01", end_date=dt.date.today().isoformat(),
+                    frequency="d", adjustflag="3"
+                )
+                if rs.error_code != "0":
+                    errors.append(code + " BaoStock " + rs.error_msg)
+                    continue
+                bars = []
+                while rs.next():
+                    row = dict(zip(rs.fields, rs.get_row_data()))
+                    try:
+                        bar = {
+                            "date": normalize_market_date(row.get("date")),
+                            "open": float(row.get("open") or 0),
+                            "high": float(row.get("high") or 0),
+                            "low": float(row.get("low") or 0),
+                            "close": float(row.get("close") or 0)
+                        }
+                    except (TypeError, ValueError):
+                        continue
+                    if bar["open"] > 0 and bar["close"] > 0 and bar["high"] > 0 and bar["low"] > 0:
+                        bars.append(bar)
+                bars.sort(key=lambda x: x["date"])
+                valid, quality = validate_index_series(bars)
+                overlap = overlap_pct(bars)
+                if valid and overlap >= 95:
+                    return code, bars[-10000:], "BaoStock指数日线"
+                errors.append(code + " BaoStock overlap=" + str(round(overlap,1)) +
+                              "% quality=" + json.dumps(quality, ensure_ascii=False))
+        finally:
+            bs.logout()
+    except Exception as exc:
+        errors.append("BaoStock index source " + str(exc))
     headers = {
         "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/131.0 Safari/537.36",
         "Accept": "application/json,text/plain,*/*",
