@@ -8,7 +8,7 @@ permissions:
   contents: write
 concurrency:
   group: panda-independent-100-stock-v2
-  cancel-in-progress: true
+  cancel-in-progress: false
 jobs:
   build-pool:
     runs-on: ubuntu-latest
@@ -37,8 +37,14 @@ jobs:
           assert d["ok"] and d["valid"]==100 and d["fresh"]==100 and not d["unavailable"]
           r=json.load(open("independent-100-stock-backtest.json",encoding="utf-8"))
           assert r["status"]=="RESEARCH_ONLY" and r["universe"]["eligible"]==100 and r["universe"]["oldPoolOverlap"]==0
-          assert r["comparisons"]["ROUND12_CANDIDATE"]["totalReturnPct"] is not None
-          print("PASS: independent 100, histories certified, round-12 candidate backtested")
+          assert r["comparisons"]["ROUND12_FROZEN_REFERENCE"]["totalReturnPct"] is not None
+          assert len(r["walkForward"]["folds"]) == 3
+          assert set(r["comparisons"]["NEW_EXIT_CANDIDATES"]) == {
+              "ROTATION_CONSENSUS_B60_NEUTRAL_CASH_RS56_W30_EXIT_REGIME",
+              "ROTATION_CONSENSUS_B60_NEUTRAL_CASH_RS56_W30_EXIT_RANK",
+              "ROTATION_CONSENSUS_B60_NEUTRAL_CASH_RS56_W30_EXIT_REGIME_RANK"
+          }
+          print("PASS: independent 100, histories certified, frozen round-12 baseline and 3-fold walk-forward validated")
           PY
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
