@@ -29,7 +29,7 @@ def main():
             ind=bs.query_stock_industry(code)
             if ind.error_code!="0" or not ind.next(): continue
             vals=ind.get_row_data()
-            industry=norm(vals[2] if len(vals)>2 else "")
+            industry=norm(vals[3] if len(vals)>3 else "")
             if any(k in industry for k in OFFENSIVE): sleeve="TECH"
             elif any(k in industry for k in DEFENSIVE): sleeve="DEF"
             else: continue
@@ -87,7 +87,7 @@ def main():
             x["history"]=[b for b in x["history"] if b["date"]<=asof]
         poolout={"version":"independent-100-v1","seed":SEED,"asOf":asof,"count":100,"oldPoolCount":len(OLD_CODES),"oldPoolOverlap":0,"selectionMethod":"Deterministic randomized, industry round-robin, 50 TECH + 50 DEF","items":[{k:x[k] for k in ("code","name","industry","sleeve")} for x in selected]}
         dataout={"version":"independent-100-data-v1","ok":True,"asOf":asof,"poolCount":100,"valid":len(data),"fresh":len(data),"cached":0,"unavailable":[],"items":data}
-        (ROOT/"independent-100-stock-pool.json").write_text(json.dumps(poolout,ensure_ascii=False,indent=2)+"\\n",encoding="utf-8")
+        (ROOT/"independent-100-stock-pool.json").write_text(json.dumps(poolout,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
         (ROOT/"independent-100-stock-data.json").write_text(json.dumps(dataout,ensure_ascii=False,separators=(",",":")),encoding="utf-8")
         print(json.dumps({"pool":poolout,"dataAudit":{"ok":True,"valid":len(data),"asOf":asof}},ensure_ascii=False))
     finally: bs.logout()
