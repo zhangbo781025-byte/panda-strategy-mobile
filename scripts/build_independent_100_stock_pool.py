@@ -124,7 +124,8 @@ def main():
         # Query only a bounded randomized sample, rather than requesting industry for every listed company.
         grouped={"TECH":[],"DEF":[]}
         industry_checked=0
-        progress_path=ROOT/"independent-100-stock-pool-progress.json"
+        progress_path=ROOT/"independent-100-stock-industry-progress.json"
+        history_progress_path=ROOT/"independent-100-stock-history-progress.json"
         start_candidate=0
         if progress_path.exists():
             try:
@@ -234,9 +235,9 @@ def main():
         data=[]; rejected=[]
         end=date.today().isoformat()
         saved_history={}
-        if progress_path.exists():
+        if history_progress_path.exists():
             try:
-                saved=json.loads(progress_path.read_text(encoding="utf-8"))
+                saved=json.loads(history_progress_path.read_text(encoding="utf-8"))
                 if saved.get("seed")==SEED and saved.get("phase")=="history" and saved.get("selectedCodes")==[x["code"] for x in selected]:
                     saved_history={x["code"]:x for x in saved.get("data",[])}
                     rejected=list(saved.get("rejected",[]))
@@ -275,7 +276,7 @@ def main():
                 data.append(dict(item,adjustment="前复权",history=rows))
             print(f"历史行情进度：{n}/100，成功{len(data)}，不合格{len(rejected)}，当前{code} {last or '无数据'}",flush=True)
             if n%5==0 or n==100:
-                progress_path.write_text(json.dumps({"seed":SEED,"phase":"history","selectedCodes":[x["code"] for x in selected],"data":data,"rejected":rejected},ensure_ascii=False,separators=(",",":")),encoding="utf-8")
+                history_progress_path.write_text(json.dumps({"seed":SEED,"phase":"history","selectedCodes":[x["code"] for x in selected],"data":data,"rejected":rejected},ensure_ascii=False,separators=(",",":")),encoding="utf-8")
         if rejected:
             raise RuntimeError("History certification failed: "+json.dumps(rejected,ensure_ascii=False))
         asof=min(x["history"][-1]["date"] for x in data)
