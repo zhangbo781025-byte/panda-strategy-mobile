@@ -1,6 +1,10 @@
 name: Independent ETF MA10 Strategy Research
 on:
   workflow_dispatch:
+  push:
+    paths:
+      - 'etf-ma10-trigger.txt'
+      - '.github/workflows/research-etf-ma10.yml'
 permissions:
   contents: write
 concurrency:
