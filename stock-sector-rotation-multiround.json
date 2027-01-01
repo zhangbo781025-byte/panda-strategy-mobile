@@ -1,6 +1,6 @@
 {
-  "version": "stock-sector-rotation-multiround.3",
-  "generatedAt": "2027-01-01T02:41:23.958320+00:00",
+  "version": "stock-sector-rotation-multiround.4",
+  "generatedAt": "2027-01-01T02:42:46.942315+00:00",
   "dataAsOf": "2026-12-30",
   "universe": {
     "requested": 88,
@@ -41,11 +41,21 @@
         "BEAR": 314,
         "SIDEWAYS": 55
       }
+    },
+    "stock_breadth_ma10": {
+      "basis": "share of eligible stocks closing above own MA10",
+      "minCoverage": 70,
+      "days": 1196,
+      "start": "2022-01-24",
+      "end": "2026-12-30",
+      "bull": 233,
+      "bear": 245,
+      "sideways": 717
     }
   },
   "method": {
     "entry": "V20 MA10 confirmation and original exits; next-session open execution",
-    "rotation": "588110 only: compare two consecutive closes with MA10/MA20/MA50 respectively; BULL permits TECH, BEAR permits DEF; compare MA10 neutral-state variants: all sectors, cash, or TECH+DEF; signal-day close, next-session open execution",
+    "rotation": "Compare 588110 MA10/MA20/MA50 two-close regimes with a broad stock-breadth regime (>=60% of eligible stocks above own MA10 for two sessions = BULL; <=40% = BEAR); BULL permits TECH, BEAR permits DEF; test neutral-state all/cash/TECH+DEF; signal-day close, next-session open execution",
     "crossSectionalRank": "Rank the full eligible TECH sleeve in BULL or DEF sleeve in BEAR each day using 45% 20-day + 55% 60-day momentum; trend confirmation breaks ties; apply the percentile filter only to MA10-confirmed entry signals; no future data",
     "variants": [
       "V20_ALL",
@@ -66,7 +76,10 @@
       "ROTATION_MA10_RS65",
       "ROTATION_MA10_RS70",
       "ROTATION_MA10_NEUTRAL_CASH",
-      "ROTATION_MA10_NEUTRAL_TECHDEF"
+      "ROTATION_MA10_NEUTRAL_TECHDEF",
+      "ROTATION_BREADTH_GATE",
+      "ROTATION_BREADTH_NEUTRAL_CASH",
+      "ROTATION_BREADTH_NEUTRAL_TECHDEF"
     ],
     "stockLevelVariants": [
       "V20_ALL",
@@ -96,7 +109,8 @@
       "MA20 regime threshold",
       "MA50 regime threshold",
       "MA10 plus full-sleeve cross-sectional momentum percentile grid top10 through top70 in 5-point steps",
-      "MA10 neutral all/cash/tech+defensive"
+      "MA10 neutral all/cash/tech+defensive",
+      "broad stock breadth versus 588110 regime"
     ],
     "selectionTiming": "All market state and momentum ranks use the confirmed signal-day close; next-session open execution; no future execution-day close is used",
     "costModel": "Normal transaction cost only; buy and sell costs use the existing base configuration",
@@ -528,6 +542,60 @@
         "buyFeesPctInitial": 11.6695,
         "sellFeesPctInitial": 16.5781,
         "totalFeesPctInitial": 28.2476
+      }
+    },
+    {
+      "variant": "ROTATION_BREADTH_GATE",
+      "portfolio": {
+        "totalReturnPct": 35.85,
+        "annualizedReturnPct": 10.75,
+        "maxDrawdownPct": -36.5,
+        "sharpe": 0.502,
+        "trades": 267,
+        "winRatePct": 39.33,
+        "profitFactor": 1.234,
+        "portfolioSlots": 4,
+        "dateStart": "2023-11-17",
+        "dateEnd": "2026-12-30",
+        "buyFeesPctInitial": 10.4634,
+        "sellFeesPctInitial": 14.7229,
+        "totalFeesPctInitial": 25.1863
+      }
+    },
+    {
+      "variant": "ROTATION_BREADTH_NEUTRAL_CASH",
+      "portfolio": {
+        "totalReturnPct": 102.47,
+        "annualizedReturnPct": 26.51,
+        "maxDrawdownPct": -21.71,
+        "sharpe": 0.986,
+        "trades": 160,
+        "winRatePct": 41.25,
+        "profitFactor": 1.748,
+        "portfolioSlots": 4,
+        "dateStart": "2023-11-17",
+        "dateEnd": "2026-12-30",
+        "buyFeesPctInitial": 7.6113,
+        "sellFeesPctInitial": 10.8445,
+        "totalFeesPctInitial": 18.4559
+      }
+    },
+    {
+      "variant": "ROTATION_BREADTH_NEUTRAL_TECHDEF",
+      "portfolio": {
+        "totalReturnPct": 6.17,
+        "annualizedReturnPct": 2.01,
+        "maxDrawdownPct": -34.52,
+        "sharpe": 0.216,
+        "trades": 274,
+        "winRatePct": 37.96,
+        "profitFactor": 1.084,
+        "portfolioSlots": 4,
+        "dateStart": "2023-11-17",
+        "dateEnd": "2026-12-30",
+        "buyFeesPctInitial": 8.5265,
+        "sellFeesPctInitial": 11.9569,
+        "totalFeesPctInitial": 20.4834
       }
     }
   ],
