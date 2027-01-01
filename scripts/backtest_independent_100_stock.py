@@ -119,8 +119,11 @@ def main():
     ref_end=round12["portfolioMetrics"]["dateEnd"]
     raw_by_code={str(x["code"]).zfill(6):{rot.date(b["date"]):b for b in x.get("rawHistory",[])}
                  for x in raw_audit.get("stocks",[])}
-    if raw_audit.get("status")!="RAW_FETCHED_REQUIRES_REVIEW" or len(raw_by_code)!=100:
+    raw_summary=raw_audit.get("summary",{})
+    if raw_audit.get("status")!="RAW_FETCHED_REQUIRES_REVIEW" or len(raw_by_code)!=100 or raw_summary.get("stocks")!=100:
         raise RuntimeError("Independent unadjusted raw-price audit is missing or incomplete; refuse limit-fill backtest")
+    if raw_summary.get("missingRawDates",0)!=0 or raw_summary.get("invalidRawOHLC",0)!=0 or raw_summary.get("pctChgFormulaMismatches",0)!=0:
+        raise RuntimeError("Raw-price audit has missing dates, invalid OHLC, or pctChg formula mismatches; manual review required before backtest")
     old=json.loads((ROOT/"stock-pool.json").read_text(encoding="utf-8"))
     codes={x["code"] for x in pool["items"]}
     old_codes={str(x["code"]).zfill(6) for x in old["items"]}
