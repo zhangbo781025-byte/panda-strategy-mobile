@@ -1,1 +1,1 @@
-Rerun rotation after eliminating execution-day look-ahead, applying only normal transaction costs, removing split-based reporting, and adding a four-slot portfolio directly comparable with stock/ETF portfolio tests.
+Final rotation rerun: 588110 alone defines bull/bear using two consecutive closes above/below MA10; market state and cross-sectional rank use signal-day close; next-open execution; 4-slot portfolio and normal costs only.
