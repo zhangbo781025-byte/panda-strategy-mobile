@@ -50,8 +50,11 @@ def main():
         for n,item in enumerate(DATA["items"],1):
             code=str(item["code"]).zfill(6)
             adjusted={x["date"]:x for x in item["history"]}
-            start=min(adjusted); end=max(adjusted)
-            raw=query(code,start,end)
+            # Backtest signals begin in late 2023; retain a warm-up buffer from 2022.
+            # Fetching all 2018-onward bars for 100 stocks needlessly multiplies API latency.
+            audit_start=max("2022-01-01",min(adjusted)); end=max(adjusted)
+            adjusted={d:x for d,x in adjusted.items() if d>=audit_start}
+            raw=query(code,audit_start,end)
             raw_by={x["date"]:x for x in raw}
             mismatches=[]; bad_ohlc=[]; bad_pct=[]; missing=[]; tradestatus0=[]
             for d,a in adjusted.items():
@@ -78,7 +81,7 @@ def main():
                 if v1 and abs(v2/v1-1)>0.005:
                     ratio_jumps.append({"from":d1,"to":d2,"ratioChangePct":round((v2/v1-1)*100,4)})
             result["stocks"].append({"code":code,"name":item.get("name"),"rawBars":len(raw),
-              "adjustedBars":len(adjusted),"missingRawDates":missing[:30],"missingRawCount":len(missing),
+              "adjustedBarsAudited":len(adjusted),"auditStart":audit_start,"missingRawDates":missing[:30],"missingRawCount":len(missing),
               "invalidRawOHLC":bad_ohlc[:30],"invalidRawOHLCCount":len(bad_ohlc),
               "pctChgFormulaMismatch":bad_pct[:30],"pctChgMismatchCount":len(bad_pct),
               "nonTradingStatusDates":tradestatus0[:30],"nonTradingStatusCount":len(tradestatus0),
