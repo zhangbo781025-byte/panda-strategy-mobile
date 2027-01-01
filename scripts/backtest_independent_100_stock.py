@@ -15,11 +15,11 @@ OUT=ROOT/"independent-100-stock-backtest.json"
 ROUND12_REFERENCE=ROOT/"research/candidate-reference-round12.json"
 VARIANT="ROTATION_CONSENSUS_B60_NEUTRAL_CASH_RS56_W30"
 
-def make_variant(threshold, weight, policy):
+def make_variant(band, threshold, weight, policy):
     suffix="" if policy=="BASE" else "_"+policy
-    return f"ROTATION_CONSENSUS_B60_NEUTRAL_CASH_RS{threshold}_W{weight}"+suffix
+    return f"ROTATION_CONSENSUS_B{band}_NEUTRAL_CASH_RS{threshold}_W{weight}"+suffix
 
-def walk_forward(prepared, labels_by_period, ranks_by_weight, consensus_ranks, filt, dates):
+def walk_forward(prepared, labels_by_period, ranks_by_weight, consensus_ranks, filt, dates, candidate_variants):
     # Three expanding-window folds. Each OOS block is scored only after its
     # parameters have been selected on the preceding history.
     n=len(dates)
@@ -34,9 +34,8 @@ def walk_forward(prepared, labels_by_period, ranks_by_weight, consensus_ranks, f
         end=n if fold_no==2 else first_test+(fold_no+1)*fold_size
         train_dates=dates[:start]
         test_dates=dates[start:end]
-        # Freeze Round-12 rank settings and compare only baseline plus five exit policies.
-        variants=[make_variant(56,30,p) for p in
-                  ("BASE","EXIT_REGIME","EXIT_RANK","EXIT_REGIME_RANK","EXIT_RANK2","EXIT_REGIME_RANK2")]
+        # Select among a bounded pre-registered grid using training data only.
+        variants=candidate_variants
         scored=[]
         for variant in variants:
             m=rot.run_portfolio(prepared,labels_by_period,ranks_by_weight,consensus_ranks,filt,variant,train_dates)
@@ -160,13 +159,23 @@ def main():
           "unobservedSessionPct":round(100*len(missing)/len(aligned),2) if aligned else None,
           "gapInterpretation":"unobserved sessions may be suspensions or data gaps; not independently distinguished"})
     if len(prepared)!=100: raise RuntimeError(f"Only {len(prepared)}/100 histories passed; independent comparison blocked")
-    breadth,breadth_audit=rot.make_breadth_regime(prepared,70,0.60,0.40)
-    consensus,consensus_audit=rot.combine_regimes(labels10,breadth)
-    labels_by_period={10:labels10,60:consensus,1:consensus}
-    ranks30=rank_days(prepared,consensus,0.30)
-    ranks45=rank_days(prepared,consensus,0.45)
-    consensus_ranks={60:{0.30:ranks30,0.45:ranks45,0.60:ranks30,0.75:ranks45}}
-    ranks_by_weight={0.30:ranks30,0.45:ranks45,0.60:ranks30,0.75:ranks45}
+    # Build independent, point-in-time breadth consensus and ranks for each tested band.
+    breadth_audits={}; consensus_audits={}; labels_by_period={10:labels10}; consensus_ranks={}
+    bands=(55,60,65); weights=(0.30,0.45,0.60); thresholds=(52,56,60)
+    for band in bands:
+        breadth,breadth_audits[str(band)]=rot.make_breadth_regime(prepared,70,band/100,(100-band)/100)
+        consensus,consensus_audits[str(band)]=rot.combine_regimes(labels10,breadth)
+        labels_by_period[band]=consensus
+        consensus_ranks[band]={weight:rank_days(prepared,consensus,weight) for weight in weights}
+    consensus=labels_by_period[60]
+    labels_by_period[1]=consensus
+    consensus_ranks[60].update({0.75:rank_days(prepared,consensus,0.75)})
+    ranks_by_weight=consensus_ranks[60]
+    candidate_variants=[
+        make_variant(band,threshold,int(weight*100),policy)
+        for band in bands for threshold in thresholds for weight in weights
+        for policy in ("BASE","EXIT_RANK","EXIT_RANK2","EXIT_REGIME_RANK2")
+    ]
     # Use the full benchmark trading calendar; individual suspensions remain represented as missing stock bars.
     dates=sorted(set(consensus)&set(labels10))
     if len(dates)<260: raise RuntimeError(f"Common aligned history too short: {len(dates)}")
@@ -179,29 +188,36 @@ def main():
         exit_results[name]=rot.run_portfolio(prepared,labels_by_period,ranks_by_weight,consensus_ranks,filt,name,dates)
     tech_result=rot.run_portfolio({k:v for k,v in prepared.items() if k in tech},labels_by_period,ranks_by_weight,consensus_ranks,filt,VARIANT,dates)
     def_result=rot.run_portfolio({k:v for k,v in prepared.items() if k in defensive},labels_by_period,ranks_by_weight,consensus_ranks,filt,VARIANT,dates)
-    # Discovery grid only: these variants are not eligible for production until untouched
-    # walk-forward folds and cost/slippage stress tests pass.
-    # Retain a simple 70/30 diagnostic split alongside the expanding-window walk-forward folds.
+    # Parameter discovery is limited to prior data. The 30% holdout is not used
+    # to rank candidates; only the discovery-selected candidate receives cost stress.
     split=max(1,min(len(dates)-1,int(len(dates)*0.70)))
-    discovery_dates=dates[:split]
-    holdout_dates=dates[split:]
-    grid=[]
-    original_costs=(base.BUY_COST,base.SELL_COST)
-    # Walk-forward already evaluates these six frozen-setting variants with 1x/1.5x/2x costs.
-    # Keep a compact 70/30 diagnostic rather than repeating a 40-variant grid.
-    for threshold,weight in ((56,30),):
-        for policy in ("BASE","EXIT_REGIME","EXIT_RANK","EXIT_REGIME_RANK","EXIT_RANK2","EXIT_REGIME_RANK2"):
-            variant=f"ROTATION_CONSENSUS_B60_NEUTRAL_CASH_RS{threshold}_W{weight}" + ("" if policy=="BASE" else "_"+policy)
-            full=rot.run_portfolio(prepared,labels_by_period,ranks_by_weight,consensus_ranks,filt,variant,dates)
-            discovery=rot.run_portfolio(prepared,labels_by_period,ranks_by_weight,consensus_ranks,filt,variant,discovery_dates)
-            holdout=rot.run_portfolio(prepared,labels_by_period,ranks_by_weight,consensus_ranks,filt,variant,holdout_dates)
-            stress=[]
-            for multiplier in (1.0,1.5,2.0):
-                base.BUY_COST=original_costs[0]*multiplier
-                base.SELL_COST=original_costs[1]*multiplier
-                stress.append({"costMultiplier":multiplier,**rot.run_portfolio(prepared,labels_by_period,ranks_by_weight,consensus_ranks,filt,variant,holdout_dates)})
-            base.BUY_COST,base.SELL_COST=original_costs
-            grid.append({"variant":variant,"fullSample":full,"discovery70":discovery,"holdout30":holdout,"holdoutCostStress":stress})
+    discovery_dates=dates[:split]; holdout_dates=dates[split:]
+    grid=[]; original_costs=(base.BUY_COST,base.SELL_COST)
+    for variant in candidate_variants:
+        full=rot.run_portfolio(prepared,labels_by_period,ranks_by_weight,consensus_ranks,filt,variant,dates)
+        discovery=rot.run_portfolio(prepared,labels_by_period,ranks_by_weight,consensus_ranks,filt,variant,discovery_dates)
+        eligible=(discovery.get("annualizedReturnPct") is not None and discovery.get("annualizedReturnPct")>0
+                  and discovery.get("maxDrawdownPct",-100)>=-35 and discovery.get("trades",0)>=8
+                  and discovery.get("sharpe") is not None)
+        grid.append({"variant":variant,"fullSample":full,"discovery70":discovery,
+                     "discoveryGatePassed":bool(eligible)})
+    discovery_eligible=[x for x in grid if x["discoveryGatePassed"]]
+    discovery_selected=max(discovery_eligible,key=lambda x:(x["discovery70"]["sharpe"],
+        x["discovery70"]["annualizedReturnPct"],x["discovery70"]["maxDrawdownPct"])) if discovery_eligible else None
+    holdout_result=None; holdout_stress=[]
+    if discovery_selected:
+        selected_variant=discovery_selected["variant"]
+        holdout_result=rot.run_portfolio(prepared,labels_by_period,ranks_by_weight,consensus_ranks,filt,selected_variant,holdout_dates)
+        for multiplier in (1.0,1.5,2.0):
+            base.BUY_COST=original_costs[0]*multiplier; base.SELL_COST=original_costs[1]*multiplier
+            holdout_stress.append({"costMultiplier":multiplier,
+                **rot.run_portfolio(prepared,labels_by_period,ranks_by_weight,consensus_ranks,filt,selected_variant,holdout_dates)})
+        base.BUY_COST,base.SELL_COST=original_costs
+    diagnostic_grid={"candidateCount":len(grid),"discoveryEligibleCount":len(discovery_eligible),
+        "discoverySelectedVariant":discovery_selected["variant"] if discovery_selected else None,
+        "discoverySelectedMetrics":discovery_selected["discovery70"] if discovery_selected else None,
+        "holdout30":holdout_result,"holdoutCostStress":holdout_stress,
+        "rankingRule":"Training/discovery Sharpe among positive-return candidates with drawdown >= -35% and at least 8 trades; holdout is not used for selection"}
     base.BUY_COST,base.SELL_COST=original_costs
     sector_audit={}
     for item in pool["items"]:
@@ -226,12 +242,14 @@ def main():
         "costModel":"BUY_COST 0.126% and SELL_COST 0.176%; includes 0.10% slippage per side; 1x/1.5x/2x stress"},
       "comparisons":{"V20_ALL":base_result,"ROUND12_FROZEN_REFERENCE":round12_baseline,
         "TECH_ONLY":tech_result,"DEFENSIVE_ONLY":def_result,"NEW_EXIT_CANDIDATES":exit_results},
-      "walkForward":walk_forward(prepared,labels_by_period,ranks_by_weight,consensus_ranks,filt,dates),
+      "walkForward":walk_forward(prepared,labels_by_period,ranks_by_weight,consensus_ranks,filt,dates,candidate_variants),
       "diagnostic70_30":{"discoveryEnd":discovery_dates[-1],"holdoutStart":holdout_dates[0],"holdoutEnd":holdout_dates[-1],
         "sessions":{"discovery":len(discovery_dates),"holdout":len(holdout_dates)}},
-      "discoveryGrid":grid,
+      "parameterSearch":{"bands":[55,60,65],"rankCutoffs":[52,56,60],"momentumWeightsPct":[30,45,60],
+        "exitPolicies":["BASE","EXIT_RANK","EXIT_RANK2","EXIT_REGIME_RANK2"],
+        "candidateCount":len(candidate_variants),"discoveryGrid":grid,"discoverySelection":diagnostic_grid},
       "sectorClassificationAudit":sector_audit,"industryConcentrationAudit":concentration,
-      "regimeAudit":{"588110":regime_audit,"breadth":breadth_audit,"consensus":consensus_audit},
+      "regimeAudit":{"588110":regime_audit,"breadthByBand":breadth_audits,"consensusByBand":consensus_audits},
       "dataAudit":{"adjustmentRequest":{"baostockAdjustFlag":"2","label":"前复权","independentlyVerified":False},
         "stockAudits":audits,"missingSessionMeaning":"Unobserved benchmark sessions are reported but cannot be distinguished between suspensions and data gaps from this payload alone"},
       "referenceRound12":round12,
