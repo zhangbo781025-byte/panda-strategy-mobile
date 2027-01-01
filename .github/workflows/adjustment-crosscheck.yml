@@ -1,0 +1,34 @@
+name: BaoStock adjustment cross-check
+on:
+  push:
+    paths:
+      - ".github/workflows/adjustment-crosscheck.yml"
+      - "scripts/audit_adjustment_crosscheck.py"
+      - "independent-100-stock-data.json"
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: panda-adjustment-crosscheck
+  cancel-in-progress: false
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install baostock
+      - name: Run adjustment cross-check
+        run: |
+          python -m py_compile scripts/audit_adjustment_crosscheck.py
+          python -u scripts/audit_adjustment_crosscheck.py
+      - name: Publish report
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+users.noreply.github.com"
+          git add adjustment-crosscheck.json
+          git commit -m "Publish adjustment cross-check" || exit 0
+          git push origin HEAD:main
