@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
 """Build a reproducible independent 100-stock universe with bounded discovery and visible progress."""
-import json, random, re, sys
+import json, random, re, sys, socket, time
 from datetime import date
 from pathlib import Path
+socket.setdefaulttimeout(20)
 import baostock as bs
 
 ROOT=Path(__file__).resolve().parents[1]
@@ -12,6 +13,23 @@ OLD_CODES={str(x["code"]).zfill(6) for x in OLD["items"]}
 OFFENSIVE=("半导体","元器件","光学光电子","通信设备","软件开发","计算机设备","消费电子","电子化学品","互联网服务","IT服务","游戏","通信服务","电子")
 DEFENSIVE=("银行","保险","电力","公用事业","煤炭开采","石油和天然气开采","石油加工","天然气","港口","水上运输","铁路运输","道路运输","航空运输","高速公路","水务","环保","燃气")
 def norm(v): return str(v).strip()
+def reconnect():
+    try: bs.logout()
+    except Exception: pass
+    lg=bs.login()
+    if lg.error_code!="0": raise RuntimeError("Baostock reconnect failed: "+lg.error_msg)
+def request_with_retry(fn, label, attempts=3):
+    last=None
+    for attempt in range(1,attempts+1):
+        try:
+            return fn()
+        except Exception as exc:
+            last=exc
+            print(f"请求失败：{label}，第{attempt}/{attempts}次：{exc}",flush=True)
+            if attempt<attempts:
+                time.sleep(min(2**attempt,8))
+                reconnect()
+    raise RuntimeError(f"请求重试耗尽：{label}：{last}")
 def main():
     lg=bs.login()
     if lg.error_code!="0": raise RuntimeError("Baostock login failed: "+lg.error_msg)
@@ -39,10 +57,13 @@ def main():
         for item in candidates:
             code=item["code"]
             full=("sh." if code.startswith(("6","9")) else "sz.")+code
-            ind=bs.query_stock_industry(full)
+            def read_industry():
+                q=bs.query_stock_industry(full)
+                if q.error_code!="0": raise RuntimeError(q.error_msg)
+                return q.get_row_data() if q.next() else []
+            vals=request_with_retry(read_industry,f"industry {full}")
             industry_checked+=1
-            if ind.error_code=="0" and ind.next():
-                vals=ind.get_row_data()
+            if vals:
                 industry=norm(vals[3] if len(vals)>3 else "")
                 # Keep sleeves economically coherent: do not classify generic machinery,
                 # aerospace/transport-equipment manufacturing, or fuel-processing as defensive.
@@ -84,19 +105,22 @@ def main():
         for n,item in enumerate(selected,1):
             code=item["code"]
             full=("sh." if code.startswith(("6","9")) else "sz.")+code
-            rs=bs.query_history_k_data_plus(full,"date,code,open,high,low,close,volume,amount,turn,pctChg",
-                start_date="2018-01-01",end_date=end,frequency="d",adjustflag="2")
-            rows=[]
-            if rs.error_code=="0":
-                while rs.next():
-                    a=rs.get_row_data()
+            def read_history():
+                q=bs.query_history_k_data_plus(full,"date,code,open,high,low,close,volume,amount,turn,pctChg",
+                    start_date="2018-01-01",end_date=end,frequency="d",adjustflag="2")
+                if q.error_code!="0": raise RuntimeError(q.error_msg)
+                out=[]
+                while q.next():
+                    a=q.get_row_data()
                     if len(a)<10 or not a[0]: continue
                     try:
                         row={"date":a[0],"code":code,"open":float(a[2]),"high":float(a[3]),"low":float(a[4]),"close":float(a[5]),"volume":float(a[6] or 0),"amount":float(a[7] or 0),"turnover":float(a[8] or 0),"pctChg":float(a[9] or 0)}
                         if min(row[k] for k in ("open","high","low","close"))<=0: continue
                         if row["high"]<max(row["open"],row["close"],row["low"]) or row["low"]>min(row["open"],row["close"],row["high"]): continue
-                        rows.append(row)
+                        out.append(row)
                     except (ValueError,TypeError): continue
+                return out
+            rows=request_with_retry(read_history,f"history {full}")
             rows.sort(key=lambda z:z["date"])
             last=rows[-1]["date"] if rows else None
             stale=(not last) or (date.today()-date.fromisoformat(last)).days>10
