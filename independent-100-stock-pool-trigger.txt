@@ -1,1 +1,2 @@
 run=independent-100-stock-pool-build\nseed=20270101\ncreated=2027-01-01\n
+# rerun with corrected Baostock industry field, full benchmark calendar, and JSON serialization
