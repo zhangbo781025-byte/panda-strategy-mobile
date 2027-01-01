@@ -1,1 +1,1 @@
-Rerun after correcting the 588110 history source: read the certified 807-bar forward-adjusted history from recommendations.json; validate all 44 ETF histories and publish the new optimization comparison.
+Run full exhaustive ETF MA10 search on the certified 588110 common window only (807 raw 588110 bars; feature warmup applied), so the 44-ETF comparison is aligned to the stock/rotation study window.
