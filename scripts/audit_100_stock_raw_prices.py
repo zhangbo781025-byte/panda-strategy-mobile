@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """Independent raw-price cross-check against the stored forward-adjusted 100-stock series."""
-import json, math, time
+import json, math, time, socket
 from pathlib import Path
+socket.setdefaulttimeout(20)
 import baostock as bs
 ROOT=Path(__file__).resolve().parents[1]
 DATA=json.loads((ROOT/"independent-100-stock-data.json").read_text(encoding="utf-8"))
