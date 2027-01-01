@@ -1,1 +1,1 @@
-Rerun ranked sector rotation validation after fixing report publish staging: reset --mixed origin/main, stage only report.
+Rerun sector rotation with the same strict forward-adjusted OHLC and common-session stock data certification as the auxiliary factor group; compare only valid stocks.
