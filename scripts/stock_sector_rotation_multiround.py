@@ -48,7 +48,7 @@ def agg(rows,field):
     return out
 def rank_exit_cutoff(variant):
     """Return the same cross-sectional percentile used by entry for rank-based exits."""
-    if "_EXIT_RANK" not in variant:
+    if "_EXIT_RANK" not in variant and "_EXIT_REGIME_RANK" not in variant:
         return None
     if "_RS" not in variant:
         raise ValueError(f"Rank exit requires an explicit _RS percentile: {variant}")
@@ -68,8 +68,9 @@ def run_portfolio(prepared, labels_by_period, ranks_by_weight, consensus_ranks_b
     rank_weight = 0.30 if "_W30" in variant else 0.60 if "_W60" in variant else 0.75 if "_W75" in variant else 0.45
     ranks = consensus_ranks_by_band[band if band is not None else 60][rank_weight] if ("CONSENSUS" in variant and "_RS" in variant) else ranks_by_weight[rank_weight]
     exit_regime="_EXIT_REGIME" in variant
-    exit_rank="_EXIT_RANK" in variant
-    exit_rank_confirm=2 if "_EXIT_RANK2" in variant else 1
+# Combined policy names place EXIT_REGIME before RANK; recognize both suffix layouts.
+    exit_rank=("_EXIT_RANK" in variant) or ("_EXIT_REGIME_RANK" in variant)
+    exit_rank_confirm=2 if "RANK2" in variant else 1
     rank_cutoff=rank_exit_cutoff(variant)
     cash=1.0; positions={}; pending_exit=set(); equity=[]; trade_returns=[]
     buy_fees=0.0; sell_fees=0.0
