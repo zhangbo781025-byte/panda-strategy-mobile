@@ -81,9 +81,8 @@ def main():
     ranks45=rank_days(prepared,consensus,0.45)
     consensus_ranks={60:{0.30:ranks30,0.45:ranks45,0.60:ranks30,0.75:ranks45}}
     ranks_by_weight={0.30:ranks30,0.45:ranks45,0.60:ranks30,0.75:ranks45}
-    date_sets=[set(rot.date(r["date"]) for r in p["rows"]) for p in prepared.values()]
-    common=set.intersection(*date_sets)&set(consensus)&set(labels10)
-    dates=sorted(common)
+    # Use the full benchmark trading calendar; individual suspensions remain represented as missing stock bars.
+    dates=sorted(set(consensus)&set(labels10))
     if len(dates)<260: raise RuntimeError(f"Common aligned history too short: {len(dates)}")
     filt=base.V20_FILTERS[rot.V20]
     base_result=rot.run_portfolio(prepared,labels_by_period,ranks_by_weight,consensus_ranks,filt,"V20_ALL",dates)
@@ -97,6 +96,6 @@ def main():
       "comparisons":{"V20_ALL":base_result,"ROUND12_CANDIDATE":candidate,"TECH_ONLY":tech_result,"DEFENSIVE_ONLY":def_result},
       "regimeAudit":{"588110":regime_audit,"breadth":breadth_audit,"consensus":consensus_audit},
       "dataAudit":audits,"limitations":["This is a current-universe independent validation, not a survivorship-bias-free historical constituent study","A single selected universe cannot establish future return expectations","Candidate remains research-only until results and data audit are reviewed"]}
-    OUT.write_text(json.dumps(report,ensure_ascii=False,indent=2)+"\\n",encoding="utf-8")
+    OUT.write_text(json.dumps(report,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
     print(json.dumps({"status":"PASS","window":report["window"],"comparisons":report["comparisons"]},ensure_ascii=False))
 if __name__=="__main__": main()
