@@ -1,0 +1,34 @@
+name: Matched universe comparison
+on:
+  push:
+    paths:
+      - ".github/workflows/matched-universe-comparison.yml"
+      - "scripts/matched_universe_comparison.py"
+      - "scripts/backtest_independent_100_stock.py"
+      - "scripts/stock_sector_rotation_multiround.py"
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: panda-matched-universe
+  cancel-in-progress: false
+jobs:
+  compare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Run matched-window replay
+        run: |
+          python -m py_compile scripts/matched_universe_comparison.py
+          python -u scripts/matched_universe_comparison.py
+      - name: Publish report
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+users.noreply.github.com"
+          git add matched-universe-comparison.json
+          git commit -m "Publish matched universe comparison" || exit 0
+          git push origin HEAD:main
