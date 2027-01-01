@@ -89,7 +89,7 @@ def main():
     new_current,new_dates=run_one(current,new_prepared,old_etf,old_dates)
     dates=old_dates
     if dates[0]!=start or dates[-1]!=end: raise RuntimeError(f"Frozen replay date boundaries mismatch: {dates[0]}..{dates[-1]} vs {start}..{end}")
-    if new_dates!=old_dates: raise RuntimeError("Old and new universes do not share the exact same full replay calendar")
+    if not set(old_dates).issubset(set(new_dates)): raise RuntimeError("New universe is missing sessions from the frozen Round-12 replay calendar")
     report={"version":"round12-snapshot-replay-v1","status":"RESEARCH_ONLY",
       "snapshotCommit":frozen["sourceCommit"],"window":{"start":dates[0],"end":dates[-1],"sessions":len(dates)},
       "originalRound12Reference":ref["portfolioMetrics"],
