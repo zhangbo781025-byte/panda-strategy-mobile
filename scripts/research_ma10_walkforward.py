@@ -87,7 +87,10 @@ def main():
  raw=json.loads((ROOT/"stock-pool-data.json").read_text(encoding="utf-8"))
  items,audit=engine.prepare_stock_research_universe(raw)
  if not audit.get("passed") or len(items)<50: raise RuntimeError("Universe gate failed: "+json.dumps(audit))
- broad_code,broad,source=engine.fetch_broad_market_index([x.get("date") for x in raw.get("marketVane",[])])
+ # The legacy marketVane series may stop years before the stock histories.
+ expected_market_dates=sorted({engine.normalize_market_date(bar.get("date"))
+  for item in items for bar in (item.get("history") or []) if bar.get("date")})
+ broad_code,broad,source=engine.fetch_broad_market_index(expected_market_dates)
  regimes=ind.market_regimes(broad)
  bycode={};all_dates=set();buy_events={};sell_events={}
  for item in items:
