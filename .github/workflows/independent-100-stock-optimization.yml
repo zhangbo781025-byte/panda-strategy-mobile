@@ -7,6 +7,7 @@ on:
       - "scripts/stock_sector_rotation_multiround.py"
       - "independent-100-stock-pool.json"
       - "independent-100-stock-data.json"
+      - "independent-100-stock-raw-audit.json"
       - "independent-100-stock-pool-trigger.txt"
   workflow_dispatch:
 permissions:
@@ -31,6 +32,8 @@ jobs:
           p=json.load(open("independent-100-stock-pool.json",encoding="utf-8"))
           d=json.load(open("independent-100-stock-data.json",encoding="utf-8"))
           r=json.load(open("research/candidate-reference-round12.json",encoding="utf-8"))
+          raw=json.load(open("independent-100-stock-raw-audit.json",encoding="utf-8"))
+          assert raw["status"]=="RAW_FETCHED_REQUIRES_REVIEW" and len(raw["stocks"])==100
           assert len(p["items"])==100 and p["oldPoolOverlap"]==0
           assert d["ok"] and d["valid"]==100 and d["fresh"]==100
           assert r["selectedVariant"]=="ROTATION_CONSENSUS_B60_NEUTRAL_CASH_RS56_W30"
