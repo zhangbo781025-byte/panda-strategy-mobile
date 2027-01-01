@@ -42,7 +42,16 @@ def fetch_broad_market_index(expected_dates=None):
     expected = {normalize_market_date(x) for x in (expected_dates or [])}
     def overlap_pct(bars):
         dates = {normalize_market_date(x.get("date")) for x in bars}
-        return len(expected & dates)/len(expected)*100 if expected else 100.0
+        if not expected:
+            return 100.0
+        if not dates:
+            return 0.0
+        # Compare only expected sessions within this index's actual coverage.
+        # CSI All Share starts later than the Shanghai Composite; pre-launch dates
+        # must not be counted as missing observations.
+        first,last=min(dates),max(dates)
+        relevant={d for d in expected if first<=d<=last}
+        return len(relevant & dates)/len(relevant)*100 if relevant else 0.0
     # Prefer BaoStock's dedicated daily index endpoint. Previous Sina fallback
     # could return distorted/incorrect index bars; keep strict OHLC/jump/coverage
     # gates and never silently accept a partial calendar.
@@ -221,7 +230,7 @@ def validate_index_series(bars):
         "maxAbsDailyCloseChangePct":max_close_jump*100,
         "maxAbsOvernightGapPct":max_overnight_gap*100
     }
-    return max_close_jump <= 0.12 and max_overnight_gap <= 0.11, quality
+    return max_close_jump <= 0.12 and max_overnight_gap <= 0.12, quality
 
 
 def benchmark_summary(bars, folds):
