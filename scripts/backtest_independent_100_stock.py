@@ -89,11 +89,25 @@ def main():
     candidate=rot.run_portfolio(prepared,labels_by_period,ranks_by_weight,consensus_ranks,filt,VARIANT,dates)
     tech_result=rot.run_portfolio({k:v for k,v in prepared.items() if k in tech},labels_by_period,ranks_by_weight,consensus_ranks,filt,VARIANT,dates)
     def_result=rot.run_portfolio({k:v for k,v in prepared.items() if k in defensive},labels_by_period,ranks_by_weight,consensus_ranks,filt,VARIANT,dates)
+    # Discovery grid only: these variants are not eligible for production until untouched
+    # walk-forward folds and cost/slippage stress tests pass.
+    grid=[]
+    for threshold in (45,48,50,52,54,56,58,60,62,65,70):
+        for weight in (30,45):
+            variant=f"ROTATION_CONSENSUS_B60_NEUTRAL_CASH_RS{threshold}_W{weight}"
+            result=rot.run_portfolio(prepared,labels_by_period,ranks_by_weight,consensus_ranks,filt,variant,dates)
+            grid.append({"variant":variant,**result})
+    sector_audit={}
+    for item in pool["items"]:
+        key=f'{item["sleeve"]}|{item["industry"]}'
+        sector_audit[key]=sector_audit.get(key,0)+1
     report={"version":"independent-100-backtest-v1","status":"RESEARCH_ONLY","poolVersion":pool["version"],"seed":pool["seed"],"asOf":stock["asOf"],
       "universe":{"requested":100,"eligible":len(prepared),"excluded":100-len(prepared),"tech":len(tech),"defensive":len(defensive),"oldPoolOverlap":0},
       "window":{"start":dates[0],"end":dates[-1],"sessions":len(dates)},
       "strategy":{"variant":VARIANT,"entryExit":"V20 MA10 confirmation; next-session open","regime":"588110 MA10 and independent 100-stock breadth must agree; 60/40 thresholds; otherwise sideways cash","rank":"20d/60d momentum 30/70; top 56 percentile within active sleeve","costModel":"base BUY_COST and SELL_COST; same as round 12"},
       "comparisons":{"V20_ALL":base_result,"ROUND12_CANDIDATE":candidate,"TECH_ONLY":tech_result,"DEFENSIVE_ONLY":def_result},
+      "discoveryGrid":grid,
+      "sectorClassificationAudit":sector_audit,
       "regimeAudit":{"588110":regime_audit,"breadth":breadth_audit,"consensus":consensus_audit},
       "dataAudit":audits,"limitations":["This is a current-universe independent validation, not a survivorship-bias-free historical constituent study","A single selected universe cannot establish future return expectations","Candidate remains research-only until results and data audit are reviewed"]}
     OUT.write_text(json.dumps(report,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
