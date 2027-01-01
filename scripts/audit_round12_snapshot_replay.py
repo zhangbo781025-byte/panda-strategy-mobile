@@ -57,7 +57,7 @@ def main():
     snap=Path(args.snapshot_root)
     old_engine=load_module("round12_original_engine",snap/"scripts/stock_sector_rotation_multiround.py")
     old_data=json.loads((snap/"stock-pool-data.json").read_text(encoding="utf-8"))
-    frozen=json.loads((snap/"research/round12-frozen-eligible-universe.json").read_text(encoding="utf-8"))
+    frozen=json.loads((ROOT/"research/round12-frozen-eligible-universe.json").read_text(encoding="utf-8"))
     old_etf=json.loads((snap/"recommendations.json").read_text(encoding="utf-8"))
     ref=json.loads((snap/"research/candidate-reference-round12.json").read_text(encoding="utf-8"))
     new_data=json.loads((ROOT/"independent-100-stock-data.json").read_text(encoding="utf-8"))
