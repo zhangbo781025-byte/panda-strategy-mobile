@@ -38,7 +38,7 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git fetch origin main
-          git reset --soft origin/main
+          git reset --mixed origin/main
           git add stock-sector-rotation-ranked-validation.json
           git diff --cached --quiet && { echo "Report unchanged"; exit 0; }
           git commit -m "Publish ranked sector rotation validation"
