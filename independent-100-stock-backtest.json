@@ -1,0 +1,729 @@
+{
+  "version": "independent-100-backtest-v1",
+  "status": "RESEARCH_ONLY",
+  "poolVersion": "independent-100-v2",
+  "seed": 20270101,
+  "asOf": "2026-12-31",
+  "universe": {
+    "requested": 100,
+    "eligible": 100,
+    "excluded": 0,
+    "tech": 50,
+    "defensive": 50,
+    "oldPoolOverlap": 0
+  },
+  "window": {
+    "start": "2023-09-14",
+    "end": "2026-12-30",
+    "sessions": 797
+  },
+  "strategy": {
+    "variant": "ROTATION_CONSENSUS_B60_NEUTRAL_CASH_RS56_W30",
+    "entryExit": "V20 MA10 confirmation; next-session open",
+    "regime": "588110 MA10 and independent 100-stock breadth must agree; 60/40 thresholds; otherwise sideways cash",
+    "rank": "20d/60d momentum 30/70; top 56 percentile within active sleeve",
+    "costModel": "base BUY_COST and SELL_COST; same as round 12"
+  },
+  "comparisons": {
+    "V20_ALL": {
+      "totalReturnPct": -79.49,
+      "annualizedReturnPct": -39.44,
+      "maxDrawdownPct": -82.18,
+      "sharpe": -1.177,
+      "trades": 334,
+      "winRatePct": 31.44,
+      "profitFactor": 0.587,
+      "portfolioSlots": 4,
+      "dateStart": "2023-09-14",
+      "dateEnd": "2026-12-30",
+      "buyFeesPctInitial": 5.686,
+      "sellFeesPctInitial": 7.8263,
+      "totalFeesPctInitial": 13.5123
+    },
+    "ROUND12_CANDIDATE": {
+      "totalReturnPct": -34.01,
+      "annualizedReturnPct": -12.33,
+      "maxDrawdownPct": -52.49,
+      "sharpe": -0.344,
+      "trades": 205,
+      "winRatePct": 31.71,
+      "profitFactor": 0.804,
+      "portfolioSlots": 4,
+      "dateStart": "2023-09-14",
+      "dateEnd": "2026-12-30",
+      "buyFeesPctInitial": 6.1629,
+      "sellFeesPctInitial": 8.5746,
+      "totalFeesPctInitial": 14.7376
+    },
+    "TECH_ONLY": {
+      "totalReturnPct": 12.6,
+      "annualizedReturnPct": 3.83,
+      "maxDrawdownPct": -29.09,
+      "sharpe": 0.277,
+      "trades": 115,
+      "winRatePct": 33.91,
+      "profitFactor": 1.175,
+      "portfolioSlots": 4,
+      "dateStart": "2023-09-14",
+      "dateEnd": "2026-12-30",
+      "buyFeesPctInitial": 4.3033,
+      "sellFeesPctInitial": 6.0514,
+      "totalFeesPctInitial": 10.3548
+    },
+    "DEFENSIVE_ONLY": {
+      "totalReturnPct": -34.58,
+      "annualizedReturnPct": -12.57,
+      "maxDrawdownPct": -40.56,
+      "sharpe": -0.762,
+      "trades": 107,
+      "winRatePct": 31.78,
+      "profitFactor": 0.57,
+      "portfolioSlots": 4,
+      "dateStart": "2023-09-14",
+      "dateEnd": "2026-12-30",
+      "buyFeesPctInitial": 3.0102,
+      "sellFeesPctInitial": 4.1564,
+      "totalFeesPctInitial": 7.1666
+    }
+  },
+  "regimeAudit": {
+    "588110": {
+      "bars": 807,
+      "start": "2023-08-31",
+      "end": "2026-12-30",
+      "days": {
+        "BULL": 343,
+        "BEAR": 330,
+        "SIDEWAYS": 124
+      }
+    },
+    "breadth": {
+      "basis": "share of eligible stocks closing above own MA10",
+      "bullThreshold": 0.6,
+      "bearThreshold": 0.4,
+      "minCoverage": 70,
+      "days": 2153,
+      "start": "2018-02-14",
+      "end": "2026-12-31",
+      "bull": 547,
+      "bear": 709,
+      "sideways": 896
+    },
+    "consensus": {
+      "basis": "588110 MA10 and stock breadth must agree; disagreement maps to SIDEWAYS",
+      "days": 797,
+      "start": "2023-09-14",
+      "end": "2026-12-30",
+      "bull": 162,
+      "bear": 184,
+      "sideways": 451
+    }
+  },
+  "dataAudit": [
+    {
+      "code": "002577",
+      "status": "ELIGIBLE",
+      "bars": 2184,
+      "sleeve": "TECH"
+    },
+    {
+      "code": "601177",
+      "status": "ELIGIBLE",
+      "bars": 2184,
+      "sleeve": "TECH"
+    },
+    {
+      "code": "688085",
+      "status": "ELIGIBLE",
+      "bars": 1634,
+      "sleeve": "TECH"
+    },
+    {
+      "code": "600601",
+      "status": "ELIGIBLE",
+      "bars": 2184,
+      "sleeve": "TECH"
+    },
+    {
+      "code": "002871",
+      "status": "ELIGIBLE",
+      "bars": 2184,
+      "sleeve": "TECH"
+    },
+    {
+      "code": "300529",
+      "status": "ELIGIBLE",
+      "bars": 2184,
+      "sleeve": "TECH"
+    },
+    {
+      "code": "002796",
+      "status": "ELIGIBLE",
+      "bars": 2184,
+      "sleeve": "TECH"
+    },
+    {
+      "code": "601100",
+      "status": "ELIGIBLE",
+      "bars": 2184,
+      "sleeve": "TECH"
+    },
+    {
+      "code": "300875",
+      "status": "ELIGIBLE",
+      "bars": 1542,
+      "sleeve": "TECH"
+    },
+    {
+      "code": "300739",
+      "status": "ELIGIBLE",
+      "bars": 2162,
+      "sleeve": "TECH"
+    },
+    {
+      "code": "002633",
+      "status": "ELIGIBLE",
+      "bars": 2184,
+      "sleeve": "TECH"
+    },
+    {
+      "code": "301022",
+      "status": "ELIGIBLE",
+      "bars": 1335,
+      "sleeve": "TECH"
+    },
+    {
+      "code": "688181",
+      "status": "ELIGIBLE",
+      "bars": 1695,
+      "sleeve": "TECH"
+    },
+    {
+      "code": "002943",
+      "status": "ELIGIBLE",
+      "bars": 1963,
+      "sleeve": "TECH"
+    },
+    {
+      "code": "688128",
+      "status": "ELIGIBLE",
+      "bars": 1738,
+      "sleeve": "TECH"
+    },
+    {
+      "code": "688800",
+      "status": "ELIGIBLE",
+      "bars": 1321,
+      "sleeve": "TECH"
+    },
+    {
+      "code": "002418",
+      "status": "ELIGIBLE",
+      "bars": 2184,
+      "sleeve": "TECH"
+    },
+    {
+      "code": "603690",
+      "status": "ELIGIBLE",
+      "bars": 2184,
+      "sleeve": "TECH"
+    },
+    {
+      "code": "300940",
+      "status": "ELIGIBLE",
+      "bars": 1432,
+      "sleeve": "TECH"
+    },
+    {
+      "code": "688557",
+      "status": "ELIGIBLE",
+      "bars": 1476,
+      "sleeve": "TECH"
+    },
+    {
+      "code": "301138",
+      "status": "ELIGIBLE",
+      "bars": 1224,
+      "sleeve": "TECH"
+    },
+    {
+      "code": "000727",
+      "status": "ELIGIBLE",
+      "bars": 2184,
+      "sleeve": "TECH"
+    },
+    {
+      "code": "300540",
+      "status": "ELIGIBLE",
+      "bars": 2184,
+      "sleeve": "TECH"
+    },
+    {
+      "code": "688097",
+      "status": "ELIGIBLE",
+      "bars": 1371,
+      "sleeve": "TECH"
+    },
+    {
+      "code": "300127",
+      "status": "ELIGIBLE",
+      "bars": 2184,
+      "sleeve": "TECH"
+    },
+    {
+      "code": "688255",
+      "status": "ELIGIBLE",
+      "bars": 1261,
+      "sleeve": "TECH"
+    },
+    {
+      "code": "688633",
+      "status": "ELIGIBLE",
+      "bars": 1402,
+      "sleeve": "TECH"
+    },
+    {
+      "code": "688148",
+      "status": "ELIGIBLE",
+      "bars": 1310,
+      "sleeve": "TECH"
+    },
+    {
+      "code": "300470",
+      "status": "ELIGIBLE",
+      "bars": 2184,
+      "sleeve": "TECH"
+    },
+    {
+      "code": "688389",
+      "status": "ELIGIBLE",
+      "bars": 1738,
+      "sleeve": "TECH"
+    },
+    {
+      "code": "002766",
+      "status": "ELIGIBLE",
+      "bars": 2184,
+      "sleeve": "TECH"
+    },
+    {
+      "code": "603277",
+      "status": "ELIGIBLE",
+      "bars": 2184,
+      "sleeve": "TECH"
+    },
+    {
+      "code": "300003",
+      "status": "ELIGIBLE",
+      "bars": 2184,
+      "sleeve": "TECH"
+    },
+    {
+      "code": "002925",
+      "status": "ELIGIBLE",
+      "bars": 2175,
+      "sleeve": "TECH"
+    },
+    {
+      "code": "688305",
+      "status": "ELIGIBLE",
+      "bars": 1330,
+      "sleeve": "TECH"
+    },
+    {
+      "code": "603036",
+      "status": "ELIGIBLE",
+      "bars": 2184,
+      "sleeve": "TECH"
+    },
+    {
+      "code": "600237",
+      "status": "ELIGIBLE",
+      "bars": 2184,
+      "sleeve": "TECH"
+    },
+    {
+      "code": "603667",
+      "status": "ELIGIBLE",
+      "bars": 2184,
+      "sleeve": "TECH"
+    },
+    {
+      "code": "603283",
+      "status": "ELIGIBLE",
+      "bars": 2184,
+      "sleeve": "TECH"
+    },
+    {
+      "code": "688055",
+      "status": "ELIGIBLE",
+      "bars": 1547,
+      "sleeve": "TECH"
+    },
+    {
+      "code": "301079",
+      "status": "ELIGIBLE",
+      "bars": 1265,
+      "sleeve": "TECH"
+    },
+    {
+      "code": "300619",
+      "status": "ELIGIBLE",
+      "bars": 2184,
+      "sleeve": "TECH"
+    },
+    {
+      "code": "002313",
+      "status": "ELIGIBLE",
+      "bars": 2184,
+      "sleeve": "TECH"
+    },
+    {
+      "code": "603617",
+      "status": "ELIGIBLE",
+      "bars": 2184,
+      "sleeve": "TECH"
+    },
+    {
+      "code": "300823",
+      "status": "ELIGIBLE",
+      "bars": 1648,
+      "sleeve": "TECH"
+    },
+    {
+      "code": "002841",
+      "status": "ELIGIBLE",
+      "bars": 2184,
+      "sleeve": "TECH"
+    },
+    {
+      "code": "002639",
+      "status": "ELIGIBLE",
+      "bars": 2184,
+      "sleeve": "TECH"
+    },
+    {
+      "code": "600815",
+      "status": "ELIGIBLE",
+      "bars": 2184,
+      "sleeve": "TECH"
+    },
+    {
+      "code": "600707",
+      "status": "ELIGIBLE",
+      "bars": 2184,
+      "sleeve": "TECH"
+    },
+    {
+      "code": "688092",
+      "status": "ELIGIBLE",
+      "bars": 1405,
+      "sleeve": "TECH"
+    },
+    {
+      "code": "601816",
+      "status": "ELIGIBLE",
+      "bars": 1687,
+      "sleeve": "DEF"
+    },
+    {
+      "code": "600777",
+      "status": "ELIGIBLE",
+      "bars": 2184,
+      "sleeve": "DEF"
+    },
+    {
+      "code": "002423",
+      "status": "ELIGIBLE",
+      "bars": 2184,
+      "sleeve": "DEF"
+    },
+    {
+      "code": "000421",
+      "status": "ELIGIBLE",
+      "bars": 2184,
+      "sleeve": "DEF"
+    },
+    {
+      "code": "600256",
+      "status": "ELIGIBLE",
+      "bars": 2184,
+      "sleeve": "DEF"
+    },
+    {
+      "code": "600688",
+      "status": "ELIGIBLE",
+      "bars": 2184,
+      "sleeve": "DEF"
+    },
+    {
+      "code": "600770",
+      "status": "ELIGIBLE",
+      "bars": 2184,
+      "sleeve": "DEF"
+    },
+    {
+      "code": "688187",
+      "status": "ELIGIBLE",
+      "bars": 1288,
+      "sleeve": "DEF"
+    },
+    {
+      "code": "000557",
+      "status": "ELIGIBLE",
+      "bars": 2184,
+      "sleeve": "DEF"
+    },
+    {
+      "code": "605368",
+      "status": "ELIGIBLE",
+      "bars": 1435,
+      "sleeve": "DEF"
+    },
+    {
+      "code": "600758",
+      "status": "ELIGIBLE",
+      "bars": 2184,
+      "sleeve": "DEF"
+    },
+    {
+      "code": "002778",
+      "status": "ELIGIBLE",
+      "bars": 2184,
+      "sleeve": "DEF"
+    },
+    {
+      "code": "600236",
+      "status": "ELIGIBLE",
+      "bars": 2184,
+      "sleeve": "DEF"
+    },
+    {
+      "code": "002389",
+      "status": "ELIGIBLE",
+      "bars": 2184,
+      "sleeve": "DEF"
+    },
+    {
+      "code": "601006",
+      "status": "ELIGIBLE",
+      "bars": 2184,
+      "sleeve": "DEF"
+    },
+    {
+      "code": "600635",
+      "status": "ELIGIBLE",
+      "bars": 2184,
+      "sleeve": "DEF"
+    },
+    {
+      "code": "601001",
+      "status": "ELIGIBLE",
+      "bars": 2184,
+      "sleeve": "DEF"
+    },
+    {
+      "code": "300072",
+      "status": "ELIGIBLE",
+      "bars": 2184,
+      "sleeve": "DEF"
+    },
+    {
+      "code": "000591",
+      "status": "ELIGIBLE",
+      "bars": 2184,
+      "sleeve": "DEF"
+    },
+    {
+      "code": "688367",
+      "status": "ELIGIBLE",
+      "bars": 1339,
+      "sleeve": "DEF"
+    },
+    {
+      "code": "600333",
+      "status": "ELIGIBLE",
+      "bars": 2184,
+      "sleeve": "DEF"
+    },
+    {
+      "code": "600121",
+      "status": "ELIGIBLE",
+      "bars": 2184,
+      "sleeve": "DEF"
+    },
+    {
+      "code": "603798",
+      "status": "ELIGIBLE",
+      "bars": 2184,
+      "sleeve": "DEF"
+    },
+    {
+      "code": "000631",
+      "status": "ELIGIBLE",
+      "bars": 2184,
+      "sleeve": "DEF"
+    },
+    {
+      "code": "603787",
+      "status": "ELIGIBLE",
+      "bars": 2184,
+      "sleeve": "DEF"
+    },
+    {
+      "code": "603053",
+      "status": "ELIGIBLE",
+      "bars": 1708,
+      "sleeve": "DEF"
+    },
+    {
+      "code": "601101",
+      "status": "ELIGIBLE",
+      "bars": 2184,
+      "sleeve": "DEF"
+    },
+    {
+      "code": "600997",
+      "status": "ELIGIBLE",
+      "bars": 2184,
+      "sleeve": "DEF"
+    },
+    {
+      "code": "600780",
+      "status": "ELIGIBLE",
+      "bars": 2184,
+      "sleeve": "DEF"
+    },
+    {
+      "code": "688569",
+      "status": "ELIGIBLE",
+      "bars": 1537,
+      "sleeve": "DEF"
+    },
+    {
+      "code": "603080",
+      "status": "ELIGIBLE",
+      "bars": 2183,
+      "sleeve": "DEF"
+    },
+    {
+      "code": "601015",
+      "status": "ELIGIBLE",
+      "bars": 2184,
+      "sleeve": "DEF"
+    },
+    {
+      "code": "000601",
+      "status": "ELIGIBLE",
+      "bars": 2184,
+      "sleeve": "DEF"
+    },
+    {
+      "code": "002829",
+      "status": "ELIGIBLE",
+      "bars": 2184,
+      "sleeve": "DEF"
+    },
+    {
+      "code": "600617",
+      "status": "ELIGIBLE",
+      "bars": 2184,
+      "sleeve": "DEF"
+    },
+    {
+      "code": "603105",
+      "status": "ELIGIBLE",
+      "bars": 2060,
+      "sleeve": "DEF"
+    },
+    {
+      "code": "300994",
+      "status": "ELIGIBLE",
+      "bars": 1306,
+      "sleeve": "DEF"
+    },
+    {
+      "code": "603393",
+      "status": "ELIGIBLE",
+      "bars": 2184,
+      "sleeve": "DEF"
+    },
+    {
+      "code": "600744",
+      "status": "ELIGIBLE",
+      "bars": 2184,
+      "sleeve": "DEF"
+    },
+    {
+      "code": "600685",
+      "status": "ELIGIBLE",
+      "bars": 2184,
+      "sleeve": "DEF"
+    },
+    {
+      "code": "300332",
+      "status": "ELIGIBLE",
+      "bars": 2184,
+      "sleeve": "DEF"
+    },
+    {
+      "code": "600642",
+      "status": "ELIGIBLE",
+      "bars": 2184,
+      "sleeve": "DEF"
+    },
+    {
+      "code": "603766",
+      "status": "ELIGIBLE",
+      "bars": 2184,
+      "sleeve": "DEF"
+    },
+    {
+      "code": "603706",
+      "status": "ELIGIBLE",
+      "bars": 2060,
+      "sleeve": "DEF"
+    },
+    {
+      "code": "000958",
+      "status": "ELIGIBLE",
+      "bars": 2184,
+      "sleeve": "DEF"
+    },
+    {
+      "code": "300696",
+      "status": "ELIGIBLE",
+      "bars": 2184,
+      "sleeve": "DEF"
+    },
+    {
+      "code": "603318",
+      "status": "ELIGIBLE",
+      "bars": 2184,
+      "sleeve": "DEF"
+    },
+    {
+      "code": "600719",
+      "status": "ELIGIBLE",
+      "bars": 2184,
+      "sleeve": "DEF"
+    },
+    {
+      "code": "300923",
+      "status": "ELIGIBLE",
+      "bars": 1460,
+      "sleeve": "DEF"
+    },
+    {
+      "code": "603223",
+      "status": "ELIGIBLE",
+      "bars": 2184,
+      "sleeve": "DEF"
+    }
+  ],
+  "limitations": [
+    "This is a current-universe independent validation, not a survivorship-bias-free historical constituent study",
+    "A single selected universe cannot establish future return expectations",
+    "Candidate remains research-only until results and data audit are reviewed"
+  ]
+}
