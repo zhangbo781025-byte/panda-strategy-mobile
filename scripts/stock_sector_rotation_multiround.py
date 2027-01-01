@@ -46,11 +46,12 @@ def agg(rows,field):
     out={"stocks":len(xs),"trades":sum(x.get("trades",0) for x in xs)}
     for k in keys: out["median_"+k]=med([x.get(k) for x in xs])
     return out
-def run_portfolio(prepared, labels_by_period, ranks_by_weight, consensus_ranks_by_weight, filt, variant, dates):
-    period = 1 if "CONSENSUS" in variant else 0 if "BREADTH" in variant else 20 if "MA20" in variant else 50 if "MA50" in variant else 10
+def run_portfolio(prepared, labels_by_period, ranks_by_weight, consensus_ranks_by_band, filt, variant, dates):
+    band = int(variant.split("_B",1)[1].split("_",1)[0]) if "CONSENSUS_B" in variant else None
+    period = band if band is not None else 1 if "CONSENSUS" in variant else 0 if "BREADTH" in variant else 20 if "MA20" in variant else 50 if "MA50" in variant else 10
     labels = labels_by_period[period]
     rank_weight = 0.30 if "_W30" in variant else 0.60 if "_W60" in variant else 0.75 if "_W75" in variant else 0.45
-    ranks = consensus_ranks_by_weight[rank_weight] if ("CONSENSUS" in variant and "_RS" in variant) else ranks_by_weight[rank_weight]
+    ranks = consensus_ranks_by_band[band if band is not None else 60][rank_weight] if ("CONSENSUS" in variant and "_RS" in variant) else ranks_by_weight[rank_weight]
     cash=1.0; positions={}; pending_exit=set(); equity=[]; trade_returns=[]
     buy_fees=0.0; sell_fees=0.0
     for day in dates:
@@ -143,7 +144,7 @@ def run_portfolio(prepared, labels_by_period, ranks_by_weight, consensus_ranks_b
       "totalFeesPctInitial":round((buy_fees+sell_fees)*100,4)})
     return stats
 
-def make_breadth_regime(prepared, min_coverage=70):
+def make_breadth_regime(prepared, min_coverage=70, bull_threshold=0.60, bear_threshold=0.40):
     # Broad-market proxy: fraction of eligible stocks closing above their own MA10.
     by_day={}
     for p in prepared.values():
@@ -160,11 +161,11 @@ def make_breadth_regime(prepared, min_coverage=70):
         if i==0:
             labels[d]="UNKNOWN"; continue
         today=ratios[d]; prior=ratios[valid_dates[i-1]]
-        if today>=0.60 and prior>=0.60: state="BULL"
-        elif today<=0.40 and prior<=0.40: state="BEAR"
+        if today>=bull_threshold and prior>=bull_threshold: state="BULL"
+        elif today<=bear_threshold and prior<=bear_threshold: state="BEAR"
         else: state="SIDEWAYS"
         labels[d]=state
-    return labels,{"basis":"share of eligible stocks closing above own MA10","minCoverage":min_coverage,
+    return labels,{"basis":"share of eligible stocks closing above own MA10","bullThreshold":bull_threshold,"bearThreshold":bear_threshold,"minCoverage":min_coverage,
       "days":len(labels),"start":valid_dates[0] if valid_dates else None,"end":valid_dates[-1] if valid_dates else None,
       "bull":sum(v=="BULL" for v in labels.values()),"bear":sum(v=="BEAR" for v in labels.values()),
       "sideways":sum(v=="SIDEWAYS" for v in labels.values())}
@@ -249,30 +250,40 @@ def main():
     breadth_labels,breadth_audit=make_breadth_regime(prepared)
     labels_by_period[0]=breadth_labels
     regime_audit["stock_breadth_ma10"]=breadth_audit
-    consensus_labels,consensus_audit=combine_regimes(labels10,breadth_labels)
-    labels_by_period[1]=consensus_labels
-    regime_audit["588110_plus_breadth_consensus"]=consensus_audit
-    consensus_candidates={w:{} for w in (0.30,0.45,0.60,0.75)}
-    for code,p in prepared.items():
-        rows=p["rows"]; sector=p["sector"]
-        for i in range(1,len(rows)):
-            signal_day=date(rows[i-1]["date"]); execution_day=date(rows[i]["date"])
-            state=consensus_labels.get(signal_day,"UNKNOWN")
-            allowed=(state=="SIDEWAYS" or state=="BULL" and sector=="TECH" or state=="BEAR" and sector=="DEF")
-            feat=p["bydate"].get(signal_day)
-            if allowed and feat and feat["r20"] is not None and feat["r60"] is not None:
-                for w in consensus_candidates:
-                    score=w*feat["r20"]+(1-w)*feat["r60"]
-                    consensus_candidates[w].setdefault(execution_day,[]).append((code,score,feat["trend"],state))
-    consensus_ranks_by_weight={}
-    for w,days in consensus_candidates.items():
-        ranks={}
-        for d,vals in days.items():
-            ordered=sorted(vals,key=lambda x:(x[2],x[1]),reverse=True); n=len(ordered)
-            for i,(code,score,trend,state) in enumerate(ordered):
-                ranks[(code,d)]={"rankPct":(i+1)/n,"score":score,"trend":trend,"state":state,"universe":n}
-        consensus_ranks_by_weight[w]=ranks
-    consensus_ranks=consensus_ranks_by_weight[0.45]
+    breadth_bands={55:(0.55,0.45),58:(0.58,0.42),60:(0.60,0.40),62:(0.62,0.38),65:(0.65,0.35)}
+    consensus_labels_by_band={}; consensus_ranks_by_band={}
+    for band,(bull_th,bear_th) in breadth_bands.items():
+        if band==60:
+            band_breadth_labels=breadth_labels; band_breadth_audit=breadth_audit
+        else:
+            band_breadth_labels,band_breadth_audit=make_breadth_regime(prepared,70,bull_th,bear_th)
+        band_labels,band_audit=combine_regimes(labels10,band_breadth_labels)
+        consensus_labels_by_band[band]=band_labels
+        labels_by_period[band]=band_labels
+        regime_audit[f"588110_plus_breadth_consensus_{band}"]=dict(band_audit,breadth=band_breadth_audit)
+    labels_by_period[1]=consensus_labels_by_band[60]
+    for band,band_labels in consensus_labels_by_band.items():
+        consensus_candidates={w:{} for w in (0.30,0.45,0.60,0.75)}
+        for code,p in prepared.items():
+            sector=p["sector"]
+            for i in range(1,len(p["rows"])):
+                signal_day=date(p["rows"][i-1]["date"]); execution_day=date(p["rows"][i]["date"])
+                state=band_labels.get(signal_day,"UNKNOWN")
+                allowed=(state=="SIDEWAYS" or state=="BULL" and sector=="TECH" or state=="BEAR" and sector=="DEF")
+                feat=p["bydate"].get(signal_day)
+                if allowed and feat and feat["r20"] is not None and feat["r60"] is not None:
+                    for w in consensus_candidates:
+                        score=w*feat["r20"]+(1-w)*feat["r60"]
+                        consensus_candidates[w].setdefault(execution_day,[]).append((code,score,feat["trend"],state))
+        by_weight={}
+        for w,days in consensus_candidates.items():
+            ranks={}
+            for d,vals in days.items():
+                ordered=sorted(vals,key=lambda x:(x[2],x[1]),reverse=True); n=len(ordered)
+                for i,(code,score,trend,state) in enumerate(ordered):
+                    ranks[(code,d)]={"rankPct":(i+1)/n,"score":score,"trend":trend,"state":state,"universe":n}
+            by_weight[w]=ranks
+        consensus_ranks_by_band[band]=by_weight
     # Daily percentile ranks across the full active-sector sleeve for each momentum weighting.
     ranks_by_weight={}
     for w,days in candidate_scores.items():
@@ -295,7 +306,12 @@ def main():
       "ROTATION_CONSENSUS_NEUTRAL_CASH_RS56_W30","ROTATION_CONSENSUS_NEUTRAL_CASH_RS57_W30","ROTATION_CONSENSUS_NEUTRAL_CASH_RS58_W30","ROTATION_CONSENSUS_NEUTRAL_CASH_RS59_W30","ROTATION_CONSENSUS_NEUTRAL_CASH_RS60_W30",
       "ROTATION_CONSENSUS_NEUTRAL_CASH_RS56_W45","ROTATION_CONSENSUS_NEUTRAL_CASH_RS57_W45","ROTATION_CONSENSUS_NEUTRAL_CASH_RS58_W45","ROTATION_CONSENSUS_NEUTRAL_CASH_RS59_W45","ROTATION_CONSENSUS_NEUTRAL_CASH_RS60_W45",
       "ROTATION_CONSENSUS_NEUTRAL_CASH_RS56_W60","ROTATION_CONSENSUS_NEUTRAL_CASH_RS57_W60","ROTATION_CONSENSUS_NEUTRAL_CASH_RS58_W60","ROTATION_CONSENSUS_NEUTRAL_CASH_RS59_W60","ROTATION_CONSENSUS_NEUTRAL_CASH_RS60_W60",
-      "ROTATION_CONSENSUS_NEUTRAL_CASH_RS56_W75","ROTATION_CONSENSUS_NEUTRAL_CASH_RS57_W75","ROTATION_CONSENSUS_NEUTRAL_CASH_RS58_W75","ROTATION_CONSENSUS_NEUTRAL_CASH_RS59_W75","ROTATION_CONSENSUS_NEUTRAL_CASH_RS60_W75"
+      "ROTATION_CONSENSUS_NEUTRAL_CASH_RS56_W75","ROTATION_CONSENSUS_NEUTRAL_CASH_RS57_W75","ROTATION_CONSENSUS_NEUTRAL_CASH_RS58_W75","ROTATION_CONSENSUS_NEUTRAL_CASH_RS59_W75","ROTATION_CONSENSUS_NEUTRAL_CASH_RS60_W75",
+      "ROTATION_CONSENSUS_B55_NEUTRAL_CASH_RS56_W30","ROTATION_CONSENSUS_B55_NEUTRAL_CASH_RS58_W30","ROTATION_CONSENSUS_B55_NEUTRAL_CASH_RS60_W30","ROTATION_CONSENSUS_B55_NEUTRAL_CASH_RS56_W45","ROTATION_CONSENSUS_B55_NEUTRAL_CASH_RS58_W45","ROTATION_CONSENSUS_B55_NEUTRAL_CASH_RS60_W45",
+      "ROTATION_CONSENSUS_B58_NEUTRAL_CASH_RS56_W30","ROTATION_CONSENSUS_B58_NEUTRAL_CASH_RS58_W30","ROTATION_CONSENSUS_B58_NEUTRAL_CASH_RS60_W30","ROTATION_CONSENSUS_B58_NEUTRAL_CASH_RS56_W45","ROTATION_CONSENSUS_B58_NEUTRAL_CASH_RS58_W45","ROTATION_CONSENSUS_B58_NEUTRAL_CASH_RS60_W45",
+      "ROTATION_CONSENSUS_B60_NEUTRAL_CASH_RS56_W30","ROTATION_CONSENSUS_B60_NEUTRAL_CASH_RS58_W30","ROTATION_CONSENSUS_B60_NEUTRAL_CASH_RS60_W30","ROTATION_CONSENSUS_B60_NEUTRAL_CASH_RS56_W45","ROTATION_CONSENSUS_B60_NEUTRAL_CASH_RS58_W45","ROTATION_CONSENSUS_B60_NEUTRAL_CASH_RS60_W45",
+      "ROTATION_CONSENSUS_B62_NEUTRAL_CASH_RS56_W30","ROTATION_CONSENSUS_B62_NEUTRAL_CASH_RS58_W30","ROTATION_CONSENSUS_B62_NEUTRAL_CASH_RS60_W30","ROTATION_CONSENSUS_B62_NEUTRAL_CASH_RS56_W45","ROTATION_CONSENSUS_B62_NEUTRAL_CASH_RS58_W45","ROTATION_CONSENSUS_B62_NEUTRAL_CASH_RS60_W45",
+      "ROTATION_CONSENSUS_B65_NEUTRAL_CASH_RS56_W30","ROTATION_CONSENSUS_B65_NEUTRAL_CASH_RS58_W30","ROTATION_CONSENSUS_B65_NEUTRAL_CASH_RS60_W30","ROTATION_CONSENSUS_B65_NEUTRAL_CASH_RS56_W45","ROTATION_CONSENSUS_B65_NEUTRAL_CASH_RS58_W45","ROTATION_CONSENSUS_B65_NEUTRAL_CASH_RS60_W45"
     ]
     buckets={(v,c,"full"):[] for v in variants for c in COSTS}
     audit=[]; eligible=0; errors=[]
@@ -334,10 +350,10 @@ def main():
     all_label_dates=set().union(*(set(x) for x in labels_by_period.values()))
     shared_start=max(min(x) for x in labels_by_period.values() if x)
     common_dates=sorted({d for p in prepared.values() for d in p["bydate"] if d in all_label_dates and d>=shared_start})
-    portfolio_results=[{"variant":v,"portfolio":run_portfolio(prepared,labels_by_period,ranks_by_weight,consensus_ranks_by_weight,filt,v,common_dates)} for v in portfolio_variants]
-    report={"version":"stock-sector-rotation-multiround.10","generatedAt":dt.datetime.now(dt.timezone.utc).isoformat(),"dataAsOf":stock.get("asOf"),
+    portfolio_results=[{"variant":v,"portfolio":run_portfolio(prepared,labels_by_period,ranks_by_weight,consensus_ranks_by_band,filt,v,common_dates)} for v in portfolio_variants]
+    report={"version":"stock-sector-rotation-multiround.11","generatedAt":dt.datetime.now(dt.timezone.utc).isoformat(),"dataAsOf":stock.get("asOf"),
       "universe":{"requested":88,"eligible":eligible,"excluded":88-eligible,"errors":len(errors),"tech":len(eligible_codes&TECH),"defensive":len(eligible_codes&DEF),"other":len(eligible_codes-TECH-DEF)},
-      "marketRegimes":regime_audit,"method":{"entry":"V20 MA10 confirmation and original exits; next-session open execution","rotation":"Compare 588110 MA10/MA20/MA50 two-close regimes with broad stock breadth (>=60% of eligible stocks above own MA10 for two sessions = BULL; <=40% = BEAR); also test consensus where 588110 and breadth must agree, otherwise SIDEWAYS; BULL permits TECH, BEAR permits DEF; signal-day close, next-session open execution","crossSectionalRank":"Rank the full eligible active-sector sleeve daily using 20/60-day momentum weights of 30/70, 45/55, 60/40, or 75/25; trend confirmation breaks ties; apply percentile filters only to MA10-confirmed entry signals; no future data","variants":portfolio_variants,"stockLevelVariants":variants,"thresholds":list(THRESHOLDS),"rounds":["MA10 regime baseline","MA20 regime threshold","MA50 regime threshold","MA10 plus full-sleeve cross-sectional momentum percentile grid top10 through top70 in 5-point steps","MA10 neutral all/cash/tech+defensive","broad stock breadth versus 588110 regime","compare 20-day/60-day momentum weights around the 35% selection threshold","require 588110 and stock breadth to agree before directional sector switching","consensus regime fine grid top56/top57/top58/top59/top60 across 20/60-day momentum weights 30/70, 45/55, 60/40 and 75/25"],"selectionTiming":"All market state and momentum ranks use the confirmed signal-day close; next-session open execution; no future execution-day close is used","costModel":"Normal transaction cost only; buy and sell costs use the existing base configuration","aggregation":"Cross-stock median plus four-slot equal-capital portfolio on the common 588110 history window; research only","limitations":["Current selected-stock universe survivorship bias","Sector membership is fixed by current classification","Momentum ranks are within daily entry candidates, not a live investable pooled portfolio"]},
+      "marketRegimes":regime_audit,"method":{"entry":"V20 MA10 confirmation and original exits; next-session open execution","rotation":"Compare 588110 MA10/MA20/MA50 two-close regimes with broad stock breadth (>=60% of eligible stocks above own MA10 for two sessions = BULL; <=40% = BEAR); also test consensus where 588110 and breadth must agree, otherwise SIDEWAYS; BULL permits TECH, BEAR permits DEF; signal-day close, next-session open execution","crossSectionalRank":"Rank the full eligible active-sector sleeve daily using 20/60-day momentum weights of 30/70, 45/55, 60/40, or 75/25; trend confirmation breaks ties; apply percentile filters only to MA10-confirmed entry signals; no future data","variants":portfolio_variants,"stockLevelVariants":variants,"thresholds":list(THRESHOLDS),"rounds":["MA10 regime baseline","MA20 regime threshold","MA50 regime threshold","MA10 plus full-sleeve cross-sectional momentum percentile grid top10 through top70 in 5-point steps","MA10 neutral all/cash/tech+defensive","broad stock breadth versus 588110 regime","compare 20-day/60-day momentum weights around the 35% selection threshold","require 588110 and stock breadth to agree before directional sector switching","consensus regime breadth confirmation threshold grid 55/45, 58/42, 60/40, 62/38, 65/35; test MA10 confirmation with relative-strength top56/top58/top60 and 20/60-day momentum weights 30/70 and 45/55"],"selectionTiming":"All market state and momentum ranks use the confirmed signal-day close; next-session open execution; no future execution-day close is used","costModel":"Normal transaction cost only; buy and sell costs use the existing base configuration","aggregation":"Cross-stock median plus four-slot equal-capital portfolio on the common 588110 history window; research only","limitations":["Current selected-stock universe survivorship bias","Sector membership is fixed by current classification","Momentum ranks are within daily entry candidates, not a live investable pooled portfolio"]},
       "results":results,"portfolioResults":portfolio_results,"errors":errors,"stockAudit":data_audit,"calculationAudit":audit,"status":"RESEARCH_ONLY"}
     OUT.write_text(json.dumps(report,ensure_ascii=False,indent=2)+"\n")
     print(json.dumps({"universe":report["universe"],"marketRegimes":regime_audit,"results":results,"portfolioResults":portfolio_results},ensure_ascii=False),flush=True)
