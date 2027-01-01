@@ -71,7 +71,7 @@ def main():
                 a=rs.get_row_data()
                 if len(a)<10 or not a[0]: continue
                 try:
-                    row={"date":a[0],"code":x["code"],"open":float(a[2]),"high":float(a[3]),"low":float(a[4]),"close":float(a[5]),"volume":float(a[6] or 0),"amount":float(a[7] or 0),"turn":float(a[8] or 0),"pctChg":float(a[9] or 0)}
+                    row={"date":a[0],"code":x["code"],"open":float(a[2]),"high":float(a[3]),"low":float(a[4]),"close":float(a[5]),"volume":float(a[6] or 0),"amount":float(a[7] or 0),"turnover":float(a[8] or 0),"pctChg":float(a[9] or 0)}
                     if min(row[k] for k in ("open","high","low","close"))<=0: continue
                     if row["high"]<max(row["open"],row["close"],row["low"]) or row["low"]>min(row["open"],row["close"],row["high"]): continue
                     rows.append(row)
