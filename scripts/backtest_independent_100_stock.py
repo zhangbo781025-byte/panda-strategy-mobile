@@ -12,7 +12,67 @@ POOL=ROOT/"independent-100-stock-pool.json"
 DATA=ROOT/"independent-100-stock-data.json"
 ETF=ROOT/"recommendations.json"
 OUT=ROOT/"independent-100-stock-backtest.json"
+ROUND12_REFERENCE=ROOT/"research/candidate-reference-round12.json"
 VARIANT="ROTATION_CONSENSUS_B60_NEUTRAL_CASH_RS56_W30"
+
+def make_variant(threshold, weight, policy):
+    suffix="" if policy=="BASE" else "_"+policy
+    return f"ROTATION_CONSENSUS_B60_NEUTRAL_CASH_RS{threshold}_W{weight}"+suffix
+
+def walk_forward(prepared, labels_by_period, ranks_by_weight, consensus_ranks, filt, dates):
+    # Three expanding-window folds. Each OOS block is scored only after its
+    # parameters have been selected on the preceding history.
+    n=len(dates)
+    first_test=max(260,int(n*0.50))
+    remaining=n-first_test
+    if remaining<90:
+        raise RuntimeError(f"Insufficient history for 3 walk-forward folds: {n} sessions")
+    fold_size=remaining//3
+    folds=[]
+    for fold_no in range(3):
+        start=first_test+fold_no*fold_size
+        end=n if fold_no==2 else first_test+(fold_no+1)*fold_size
+        train_dates=dates[:start]
+        test_dates=dates[start:end]
+        variants=[make_variant(t,w,p) for t in (45,50,56,60,65) for w in (30,45)
+                  for p in ("BASE","EXIT_REGIME","EXIT_RANK","EXIT_REGIME_RANK")]
+        scored=[]
+        for variant in variants:
+            m=rot.run_portfolio(prepared,labels_by_period,ranks_by_weight,consensus_ranks,filt,variant,train_dates)
+            ann=m.get("annualizedReturnPct")
+            dd=m.get("maxDrawdownPct")
+            trades=m.get("trades",0)
+            sharpe=m.get("sharpe")
+            if ann is None or dd is None or sharpe is None: continue
+            # Pre-registered risk gate: positive training return, drawdown no worse
+            # than 35%, and at least 8 completed trades; rank by Sharpe within gate.
+            eligible=ann>0 and dd>=-35 and trades>=8
+            scored.append((1 if eligible else 0,float(sharpe),float(ann),float(dd),variant,m))
+        if not scored:
+            selected=None
+        else:
+            selected=max(scored,key=lambda x:(x[0],x[1],x[2],x[3]))
+        baseline=rot.run_portfolio(prepared,labels_by_period,ranks_by_weight,consensus_ranks,filt,VARIANT,test_dates)
+        if selected:
+            variant=selected[4]
+            oos=rot.run_portfolio(prepared,labels_by_period,ranks_by_weight,consensus_ranks,filt,variant,test_dates)
+            stress=[]
+            original=(base.BUY_COST,base.SELL_COST)
+            for mult in (1.0,1.5,2.0):
+                base.BUY_COST=original[0]*mult; base.SELL_COST=original[1]*mult
+                stress.append({"costMultiplier":mult,**rot.run_portfolio(prepared,labels_by_period,ranks_by_weight,consensus_ranks,filt,variant,test_dates)})
+            base.BUY_COST,base.SELL_COST=original
+            train_metrics=selected[5]
+        else:
+            variant=None; oos=None; stress=[]; train_metrics=None
+        folds.append({"fold":fold_no+1,"trainStart":train_dates[0],"trainEnd":train_dates[-1],
+          "oosStart":test_dates[0],"oosEnd":test_dates[-1],"selectedVariant":variant,
+          "trainingMetrics":train_metrics,"selectedOOS":oos,"selectedOOSCostStress":stress,
+          "round12ReferenceOOS":baseline})
+    return {"method":"3 expanding-window folds; each fold selects on prior history only; OOS blocks are sequential and non-overlapping",
+      "initialTrainingSessions":first_test,"folds":folds,
+      "selectionRule":"Maximize training Sharpe among variants with positive annualized return, max drawdown >= -35%, and >=8 trades; if none pass, highest Sharpe is reported but remains gate-failed",
+      "costStressMultipliers":[1.0,1.5,2.0]}
 
 def rank_days(prepared, labels, weight):
     days={}
@@ -37,6 +97,9 @@ def rank_days(prepared, labels, weight):
 def main():
     pool=json.loads(POOL.read_text(encoding="utf-8"))
     stock=json.loads(DATA.read_text(encoding="utf-8"))
+    round12=json.loads(ROUND12_REFERENCE.read_text(encoding="utf-8"))
+    if round12.get("selectedVariant")!=VARIANT:
+        raise RuntimeError("Frozen round-12 reference variant does not match the validated strategy code")
     etf=json.loads(ETF.read_text(encoding="utf-8"))
     old=json.loads((ROOT/"stock-pool.json").read_text(encoding="utf-8"))
     codes={x["code"] for x in pool["items"]}
@@ -48,6 +111,8 @@ def main():
     defensive={x["code"] for x in pool["items"] if x["sleeve"]=="DEF"}
     assert len(tech)==50 and len(defensive)==50 and not tech&defensive
     labels10,regime_audit=rot.make_regimes(etf,10)
+    benchmark=next(x for x in etf["items"] if str(x.get("code"))=="588110")
+    benchmark_dates=sorted({rot.date(x["date"]) for x in benchmark["history"]})
     prepared={}; audits=[]
     for item in stock["items"]:
         code=item["code"]; bars=sorted(item["history"],key=lambda x:x["date"])
@@ -73,7 +138,14 @@ def main():
         prepared[code]={"rows":rows,"buy":buy,"sell":sell,"bydate":bydate,"sector":item["sleeve"],
           "prevClose":{rot.date(rows[i]["date"]):float(rows[i-1]["close"]) if i else None for i in range(len(rows))},
           "prevDate":{rot.date(rows[i]["date"]):rot.date(rows[i-1]["date"]) if i else None for i in range(len(rows))}}
-        audits.append({"code":code,"status":"ELIGIBLE","bars":len(rows),"sleeve":item["sleeve"]})
+        observed_dates={rot.date(x["date"]) for x in rows}
+        aligned=[d for d in benchmark_dates if rows[0]["date"]<=d<=rows[-1]["date"]]
+        missing=[d for d in aligned if d not in observed_dates]
+        audits.append({"code":code,"status":"ELIGIBLE","bars":len(rows),"sleeve":item["sleeve"],
+          "industry":item.get("industry"),"industryStandard":item.get("industryStandard"),
+          "benchmarkSessions":len(aligned),"unobservedBenchmarkSessions":len(missing),
+          "unobservedSessionPct":round(100*len(missing)/len(aligned),2) if aligned else None,
+          "gapInterpretation":"unobserved sessions may be suspensions or data gaps; not independently distinguished"})
     if len(prepared)!=100: raise RuntimeError(f"Only {len(prepared)}/100 histories passed; independent comparison blocked")
     breadth,breadth_audit=rot.make_breadth_regime(prepared,70,0.60,0.40)
     consensus,consensus_audit=rot.combine_regimes(labels10,breadth)
@@ -87,7 +159,7 @@ def main():
     if len(dates)<260: raise RuntimeError(f"Common aligned history too short: {len(dates)}")
     filt=base.V20_FILTERS[rot.V20]
     base_result=rot.run_portfolio(prepared,labels_by_period,ranks_by_weight,consensus_ranks,filt,"V20_ALL",dates)
-    candidate=rot.run_portfolio(prepared,labels_by_period,ranks_by_weight,consensus_ranks,filt,VARIANT,dates)
+    round12_baseline=rot.run_portfolio(prepared,labels_by_period,ranks_by_weight,consensus_ranks,filt,VARIANT,dates)
     exit_results={}
     for policy in ("EXIT_REGIME","EXIT_RANK","EXIT_REGIME_RANK"):
         name=VARIANT+"_"+policy
@@ -96,7 +168,7 @@ def main():
     def_result=rot.run_portfolio({k:v for k,v in prepared.items() if k in defensive},labels_by_period,ranks_by_weight,consensus_ranks,filt,VARIANT,dates)
     # Discovery grid only: these variants are not eligible for production until untouched
     # walk-forward folds and cost/slippage stress tests pass.
-    # Chronological holdout: first 70% is discovery; final 30% is untouched validation.
+    # Retain a simple 70/30 diagnostic split alongside the expanding-window walk-forward folds.
     split=max(1,min(len(dates)-1,int(len(dates)*0.70)))
     discovery_dates=dates[:split]
     holdout_dates=dates[split:]
@@ -119,18 +191,38 @@ def main():
     base.BUY_COST,base.SELL_COST=original_costs
     sector_audit={}
     for item in pool["items"]:
-        key=f'{item["sleeve"]}|{item["industry"]}'
+        key=f'{item["sleeve"]}|{item.get("industryStandard","unknown")}|{item["industry"]}'
         sector_audit[key]=sector_audit.get(key,0)+1
+    concentration={}
+    for sleeve in ("TECH","DEF"):
+        counts=[v for k,v in sector_audit.items() if k.startswith(sleeve+"|")]
+        concentration[sleeve]={"industryCount":len(counts),"maxIndustryCount":max(counts) if counts else 0,
+          "maxIndustrySharePct":round(100*max(counts)/50,2) if counts else None}
+        if sum(counts)!=50 or (counts and max(counts)>20) or len(counts)<3:
+            raise RuntimeError(f"Industry concentration audit failed for {sleeve}: {concentration[sleeve]}")
     report={"version":"independent-100-backtest-v1","status":"RESEARCH_ONLY","poolVersion":pool["version"],"seed":pool["seed"],"asOf":stock["asOf"],
       "universe":{"requested":100,"eligible":len(prepared),"excluded":100-len(prepared),"tech":len(tech),"defensive":len(defensive),"oldPoolOverlap":0},
       "window":{"start":dates[0],"end":dates[-1],"sessions":len(dates)},
-      "strategy":{"variant":VARIANT,"entryExit":"V20 MA10 confirmation; next-session open; separate forced regime/rank exit variants are tested","regime":"588110 MA10 and independent 100-stock breadth must agree; 60/40 thresholds; otherwise sideways cash","rank":"20d/60d momentum 30/70; top 56 percentile within active sleeve","costModel":"base BUY_COST and SELL_COST; original round-12 identity not asserted; this is a new candidate"},
-      "comparisons":{"V20_ALL":base_result,"NEW_CONSENSUS_NO_FORCED_EXIT":candidate,"TECH_ONLY":tech_result,"DEFENSIVE_ONLY":def_result,"EXIT_POLICY_COMPARISON":exit_results},
-      "walkForward":{"method":"chronological 70% discovery / final 30% untouched holdout","discoveryEnd":discovery_dates[-1],"holdoutStart":holdout_dates[0],"holdoutEnd":holdout_dates[-1],"sessions":{"discovery":len(discovery_dates),"holdout":len(holdout_dates)},"costStressMultipliers":[1.0,1.5,2.0]},
+      "strategy":{"variant":VARIANT,"identity":"Exact frozen round-12 reference re-run on the independent 100-stock pool; not a new candidate",
+        "referenceFile":"research/candidate-reference-round12.json","entryExit":"V20 MA10 confirmation; next-session open; baseline exits unchanged",
+        "regime":"588110 MA10 and stock breadth must agree; 60/40 thresholds; disagreement => sideways cash",
+        "rank":"20d/60d momentum 30/70; top 56 percentile of active regime sleeve",
+        "costModel":"BUY_COST 0.126% and SELL_COST 0.176%; includes 0.10% slippage per side; 1x/1.5x/2x stress"},
+      "comparisons":{"V20_ALL":base_result,"ROUND12_FROZEN_REFERENCE":round12_baseline,
+        "TECH_ONLY":tech_result,"DEFENSIVE_ONLY":def_result,"NEW_EXIT_CANDIDATES":exit_results},
+      "walkForward":walk_forward(prepared,labels_by_period,ranks_by_weight,consensus_ranks,filt,dates),
+      "diagnostic70_30":{"discoveryEnd":discovery_dates[-1],"holdoutStart":holdout_dates[0],"holdoutEnd":holdout_dates[-1],
+        "sessions":{"discovery":len(discovery_dates),"holdout":len(holdout_dates)}},
       "discoveryGrid":grid,
-      "sectorClassificationAudit":sector_audit,
+      "sectorClassificationAudit":sector_audit,"industryConcentrationAudit":concentration,
       "regimeAudit":{"588110":regime_audit,"breadth":breadth_audit,"consensus":consensus_audit},
-      "dataAudit":audits,"limitations":["This is a current-universe independent validation, not a survivorship-bias-free historical constituent study","A single selected universe cannot establish future return expectations","Candidate remains research-only until results and data audit are reviewed"]}
+      "dataAudit":{"adjustmentRequest":{"baostockAdjustFlag":"2","label":"前复权","independentlyVerified":False},
+        "stockAudits":audits,"missingSessionMeaning":"Unobserved benchmark sessions are reported but cannot be distinguished between suspensions and data gaps from this payload alone"},
+      "referenceRound12":round12,
+      "limitations":["Current listed-stock universe has survivorship bias; this is not a survivorship-bias-free historical constituent study",
+        "Baostock adjustment flag is a request parameter, not independent proof of returned price adjustment",
+        "Unobserved stock sessions may be suspensions or data gaps and are not independently distinguished",
+        "All candidates remain research-only until independent OOS and cost/risk gates pass"]}
     OUT.write_text(json.dumps(report,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
     print(json.dumps({"status":"PASS","window":report["window"],"comparisons":report["comparisons"]},ensure_ascii=False))
 if __name__=="__main__": main()
