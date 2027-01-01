@@ -9,8 +9,8 @@ ROOT=Path(__file__).resolve().parents[1]
 SEED=20270101
 OLD=json.loads((ROOT/"stock-pool.json").read_text(encoding="utf-8"))
 OLD_CODES={str(x["code"]).zfill(6) for x in OLD["items"]}
-OFFENSIVE=("半导体","元器件","光学光电子","通信设备","软件开发","计算机设备","消费电子","电子化学品","互联网服务","IT服务","游戏","通信服务","自动化设备","专用设备","通用设备","航空装备","电子","光模块","电池")
-DEFENSIVE=("银行","保险","电力","公用事业","煤炭","石油","天然气","港口","航运","铁路","高速公路","交通运输","水务","环保","燃气","能源金属")
+OFFENSIVE=("半导体","元器件","光学光电子","通信设备","软件开发","计算机设备","消费电子","电子化学品","互联网服务","IT服务","游戏","通信服务","电子")
+DEFENSIVE=("银行","保险","电力","公用事业","煤炭开采","石油和天然气开采","石油加工","天然气","港口","水上运输","铁路运输","道路运输","航空运输","高速公路","水务","环保","燃气")
 def norm(v): return str(v).strip()
 def main():
     lg=bs.login()
@@ -44,6 +44,8 @@ def main():
             if ind.error_code=="0" and ind.next():
                 vals=ind.get_row_data()
                 industry=norm(vals[3] if len(vals)>3 else "")
+                # Keep sleeves economically coherent: do not classify generic machinery,
+                # aerospace/transport-equipment manufacturing, or fuel-processing as defensive.
                 if any(k in industry for k in OFFENSIVE): sleeve="TECH"
                 elif any(k in industry for k in DEFENSIVE): sleeve="DEF"
                 else: sleeve=None
@@ -109,7 +111,8 @@ def main():
         for item in data:
             item["history"]=[b for b in item["history"] if b["date"]<=asof]
         poolout={"version":"independent-100-v2","seed":SEED,"asOf":asof,"count":100,"oldPoolCount":len(OLD_CODES),"oldPoolOverlap":0,
-          "industryCandidatesChecked":industry_checked,"selectionMethod":"Seeded random candidate order; industry-balanced 50 TECH + 50 DEF",
+          "industryCandidatesChecked":industry_checked,"selectionMethod":"Seeded random candidate order; industry-balanced 50 TECH + 50 DEF; strict industry keyword whitelist",
+          "classificationRules":{"TECH":list(OFFENSIVE),"DEF":list(DEFENSIVE),"excludedAmbiguous":["通用设备制造业","专用设备制造业","其他运输设备制造业","石油煤炭及其他燃料加工业","能源金属"]},
           "items":[{k:x[k] for k in ("code","name","industry","sleeve")} for x in selected]}
         dataout={"version":"independent-100-data-v2","ok":True,"asOf":asof,"poolCount":100,"valid":len(data),"fresh":len(data),"cached":0,"unavailable":[],"items":data}
         (ROOT/"independent-100-stock-pool.json").write_text(json.dumps(poolout,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
