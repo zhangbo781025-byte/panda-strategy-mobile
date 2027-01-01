@@ -3,7 +3,6 @@
 import json, random, re, sys, time
 from datetime import date
 from pathlib import Path
-import akshare as ak
 import baostock as bs
 
 ROOT=Path(__file__).resolve().parents[1]
@@ -24,7 +23,7 @@ def main():
             code=norm(code); name=norm(name)
             if not code or code[-6:] in OLD_CODES or stock_type!="1" or status!="1": continue
             short=code[-6:]
-            if not re.fullmatch(r"\\d{6}",short) or short.startswith(("4","8")): continue
+            if not re.fullmatch(r"\d{6}",short) or short.startswith(("4","8")): continue
             if "ST" in name.upper() or "退" in name or "*" in name: continue
             if not ipo or ipo>"2022-01-01": continue
             ind=bs.query_stock_industry(code)
