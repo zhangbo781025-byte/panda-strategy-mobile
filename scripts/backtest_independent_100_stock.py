@@ -20,9 +20,9 @@ def make_variant(band, threshold, weight, policy):
     suffix="" if policy=="BASE" else "_"+policy
     return f"ROTATION_CONSENSUS_B{band}_NEUTRAL_CASH_RS{threshold}_W{weight}"+suffix
 
-def walk_forward(prepared, labels_by_period, ranks_by_weight, consensus_ranks, filt, dates, candidate_variants):
-    # Three expanding-window folds. Each OOS block is scored only after its
-    # parameters have been selected on the preceding history.
+def walk_forward(prepared, labels_by_period, ranks_by_weight, consensus_ranks, filt, dates, candidate_variants, filter_functions):
+    # Expanding-window validation. Each fold chooses both indicator filter and
+    # rotation parameters using training dates only; the OOS block is untouched.
     n=len(dates)
     first_test=max(260,int(n*0.50))
     remaining=n-first_test
@@ -30,61 +30,88 @@ def walk_forward(prepared, labels_by_period, ranks_by_weight, consensus_ranks, f
         raise RuntimeError(f"Insufficient history for 3 walk-forward folds: {n} sessions")
     fold_size=remaining//3
     folds=[]
+    original=(base.BUY_COST,base.SELL_COST)
     for fold_no in range(3):
         start=first_test+fold_no*fold_size
         end=n if fold_no==2 else first_test+(fold_no+1)*fold_size
         train_dates=dates[:start]
         test_dates=dates[start:end]
-        # Select among a bounded pre-registered grid using training data only.
-        variants=candidate_variants
+
+        # Rank indicator filters inside this fold's training window only.
+        # Use three pre-registered rotation policies to avoid dependence on
+        # a single exit rule when building the shortlist.
+        filter_probe_variants=[VARIANT,VARIANT+"_EXIT_RANK2",VARIANT+"_EXIT_REGIME_RANK2"]
+        screened=[]
+        for filter_name,filter_fn in filter_functions.items():
+            best=None
+            for probe_variant in filter_probe_variants:
+                m=rot.run_portfolio(prepared,labels_by_period,ranks_by_weight,consensus_ranks,
+                                    filter_fn,probe_variant,train_dates)
+                ann=m.get("annualizedReturnPct"); dd=m.get("maxDrawdownPct")
+                trades=m.get("trades",0); sharpe=m.get("sharpe")
+                if ann is None or dd is None or sharpe is None: continue
+                eligible=ann>0 and dd>=-35 and trades>=8
+                score=(1 if eligible else 0,float(sharpe),float(ann),float(dd),probe_variant,m)
+                if best is None or score[:4]>best[:4]: best=score
+            if best and best[0]==1:
+                screened.append((best[0],best[1],best[2],best[3],filter_name,filter_fn))
+        screened.sort(key=lambda x:(x[0],x[1],x[2],x[3]),reverse=True)
+        shortlisted=[("BASELINE_V20",filt)]+[(x[4],x[5]) for x in screened[:6]]
+
+        # Jointly optimize filter + strategy parameters, strictly on training.
         scored=[]
-        for variant in variants:
-            m=rot.run_portfolio(prepared,labels_by_period,ranks_by_weight,consensus_ranks,filt,variant,train_dates)
-            ann=m.get("annualizedReturnPct")
-            dd=m.get("maxDrawdownPct")
-            trades=m.get("trades",0)
-            sharpe=m.get("sharpe")
-            if ann is None or dd is None or sharpe is None: continue
-            # Pre-registered risk gate: positive training return, drawdown no worse
-            # than 35%, and at least 8 completed trades; rank by Sharpe within gate.
-            eligible=ann>0 and dd>=-35 and trades>=8
-            scored.append((1 if eligible else 0,float(sharpe),float(ann),float(dd),variant,m))
-        if not scored:
-            selected=None
-        else:
-            selected=max(scored,key=lambda x:(x[0],x[1],x[2],x[3]))
-        baseline=rot.run_portfolio(prepared,labels_by_period,ranks_by_weight,consensus_ranks,filt,VARIANT,test_dates)
+        for filter_name,filter_fn in shortlisted:
+            for variant in candidate_variants:
+                m=rot.run_portfolio(prepared,labels_by_period,ranks_by_weight,consensus_ranks,
+                                    filter_fn,variant,train_dates)
+                ann=m.get("annualizedReturnPct"); dd=m.get("maxDrawdownPct")
+                trades=m.get("trades",0); sharpe=m.get("sharpe")
+                if ann is None or dd is None or sharpe is None: continue
+                eligible=ann>0 and dd>=-35 and trades>=8
+                scored.append((1 if eligible else 0,float(sharpe),float(ann),float(dd),
+                               variant,filter_name,filter_fn,m))
+        selected=max(scored,key=lambda x:(x[0],x[1],x[2],x[3])) if scored else None
+
+        baseline=rot.run_portfolio(prepared,labels_by_period,ranks_by_weight,consensus_ranks,
+                                   filt,VARIANT,test_dates)
         baseline_stress=[]
-        original=(base.BUY_COST,base.SELL_COST)
         for mult in (1.0,1.5,2.0):
             base.BUY_COST=original[0]*mult; base.SELL_COST=original[1]*mult
-            baseline_stress.append({"costMultiplier":mult,**rot.run_portfolio(prepared,labels_by_period,ranks_by_weight,consensus_ranks,filt,VARIANT,test_dates)})
+            baseline_stress.append({"costMultiplier":mult,**rot.run_portfolio(
+                prepared,labels_by_period,ranks_by_weight,consensus_ranks,filt,VARIANT,test_dates)})
         base.BUY_COST,base.SELL_COST=original
+
         if selected:
-            variant=selected[4]
-            oos=rot.run_portfolio(prepared,labels_by_period,ranks_by_weight,consensus_ranks,filt,variant,test_dates)
+            variant=selected[4]; selected_filter_name=selected[5]; selected_filter=selected[6]
+            oos=rot.run_portfolio(prepared,labels_by_period,ranks_by_weight,consensus_ranks,
+                                  selected_filter,variant,test_dates)
             stress=[]
-            original=(base.BUY_COST,base.SELL_COST)
             for mult in (1.0,1.5,2.0):
                 base.BUY_COST=original[0]*mult; base.SELL_COST=original[1]*mult
-                stress.append({"costMultiplier":mult,**rot.run_portfolio(prepared,labels_by_period,ranks_by_weight,consensus_ranks,filt,variant,test_dates)})
+                stress.append({"costMultiplier":mult,**rot.run_portfolio(
+                    prepared,labels_by_period,ranks_by_weight,consensus_ranks,
+                    selected_filter,variant,test_dates)})
             base.BUY_COST,base.SELL_COST=original
-            train_metrics=selected[5]
+            train_metrics=selected[7]
         else:
-            variant=None; oos=None; stress=[]; train_metrics=None
+            variant=None; selected_filter_name=None; oos=None; stress=[]; train_metrics=None
         stress_2x=next((x for x in stress if x["costMultiplier"]==2.0),None)
         oos_gate=bool(selected and selected[0]==1 and oos and
           oos.get("annualizedReturnPct",0)>0 and oos.get("maxDrawdownPct",-100)>=-35 and
           oos.get("trades",0)>=3 and stress_2x and stress_2x.get("annualizedReturnPct",0)>0)
         folds.append({"fold":fold_no+1,"trainStart":train_dates[0],"trainEnd":train_dates[-1],
           "oosStart":test_dates[0],"oosEnd":test_dates[-1],"selectedVariant":variant,
-          "selectedTrainingGatePassed":bool(selected and selected[0]==1),"selectedOOSGatePassed":oos_gate,
-          "trainingMetrics":train_metrics,"selectedOOS":oos,"selectedOOSCostStress":stress,
+          "selectedFilter":selected_filter_name,
+          "trainingFilterShortlist":[x[4] for x in screened[:6]],
+          "selectedTrainingGatePassed":bool(selected and selected[0]==1),
+          "selectedOOSGatePassed":oos_gate,"trainingMetrics":train_metrics,
+          "selectedOOS":oos,"selectedOOSCostStress":stress,
           "round12ReferenceOOS":baseline,"round12ReferenceOOSCostStress":baseline_stress})
+    base.BUY_COST,base.SELL_COST=original
     overall_gate=all(x["selectedOOSGatePassed"] for x in folds)
-    return {"method":"3 expanding-window folds; each fold selects on prior history only; OOS blocks are sequential and non-overlapping; each fold starts in cash",
+    return {"method":"3 expanding-window folds; each fold selects indicator filter and rotation parameters on prior history only; OOS blocks are sequential and non-overlapping; each fold starts in cash",
       "initialTrainingSessions":first_test,"folds":folds,"overallOOSGatePassed":overall_gate,
-      "selectionRule":"Maximize training Sharpe among variants with positive annualized return, max drawdown >= -35%, and >=8 trades; OOS gate additionally requires positive annualized return, max drawdown >= -35%, at least 3 trades, and positive annualized return at 2x transaction cost",
+      "selectionRule":"Within each training fold, shortlist up to six indicator filters using only training performance, then jointly select filter and rotation variant by Sharpe among positive-return candidates with max drawdown >= -35% and >=8 trades; OOS gate additionally requires positive annualized return, max drawdown >= -35%, at least 3 trades, and positive annualized return at 2x transaction cost",
       "costStressMultipliers":[1.0,1.5,2.0]}
 
 def rank_days(prepared, labels, weight):
@@ -356,7 +383,7 @@ def main():
         "costModel":"BUY_COST 0.126% and SELL_COST 0.176%; includes 0.10% slippage per side; 1x/1.5x/2x stress"},
       "comparisons":{"V20_ALL":base_result,"ROUND12_FROZEN_REFERENCE":round12_baseline,
         "TECH_ONLY":tech_result,"DEFENSIVE_ONLY":def_result,"NEW_EXIT_CANDIDATES":exit_results},
-      "walkForward":walk_forward(prepared,labels_by_period,ranks_by_weight,consensus_ranks,filt,dates,candidate_variants),
+      "walkForward":walk_forward(prepared,labels_by_period,ranks_by_weight,consensus_ranks,filt,dates,candidate_variants,filter_functions),
       "diagnostic70_30":{"discoveryEnd":discovery_dates[-1],"holdoutStart":holdout_dates[0],"holdoutEnd":holdout_dates[-1],
         "sessions":{"discovery":len(discovery_dates),"holdout":len(holdout_dates)}},
       "multiIndicatorSearch":multi_indicator_search,
