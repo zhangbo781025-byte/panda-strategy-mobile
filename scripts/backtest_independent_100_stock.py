@@ -139,6 +139,30 @@ def main():
     prepared={}; audits=[]
     for item in stock["items"]:
         code=item["code"]; bars=sorted(item["history"],key=lambda x:x["date"])
+        raw_map=raw_by_code.get(str(code).zfill(6),{})
+        raw_start=min(raw_map) if raw_map else None
+        suspended_dates=[]
+        if not raw_map:
+            raise RuntimeError(f"{code}: no independent raw-price history")
+        # BaoStock emits synthetic carry-forward OHLC rows on suspension days.
+        # They are not executable bars and must not feed indicators or fills.
+        tradable_bars=[]
+        for bar in bars:
+            d=rot.date(bar["date"])
+            raw_bar=raw_map.get(d)
+            if raw_start and d>=raw_start and raw_bar is None:
+                raise RuntimeError(f"{code} {d}: raw trading-status record missing")
+            if raw_bar is not None and str(raw_bar.get("tradestatus","")).strip()!="1":
+                suspended_dates.append(d)
+                continue
+            if raw_bar is not None:
+                try:
+                    if float(raw_bar.get("volume") or 0)<=0:
+                        raise RuntimeError(f"{code} {d}: tradestatus=1 but raw volume is not positive")
+                except (TypeError,ValueError):
+                    raise RuntimeError(f"{code} {d}: invalid raw volume")
+            tradable_bars.append(bar)
+        bars=tradable_bars
         reasons=[]
         if item.get("adjustment")!="前复权": reasons.append("not_forward_adjusted")
         if len(bars)<260: reasons.append("history_below_260")
@@ -158,7 +182,6 @@ def main():
             r20=(closes[i]/closes[i-20]-1)*100 if i>=20 else None
             r60=(closes[i]/closes[i-60]-1)*100 if i>=60 else None
             bydate[d]={"row":row,"r20":r20,"r60":r60,"trend":bool(row.get("ma20") and row.get("ma60") and row["close"]>row["ma20"]>row["ma60"])}
-        raw_map=raw_by_code.get(str(code).zfill(6),{})
         observed_dates={rot.date(x["date"]) for x in rows if ref_start <= rot.date(x["date"]) <= ref_end}
         missing_raw=sorted(observed_dates-set(raw_map))
         if missing_raw:
@@ -170,13 +193,18 @@ def main():
           "prevClose":{rot.date(rows[i]["date"]):float(rows[i-1]["close"]) if i else None for i in range(len(rows))},
           "prevDate":{rot.date(rows[i]["date"]):rot.date(rows[i-1]["date"]) if i else None for i in range(len(rows))},
           "rawByDate":raw_map}
-        aligned=[d for d in benchmark_dates if rows[0]["date"]<=d<=rows[-1]["date"]]
+        aligned=[d for d in benchmark_dates if ref_start<=d<=ref_end]
         missing=[d for d in aligned if d not in observed_dates]
+        suspended_benchmark=[d for d in missing if d in raw_map and str(raw_map[d].get("tradestatus","")).strip()!="1"]
+        unexplained_missing=[d for d in missing if d not in suspended_benchmark]
         audits.append({"code":code,"status":"ELIGIBLE","bars":len(rows),"sleeve":item["sleeve"],
           "industry":item.get("industry"),"industryStandard":item.get("industryStandard"),
+          "suspendedRowsRemoved":len(suspended_dates),
           "benchmarkSessions":len(aligned),"unobservedBenchmarkSessions":len(missing),
+          "confirmedSuspensionSessions":len(suspended_benchmark),
+          "unexplainedMissingSessions":len(unexplained_missing),
           "unobservedSessionPct":round(100*len(missing)/len(aligned),2) if aligned else None,
-          "gapInterpretation":"unobserved sessions may be suspensions or data gaps; not independently distinguished"})
+          "gapInterpretation":"raw tradestatus=0 sessions are removed; remaining gaps require review"})
     if len(prepared)!=100: raise RuntimeError(f"Only {len(prepared)}/100 histories passed; independent comparison blocked")
     # Build independent, point-in-time breadth consensus and ranks for each tested band.
     breadth_audits={}; consensus_audits={}; labels_by_period={10:labels10}; consensus_ranks={}
