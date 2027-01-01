@@ -322,8 +322,8 @@ def sina_akshare(code, listing_date):
     import akshare as ak
     symbol=("sh" if code.startswith(("5","6","9")) else "sz")+code
     start=dt.date.fromisoformat(listing_date); today=dt.date.today()
-    df=ak.stock_zh_a_daily(symbol=symbol,start_date=start.strftime("%Y%m%d"),
-                           end_date=today.strftime("%Y%m%d"),adjust="qfq")
+    df=ak.stock_zh_a_hist_sina(symbol=symbol,start_date=start.strftime("%Y%m%d"),
+                               end_date=today.strftime("%Y%m%d"),adjust="qfq")
     if df is None or df.empty: raise RuntimeError("新浪单次全历史返回空数据")
     aliases={"date":"date","日期":"date","open":"open","开盘":"open","high":"high","最高":"high",
              "low":"low","最低":"low","close":"close","收盘":"close","volume":"volume",
