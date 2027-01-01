@@ -149,7 +149,10 @@ def main():
     items,audit=engine.prepare_stock_research_universe(stock)
     if not audit.get("passed") or len(items)<50:
         raise RuntimeError("Universe quality gate failed: "+json.dumps(audit,ensure_ascii=False))
-    broad_code,broad,source=engine.fetch_broad_market_index([x.get("date") for x in stock.get("marketVane",[])])
+    # Align broad index to stock histories; marketVane is a legacy, independently stale series.
+    expected_market_dates=sorted({engine.normalize_market_date(bar.get("date"))
+        for item in items for bar in (item.get("history") or []) if bar.get("date")})
+    broad_code,broad,source=engine.fetch_broad_market_index(expected_market_dates)
     regimes=ind.market_regimes(broad)
     families=("volume_surge","turnover_surge","rsi14","kdj","macd","volume_rsi","volume_macd",
       "turnover_rsi","kdj_macd","volume_turnover_macd","volume_surge_1_2","volume_surge_2_0",
