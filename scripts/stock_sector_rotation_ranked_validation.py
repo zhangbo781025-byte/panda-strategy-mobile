@@ -54,11 +54,29 @@ def main():
     labels,regime_audit=make_regimes(etf); filt=base.V20_FILTERS[V20]
     original=(base.BUY_COST,base.SELL_COST)
     # Build all stock rows and raw V20 entry signals before cross-sectional ranking.
-    prepared={}; candidate_scores={}
+    prepared={}; candidate_scores={}; data_audit=[]
+    target=stock.get("asOf")
     for item in items:
         code=str(item["code"]); bars=sorted(item.get("history") or [],key=lambda x:date(x.get("date")))
-        if item.get("adjustment")!="前复权" or item.get("dataStatus") or len(bars)<260: continue
+        dates0=[date(x.get("date")) for x in bars]
+        reasons=[]
+        if item.get("adjustment")!="前复权": reasons.append("not_forward_adjusted")
+        if item.get("dataStatus"): reasons.append("cached_or_degraded_data")
+        if len(bars)<260: reasons.append("history_below_260_sessions")
+        if not dates0 or dates0[-1]!=target: reasons.append("not_current_common_session")
+        if len(set(dates0))!=len(dates0) or dates0!=sorted(dates0): reasons.append("duplicate_or_unsorted_dates")
+        for bar in bars:
+            try:
+                op,hi,lo,cl=(float(bar[k]) for k in ("open","high","low","close"))
+                if min(op,hi,lo,cl)<=0 or hi<max(op,cl,lo) or lo>min(op,cl,hi):
+                    raise ValueError("invalid_ohlc")
+            except Exception:
+                reasons.append("invalid_ohlc"); break
+        if reasons:
+            data_audit.append({"code":code,"status":"EXCLUDED","bars":len(bars),"reasons":sorted(set(reasons))})
+            continue
         rows,_,_=study.build_rows(bars); buy,sell=base.build_trade_signals(rows)
+        data_audit.append({"code":code,"status":"ELIGIBLE","bars":len(rows),"reasons":[]})
         closes=[float(x["close"]) for x in bars]
         bydate={}
         for i,row in enumerate(rows):
@@ -117,11 +135,12 @@ def main():
     for v in variants:
         for cost in COSTS:
             results.append({"variant":v,"costMultiplier":cost,**{fold:agg(buckets[(v,cost,fold)],fold) for fold in ("full","inSample","outOfSample")}})
-    report={"version":"stock-sector-rotation-ranked-validation.1","generatedAt":dt.datetime.now(dt.timezone.utc).isoformat(),"dataAsOf":stock.get("asOf"),
-      "universe":{"requested":88,"eligible":eligible,"errors":len(errors),"tech":len(TECH),"defensive":len(DEF),"other":len(universe-TECH-DEF)},
+    eligible_codes=set(prepared)
+    report={"version":"stock-sector-rotation-ranked-validation.2","generatedAt":dt.datetime.now(dt.timezone.utc).isoformat(),"dataAsOf":stock.get("asOf"),
+      "universe":{"requested":88,"eligible":eligible,"excluded":88-eligible,"errors":len(errors),"tech":len(eligible_codes&TECH),"defensive":len(eligible_codes&DEF),"other":len(eligible_codes-TECH-DEF)},
       "marketRegimes":regime_audit,"method":{"entry":"V20 MA10 confirmation and original exits; next-session open execution","rotation":"BULL permits technology, BEAR permits defensive, SIDEWAYS permits all; new entries only","crossSectionalRank":"Among same-day V20 entry candidates allowed by the regime, rank 45% 20-day + 55% 60-day momentum; trend confirmation breaks ties; no future data","variants":variants,"thresholds":list(THRESHOLDS),"walkForward":"Per-stock chronological 70% IS / 30% OOS; selection based on IS only","costMultipliers":list(COSTS),"aggregation":"Cross-stock median; not pooled portfolio; research only","limitations":["Current selected-stock universe survivorship bias","Sector membership is fixed by current classification","Momentum ranks are within daily entry candidates, not a live investable pooled portfolio"]},
-      "results":results,"errors":errors,"stockAudit":audit,"status":"RESEARCH_ONLY"}
+      "results":results,"errors":errors,"stockAudit":data_audit,"calculationAudit":audit,"status":"RESEARCH_ONLY"}
     OUT.write_text(json.dumps(report,ensure_ascii=False,indent=2)+"\n")
     print(json.dumps({"universe":report["universe"],"marketRegimes":regime_audit,"results":results},ensure_ascii=False),flush=True)
-    if eligible<80 or errors: raise RuntimeError("88只池回测覆盖不足或有计算错误")
+    if eligible<70 or errors: raise RuntimeError("严格OHLC认证后有效股票不足70只或存在计算错误")
 if __name__=="__main__":main()
