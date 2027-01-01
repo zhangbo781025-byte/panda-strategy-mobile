@@ -88,8 +88,8 @@ def run_portfolio(prepared, labels_by_period, ranks, filt, variant, dates):
             else: allowed=(neutral or state=="BULL" and sector=="TECH" or state=="BEAR" and sector=="DEF")
             rk=ranks.get((code,date(day)))
             if not allowed: continue
-            if variant in ("ROTATION_MA10_RS40","ROTATION_MA10_RS60"):
-                threshold=0.40 if variant.endswith("RS40") else 0.60
+            if variant in ("ROTATION_MA10_RS25","ROTATION_MA10_RS40","ROTATION_MA10_RS50","ROTATION_MA10_RS60","ROTATION_MA10_RS75"):
+                threshold={"ROTATION_MA10_RS25":0.25,"ROTATION_MA10_RS40":0.40,"ROTATION_MA10_RS50":0.50,"ROTATION_MA10_RS60":0.60,"ROTATION_MA10_RS75":0.75}[variant]
                 if not rk or rk["rankPct"]>threshold: continue
                 candidates.append((rk["rankPct"],-(rk["score"] or -999),code,signal))
             else:
@@ -183,17 +183,17 @@ def main():
         prepared[code]={"rows":rows,"buy":buy,"sell":sell,"bydate":bydate,"sector":"TECH" if code in TECH else "DEF" if code in DEF else "OTHER"}
         prev_close_bydate={date(rows[i]["date"]):float(rows[i-1]["close"]) if i>0 else None for i in range(len(rows))}
         prepared[code]["prevClose"]=prev_close_bydate
-        for day,cands in buy.items():
-            d=date(day)
-            signal_day=date(cands[0]["date"])
+        # Rank every eligible member of the active sector universe each day,
+        # not only stocks that happened to trigger an entry on that day.
+        for i in range(1,len(rows)):
+            signal_day=date(rows[i-1]["date"]); execution_day=date(rows[i]["date"])
             state=labels.get(signal_day,"UNKNOWN")
-            feat=bydate.get(signal_day)
-            if not feat or feat["score"] is None: continue
             sector=prepared[code]["sector"]
             allowed=(state=="SIDEWAYS" or state=="BULL" and sector=="TECH" or state=="BEAR" and sector=="DEF")
-            if allowed:
-                candidate_scores.setdefault(d,[]).append((code,feat["score"],feat["trend"],state))
-    # Daily percentile rank among eligible, signal-triggered stocks; same-day ranks only.
+            feat=bydate.get(signal_day)
+            if allowed and feat and feat["score"] is not None:
+                candidate_scores.setdefault(execution_day,[]).append((code,feat["score"],feat["trend"],state))
+    # Daily percentile rank across all eligible stocks in the currently allowed sector sleeve.
     ranks={}
     for d,vals in candidate_scores.items():
         ordered=sorted(vals,key=lambda x:(x[2],x[1]),reverse=True)
@@ -202,7 +202,7 @@ def main():
             ranks[(code,d)]={"rankPct":(i+1)/n,"score":score,"trend":trend,"state":state,"universe":n}
     variants=["V20_ALL","ROTATION_GATE","ROTATION_RS_TOP25","ROTATION_RS_TOP40","ROTATION_RS_TOP60","ROTATION_RS_TREND_TOP40"]
     portfolio_variants=["V20_ALL","ROTATION_GATE","ROTATION_MA20_GATE","ROTATION_MA50_GATE",
-      "ROTATION_MA10_RS40","ROTATION_MA10_RS60","ROTATION_MA10_NEUTRAL_CASH","ROTATION_MA10_NEUTRAL_TECHDEF"]
+      "ROTATION_MA10_RS25","ROTATION_MA10_RS40","ROTATION_MA10_RS50","ROTATION_MA10_RS60","ROTATION_MA10_RS75","ROTATION_MA10_NEUTRAL_CASH","ROTATION_MA10_NEUTRAL_TECHDEF"]
     buckets={(v,c,"full"):[] for v in variants for c in COSTS}
     audit=[]; eligible=0; errors=[]
     for code,p in prepared.items():
@@ -241,9 +241,9 @@ def main():
     shared_start=max(min(x) for x in labels_by_period.values() if x)
     common_dates=sorted({d for p in prepared.values() for d in p["bydate"] if d in all_label_dates and d>=shared_start})
     portfolio_results=[{"variant":v,"portfolio":run_portfolio(prepared,labels_by_period,ranks,filt,v,common_dates)} for v in portfolio_variants]
-    report={"version":"stock-sector-rotation-multiround.1","generatedAt":dt.datetime.now(dt.timezone.utc).isoformat(),"dataAsOf":stock.get("asOf"),
+    report={"version":"stock-sector-rotation-multiround.2","generatedAt":dt.datetime.now(dt.timezone.utc).isoformat(),"dataAsOf":stock.get("asOf"),
       "universe":{"requested":88,"eligible":eligible,"excluded":88-eligible,"errors":len(errors),"tech":len(eligible_codes&TECH),"defensive":len(eligible_codes&DEF),"other":len(eligible_codes-TECH-DEF)},
-      "marketRegimes":regime_audit,"method":{"entry":"V20 MA10 confirmation and original exits; next-session open execution","rotation":"588110 only: compare two consecutive closes with MA10/MA20/MA50 respectively; BULL permits TECH, BEAR permits DEF; compare MA10 neutral-state variants: all sectors, cash, or TECH+DEF; signal-day close, next-session open execution","crossSectionalRank":"Among same-day V20 entry candidates allowed by the regime, rank 45% 20-day + 55% 60-day momentum; trend confirmation breaks ties; no future data","variants":portfolio_variants,"stockLevelVariants":variants,"thresholds":list(THRESHOLDS),"rounds":["MA10 regime baseline","MA20 regime threshold","MA50 regime threshold","MA10 plus cross-sectional momentum top40/top60","MA10 neutral all/cash/tech+defensive"],"selectionTiming":"All market state and momentum ranks use the confirmed signal-day close; next-session open execution; no future execution-day close is used","costModel":"Normal transaction cost only; buy and sell costs use the existing base configuration","aggregation":"Cross-stock median plus four-slot equal-capital portfolio on the common 588110 history window; research only","limitations":["Current selected-stock universe survivorship bias","Sector membership is fixed by current classification","Momentum ranks are within daily entry candidates, not a live investable pooled portfolio"]},
+      "marketRegimes":regime_audit,"method":{"entry":"V20 MA10 confirmation and original exits; next-session open execution","rotation":"588110 only: compare two consecutive closes with MA10/MA20/MA50 respectively; BULL permits TECH, BEAR permits DEF; compare MA10 neutral-state variants: all sectors, cash, or TECH+DEF; signal-day close, next-session open execution","crossSectionalRank":"Rank the full eligible TECH sleeve in BULL or DEF sleeve in BEAR each day using 45% 20-day + 55% 60-day momentum; trend confirmation breaks ties; apply the percentile filter only to MA10-confirmed entry signals; no future data","variants":portfolio_variants,"stockLevelVariants":variants,"thresholds":list(THRESHOLDS),"rounds":["MA10 regime baseline","MA20 regime threshold","MA50 regime threshold","MA10 plus full-sleeve cross-sectional momentum top25/top40/top50/top60/top75","MA10 neutral all/cash/tech+defensive"],"selectionTiming":"All market state and momentum ranks use the confirmed signal-day close; next-session open execution; no future execution-day close is used","costModel":"Normal transaction cost only; buy and sell costs use the existing base configuration","aggregation":"Cross-stock median plus four-slot equal-capital portfolio on the common 588110 history window; research only","limitations":["Current selected-stock universe survivorship bias","Sector membership is fixed by current classification","Momentum ranks are within daily entry candidates, not a live investable pooled portfolio"]},
       "results":results,"portfolioResults":portfolio_results,"errors":errors,"stockAudit":data_audit,"calculationAudit":audit,"status":"RESEARCH_ONLY"}
     OUT.write_text(json.dumps(report,ensure_ascii=False,indent=2)+"\n")
     print(json.dumps({"universe":report["universe"],"marketRegimes":regime_audit,"results":results,"portfolioResults":portfolio_results},ensure_ascii=False),flush=True)
