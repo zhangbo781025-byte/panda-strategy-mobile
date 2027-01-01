@@ -1,44 +1,44 @@
 {
   "version": "stock-sector-rotation-multiround.12",
-  "generatedAt": "2027-01-01T08:23:32.717936+00:00",
-  "dataAsOf": "2026-12-30",
+  "generatedAt": "2027-01-01T11:26:53.257555+00:00",
+  "dataAsOf": "2026-12-31",
   "universe": {
     "requested": 88,
-    "eligible": 76,
-    "excluded": 12,
+    "eligible": 88,
+    "excluded": 0,
     "errors": 0,
-    "tech": 30,
-    "defensive": 39,
-    "other": 7
+    "tech": 33,
+    "defensive": 47,
+    "other": 8
   },
   "marketRegimes": {
     "ma10": {
-      "bars": 807,
+      "bars": 808,
       "start": "2023-08-31",
-      "end": "2026-12-30",
+      "end": "2026-12-31",
       "days": {
         "BULL": 343,
-        "BEAR": 330,
+        "BEAR": 331,
         "SIDEWAYS": 124
       }
     },
     "ma20": {
-      "bars": 807,
+      "bars": 808,
       "start": "2023-08-31",
-      "end": "2026-12-30",
+      "end": "2026-12-31",
       "days": {
         "BULL": 365,
-        "BEAR": 332,
+        "BEAR": 333,
         "SIDEWAYS": 90
       }
     },
     "ma50": {
-      "bars": 807,
+      "bars": 808,
       "start": "2023-08-31",
-      "end": "2026-12-30",
+      "end": "2026-12-31",
       "days": {
         "BULL": 388,
-        "BEAR": 314,
+        "BEAR": 315,
         "SIDEWAYS": 55
       }
     },
@@ -47,116 +47,116 @@
       "bullThreshold": 0.6,
       "bearThreshold": 0.4,
       "minCoverage": 70,
-      "days": 1196,
-      "start": "2022-01-24",
-      "end": "2026-12-30",
-      "bull": 233,
-      "bear": 245,
-      "sideways": 717
+      "days": 1774,
+      "start": "2019-09-06",
+      "end": "2026-12-31",
+      "bull": 349,
+      "bear": 388,
+      "sideways": 1036
     },
     "588110_plus_breadth_consensus_55": {
       "basis": "588110 MA10 and stock breadth must agree; disagreement maps to SIDEWAYS",
-      "days": 797,
+      "days": 798,
       "start": "2023-09-14",
-      "end": "2026-12-30",
-      "bull": 154,
-      "bear": 151,
-      "sideways": 492,
+      "end": "2026-12-31",
+      "bull": 148,
+      "bear": 139,
+      "sideways": 511,
       "breadth": {
         "basis": "share of eligible stocks closing above own MA10",
         "bullThreshold": 0.55,
         "bearThreshold": 0.45,
         "minCoverage": 70,
-        "days": 1196,
-        "start": "2022-01-24",
-        "end": "2026-12-30",
-        "bull": 329,
-        "bear": 353,
-        "sideways": 513
+        "days": 1774,
+        "start": "2019-09-06",
+        "end": "2026-12-31",
+        "bull": 490,
+        "bear": 552,
+        "sideways": 731
       }
     },
     "588110_plus_breadth_consensus_58": {
       "basis": "588110 MA10 and stock breadth must agree; disagreement maps to SIDEWAYS",
-      "days": 797,
+      "days": 798,
       "start": "2023-09-14",
-      "end": "2026-12-30",
-      "bull": 118,
-      "bear": 115,
-      "sideways": 564,
+      "end": "2026-12-31",
+      "bull": 113,
+      "bear": 117,
+      "sideways": 568,
       "breadth": {
         "basis": "share of eligible stocks closing above own MA10",
         "bullThreshold": 0.58,
         "bearThreshold": 0.42,
         "minCoverage": 70,
-        "days": 1196,
-        "start": "2022-01-24",
-        "end": "2026-12-30",
-        "bull": 256,
-        "bear": 276,
-        "sideways": 663
+        "days": 1774,
+        "start": "2019-09-06",
+        "end": "2026-12-31",
+        "bull": 394,
+        "bear": 451,
+        "sideways": 928
       }
     },
     "588110_plus_breadth_consensus_60": {
       "basis": "588110 MA10 and stock breadth must agree; disagreement maps to SIDEWAYS",
-      "days": 797,
+      "days": 798,
       "start": "2023-09-14",
-      "end": "2026-12-30",
-      "bull": 108,
-      "bear": 104,
-      "sideways": 585,
+      "end": "2026-12-31",
+      "bull": 96,
+      "bear": 101,
+      "sideways": 601,
       "breadth": {
         "basis": "share of eligible stocks closing above own MA10",
         "bullThreshold": 0.6,
         "bearThreshold": 0.4,
         "minCoverage": 70,
-        "days": 1196,
-        "start": "2022-01-24",
-        "end": "2026-12-30",
-        "bull": 233,
-        "bear": 245,
-        "sideways": 717
+        "days": 1774,
+        "start": "2019-09-06",
+        "end": "2026-12-31",
+        "bull": 349,
+        "bear": 388,
+        "sideways": 1036
       }
     },
     "588110_plus_breadth_consensus_62": {
       "basis": "588110 MA10 and stock breadth must agree; disagreement maps to SIDEWAYS",
-      "days": 797,
+      "days": 798,
       "start": "2023-09-14",
-      "end": "2026-12-30",
-      "bull": 90,
-      "bear": 92,
-      "sideways": 615,
+      "end": "2026-12-31",
+      "bull": 89,
+      "bear": 90,
+      "sideways": 619,
       "breadth": {
         "basis": "share of eligible stocks closing above own MA10",
         "bullThreshold": 0.62,
         "bearThreshold": 0.38,
         "minCoverage": 70,
-        "days": 1196,
-        "start": "2022-01-24",
-        "end": "2026-12-30",
-        "bull": 186,
-        "bear": 200,
-        "sideways": 809
+        "days": 1774,
+        "start": "2019-09-06",
+        "end": "2026-12-31",
+        "bull": 303,
+        "bear": 333,
+        "sideways": 1137
       }
     },
     "588110_plus_breadth_consensus_65": {
       "basis": "588110 MA10 and stock breadth must agree; disagreement maps to SIDEWAYS",
-      "days": 797,
+      "days": 798,
       "start": "2023-09-14",
-      "end": "2026-12-30",
-      "bull": 72,
-      "bear": 79,
-      "sideways": 646,
+      "end": "2026-12-31",
+      "bull": 69,
+      "bear": 75,
+      "sideways": 654,
       "breadth": {
         "basis": "share of eligible stocks closing above own MA10",
         "bullThreshold": 0.65,
         "bearThreshold": 0.35,
         "minCoverage": 70,
-        "days": 1196,
-        "start": "2022-01-24",
-        "end": "2026-12-30",
-        "bull": 143,
-        "bear": 162,
-        "sideways": 890
+        "days": 1774,
+        "start": "2019-09-06",
+        "end": "2026-12-31",
+        "bull": 239,
+        "bear": 272,
+        "sideways": 1262
       }
     }
   },
@@ -355,38 +355,38 @@
       "variant": "V20_ALL",
       "costMultiplier": 1.0,
       "full": {
-        "stocks": 76,
-        "trades": 9044,
-        "median_totalReturnPct": 30.91,
-        "median_annualizedReturnPct": 3.58,
-        "median_maxDrawdownPct": -58.505,
-        "median_sharpe": 0.274,
-        "median_winRatePct": 35.545
+        "stocks": 88,
+        "trades": 11064,
+        "median_totalReturnPct": 23.74,
+        "median_annualizedReturnPct": 2.22,
+        "median_maxDrawdownPct": -57.625,
+        "median_sharpe": 0.218,
+        "median_winRatePct": 35.56
       }
     },
     {
       "variant": "ROTATION_GATE",
       "costMultiplier": 1.0,
       "full": {
-        "stocks": 76,
-        "trades": 1259,
-        "median_totalReturnPct": 15.255,
-        "median_annualizedReturnPct": 0.85,
-        "median_maxDrawdownPct": -25.815,
-        "median_sharpe": 0.183,
-        "median_winRatePct": 38.46
+        "stocks": 88,
+        "trades": 1449,
+        "median_totalReturnPct": 12.35,
+        "median_annualizedReturnPct": 0.665,
+        "median_maxDrawdownPct": -24.96,
+        "median_sharpe": 0.162,
+        "median_winRatePct": 38.675
       }
     },
     {
       "variant": "ROTATION_RS_TOP25",
       "costMultiplier": 1.0,
       "full": {
-        "stocks": 76,
-        "trades": 322,
+        "stocks": 88,
+        "trades": 381,
         "median_totalReturnPct": 0.0,
         "median_annualizedReturnPct": 0.0,
-        "median_maxDrawdownPct": -12.63,
-        "median_sharpe": 0.019,
+        "median_maxDrawdownPct": -12.53,
+        "median_sharpe": -0.012,
         "median_winRatePct": 33.33
       }
     },
@@ -394,38 +394,38 @@
       "variant": "ROTATION_RS_TOP40",
       "costMultiplier": 1.0,
       "full": {
-        "stocks": 76,
-        "trades": 540,
-        "median_totalReturnPct": 2.71,
-        "median_annualizedReturnPct": 0.215,
-        "median_maxDrawdownPct": -15.905,
-        "median_sharpe": 0.079,
-        "median_winRatePct": 35.415
+        "stocks": 88,
+        "trades": 610,
+        "median_totalReturnPct": 0.345,
+        "median_annualizedReturnPct": 0.045,
+        "median_maxDrawdownPct": -15.035,
+        "median_sharpe": 0.048,
+        "median_winRatePct": 37.5
       }
     },
     {
       "variant": "ROTATION_RS_TOP60",
       "costMultiplier": 1.0,
       "full": {
-        "stocks": 76,
-        "trades": 803,
-        "median_totalReturnPct": 8.065,
-        "median_annualizedReturnPct": 0.5,
-        "median_maxDrawdownPct": -20.955,
-        "median_sharpe": 0.118,
-        "median_winRatePct": 37.17
+        "stocks": 88,
+        "trades": 917,
+        "median_totalReturnPct": 8.585,
+        "median_annualizedReturnPct": 0.44,
+        "median_maxDrawdownPct": -19.97,
+        "median_sharpe": 0.142,
+        "median_winRatePct": 40.0
       }
     },
     {
       "variant": "ROTATION_RS_TREND_TOP40",
       "costMultiplier": 1.0,
       "full": {
-        "stocks": 76,
-        "trades": 437,
-        "median_totalReturnPct": 2.875,
-        "median_annualizedReturnPct": 0.18,
-        "median_maxDrawdownPct": -13.715,
-        "median_sharpe": 0.075,
+        "stocks": 88,
+        "trades": 495,
+        "median_totalReturnPct": 3.23,
+        "median_annualizedReturnPct": 0.155,
+        "median_maxDrawdownPct": -13.815,
+        "median_sharpe": 0.076,
         "median_winRatePct": 40.0
       }
     }
@@ -434,2938 +434,2788 @@
     {
       "variant": "V20_ALL",
       "portfolio": {
-        "totalReturnPct": 218.19,
-        "annualizedReturnPct": 47.08,
-        "maxDrawdownPct": -27.77,
-        "sharpe": 1.339,
-        "trades": 273,
-        "winRatePct": 39.56,
-        "profitFactor": 1.763,
+        "totalReturnPct": 163.07,
+        "annualizedReturnPct": 37.99,
+        "maxDrawdownPct": -30.32,
+        "sharpe": 1.194,
+        "trades": 281,
+        "winRatePct": 37.72,
+        "profitFactor": 1.633,
         "portfolioSlots": 4,
         "dateStart": "2023-11-17",
-        "dateEnd": "2026-12-30",
-        "buyFeesPctInitial": 17.4982,
-        "sellFeesPctInitial": 24.9006,
-        "totalFeesPctInitial": 42.3989
+        "dateEnd": "2026-12-31",
+        "buyFeesPctInitial": 16.3253,
+        "sellFeesPctInitial": 23.1601,
+        "totalFeesPctInitial": 39.4855
       }
     },
     {
       "variant": "ROTATION_GATE",
       "portfolio": {
-        "totalReturnPct": 142.61,
-        "annualizedReturnPct": 34.37,
-        "maxDrawdownPct": -27.07,
-        "sharpe": 1.16,
-        "trades": 252,
-        "winRatePct": 40.08,
-        "profitFactor": 1.636,
+        "totalReturnPct": 76.24,
+        "annualizedReturnPct": 20.76,
+        "maxDrawdownPct": -35.71,
+        "sharpe": 0.8,
+        "trades": 265,
+        "winRatePct": 38.49,
+        "profitFactor": 1.429,
         "portfolioSlots": 4,
         "dateStart": "2023-11-17",
-        "dateEnd": "2026-12-30",
-        "buyFeesPctInitial": 12.133,
-        "sellFeesPctInitial": 17.2504,
-        "totalFeesPctInitial": 29.3834
+        "dateEnd": "2026-12-31",
+        "buyFeesPctInitial": 10.6492,
+        "sellFeesPctInitial": 15.0545,
+        "totalFeesPctInitial": 25.7036
       }
     },
     {
       "variant": "ROTATION_MA20_GATE",
       "portfolio": {
-        "totalReturnPct": 86.75,
-        "annualizedReturnPct": 23.15,
-        "maxDrawdownPct": -37.5,
-        "sharpe": 0.823,
-        "trades": 250,
-        "winRatePct": 40.8,
-        "profitFactor": 1.454,
+        "totalReturnPct": 111.93,
+        "annualizedReturnPct": 28.41,
+        "maxDrawdownPct": -42.34,
+        "sharpe": 0.954,
+        "trades": 258,
+        "winRatePct": 38.76,
+        "profitFactor": 1.554,
         "portfolioSlots": 4,
         "dateStart": "2023-11-17",
-        "dateEnd": "2026-12-30",
-        "buyFeesPctInitial": 11.0217,
-        "sellFeesPctInitial": 15.5948,
-        "totalFeesPctInitial": 26.6165
+        "dateEnd": "2026-12-31",
+        "buyFeesPctInitial": 12.5916,
+        "sellFeesPctInitial": 17.8388,
+        "totalFeesPctInitial": 30.4303
       }
     },
     {
       "variant": "ROTATION_MA50_GATE",
       "portfolio": {
-        "totalReturnPct": 101.79,
-        "annualizedReturnPct": 26.37,
-        "maxDrawdownPct": -32.71,
-        "sharpe": 0.879,
-        "trades": 256,
-        "winRatePct": 37.11,
-        "profitFactor": 1.463,
+        "totalReturnPct": 92.87,
+        "annualizedReturnPct": 24.44,
+        "maxDrawdownPct": -44.4,
+        "sharpe": 0.83,
+        "trades": 261,
+        "winRatePct": 39.08,
+        "profitFactor": 1.452,
         "portfolioSlots": 4,
         "dateStart": "2023-11-17",
-        "dateEnd": "2026-12-30",
-        "buyFeesPctInitial": 11.9024,
-        "sellFeesPctInitial": 16.8554,
-        "totalFeesPctInitial": 28.7578
+        "dateEnd": "2026-12-31",
+        "buyFeesPctInitial": 12.8,
+        "sellFeesPctInitial": 18.0971,
+        "totalFeesPctInitial": 30.8971
       }
     },
     {
       "variant": "ROTATION_MA10_RS10",
       "portfolio": {
-        "totalReturnPct": 32.79,
-        "annualizedReturnPct": 9.91,
-        "maxDrawdownPct": -26.46,
-        "sharpe": 0.493,
-        "trades": 99,
-        "winRatePct": 36.36,
-        "profitFactor": 1.458,
+        "totalReturnPct": 25.8,
+        "annualizedReturnPct": 7.94,
+        "maxDrawdownPct": -26.58,
+        "sharpe": 0.434,
+        "trades": 121,
+        "winRatePct": 37.19,
+        "profitFactor": 1.308,
         "portfolioSlots": 4,
         "dateStart": "2023-11-17",
-        "dateEnd": "2026-12-30",
-        "buyFeesPctInitial": 3.9613,
-        "sellFeesPctInitial": 5.6078,
-        "totalFeesPctInitial": 9.569
+        "dateEnd": "2026-12-31",
+        "buyFeesPctInitial": 4.7053,
+        "sellFeesPctInitial": 6.6378,
+        "totalFeesPctInitial": 11.3431
       }
     },
     {
       "variant": "ROTATION_MA10_RS15",
       "portfolio": {
-        "totalReturnPct": 64.2,
-        "annualizedReturnPct": 17.98,
-        "maxDrawdownPct": -28.75,
-        "sharpe": 0.716,
-        "trades": 145,
-        "winRatePct": 35.17,
-        "profitFactor": 1.577,
+        "totalReturnPct": 94.84,
+        "annualizedReturnPct": 24.86,
+        "maxDrawdownPct": -27.45,
+        "sharpe": 0.887,
+        "trades": 158,
+        "winRatePct": 37.97,
+        "profitFactor": 1.687,
         "portfolioSlots": 4,
         "dateStart": "2023-11-17",
-        "dateEnd": "2026-12-30",
-        "buyFeesPctInitial": 6.0685,
-        "sellFeesPctInitial": 8.6154,
-        "totalFeesPctInitial": 14.6839
+        "dateEnd": "2026-12-31",
+        "buyFeesPctInitial": 7.5315,
+        "sellFeesPctInitial": 10.7192,
+        "totalFeesPctInitial": 18.2506
       }
     },
     {
       "variant": "ROTATION_MA10_RS20",
       "portfolio": {
-        "totalReturnPct": 216.46,
-        "annualizedReturnPct": 46.82,
-        "maxDrawdownPct": -24.66,
-        "sharpe": 1.343,
-        "trades": 178,
-        "winRatePct": 38.76,
-        "profitFactor": 2.206,
+        "totalReturnPct": 119.97,
+        "annualizedReturnPct": 30.01,
+        "maxDrawdownPct": -21.62,
+        "sharpe": 0.98,
+        "trades": 192,
+        "winRatePct": 36.98,
+        "profitFactor": 1.738,
         "portfolioSlots": 4,
         "dateStart": "2023-11-17",
-        "dateEnd": "2026-12-30",
-        "buyFeesPctInitial": 10.3184,
-        "sellFeesPctInitial": 14.8382,
-        "totalFeesPctInitial": 25.1566
+        "dateEnd": "2026-12-31",
+        "buyFeesPctInitial": 8.8308,
+        "sellFeesPctInitial": 12.5839,
+        "totalFeesPctInitial": 21.4147
       }
     },
     {
       "variant": "ROTATION_MA10_RS25",
       "portfolio": {
-        "totalReturnPct": 243.18,
-        "annualizedReturnPct": 50.84,
-        "maxDrawdownPct": -25.49,
-        "sharpe": 1.418,
-        "trades": 188,
-        "winRatePct": 38.3,
-        "profitFactor": 2.259,
+        "totalReturnPct": 219.56,
+        "annualizedReturnPct": 47.22,
+        "maxDrawdownPct": -19.82,
+        "sharpe": 1.343,
+        "trades": 200,
+        "winRatePct": 39.0,
+        "profitFactor": 2.195,
         "portfolioSlots": 4,
         "dateStart": "2023-11-17",
-        "dateEnd": "2026-12-30",
-        "buyFeesPctInitial": 11.89,
-        "sellFeesPctInitial": 17.0873,
-        "totalFeesPctInitial": 28.9773
+        "dateEnd": "2026-12-31",
+        "buyFeesPctInitial": 11.5346,
+        "sellFeesPctInitial": 16.5476,
+        "totalFeesPctInitial": 28.0822
       }
     },
     {
       "variant": "ROTATION_MA10_RS30",
       "portfolio": {
-        "totalReturnPct": 221.42,
-        "annualizedReturnPct": 47.58,
-        "maxDrawdownPct": -31.41,
-        "sharpe": 1.33,
-        "trades": 207,
-        "winRatePct": 37.2,
-        "profitFactor": 2.087,
+        "totalReturnPct": 164.69,
+        "annualizedReturnPct": 38.27,
+        "maxDrawdownPct": -22.47,
+        "sharpe": 1.156,
+        "trades": 225,
+        "winRatePct": 37.33,
+        "profitFactor": 1.886,
         "portfolioSlots": 4,
         "dateStart": "2023-11-17",
-        "dateEnd": "2026-12-30",
-        "buyFeesPctInitial": 14.1955,
-        "sellFeesPctInitial": 20.2791,
-        "totalFeesPctInitial": 34.4746
+        "dateEnd": "2026-12-31",
+        "buyFeesPctInitial": 12.1198,
+        "sellFeesPctInitial": 17.2708,
+        "totalFeesPctInitial": 29.3906
       }
     },
     {
       "variant": "ROTATION_MA10_RS35",
       "portfolio": {
-        "totalReturnPct": 303.28,
-        "annualizedReturnPct": 59.17,
-        "maxDrawdownPct": -22.12,
-        "sharpe": 1.583,
-        "trades": 220,
-        "winRatePct": 39.55,
-        "profitFactor": 2.238,
+        "totalReturnPct": 197.26,
+        "annualizedReturnPct": 43.72,
+        "maxDrawdownPct": -19.78,
+        "sharpe": 1.303,
+        "trades": 226,
+        "winRatePct": 38.5,
+        "profitFactor": 1.932,
         "portfolioSlots": 4,
         "dateStart": "2023-11-17",
-        "dateEnd": "2026-12-30",
-        "buyFeesPctInitial": 16.3753,
-        "sellFeesPctInitial": 23.4773,
-        "totalFeesPctInitial": 39.8526
+        "dateEnd": "2026-12-31",
+        "buyFeesPctInitial": 12.6215,
+        "sellFeesPctInitial": 18.0312,
+        "totalFeesPctInitial": 30.6527
       }
     },
     {
       "variant": "ROTATION_MA10_RS40",
       "portfolio": {
-        "totalReturnPct": 236.45,
-        "annualizedReturnPct": 49.84,
-        "maxDrawdownPct": -28.01,
-        "sharpe": 1.408,
-        "trades": 238,
-        "winRatePct": 36.97,
-        "profitFactor": 1.96,
+        "totalReturnPct": 220.81,
+        "annualizedReturnPct": 47.41,
+        "maxDrawdownPct": -24.55,
+        "sharpe": 1.352,
+        "trades": 235,
+        "winRatePct": 40.0,
+        "profitFactor": 1.901,
         "portfolioSlots": 4,
         "dateStart": "2023-11-17",
-        "dateEnd": "2026-12-30",
-        "buyFeesPctInitial": 16.8661,
-        "sellFeesPctInitial": 24.0472,
-        "totalFeesPctInitial": 40.9133
+        "dateEnd": "2026-12-31",
+        "buyFeesPctInitial": 15.0413,
+        "sellFeesPctInitial": 21.463,
+        "totalFeesPctInitial": 36.5043
       }
     },
     {
       "variant": "ROTATION_MA10_RS45",
       "portfolio": {
-        "totalReturnPct": 270.25,
-        "annualizedReturnPct": 54.7,
-        "maxDrawdownPct": -35.09,
-        "sharpe": 1.544,
-        "trades": 242,
-        "winRatePct": 36.36,
-        "profitFactor": 2.022,
+        "totalReturnPct": 196.07,
+        "annualizedReturnPct": 43.52,
+        "maxDrawdownPct": -19.86,
+        "sharpe": 1.327,
+        "trades": 237,
+        "winRatePct": 39.66,
+        "profitFactor": 1.823,
         "portfolioSlots": 4,
         "dateStart": "2023-11-17",
-        "dateEnd": "2026-12-30",
-        "buyFeesPctInitial": 18.9451,
-        "sellFeesPctInitial": 27.0195,
-        "totalFeesPctInitial": 45.9645
+        "dateEnd": "2026-12-31",
+        "buyFeesPctInitial": 13.3864,
+        "sellFeesPctInitial": 19.1007,
+        "totalFeesPctInitial": 32.4872
       }
     },
     {
       "variant": "ROTATION_MA10_RS50",
       "portfolio": {
-        "totalReturnPct": 235.5,
-        "annualizedReturnPct": 49.7,
-        "maxDrawdownPct": -30.41,
-        "sharpe": 1.439,
-        "trades": 240,
-        "winRatePct": 36.67,
-        "profitFactor": 1.912,
+        "totalReturnPct": 185.79,
+        "annualizedReturnPct": 41.85,
+        "maxDrawdownPct": -28.2,
+        "sharpe": 1.26,
+        "trades": 238,
+        "winRatePct": 40.34,
+        "profitFactor": 1.816,
         "portfolioSlots": 4,
         "dateStart": "2023-11-17",
-        "dateEnd": "2026-12-30",
-        "buyFeesPctInitial": 16.709,
-        "sellFeesPctInitial": 23.8253,
-        "totalFeesPctInitial": 40.5343
+        "dateEnd": "2026-12-31",
+        "buyFeesPctInitial": 14.3441,
+        "sellFeesPctInitial": 20.4244,
+        "totalFeesPctInitial": 34.7685
       }
     },
     {
       "variant": "ROTATION_MA10_RS55",
       "portfolio": {
-        "totalReturnPct": 253.12,
-        "annualizedReturnPct": 52.28,
-        "maxDrawdownPct": -29.81,
-        "sharpe": 1.562,
-        "trades": 241,
-        "winRatePct": 36.51,
-        "profitFactor": 1.925,
+        "totalReturnPct": 107.94,
+        "annualizedReturnPct": 27.6,
+        "maxDrawdownPct": -29.78,
+        "sharpe": 0.971,
+        "trades": 246,
+        "winRatePct": 38.62,
+        "profitFactor": 1.578,
         "portfolioSlots": 4,
         "dateStart": "2023-11-17",
-        "dateEnd": "2026-12-30",
-        "buyFeesPctInitial": 16.4275,
-        "sellFeesPctInitial": 23.462,
-        "totalFeesPctInitial": 39.8895
+        "dateEnd": "2026-12-31",
+        "buyFeesPctInitial": 11.9471,
+        "sellFeesPctInitial": 16.9289,
+        "totalFeesPctInitial": 28.876
       }
     },
     {
       "variant": "ROTATION_MA10_RS60",
       "portfolio": {
-        "totalReturnPct": 222.1,
-        "annualizedReturnPct": 47.68,
-        "maxDrawdownPct": -29.38,
-        "sharpe": 1.48,
-        "trades": 252,
-        "winRatePct": 35.71,
-        "profitFactor": 1.893,
+        "totalReturnPct": 213.43,
+        "annualizedReturnPct": 46.27,
+        "maxDrawdownPct": -24.83,
+        "sharpe": 1.386,
+        "trades": 245,
+        "winRatePct": 38.78,
+        "profitFactor": 1.919,
         "portfolioSlots": 4,
         "dateStart": "2023-11-17",
-        "dateEnd": "2026-12-30",
-        "buyFeesPctInitial": 15.7186,
-        "sellFeesPctInitial": 22.4141,
-        "totalFeesPctInitial": 38.1327
+        "dateEnd": "2026-12-31",
+        "buyFeesPctInitial": 13.7688,
+        "sellFeesPctInitial": 19.6671,
+        "totalFeesPctInitial": 33.4359
       }
     },
     {
       "variant": "ROTATION_MA10_RS65",
       "portfolio": {
-        "totalReturnPct": 222.45,
-        "annualizedReturnPct": 47.74,
-        "maxDrawdownPct": -29.38,
-        "sharpe": 1.482,
-        "trades": 253,
-        "winRatePct": 35.57,
-        "profitFactor": 1.892,
+        "totalReturnPct": 194.46,
+        "annualizedReturnPct": 43.26,
+        "maxDrawdownPct": -24.59,
+        "sharpe": 1.343,
+        "trades": 248,
+        "winRatePct": 37.5,
+        "profitFactor": 1.875,
         "portfolioSlots": 4,
         "dateStart": "2023-11-17",
-        "dateEnd": "2026-12-30",
-        "buyFeesPctInitial": 15.7349,
-        "sellFeesPctInitial": 22.4377,
-        "totalFeesPctInitial": 38.1726
+        "dateEnd": "2026-12-31",
+        "buyFeesPctInitial": 13.0522,
+        "sellFeesPctInitial": 18.6297,
+        "totalFeesPctInitial": 31.6819
       }
     },
     {
       "variant": "ROTATION_MA10_RS70",
       "portfolio": {
-        "totalReturnPct": 191.28,
-        "annualizedReturnPct": 42.81,
-        "maxDrawdownPct": -27.88,
-        "sharpe": 1.363,
-        "trades": 259,
-        "winRatePct": 36.68,
-        "profitFactor": 1.846,
+        "totalReturnPct": 163.31,
+        "annualizedReturnPct": 38.03,
+        "maxDrawdownPct": -26.3,
+        "sharpe": 1.214,
+        "trades": 258,
+        "winRatePct": 37.6,
+        "profitFactor": 1.759,
         "portfolioSlots": 4,
         "dateStart": "2023-11-17",
-        "dateEnd": "2026-12-30",
-        "buyFeesPctInitial": 14.5839,
-        "sellFeesPctInitial": 20.77,
-        "totalFeesPctInitial": 35.3539
+        "dateEnd": "2026-12-31",
+        "buyFeesPctInitial": 12.7049,
+        "sellFeesPctInitial": 18.0882,
+        "totalFeesPctInitial": 30.7931
       }
     },
     {
       "variant": "ROTATION_MA10_NEUTRAL_CASH",
       "portfolio": {
-        "totalReturnPct": 121.86,
-        "annualizedReturnPct": 30.42,
-        "maxDrawdownPct": -26.28,
-        "sharpe": 1.058,
-        "trades": 232,
-        "winRatePct": 42.24,
-        "profitFactor": 1.599,
+        "totalReturnPct": 131.33,
+        "annualizedReturnPct": 32.21,
+        "maxDrawdownPct": -24.43,
+        "sharpe": 1.14,
+        "trades": 239,
+        "winRatePct": 41.0,
+        "profitFactor": 1.666,
         "portfolioSlots": 4,
         "dateStart": "2023-11-17",
-        "dateEnd": "2026-12-30",
-        "buyFeesPctInitial": 10.3466,
-        "sellFeesPctInitial": 14.7109,
-        "totalFeesPctInitial": 25.0575
+        "dateEnd": "2026-12-31",
+        "buyFeesPctInitial": 10.6406,
+        "sellFeesPctInitial": 15.1395,
+        "totalFeesPctInitial": 25.7801
       }
     },
     {
       "variant": "ROTATION_MA10_NEUTRAL_TECHDEF",
       "portfolio": {
-        "totalReturnPct": 129.6,
-        "annualizedReturnPct": 31.92,
-        "maxDrawdownPct": -26.84,
-        "sharpe": 1.097,
-        "trades": 250,
-        "winRatePct": 40.0,
-        "profitFactor": 1.628,
+        "totalReturnPct": 77.68,
+        "annualizedReturnPct": 21.09,
+        "maxDrawdownPct": -35.72,
+        "sharpe": 0.808,
+        "trades": 263,
+        "winRatePct": 38.02,
+        "profitFactor": 1.453,
         "portfolioSlots": 4,
         "dateStart": "2023-11-17",
-        "dateEnd": "2026-12-30",
-        "buyFeesPctInitial": 11.6695,
-        "sellFeesPctInitial": 16.5781,
-        "totalFeesPctInitial": 28.2476
+        "dateEnd": "2026-12-31",
+        "buyFeesPctInitial": 10.6933,
+        "sellFeesPctInitial": 15.1189,
+        "totalFeesPctInitial": 25.8122
       }
     },
     {
       "variant": "ROTATION_MA10_RS30_W30",
       "portfolio": {
-        "totalReturnPct": 282.63,
-        "annualizedReturnPct": 56.41,
-        "maxDrawdownPct": -21.72,
-        "sharpe": 1.502,
-        "trades": 210,
-        "winRatePct": 38.57,
-        "profitFactor": 2.201,
+        "totalReturnPct": 251.87,
+        "annualizedReturnPct": 52.02,
+        "maxDrawdownPct": -19.69,
+        "sharpe": 1.432,
+        "trades": 214,
+        "winRatePct": 39.25,
+        "profitFactor": 2.189,
         "portfolioSlots": 4,
         "dateStart": "2023-11-17",
-        "dateEnd": "2026-12-30",
-        "buyFeesPctInitial": 14.7088,
-        "sellFeesPctInitial": 21.1061,
-        "totalFeesPctInitial": 35.8148
+        "dateEnd": "2026-12-31",
+        "buyFeesPctInitial": 12.3715,
+        "sellFeesPctInitial": 17.7771,
+        "totalFeesPctInitial": 30.1486
       }
     },
     {
       "variant": "ROTATION_MA10_RS35_W30",
       "portfolio": {
-        "totalReturnPct": 297.11,
-        "annualizedReturnPct": 58.36,
-        "maxDrawdownPct": -22.11,
-        "sharpe": 1.55,
-        "trades": 221,
-        "winRatePct": 39.37,
-        "profitFactor": 2.259,
+        "totalReturnPct": 214.95,
+        "annualizedReturnPct": 46.51,
+        "maxDrawdownPct": -20.15,
+        "sharpe": 1.34,
+        "trades": 226,
+        "winRatePct": 39.38,
+        "profitFactor": 2.021,
         "portfolioSlots": 4,
         "dateStart": "2023-11-17",
-        "dateEnd": "2026-12-30",
-        "buyFeesPctInitial": 15.8378,
-        "sellFeesPctInitial": 22.7134,
-        "totalFeesPctInitial": 38.5512
+        "dateEnd": "2026-12-31",
+        "buyFeesPctInitial": 12.7516,
+        "sellFeesPctInitial": 18.2447,
+        "totalFeesPctInitial": 30.9963
       }
     },
     {
       "variant": "ROTATION_MA10_RS40_W30",
       "portfolio": {
-        "totalReturnPct": 276.01,
-        "annualizedReturnPct": 55.5,
-        "maxDrawdownPct": -21.46,
-        "sharpe": 1.52,
-        "trades": 230,
-        "winRatePct": 39.13,
-        "profitFactor": 2.119,
+        "totalReturnPct": 169.03,
+        "annualizedReturnPct": 39.02,
+        "maxDrawdownPct": -25.29,
+        "sharpe": 1.175,
+        "trades": 235,
+        "winRatePct": 38.3,
+        "profitFactor": 1.754,
         "portfolioSlots": 4,
         "dateStart": "2023-11-17",
-        "dateEnd": "2026-12-30",
-        "buyFeesPctInitial": 16.0064,
-        "sellFeesPctInitial": 22.9124,
-        "totalFeesPctInitial": 38.9188
+        "dateEnd": "2026-12-31",
+        "buyFeesPctInitial": 12.759,
+        "sellFeesPctInitial": 18.174,
+        "totalFeesPctInitial": 30.933
       }
     },
     {
       "variant": "ROTATION_MA10_RS30_W60",
       "portfolio": {
-        "totalReturnPct": 253.45,
-        "annualizedReturnPct": 52.33,
-        "maxDrawdownPct": -34.92,
-        "sharpe": 1.432,
-        "trades": 206,
-        "winRatePct": 38.83,
-        "profitFactor": 2.169,
+        "totalReturnPct": 178.55,
+        "annualizedReturnPct": 40.64,
+        "maxDrawdownPct": -29.68,
+        "sharpe": 1.226,
+        "trades": 215,
+        "winRatePct": 37.67,
+        "profitFactor": 1.961,
         "portfolioSlots": 4,
         "dateStart": "2023-11-17",
-        "dateEnd": "2026-12-30",
-        "buyFeesPctInitial": 15.4391,
-        "sellFeesPctInitial": 22.0778,
-        "totalFeesPctInitial": 37.5168
+        "dateEnd": "2026-12-31",
+        "buyFeesPctInitial": 12.9736,
+        "sellFeesPctInitial": 18.4915,
+        "totalFeesPctInitial": 31.4651
       }
     },
     {
       "variant": "ROTATION_MA10_RS35_W60",
       "portfolio": {
-        "totalReturnPct": 295.55,
-        "annualizedReturnPct": 58.15,
-        "maxDrawdownPct": -30.49,
-        "sharpe": 1.577,
-        "trades": 222,
-        "winRatePct": 38.74,
-        "profitFactor": 2.193,
+        "totalReturnPct": 145.57,
+        "annualizedReturnPct": 34.86,
+        "maxDrawdownPct": -29.53,
+        "sharpe": 1.113,
+        "trades": 230,
+        "winRatePct": 36.96,
+        "profitFactor": 1.748,
         "portfolioSlots": 4,
         "dateStart": "2023-11-17",
-        "dateEnd": "2026-12-30",
-        "buyFeesPctInitial": 17.1816,
-        "sellFeesPctInitial": 24.5934,
-        "totalFeesPctInitial": 41.7751
+        "dateEnd": "2026-12-31",
+        "buyFeesPctInitial": 12.6083,
+        "sellFeesPctInitial": 17.9215,
+        "totalFeesPctInitial": 30.5298
       }
     },
     {
       "variant": "ROTATION_MA10_RS40_W60",
       "portfolio": {
-        "totalReturnPct": 232.91,
-        "annualizedReturnPct": 49.32,
-        "maxDrawdownPct": -26.0,
-        "sharpe": 1.42,
-        "trades": 238,
-        "winRatePct": 36.97,
-        "profitFactor": 1.94,
+        "totalReturnPct": 166.96,
+        "annualizedReturnPct": 38.66,
+        "maxDrawdownPct": -29.39,
+        "sharpe": 1.192,
+        "trades": 240,
+        "winRatePct": 37.5,
+        "profitFactor": 1.751,
         "portfolioSlots": 4,
         "dateStart": "2023-11-17",
-        "dateEnd": "2026-12-30",
-        "buyFeesPctInitial": 16.5863,
-        "sellFeesPctInitial": 23.6489,
-        "totalFeesPctInitial": 40.2351
+        "dateEnd": "2026-12-31",
+        "buyFeesPctInitial": 14.2971,
+        "sellFeesPctInitial": 20.3254,
+        "totalFeesPctInitial": 34.6225
       }
     },
     {
       "variant": "ROTATION_MA10_RS30_W75",
       "portfolio": {
-        "totalReturnPct": 192.64,
-        "annualizedReturnPct": 43.04,
-        "maxDrawdownPct": -31.67,
-        "sharpe": 1.296,
-        "trades": 206,
-        "winRatePct": 37.86,
-        "profitFactor": 1.947,
+        "totalReturnPct": 158.41,
+        "annualizedReturnPct": 37.17,
+        "maxDrawdownPct": -27.06,
+        "sharpe": 1.148,
+        "trades": 212,
+        "winRatePct": 38.21,
+        "profitFactor": 1.829,
         "portfolioSlots": 4,
         "dateStart": "2023-11-17",
-        "dateEnd": "2026-12-30",
-        "buyFeesPctInitial": 13.7936,
-        "sellFeesPctInitial": 19.6651,
-        "totalFeesPctInitial": 33.4587
+        "dateEnd": "2026-12-31",
+        "buyFeesPctInitial": 12.0778,
+        "sellFeesPctInitial": 17.2009,
+        "totalFeesPctInitial": 29.2788
       }
     },
     {
       "variant": "ROTATION_MA10_RS35_W75",
       "portfolio": {
-        "totalReturnPct": 220.13,
-        "annualizedReturnPct": 47.38,
-        "maxDrawdownPct": -28.7,
-        "sharpe": 1.406,
+        "totalReturnPct": 181.55,
+        "annualizedReturnPct": 41.14,
+        "maxDrawdownPct": -25.72,
+        "sharpe": 1.283,
         "trades": 222,
-        "winRatePct": 37.39,
-        "profitFactor": 1.974,
+        "winRatePct": 38.74,
+        "profitFactor": 1.873,
         "portfolioSlots": 4,
         "dateStart": "2023-11-17",
-        "dateEnd": "2026-12-30",
-        "buyFeesPctInitial": 14.7486,
-        "sellFeesPctInitial": 21.0517,
-        "totalFeesPctInitial": 35.8004
+        "dateEnd": "2026-12-31",
+        "buyFeesPctInitial": 12.8244,
+        "sellFeesPctInitial": 18.2878,
+        "totalFeesPctInitial": 31.1122
       }
     },
     {
       "variant": "ROTATION_MA10_RS40_W75",
       "portfolio": {
-        "totalReturnPct": 194.98,
-        "annualizedReturnPct": 43.42,
-        "maxDrawdownPct": -26.2,
-        "sharpe": 1.334,
+        "totalReturnPct": 130.46,
+        "annualizedReturnPct": 32.04,
+        "maxDrawdownPct": -29.5,
+        "sharpe": 1.057,
         "trades": 233,
-        "winRatePct": 37.34,
-        "profitFactor": 1.877,
+        "winRatePct": 38.2,
+        "profitFactor": 1.633,
         "portfolioSlots": 4,
         "dateStart": "2023-11-17",
-        "dateEnd": "2026-12-30",
-        "buyFeesPctInitial": 14.2709,
-        "sellFeesPctInitial": 20.338,
-        "totalFeesPctInitial": 34.6089
+        "dateEnd": "2026-12-31",
+        "buyFeesPctInitial": 12.6728,
+        "sellFeesPctInitial": 17.9852,
+        "totalFeesPctInitial": 30.658
       }
     },
     {
       "variant": "ROTATION_BREADTH_GATE",
       "portfolio": {
-        "totalReturnPct": 35.85,
-        "annualizedReturnPct": 10.75,
-        "maxDrawdownPct": -36.5,
-        "sharpe": 0.502,
-        "trades": 267,
-        "winRatePct": 39.33,
-        "profitFactor": 1.234,
+        "totalReturnPct": 47.68,
+        "annualizedReturnPct": 13.86,
+        "maxDrawdownPct": -44.17,
+        "sharpe": 0.606,
+        "trades": 268,
+        "winRatePct": 38.43,
+        "profitFactor": 1.315,
         "portfolioSlots": 4,
         "dateStart": "2023-11-17",
-        "dateEnd": "2026-12-30",
-        "buyFeesPctInitial": 10.4634,
-        "sellFeesPctInitial": 14.7229,
-        "totalFeesPctInitial": 25.1863
+        "dateEnd": "2026-12-31",
+        "buyFeesPctInitial": 11.8936,
+        "sellFeesPctInitial": 16.7476,
+        "totalFeesPctInitial": 28.6412
       }
     },
     {
       "variant": "ROTATION_BREADTH_NEUTRAL_CASH",
       "portfolio": {
-        "totalReturnPct": 102.47,
-        "annualizedReturnPct": 26.51,
-        "maxDrawdownPct": -21.71,
-        "sharpe": 0.986,
-        "trades": 160,
-        "winRatePct": 41.25,
-        "profitFactor": 1.748,
+        "totalReturnPct": 73.28,
+        "annualizedReturnPct": 20.08,
+        "maxDrawdownPct": -23.26,
+        "sharpe": 0.797,
+        "trades": 170,
+        "winRatePct": 40.0,
+        "profitFactor": 1.552,
         "portfolioSlots": 4,
         "dateStart": "2023-11-17",
-        "dateEnd": "2026-12-30",
-        "buyFeesPctInitial": 7.6113,
-        "sellFeesPctInitial": 10.8445,
-        "totalFeesPctInitial": 18.4559
+        "dateEnd": "2026-12-31",
+        "buyFeesPctInitial": 7.5076,
+        "sellFeesPctInitial": 10.6477,
+        "totalFeesPctInitial": 18.1553
       }
     },
     {
       "variant": "ROTATION_BREADTH_NEUTRAL_TECHDEF",
       "portfolio": {
-        "totalReturnPct": 6.17,
-        "annualizedReturnPct": 2.01,
-        "maxDrawdownPct": -34.52,
-        "sharpe": 0.216,
-        "trades": 274,
-        "winRatePct": 37.96,
-        "profitFactor": 1.084,
+        "totalReturnPct": 111.69,
+        "annualizedReturnPct": 28.36,
+        "maxDrawdownPct": -32.36,
+        "sharpe": 1.013,
+        "trades": 256,
+        "winRatePct": 41.41,
+        "profitFactor": 1.581,
         "portfolioSlots": 4,
         "dateStart": "2023-11-17",
-        "dateEnd": "2026-12-30",
-        "buyFeesPctInitial": 8.5265,
-        "sellFeesPctInitial": 11.9569,
-        "totalFeesPctInitial": 20.4834
+        "dateEnd": "2026-12-31",
+        "buyFeesPctInitial": 12.6296,
+        "sellFeesPctInitial": 17.8916,
+        "totalFeesPctInitial": 30.5212
       }
     },
     {
       "variant": "ROTATION_CONSENSUS_GATE",
       "portfolio": {
-        "totalReturnPct": 116.43,
-        "annualizedReturnPct": 29.35,
-        "maxDrawdownPct": -38.72,
-        "sharpe": 1.02,
-        "trades": 268,
-        "winRatePct": 37.69,
-        "profitFactor": 1.55,
+        "totalReturnPct": 83.95,
+        "annualizedReturnPct": 22.5,
+        "maxDrawdownPct": -38.69,
+        "sharpe": 0.86,
+        "trades": 276,
+        "winRatePct": 37.68,
+        "profitFactor": 1.465,
         "portfolioSlots": 4,
         "dateStart": "2023-11-17",
-        "dateEnd": "2026-12-30",
-        "buyFeesPctInitial": 12.997,
-        "sellFeesPctInitial": 18.4148,
-        "totalFeesPctInitial": 31.4118
+        "dateEnd": "2026-12-31",
+        "buyFeesPctInitial": 11.8016,
+        "sellFeesPctInitial": 16.6827,
+        "totalFeesPctInitial": 28.4843
       }
     },
     {
       "variant": "ROTATION_CONSENSUS_NEUTRAL_CASH",
       "portfolio": {
-        "totalReturnPct": 199.1,
-        "annualizedReturnPct": 44.08,
-        "maxDrawdownPct": -17.93,
-        "sharpe": 1.438,
-        "trades": 126,
-        "winRatePct": 42.06,
-        "profitFactor": 2.734,
+        "totalReturnPct": 155.84,
+        "annualizedReturnPct": 36.71,
+        "maxDrawdownPct": -17.94,
+        "sharpe": 1.267,
+        "trades": 130,
+        "winRatePct": 41.54,
+        "profitFactor": 2.314,
         "portfolioSlots": 4,
         "dateStart": "2023-11-17",
-        "dateEnd": "2026-12-30",
-        "buyFeesPctInitial": 6.5823,
-        "sellFeesPctInitial": 9.5732,
-        "totalFeesPctInitial": 16.1556
+        "dateEnd": "2026-12-31",
+        "buyFeesPctInitial": 6.2572,
+        "sellFeesPctInitial": 9.0414,
+        "totalFeesPctInitial": 15.2986
       }
     },
     {
       "variant": "ROTATION_CONSENSUS_NEUTRAL_TECHDEF",
       "portfolio": {
-        "totalReturnPct": 48.49,
-        "annualizedReturnPct": 14.09,
-        "maxDrawdownPct": -38.94,
-        "sharpe": 0.607,
-        "trades": 270,
-        "winRatePct": 37.41,
-        "profitFactor": 1.281,
+        "totalReturnPct": 57.01,
+        "annualizedReturnPct": 16.2,
+        "maxDrawdownPct": -42.77,
+        "sharpe": 0.679,
+        "trades": 280,
+        "winRatePct": 37.5,
+        "profitFactor": 1.34,
         "portfolioSlots": 4,
         "dateStart": "2023-11-17",
-        "dateEnd": "2026-12-30",
-        "buyFeesPctInitial": 11.1119,
-        "sellFeesPctInitial": 15.6538,
-        "totalFeesPctInitial": 26.7657
+        "dateEnd": "2026-12-31",
+        "buyFeesPctInitial": 13.0465,
+        "sellFeesPctInitial": 18.3793,
+        "totalFeesPctInitial": 31.4257
       }
     },
     {
       "variant": "ROTATION_CONSENSUS_NEUTRAL_CASH_RS25",
       "portfolio": {
-        "totalReturnPct": 75.34,
-        "annualizedReturnPct": 20.59,
-        "maxDrawdownPct": -12.09,
-        "sharpe": 1.127,
-        "trades": 51,
-        "winRatePct": 39.22,
-        "profitFactor": 3.212,
+        "totalReturnPct": 62.1,
+        "annualizedReturnPct": 17.45,
+        "maxDrawdownPct": -13.53,
+        "sharpe": 0.983,
+        "trades": 57,
+        "winRatePct": 38.6,
+        "profitFactor": 2.46,
         "portfolioSlots": 4,
         "dateStart": "2023-11-17",
-        "dateEnd": "2026-12-30",
-        "buyFeesPctInitial": 2.1533,
-        "sellFeesPctInitial": 3.1497,
-        "totalFeesPctInitial": 5.3031
+        "dateEnd": "2026-12-31",
+        "buyFeesPctInitial": 2.3392,
+        "sellFeesPctInitial": 3.3869,
+        "totalFeesPctInitial": 5.7261
       }
     },
     {
       "variant": "ROTATION_CONSENSUS_NEUTRAL_CASH_RS35",
       "portfolio": {
-        "totalReturnPct": 119.57,
-        "annualizedReturnPct": 29.97,
-        "maxDrawdownPct": -16.03,
-        "sharpe": 1.241,
-        "trades": 78,
-        "winRatePct": 41.03,
-        "profitFactor": 3.042,
+        "totalReturnPct": 83.11,
+        "annualizedReturnPct": 22.31,
+        "maxDrawdownPct": -17.84,
+        "sharpe": 0.989,
+        "trades": 86,
+        "winRatePct": 38.37,
+        "profitFactor": 2.268,
         "portfolioSlots": 4,
         "dateStart": "2023-11-17",
-        "dateEnd": "2026-12-30",
-        "buyFeesPctInitial": 4.2327,
-        "sellFeesPctInitial": 6.1411,
-        "totalFeesPctInitial": 10.3738
+        "dateEnd": "2026-12-31",
+        "buyFeesPctInitial": 4.0706,
+        "sellFeesPctInitial": 5.8496,
+        "totalFeesPctInitial": 9.9202
       }
     },
     {
       "variant": "ROTATION_CONSENSUS_NEUTRAL_CASH_RS45",
       "portfolio": {
-        "totalReturnPct": 120.19,
-        "annualizedReturnPct": 30.1,
-        "maxDrawdownPct": -19.25,
-        "sharpe": 1.189,
-        "trades": 99,
-        "winRatePct": 38.38,
-        "profitFactor": 2.581,
+        "totalReturnPct": 86.65,
+        "annualizedReturnPct": 23.09,
+        "maxDrawdownPct": -22.76,
+        "sharpe": 0.971,
+        "trades": 106,
+        "winRatePct": 37.74,
+        "profitFactor": 2.067,
         "portfolioSlots": 4,
         "dateStart": "2023-11-17",
-        "dateEnd": "2026-12-30",
-        "buyFeesPctInitial": 5.4869,
-        "sellFeesPctInitial": 7.8993,
-        "totalFeesPctInitial": 13.3862
+        "dateEnd": "2026-12-31",
+        "buyFeesPctInitial": 5.265,
+        "sellFeesPctInitial": 7.5293,
+        "totalFeesPctInitial": 12.7944
       }
     },
     {
       "variant": "ROTATION_CONSENSUS_NEUTRAL_CASH_RS50",
       "portfolio": {
-        "totalReturnPct": 235.0,
-        "annualizedReturnPct": 49.63,
-        "maxDrawdownPct": -13.68,
-        "sharpe": 1.609,
-        "trades": 103,
-        "winRatePct": 40.78,
-        "profitFactor": 3.3,
+        "totalReturnPct": 90.87,
+        "annualizedReturnPct": 24.01,
+        "maxDrawdownPct": -22.9,
+        "sharpe": 0.995,
+        "trades": 109,
+        "winRatePct": 39.45,
+        "profitFactor": 2.103,
         "portfolioSlots": 4,
         "dateStart": "2023-11-17",
-        "dateEnd": "2026-12-30",
-        "buyFeesPctInitial": 6.7294,
-        "sellFeesPctInitial": 9.8426,
-        "totalFeesPctInitial": 16.572
+        "dateEnd": "2026-12-31",
+        "buyFeesPctInitial": 5.4736,
+        "sellFeesPctInitial": 7.829,
+        "totalFeesPctInitial": 13.3026
       }
     },
     {
       "variant": "ROTATION_CONSENSUS_NEUTRAL_CASH_RS52",
       "portfolio": {
-        "totalReturnPct": 239.56,
-        "annualizedReturnPct": 50.3,
-        "maxDrawdownPct": -13.68,
-        "sharpe": 1.623,
-        "trades": 105,
-        "winRatePct": 40.95,
-        "profitFactor": 3.312,
+        "totalReturnPct": 110.16,
+        "annualizedReturnPct": 28.05,
+        "maxDrawdownPct": -18.37,
+        "sharpe": 1.103,
+        "trades": 111,
+        "winRatePct": 40.54,
+        "profitFactor": 2.229,
         "portfolioSlots": 4,
         "dateStart": "2023-11-17",
-        "dateEnd": "2026-12-30",
-        "buyFeesPctInitial": 6.8482,
-        "sellFeesPctInitial": 10.017,
-        "totalFeesPctInitial": 16.8652
+        "dateEnd": "2026-12-31",
+        "buyFeesPctInitial": 5.7935,
+        "sellFeesPctInitial": 8.3112,
+        "totalFeesPctInitial": 14.1046
       }
     },
     {
       "variant": "ROTATION_CONSENSUS_NEUTRAL_CASH_RS54",
       "portfolio": {
-        "totalReturnPct": 239.42,
-        "annualizedReturnPct": 50.28,
-        "maxDrawdownPct": -15.25,
-        "sharpe": 1.62,
-        "trades": 108,
-        "winRatePct": 41.67,
-        "profitFactor": 3.242,
+        "totalReturnPct": 112.65,
+        "annualizedReturnPct": 28.55,
+        "maxDrawdownPct": -18.37,
+        "sharpe": 1.118,
+        "trades": 113,
+        "winRatePct": 41.59,
+        "profitFactor": 2.246,
         "portfolioSlots": 4,
         "dateStart": "2023-11-17",
-        "dateEnd": "2026-12-30",
-        "buyFeesPctInitial": 6.8442,
-        "sellFeesPctInitial": 10.0112,
-        "totalFeesPctInitial": 16.8554
+        "dateEnd": "2026-12-31",
+        "buyFeesPctInitial": 5.9181,
+        "sellFeesPctInitial": 8.4902,
+        "totalFeesPctInitial": 14.4083
       }
     },
     {
       "variant": "ROTATION_CONSENSUS_NEUTRAL_CASH_RS55",
       "portfolio": {
-        "totalReturnPct": 239.42,
-        "annualizedReturnPct": 50.28,
-        "maxDrawdownPct": -15.25,
-        "sharpe": 1.62,
-        "trades": 108,
-        "winRatePct": 41.67,
-        "profitFactor": 3.242,
+        "totalReturnPct": 112.65,
+        "annualizedReturnPct": 28.55,
+        "maxDrawdownPct": -18.37,
+        "sharpe": 1.118,
+        "trades": 113,
+        "winRatePct": 41.59,
+        "profitFactor": 2.246,
         "portfolioSlots": 4,
         "dateStart": "2023-11-17",
-        "dateEnd": "2026-12-30",
-        "buyFeesPctInitial": 6.8442,
-        "sellFeesPctInitial": 10.0112,
-        "totalFeesPctInitial": 16.8554
+        "dateEnd": "2026-12-31",
+        "buyFeesPctInitial": 5.9181,
+        "sellFeesPctInitial": 8.4902,
+        "totalFeesPctInitial": 14.4083
       }
     },
     {
       "variant": "ROTATION_CONSENSUS_NEUTRAL_CASH_RS56",
       "portfolio": {
-        "totalReturnPct": 239.42,
-        "annualizedReturnPct": 50.28,
-        "maxDrawdownPct": -15.25,
-        "sharpe": 1.62,
-        "trades": 108,
-        "winRatePct": 41.67,
-        "profitFactor": 3.242,
+        "totalReturnPct": 112.65,
+        "annualizedReturnPct": 28.55,
+        "maxDrawdownPct": -18.37,
+        "sharpe": 1.118,
+        "trades": 113,
+        "winRatePct": 41.59,
+        "profitFactor": 2.246,
         "portfolioSlots": 4,
         "dateStart": "2023-11-17",
-        "dateEnd": "2026-12-30",
-        "buyFeesPctInitial": 6.8442,
-        "sellFeesPctInitial": 10.0112,
-        "totalFeesPctInitial": 16.8554
+        "dateEnd": "2026-12-31",
+        "buyFeesPctInitial": 5.9181,
+        "sellFeesPctInitial": 8.4902,
+        "totalFeesPctInitial": 14.4083
       }
     },
     {
       "variant": "ROTATION_CONSENSUS_NEUTRAL_CASH_RS58",
       "portfolio": {
-        "totalReturnPct": 241.72,
-        "annualizedReturnPct": 50.62,
-        "maxDrawdownPct": -14.75,
-        "sharpe": 1.626,
-        "trades": 111,
-        "winRatePct": 42.34,
-        "profitFactor": 3.237,
+        "totalReturnPct": 113.39,
+        "annualizedReturnPct": 28.7,
+        "maxDrawdownPct": -19.03,
+        "sharpe": 1.115,
+        "trades": 115,
+        "winRatePct": 41.74,
+        "profitFactor": 2.195,
         "portfolioSlots": 4,
         "dateStart": "2023-11-17",
-        "dateEnd": "2026-12-30",
-        "buyFeesPctInitial": 7.0298,
-        "sellFeesPctInitial": 10.2752,
-        "totalFeesPctInitial": 17.305
+        "dateEnd": "2026-12-31",
+        "buyFeesPctInitial": 5.8687,
+        "sellFeesPctInitial": 8.4223,
+        "totalFeesPctInitial": 14.2911
       }
     },
     {
       "variant": "ROTATION_CONSENSUS_NEUTRAL_CASH_RS60",
       "portfolio": {
-        "totalReturnPct": 210.56,
-        "annualizedReturnPct": 45.9,
-        "maxDrawdownPct": -14.75,
-        "sharpe": 1.51,
-        "trades": 113,
-        "winRatePct": 42.48,
-        "profitFactor": 2.993,
+        "totalReturnPct": 111.87,
+        "annualizedReturnPct": 28.39,
+        "maxDrawdownPct": -19.03,
+        "sharpe": 1.104,
+        "trades": 117,
+        "winRatePct": 41.03,
+        "profitFactor": 2.154,
         "portfolioSlots": 4,
         "dateStart": "2023-11-17",
-        "dateEnd": "2026-12-30",
-        "buyFeesPctInitial": 6.486,
-        "sellFeesPctInitial": 9.4585,
-        "totalFeesPctInitial": 15.9445
+        "dateEnd": "2026-12-31",
+        "buyFeesPctInitial": 5.9144,
+        "sellFeesPctInitial": 8.4836,
+        "totalFeesPctInitial": 14.398
       }
     },
     {
       "variant": "ROTATION_CONSENSUS_NEUTRAL_CASH_RS65",
       "portfolio": {
-        "totalReturnPct": 118.44,
-        "annualizedReturnPct": 29.75,
-        "maxDrawdownPct": -18.1,
-        "sharpe": 1.141,
+        "totalReturnPct": 111.87,
+        "annualizedReturnPct": 28.39,
+        "maxDrawdownPct": -19.03,
+        "sharpe": 1.104,
         "trades": 117,
-        "winRatePct": 40.17,
-        "profitFactor": 2.353,
+        "winRatePct": 41.03,
+        "profitFactor": 2.154,
         "portfolioSlots": 4,
         "dateStart": "2023-11-17",
-        "dateEnd": "2026-12-30",
-        "buyFeesPctInitial": 5.747,
-        "sellFeesPctInitial": 8.2606,
-        "totalFeesPctInitial": 14.0076
+        "dateEnd": "2026-12-31",
+        "buyFeesPctInitial": 5.9144,
+        "sellFeesPctInitial": 8.4836,
+        "totalFeesPctInitial": 14.398
       }
     },
     {
       "variant": "ROTATION_CONSENSUS_NEUTRAL_CASH_RS70",
       "portfolio": {
-        "totalReturnPct": 89.66,
-        "annualizedReturnPct": 23.78,
-        "maxDrawdownPct": -18.1,
-        "sharpe": 1.046,
-        "trades": 119,
-        "winRatePct": 39.5,
-        "profitFactor": 2.065,
+        "totalReturnPct": 57.88,
+        "annualizedReturnPct": 16.42,
+        "maxDrawdownPct": -21.17,
+        "sharpe": 0.788,
+        "trades": 123,
+        "winRatePct": 38.21,
+        "profitFactor": 1.64,
         "portfolioSlots": 4,
         "dateStart": "2023-11-17",
-        "dateEnd": "2026-12-30",
-        "buyFeesPctInitial": 5.2591,
-        "sellFeesPctInitial": 7.5264,
-        "totalFeesPctInitial": 12.7856
+        "dateEnd": "2026-12-31",
+        "buyFeesPctInitial": 4.9522,
+        "sellFeesPctInitial": 7.0404,
+        "totalFeesPctInitial": 11.9926
       }
     },
     {
       "variant": "ROTATION_CONSENSUS_NEUTRAL_CASH_RS56_W30",
       "portfolio": {
-        "totalReturnPct": 249.0,
-        "annualizedReturnPct": 51.69,
-        "maxDrawdownPct": -15.25,
-        "sharpe": 1.654,
-        "trades": 106,
-        "winRatePct": 42.45,
-        "profitFactor": 3.359,
+        "totalReturnPct": 124.0,
+        "annualizedReturnPct": 30.8,
+        "maxDrawdownPct": -16.97,
+        "sharpe": 1.189,
+        "trades": 112,
+        "winRatePct": 41.96,
+        "profitFactor": 2.361,
         "portfolioSlots": 4,
         "dateStart": "2023-11-17",
-        "dateEnd": "2026-12-30",
-        "buyFeesPctInitial": 6.8077,
-        "sellFeesPctInitial": 9.977,
-        "totalFeesPctInitial": 16.7847
+        "dateEnd": "2026-12-31",
+        "buyFeesPctInitial": 5.9102,
+        "sellFeesPctInitial": 8.4991,
+        "totalFeesPctInitial": 14.4094
       }
     },
     {
       "variant": "ROTATION_CONSENSUS_NEUTRAL_CASH_RS57_W30",
       "portfolio": {
-        "totalReturnPct": 239.67,
-        "annualizedReturnPct": 50.32,
-        "maxDrawdownPct": -15.25,
-        "sharpe": 1.619,
-        "trades": 109,
-        "winRatePct": 41.28,
-        "profitFactor": 3.219,
+        "totalReturnPct": 127.05,
+        "annualizedReturnPct": 31.39,
+        "maxDrawdownPct": -16.97,
+        "sharpe": 1.209,
+        "trades": 112,
+        "winRatePct": 42.86,
+        "profitFactor": 2.362,
         "portfolioSlots": 4,
         "dateStart": "2023-11-17",
-        "dateEnd": "2026-12-30",
-        "buyFeesPctInitial": 6.8326,
-        "sellFeesPctInitial": 9.9954,
-        "totalFeesPctInitial": 16.8279
+        "dateEnd": "2026-12-31",
+        "buyFeesPctInitial": 5.955,
+        "sellFeesPctInitial": 8.5673,
+        "totalFeesPctInitial": 14.5224
       }
     },
     {
       "variant": "ROTATION_CONSENSUS_NEUTRAL_CASH_RS58_W30",
       "portfolio": {
-        "totalReturnPct": 238.21,
-        "annualizedReturnPct": 50.11,
-        "maxDrawdownPct": -15.25,
-        "sharpe": 1.614,
-        "trades": 110,
-        "winRatePct": 40.91,
-        "profitFactor": 3.198,
+        "totalReturnPct": 114.99,
+        "annualizedReturnPct": 29.02,
+        "maxDrawdownPct": -19.03,
+        "sharpe": 1.126,
+        "trades": 115,
+        "winRatePct": 41.74,
+        "profitFactor": 2.201,
         "portfolioSlots": 4,
         "dateStart": "2023-11-17",
-        "dateEnd": "2026-12-30",
-        "buyFeesPctInitial": 6.8649,
-        "sellFeesPctInitial": 10.0381,
-        "totalFeesPctInitial": 16.903
+        "dateEnd": "2026-12-31",
+        "buyFeesPctInitial": 5.852,
+        "sellFeesPctInitial": 8.4017,
+        "totalFeesPctInitial": 14.2537
       }
     },
     {
       "variant": "ROTATION_CONSENSUS_NEUTRAL_CASH_RS59_W30",
       "portfolio": {
-        "totalReturnPct": 238.21,
-        "annualizedReturnPct": 50.11,
-        "maxDrawdownPct": -15.25,
-        "sharpe": 1.614,
-        "trades": 110,
-        "winRatePct": 40.91,
-        "profitFactor": 3.198,
+        "totalReturnPct": 114.07,
+        "annualizedReturnPct": 28.84,
+        "maxDrawdownPct": -19.03,
+        "sharpe": 1.12,
+        "trades": 116,
+        "winRatePct": 41.38,
+        "profitFactor": 2.188,
         "portfolioSlots": 4,
         "dateStart": "2023-11-17",
-        "dateEnd": "2026-12-30",
-        "buyFeesPctInitial": 6.8649,
-        "sellFeesPctInitial": 10.0381,
-        "totalFeesPctInitial": 16.903
+        "dateEnd": "2026-12-31",
+        "buyFeesPctInitial": 5.8868,
+        "sellFeesPctInitial": 8.4489,
+        "totalFeesPctInitial": 14.3357
       }
     },
     {
       "variant": "ROTATION_CONSENSUS_NEUTRAL_CASH_RS60_W30",
       "portfolio": {
-        "totalReturnPct": 231.93,
-        "annualizedReturnPct": 49.17,
-        "maxDrawdownPct": -14.75,
-        "sharpe": 1.589,
-        "trades": 112,
-        "winRatePct": 41.07,
-        "profitFactor": 3.092,
+        "totalReturnPct": 111.83,
+        "annualizedReturnPct": 28.39,
+        "maxDrawdownPct": -19.03,
+        "sharpe": 1.105,
+        "trades": 117,
+        "winRatePct": 41.03,
+        "profitFactor": 2.15,
         "portfolioSlots": 4,
         "dateStart": "2023-11-17",
-        "dateEnd": "2026-12-30",
-        "buyFeesPctInitial": 6.8135,
-        "sellFeesPctInitial": 9.955,
-        "totalFeesPctInitial": 16.7685
+        "dateEnd": "2026-12-31",
+        "buyFeesPctInitial": 5.9002,
+        "sellFeesPctInitial": 8.4637,
+        "totalFeesPctInitial": 14.3639
       }
     },
     {
       "variant": "ROTATION_CONSENSUS_NEUTRAL_CASH_RS56_W45",
       "portfolio": {
-        "totalReturnPct": 239.42,
-        "annualizedReturnPct": 50.28,
-        "maxDrawdownPct": -15.25,
-        "sharpe": 1.62,
-        "trades": 108,
-        "winRatePct": 41.67,
-        "profitFactor": 3.242,
+        "totalReturnPct": 112.65,
+        "annualizedReturnPct": 28.55,
+        "maxDrawdownPct": -18.37,
+        "sharpe": 1.118,
+        "trades": 113,
+        "winRatePct": 41.59,
+        "profitFactor": 2.246,
         "portfolioSlots": 4,
         "dateStart": "2023-11-17",
-        "dateEnd": "2026-12-30",
-        "buyFeesPctInitial": 6.8442,
-        "sellFeesPctInitial": 10.0112,
-        "totalFeesPctInitial": 16.8554
+        "dateEnd": "2026-12-31",
+        "buyFeesPctInitial": 5.9181,
+        "sellFeesPctInitial": 8.4902,
+        "totalFeesPctInitial": 14.4083
       }
     },
     {
       "variant": "ROTATION_CONSENSUS_NEUTRAL_CASH_RS57_W45",
       "portfolio": {
-        "totalReturnPct": 241.43,
-        "annualizedReturnPct": 50.58,
-        "maxDrawdownPct": -14.75,
-        "sharpe": 1.626,
-        "trades": 109,
-        "winRatePct": 42.2,
-        "profitFactor": 3.251,
+        "totalReturnPct": 113.53,
+        "annualizedReturnPct": 28.73,
+        "maxDrawdownPct": -18.37,
+        "sharpe": 1.125,
+        "trades": 113,
+        "winRatePct": 41.59,
+        "profitFactor": 2.228,
         "portfolioSlots": 4,
         "dateStart": "2023-11-17",
-        "dateEnd": "2026-12-30",
-        "buyFeesPctInitial": 6.9271,
-        "sellFeesPctInitial": 10.1309,
-        "totalFeesPctInitial": 17.058
+        "dateEnd": "2026-12-31",
+        "buyFeesPctInitial": 5.9161,
+        "sellFeesPctInitial": 8.4889,
+        "totalFeesPctInitial": 14.4051
       }
     },
     {
       "variant": "ROTATION_CONSENSUS_NEUTRAL_CASH_RS58_W45",
       "portfolio": {
-        "totalReturnPct": 241.72,
-        "annualizedReturnPct": 50.62,
-        "maxDrawdownPct": -14.75,
-        "sharpe": 1.626,
-        "trades": 111,
-        "winRatePct": 42.34,
-        "profitFactor": 3.237,
+        "totalReturnPct": 113.39,
+        "annualizedReturnPct": 28.7,
+        "maxDrawdownPct": -19.03,
+        "sharpe": 1.115,
+        "trades": 115,
+        "winRatePct": 41.74,
+        "profitFactor": 2.195,
         "portfolioSlots": 4,
         "dateStart": "2023-11-17",
-        "dateEnd": "2026-12-30",
-        "buyFeesPctInitial": 7.0298,
-        "sellFeesPctInitial": 10.2752,
-        "totalFeesPctInitial": 17.305
+        "dateEnd": "2026-12-31",
+        "buyFeesPctInitial": 5.8687,
+        "sellFeesPctInitial": 8.4223,
+        "totalFeesPctInitial": 14.2911
       }
     },
     {
       "variant": "ROTATION_CONSENSUS_NEUTRAL_CASH_RS59_W45",
       "portfolio": {
-        "totalReturnPct": 241.72,
-        "annualizedReturnPct": 50.62,
-        "maxDrawdownPct": -14.75,
-        "sharpe": 1.626,
-        "trades": 111,
-        "winRatePct": 42.34,
-        "profitFactor": 3.237,
+        "totalReturnPct": 112.47,
+        "annualizedReturnPct": 28.51,
+        "maxDrawdownPct": -19.03,
+        "sharpe": 1.109,
+        "trades": 116,
+        "winRatePct": 41.38,
+        "profitFactor": 2.183,
         "portfolioSlots": 4,
         "dateStart": "2023-11-17",
-        "dateEnd": "2026-12-30",
-        "buyFeesPctInitial": 7.0298,
-        "sellFeesPctInitial": 10.2752,
-        "totalFeesPctInitial": 17.305
+        "dateEnd": "2026-12-31",
+        "buyFeesPctInitial": 5.9037,
+        "sellFeesPctInitial": 8.4697,
+        "totalFeesPctInitial": 14.3734
       }
     },
     {
       "variant": "ROTATION_CONSENSUS_NEUTRAL_CASH_RS60_W45",
       "portfolio": {
-        "totalReturnPct": 210.56,
-        "annualizedReturnPct": 45.9,
-        "maxDrawdownPct": -14.75,
-        "sharpe": 1.51,
-        "trades": 113,
-        "winRatePct": 42.48,
-        "profitFactor": 2.993,
+        "totalReturnPct": 111.87,
+        "annualizedReturnPct": 28.39,
+        "maxDrawdownPct": -19.03,
+        "sharpe": 1.104,
+        "trades": 117,
+        "winRatePct": 41.03,
+        "profitFactor": 2.154,
         "portfolioSlots": 4,
         "dateStart": "2023-11-17",
-        "dateEnd": "2026-12-30",
-        "buyFeesPctInitial": 6.486,
-        "sellFeesPctInitial": 9.4585,
-        "totalFeesPctInitial": 15.9445
+        "dateEnd": "2026-12-31",
+        "buyFeesPctInitial": 5.9144,
+        "sellFeesPctInitial": 8.4836,
+        "totalFeesPctInitial": 14.398
       }
     },
     {
       "variant": "ROTATION_CONSENSUS_NEUTRAL_CASH_RS56_W60",
       "portfolio": {
-        "totalReturnPct": 112.54,
-        "annualizedReturnPct": 28.57,
-        "maxDrawdownPct": -18.1,
-        "sharpe": 1.127,
-        "trades": 111,
-        "winRatePct": 39.64,
-        "profitFactor": 2.337,
+        "totalReturnPct": 152.92,
+        "annualizedReturnPct": 36.19,
+        "maxDrawdownPct": -19.4,
+        "sharpe": 1.287,
+        "trades": 113,
+        "winRatePct": 40.71,
+        "profitFactor": 2.416,
         "portfolioSlots": 4,
         "dateStart": "2023-11-17",
-        "dateEnd": "2026-12-30",
-        "buyFeesPctInitial": 5.6325,
-        "sellFeesPctInitial": 8.0898,
-        "totalFeesPctInitial": 13.7223
+        "dateEnd": "2026-12-31",
+        "buyFeesPctInitial": 6.0395,
+        "sellFeesPctInitial": 8.7313,
+        "totalFeesPctInitial": 14.7709
       }
     },
     {
       "variant": "ROTATION_CONSENSUS_NEUTRAL_CASH_RS57_W60",
       "portfolio": {
-        "totalReturnPct": 97.97,
-        "annualizedReturnPct": 25.57,
-        "maxDrawdownPct": -18.1,
-        "sharpe": 1.033,
-        "trades": 112,
-        "winRatePct": 40.18,
-        "profitFactor": 2.209,
+        "totalReturnPct": 153.87,
+        "annualizedReturnPct": 36.36,
+        "maxDrawdownPct": -19.1,
+        "sharpe": 1.293,
+        "trades": 113,
+        "winRatePct": 40.71,
+        "profitFactor": 2.4,
         "portfolioSlots": 4,
         "dateStart": "2023-11-17",
-        "dateEnd": "2026-12-30",
-        "buyFeesPctInitial": 5.3102,
-        "sellFeesPctInitial": 7.6126,
-        "totalFeesPctInitial": 12.9228
+        "dateEnd": "2026-12-31",
+        "buyFeesPctInitial": 6.0386,
+        "sellFeesPctInitial": 8.7316,
+        "totalFeesPctInitial": 14.7702
       }
     },
     {
       "variant": "ROTATION_CONSENSUS_NEUTRAL_CASH_RS58_W60",
       "portfolio": {
-        "totalReturnPct": 98.27,
-        "annualizedReturnPct": 25.63,
-        "maxDrawdownPct": -18.1,
-        "sharpe": 1.035,
+        "totalReturnPct": 153.87,
+        "annualizedReturnPct": 36.36,
+        "maxDrawdownPct": -19.1,
+        "sharpe": 1.293,
         "trades": 113,
         "winRatePct": 40.71,
-        "profitFactor": 2.211,
+        "profitFactor": 2.4,
         "portfolioSlots": 4,
         "dateStart": "2023-11-17",
-        "dateEnd": "2026-12-30",
-        "buyFeesPctInitial": 5.3513,
-        "sellFeesPctInitial": 7.6707,
-        "totalFeesPctInitial": 13.022
+        "dateEnd": "2026-12-31",
+        "buyFeesPctInitial": 6.0386,
+        "sellFeesPctInitial": 8.7316,
+        "totalFeesPctInitial": 14.7702
       }
     },
     {
       "variant": "ROTATION_CONSENSUS_NEUTRAL_CASH_RS59_W60",
       "portfolio": {
-        "totalReturnPct": 106.78,
-        "annualizedReturnPct": 27.4,
-        "maxDrawdownPct": -18.1,
-        "sharpe": 1.095,
-        "trades": 113,
-        "winRatePct": 41.59,
-        "profitFactor": 2.315,
+        "totalReturnPct": 86.08,
+        "annualizedReturnPct": 22.96,
+        "maxDrawdownPct": -19.1,
+        "sharpe": 0.953,
+        "trades": 114,
+        "winRatePct": 40.35,
+        "profitFactor": 1.944,
         "portfolioSlots": 4,
         "dateStart": "2023-11-17",
-        "dateEnd": "2026-12-30",
-        "buyFeesPctInitial": 5.3958,
-        "sellFeesPctInitial": 7.748,
-        "totalFeesPctInitial": 13.1438
+        "dateEnd": "2026-12-31",
+        "buyFeesPctInitial": 5.381,
+        "sellFeesPctInitial": 7.6909,
+        "totalFeesPctInitial": 13.0719
       }
     },
     {
       "variant": "ROTATION_CONSENSUS_NEUTRAL_CASH_RS60_W60",
       "portfolio": {
-        "totalReturnPct": 101.74,
-        "annualizedReturnPct": 26.36,
-        "maxDrawdownPct": -18.1,
-        "sharpe": 1.061,
-        "trades": 114,
-        "winRatePct": 41.23,
-        "profitFactor": 2.232,
+        "totalReturnPct": 85.55,
+        "annualizedReturnPct": 22.85,
+        "maxDrawdownPct": -19.1,
+        "sharpe": 0.948,
+        "trades": 115,
+        "winRatePct": 40.0,
+        "profitFactor": 1.919,
         "portfolioSlots": 4,
         "dateStart": "2023-11-17",
-        "dateEnd": "2026-12-30",
-        "buyFeesPctInitial": 5.2997,
-        "sellFeesPctInitial": 7.6045,
-        "totalFeesPctInitial": 12.9041
+        "dateEnd": "2026-12-31",
+        "buyFeesPctInitial": 5.3932,
+        "sellFeesPctInitial": 7.707,
+        "totalFeesPctInitial": 13.1002
       }
     },
     {
       "variant": "ROTATION_CONSENSUS_NEUTRAL_CASH_RS56_W75",
       "portfolio": {
-        "totalReturnPct": 100.3,
-        "annualizedReturnPct": 26.05,
-        "maxDrawdownPct": -15.86,
-        "sharpe": 1.111,
-        "trades": 111,
-        "winRatePct": 39.64,
-        "profitFactor": 2.263,
+        "totalReturnPct": 86.62,
+        "annualizedReturnPct": 23.08,
+        "maxDrawdownPct": -16.78,
+        "sharpe": 1.011,
+        "trades": 113,
+        "winRatePct": 39.82,
+        "profitFactor": 2.011,
         "portfolioSlots": 4,
         "dateStart": "2023-11-17",
-        "dateEnd": "2026-12-30",
-        "buyFeesPctInitial": 5.1642,
-        "sellFeesPctInitial": 7.4121,
-        "totalFeesPctInitial": 12.5763
+        "dateEnd": "2026-12-31",
+        "buyFeesPctInitial": 5.2428,
+        "sellFeesPctInitial": 7.4981,
+        "totalFeesPctInitial": 12.7409
       }
     },
     {
       "variant": "ROTATION_CONSENSUS_NEUTRAL_CASH_RS57_W75",
       "portfolio": {
-        "totalReturnPct": 91.78,
-        "annualizedReturnPct": 24.24,
-        "maxDrawdownPct": -15.86,
-        "sharpe": 1.072,
-        "trades": 112,
-        "winRatePct": 38.39,
-        "profitFactor": 2.157,
+        "totalReturnPct": 87.32,
+        "annualizedReturnPct": 23.24,
+        "maxDrawdownPct": -16.46,
+        "sharpe": 1.018,
+        "trades": 113,
+        "winRatePct": 39.82,
+        "profitFactor": 1.993,
         "portfolioSlots": 4,
         "dateStart": "2023-11-17",
-        "dateEnd": "2026-12-30",
-        "buyFeesPctInitial": 5.1299,
-        "sellFeesPctInitial": 7.349,
-        "totalFeesPctInitial": 12.4789
+        "dateEnd": "2026-12-31",
+        "buyFeesPctInitial": 5.2391,
+        "sellFeesPctInitial": 7.4943,
+        "totalFeesPctInitial": 12.7334
       }
     },
     {
       "variant": "ROTATION_CONSENSUS_NEUTRAL_CASH_RS58_W75",
       "portfolio": {
-        "totalReturnPct": 91.78,
-        "annualizedReturnPct": 24.24,
-        "maxDrawdownPct": -15.86,
-        "sharpe": 1.072,
-        "trades": 112,
-        "winRatePct": 38.39,
-        "profitFactor": 2.157,
+        "totalReturnPct": 75.79,
+        "annualizedReturnPct": 20.66,
+        "maxDrawdownPct": -17.23,
+        "sharpe": 0.944,
+        "trades": 115,
+        "winRatePct": 37.39,
+        "profitFactor": 1.857,
         "portfolioSlots": 4,
         "dateStart": "2023-11-17",
-        "dateEnd": "2026-12-30",
-        "buyFeesPctInitial": 5.1299,
-        "sellFeesPctInitial": 7.349,
-        "totalFeesPctInitial": 12.4789
+        "dateEnd": "2026-12-31",
+        "buyFeesPctInitial": 5.1925,
+        "sellFeesPctInitial": 7.4085,
+        "totalFeesPctInitial": 12.601
       }
     },
     {
       "variant": "ROTATION_CONSENSUS_NEUTRAL_CASH_RS59_W75",
       "portfolio": {
-        "totalReturnPct": 90.75,
-        "annualizedReturnPct": 24.02,
-        "maxDrawdownPct": -15.86,
-        "sharpe": 1.064,
-        "trades": 113,
-        "winRatePct": 38.05,
-        "profitFactor": 2.136,
+        "totalReturnPct": 75.79,
+        "annualizedReturnPct": 20.66,
+        "maxDrawdownPct": -17.23,
+        "sharpe": 0.944,
+        "trades": 115,
+        "winRatePct": 37.39,
+        "profitFactor": 1.857,
         "portfolioSlots": 4,
         "dateStart": "2023-11-17",
-        "dateEnd": "2026-12-30",
-        "buyFeesPctInitial": 5.1729,
-        "sellFeesPctInitial": 7.4075,
-        "totalFeesPctInitial": 12.5804
+        "dateEnd": "2026-12-31",
+        "buyFeesPctInitial": 5.1925,
+        "sellFeesPctInitial": 7.4085,
+        "totalFeesPctInitial": 12.601
       }
     },
     {
       "variant": "ROTATION_CONSENSUS_NEUTRAL_CASH_RS60_W75",
       "portfolio": {
-        "totalReturnPct": 88.92,
-        "annualizedReturnPct": 23.62,
-        "maxDrawdownPct": -15.86,
-        "sharpe": 1.049,
-        "trades": 114,
-        "winRatePct": 37.72,
-        "profitFactor": 2.105,
+        "totalReturnPct": 75.29,
+        "annualizedReturnPct": 20.54,
+        "maxDrawdownPct": -17.23,
+        "sharpe": 0.938,
+        "trades": 116,
+        "winRatePct": 37.07,
+        "profitFactor": 1.833,
         "portfolioSlots": 4,
         "dateStart": "2023-11-17",
-        "dateEnd": "2026-12-30",
-        "buyFeesPctInitial": 5.1827,
-        "sellFeesPctInitial": 7.418,
-        "totalFeesPctInitial": 12.6007
+        "dateEnd": "2026-12-31",
+        "buyFeesPctInitial": 5.2052,
+        "sellFeesPctInitial": 7.4254,
+        "totalFeesPctInitial": 12.6306
       }
     },
     {
       "variant": "ROTATION_CONSENSUS_B55_NEUTRAL_CASH_RS56_W30",
       "portfolio": {
-        "totalReturnPct": 256.56,
-        "annualizedReturnPct": 52.77,
-        "maxDrawdownPct": -16.95,
-        "sharpe": 1.556,
-        "trades": 140,
-        "winRatePct": 41.43,
-        "profitFactor": 2.642,
+        "totalReturnPct": 89.83,
+        "annualizedReturnPct": 23.78,
+        "maxDrawdownPct": -21.2,
+        "sharpe": 0.979,
+        "trades": 144,
+        "winRatePct": 37.5,
+        "profitFactor": 1.832,
         "portfolioSlots": 4,
         "dateStart": "2023-11-17",
-        "dateEnd": "2026-12-30",
-        "buyFeesPctInitial": 10.0971,
-        "sellFeesPctInitial": 14.5989,
-        "totalFeesPctInitial": 24.6961
+        "dateEnd": "2026-12-31",
+        "buyFeesPctInitial": 7.1423,
+        "sellFeesPctInitial": 10.1652,
+        "totalFeesPctInitial": 17.3075
       }
     },
     {
       "variant": "ROTATION_CONSENSUS_B55_NEUTRAL_CASH_RS58_W30",
       "portfolio": {
-        "totalReturnPct": 246.36,
-        "annualizedReturnPct": 51.3,
-        "maxDrawdownPct": -18.52,
-        "sharpe": 1.522,
-        "trades": 145,
-        "winRatePct": 40.69,
-        "profitFactor": 2.557,
+        "totalReturnPct": 89.63,
+        "annualizedReturnPct": 23.74,
+        "maxDrawdownPct": -22.41,
+        "sharpe": 0.977,
+        "trades": 143,
+        "winRatePct": 38.46,
+        "profitFactor": 1.803,
         "portfolioSlots": 4,
         "dateStart": "2023-11-17",
-        "dateEnd": "2026-12-30",
-        "buyFeesPctInitial": 10.1782,
-        "sellFeesPctInitial": 14.6946,
-        "totalFeesPctInitial": 24.8728
+        "dateEnd": "2026-12-31",
+        "buyFeesPctInitial": 7.1,
+        "sellFeesPctInitial": 10.1056,
+        "totalFeesPctInitial": 17.2056
       }
     },
     {
       "variant": "ROTATION_CONSENSUS_B55_NEUTRAL_CASH_RS60_W30",
       "portfolio": {
-        "totalReturnPct": 248.45,
-        "annualizedReturnPct": 51.61,
-        "maxDrawdownPct": -18.52,
-        "sharpe": 1.528,
-        "trades": 146,
-        "winRatePct": 41.1,
-        "profitFactor": 2.563,
+        "totalReturnPct": 85.63,
+        "annualizedReturnPct": 22.87,
+        "maxDrawdownPct": -22.41,
+        "sharpe": 0.948,
+        "trades": 145,
+        "winRatePct": 37.93,
+        "profitFactor": 1.769,
         "portfolioSlots": 4,
         "dateStart": "2023-11-17",
-        "dateEnd": "2026-12-30",
-        "buyFeesPctInitial": 10.2858,
-        "sellFeesPctInitial": 14.8489,
-        "totalFeesPctInitial": 25.1347
+        "dateEnd": "2026-12-31",
+        "buyFeesPctInitial": 7.0992,
+        "sellFeesPctInitial": 10.0973,
+        "totalFeesPctInitial": 17.1966
       }
     },
     {
       "variant": "ROTATION_CONSENSUS_B55_NEUTRAL_CASH_RS56_W45",
       "portfolio": {
-        "totalReturnPct": 229.65,
-        "annualizedReturnPct": 48.83,
-        "maxDrawdownPct": -18.13,
-        "sharpe": 1.471,
-        "trades": 145,
-        "winRatePct": 40.69,
-        "profitFactor": 2.447,
+        "totalReturnPct": 96.14,
+        "annualizedReturnPct": 25.14,
+        "maxDrawdownPct": -21.2,
+        "sharpe": 1.016,
+        "trades": 141,
+        "winRatePct": 38.3,
+        "profitFactor": 1.873,
         "portfolioSlots": 4,
         "dateStart": "2023-11-17",
-        "dateEnd": "2026-12-30",
-        "buyFeesPctInitial": 10.246,
-        "sellFeesPctInitial": 14.7601,
-        "totalFeesPctInitial": 25.0062
+        "dateEnd": "2026-12-31",
+        "buyFeesPctInitial": 7.109,
+        "sellFeesPctInitial": 10.1296,
+        "totalFeesPctInitial": 17.2386
       }
     },
     {
       "variant": "ROTATION_CONSENSUS_B55_NEUTRAL_CASH_RS58_W45",
       "portfolio": {
-        "totalReturnPct": 230.22,
-        "annualizedReturnPct": 48.91,
-        "maxDrawdownPct": -18.13,
-        "sharpe": 1.472,
-        "trades": 147,
-        "winRatePct": 40.82,
-        "profitFactor": 2.443,
+        "totalReturnPct": 71.21,
+        "annualizedReturnPct": 19.6,
+        "maxDrawdownPct": -22.4,
+        "sharpe": 0.865,
+        "trades": 142,
+        "winRatePct": 38.03,
+        "profitFactor": 1.675,
         "portfolioSlots": 4,
         "dateStart": "2023-11-17",
-        "dateEnd": "2026-12-30",
-        "buyFeesPctInitial": 10.3845,
-        "sellFeesPctInitial": 14.9551,
-        "totalFeesPctInitial": 25.3395
+        "dateEnd": "2026-12-31",
+        "buyFeesPctInitial": 6.5572,
+        "sellFeesPctInitial": 9.3126,
+        "totalFeesPctInitial": 15.8698
       }
     },
     {
       "variant": "ROTATION_CONSENSUS_B55_NEUTRAL_CASH_RS60_W45",
       "portfolio": {
-        "totalReturnPct": 206.91,
-        "annualizedReturnPct": 45.32,
-        "maxDrawdownPct": -18.13,
-        "sharpe": 1.394,
-        "trades": 148,
-        "winRatePct": 41.22,
-        "profitFactor": 2.357,
+        "totalReturnPct": 69.11,
+        "annualizedReturnPct": 19.11,
+        "maxDrawdownPct": -22.4,
+        "sharpe": 0.847,
+        "trades": 145,
+        "winRatePct": 37.93,
+        "profitFactor": 1.652,
         "portfolioSlots": 4,
         "dateStart": "2023-11-17",
-        "dateEnd": "2026-12-30",
-        "buyFeesPctInitial": 9.7266,
-        "sellFeesPctInitial": 13.9923,
-        "totalFeesPctInitial": 23.7189
+        "dateEnd": "2026-12-31",
+        "buyFeesPctInitial": 6.6055,
+        "sellFeesPctInitial": 9.3765,
+        "totalFeesPctInitial": 15.982
       }
     },
     {
       "variant": "ROTATION_CONSENSUS_B58_NEUTRAL_CASH_RS56_W30",
       "portfolio": {
-        "totalReturnPct": 225.26,
-        "annualizedReturnPct": 48.16,
-        "maxDrawdownPct": -20.84,
-        "sharpe": 1.531,
-        "trades": 116,
-        "winRatePct": 42.24,
-        "profitFactor": 2.882,
+        "totalReturnPct": 99.81,
+        "annualizedReturnPct": 25.91,
+        "maxDrawdownPct": -20.3,
+        "sharpe": 1.033,
+        "trades": 125,
+        "winRatePct": 36.0,
+        "profitFactor": 2.106,
         "portfolioSlots": 4,
         "dateStart": "2023-11-17",
-        "dateEnd": "2026-12-30",
-        "buyFeesPctInitial": 7.036,
-        "sellFeesPctInitial": 10.2549,
-        "totalFeesPctInitial": 17.2909
+        "dateEnd": "2026-12-31",
+        "buyFeesPctInitial": 6.1208,
+        "sellFeesPctInitial": 8.7515,
+        "totalFeesPctInitial": 14.8724
       }
     },
     {
       "variant": "ROTATION_CONSENSUS_B58_NEUTRAL_CASH_RS58_W30",
       "portfolio": {
-        "totalReturnPct": 228.0,
-        "annualizedReturnPct": 48.58,
-        "maxDrawdownPct": -20.84,
-        "sharpe": 1.541,
-        "trades": 121,
-        "winRatePct": 42.15,
-        "profitFactor": 2.87,
+        "totalReturnPct": 93.44,
+        "annualizedReturnPct": 24.56,
+        "maxDrawdownPct": -20.3,
+        "sharpe": 0.986,
+        "trades": 128,
+        "winRatePct": 35.94,
+        "profitFactor": 1.987,
         "portfolioSlots": 4,
         "dateStart": "2023-11-17",
-        "dateEnd": "2026-12-30",
-        "buyFeesPctInitial": 7.3711,
-        "sellFeesPctInitial": 10.7293,
-        "totalFeesPctInitial": 18.1004
+        "dateEnd": "2026-12-31",
+        "buyFeesPctInitial": 6.0447,
+        "sellFeesPctInitial": 8.6337,
+        "totalFeesPctInitial": 14.6784
       }
     },
     {
       "variant": "ROTATION_CONSENSUS_B58_NEUTRAL_CASH_RS60_W30",
       "portfolio": {
-        "totalReturnPct": 221.97,
-        "annualizedReturnPct": 47.66,
-        "maxDrawdownPct": -20.36,
-        "sharpe": 1.517,
-        "trades": 123,
-        "winRatePct": 42.28,
-        "profitFactor": 2.788,
+        "totalReturnPct": 89.39,
+        "annualizedReturnPct": 23.69,
+        "maxDrawdownPct": -20.3,
+        "sharpe": 0.958,
+        "trades": 130,
+        "winRatePct": 35.38,
+        "profitFactor": 1.943,
         "portfolioSlots": 4,
         "dateStart": "2023-11-17",
-        "dateEnd": "2026-12-30",
-        "buyFeesPctInitial": 7.3121,
-        "sellFeesPctInitial": 10.6359,
-        "totalFeesPctInitial": 17.948
+        "dateEnd": "2026-12-31",
+        "buyFeesPctInitial": 6.0561,
+        "sellFeesPctInitial": 8.6425,
+        "totalFeesPctInitial": 14.6986
       }
     },
     {
       "variant": "ROTATION_CONSENSUS_B58_NEUTRAL_CASH_RS56_W45",
       "portfolio": {
-        "totalReturnPct": 215.93,
-        "annualizedReturnPct": 46.73,
-        "maxDrawdownPct": -20.84,
-        "sharpe": 1.496,
-        "trades": 118,
-        "winRatePct": 41.53,
-        "profitFactor": 2.796,
+        "totalReturnPct": 105.2,
+        "annualizedReturnPct": 27.04,
+        "maxDrawdownPct": -20.3,
+        "sharpe": 1.06,
+        "trades": 125,
+        "winRatePct": 36.8,
+        "profitFactor": 2.142,
         "portfolioSlots": 4,
         "dateStart": "2023-11-17",
-        "dateEnd": "2026-12-30",
-        "buyFeesPctInitial": 7.0571,
-        "sellFeesPctInitial": 10.2681,
-        "totalFeesPctInitial": 17.3252
+        "dateEnd": "2026-12-31",
+        "buyFeesPctInitial": 6.1512,
+        "sellFeesPctInitial": 8.8036,
+        "totalFeesPctInitial": 14.9548
       }
     },
     {
       "variant": "ROTATION_CONSENSUS_B58_NEUTRAL_CASH_RS58_W45",
       "portfolio": {
-        "totalReturnPct": 218.87,
-        "annualizedReturnPct": 47.19,
-        "maxDrawdownPct": -20.36,
-        "sharpe": 1.508,
-        "trades": 121,
-        "winRatePct": 42.15,
-        "profitFactor": 2.802,
+        "totalReturnPct": 91.96,
+        "annualizedReturnPct": 24.25,
+        "maxDrawdownPct": -20.3,
+        "sharpe": 0.976,
+        "trades": 128,
+        "winRatePct": 35.94,
+        "profitFactor": 1.977,
         "portfolioSlots": 4,
         "dateStart": "2023-11-17",
-        "dateEnd": "2026-12-30",
-        "buyFeesPctInitial": 7.2542,
-        "sellFeesPctInitial": 10.5493,
-        "totalFeesPctInitial": 17.8035
+        "dateEnd": "2026-12-31",
+        "buyFeesPctInitial": 6.0472,
+        "sellFeesPctInitial": 8.6345,
+        "totalFeesPctInitial": 14.6817
       }
     },
     {
       "variant": "ROTATION_CONSENSUS_B58_NEUTRAL_CASH_RS60_W45",
       "portfolio": {
-        "totalReturnPct": 189.17,
-        "annualizedReturnPct": 42.47,
-        "maxDrawdownPct": -20.36,
-        "sharpe": 1.395,
-        "trades": 123,
-        "winRatePct": 42.28,
-        "profitFactor": 2.607,
+        "totalReturnPct": 89.39,
+        "annualizedReturnPct": 23.69,
+        "maxDrawdownPct": -20.3,
+        "sharpe": 0.958,
+        "trades": 130,
+        "winRatePct": 35.38,
+        "profitFactor": 1.943,
         "portfolioSlots": 4,
         "dateStart": "2023-11-17",
-        "dateEnd": "2026-12-30",
-        "buyFeesPctInitial": 6.6756,
-        "sellFeesPctInitial": 9.6865,
-        "totalFeesPctInitial": 16.3621
+        "dateEnd": "2026-12-31",
+        "buyFeesPctInitial": 6.0561,
+        "sellFeesPctInitial": 8.6425,
+        "totalFeesPctInitial": 14.6986
       }
     },
     {
       "variant": "ROTATION_CONSENSUS_B60_NEUTRAL_CASH_RS56_W30",
       "portfolio": {
-        "totalReturnPct": 249.0,
-        "annualizedReturnPct": 51.69,
-        "maxDrawdownPct": -15.25,
-        "sharpe": 1.654,
-        "trades": 106,
-        "winRatePct": 42.45,
-        "profitFactor": 3.359,
+        "totalReturnPct": 124.0,
+        "annualizedReturnPct": 30.8,
+        "maxDrawdownPct": -16.97,
+        "sharpe": 1.189,
+        "trades": 112,
+        "winRatePct": 41.96,
+        "profitFactor": 2.361,
         "portfolioSlots": 4,
         "dateStart": "2023-11-17",
-        "dateEnd": "2026-12-30",
-        "buyFeesPctInitial": 6.8077,
-        "sellFeesPctInitial": 9.977,
-        "totalFeesPctInitial": 16.7847
+        "dateEnd": "2026-12-31",
+        "buyFeesPctInitial": 5.9102,
+        "sellFeesPctInitial": 8.4991,
+        "totalFeesPctInitial": 14.4094
       }
     },
     {
       "variant": "ROTATION_CONSENSUS_B60_NEUTRAL_CASH_RS58_W30",
       "portfolio": {
-        "totalReturnPct": 238.21,
-        "annualizedReturnPct": 50.11,
-        "maxDrawdownPct": -15.25,
-        "sharpe": 1.614,
-        "trades": 110,
-        "winRatePct": 40.91,
-        "profitFactor": 3.198,
+        "totalReturnPct": 114.99,
+        "annualizedReturnPct": 29.02,
+        "maxDrawdownPct": -19.03,
+        "sharpe": 1.126,
+        "trades": 115,
+        "winRatePct": 41.74,
+        "profitFactor": 2.201,
         "portfolioSlots": 4,
         "dateStart": "2023-11-17",
-        "dateEnd": "2026-12-30",
-        "buyFeesPctInitial": 6.8649,
-        "sellFeesPctInitial": 10.0381,
-        "totalFeesPctInitial": 16.903
+        "dateEnd": "2026-12-31",
+        "buyFeesPctInitial": 5.852,
+        "sellFeesPctInitial": 8.4017,
+        "totalFeesPctInitial": 14.2537
       }
     },
     {
       "variant": "ROTATION_CONSENSUS_B60_NEUTRAL_CASH_RS60_W30",
       "portfolio": {
-        "totalReturnPct": 231.93,
-        "annualizedReturnPct": 49.17,
-        "maxDrawdownPct": -14.75,
-        "sharpe": 1.589,
-        "trades": 112,
-        "winRatePct": 41.07,
-        "profitFactor": 3.092,
+        "totalReturnPct": 111.83,
+        "annualizedReturnPct": 28.39,
+        "maxDrawdownPct": -19.03,
+        "sharpe": 1.105,
+        "trades": 117,
+        "winRatePct": 41.03,
+        "profitFactor": 2.15,
         "portfolioSlots": 4,
         "dateStart": "2023-11-17",
-        "dateEnd": "2026-12-30",
-        "buyFeesPctInitial": 6.8135,
-        "sellFeesPctInitial": 9.955,
-        "totalFeesPctInitial": 16.7685
+        "dateEnd": "2026-12-31",
+        "buyFeesPctInitial": 5.9002,
+        "sellFeesPctInitial": 8.4637,
+        "totalFeesPctInitial": 14.3639
       }
     },
     {
       "variant": "ROTATION_CONSENSUS_B60_NEUTRAL_CASH_RS56_W45",
       "portfolio": {
-        "totalReturnPct": 239.42,
-        "annualizedReturnPct": 50.28,
-        "maxDrawdownPct": -15.25,
-        "sharpe": 1.62,
-        "trades": 108,
-        "winRatePct": 41.67,
-        "profitFactor": 3.242,
+        "totalReturnPct": 112.65,
+        "annualizedReturnPct": 28.55,
+        "maxDrawdownPct": -18.37,
+        "sharpe": 1.118,
+        "trades": 113,
+        "winRatePct": 41.59,
+        "profitFactor": 2.246,
         "portfolioSlots": 4,
         "dateStart": "2023-11-17",
-        "dateEnd": "2026-12-30",
-        "buyFeesPctInitial": 6.8442,
-        "sellFeesPctInitial": 10.0112,
-        "totalFeesPctInitial": 16.8554
+        "dateEnd": "2026-12-31",
+        "buyFeesPctInitial": 5.9181,
+        "sellFeesPctInitial": 8.4902,
+        "totalFeesPctInitial": 14.4083
       }
     },
     {
       "variant": "ROTATION_CONSENSUS_B60_NEUTRAL_CASH_RS58_W45",
       "portfolio": {
-        "totalReturnPct": 241.72,
-        "annualizedReturnPct": 50.62,
-        "maxDrawdownPct": -14.75,
-        "sharpe": 1.626,
-        "trades": 111,
-        "winRatePct": 42.34,
-        "profitFactor": 3.237,
+        "totalReturnPct": 113.39,
+        "annualizedReturnPct": 28.7,
+        "maxDrawdownPct": -19.03,
+        "sharpe": 1.115,
+        "trades": 115,
+        "winRatePct": 41.74,
+        "profitFactor": 2.195,
         "portfolioSlots": 4,
         "dateStart": "2023-11-17",
-        "dateEnd": "2026-12-30",
-        "buyFeesPctInitial": 7.0298,
-        "sellFeesPctInitial": 10.2752,
-        "totalFeesPctInitial": 17.305
+        "dateEnd": "2026-12-31",
+        "buyFeesPctInitial": 5.8687,
+        "sellFeesPctInitial": 8.4223,
+        "totalFeesPctInitial": 14.2911
       }
     },
     {
       "variant": "ROTATION_CONSENSUS_B60_NEUTRAL_CASH_RS60_W45",
       "portfolio": {
-        "totalReturnPct": 210.56,
-        "annualizedReturnPct": 45.9,
-        "maxDrawdownPct": -14.75,
-        "sharpe": 1.51,
-        "trades": 113,
-        "winRatePct": 42.48,
-        "profitFactor": 2.993,
+        "totalReturnPct": 111.87,
+        "annualizedReturnPct": 28.39,
+        "maxDrawdownPct": -19.03,
+        "sharpe": 1.104,
+        "trades": 117,
+        "winRatePct": 41.03,
+        "profitFactor": 2.154,
         "portfolioSlots": 4,
         "dateStart": "2023-11-17",
-        "dateEnd": "2026-12-30",
-        "buyFeesPctInitial": 6.486,
-        "sellFeesPctInitial": 9.4585,
-        "totalFeesPctInitial": 15.9445
+        "dateEnd": "2026-12-31",
+        "buyFeesPctInitial": 5.9144,
+        "sellFeesPctInitial": 8.4836,
+        "totalFeesPctInitial": 14.398
       }
     },
     {
       "variant": "ROTATION_CONSENSUS_B62_NEUTRAL_CASH_RS56_W30",
       "portfolio": {
-        "totalReturnPct": 140.83,
-        "annualizedReturnPct": 34.04,
-        "maxDrawdownPct": -19.03,
-        "sharpe": 1.319,
-        "trades": 96,
-        "winRatePct": 41.67,
-        "profitFactor": 2.859,
+        "totalReturnPct": 121.13,
+        "annualizedReturnPct": 30.24,
+        "maxDrawdownPct": -19.9,
+        "sharpe": 1.222,
+        "trades": 98,
+        "winRatePct": 41.84,
+        "profitFactor": 2.57,
         "portfolioSlots": 4,
         "dateStart": "2023-11-17",
-        "dateEnd": "2026-12-30",
-        "buyFeesPctInitial": 5.2542,
-        "sellFeesPctInitial": 7.6097,
-        "totalFeesPctInitial": 12.864
+        "dateEnd": "2026-12-31",
+        "buyFeesPctInitial": 5.0994,
+        "sellFeesPctInitial": 7.3581,
+        "totalFeesPctInitial": 12.4575
       }
     },
     {
       "variant": "ROTATION_CONSENSUS_B62_NEUTRAL_CASH_RS58_W30",
       "portfolio": {
-        "totalReturnPct": 132.17,
-        "annualizedReturnPct": 32.41,
-        "maxDrawdownPct": -19.03,
-        "sharpe": 1.261,
-        "trades": 100,
-        "winRatePct": 40.0,
-        "profitFactor": 2.66,
+        "totalReturnPct": 113.26,
+        "annualizedReturnPct": 28.68,
+        "maxDrawdownPct": -19.9,
+        "sharpe": 1.161,
+        "trades": 102,
+        "winRatePct": 42.16,
+        "profitFactor": 2.377,
         "portfolioSlots": 4,
         "dateStart": "2023-11-17",
-        "dateEnd": "2026-12-30",
-        "buyFeesPctInitial": 5.3149,
-        "sellFeesPctInitial": 7.6795,
-        "totalFeesPctInitial": 12.9944
+        "dateEnd": "2026-12-31",
+        "buyFeesPctInitial": 5.1266,
+        "sellFeesPctInitial": 7.3823,
+        "totalFeesPctInitial": 12.5089
       }
     },
     {
       "variant": "ROTATION_CONSENSUS_B62_NEUTRAL_CASH_RS60_W30",
       "portfolio": {
-        "totalReturnPct": 126.52,
-        "annualizedReturnPct": 31.33,
-        "maxDrawdownPct": -19.03,
-        "sharpe": 1.226,
-        "trades": 101,
-        "winRatePct": 39.6,
-        "profitFactor": 2.559,
+        "totalReturnPct": 110.13,
+        "annualizedReturnPct": 28.04,
+        "maxDrawdownPct": -19.9,
+        "sharpe": 1.139,
+        "trades": 104,
+        "winRatePct": 41.35,
+        "profitFactor": 2.315,
         "portfolioSlots": 4,
         "dateStart": "2023-11-17",
-        "dateEnd": "2026-12-30",
-        "buyFeesPctInitial": 5.2208,
-        "sellFeesPctInitial": 7.5376,
-        "totalFeesPctInitial": 12.7584
+        "dateEnd": "2026-12-31",
+        "buyFeesPctInitial": 5.1801,
+        "sellFeesPctInitial": 7.4518,
+        "totalFeesPctInitial": 12.6319
       }
     },
     {
       "variant": "ROTATION_CONSENSUS_B62_NEUTRAL_CASH_RS56_W45",
       "portfolio": {
-        "totalReturnPct": 134.34,
-        "annualizedReturnPct": 32.83,
-        "maxDrawdownPct": -19.03,
-        "sharpe": 1.281,
-        "trades": 98,
-        "winRatePct": 40.82,
-        "profitFactor": 2.749,
+        "totalReturnPct": 112.75,
+        "annualizedReturnPct": 28.57,
+        "maxDrawdownPct": -23.09,
+        "sharpe": 1.167,
+        "trades": 99,
+        "winRatePct": 42.42,
+        "profitFactor": 2.475,
         "portfolioSlots": 4,
         "dateStart": "2023-11-17",
-        "dateEnd": "2026-12-30",
-        "buyFeesPctInitial": 5.2853,
-        "sellFeesPctInitial": 7.6418,
-        "totalFeesPctInitial": 12.9271
+        "dateEnd": "2026-12-31",
+        "buyFeesPctInitial": 5.1173,
+        "sellFeesPctInitial": 7.3685,
+        "totalFeesPctInitial": 12.4858
       }
     },
     {
       "variant": "ROTATION_CONSENSUS_B62_NEUTRAL_CASH_RS58_W45",
       "portfolio": {
-        "totalReturnPct": 128.71,
-        "annualizedReturnPct": 31.75,
-        "maxDrawdownPct": -19.03,
-        "sharpe": 1.241,
-        "trades": 101,
-        "winRatePct": 40.59,
-        "profitFactor": 2.601,
+        "totalReturnPct": 111.63,
+        "annualizedReturnPct": 28.35,
+        "maxDrawdownPct": -19.9,
+        "sharpe": 1.151,
+        "trades": 102,
+        "winRatePct": 42.16,
+        "profitFactor": 2.365,
         "portfolioSlots": 4,
         "dateStart": "2023-11-17",
-        "dateEnd": "2026-12-30",
-        "buyFeesPctInitial": 5.3233,
-        "sellFeesPctInitial": 7.6851,
-        "totalFeesPctInitial": 13.0084
+        "dateEnd": "2026-12-31",
+        "buyFeesPctInitial": 5.1298,
+        "sellFeesPctInitial": 7.3839,
+        "totalFeesPctInitial": 12.5137
       }
     },
     {
       "variant": "ROTATION_CONSENSUS_B62_NEUTRAL_CASH_RS60_W45",
       "portfolio": {
-        "totalReturnPct": 107.85,
-        "annualizedReturnPct": 27.62,
-        "maxDrawdownPct": -19.03,
-        "sharpe": 1.112,
-        "trades": 103,
-        "winRatePct": 40.78,
-        "profitFactor": 2.375,
+        "totalReturnPct": 110.12,
+        "annualizedReturnPct": 28.04,
+        "maxDrawdownPct": -19.9,
+        "sharpe": 1.139,
+        "trades": 104,
+        "winRatePct": 41.35,
+        "profitFactor": 2.315,
         "portfolioSlots": 4,
         "dateStart": "2023-11-17",
-        "dateEnd": "2026-12-30",
-        "buyFeesPctInitial": 4.9351,
-        "sellFeesPctInitial": 7.1045,
-        "totalFeesPctInitial": 12.0397
+        "dateEnd": "2026-12-31",
+        "buyFeesPctInitial": 5.1802,
+        "sellFeesPctInitial": 7.4518,
+        "totalFeesPctInitial": 12.632
       }
     },
     {
       "variant": "ROTATION_CONSENSUS_B65_NEUTRAL_CASH_RS56_W30",
       "portfolio": {
-        "totalReturnPct": 169.26,
-        "annualizedReturnPct": 39.12,
-        "maxDrawdownPct": -19.03,
-        "sharpe": 1.541,
-        "trades": 76,
-        "winRatePct": 43.42,
-        "profitFactor": 3.953,
+        "totalReturnPct": 132.71,
+        "annualizedReturnPct": 32.47,
+        "maxDrawdownPct": -17.02,
+        "sharpe": 1.338,
+        "trades": 73,
+        "winRatePct": 42.47,
+        "profitFactor": 3.55,
         "portfolioSlots": 4,
         "dateStart": "2023-11-17",
-        "dateEnd": "2026-12-30",
-        "buyFeesPctInitial": 4.1658,
-        "sellFeesPctInitial": 6.135,
-        "totalFeesPctInitial": 10.3008
+        "dateEnd": "2026-12-31",
+        "buyFeesPctInitial": 3.7616,
+        "sellFeesPctInitial": 5.5041,
+        "totalFeesPctInitial": 9.2657
       }
     },
     {
       "variant": "ROTATION_CONSENSUS_B65_NEUTRAL_CASH_RS58_W30",
       "portfolio": {
-        "totalReturnPct": 168.1,
-        "annualizedReturnPct": 38.92,
-        "maxDrawdownPct": -19.03,
-        "sharpe": 1.534,
-        "trades": 77,
-        "winRatePct": 42.86,
-        "profitFactor": 3.911,
+        "totalReturnPct": 128.87,
+        "annualizedReturnPct": 31.74,
+        "maxDrawdownPct": -17.02,
+        "sharpe": 1.314,
+        "trades": 74,
+        "winRatePct": 43.24,
+        "profitFactor": 3.36,
         "portfolioSlots": 4,
         "dateStart": "2023-11-17",
-        "dateEnd": "2026-12-30",
-        "buyFeesPctInitial": 4.2128,
-        "sellFeesPctInitial": 6.1987,
-        "totalFeesPctInitial": 10.4116
+        "dateEnd": "2026-12-31",
+        "buyFeesPctInitial": 3.7216,
+        "sellFeesPctInitial": 5.4414,
+        "totalFeesPctInitial": 9.163
       }
     },
     {
       "variant": "ROTATION_CONSENSUS_B65_NEUTRAL_CASH_RS60_W30",
       "portfolio": {
-        "totalReturnPct": 161.44,
-        "annualizedReturnPct": 37.76,
-        "maxDrawdownPct": -19.03,
-        "sharpe": 1.495,
-        "trades": 78,
-        "winRatePct": 42.31,
-        "profitFactor": 3.69,
+        "totalReturnPct": 124.82,
+        "annualizedReturnPct": 30.95,
+        "maxDrawdownPct": -17.02,
+        "sharpe": 1.288,
+        "trades": 75,
+        "winRatePct": 42.67,
+        "profitFactor": 3.263,
         "portfolioSlots": 4,
         "dateStart": "2023-11-17",
-        "dateEnd": "2026-12-30",
-        "buyFeesPctInitial": 4.1423,
-        "sellFeesPctInitial": 6.0881,
-        "totalFeesPctInitial": 10.2304
+        "dateEnd": "2026-12-31",
+        "buyFeesPctInitial": 3.7186,
+        "sellFeesPctInitial": 5.4301,
+        "totalFeesPctInitial": 9.1487
       }
     },
     {
       "variant": "ROTATION_CONSENSUS_B65_NEUTRAL_CASH_RS56_W45",
       "portfolio": {
-        "totalReturnPct": 163.88,
-        "annualizedReturnPct": 38.19,
-        "maxDrawdownPct": -19.03,
-        "sharpe": 1.513,
-        "trades": 76,
-        "winRatePct": 43.42,
-        "profitFactor": 3.811,
+        "totalReturnPct": 126.59,
+        "annualizedReturnPct": 31.3,
+        "maxDrawdownPct": -19.16,
+        "sharpe": 1.301,
+        "trades": 72,
+        "winRatePct": 43.06,
+        "profitFactor": 3.479,
         "portfolioSlots": 4,
         "dateStart": "2023-11-17",
-        "dateEnd": "2026-12-30",
-        "buyFeesPctInitial": 4.1266,
-        "sellFeesPctInitial": 6.0705,
-        "totalFeesPctInitial": 10.1971
+        "dateEnd": "2026-12-31",
+        "buyFeesPctInitial": 3.7065,
+        "sellFeesPctInitial": 5.4162,
+        "totalFeesPctInitial": 9.1227
       }
     },
     {
       "variant": "ROTATION_CONSENSUS_B65_NEUTRAL_CASH_RS58_W45",
       "portfolio": {
-        "totalReturnPct": 162.74,
-        "annualizedReturnPct": 37.99,
-        "maxDrawdownPct": -19.03,
-        "sharpe": 1.506,
-        "trades": 77,
-        "winRatePct": 42.86,
-        "profitFactor": 3.771,
+        "totalReturnPct": 127.12,
+        "annualizedReturnPct": 31.4,
+        "maxDrawdownPct": -17.02,
+        "sharpe": 1.303,
+        "trades": 74,
+        "winRatePct": 43.24,
+        "profitFactor": 3.342,
         "portfolioSlots": 4,
         "dateStart": "2023-11-17",
-        "dateEnd": "2026-12-30",
-        "buyFeesPctInitial": 4.1729,
-        "sellFeesPctInitial": 6.1334,
-        "totalFeesPctInitial": 10.3064
+        "dateEnd": "2026-12-31",
+        "buyFeesPctInitial": 3.725,
+        "sellFeesPctInitial": 5.4431,
+        "totalFeesPctInitial": 9.1681
       }
     },
     {
       "variant": "ROTATION_CONSENSUS_B65_NEUTRAL_CASH_RS60_W45",
       "portfolio": {
-        "totalReturnPct": 138.66,
-        "annualizedReturnPct": 33.64,
-        "maxDrawdownPct": -19.03,
-        "sharpe": 1.366,
-        "trades": 79,
-        "winRatePct": 43.04,
-        "profitFactor": 3.371,
+        "totalReturnPct": 124.82,
+        "annualizedReturnPct": 30.95,
+        "maxDrawdownPct": -17.02,
+        "sharpe": 1.288,
+        "trades": 75,
+        "winRatePct": 42.67,
+        "profitFactor": 3.263,
         "portfolioSlots": 4,
         "dateStart": "2023-11-17",
-        "dateEnd": "2026-12-30",
-        "buyFeesPctInitial": 3.882,
-        "sellFeesPctInitial": 5.6834,
-        "totalFeesPctInitial": 9.5655
+        "dateEnd": "2026-12-31",
+        "buyFeesPctInitial": 3.7187,
+        "sellFeesPctInitial": 5.4301,
+        "totalFeesPctInitial": 9.1487
       }
     },
     {
       "variant": "ROTATION_CONSENSUS_B55_NEUTRAL_CASH_RS56_W30",
       "portfolio": {
-        "totalReturnPct": 256.56,
-        "annualizedReturnPct": 52.77,
-        "maxDrawdownPct": -16.95,
-        "sharpe": 1.556,
-        "trades": 140,
-        "winRatePct": 41.43,
-        "profitFactor": 2.642,
+        "totalReturnPct": 89.83,
+        "annualizedReturnPct": 23.78,
+        "maxDrawdownPct": -21.2,
+        "sharpe": 0.979,
+        "trades": 144,
+        "winRatePct": 37.5,
+        "profitFactor": 1.832,
         "portfolioSlots": 4,
         "dateStart": "2023-11-17",
-        "dateEnd": "2026-12-30",
-        "buyFeesPctInitial": 10.0971,
-        "sellFeesPctInitial": 14.5989,
-        "totalFeesPctInitial": 24.6961
+        "dateEnd": "2026-12-31",
+        "buyFeesPctInitial": 7.1423,
+        "sellFeesPctInitial": 10.1652,
+        "totalFeesPctInitial": 17.3075
       }
     },
     {
       "variant": "ROTATION_CONSENSUS_B55_NEUTRAL_CASH_RS56_W45",
       "portfolio": {
-        "totalReturnPct": 229.65,
-        "annualizedReturnPct": 48.83,
-        "maxDrawdownPct": -18.13,
-        "sharpe": 1.471,
-        "trades": 145,
-        "winRatePct": 40.69,
-        "profitFactor": 2.447,
+        "totalReturnPct": 96.14,
+        "annualizedReturnPct": 25.14,
+        "maxDrawdownPct": -21.2,
+        "sharpe": 1.016,
+        "trades": 141,
+        "winRatePct": 38.3,
+        "profitFactor": 1.873,
         "portfolioSlots": 4,
         "dateStart": "2023-11-17",
-        "dateEnd": "2026-12-30",
-        "buyFeesPctInitial": 10.246,
-        "sellFeesPctInitial": 14.7601,
-        "totalFeesPctInitial": 25.0062
+        "dateEnd": "2026-12-31",
+        "buyFeesPctInitial": 7.109,
+        "sellFeesPctInitial": 10.1296,
+        "totalFeesPctInitial": 17.2386
       }
     },
     {
       "variant": "ROTATION_CONSENSUS_B55_NEUTRAL_CASH_RS58_W30",
       "portfolio": {
-        "totalReturnPct": 246.36,
-        "annualizedReturnPct": 51.3,
-        "maxDrawdownPct": -18.52,
-        "sharpe": 1.522,
-        "trades": 145,
-        "winRatePct": 40.69,
-        "profitFactor": 2.557,
+        "totalReturnPct": 89.63,
+        "annualizedReturnPct": 23.74,
+        "maxDrawdownPct": -22.41,
+        "sharpe": 0.977,
+        "trades": 143,
+        "winRatePct": 38.46,
+        "profitFactor": 1.803,
         "portfolioSlots": 4,
         "dateStart": "2023-11-17",
-        "dateEnd": "2026-12-30",
-        "buyFeesPctInitial": 10.1782,
-        "sellFeesPctInitial": 14.6946,
-        "totalFeesPctInitial": 24.8728
+        "dateEnd": "2026-12-31",
+        "buyFeesPctInitial": 7.1,
+        "sellFeesPctInitial": 10.1056,
+        "totalFeesPctInitial": 17.2056
       }
     },
     {
       "variant": "ROTATION_CONSENSUS_B55_NEUTRAL_CASH_RS58_W45",
       "portfolio": {
-        "totalReturnPct": 230.22,
-        "annualizedReturnPct": 48.91,
-        "maxDrawdownPct": -18.13,
-        "sharpe": 1.472,
-        "trades": 147,
-        "winRatePct": 40.82,
-        "profitFactor": 2.443,
+        "totalReturnPct": 71.21,
+        "annualizedReturnPct": 19.6,
+        "maxDrawdownPct": -22.4,
+        "sharpe": 0.865,
+        "trades": 142,
+        "winRatePct": 38.03,
+        "profitFactor": 1.675,
         "portfolioSlots": 4,
         "dateStart": "2023-11-17",
-        "dateEnd": "2026-12-30",
-        "buyFeesPctInitial": 10.3845,
-        "sellFeesPctInitial": 14.9551,
-        "totalFeesPctInitial": 25.3395
+        "dateEnd": "2026-12-31",
+        "buyFeesPctInitial": 6.5572,
+        "sellFeesPctInitial": 9.3126,
+        "totalFeesPctInitial": 15.8698
       }
     },
     {
       "variant": "ROTATION_CONSENSUS_B55_NEUTRAL_ALL_RS56_W30",
       "portfolio": {
-        "totalReturnPct": 131.31,
-        "annualizedReturnPct": 32.25,
-        "maxDrawdownPct": -35.85,
-        "sharpe": 1.088,
-        "trades": 268,
-        "winRatePct": 35.07,
-        "profitFactor": 1.546,
+        "totalReturnPct": 128.96,
+        "annualizedReturnPct": 31.75,
+        "maxDrawdownPct": -31.5,
+        "sharpe": 1.109,
+        "trades": 262,
+        "winRatePct": 38.55,
+        "profitFactor": 1.575,
         "portfolioSlots": 4,
         "dateStart": "2023-11-17",
-        "dateEnd": "2026-12-30",
-        "buyFeesPctInitial": 15.1545,
-        "sellFeesPctInitial": 21.4637,
-        "totalFeesPctInitial": 36.6182
+        "dateEnd": "2026-12-31",
+        "buyFeesPctInitial": 12.8217,
+        "sellFeesPctInitial": 18.1913,
+        "totalFeesPctInitial": 31.013
       }
     },
     {
       "variant": "ROTATION_CONSENSUS_B55_NEUTRAL_ALL_RS56_W45",
       "portfolio": {
-        "totalReturnPct": 156.47,
-        "annualizedReturnPct": 36.88,
-        "maxDrawdownPct": -29.7,
-        "sharpe": 1.215,
-        "trades": 263,
-        "winRatePct": 36.5,
-        "profitFactor": 1.652,
+        "totalReturnPct": 103.71,
+        "annualizedReturnPct": 26.73,
+        "maxDrawdownPct": -32.3,
+        "sharpe": 0.973,
+        "trades": 268,
+        "winRatePct": 37.31,
+        "profitFactor": 1.509,
         "portfolioSlots": 4,
         "dateStart": "2023-11-17",
-        "dateEnd": "2026-12-30",
-        "buyFeesPctInitial": 15.6162,
-        "sellFeesPctInitial": 22.1549,
-        "totalFeesPctInitial": 37.7711
+        "dateEnd": "2026-12-31",
+        "buyFeesPctInitial": 13.0361,
+        "sellFeesPctInitial": 18.447,
+        "totalFeesPctInitial": 31.4831
       }
     },
     {
       "variant": "ROTATION_CONSENSUS_B55_NEUTRAL_ALL_RS58_W30",
       "portfolio": {
-        "totalReturnPct": 140.8,
-        "annualizedReturnPct": 34.03,
-        "maxDrawdownPct": -35.44,
-        "sharpe": 1.138,
-        "trades": 267,
-        "winRatePct": 35.96,
-        "profitFactor": 1.588,
+        "totalReturnPct": 167.61,
+        "annualizedReturnPct": 38.78,
+        "maxDrawdownPct": -24.3,
+        "sharpe": 1.302,
+        "trades": 258,
+        "winRatePct": 40.31,
+        "profitFactor": 1.736,
         "portfolioSlots": 4,
         "dateStart": "2023-11-17",
-        "dateEnd": "2026-12-30",
-        "buyFeesPctInitial": 15.7167,
-        "sellFeesPctInitial": 22.2681,
-        "totalFeesPctInitial": 37.9848
+        "dateEnd": "2026-12-31",
+        "buyFeesPctInitial": 13.5044,
+        "sellFeesPctInitial": 19.2159,
+        "totalFeesPctInitial": 32.7204
       }
     },
     {
       "variant": "ROTATION_CONSENSUS_B55_NEUTRAL_ALL_RS58_W45",
       "portfolio": {
-        "totalReturnPct": 150.88,
-        "annualizedReturnPct": 35.88,
-        "maxDrawdownPct": -20.79,
-        "sharpe": 1.214,
-        "trades": 268,
-        "winRatePct": 36.57,
-        "profitFactor": 1.66,
+        "totalReturnPct": 157.51,
+        "annualizedReturnPct": 37.01,
+        "maxDrawdownPct": -25.05,
+        "sharpe": 1.264,
+        "trades": 260,
+        "winRatePct": 39.23,
+        "profitFactor": 1.705,
         "portfolioSlots": 4,
         "dateStart": "2023-11-17",
-        "dateEnd": "2026-12-30",
-        "buyFeesPctInitial": 14.3333,
-        "sellFeesPctInitial": 20.3477,
-        "totalFeesPctInitial": 34.6809
+        "dateEnd": "2026-12-31",
+        "buyFeesPctInitial": 13.2516,
+        "sellFeesPctInitial": 18.8439,
+        "totalFeesPctInitial": 32.0954
       }
     },
     {
       "variant": "ROTATION_CONSENSUS_B55_NEUTRAL_TECHDEF_RS56_W30",
       "portfolio": {
-        "totalReturnPct": 115.28,
-        "annualizedReturnPct": 29.12,
-        "maxDrawdownPct": -44.01,
-        "sharpe": 1.007,
-        "trades": 265,
-        "winRatePct": 34.72,
-        "profitFactor": 1.512,
+        "totalReturnPct": 56.57,
+        "annualizedReturnPct": 16.1,
+        "maxDrawdownPct": -36.18,
+        "sharpe": 0.661,
+        "trades": 266,
+        "winRatePct": 36.84,
+        "profitFactor": 1.314,
         "portfolioSlots": 4,
         "dateStart": "2023-11-17",
-        "dateEnd": "2026-12-30",
-        "buyFeesPctInitial": 14.2583,
-        "sellFeesPctInitial": 20.1798,
-        "totalFeesPctInitial": 34.4381
+        "dateEnd": "2026-12-31",
+        "buyFeesPctInitial": 11.4545,
+        "sellFeesPctInitial": 16.1481,
+        "totalFeesPctInitial": 27.6025
       }
     },
     {
       "variant": "ROTATION_CONSENSUS_B55_NEUTRAL_TECHDEF_RS56_W45",
       "portfolio": {
-        "totalReturnPct": 106.2,
-        "annualizedReturnPct": 27.28,
-        "maxDrawdownPct": -41.67,
-        "sharpe": 0.955,
-        "trades": 269,
-        "winRatePct": 35.32,
-        "profitFactor": 1.469,
+        "totalReturnPct": 59.66,
+        "annualizedReturnPct": 16.85,
+        "maxDrawdownPct": -37.54,
+        "sharpe": 0.691,
+        "trades": 267,
+        "winRatePct": 37.83,
+        "profitFactor": 1.33,
         "portfolioSlots": 4,
         "dateStart": "2023-11-17",
-        "dateEnd": "2026-12-30",
-        "buyFeesPctInitial": 14.5286,
-        "sellFeesPctInitial": 20.5426,
-        "totalFeesPctInitial": 35.0712
+        "dateEnd": "2026-12-31",
+        "buyFeesPctInitial": 12.0388,
+        "sellFeesPctInitial": 16.9722,
+        "totalFeesPctInitial": 29.011
       }
     },
     {
       "variant": "ROTATION_CONSENSUS_B55_NEUTRAL_TECHDEF_RS58_W30",
       "portfolio": {
-        "totalReturnPct": 103.67,
-        "annualizedReturnPct": 26.76,
-        "maxDrawdownPct": -44.44,
-        "sharpe": 0.94,
-        "trades": 264,
-        "winRatePct": 35.61,
-        "profitFactor": 1.487,
+        "totalReturnPct": 82.65,
+        "annualizedReturnPct": 22.21,
+        "maxDrawdownPct": -28.98,
+        "sharpe": 0.841,
+        "trades": 261,
+        "winRatePct": 38.7,
+        "profitFactor": 1.451,
         "portfolioSlots": 4,
         "dateStart": "2023-11-17",
-        "dateEnd": "2026-12-30",
-        "buyFeesPctInitial": 14.502,
-        "sellFeesPctInitial": 20.5009,
-        "totalFeesPctInitial": 35.0029
+        "dateEnd": "2026-12-31",
+        "buyFeesPctInitial": 11.9979,
+        "sellFeesPctInitial": 16.9554,
+        "totalFeesPctInitial": 28.9533
       }
     },
     {
       "variant": "ROTATION_CONSENSUS_B55_NEUTRAL_TECHDEF_RS58_W45",
       "portfolio": {
-        "totalReturnPct": 111.38,
-        "annualizedReturnPct": 28.34,
-        "maxDrawdownPct": -33.34,
-        "sharpe": 0.991,
-        "trades": 272,
-        "winRatePct": 35.29,
-        "profitFactor": 1.519,
+        "totalReturnPct": 111.84,
+        "annualizedReturnPct": 28.39,
+        "maxDrawdownPct": -30.48,
+        "sharpe": 1.009,
+        "trades": 257,
+        "winRatePct": 39.69,
+        "profitFactor": 1.552,
         "portfolioSlots": 4,
         "dateStart": "2023-11-17",
-        "dateEnd": "2026-12-30",
-        "buyFeesPctInitial": 13.9249,
-        "sellFeesPctInitial": 19.7058,
-        "totalFeesPctInitial": 33.6307
+        "dateEnd": "2026-12-31",
+        "buyFeesPctInitial": 12.4772,
+        "sellFeesPctInitial": 17.6784,
+        "totalFeesPctInitial": 30.1557
       }
     },
     {
       "variant": "ROTATION_CONSENSUS_B55_NEUTRAL_TECH_RS56_W30",
       "portfolio": {
-        "totalReturnPct": 163.54,
-        "annualizedReturnPct": 38.13,
-        "maxDrawdownPct": -36.59,
-        "sharpe": 1.177,
-        "trades": 216,
-        "winRatePct": 40.28,
-        "profitFactor": 1.779,
+        "totalReturnPct": 255.07,
+        "annualizedReturnPct": 52.47,
+        "maxDrawdownPct": -30.8,
+        "sharpe": 1.444,
+        "trades": 221,
+        "winRatePct": 41.63,
+        "profitFactor": 1.997,
         "portfolioSlots": 4,
         "dateStart": "2023-11-17",
-        "dateEnd": "2026-12-30",
-        "buyFeesPctInitial": 11.0522,
-        "sellFeesPctInitial": 15.7731,
-        "totalFeesPctInitial": 26.8253
+        "dateEnd": "2026-12-31",
+        "buyFeesPctInitial": 13.0845,
+        "sellFeesPctInitial": 18.7818,
+        "totalFeesPctInitial": 31.8663
       }
     },
     {
       "variant": "ROTATION_CONSENSUS_B55_NEUTRAL_TECH_RS56_W45",
       "portfolio": {
-        "totalReturnPct": 176.68,
-        "annualizedReturnPct": 40.39,
-        "maxDrawdownPct": -34.51,
-        "sharpe": 1.221,
-        "trades": 220,
-        "winRatePct": 40.0,
-        "profitFactor": 1.802,
+        "totalReturnPct": 203.58,
+        "annualizedReturnPct": 44.73,
+        "maxDrawdownPct": -32.44,
+        "sharpe": 1.291,
+        "trades": 224,
+        "winRatePct": 40.18,
+        "profitFactor": 1.874,
         "portfolioSlots": 4,
         "dateStart": "2023-11-17",
-        "dateEnd": "2026-12-30",
-        "buyFeesPctInitial": 11.3407,
-        "sellFeesPctInitial": 16.2005,
-        "totalFeesPctInitial": 27.5412
+        "dateEnd": "2026-12-31",
+        "buyFeesPctInitial": 13.2321,
+        "sellFeesPctInitial": 18.8978,
+        "totalFeesPctInitial": 32.13
       }
     },
     {
       "variant": "ROTATION_CONSENSUS_B55_NEUTRAL_TECH_RS58_W30",
       "portfolio": {
-        "totalReturnPct": 166.15,
-        "annualizedReturnPct": 38.58,
-        "maxDrawdownPct": -34.43,
-        "sharpe": 1.188,
-        "trades": 219,
-        "winRatePct": 40.18,
-        "profitFactor": 1.771,
+        "totalReturnPct": 280.44,
+        "annualizedReturnPct": 56.02,
+        "maxDrawdownPct": -30.8,
+        "sharpe": 1.523,
+        "trades": 216,
+        "winRatePct": 43.06,
+        "profitFactor": 2.095,
         "portfolioSlots": 4,
         "dateStart": "2023-11-17",
-        "dateEnd": "2026-12-30",
-        "buyFeesPctInitial": 11.0972,
-        "sellFeesPctInitial": 15.8407,
-        "totalFeesPctInitial": 26.938
+        "dateEnd": "2026-12-31",
+        "buyFeesPctInitial": 13.7468,
+        "sellFeesPctInitial": 19.7544,
+        "totalFeesPctInitial": 33.5012
       }
     },
     {
       "variant": "ROTATION_CONSENSUS_B55_NEUTRAL_TECH_RS58_W45",
       "portfolio": {
-        "totalReturnPct": 198.35,
-        "annualizedReturnPct": 43.96,
-        "maxDrawdownPct": -34.51,
-        "sharpe": 1.294,
-        "trades": 220,
-        "winRatePct": 41.36,
-        "profitFactor": 1.879,
+        "totalReturnPct": 208.38,
+        "annualizedReturnPct": 45.48,
+        "maxDrawdownPct": -32.63,
+        "sharpe": 1.326,
+        "trades": 221,
+        "winRatePct": 41.18,
+        "profitFactor": 1.902,
         "portfolioSlots": 4,
         "dateStart": "2023-11-17",
-        "dateEnd": "2026-12-30",
-        "buyFeesPctInitial": 12.0019,
-        "sellFeesPctInitial": 17.1651,
-        "totalFeesPctInitial": 29.167
+        "dateEnd": "2026-12-31",
+        "buyFeesPctInitial": 13.2259,
+        "sellFeesPctInitial": 18.8976,
+        "totalFeesPctInitial": 32.1235
       }
     },
     {
       "variant": "ROTATION_CONSENSUS_B55_NEUTRAL_DEF_RS56_W30",
       "portfolio": {
-        "totalReturnPct": 2.68,
-        "annualizedReturnPct": 0.89,
-        "maxDrawdownPct": -34.33,
-        "sharpe": 0.164,
+        "totalReturnPct": 29.68,
+        "annualizedReturnPct": 9.04,
+        "maxDrawdownPct": -29.22,
+        "sharpe": 0.48,
         "trades": 244,
-        "winRatePct": 32.79,
-        "profitFactor": 1.067,
+        "winRatePct": 35.25,
+        "profitFactor": 1.26,
         "portfolioSlots": 4,
         "dateStart": "2023-11-17",
-        "dateEnd": "2026-12-30",
-        "buyFeesPctInitial": 9.3959,
-        "sellFeesPctInitial": 13.1689,
-        "totalFeesPctInitial": 22.5649
+        "dateEnd": "2026-12-31",
+        "buyFeesPctInitial": 10.9964,
+        "sellFeesPctInitial": 15.4588,
+        "totalFeesPctInitial": 26.4552
       }
     },
     {
       "variant": "ROTATION_CONSENSUS_B55_NEUTRAL_DEF_RS56_W45",
       "portfolio": {
-        "totalReturnPct": 1.67,
-        "annualizedReturnPct": 0.55,
-        "maxDrawdownPct": -39.5,
-        "sharpe": 0.15,
-        "trades": 249,
-        "winRatePct": 32.13,
-        "profitFactor": 1.062,
+        "totalReturnPct": 10.43,
+        "annualizedReturnPct": 3.36,
+        "maxDrawdownPct": -41.8,
+        "sharpe": 0.261,
+        "trades": 251,
+        "winRatePct": 33.47,
+        "profitFactor": 1.117,
         "portfolioSlots": 4,
         "dateStart": "2023-11-17",
-        "dateEnd": "2026-12-30",
-        "buyFeesPctInitial": 9.8678,
-        "sellFeesPctInitial": 13.8282,
-        "totalFeesPctInitial": 23.6959
+        "dateEnd": "2026-12-31",
+        "buyFeesPctInitial": 11.3355,
+        "sellFeesPctInitial": 15.9,
+        "totalFeesPctInitial": 27.2355
       }
     },
     {
       "variant": "ROTATION_CONSENSUS_B55_NEUTRAL_DEF_RS58_W30",
       "portfolio": {
-        "totalReturnPct": 10.91,
-        "annualizedReturnPct": 3.51,
-        "maxDrawdownPct": -31.6,
-        "sharpe": 0.268,
-        "trades": 249,
-        "winRatePct": 33.73,
-        "profitFactor": 1.122,
+        "totalReturnPct": 31.54,
+        "annualizedReturnPct": 9.55,
+        "maxDrawdownPct": -28.74,
+        "sharpe": 0.498,
+        "trades": 243,
+        "winRatePct": 35.8,
+        "profitFactor": 1.276,
         "portfolioSlots": 4,
         "dateStart": "2023-11-17",
-        "dateEnd": "2026-12-30",
-        "buyFeesPctInitial": 9.9721,
-        "sellFeesPctInitial": 13.9906,
-        "totalFeesPctInitial": 23.9627
+        "dateEnd": "2026-12-31",
+        "buyFeesPctInitial": 10.9545,
+        "sellFeesPctInitial": 15.4034,
+        "totalFeesPctInitial": 26.3579
       }
     },
     {
       "variant": "ROTATION_CONSENSUS_B55_NEUTRAL_DEF_RS58_W45",
       "portfolio": {
-        "totalReturnPct": 9.11,
-        "annualizedReturnPct": 2.95,
-        "maxDrawdownPct": -35.04,
-        "sharpe": 0.245,
-        "trades": 250,
-        "winRatePct": 33.2,
-        "profitFactor": 1.108,
+        "totalReturnPct": 15.46,
+        "annualizedReturnPct": 4.9,
+        "maxDrawdownPct": -33.22,
+        "sharpe": 0.323,
+        "trades": 244,
+        "winRatePct": 35.25,
+        "profitFactor": 1.154,
         "portfolioSlots": 4,
         "dateStart": "2023-11-17",
-        "dateEnd": "2026-12-30",
-        "buyFeesPctInitial": 10.0754,
-        "sellFeesPctInitial": 14.1322,
-        "totalFeesPctInitial": 24.2077
+        "dateEnd": "2026-12-31",
+        "buyFeesPctInitial": 10.5523,
+        "sellFeesPctInitial": 14.8116,
+        "totalFeesPctInitial": 25.3639
       }
     },
     {
       "variant": "ROTATION_CONSENSUS_B60_NEUTRAL_CASH_RS56_W30",
       "portfolio": {
-        "totalReturnPct": 249.0,
-        "annualizedReturnPct": 51.69,
-        "maxDrawdownPct": -15.25,
-        "sharpe": 1.654,
-        "trades": 106,
-        "winRatePct": 42.45,
-        "profitFactor": 3.359,
+        "totalReturnPct": 124.0,
+        "annualizedReturnPct": 30.8,
+        "maxDrawdownPct": -16.97,
+        "sharpe": 1.189,
+        "trades": 112,
+        "winRatePct": 41.96,
+        "profitFactor": 2.361,
         "portfolioSlots": 4,
         "dateStart": "2023-11-17",
-        "dateEnd": "2026-12-30",
-        "buyFeesPctInitial": 6.8077,
-        "sellFeesPctInitial": 9.977,
-        "totalFeesPctInitial": 16.7847
+        "dateEnd": "2026-12-31",
+        "buyFeesPctInitial": 5.9102,
+        "sellFeesPctInitial": 8.4991,
+        "totalFeesPctInitial": 14.4094
       }
     },
     {
       "variant": "ROTATION_CONSENSUS_B60_NEUTRAL_CASH_RS56_W45",
       "portfolio": {
-        "totalReturnPct": 239.42,
-        "annualizedReturnPct": 50.28,
-        "maxDrawdownPct": -15.25,
-        "sharpe": 1.62,
-        "trades": 108,
-        "winRatePct": 41.67,
-        "profitFactor": 3.242,
+        "totalReturnPct": 112.65,
+        "annualizedReturnPct": 28.55,
+        "maxDrawdownPct": -18.37,
+        "sharpe": 1.118,
+        "trades": 113,
+        "winRatePct": 41.59,
+        "profitFactor": 2.246,
         "portfolioSlots": 4,
         "dateStart": "2023-11-17",
-        "dateEnd": "2026-12-30",
-        "buyFeesPctInitial": 6.8442,
-        "sellFeesPctInitial": 10.0112,
-        "totalFeesPctInitial": 16.8554
+        "dateEnd": "2026-12-31",
+        "buyFeesPctInitial": 5.9181,
+        "sellFeesPctInitial": 8.4902,
+        "totalFeesPctInitial": 14.4083
       }
     },
     {
       "variant": "ROTATION_CONSENSUS_B60_NEUTRAL_CASH_RS58_W30",
       "portfolio": {
-        "totalReturnPct": 238.21,
-        "annualizedReturnPct": 50.11,
-        "maxDrawdownPct": -15.25,
-        "sharpe": 1.614,
-        "trades": 110,
-        "winRatePct": 40.91,
-        "profitFactor": 3.198,
+        "totalReturnPct": 114.99,
+        "annualizedReturnPct": 29.02,
+        "maxDrawdownPct": -19.03,
+        "sharpe": 1.126,
+        "trades": 115,
+        "winRatePct": 41.74,
+        "profitFactor": 2.201,
         "portfolioSlots": 4,
         "dateStart": "2023-11-17",
-        "dateEnd": "2026-12-30",
-        "buyFeesPctInitial": 6.8649,
-        "sellFeesPctInitial": 10.0381,
-        "totalFeesPctInitial": 16.903
+        "dateEnd": "2026-12-31",
+        "buyFeesPctInitial": 5.852,
+        "sellFeesPctInitial": 8.4017,
+        "totalFeesPctInitial": 14.2537
       }
     },
     {
       "variant": "ROTATION_CONSENSUS_B60_NEUTRAL_CASH_RS58_W45",
       "portfolio": {
-        "totalReturnPct": 241.72,
-        "annualizedReturnPct": 50.62,
-        "maxDrawdownPct": -14.75,
-        "sharpe": 1.626,
-        "trades": 111,
-        "winRatePct": 42.34,
-        "profitFactor": 3.237,
+        "totalReturnPct": 113.39,
+        "annualizedReturnPct": 28.7,
+        "maxDrawdownPct": -19.03,
+        "sharpe": 1.115,
+        "trades": 115,
+        "winRatePct": 41.74,
+        "profitFactor": 2.195,
         "portfolioSlots": 4,
         "dateStart": "2023-11-17",
-        "dateEnd": "2026-12-30",
-        "buyFeesPctInitial": 7.0298,
-        "sellFeesPctInitial": 10.2752,
-        "totalFeesPctInitial": 17.305
+        "dateEnd": "2026-12-31",
+        "buyFeesPctInitial": 5.8687,
+        "sellFeesPctInitial": 8.4223,
+        "totalFeesPctInitial": 14.2911
       }
     },
     {
       "variant": "ROTATION_CONSENSUS_B60_NEUTRAL_ALL_RS56_W30",
       "portfolio": {
-        "totalReturnPct": 136.82,
-        "annualizedReturnPct": 33.29,
-        "maxDrawdownPct": -35.36,
-        "sharpe": 1.113,
-        "trades": 282,
-        "winRatePct": 34.04,
-        "profitFactor": 1.569,
+        "totalReturnPct": 96.02,
+        "annualizedReturnPct": 25.11,
+        "maxDrawdownPct": -25.45,
+        "sharpe": 0.944,
+        "trades": 269,
+        "winRatePct": 37.55,
+        "profitFactor": 1.528,
         "portfolioSlots": 4,
         "dateStart": "2023-11-17",
-        "dateEnd": "2026-12-30",
-        "buyFeesPctInitial": 13.7444,
-        "sellFeesPctInitial": 19.4979,
-        "totalFeesPctInitial": 33.2423
+        "dateEnd": "2026-12-31",
+        "buyFeesPctInitial": 10.4953,
+        "sellFeesPctInitial": 14.8738,
+        "totalFeesPctInitial": 25.3692
       }
     },
     {
       "variant": "ROTATION_CONSENSUS_B60_NEUTRAL_ALL_RS56_W45",
       "portfolio": {
-        "totalReturnPct": 145.84,
-        "annualizedReturnPct": 34.96,
-        "maxDrawdownPct": -28.85,
-        "sharpe": 1.177,
-        "trades": 279,
-        "winRatePct": 36.2,
-        "profitFactor": 1.599,
+        "totalReturnPct": 12.58,
+        "annualizedReturnPct": 4.02,
+        "maxDrawdownPct": -35.63,
+        "sharpe": 0.284,
+        "trades": 287,
+        "winRatePct": 35.89,
+        "profitFactor": 1.121,
         "portfolioSlots": 4,
         "dateStart": "2023-11-17",
-        "dateEnd": "2026-12-30",
-        "buyFeesPctInitial": 13.5607,
-        "sellFeesPctInitial": 19.2564,
-        "totalFeesPctInitial": 32.8171
+        "dateEnd": "2026-12-31",
+        "buyFeesPctInitial": 9.933,
+        "sellFeesPctInitial": 13.9389,
+        "totalFeesPctInitial": 23.8719
       }
     },
     {
       "variant": "ROTATION_CONSENSUS_B60_NEUTRAL_ALL_RS58_W30",
       "portfolio": {
-        "totalReturnPct": 143.4,
-        "annualizedReturnPct": 34.52,
-        "maxDrawdownPct": -34.94,
-        "sharpe": 1.149,
-        "trades": 282,
-        "winRatePct": 34.75,
-        "profitFactor": 1.607,
+        "totalReturnPct": 104.66,
+        "annualizedReturnPct": 26.92,
+        "maxDrawdownPct": -25.45,
+        "sharpe": 0.997,
+        "trades": 268,
+        "winRatePct": 38.06,
+        "profitFactor": 1.566,
         "portfolioSlots": 4,
         "dateStart": "2023-11-17",
-        "dateEnd": "2026-12-30",
-        "buyFeesPctInitial": 14.0698,
-        "sellFeesPctInitial": 19.9654,
-        "totalFeesPctInitial": 34.0353
+        "dateEnd": "2026-12-31",
+        "buyFeesPctInitial": 10.8727,
+        "sellFeesPctInitial": 15.4177,
+        "totalFeesPctInitial": 26.2904
       }
     },
     {
       "variant": "ROTATION_CONSENSUS_B60_NEUTRAL_ALL_RS58_W45",
       "portfolio": {
-        "totalReturnPct": 166.7,
-        "annualizedReturnPct": 38.68,
-        "maxDrawdownPct": -23.19,
-        "sharpe": 1.289,
-        "trades": 278,
-        "winRatePct": 35.97,
-        "profitFactor": 1.701,
+        "totalReturnPct": 110.24,
+        "annualizedReturnPct": 28.06,
+        "maxDrawdownPct": -22.62,
+        "sharpe": 1.031,
+        "trades": 272,
+        "winRatePct": 37.5,
+        "profitFactor": 1.569,
         "portfolioSlots": 4,
         "dateStart": "2023-11-17",
-        "dateEnd": "2026-12-30",
-        "buyFeesPctInitial": 13.5096,
-        "sellFeesPctInitial": 19.2216,
-        "totalFeesPctInitial": 32.7312
+        "dateEnd": "2026-12-31",
+        "buyFeesPctInitial": 11.2455,
+        "sellFeesPctInitial": 15.9499,
+        "totalFeesPctInitial": 27.1954
       }
     },
     {
       "variant": "ROTATION_CONSENSUS_B60_NEUTRAL_TECHDEF_RS56_W30",
       "portfolio": {
-        "totalReturnPct": 108.0,
-        "annualizedReturnPct": 27.65,
-        "maxDrawdownPct": -44.31,
-        "sharpe": 0.966,
-        "trades": 275,
-        "winRatePct": 33.09,
-        "profitFactor": 1.491,
+        "totalReturnPct": 27.89,
+        "annualizedReturnPct": 8.53,
+        "maxDrawdownPct": -33.2,
+        "sharpe": 0.432,
+        "trades": 272,
+        "winRatePct": 35.66,
+        "profitFactor": 1.219,
         "portfolioSlots": 4,
         "dateStart": "2023-11-17",
-        "dateEnd": "2026-12-30",
-        "buyFeesPctInitial": 14.1486,
-        "sellFeesPctInitial": 20.0133,
-        "totalFeesPctInitial": 34.1619
+        "dateEnd": "2026-12-31",
+        "buyFeesPctInitial": 10.2612,
+        "sellFeesPctInitial": 14.4256,
+        "totalFeesPctInitial": 24.6868
       }
     },
     {
       "variant": "ROTATION_CONSENSUS_B60_NEUTRAL_TECHDEF_RS56_W45",
       "portfolio": {
-        "totalReturnPct": 60.84,
-        "annualizedReturnPct": 17.17,
-        "maxDrawdownPct": -52.65,
-        "sharpe": 0.677,
-        "trades": 280,
-        "winRatePct": 32.86,
-        "profitFactor": 1.331,
+        "totalReturnPct": 32.27,
+        "annualizedReturnPct": 9.76,
+        "maxDrawdownPct": -36.89,
+        "sharpe": 0.474,
+        "trades": 272,
+        "winRatePct": 37.13,
+        "profitFactor": 1.236,
         "portfolioSlots": 4,
         "dateStart": "2023-11-17",
-        "dateEnd": "2026-12-30",
-        "buyFeesPctInitial": 14.1767,
-        "sellFeesPctInitial": 19.9696,
-        "totalFeesPctInitial": 34.1463
+        "dateEnd": "2026-12-31",
+        "buyFeesPctInitial": 11.0179,
+        "sellFeesPctInitial": 15.4936,
+        "totalFeesPctInitial": 26.5115
       }
     },
     {
       "variant": "ROTATION_CONSENSUS_B60_NEUTRAL_TECHDEF_RS58_W30",
       "portfolio": {
-        "totalReturnPct": 49.29,
-        "annualizedReturnPct": 14.29,
-        "maxDrawdownPct": -53.61,
-        "sharpe": 0.594,
-        "trades": 283,
-        "winRatePct": 32.51,
-        "profitFactor": 1.312,
+        "totalReturnPct": 50.09,
+        "annualizedReturnPct": 14.47,
+        "maxDrawdownPct": -25.97,
+        "sharpe": 0.621,
+        "trades": 268,
+        "winRatePct": 37.31,
+        "profitFactor": 1.345,
         "portfolioSlots": 4,
         "dateStart": "2023-11-17",
-        "dateEnd": "2026-12-30",
-        "buyFeesPctInitial": 13.7293,
-        "sellFeesPctInitial": 19.3223,
-        "totalFeesPctInitial": 33.0516
+        "dateEnd": "2026-12-31",
+        "buyFeesPctInitial": 10.8035,
+        "sellFeesPctInitial": 15.2246,
+        "totalFeesPctInitial": 26.0281
       }
     },
     {
       "variant": "ROTATION_CONSENSUS_B60_NEUTRAL_TECHDEF_RS58_W45",
       "portfolio": {
-        "totalReturnPct": 62.01,
-        "annualizedReturnPct": 17.45,
-        "maxDrawdownPct": -50.89,
-        "sharpe": 0.691,
-        "trades": 280,
-        "winRatePct": 33.21,
-        "profitFactor": 1.349,
+        "totalReturnPct": 65.52,
+        "annualizedReturnPct": 18.26,
+        "maxDrawdownPct": -30.5,
+        "sharpe": 0.733,
+        "trades": 267,
+        "winRatePct": 38.2,
+        "profitFactor": 1.412,
         "portfolioSlots": 4,
         "dateStart": "2023-11-17",
-        "dateEnd": "2026-12-30",
-        "buyFeesPctInitial": 14.0694,
-        "sellFeesPctInitial": 19.8213,
-        "totalFeesPctInitial": 33.8906
+        "dateEnd": "2026-12-31",
+        "buyFeesPctInitial": 11.7604,
+        "sellFeesPctInitial": 16.5925,
+        "totalFeesPctInitial": 28.3529
       }
     },
     {
       "variant": "ROTATION_CONSENSUS_B60_NEUTRAL_TECH_RS56_W30",
       "portfolio": {
-        "totalReturnPct": 161.97,
-        "annualizedReturnPct": 37.85,
-        "maxDrawdownPct": -34.68,
-        "sharpe": 1.154,
-        "trades": 218,
-        "winRatePct": 36.24,
-        "profitFactor": 1.715,
+        "totalReturnPct": 270.73,
+        "annualizedReturnPct": 54.68,
+        "maxDrawdownPct": -30.47,
+        "sharpe": 1.443,
+        "trades": 224,
+        "winRatePct": 40.18,
+        "profitFactor": 1.99,
         "portfolioSlots": 4,
         "dateStart": "2023-11-17",
-        "dateEnd": "2026-12-30",
-        "buyFeesPctInitial": 10.4006,
-        "sellFeesPctInitial": 14.8573,
-        "totalFeesPctInitial": 25.2579
+        "dateEnd": "2026-12-31",
+        "buyFeesPctInitial": 12.7435,
+        "sellFeesPctInitial": 18.3316,
+        "totalFeesPctInitial": 31.075
       }
     },
     {
       "variant": "ROTATION_CONSENSUS_B60_NEUTRAL_TECH_RS56_W45",
       "portfolio": {
-        "totalReturnPct": 175.49,
-        "annualizedReturnPct": 40.19,
-        "maxDrawdownPct": -34.33,
-        "sharpe": 1.201,
-        "trades": 221,
-        "winRatePct": 36.2,
-        "profitFactor": 1.743,
+        "totalReturnPct": 225.79,
+        "annualizedReturnPct": 48.17,
+        "maxDrawdownPct": -30.91,
+        "sharpe": 1.326,
+        "trades": 228,
+        "winRatePct": 39.47,
+        "profitFactor": 1.853,
         "portfolioSlots": 4,
         "dateStart": "2023-11-17",
-        "dateEnd": "2026-12-30",
-        "buyFeesPctInitial": 10.9203,
-        "sellFeesPctInitial": 15.6093,
-        "totalFeesPctInitial": 26.5297
+        "dateEnd": "2026-12-31",
+        "buyFeesPctInitial": 12.8058,
+        "sellFeesPctInitial": 18.3397,
+        "totalFeesPctInitial": 31.1455
       }
     },
     {
       "variant": "ROTATION_CONSENSUS_B60_NEUTRAL_TECH_RS58_W30",
       "portfolio": {
-        "totalReturnPct": 162.8,
-        "annualizedReturnPct": 38.0,
-        "maxDrawdownPct": -32.45,
-        "sharpe": 1.157,
-        "trades": 220,
-        "winRatePct": 35.91,
-        "profitFactor": 1.709,
+        "totalReturnPct": 286.37,
+        "annualizedReturnPct": 56.82,
+        "maxDrawdownPct": -30.47,
+        "sharpe": 1.488,
+        "trades": 223,
+        "winRatePct": 41.26,
+        "profitFactor": 2.032,
         "portfolioSlots": 4,
         "dateStart": "2023-11-17",
-        "dateEnd": "2026-12-30",
-        "buyFeesPctInitial": 10.3691,
-        "sellFeesPctInitial": 14.8147,
-        "totalFeesPctInitial": 25.1838
+        "dateEnd": "2026-12-31",
+        "buyFeesPctInitial": 13.1708,
+        "sellFeesPctInitial": 18.9579,
+        "totalFeesPctInitial": 32.1288
       }
     },
     {
       "variant": "ROTATION_CONSENSUS_B60_NEUTRAL_TECH_RS58_W45",
       "portfolio": {
-        "totalReturnPct": 195.06,
-        "annualizedReturnPct": 43.43,
-        "maxDrawdownPct": -34.33,
-        "sharpe": 1.266,
-        "trades": 220,
-        "winRatePct": 37.73,
-        "profitFactor": 1.801,
+        "totalReturnPct": 228.4,
+        "annualizedReturnPct": 48.56,
+        "maxDrawdownPct": -32.87,
+        "sharpe": 1.343,
+        "trades": 226,
+        "winRatePct": 40.71,
+        "profitFactor": 1.868,
         "portfolioSlots": 4,
         "dateStart": "2023-11-17",
-        "dateEnd": "2026-12-30",
-        "buyFeesPctInitial": 11.4515,
-        "sellFeesPctInitial": 16.3881,
-        "totalFeesPctInitial": 27.8397
+        "dateEnd": "2026-12-31",
+        "buyFeesPctInitial": 12.9552,
+        "sellFeesPctInitial": 18.5536,
+        "totalFeesPctInitial": 31.5089
       }
     },
     {
       "variant": "ROTATION_CONSENSUS_B60_NEUTRAL_DEF_RS56_W30",
       "portfolio": {
-        "totalReturnPct": -11.17,
-        "annualizedReturnPct": -3.87,
-        "maxDrawdownPct": -42.81,
-        "sharpe": -0.054,
-        "trades": 247,
-        "winRatePct": 31.58,
-        "profitFactor": 0.96,
+        "totalReturnPct": 24.16,
+        "annualizedReturnPct": 7.47,
+        "maxDrawdownPct": -30.91,
+        "sharpe": 0.427,
+        "trades": 249,
+        "winRatePct": 34.94,
+        "profitFactor": 1.242,
         "portfolioSlots": 4,
         "dateStart": "2023-11-17",
-        "dateEnd": "2026-12-30",
-        "buyFeesPctInitial": 9.0396,
-        "sellFeesPctInitial": 12.6452,
-        "totalFeesPctInitial": 21.6848
+        "dateEnd": "2026-12-31",
+        "buyFeesPctInitial": 10.9234,
+        "sellFeesPctInitial": 15.3469,
+        "totalFeesPctInitial": 26.2703
       }
     },
     {
       "variant": "ROTATION_CONSENSUS_B60_NEUTRAL_DEF_RS56_W45",
       "portfolio": {
-        "totalReturnPct": -11.57,
-        "annualizedReturnPct": -4.01,
-        "maxDrawdownPct": -46.02,
-        "sharpe": -0.06,
+        "totalReturnPct": 16.26,
+        "annualizedReturnPct": 5.14,
+        "maxDrawdownPct": -41.5,
+        "sharpe": 0.329,
         "trades": 252,
-        "winRatePct": 31.75,
-        "profitFactor": 0.957,
+        "winRatePct": 34.52,
+        "profitFactor": 1.177,
         "portfolioSlots": 4,
         "dateStart": "2023-11-17",
-        "dateEnd": "2026-12-30",
-        "buyFeesPctInitial": 9.4202,
-        "sellFeesPctInitial": 13.1778,
-        "totalFeesPctInitial": 22.598
+        "dateEnd": "2026-12-31",
+        "buyFeesPctInitial": 11.3883,
+        "sellFeesPctInitial": 15.9842,
+        "totalFeesPctInitial": 27.3725
       }
     },
     {
       "variant": "ROTATION_CONSENSUS_B60_NEUTRAL_DEF_RS58_W30",
       "portfolio": {
-        "totalReturnPct": 2.61,
-        "annualizedReturnPct": 0.86,
-        "maxDrawdownPct": -35.38,
-        "sharpe": 0.156,
-        "trades": 248,
-        "winRatePct": 33.47,
-        "profitFactor": 1.065,
+        "totalReturnPct": 22.33,
+        "annualizedReturnPct": 6.94,
+        "maxDrawdownPct": -31.05,
+        "sharpe": 0.406,
+        "trades": 250,
+        "winRatePct": 35.6,
+        "profitFactor": 1.234,
         "portfolioSlots": 4,
         "dateStart": "2023-11-17",
-        "dateEnd": "2026-12-30",
-        "buyFeesPctInitial": 9.5875,
-        "sellFeesPctInitial": 13.4372,
-        "totalFeesPctInitial": 23.0247
+        "dateEnd": "2026-12-31",
+        "buyFeesPctInitial": 10.8066,
+        "sellFeesPctInitial": 15.18,
+        "totalFeesPctInitial": 25.9866
       }
     },
     {
       "variant": "ROTATION_CONSENSUS_B60_NEUTRAL_DEF_RS58_W45",
       "portfolio": {
-        "totalReturnPct": -7.47,
-        "annualizedReturnPct": -2.56,
-        "maxDrawdownPct": -43.44,
-        "sharpe": 0.003,
-        "trades": 254,
-        "winRatePct": 32.68,
-        "profitFactor": 0.987,
+        "totalReturnPct": 9.77,
+        "annualizedReturnPct": 3.15,
+        "maxDrawdownPct": -35.44,
+        "sharpe": 0.254,
+        "trades": 251,
+        "winRatePct": 35.06,
+        "profitFactor": 1.13,
         "portfolioSlots": 4,
         "dateStart": "2023-11-17",
-        "dateEnd": "2026-12-30",
-        "buyFeesPctInitial": 9.6427,
-        "sellFeesPctInitial": 13.4968,
-        "totalFeesPctInitial": 23.1395
+        "dateEnd": "2026-12-31",
+        "buyFeesPctInitial": 10.5434,
+        "sellFeesPctInitial": 14.7891,
+        "totalFeesPctInitial": 25.3325
       }
     },
     {
       "variant": "ROTATION_CONSENSUS_B60_NEUTRAL_CASH_RS56_W30_EXIT_REGIME",
       "portfolio": {
-        "totalReturnPct": 17.6,
-        "annualizedReturnPct": 5.55,
-        "maxDrawdownPct": -35.0,
-        "sharpe": 0.383,
-        "trades": 120,
-        "winRatePct": 42.5,
-        "profitFactor": 1.413,
+        "totalReturnPct": 2.37,
+        "annualizedReturnPct": 0.78,
+        "maxDrawdownPct": -34.94,
+        "sharpe": 0.128,
+        "trades": 127,
+        "winRatePct": 40.94,
+        "profitFactor": 1.144,
         "portfolioSlots": 4,
         "dateStart": "2023-11-17",
-        "dateEnd": "2026-12-30",
-        "buyFeesPctInitial": 4.8643,
-        "sellFeesPctInitial": 6.8461,
-        "totalFeesPctInitial": 11.7104
+        "dateEnd": "2026-12-31",
+        "buyFeesPctInitial": 4.4422,
+        "sellFeesPctInitial": 6.2279,
+        "totalFeesPctInitial": 10.6701
       }
     },
     {
       "variant": "ROTATION_CONSENSUS_B60_NEUTRAL_CASH_RS56_W30_EXIT_RANK",
       "portfolio": {
-        "totalReturnPct": 197.72,
-        "annualizedReturnPct": 43.86,
-        "maxDrawdownPct": -19.38,
-        "sharpe": 1.482,
-        "trades": 113,
-        "winRatePct": 38.94,
-        "profitFactor": 3.167,
+        "totalReturnPct": 147.32,
+        "annualizedReturnPct": 35.18,
+        "maxDrawdownPct": -22.19,
+        "sharpe": 1.276,
+        "trades": 118,
+        "winRatePct": 39.83,
+        "profitFactor": 2.572,
         "portfolioSlots": 4,
         "dateStart": "2023-11-17",
-        "dateEnd": "2026-12-30",
-        "buyFeesPctInitial": 7.1768,
-        "sellFeesPctInitial": 10.4037,
-        "totalFeesPctInitial": 17.5805
+        "dateEnd": "2026-12-31",
+        "buyFeesPctInitial": 6.6052,
+        "sellFeesPctInitial": 9.514,
+        "totalFeesPctInitial": 16.1193
       }
     },
     {
       "variant": "ROTATION_CONSENSUS_B60_NEUTRAL_CASH_RS56_W30_EXIT_REGIME_RANK",
       "portfolio": {
-        "totalReturnPct": 17.6,
-        "annualizedReturnPct": 5.55,
-        "maxDrawdownPct": -35.0,
-        "sharpe": 0.383,
-        "trades": 120,
-        "winRatePct": 42.5,
-        "profitFactor": 1.413,
+        "totalReturnPct": 6.28,
+        "annualizedReturnPct": 2.05,
+        "maxDrawdownPct": -35.14,
+        "sharpe": 0.198,
+        "trades": 128,
+        "winRatePct": 40.62,
+        "profitFactor": 1.235,
         "portfolioSlots": 4,
         "dateStart": "2023-11-17",
-        "dateEnd": "2026-12-30",
-        "buyFeesPctInitial": 4.8643,
-        "sellFeesPctInitial": 6.8461,
-        "totalFeesPctInitial": 11.7104
+        "dateEnd": "2026-12-31",
+        "buyFeesPctInitial": 4.6665,
+        "sellFeesPctInitial": 6.5491,
+        "totalFeesPctInitial": 11.2157
       }
     },
     {
       "variant": "ROTATION_CONSENSUS_B60_NEUTRAL_CASH_RS56_W30_EXIT_RANK2",
       "portfolio": {
-        "totalReturnPct": 211.09,
-        "annualizedReturnPct": 45.98,
-        "maxDrawdownPct": -17.19,
-        "sharpe": 1.53,
-        "trades": 109,
-        "winRatePct": 41.28,
-        "profitFactor": 3.292,
+        "totalReturnPct": 87.5,
+        "annualizedReturnPct": 23.28,
+        "maxDrawdownPct": -23.56,
+        "sharpe": 0.965,
+        "trades": 117,
+        "winRatePct": 39.32,
+        "profitFactor": 2.066,
         "portfolioSlots": 4,
         "dateStart": "2023-11-17",
-        "dateEnd": "2026-12-30",
-        "buyFeesPctInitial": 7.0346,
-        "sellFeesPctInitial": 10.228,
-        "totalFeesPctInitial": 17.2625
+        "dateEnd": "2026-12-31",
+        "buyFeesPctInitial": 5.8005,
+        "sellFeesPctInitial": 8.2811,
+        "totalFeesPctInitial": 14.0816
       }
     },
     {
       "variant": "ROTATION_CONSENSUS_B60_NEUTRAL_CASH_RS56_W30_EXIT_REGIME_RANK2",
       "portfolio": {
-        "totalReturnPct": 17.6,
-        "annualizedReturnPct": 5.55,
-        "maxDrawdownPct": -35.0,
-        "sharpe": 0.383,
-        "trades": 120,
-        "winRatePct": 42.5,
-        "profitFactor": 1.413,
+        "totalReturnPct": 2.04,
+        "annualizedReturnPct": 0.67,
+        "maxDrawdownPct": -35.72,
+        "sharpe": 0.122,
+        "trades": 127,
+        "winRatePct": 39.37,
+        "profitFactor": 1.149,
         "portfolioSlots": 4,
         "dateStart": "2023-11-17",
-        "dateEnd": "2026-12-30",
-        "buyFeesPctInitial": 4.8643,
-        "sellFeesPctInitial": 6.8461,
-        "totalFeesPctInitial": 11.7104
+        "dateEnd": "2026-12-31",
+        "buyFeesPctInitial": 4.4961,
+        "sellFeesPctInitial": 6.3029,
+        "totalFeesPctInitial": 10.7989
       }
     }
   ],
   "errors": [],
   "stockAudit": [
     {
-      "code": "601628",
+      "code": "601868",
       "status": "ELIGIBLE",
-      "bars": 4846,
+      "bars": 1275,
       "reasons": []
     },
     {
-      "code": "601601",
-      "status": "EXCLUDED",
-      "bars": 4526,
-      "reasons": [
-        "invalid_ohlc"
-      ]
-    },
-    {
-      "code": "601318",
-      "status": "EXCLUDED",
-      "bars": 3642,
-      "reasons": [
-        "invalid_ohlc"
-      ]
-    },
-    {
-      "code": "601225",
+      "code": "688005",
       "status": "ELIGIBLE",
-      "bars": 3142,
-      "reasons": []
-    },
-    {
-      "code": "600905",
-      "status": "ELIGIBLE",
-      "bars": 1349,
-      "reasons": []
-    },
-    {
-      "code": "600050",
-      "status": "ELIGIBLE",
-      "bars": 5745,
-      "reasons": []
-    },
-    {
-      "code": "600886",
-      "status": "ELIGIBLE",
-      "bars": 7227,
-      "reasons": []
-    },
-    {
-      "code": "000983",
-      "status": "ELIGIBLE",
-      "bars": 6351,
-      "reasons": []
-    },
-    {
-      "code": "600015",
-      "status": "ELIGIBLE",
-      "bars": 5560,
-      "reasons": []
-    },
-    {
-      "code": "600036",
-      "status": "ELIGIBLE",
-      "bars": 5932,
-      "reasons": []
-    },
-    {
-      "code": "601898",
-      "status": "ELIGIBLE",
-      "bars": 4584,
-      "reasons": []
-    },
-    {
-      "code": "603019",
-      "status": "ELIGIBLE",
-      "bars": 2928,
-      "reasons": []
-    },
-    {
-      "code": "688041",
-      "status": "ELIGIBLE",
-      "bars": 1053,
-      "reasons": []
-    },
-    {
-      "code": "000651",
-      "status": "ELIGIBLE",
-      "bars": 7081,
-      "reasons": []
-    },
-    {
-      "code": "601398",
-      "status": "ELIGIBLE",
-      "bars": 4883,
-      "reasons": []
-    },
-    {
-      "code": "601288",
-      "status": "ELIGIBLE",
-      "bars": 3995,
-      "reasons": []
-    },
-    {
-      "code": "000858",
-      "status": "ELIGIBLE",
-      "bars": 6819,
-      "reasons": []
-    },
-    {
-      "code": "601528",
-      "status": "ELIGIBLE",
-      "bars": 1339,
-      "reasons": []
-    },
-    {
-      "code": "601988",
-      "status": "EXCLUDED",
-      "bars": 4081,
-      "reasons": [
-        "invalid_ohlc"
-      ]
-    },
-    {
-      "code": "000568",
-      "status": "ELIGIBLE",
-      "bars": 7807,
-      "reasons": []
-    },
-    {
-      "code": "600887",
-      "status": "ELIGIBLE",
-      "bars": 7368,
-      "reasons": []
-    },
-    {
-      "code": "601088",
-      "status": "EXCLUDED",
-      "bars": 3165,
-      "reasons": [
-        "invalid_ohlc"
-      ]
-    },
-    {
-      "code": "601939",
-      "status": "EXCLUDED",
-      "bars": 3360,
-      "reasons": [
-        "invalid_ohlc"
-      ]
-    },
-    {
-      "code": "601187",
-      "status": "ELIGIBLE",
-      "bars": 1501,
-      "reasons": []
-    },
-    {
-      "code": "600348",
-      "status": "ELIGIBLE",
-      "bars": 5624,
-      "reasons": []
-    },
-    {
-      "code": "000157",
-      "status": "ELIGIBLE",
-      "bars": 6223,
-      "reasons": []
-    },
-    {
-      "code": "600039",
-      "status": "ELIGIBLE",
-      "bars": 5628,
-      "reasons": []
-    },
-    {
-      "code": "600900",
-      "status": "ELIGIBLE",
-      "bars": 5192,
-      "reasons": []
-    },
-    {
-      "code": "601728",
-      "status": "ELIGIBLE",
-      "bars": 1299,
-      "reasons": []
-    },
-    {
-      "code": "600938",
-      "status": "ELIGIBLE",
-      "bars": 1140,
-      "reasons": []
-    },
-    {
-      "code": "600011",
-      "status": "EXCLUDED",
-      "bars": 5706,
-      "reasons": [
-        "invalid_ohlc"
-      ]
-    },
-    {
-      "code": "601857",
-      "status": "ELIGIBLE",
-      "bars": 4648,
-      "reasons": []
-    },
-    {
-      "code": "600795",
-      "status": "ELIGIBLE",
-      "bars": 7050,
-      "reasons": []
-    },
-    {
-      "code": "601668",
-      "status": "EXCLUDED",
-      "bars": 3269,
-      "reasons": [
-        "invalid_ohlc"
-      ]
-    },
-    {
-      "code": "600025",
-      "status": "ELIGIBLE",
-      "bars": 2194,
-      "reasons": []
-    },
-    {
-      "code": "600941",
-      "status": "ELIGIBLE",
-      "bars": 1209,
-      "reasons": []
-    },
-    {
-      "code": "000552",
-      "status": "EXCLUDED",
-      "bars": 6654,
-      "reasons": [
-        "invalid_ohlc"
-      ]
-    },
-    {
-      "code": "600740",
-      "status": "EXCLUDED",
-      "bars": 7148,
-      "reasons": [
-        "invalid_ohlc"
-      ]
-    },
-    {
-      "code": "688036",
-      "status": "ELIGIBLE",
-      "bars": 1758,
-      "reasons": []
-    },
-    {
-      "code": "603296",
-      "status": "ELIGIBLE",
-      "bars": 824,
+      "bars": 1804,
       "reasons": []
     },
     {
       "code": "002475",
       "status": "ELIGIBLE",
-      "bars": 3927,
+      "bars": 3928,
       "reasons": []
     },
     {
-      "code": "601319",
+      "code": "601318",
       "status": "ELIGIBLE",
-      "bars": 1971,
+      "bars": 4758,
       "reasons": []
     },
     {
-      "code": "601336",
+      "code": "600905",
       "status": "ELIGIBLE",
-      "bars": 3625,
+      "bars": 1350,
       "reasons": []
     },
     {
-      "code": "601658",
+      "code": "600011",
       "status": "ELIGIBLE",
-      "bars": 1712,
-      "reasons": []
-    },
-    {
-      "code": "002736",
-      "status": "ELIGIBLE",
-      "bars": 2901,
-      "reasons": []
-    },
-    {
-      "code": "601229",
-      "status": "ELIGIBLE",
-      "bars": 2460,
-      "reasons": []
-    },
-    {
-      "code": "601825",
-      "status": "ELIGIBLE",
-      "bars": 1300,
-      "reasons": []
-    },
-    {
-      "code": "600930",
-      "status": "ELIGIBLE",
-      "bars": 356,
-      "reasons": []
-    },
-    {
-      "code": "601868",
-      "status": "ELIGIBLE",
-      "bars": 1274,
-      "reasons": []
-    },
-    {
-      "code": "601138",
-      "status": "ELIGIBLE",
-      "bars": 2079,
-      "reasons": []
-    },
-    {
-      "code": "688017",
-      "status": "ELIGIBLE",
-      "bars": 1537,
-      "reasons": []
-    },
-    {
-      "code": "300604",
-      "status": "ELIGIBLE",
-      "bars": 2349,
-      "reasons": []
-    },
-    {
-      "code": "688012",
-      "status": "ELIGIBLE",
-      "bars": 1798,
-      "reasons": []
-    },
-    {
-      "code": "688008",
-      "status": "ELIGIBLE",
-      "bars": 1807,
-      "reasons": []
-    },
-    {
-      "code": "603501",
-      "status": "ELIGIBLE",
-      "bars": 2177,
-      "reasons": []
-    },
-    {
-      "code": "002371",
-      "status": "ELIGIBLE",
-      "bars": 3999,
-      "reasons": []
-    },
-    {
-      "code": "002938",
-      "status": "ELIGIBLE",
-      "bars": 2008,
-      "reasons": []
-    },
-    {
-      "code": "601699",
-      "status": "ELIGIBLE",
-      "bars": 4892,
-      "reasons": []
-    },
-    {
-      "code": "601991",
-      "status": "ELIGIBLE",
-      "bars": 4827,
-      "reasons": []
-    },
-    {
-      "code": "600985",
-      "status": "ELIGIBLE",
-      "bars": 5232,
+      "bars": 6012,
       "reasons": []
     },
     {
       "code": "002049",
       "status": "ELIGIBLE",
-      "bars": 4903,
+      "bars": 4904,
+      "reasons": []
+    },
+    {
+      "code": "601898",
+      "status": "ELIGIBLE",
+      "bars": 4585,
+      "reasons": []
+    },
+    {
+      "code": "603019",
+      "status": "ELIGIBLE",
+      "bars": 2929,
+      "reasons": []
+    },
+    {
+      "code": "688036",
+      "status": "ELIGIBLE",
+      "bars": 1759,
+      "reasons": []
+    },
+    {
+      "code": "688017",
+      "status": "ELIGIBLE",
+      "bars": 1538,
+      "reasons": []
+    },
+    {
+      "code": "688041",
+      "status": "ELIGIBLE",
+      "bars": 1054,
+      "reasons": []
+    },
+    {
+      "code": "002371",
+      "status": "ELIGIBLE",
+      "bars": 4000,
+      "reasons": []
+    },
+    {
+      "code": "603296",
+      "status": "ELIGIBLE",
+      "bars": 825,
+      "reasons": []
+    },
+    {
+      "code": "600498",
+      "status": "ELIGIBLE",
+      "bars": 6055,
+      "reasons": []
+    },
+    {
+      "code": "601336",
+      "status": "ELIGIBLE",
+      "bars": 3626,
+      "reasons": []
+    },
+    {
+      "code": "000858",
+      "status": "ELIGIBLE",
+      "bars": 6820,
+      "reasons": []
+    },
+    {
+      "code": "601628",
+      "status": "ELIGIBLE",
+      "bars": 4847,
+      "reasons": []
+    },
+    {
+      "code": "000568",
+      "status": "ELIGIBLE",
+      "bars": 7808,
+      "reasons": []
+    },
+    {
+      "code": "002736",
+      "status": "ELIGIBLE",
+      "bars": 2902,
+      "reasons": []
+    },
+    {
+      "code": "600348",
+      "status": "ELIGIBLE",
+      "bars": 5625,
+      "reasons": []
+    },
+    {
+      "code": "601699",
+      "status": "ELIGIBLE",
+      "bars": 4893,
       "reasons": []
     },
     {
       "code": "003816",
       "status": "ELIGIBLE",
-      "bars": 1782,
+      "bars": 1783,
       "reasons": []
     },
     {
-      "code": "601985",
+      "code": "000983",
       "status": "ELIGIBLE",
-      "bars": 2810,
+      "bars": 6352,
+      "reasons": []
+    },
+    {
+      "code": "600938",
+      "status": "ELIGIBLE",
+      "bars": 1141,
+      "reasons": []
+    },
+    {
+      "code": "600050",
+      "status": "ELIGIBLE",
+      "bars": 5746,
+      "reasons": []
+    },
+    {
+      "code": "600795",
+      "status": "ELIGIBLE",
+      "bars": 7051,
+      "reasons": []
+    },
+    {
+      "code": "000725",
+      "status": "ELIGIBLE",
+      "bars": 6170,
+      "reasons": []
+    },
+    {
+      "code": "600930",
+      "status": "ELIGIBLE",
+      "bars": 357,
+      "reasons": []
+    },
+    {
+      "code": "300115",
+      "status": "ELIGIBLE",
+      "bars": 3930,
+      "reasons": []
+    },
+    {
+      "code": "002241",
+      "status": "ELIGIBLE",
+      "bars": 4493,
+      "reasons": []
+    },
+    {
+      "code": "002938",
+      "status": "ELIGIBLE",
+      "bars": 2009,
+      "reasons": []
+    },
+    {
+      "code": "601398",
+      "status": "ELIGIBLE",
+      "bars": 4884,
+      "reasons": []
+    },
+    {
+      "code": "601288",
+      "status": "ELIGIBLE",
+      "bars": 3996,
+      "reasons": []
+    },
+    {
+      "code": "600066",
+      "status": "ELIGIBLE",
+      "bars": 7099,
+      "reasons": []
+    },
+    {
+      "code": "601528",
+      "status": "ELIGIBLE",
+      "bars": 1340,
+      "reasons": []
+    },
+    {
+      "code": "601988",
+      "status": "ELIGIBLE",
+      "bars": 4967,
+      "reasons": []
+    },
+    {
+      "code": "601939",
+      "status": "ELIGIBLE",
+      "bars": 4667,
+      "reasons": []
+    },
+    {
+      "code": "000552",
+      "status": "ELIGIBLE",
+      "bars": 7648,
+      "reasons": []
+    },
+    {
+      "code": "000157",
+      "status": "ELIGIBLE",
+      "bars": 6224,
+      "reasons": []
+    },
+    {
+      "code": "601225",
+      "status": "ELIGIBLE",
+      "bars": 3143,
       "reasons": []
     },
     {
@@ -3375,480 +3225,528 @@
       "reasons": []
     },
     {
-      "code": "000725",
+      "code": "600886",
       "status": "ELIGIBLE",
-      "bars": 6169,
+      "bars": 7229,
       "reasons": []
     },
     {
-      "code": "000723",
+      "code": "600025",
       "status": "ELIGIBLE",
-      "bars": 6612,
-      "reasons": []
-    },
-    {
-      "code": "600066",
-      "status": "ELIGIBLE",
-      "bars": 7098,
+      "bars": 2195,
       "reasons": []
     },
     {
       "code": "300476",
-      "status": "EXCLUDED",
+      "status": "ELIGIBLE",
       "bars": 2805,
-      "reasons": [
-        "not_current_common_session"
-      ]
+      "reasons": []
+    },
+    {
+      "code": "601138",
+      "status": "ELIGIBLE",
+      "bars": 2080,
+      "reasons": []
     },
     {
       "code": "300408",
       "status": "ELIGIBLE",
-      "bars": 2926,
+      "bars": 2927,
       "reasons": []
     },
     {
       "code": "002384",
       "status": "ELIGIBLE",
-      "bars": 3852,
-      "reasons": []
-    },
-    {
-      "code": "300394",
-      "status": "ELIGIBLE",
-      "bars": 2869,
-      "reasons": []
-    },
-    {
-      "code": "300502",
-      "status": "ELIGIBLE",
-      "bars": 2631,
+      "bars": 3853,
       "reasons": []
     },
     {
       "code": "301308",
       "status": "ELIGIBLE",
-      "bars": 1068,
-      "reasons": []
-    },
-    {
-      "code": "688005",
-      "status": "ELIGIBLE",
-      "bars": 1803,
-      "reasons": []
-    },
-    {
-      "code": "688002",
-      "status": "ELIGIBLE",
-      "bars": 1807,
+      "bars": 1069,
       "reasons": []
     },
     {
       "code": "688001",
       "status": "ELIGIBLE",
-      "bars": 1807,
+      "bars": 1808,
+      "reasons": []
+    },
+    {
+      "code": "300604",
+      "status": "ELIGIBLE",
+      "bars": 2350,
       "reasons": []
     },
     {
       "code": "688981",
       "status": "ELIGIBLE",
-      "bars": 1562,
+      "bars": 1563,
       "reasons": []
     },
     {
       "code": "688256",
       "status": "ELIGIBLE",
-      "bars": 1566,
+      "bars": 1567,
       "reasons": []
     },
     {
-      "code": "000100",
-      "status": "EXCLUDED",
-      "bars": 4926,
-      "reasons": [
-        "invalid_ohlc"
-      ]
+      "code": "688012",
+      "status": "ELIGIBLE",
+      "bars": 1799,
+      "reasons": []
+    },
+    {
+      "code": "688008",
+      "status": "ELIGIBLE",
+      "bars": 1808,
+      "reasons": []
     },
     {
       "code": "300433",
       "status": "ELIGIBLE",
-      "bars": 2843,
-      "reasons": []
-    },
-    {
-      "code": "300115",
-      "status": "ELIGIBLE",
-      "bars": 3929,
+      "bars": 2844,
       "reasons": []
     },
     {
       "code": "601869",
       "status": "ELIGIBLE",
-      "bars": 2050,
-      "reasons": []
-    },
-    {
-      "code": "002241",
-      "status": "ELIGIBLE",
-      "bars": 4492,
-      "reasons": []
-    },
-    {
-      "code": "600498",
-      "status": "EXCLUDED",
-      "bars": 5499,
-      "reasons": [
-        "invalid_ohlc"
-      ]
-    },
-    {
-      "code": "001376",
-      "status": "ELIGIBLE",
-      "bars": 767,
+      "bars": 2051,
       "reasons": []
     },
     {
       "code": "600522",
       "status": "ELIGIBLE",
-      "bars": 5741,
+      "bars": 5742,
       "reasons": []
     },
     {
-      "code": "300164",
+      "code": "001376",
       "status": "ELIGIBLE",
-      "bars": 3570,
+      "bars": 768,
+      "reasons": []
+    },
+    {
+      "code": "000723",
+      "status": "ELIGIBLE",
+      "bars": 6613,
+      "reasons": []
+    },
+    {
+      "code": "600039",
+      "status": "ELIGIBLE",
+      "bars": 5629,
+      "reasons": []
+    },
+    {
+      "code": "600740",
+      "status": "ELIGIBLE",
+      "bars": 7149,
+      "reasons": []
+    },
+    {
+      "code": "601991",
+      "status": "ELIGIBLE",
+      "bars": 4828,
       "reasons": []
     },
     {
       "code": "000993",
       "status": "ELIGIBLE",
-      "bars": 6323,
+      "bars": 6324,
+      "reasons": []
+    },
+    {
+      "code": "300164",
+      "status": "ELIGIBLE",
+      "bars": 3571,
+      "reasons": []
+    },
+    {
+      "code": "601319",
+      "status": "ELIGIBLE",
+      "bars": 1972,
+      "reasons": []
+    },
+    {
+      "code": "601601",
+      "status": "ELIGIBLE",
+      "bars": 4614,
+      "reasons": []
+    },
+    {
+      "code": "601658",
+      "status": "ELIGIBLE",
+      "bars": 1713,
+      "reasons": []
+    },
+    {
+      "code": "600887",
+      "status": "ELIGIBLE",
+      "bars": 7369,
+      "reasons": []
+    },
+    {
+      "code": "600015",
+      "status": "ELIGIBLE",
+      "bars": 5561,
+      "reasons": []
+    },
+    {
+      "code": "601088",
+      "status": "ELIGIBLE",
+      "bars": 4598,
+      "reasons": []
+    },
+    {
+      "code": "601187",
+      "status": "ELIGIBLE",
+      "bars": 1502,
+      "reasons": []
+    },
+    {
+      "code": "601229",
+      "status": "ELIGIBLE",
+      "bars": 2461,
+      "reasons": []
+    },
+    {
+      "code": "600900",
+      "status": "ELIGIBLE",
+      "bars": 5193,
+      "reasons": []
+    },
+    {
+      "code": "601985",
+      "status": "ELIGIBLE",
+      "bars": 2811,
+      "reasons": []
+    },
+    {
+      "code": "601728",
+      "status": "ELIGIBLE",
+      "bars": 1300,
+      "reasons": []
+    },
+    {
+      "code": "601857",
+      "status": "ELIGIBLE",
+      "bars": 4649,
+      "reasons": []
+    },
+    {
+      "code": "600941",
+      "status": "ELIGIBLE",
+      "bars": 1210,
+      "reasons": []
+    },
+    {
+      "code": "000651",
+      "status": "ELIGIBLE",
+      "bars": 7082,
+      "reasons": []
+    },
+    {
+      "code": "601825",
+      "status": "ELIGIBLE",
+      "bars": 1301,
+      "reasons": []
+    },
+    {
+      "code": "600036",
+      "status": "ELIGIBLE",
+      "bars": 5933,
+      "reasons": []
+    },
+    {
+      "code": "601668",
+      "status": "ELIGIBLE",
+      "bars": 4227,
+      "reasons": []
+    },
+    {
+      "code": "300394",
+      "status": "ELIGIBLE",
+      "bars": 2873,
+      "reasons": []
+    },
+    {
+      "code": "300502",
+      "status": "ELIGIBLE",
+      "bars": 2632,
+      "reasons": []
+    },
+    {
+      "code": "688002",
+      "status": "ELIGIBLE",
+      "bars": 1808,
+      "reasons": []
+    },
+    {
+      "code": "603501",
+      "status": "ELIGIBLE",
+      "bars": 2178,
+      "reasons": []
+    },
+    {
+      "code": "000100",
+      "status": "ELIGIBLE",
+      "bars": 5218,
+      "reasons": []
+    },
+    {
+      "code": "600985",
+      "status": "ELIGIBLE",
+      "bars": 5233,
       "reasons": []
     }
   ],
   "calculationAudit": [
     {
-      "code": "601628",
+      "code": "601868",
       "status": "ELIGIBLE",
       "sector": "DEF",
-      "bars": 4846
+      "bars": 1275
     },
     {
-      "code": "601225",
-      "status": "ELIGIBLE",
-      "sector": "DEF",
-      "bars": 3142
-    },
-    {
-      "code": "600905",
-      "status": "ELIGIBLE",
-      "sector": "DEF",
-      "bars": 1349
-    },
-    {
-      "code": "600050",
-      "status": "ELIGIBLE",
-      "sector": "DEF",
-      "bars": 5745
-    },
-    {
-      "code": "600886",
-      "status": "ELIGIBLE",
-      "sector": "DEF",
-      "bars": 7227
-    },
-    {
-      "code": "000983",
-      "status": "ELIGIBLE",
-      "sector": "DEF",
-      "bars": 6351
-    },
-    {
-      "code": "600015",
-      "status": "ELIGIBLE",
-      "sector": "DEF",
-      "bars": 5560
-    },
-    {
-      "code": "600036",
-      "status": "ELIGIBLE",
-      "sector": "DEF",
-      "bars": 5932
-    },
-    {
-      "code": "601898",
-      "status": "ELIGIBLE",
-      "sector": "DEF",
-      "bars": 4584
-    },
-    {
-      "code": "603019",
+      "code": "688005",
       "status": "ELIGIBLE",
       "sector": "TECH",
-      "bars": 2928
-    },
-    {
-      "code": "688041",
-      "status": "ELIGIBLE",
-      "sector": "TECH",
-      "bars": 1053
-    },
-    {
-      "code": "000651",
-      "status": "ELIGIBLE",
-      "sector": "OTHER",
-      "bars": 7081
-    },
-    {
-      "code": "601398",
-      "status": "ELIGIBLE",
-      "sector": "DEF",
-      "bars": 4883
-    },
-    {
-      "code": "601288",
-      "status": "ELIGIBLE",
-      "sector": "DEF",
-      "bars": 3995
-    },
-    {
-      "code": "000858",
-      "status": "ELIGIBLE",
-      "sector": "OTHER",
-      "bars": 6819
-    },
-    {
-      "code": "601528",
-      "status": "ELIGIBLE",
-      "sector": "DEF",
-      "bars": 1339
-    },
-    {
-      "code": "000568",
-      "status": "ELIGIBLE",
-      "sector": "OTHER",
-      "bars": 7807
-    },
-    {
-      "code": "600887",
-      "status": "ELIGIBLE",
-      "sector": "OTHER",
-      "bars": 7368
-    },
-    {
-      "code": "601187",
-      "status": "ELIGIBLE",
-      "sector": "DEF",
-      "bars": 1501
-    },
-    {
-      "code": "600348",
-      "status": "ELIGIBLE",
-      "sector": "DEF",
-      "bars": 5624
-    },
-    {
-      "code": "000157",
-      "status": "ELIGIBLE",
-      "sector": "OTHER",
-      "bars": 6223
-    },
-    {
-      "code": "600039",
-      "status": "ELIGIBLE",
-      "sector": "DEF",
-      "bars": 5628
-    },
-    {
-      "code": "600900",
-      "status": "ELIGIBLE",
-      "sector": "DEF",
-      "bars": 5192
-    },
-    {
-      "code": "601728",
-      "status": "ELIGIBLE",
-      "sector": "DEF",
-      "bars": 1299
-    },
-    {
-      "code": "600938",
-      "status": "ELIGIBLE",
-      "sector": "DEF",
-      "bars": 1140
-    },
-    {
-      "code": "601857",
-      "status": "ELIGIBLE",
-      "sector": "DEF",
-      "bars": 4648
-    },
-    {
-      "code": "600795",
-      "status": "ELIGIBLE",
-      "sector": "DEF",
-      "bars": 7050
-    },
-    {
-      "code": "600025",
-      "status": "ELIGIBLE",
-      "sector": "DEF",
-      "bars": 2194
-    },
-    {
-      "code": "600941",
-      "status": "ELIGIBLE",
-      "sector": "DEF",
-      "bars": 1209
-    },
-    {
-      "code": "688036",
-      "status": "ELIGIBLE",
-      "sector": "TECH",
-      "bars": 1758
-    },
-    {
-      "code": "603296",
-      "status": "ELIGIBLE",
-      "sector": "TECH",
-      "bars": 824
+      "bars": 1804
     },
     {
       "code": "002475",
       "status": "ELIGIBLE",
       "sector": "TECH",
-      "bars": 3927
+      "bars": 3928
     },
     {
-      "code": "601319",
+      "code": "601318",
       "status": "ELIGIBLE",
       "sector": "DEF",
-      "bars": 1971
+      "bars": 4758
     },
     {
-      "code": "601336",
+      "code": "600905",
       "status": "ELIGIBLE",
       "sector": "DEF",
-      "bars": 3625
+      "bars": 1350
     },
     {
-      "code": "601658",
+      "code": "600011",
       "status": "ELIGIBLE",
       "sector": "DEF",
-      "bars": 1712
-    },
-    {
-      "code": "002736",
-      "status": "ELIGIBLE",
-      "sector": "OTHER",
-      "bars": 2901
-    },
-    {
-      "code": "601229",
-      "status": "ELIGIBLE",
-      "sector": "DEF",
-      "bars": 2460
-    },
-    {
-      "code": "601825",
-      "status": "ELIGIBLE",
-      "sector": "DEF",
-      "bars": 1300
-    },
-    {
-      "code": "600930",
-      "status": "ELIGIBLE",
-      "sector": "DEF",
-      "bars": 356
-    },
-    {
-      "code": "601868",
-      "status": "ELIGIBLE",
-      "sector": "DEF",
-      "bars": 1274
-    },
-    {
-      "code": "601138",
-      "status": "ELIGIBLE",
-      "sector": "TECH",
-      "bars": 2079
-    },
-    {
-      "code": "688017",
-      "status": "ELIGIBLE",
-      "sector": "TECH",
-      "bars": 1537
-    },
-    {
-      "code": "300604",
-      "status": "ELIGIBLE",
-      "sector": "TECH",
-      "bars": 2349
-    },
-    {
-      "code": "688012",
-      "status": "ELIGIBLE",
-      "sector": "TECH",
-      "bars": 1798
-    },
-    {
-      "code": "688008",
-      "status": "ELIGIBLE",
-      "sector": "TECH",
-      "bars": 1807
-    },
-    {
-      "code": "603501",
-      "status": "ELIGIBLE",
-      "sector": "TECH",
-      "bars": 2177
-    },
-    {
-      "code": "002371",
-      "status": "ELIGIBLE",
-      "sector": "TECH",
-      "bars": 3999
-    },
-    {
-      "code": "002938",
-      "status": "ELIGIBLE",
-      "sector": "TECH",
-      "bars": 2008
-    },
-    {
-      "code": "601699",
-      "status": "ELIGIBLE",
-      "sector": "DEF",
-      "bars": 4892
-    },
-    {
-      "code": "601991",
-      "status": "ELIGIBLE",
-      "sector": "DEF",
-      "bars": 4827
-    },
-    {
-      "code": "600985",
-      "status": "ELIGIBLE",
-      "sector": "DEF",
-      "bars": 5232
+      "bars": 6012
     },
     {
       "code": "002049",
       "status": "ELIGIBLE",
       "sector": "TECH",
-      "bars": 4903
+      "bars": 4904
+    },
+    {
+      "code": "601898",
+      "status": "ELIGIBLE",
+      "sector": "DEF",
+      "bars": 4585
+    },
+    {
+      "code": "603019",
+      "status": "ELIGIBLE",
+      "sector": "TECH",
+      "bars": 2929
+    },
+    {
+      "code": "688036",
+      "status": "ELIGIBLE",
+      "sector": "TECH",
+      "bars": 1759
+    },
+    {
+      "code": "688017",
+      "status": "ELIGIBLE",
+      "sector": "TECH",
+      "bars": 1538
+    },
+    {
+      "code": "688041",
+      "status": "ELIGIBLE",
+      "sector": "TECH",
+      "bars": 1054
+    },
+    {
+      "code": "002371",
+      "status": "ELIGIBLE",
+      "sector": "TECH",
+      "bars": 4000
+    },
+    {
+      "code": "603296",
+      "status": "ELIGIBLE",
+      "sector": "TECH",
+      "bars": 825
+    },
+    {
+      "code": "600498",
+      "status": "ELIGIBLE",
+      "sector": "TECH",
+      "bars": 6055
+    },
+    {
+      "code": "601336",
+      "status": "ELIGIBLE",
+      "sector": "DEF",
+      "bars": 3626
+    },
+    {
+      "code": "000858",
+      "status": "ELIGIBLE",
+      "sector": "OTHER",
+      "bars": 6820
+    },
+    {
+      "code": "601628",
+      "status": "ELIGIBLE",
+      "sector": "DEF",
+      "bars": 4847
+    },
+    {
+      "code": "000568",
+      "status": "ELIGIBLE",
+      "sector": "OTHER",
+      "bars": 7808
+    },
+    {
+      "code": "002736",
+      "status": "ELIGIBLE",
+      "sector": "OTHER",
+      "bars": 2902
+    },
+    {
+      "code": "600348",
+      "status": "ELIGIBLE",
+      "sector": "DEF",
+      "bars": 5625
+    },
+    {
+      "code": "601699",
+      "status": "ELIGIBLE",
+      "sector": "DEF",
+      "bars": 4893
     },
     {
       "code": "003816",
       "status": "ELIGIBLE",
       "sector": "DEF",
-      "bars": 1782
+      "bars": 1783
     },
     {
-      "code": "601985",
+      "code": "000983",
       "status": "ELIGIBLE",
       "sector": "DEF",
-      "bars": 2810
+      "bars": 6352
+    },
+    {
+      "code": "600938",
+      "status": "ELIGIBLE",
+      "sector": "DEF",
+      "bars": 1141
+    },
+    {
+      "code": "600050",
+      "status": "ELIGIBLE",
+      "sector": "DEF",
+      "bars": 5746
+    },
+    {
+      "code": "600795",
+      "status": "ELIGIBLE",
+      "sector": "DEF",
+      "bars": 7051
+    },
+    {
+      "code": "000725",
+      "status": "ELIGIBLE",
+      "sector": "TECH",
+      "bars": 6170
+    },
+    {
+      "code": "600930",
+      "status": "ELIGIBLE",
+      "sector": "DEF",
+      "bars": 357
+    },
+    {
+      "code": "300115",
+      "status": "ELIGIBLE",
+      "sector": "TECH",
+      "bars": 3930
+    },
+    {
+      "code": "002241",
+      "status": "ELIGIBLE",
+      "sector": "TECH",
+      "bars": 4493
+    },
+    {
+      "code": "002938",
+      "status": "ELIGIBLE",
+      "sector": "TECH",
+      "bars": 2009
+    },
+    {
+      "code": "601398",
+      "status": "ELIGIBLE",
+      "sector": "DEF",
+      "bars": 4884
+    },
+    {
+      "code": "601288",
+      "status": "ELIGIBLE",
+      "sector": "DEF",
+      "bars": 3996
+    },
+    {
+      "code": "600066",
+      "status": "ELIGIBLE",
+      "sector": "OTHER",
+      "bars": 7099
+    },
+    {
+      "code": "601528",
+      "status": "ELIGIBLE",
+      "sector": "DEF",
+      "bars": 1340
+    },
+    {
+      "code": "601988",
+      "status": "ELIGIBLE",
+      "sector": "DEF",
+      "bars": 4967
+    },
+    {
+      "code": "601939",
+      "status": "ELIGIBLE",
+      "sector": "DEF",
+      "bars": 4667
+    },
+    {
+      "code": "000552",
+      "status": "ELIGIBLE",
+      "sector": "DEF",
+      "bars": 7648
+    },
+    {
+      "code": "000157",
+      "status": "ELIGIBLE",
+      "sector": "OTHER",
+      "bars": 6224
+    },
+    {
+      "code": "601225",
+      "status": "ELIGIBLE",
+      "sector": "DEF",
+      "bars": 3143
     },
     {
       "code": "600674",
@@ -3857,130 +3755,280 @@
       "bars": 7901
     },
     {
-      "code": "000725",
-      "status": "ELIGIBLE",
-      "sector": "TECH",
-      "bars": 6169
-    },
-    {
-      "code": "000723",
+      "code": "600886",
       "status": "ELIGIBLE",
       "sector": "DEF",
-      "bars": 6612
+      "bars": 7229
     },
     {
-      "code": "600066",
+      "code": "600025",
       "status": "ELIGIBLE",
-      "sector": "OTHER",
-      "bars": 7098
+      "sector": "DEF",
+      "bars": 2195
+    },
+    {
+      "code": "300476",
+      "status": "ELIGIBLE",
+      "sector": "TECH",
+      "bars": 2805
+    },
+    {
+      "code": "601138",
+      "status": "ELIGIBLE",
+      "sector": "TECH",
+      "bars": 2080
     },
     {
       "code": "300408",
       "status": "ELIGIBLE",
       "sector": "TECH",
-      "bars": 2926
+      "bars": 2927
     },
     {
       "code": "002384",
       "status": "ELIGIBLE",
       "sector": "TECH",
-      "bars": 3852
-    },
-    {
-      "code": "300394",
-      "status": "ELIGIBLE",
-      "sector": "TECH",
-      "bars": 2869
-    },
-    {
-      "code": "300502",
-      "status": "ELIGIBLE",
-      "sector": "TECH",
-      "bars": 2631
+      "bars": 3853
     },
     {
       "code": "301308",
       "status": "ELIGIBLE",
       "sector": "TECH",
-      "bars": 1068
-    },
-    {
-      "code": "688005",
-      "status": "ELIGIBLE",
-      "sector": "TECH",
-      "bars": 1803
-    },
-    {
-      "code": "688002",
-      "status": "ELIGIBLE",
-      "sector": "TECH",
-      "bars": 1807
+      "bars": 1069
     },
     {
       "code": "688001",
       "status": "ELIGIBLE",
       "sector": "TECH",
-      "bars": 1807
+      "bars": 1808
+    },
+    {
+      "code": "300604",
+      "status": "ELIGIBLE",
+      "sector": "TECH",
+      "bars": 2350
     },
     {
       "code": "688981",
       "status": "ELIGIBLE",
       "sector": "TECH",
-      "bars": 1562
+      "bars": 1563
     },
     {
       "code": "688256",
       "status": "ELIGIBLE",
       "sector": "TECH",
-      "bars": 1566
+      "bars": 1567
+    },
+    {
+      "code": "688012",
+      "status": "ELIGIBLE",
+      "sector": "TECH",
+      "bars": 1799
+    },
+    {
+      "code": "688008",
+      "status": "ELIGIBLE",
+      "sector": "TECH",
+      "bars": 1808
     },
     {
       "code": "300433",
       "status": "ELIGIBLE",
       "sector": "TECH",
-      "bars": 2843
-    },
-    {
-      "code": "300115",
-      "status": "ELIGIBLE",
-      "sector": "TECH",
-      "bars": 3929
+      "bars": 2844
     },
     {
       "code": "601869",
       "status": "ELIGIBLE",
       "sector": "TECH",
-      "bars": 2050
-    },
-    {
-      "code": "002241",
-      "status": "ELIGIBLE",
-      "sector": "TECH",
-      "bars": 4492
-    },
-    {
-      "code": "001376",
-      "status": "ELIGIBLE",
-      "sector": "DEF",
-      "bars": 767
+      "bars": 2051
     },
     {
       "code": "600522",
       "status": "ELIGIBLE",
       "sector": "TECH",
-      "bars": 5741
+      "bars": 5742
     },
     {
-      "code": "300164",
+      "code": "001376",
       "status": "ELIGIBLE",
       "sector": "DEF",
-      "bars": 3570
+      "bars": 768
+    },
+    {
+      "code": "000723",
+      "status": "ELIGIBLE",
+      "sector": "DEF",
+      "bars": 6613
+    },
+    {
+      "code": "600039",
+      "status": "ELIGIBLE",
+      "sector": "DEF",
+      "bars": 5629
+    },
+    {
+      "code": "600740",
+      "status": "ELIGIBLE",
+      "sector": "DEF",
+      "bars": 7149
+    },
+    {
+      "code": "601991",
+      "status": "ELIGIBLE",
+      "sector": "DEF",
+      "bars": 4828
     },
     {
       "code": "000993",
       "status": "ELIGIBLE",
       "sector": "DEF",
-      "bars": 6323
+      "bars": 6324
+    },
+    {
+      "code": "300164",
+      "status": "ELIGIBLE",
+      "sector": "DEF",
+      "bars": 3571
+    },
+    {
+      "code": "601319",
+      "status": "ELIGIBLE",
+      "sector": "DEF",
+      "bars": 1972
+    },
+    {
+      "code": "601601",
+      "status": "ELIGIBLE",
+      "sector": "DEF",
+      "bars": 4614
+    },
+    {
+      "code": "601658",
+      "status": "ELIGIBLE",
+      "sector": "DEF",
+      "bars": 1713
+    },
+    {
+      "code": "600887",
+      "status": "ELIGIBLE",
+      "sector": "OTHER",
+      "bars": 7369
+    },
+    {
+      "code": "600015",
+      "status": "ELIGIBLE",
+      "sector": "DEF",
+      "bars": 5561
+    },
+    {
+      "code": "601088",
+      "status": "ELIGIBLE",
+      "sector": "DEF",
+      "bars": 4598
+    },
+    {
+      "code": "601187",
+      "status": "ELIGIBLE",
+      "sector": "DEF",
+      "bars": 1502
+    },
+    {
+      "code": "601229",
+      "status": "ELIGIBLE",
+      "sector": "DEF",
+      "bars": 2461
+    },
+    {
+      "code": "600900",
+      "status": "ELIGIBLE",
+      "sector": "DEF",
+      "bars": 5193
+    },
+    {
+      "code": "601985",
+      "status": "ELIGIBLE",
+      "sector": "DEF",
+      "bars": 2811
+    },
+    {
+      "code": "601728",
+      "status": "ELIGIBLE",
+      "sector": "DEF",
+      "bars": 1300
+    },
+    {
+      "code": "601857",
+      "status": "ELIGIBLE",
+      "sector": "DEF",
+      "bars": 4649
+    },
+    {
+      "code": "600941",
+      "status": "ELIGIBLE",
+      "sector": "DEF",
+      "bars": 1210
+    },
+    {
+      "code": "000651",
+      "status": "ELIGIBLE",
+      "sector": "OTHER",
+      "bars": 7082
+    },
+    {
+      "code": "601825",
+      "status": "ELIGIBLE",
+      "sector": "DEF",
+      "bars": 1301
+    },
+    {
+      "code": "600036",
+      "status": "ELIGIBLE",
+      "sector": "DEF",
+      "bars": 5933
+    },
+    {
+      "code": "601668",
+      "status": "ELIGIBLE",
+      "sector": "OTHER",
+      "bars": 4227
+    },
+    {
+      "code": "300394",
+      "status": "ELIGIBLE",
+      "sector": "TECH",
+      "bars": 2873
+    },
+    {
+      "code": "300502",
+      "status": "ELIGIBLE",
+      "sector": "TECH",
+      "bars": 2632
+    },
+    {
+      "code": "688002",
+      "status": "ELIGIBLE",
+      "sector": "TECH",
+      "bars": 1808
+    },
+    {
+      "code": "603501",
+      "status": "ELIGIBLE",
+      "sector": "TECH",
+      "bars": 2178
+    },
+    {
+      "code": "000100",
+      "status": "ELIGIBLE",
+      "sector": "TECH",
+      "bars": 5218
+    },
+    {
+      "code": "600985",
+      "status": "ELIGIBLE",
+      "sector": "DEF",
+      "bars": 5233
     }
   ],
   "status": "RESEARCH_ONLY"
