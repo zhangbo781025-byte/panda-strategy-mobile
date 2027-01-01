@@ -192,16 +192,16 @@ def main():
     for threshold,weight in ((56,30),):
         for policy in ("BASE","EXIT_REGIME","EXIT_RANK","EXIT_REGIME_RANK","EXIT_RANK2","EXIT_REGIME_RANK2"):
             variant=f"ROTATION_CONSENSUS_B60_NEUTRAL_CASH_RS{threshold}_W{weight}" + ("" if policy=="BASE" else "_"+policy)
-                full=rot.run_portfolio(prepared,labels_by_period,ranks_by_weight,consensus_ranks,filt,variant,dates)
-                discovery=rot.run_portfolio(prepared,labels_by_period,ranks_by_weight,consensus_ranks,filt,variant,discovery_dates)
-                holdout=rot.run_portfolio(prepared,labels_by_period,ranks_by_weight,consensus_ranks,filt,variant,holdout_dates)
-                stress=[]
-                for multiplier in (1.0,1.5,2.0):
-                    base.BUY_COST=original_costs[0]*multiplier
-                    base.SELL_COST=original_costs[1]*multiplier
-                    stress.append({"costMultiplier":multiplier,**rot.run_portfolio(prepared,labels_by_period,ranks_by_weight,consensus_ranks,filt,variant,holdout_dates)})
-                base.BUY_COST,base.SELL_COST=original_costs
-                grid.append({"variant":variant,"fullSample":full,"discovery70":discovery,"holdout30":holdout,"holdoutCostStress":stress})
+            full=rot.run_portfolio(prepared,labels_by_period,ranks_by_weight,consensus_ranks,filt,variant,dates)
+            discovery=rot.run_portfolio(prepared,labels_by_period,ranks_by_weight,consensus_ranks,filt,variant,discovery_dates)
+            holdout=rot.run_portfolio(prepared,labels_by_period,ranks_by_weight,consensus_ranks,filt,variant,holdout_dates)
+            stress=[]
+            for multiplier in (1.0,1.5,2.0):
+                base.BUY_COST=original_costs[0]*multiplier
+                base.SELL_COST=original_costs[1]*multiplier
+                stress.append({"costMultiplier":multiplier,**rot.run_portfolio(prepared,labels_by_period,ranks_by_weight,consensus_ranks,filt,variant,holdout_dates)})
+            base.BUY_COST,base.SELL_COST=original_costs
+            grid.append({"variant":variant,"fullSample":full,"discovery70":discovery,"holdout30":holdout,"holdoutCostStress":stress})
     base.BUY_COST,base.SELL_COST=original_costs
     sector_audit={}
     for item in pool["items"]:
