@@ -1,0 +1,90 @@
+{
+  "version": "round12-snapshot-replay-v1",
+  "status": "RESEARCH_ONLY",
+  "snapshotCommit": "291cb15142873add43b1f7b81f2c969b772a3dce",
+  "window": {
+    "start": "2023-11-17",
+    "end": "2026-12-30",
+    "sessions": 757
+  },
+  "originalRound12Reference": {
+    "totalReturnPct": 249,
+    "annualizedReturnPct": 51.69,
+    "maxDrawdownPct": -15.25,
+    "sharpe": 1.654,
+    "trades": 106,
+    "winRatePct": 42.45,
+    "profitFactor": 3.359,
+    "dateStart": "2023-11-17",
+    "dateEnd": "2026-12-30"
+  },
+  "oldSnapshotOldEngine": {
+    "universe": 76,
+    "exclusions": [],
+    "metrics": {
+      "totalReturnPct": 225.98,
+      "annualizedReturnPct": 48.27,
+      "maxDrawdownPct": -20.84,
+      "sharpe": 1.554,
+      "trades": 108,
+      "winRatePct": 41.67,
+      "profitFactor": 3.037,
+      "portfolioSlots": 4,
+      "dateStart": "2023-11-17",
+      "dateEnd": "2026-12-30",
+      "buyFeesPctInitial": 6.5778,
+      "sellFeesPctInitial": 9.6142,
+      "totalFeesPctInitial": 16.192
+    }
+  },
+  "oldSnapshotCurrentEngine": {
+    "universe": 76,
+    "metrics": {
+      "totalReturnPct": 225.98,
+      "annualizedReturnPct": 48.27,
+      "maxDrawdownPct": -20.84,
+      "sharpe": 1.554,
+      "trades": 108,
+      "winRatePct": 41.67,
+      "profitFactor": 3.037,
+      "portfolioSlots": 4,
+      "dateStart": "2023-11-17",
+      "dateEnd": "2026-12-30",
+      "buyFeesPctInitial": 6.5778,
+      "sellFeesPctInitial": 9.6142,
+      "totalFeesPctInitial": 16.192
+    }
+  },
+  "new100CurrentEngine": {
+    "universe": 100,
+    "exclusions": [],
+    "metrics": {
+      "totalReturnPct": 11.32,
+      "annualizedReturnPct": 3.64,
+      "maxDrawdownPct": -23.64,
+      "sharpe": 0.268,
+      "trades": 156,
+      "winRatePct": 37.82,
+      "profitFactor": 1.168,
+      "portfolioSlots": 4,
+      "dateStart": "2023-11-17",
+      "dateEnd": "2026-12-30",
+      "buyFeesPctInitial": 5.0735,
+      "sellFeesPctInitial": 7.1282,
+      "totalFeesPctInitial": 12.2017
+    }
+  },
+  "comparisons": {
+    "engineDriftOldUniverseAnnualizedPp": 0.0,
+    "universeEffectCurrentEngineAnnualizedPp": -44.63,
+    "originalReferenceReproductionGapPp": -3.42
+  },
+  "conditions": {
+    "oldDataAndEngine": "immutable git snapshot at Round-12 source commit",
+    "new100": "current independent 100-stock data, but old frozen 588110 benchmark history",
+    "sameWindow": true,
+    "sameStrategyVariant": "ROTATION_CONSENSUS_B60_NEUTRAL_CASH_RS56_W30",
+    "sameV20Filter": true,
+    "universeBreadthAndRanks": "recomputed within each universe, same formula and threshold"
+  }
+}
