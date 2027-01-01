@@ -140,7 +140,11 @@ def run_portfolio(prepared, labels_by_period, ranks_by_weight, consensus_ranks_b
             prev=p["prevClose"].get(day)
             if op<=0 or not prev: pending_exit.add(code); continue
             raw_bar=p.get("rawByDate",{}).get(date(day))
+            if p.get("requireRaw") and not raw_bar:
+                raise RuntimeError(f"{code} {day}: missing independent raw bar for execution")
             limit_open,upper,lower,used_raw=execution_limit_context(code,day,raw_bar,op,prev)
+            if p.get("requireRaw") and not used_raw:
+                raise RuntimeError(f"{code} {day}: raw open/preclose unavailable; refusing adjusted-price fallback")
             if used_raw: raw_limit_checks+=1
             else: fallback_limit_checks+=1
             # Do not use the day's later high/low to infer whether an opening order filled.
@@ -194,7 +198,11 @@ def run_portfolio(prepared, labels_by_period, ranks_by_weight, consensus_ranks_b
             op=float(row["bar"].get("open") or 0); prev=float(signal["close"])
             if op<=0 or prev<=0: continue
             raw_bar=p.get("rawByDate",{}).get(date(day))
+            if p.get("requireRaw") and not raw_bar:
+                raise RuntimeError(f"{code} {day}: missing independent raw bar for execution")
             limit_open,upper,lower,used_raw=execution_limit_context(code,day,raw_bar,op,prev)
+            if p.get("requireRaw") and not used_raw:
+                raise RuntimeError(f"{code} {day}: raw open/preclose unavailable; refusing adjusted-price fallback")
             if used_raw: raw_limit_checks+=1
             else: fallback_limit_checks+=1
             # An opening print at the upper limit is not assumed executable;
