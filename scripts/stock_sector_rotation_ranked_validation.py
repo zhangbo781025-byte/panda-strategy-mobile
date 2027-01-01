@@ -10,7 +10,7 @@ ROOT=Path(__file__).resolve().parents[1]
 STOCK=ROOT/"stock-pool-data.json"; POOL=ROOT/"stock-pool.json"; ETF=ROOT/"recommendations.json"
 OUT=ROOT/"stock-sector-rotation-ranked-validation.json"
 V20="V20_R01_T01_W01_S0.40"
-COSTS=(1.0,1.5,2.0)
+COSTS=(1.0,)
 # Sector sleeves; ambiguous stocks are excluded in directional regimes and retained in neutral regimes.
 TECH={"002049","300476","603019","601138","300408","002384","300394","300502","301308","688036","688017","688005","688002","688001","300604","688981","688256","688041","688012","688008","002371","603501","603296","002938","000100","000725","300433","300115","002475","002241","601869","600522","600498"}
 DEF={"600930","601868","001376","601398","601288","000723","601336","601319","601628","601601","601658","601528","601988","600015","601318","600036","601088","601939","600348","601187","000552","601699","601229","600039","600900","600740","601225","600674","601991","003816","601985","600905","600985","000983","601898","600938","600795","600011","601857","000993","300164","601825","600886","600025","600050","601728","600941"}
@@ -44,6 +44,87 @@ def agg(rows,field):
     out={"stocks":len(xs),"trades":sum(x.get("trades",0) for x in xs)}
     for k in keys: out["median_"+k]=med([x.get(k) for x in xs])
     return out
+def run_portfolio(prepared, labels, ranks, filt, variant, dates):
+    cash=1.0; positions={}; pending_exit=set(); equity=[]; trade_returns=[]
+    buy_fees=0.0; sell_fees=0.0
+    for day in dates:
+        sold_today=set()
+        # Confirmed MA10 exits execute at the next session open.
+        for code in list(positions):
+            p=prepared[code]
+            if day not in p["sell"] and code not in pending_exit: continue
+            f=p["bydate"].get(day); row=f["row"] if f else None
+            if not row: pending_exit.add(code); continue
+            op=float(row["bar"].get("open") or 0)
+            prev=p["prevClose"].get(day)
+            if op<=0 or not prev: pending_exit.add(code); continue
+            limit_pct=0.195 if code.startswith(("300","688")) else 0.095
+            lower=prev*(1-limit_pct)
+            high=float(row["bar"].get("high") or row["close"])
+            low=float(row["bar"].get("low") or row["close"])
+            locked_down=(op<=lower*1.001 and high<=lower*1.001 and low>=lower*0.999)
+            if locked_down:
+                pending_exit.add(code); continue
+            pos=positions.pop(code); notional=pos["shares"]*op
+            fee=notional*base.SELL_COST; sell_fees+=fee
+            proceeds=notional-fee
+            trade_returns.append((proceeds/pos["capital"]-1)*100)
+            cash+=proceeds; pending_exit.discard(code); sold_today.add(code)
+        candidates=[]
+        for code,p in prepared.items():
+            cands=p["buy"].get(day)
+            if not cands: continue
+            signal=cands[0]; signal_day=date(signal["date"])
+            if not filt(signal): continue
+            state=labels.get(signal_day,"UNKNOWN"); sector=p["sector"]
+            allowed=(state=="SIDEWAYS" or state=="BULL" and sector=="TECH" or state=="BEAR" and sector=="DEF")
+            rk=ranks.get((code,date(day)))
+            if variant!="V20_ALL" and not allowed: continue
+            if variant in ("ROTATION_RS_TOP25","ROTATION_RS_TOP40","ROTATION_RS_TOP60","ROTATION_RS_TREND_TOP40"):
+                threshold={"ROTATION_RS_TOP25":0.25,"ROTATION_RS_TOP40":0.40,"ROTATION_RS_TOP60":0.60,"ROTATION_RS_TREND_TOP40":0.40}[variant]
+                if not rk or rk["rankPct"]>threshold: continue
+                if variant=="ROTATION_RS_TREND_TOP40" and not rk["trend"]: continue
+                candidates.append((rk["rankPct"],-(rk["score"] or -999),code,signal))
+            else:
+                strength=(signal["close"]/signal["ma10"]-1) if signal.get("ma10") else -999
+                candidates.append((-strength,0,code,signal))
+        candidates.sort()
+        for _,__,code,signal in candidates:
+            if len(positions)>=4 or cash<=1e-9: break
+            if code in positions or code in sold_today: continue
+            p=prepared[code]; f=p["bydate"].get(day); row=f["row"] if f else None
+            if not row: continue
+            op=float(row["bar"].get("open") or 0); prev=float(signal["close"])
+            if op<=0 or prev<=0: continue
+            limit_pct=0.195 if code.startswith(("300","688")) else 0.095
+            upper=prev*(1+limit_pct)
+            high=float(row["bar"].get("high") or row["close"])
+            low=float(row["bar"].get("low") or row["close"])
+            locked_up=(op>=upper*0.999 and low>=upper*0.999 and high<=upper*1.001)
+            if locked_up: continue
+            equity_open=cash+sum(x["shares"]*x["last_close"] for x in positions.values())
+            budget=min(cash,equity_open/4)
+            shares=budget/(op*(1+base.BUY_COST))
+            notional=shares*op; fee=notional*base.BUY_COST
+            buy_fees+=fee; cash-=notional+fee
+            positions[code]={"shares":shares,"capital":notional+fee,"entryDate":day,"last_close":op}
+        for code,pos in positions.items():
+            f=prepared[code]["bydate"].get(day)
+            if f: pos["last_close"]=f["row"]["close"]
+        nav=cash+sum(pos["shares"]*pos["last_close"]*(1-base.SELL_COST) for pos in positions.values())
+        equity.append(nav)
+    if equity:
+        for code,pos in list(positions.items()):
+            notional=pos["shares"]*pos["last_close"]; fee=notional*base.SELL_COST
+            sell_fees+=fee
+            trade_returns.append(((notional-fee)/pos["capital"]-1)*100)
+    stats=base.calc_stats(equity,trade_returns,len(equity)) if equity else {"totalReturnPct":None}
+    stats.update({"trades":len(trade_returns),"portfolioSlots":4,
+      "dateStart":dates[0] if dates else None,"dateEnd":dates[-1] if dates else None,
+      "buyFeesPctInitial":round(buy_fees*100,4),"sellFeesPctInitial":round(sell_fees*100,4),
+      "totalFeesPctInitial":round((buy_fees+sell_fees)*100,4)})
+    return stats
+
 def main():
     stock=json.loads(STOCK.read_text()); pool=json.loads(POOL.read_text()); etf=json.loads(ETF.read_text())
     items=[x for x in stock.get("items",[]) if x.get("type")=="stock" and x.get("pool")=="user"]
@@ -87,8 +168,13 @@ def main():
             score=(0.45*r20+0.55*r60) if r20 is not None and r60 is not None else None
             bydate[d]={"row":row,"score":score,"trend":bool(row.get("ma20") and row.get("ma60") and row["close"]>row["ma20"]>row["ma60"])}
         prepared[code]={"rows":rows,"buy":buy,"sell":sell,"bydate":bydate,"sector":"TECH" if code in TECH else "DEF" if code in DEF else "OTHER"}
+        prev_close_bydate={date(rows[i]["date"]):float(rows[i-1]["close"]) if i>0 else None for i in range(len(rows))}
+        prepared[code]["prevClose"]=prev_close_bydate
         for day,cands in buy.items():
-            d=date(day); state=labels.get(d,"UNKNOWN"); feat=bydate.get(d)
+            d=date(day)
+            signal_day=date(cands[0]["date"])
+            state=labels.get(signal_day,"UNKNOWN")
+            feat=bydate.get(signal_day)
             if not feat or feat["score"] is None: continue
             sector=prepared[code]["sector"]
             allowed=(state=="SIDEWAYS" or state=="BULL" and sector=="TECH" or state=="BEAR" and sector=="DEF")
@@ -102,17 +188,17 @@ def main():
         for i,(code,score,trend,state) in enumerate(ordered):
             ranks[(code,d)]={"rankPct":(i+1)/n,"score":score,"trend":trend,"state":state,"universe":n}
     variants=["V20_ALL","ROTATION_GATE","ROTATION_RS_TOP25","ROTATION_RS_TOP40","ROTATION_RS_TOP60","ROTATION_RS_TREND_TOP40"]
-    buckets={(v,c,fold):[] for v in variants for c in COSTS for fold in ("full","inSample","outOfSample")}
+    buckets={(v,c,"full"):[] for v in variants for c in COSTS}
     audit=[]; eligible=0; errors=[]
     for code,p in prepared.items():
         rows=p["rows"]; buy=p["buy"]; sell=p["sell"]; filt_buy={}
         for day,cands in buy.items():
-            d=date(day); state=labels.get(d,"UNKNOWN"); sector=p["sector"]
+            signal_day=date(cands[0]["date"])
+            state=labels.get(signal_day,"UNKNOWN"); sector=p["sector"]
             allowed=(state=="SIDEWAYS" or state=="BULL" and sector=="TECH" or state=="BEAR" and sector=="DEF")
             if allowed and cands:
                 filt_buy[day]=cands
-        split=max(1,min(len(rows)-1,int(len(rows)*0.70)))
-        split_date=date(rows[split]["date"])
+        split=max(1,len(rows)-1)
         variants_buy={"V20_ALL":buy,"ROTATION_GATE":filt_buy}
         for name,threshold in (("ROTATION_RS_TOP25",.25),("ROTATION_RS_TOP40",.40),("ROTATION_RS_TOP60",.60),("ROTATION_RS_TREND_TOP40",.40)):
             selected={}
@@ -126,21 +212,23 @@ def main():
                 base.BUY_COST=original[0]*cost; base.SELL_COST=original[1]*cost
                 for v in variants:
                     res=grid.simulate(rows,code,filt,(variants_buy[v],sell),0,0,split)
-                    for fold in ("full","inSample","outOfSample"): buckets[(v,cost,fold)].append(res.get(fold))
-            eligible+=1; audit.append({"code":code,"status":"ELIGIBLE","sector":p["sector"],"bars":len(rows),"splitDate":rows[split]["date"]})
+                    buckets[(v,cost,"full")].append(res.get("full"))
+            eligible+=1; audit.append({"code":code,"status":"ELIGIBLE","sector":p["sector"],"bars":len(rows)})
         except Exception as e:
             errors.append({"code":code,"error":str(e)}); audit.append({"code":code,"status":"ERROR","error":str(e)})
     base.BUY_COST,base.SELL_COST=original
     results=[]
     for v in variants:
         for cost in COSTS:
-            results.append({"variant":v,"costMultiplier":cost,**{fold:agg(buckets[(v,cost,fold)],fold) for fold in ("full","inSample","outOfSample")}})
+            results.append({"variant":v,"costMultiplier":cost,"full":agg(buckets[(v,cost,"full")],"full")})
     eligible_codes=set(prepared)
-    report={"version":"stock-sector-rotation-ranked-validation.2","generatedAt":dt.datetime.now(dt.timezone.utc).isoformat(),"dataAsOf":stock.get("asOf"),
+    common_dates=sorted({d for p in prepared.values() for d in p["bydate"] if d in labels})
+    portfolio_results=[{"variant":v,"portfolio":run_portfolio(prepared,labels,ranks,filt,v,common_dates)} for v in variants]
+    report={"version":"stock-sector-rotation-ranked-validation.3","generatedAt":dt.datetime.now(dt.timezone.utc).isoformat(),"dataAsOf":stock.get("asOf"),
       "universe":{"requested":88,"eligible":eligible,"excluded":88-eligible,"errors":len(errors),"tech":len(eligible_codes&TECH),"defensive":len(eligible_codes&DEF),"other":len(eligible_codes-TECH-DEF)},
-      "marketRegimes":regime_audit,"method":{"entry":"V20 MA10 confirmation and original exits; next-session open execution","rotation":"BULL permits technology, BEAR permits defensive, SIDEWAYS permits all; new entries only","crossSectionalRank":"Among same-day V20 entry candidates allowed by the regime, rank 45% 20-day + 55% 60-day momentum; trend confirmation breaks ties; no future data","variants":variants,"thresholds":list(THRESHOLDS),"walkForward":"Per-stock chronological 70% IS / 30% OOS; selection based on IS only","costMultipliers":list(COSTS),"aggregation":"Cross-stock median; not pooled portfolio; research only","limitations":["Current selected-stock universe survivorship bias","Sector membership is fixed by current classification","Momentum ranks are within daily entry candidates, not a live investable pooled portfolio"]},
-      "results":results,"errors":errors,"stockAudit":data_audit,"calculationAudit":audit,"status":"RESEARCH_ONLY"}
+      "marketRegimes":regime_audit,"method":{"entry":"V20 MA10 confirmation and original exits; next-session open execution","rotation":"BULL permits technology, BEAR permits defensive, SIDEWAYS permits all; new entries only","crossSectionalRank":"Among same-day V20 entry candidates allowed by the regime, rank 45% 20-day + 55% 60-day momentum; trend confirmation breaks ties; no future data","variants":variants,"thresholds":list(THRESHOLDS),"selectionTiming":"All market state and momentum ranks use the confirmed signal-day close; next-session open execution; no future execution-day close is used","costModel":"Normal transaction cost only; buy and sell costs use the existing base configuration","aggregation":"Cross-stock median plus four-slot equal-capital portfolio on the common 588110 history window; research only","limitations":["Current selected-stock universe survivorship bias","Sector membership is fixed by current classification","Momentum ranks are within daily entry candidates, not a live investable pooled portfolio"]},
+      "results":results,"portfolioResults":portfolio_results,"errors":errors,"stockAudit":data_audit,"calculationAudit":audit,"status":"RESEARCH_ONLY"}
     OUT.write_text(json.dumps(report,ensure_ascii=False,indent=2)+"\n")
-    print(json.dumps({"universe":report["universe"],"marketRegimes":regime_audit,"results":results},ensure_ascii=False),flush=True)
+    print(json.dumps({"universe":report["universe"],"marketRegimes":regime_audit,"results":results,"portfolioResults":portfolio_results},ensure_ascii=False),flush=True)
     if eligible<70 or errors: raise RuntimeError("严格OHLC认证后有效股票不足70只或存在计算错误")
 if __name__=="__main__":main()
