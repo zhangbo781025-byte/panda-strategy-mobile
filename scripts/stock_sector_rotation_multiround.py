@@ -14,7 +14,7 @@ COSTS=(1.0,)
 # Sector sleeves; ambiguous stocks are excluded in directional regimes and retained in neutral regimes.
 TECH={"002049","300476","603019","601138","300408","002384","300394","300502","301308","688036","688017","688005","688002","688001","300604","688981","688256","688041","688012","688008","002371","603501","603296","002938","000100","000725","300433","300115","002475","002241","601869","600522","600498"}
 DEF={"600930","601868","001376","601398","601288","000723","601336","601319","601628","601601","601658","601528","601988","600015","601318","600036","601088","601939","600348","601187","000552","601699","601229","600039","600900","600740","601225","600674","601991","003816","601985","600905","600985","000983","601898","600938","600795","600011","601857","000993","300164","601825","600886","600025","600050","601728","600941"}
-THRESHOLDS=(0.25,0.40,0.60)
+THRESHOLDS=(0.10,0.15,0.20,0.25,0.30,0.35,0.40,0.45,0.50,0.55,0.60,0.65,0.70)
 def date(x): return engine.normalize_market_date(x)
 def make_regimes(etf, period=10):
     v=next((x for x in etf["items"] if str(x.get("code"))=="588110"),None)
@@ -88,8 +88,8 @@ def run_portfolio(prepared, labels_by_period, ranks, filt, variant, dates):
             else: allowed=(neutral or state=="BULL" and sector=="TECH" or state=="BEAR" and sector=="DEF")
             rk=ranks.get((code,date(day)))
             if not allowed: continue
-            if variant in ("ROTATION_MA10_RS25","ROTATION_MA10_RS40","ROTATION_MA10_RS50","ROTATION_MA10_RS60","ROTATION_MA10_RS75"):
-                threshold={"ROTATION_MA10_RS25":0.25,"ROTATION_MA10_RS40":0.40,"ROTATION_MA10_RS50":0.50,"ROTATION_MA10_RS60":0.60,"ROTATION_MA10_RS75":0.75}[variant]
+            if variant in ("ROTATION_MA10_RS10","ROTATION_MA10_RS15","ROTATION_MA10_RS20","ROTATION_MA10_RS25","ROTATION_MA10_RS30","ROTATION_MA10_RS35","ROTATION_MA10_RS40","ROTATION_MA10_RS45","ROTATION_MA10_RS50","ROTATION_MA10_RS55","ROTATION_MA10_RS60","ROTATION_MA10_RS65","ROTATION_MA10_RS70"):
+                threshold={"ROTATION_MA10_RS10":0.10,"ROTATION_MA10_RS15":0.15,"ROTATION_MA10_RS20":0.20,"ROTATION_MA10_RS25":0.25,"ROTATION_MA10_RS30":0.30,"ROTATION_MA10_RS35":0.35,"ROTATION_MA10_RS40":0.40,"ROTATION_MA10_RS45":0.45,"ROTATION_MA10_RS50":0.50,"ROTATION_MA10_RS55":0.55,"ROTATION_MA10_RS60":0.60,"ROTATION_MA10_RS65":0.65,"ROTATION_MA10_RS70":0.70}[variant]
                 if not rk or rk["rankPct"]>threshold: continue
                 candidates.append((rk["rankPct"],-(rk["score"] or -999),code,signal))
             else:
@@ -202,7 +202,7 @@ def main():
             ranks[(code,d)]={"rankPct":(i+1)/n,"score":score,"trend":trend,"state":state,"universe":n}
     variants=["V20_ALL","ROTATION_GATE","ROTATION_RS_TOP25","ROTATION_RS_TOP40","ROTATION_RS_TOP60","ROTATION_RS_TREND_TOP40"]
     portfolio_variants=["V20_ALL","ROTATION_GATE","ROTATION_MA20_GATE","ROTATION_MA50_GATE",
-      "ROTATION_MA10_RS25","ROTATION_MA10_RS40","ROTATION_MA10_RS50","ROTATION_MA10_RS60","ROTATION_MA10_RS75","ROTATION_MA10_NEUTRAL_CASH","ROTATION_MA10_NEUTRAL_TECHDEF"]
+      "ROTATION_MA10_RS10","ROTATION_MA10_RS15","ROTATION_MA10_RS20","ROTATION_MA10_RS25","ROTATION_MA10_RS30","ROTATION_MA10_RS35","ROTATION_MA10_RS40","ROTATION_MA10_RS45","ROTATION_MA10_RS50","ROTATION_MA10_RS55","ROTATION_MA10_RS60","ROTATION_MA10_RS65","ROTATION_MA10_RS70","ROTATION_MA10_NEUTRAL_CASH","ROTATION_MA10_NEUTRAL_TECHDEF"]
     buckets={(v,c,"full"):[] for v in variants for c in COSTS}
     audit=[]; eligible=0; errors=[]
     for code,p in prepared.items():
@@ -241,9 +241,9 @@ def main():
     shared_start=max(min(x) for x in labels_by_period.values() if x)
     common_dates=sorted({d for p in prepared.values() for d in p["bydate"] if d in all_label_dates and d>=shared_start})
     portfolio_results=[{"variant":v,"portfolio":run_portfolio(prepared,labels_by_period,ranks,filt,v,common_dates)} for v in portfolio_variants]
-    report={"version":"stock-sector-rotation-multiround.2","generatedAt":dt.datetime.now(dt.timezone.utc).isoformat(),"dataAsOf":stock.get("asOf"),
+    report={"version":"stock-sector-rotation-multiround.3","generatedAt":dt.datetime.now(dt.timezone.utc).isoformat(),"dataAsOf":stock.get("asOf"),
       "universe":{"requested":88,"eligible":eligible,"excluded":88-eligible,"errors":len(errors),"tech":len(eligible_codes&TECH),"defensive":len(eligible_codes&DEF),"other":len(eligible_codes-TECH-DEF)},
-      "marketRegimes":regime_audit,"method":{"entry":"V20 MA10 confirmation and original exits; next-session open execution","rotation":"588110 only: compare two consecutive closes with MA10/MA20/MA50 respectively; BULL permits TECH, BEAR permits DEF; compare MA10 neutral-state variants: all sectors, cash, or TECH+DEF; signal-day close, next-session open execution","crossSectionalRank":"Rank the full eligible TECH sleeve in BULL or DEF sleeve in BEAR each day using 45% 20-day + 55% 60-day momentum; trend confirmation breaks ties; apply the percentile filter only to MA10-confirmed entry signals; no future data","variants":portfolio_variants,"stockLevelVariants":variants,"thresholds":list(THRESHOLDS),"rounds":["MA10 regime baseline","MA20 regime threshold","MA50 regime threshold","MA10 plus full-sleeve cross-sectional momentum top25/top40/top50/top60/top75","MA10 neutral all/cash/tech+defensive"],"selectionTiming":"All market state and momentum ranks use the confirmed signal-day close; next-session open execution; no future execution-day close is used","costModel":"Normal transaction cost only; buy and sell costs use the existing base configuration","aggregation":"Cross-stock median plus four-slot equal-capital portfolio on the common 588110 history window; research only","limitations":["Current selected-stock universe survivorship bias","Sector membership is fixed by current classification","Momentum ranks are within daily entry candidates, not a live investable pooled portfolio"]},
+      "marketRegimes":regime_audit,"method":{"entry":"V20 MA10 confirmation and original exits; next-session open execution","rotation":"588110 only: compare two consecutive closes with MA10/MA20/MA50 respectively; BULL permits TECH, BEAR permits DEF; compare MA10 neutral-state variants: all sectors, cash, or TECH+DEF; signal-day close, next-session open execution","crossSectionalRank":"Rank the full eligible TECH sleeve in BULL or DEF sleeve in BEAR each day using 45% 20-day + 55% 60-day momentum; trend confirmation breaks ties; apply the percentile filter only to MA10-confirmed entry signals; no future data","variants":portfolio_variants,"stockLevelVariants":variants,"thresholds":list(THRESHOLDS),"rounds":["MA10 regime baseline","MA20 regime threshold","MA50 regime threshold","MA10 plus full-sleeve cross-sectional momentum percentile grid top10 through top70 in 5-point steps","MA10 neutral all/cash/tech+defensive"],"selectionTiming":"All market state and momentum ranks use the confirmed signal-day close; next-session open execution; no future execution-day close is used","costModel":"Normal transaction cost only; buy and sell costs use the existing base configuration","aggregation":"Cross-stock median plus four-slot equal-capital portfolio on the common 588110 history window; research only","limitations":["Current selected-stock universe survivorship bias","Sector membership is fixed by current classification","Momentum ranks are within daily entry candidates, not a live investable pooled portfolio"]},
       "results":results,"portfolioResults":portfolio_results,"errors":errors,"stockAudit":data_audit,"calculationAudit":audit,"status":"RESEARCH_ONLY"}
     OUT.write_text(json.dumps(report,ensure_ascii=False,indent=2)+"\n")
     print(json.dumps({"universe":report["universe"],"marketRegimes":regime_audit,"results":results,"portfolioResults":portfolio_results},ensure_ascii=False),flush=True)
