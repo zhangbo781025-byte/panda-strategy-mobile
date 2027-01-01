@@ -40,19 +40,26 @@
   "oldSnapshotCurrentEngine": {
     "universe": 76,
     "metrics": {
-      "totalReturnPct": 225.98,
-      "annualizedReturnPct": 48.27,
+      "totalReturnPct": 225.37,
+      "annualizedReturnPct": 48.18,
       "maxDrawdownPct": -20.84,
-      "sharpe": 1.554,
+      "sharpe": 1.566,
       "trades": 108,
       "winRatePct": 41.67,
-      "profitFactor": 3.037,
+      "profitFactor": 3.028,
       "portfolioSlots": 4,
+      "executionAudit": {
+        "rawLimitChecks": 0,
+        "fallbackLimitChecks": 217,
+        "blockedLimitUpBuys": 1,
+        "blockedLimitDownSells": 0,
+        "intradayHighLowLookaheadRemoved": true
+      },
       "dateStart": "2023-11-17",
       "dateEnd": "2026-12-30",
-      "buyFeesPctInitial": 6.5778,
-      "sellFeesPctInitial": 9.6142,
-      "totalFeesPctInitial": 16.192
+      "buyFeesPctInitial": 6.572,
+      "sellFeesPctInitial": 9.6051,
+      "totalFeesPctInitial": 16.1771
     }
   },
   "new100CurrentEngine": {
@@ -67,6 +74,13 @@
       "winRatePct": 37.82,
       "profitFactor": 1.168,
       "portfolioSlots": 4,
+      "executionAudit": {
+        "rawLimitChecks": 0,
+        "fallbackLimitChecks": 308,
+        "blockedLimitUpBuys": 0,
+        "blockedLimitDownSells": 0,
+        "intradayHighLowLookaheadRemoved": true
+      },
       "dateStart": "2023-11-17",
       "dateEnd": "2026-12-30",
       "buyFeesPctInitial": 5.0735,
@@ -75,8 +89,8 @@
     }
   },
   "comparisons": {
-    "engineDriftOldUniverseAnnualizedPp": 0.0,
-    "universeEffectCurrentEngineAnnualizedPp": -44.63,
+    "engineDriftOldUniverseAnnualizedPp": -0.09,
+    "universeEffectCurrentEngineAnnualizedPp": -44.54,
     "originalReferenceReproductionGapPp": -3.42
   },
   "conditions": {
