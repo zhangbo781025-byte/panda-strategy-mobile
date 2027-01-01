@@ -34,8 +34,9 @@ def walk_forward(prepared, labels_by_period, ranks_by_weight, consensus_ranks, f
         end=n if fold_no==2 else first_test+(fold_no+1)*fold_size
         train_dates=dates[:start]
         test_dates=dates[start:end]
-        variants=[make_variant(t,w,p) for t in (45,50,56,60,65) for w in (30,45)
-                  for p in ("BASE","EXIT_REGIME","EXIT_RANK","EXIT_REGIME_RANK","EXIT_RANK2","EXIT_REGIME_RANK2")]
+        # Freeze Round-12 rank settings and compare only baseline plus five exit policies.
+        variants=[make_variant(56,30,p) for p in
+                  ("BASE","EXIT_REGIME","EXIT_RANK","EXIT_REGIME_RANK","EXIT_RANK2","EXIT_REGIME_RANK2")]
         scored=[]
         for variant in variants:
             m=rot.run_portfolio(prepared,labels_by_period,ranks_by_weight,consensus_ranks,filt,variant,train_dates)
@@ -186,10 +187,11 @@ def main():
     holdout_dates=dates[split:]
     grid=[]
     original_costs=(base.BUY_COST,base.SELL_COST)
-    for threshold in (45,50,56,60,65):
-        for weight in (30,45):
-            for policy in ("BASE","EXIT_REGIME","EXIT_RANK","EXIT_REGIME_RANK"):
-                variant=f"ROTATION_CONSENSUS_B60_NEUTRAL_CASH_RS{threshold}_W{weight}" + ("" if policy=="BASE" else "_"+policy)
+    # Walk-forward already evaluates these six frozen-setting variants with 1x/1.5x/2x costs.
+    # Keep a compact 70/30 diagnostic rather than repeating a 40-variant grid.
+    for threshold,weight in ((56,30),):
+        for policy in ("BASE","EXIT_REGIME","EXIT_RANK","EXIT_REGIME_RANK","EXIT_RANK2","EXIT_REGIME_RANK2"):
+            variant=f"ROTATION_CONSENSUS_B60_NEUTRAL_CASH_RS{threshold}_W{weight}" + ("" if policy=="BASE" else "_"+policy)
                 full=rot.run_portfolio(prepared,labels_by_period,ranks_by_weight,consensus_ranks,filt,variant,dates)
                 discovery=rot.run_portfolio(prepared,labels_by_period,ranks_by_weight,consensus_ranks,filt,variant,discovery_dates)
                 holdout=rot.run_portfolio(prepared,labels_by_period,ranks_by_weight,consensus_ranks,filt,variant,holdout_dates)
