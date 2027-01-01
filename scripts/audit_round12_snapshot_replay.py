@@ -43,14 +43,28 @@ def prepare(items,old_codes=None,old=False):
           "prevClose":{current.date(rows[i]["date"]):float(rows[i-1]["close"]) if i else None for i in range(len(rows))}}
     return prepared,exclusions
 
-def run_one(engine,prepared,etf,dates):
+def run_one(engine,prepared,etf,dates_override=None):
     labels10,_=current.make_regimes(etf,10)
+    labels20,_=current.make_regimes(etf,20)
+    labels50,_=current.make_regimes(etf,50)
     breadth,_=current.make_breadth_regime(prepared,70,.60,.40)
-    consensus,_=current.combine_regimes(labels10,breadth)
-    ranks={w:rank_days(prepared,consensus,w) for w in (.30,.45,.60,.75)}
-    labels={10:labels10,60:consensus}
+    labels_by_period={10:labels10,20:labels20,50:labels50,0:breadth}
+    consensus60=None
+    for band,th in ((55,.55),(58,.58),(60,.60),(62,.62),(65,.65)):
+        bb,_=current.make_breadth_regime(prepared,70,th,1-th)
+        cons,_=current.combine_regimes(labels10,bb)
+        labels_by_period[band]=cons
+        if band==60: consensus60=cons
+    labels_by_period[1]=consensus60
+    all_label_dates=set().union(*(set(x) for x in labels_by_period.values()))
+    shared_start=max(min(x) for x in labels_by_period.values() if x)
+    exact_dates=sorted({d for p in prepared.values() for d in p['bydate'] if d in all_label_dates and d>=shared_start})
+    dates=dates_override if dates_override is not None else exact_dates
+    if dates[0]!=exact_dates[0] or dates[-1]!=exact_dates[-1]:
+        raise RuntimeError('Replay date boundaries differ from original engine calendar')
+    ranks={w:rank_days(prepared,consensus60,w) for w in (.30,.45,.60,.75)}
     filt=base.V20_FILTERS[current.V20]
-    return engine.run_portfolio(prepared,labels,ranks,{60:ranks},filt,VARIANT,dates)
+    return engine.run_portfolio(prepared,labels_by_period,ranks,{60:ranks},filt,VARIANT,dates),exact_dates
 
 def main():
     ap=argparse.ArgumentParser(); ap.add_argument("--snapshot-root",required=True); args=ap.parse_args()
@@ -67,12 +81,13 @@ def main():
     old_prepared,old_ex=prepare(old_items,codes,old_engine)
     new_prepared,new_ex=prepare(new_data["items"],None,False)
     start=ref["portfolioMetrics"]["dateStart"]; end=ref["portfolioMetrics"]["dateEnd"]
-    vane=next(x for x in old_etf["items"] if str(x.get("code"))=="588110")
-    dates=sorted({current.date(x["date"]) for x in vane["history"] if start<=current.date(x["date"])<=end})
     if len(old_prepared)!=frozen["eligible"] or len(new_prepared)!=100: raise RuntimeError(f"Universe preparation failed old={len(old_prepared)} new={len(new_prepared)}")
-    old_original=run_one(old_engine,old_prepared,old_etf,dates)
-    old_current=run_one(current,old_prepared,old_etf,dates)
-    new_current=run_one(current,new_prepared,old_etf,dates)
+    old_original,old_dates=run_one(old_engine,old_prepared,old_etf)
+    old_current,_=run_one(current,old_prepared,old_etf,old_dates)
+    new_current,new_dates=run_one(current,new_prepared,old_etf,old_dates)
+    dates=old_dates
+    if dates[0]!=start or dates[-1]!=end: raise RuntimeError(f"Frozen replay date boundaries mismatch: {dates[0]}..{dates[-1]} vs {start}..{end}")
+    if new_dates!=old_dates: raise RuntimeError("Old and new universes do not share the exact same full replay calendar")
     report={"version":"round12-snapshot-replay-v1","status":"RESEARCH_ONLY",
       "snapshotCommit":frozen["sourceCommit"],"window":{"start":dates[0],"end":dates[-1],"sessions":len(dates)},
       "originalRound12Reference":ref["portfolioMetrics"],
