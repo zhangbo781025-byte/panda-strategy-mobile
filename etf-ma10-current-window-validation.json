@@ -1,0 +1,480 @@
+{
+  "version": "etf-ma10-current-window-validation.1",
+  "generatedAt": "2027-01-01T02:09:04.562148+00:00",
+  "dataAsOf": "2026-12-30",
+  "universe": {
+    "requested": 44,
+    "usable": 44,
+    "588110Bars": 807,
+    "588110Start": "2023-08-31",
+    "588110End": "2026-12-30",
+    "dateStart": "2010-08-25",
+    "dateEnd": "2026-12-30",
+    "sessions": 3970
+  },
+  "method": {
+    "portfolioSlots": 4,
+    "entryExit": "two consecutive closes above/below MA10; next-session open",
+    "costs": "ETF buy/sell cost 0.125% each side; normal costs only",
+    "scope": "108-config local validation of the prior full-search leader on the corrected 807-bar 588110 history; not a replacement for the prior exhaustive search"
+  },
+  "baselinePureMA10Top4": {
+    "totalReturnPct": 53.16,
+    "annualizedReturnPct": 2.72,
+    "maxDrawdownPct": -54.88,
+    "sharpe": 0.214,
+    "trades": 1139,
+    "winRatePct": 34.94,
+    "positiveTrades": 398,
+    "stopLossExecutions": 0,
+    "equityEnd": 1.53158
+  },
+  "previousFullSearchLeaderOnCurrentData": {
+    "config": {
+      "min_amount20": 25000000,
+      "min_amount_ratio": 0.9,
+      "max_volatility": 43,
+      "rsi_band": null,
+      "market": "ma10x2_ma20",
+      "score": "w_10_25_65",
+      "trend_filter": "above_ma20",
+      "volume_ratio_min": 1.1,
+      "clv_min": 0.55
+    },
+    "totalReturnPct": 16.52,
+    "annualizedReturnPct": 0.97,
+    "maxDrawdownPct": -27.81,
+    "sharpe": 0.148,
+    "trades": 133,
+    "winRatePct": 38.35,
+    "positiveTrades": 51,
+    "stopLossExecutions": 0,
+    "equityEnd": 1.165177,
+    "objective": 6.8013
+  },
+  "bestByReturn": {
+    "config": {
+      "min_amount20": 20000000,
+      "min_amount_ratio": 0.8,
+      "max_volatility": 42,
+      "rsi_band": null,
+      "market": "ma10x2_ma20",
+      "score": "w_10_25_65",
+      "trend_filter": "above_ma20",
+      "volume_ratio_min": 1.1,
+      "clv_min": 0.55
+    },
+    "totalReturnPct": 24.6,
+    "annualizedReturnPct": 1.39,
+    "maxDrawdownPct": -29.84,
+    "sharpe": 0.186,
+    "trades": 133,
+    "winRatePct": 37.59,
+    "positiveTrades": 50,
+    "stopLossExecutions": 0,
+    "equityEnd": 1.245959,
+    "objective": 14.1746
+  },
+  "bestByObjective": {
+    "config": {
+      "min_amount20": 20000000,
+      "min_amount_ratio": 0.8,
+      "max_volatility": 42,
+      "rsi_band": null,
+      "market": "ma10x2_ma20",
+      "score": "w_10_25_65",
+      "trend_filter": "above_ma20",
+      "volume_ratio_min": 1.1,
+      "clv_min": 0.55
+    },
+    "totalReturnPct": 24.6,
+    "annualizedReturnPct": 1.39,
+    "maxDrawdownPct": -29.84,
+    "sharpe": 0.186,
+    "trades": 133,
+    "winRatePct": 37.59,
+    "positiveTrades": 50,
+    "stopLossExecutions": 0,
+    "equityEnd": 1.245959,
+    "objective": 14.1746
+  },
+  "bestBySharpe": {
+    "config": {
+      "min_amount20": 20000000,
+      "min_amount_ratio": 0.8,
+      "max_volatility": 42,
+      "rsi_band": null,
+      "market": "ma10x2_ma20",
+      "score": "w_10_25_65",
+      "trend_filter": "above_ma20",
+      "volume_ratio_min": 1.1,
+      "clv_min": 0.55
+    },
+    "totalReturnPct": 24.6,
+    "annualizedReturnPct": 1.39,
+    "maxDrawdownPct": -29.84,
+    "sharpe": 0.186,
+    "trades": 133,
+    "winRatePct": 37.59,
+    "positiveTrades": 50,
+    "stopLossExecutions": 0,
+    "equityEnd": 1.245959,
+    "objective": 14.1746
+  },
+  "configurationsTested": 109,
+  "audit": [
+    {
+      "code": "512800",
+      "name": "银行ETF华宝",
+      "bars": 2285,
+      "usableFeatureDays": 2225,
+      "first": "2017-08-03",
+      "last": "2026-12-30"
+    },
+    {
+      "code": "515180",
+      "name": "红利ETF易方达",
+      "bars": 1704,
+      "usableFeatureDays": 1644,
+      "first": "2019-12-20",
+      "last": "2026-12-30"
+    },
+    {
+      "code": "515080",
+      "name": "中证红利ETF招商",
+      "bars": 1699,
+      "usableFeatureDays": 1639,
+      "first": "2019-12-27",
+      "last": "2026-12-30"
+    },
+    {
+      "code": "159263",
+      "name": "价值ETF易方达",
+      "bars": 362,
+      "usableFeatureDays": 302,
+      "first": "2025-07-08",
+      "last": "2026-12-30"
+    },
+    {
+      "code": "159755",
+      "name": "电池ETF广发",
+      "bars": 1340,
+      "usableFeatureDays": 1280,
+      "first": "2021-06-24",
+      "last": "2026-12-30"
+    },
+    {
+      "code": "512690",
+      "name": "酒ETF鹏华",
+      "bars": 1860,
+      "usableFeatureDays": 1800,
+      "first": "2019-05-06",
+      "last": "2026-12-30"
+    },
+    {
+      "code": "510030",
+      "name": "价值ETF华宝",
+      "bars": 4020,
+      "usableFeatureDays": 3960,
+      "first": "2010-05-28",
+      "last": "2026-12-30"
+    },
+    {
+      "code": "516110",
+      "name": "汽车ETF国泰",
+      "bars": 1373,
+      "usableFeatureDays": 1313,
+      "first": "2021-05-07",
+      "last": "2026-12-30"
+    },
+    {
+      "code": "510230",
+      "name": "金融ETF国泰",
+      "bars": 3793,
+      "usableFeatureDays": 3733,
+      "first": "2011-05-23",
+      "last": "2026-12-30"
+    },
+    {
+      "code": "159851",
+      "name": "金融科技ETF华宝",
+      "bars": 1404,
+      "usableFeatureDays": 1344,
+      "first": "2021-03-19",
+      "last": "2026-12-30"
+    },
+    {
+      "code": "515220",
+      "name": "煤炭ETF国泰",
+      "bars": 1660,
+      "usableFeatureDays": 1600,
+      "first": "2020-03-02",
+      "last": "2026-12-30"
+    },
+    {
+      "code": "159928",
+      "name": "消费ETF汇添富",
+      "bars": 3230,
+      "usableFeatureDays": 3170,
+      "first": "2013-09-16",
+      "last": "2026-12-30"
+    },
+    {
+      "code": "515230",
+      "name": "软件ETF国泰",
+      "bars": 1417,
+      "usableFeatureDays": 1357,
+      "first": "2021-03-02",
+      "last": "2026-12-30"
+    },
+    {
+      "code": "560080",
+      "name": "中药ETF汇添富",
+      "bars": 1023,
+      "usableFeatureDays": 963,
+      "first": "2022-10-17",
+      "last": "2026-12-30"
+    },
+    {
+      "code": "512170",
+      "name": "医疗ETF华宝",
+      "bars": 1831,
+      "usableFeatureDays": 1771,
+      "first": "2019-06-17",
+      "last": "2026-12-30"
+    },
+    {
+      "code": "516020",
+      "name": "化工ETF华宝",
+      "bars": 1413,
+      "usableFeatureDays": 1353,
+      "first": "2021-03-08",
+      "last": "2026-12-30"
+    },
+    {
+      "code": "516970",
+      "name": "基建ETF广发",
+      "bars": 1333,
+      "usableFeatureDays": 1273,
+      "first": "2021-07-05",
+      "last": "2026-12-30"
+    },
+    {
+      "code": "512070",
+      "name": "证券保险ETF易方达",
+      "bars": 3027,
+      "usableFeatureDays": 2967,
+      "first": "2014-07-18",
+      "last": "2026-12-30"
+    },
+    {
+      "code": "159825",
+      "name": "农业ETF富国",
+      "bars": 1456,
+      "usableFeatureDays": 1396,
+      "first": "2020-12-29",
+      "last": "2026-12-30"
+    },
+    {
+      "code": "515210",
+      "name": "钢铁ETF国泰",
+      "bars": 1660,
+      "usableFeatureDays": 1600,
+      "first": "2020-03-02",
+      "last": "2026-12-30"
+    },
+    {
+      "code": "159766",
+      "name": "旅游ETF富国",
+      "bars": 1319,
+      "usableFeatureDays": 1259,
+      "first": "2021-07-23",
+      "last": "2026-12-30"
+    },
+    {
+      "code": "512710",
+      "name": "军工龙头ETF富国",
+      "bars": 1781,
+      "usableFeatureDays": 1721,
+      "first": "2019-08-26",
+      "last": "2026-12-30"
+    },
+    {
+      "code": "512880",
+      "name": "证券ETF国泰",
+      "bars": 2525,
+      "usableFeatureDays": 2465,
+      "first": "2016-08-08",
+      "last": "2026-12-30"
+    },
+    {
+      "code": "159638",
+      "name": "航空航天ETF嘉实",
+      "bars": 1063,
+      "usableFeatureDays": 1003,
+      "first": "2022-08-12",
+      "last": "2026-12-30"
+    },
+    {
+      "code": "159046",
+      "name": "绿电ETF天弘",
+      "bars": 138,
+      "usableFeatureDays": 78,
+      "first": "2026-06-11",
+      "last": "2026-12-30"
+    },
+    {
+      "code": "518880",
+      "name": "黄金ETF华安",
+      "bars": 3265,
+      "usableFeatureDays": 3205,
+      "first": "2013-07-29",
+      "last": "2026-12-30"
+    },
+    {
+      "code": "562550",
+      "name": "绿电ETF华夏",
+      "bars": 914,
+      "usableFeatureDays": 854,
+      "first": "2023-03-27",
+      "last": "2026-12-30"
+    },
+    {
+      "code": "159611",
+      "name": "电力ETF广发",
+      "bars": 1207,
+      "usableFeatureDays": 1147,
+      "first": "2022-01-07",
+      "last": "2026-12-30"
+    },
+    {
+      "code": "159865",
+      "name": "养殖ETF国泰",
+      "bars": 1413,
+      "usableFeatureDays": 1353,
+      "first": "2021-03-08",
+      "last": "2026-12-30"
+    },
+    {
+      "code": "159992",
+      "name": "创新药ETF银华",
+      "bars": 1632,
+      "usableFeatureDays": 1572,
+      "first": "2020-04-10",
+      "last": "2026-12-30"
+    },
+    {
+      "code": "159985",
+      "name": "豆粕ETF华夏",
+      "bars": 1715,
+      "usableFeatureDays": 1655,
+      "first": "2019-12-05",
+      "last": "2026-12-30"
+    },
+    {
+      "code": "516160",
+      "name": "新能源ETF南方",
+      "bars": 1430,
+      "usableFeatureDays": 1370,
+      "first": "2021-02-04",
+      "last": "2026-12-30"
+    },
+    {
+      "code": "515790",
+      "name": "光伏ETF华泰柏瑞",
+      "bars": 1463,
+      "usableFeatureDays": 1403,
+      "first": "2020-12-18",
+      "last": "2026-12-30"
+    },
+    {
+      "code": "512200",
+      "name": "房地产ETF南方",
+      "bars": 2248,
+      "usableFeatureDays": 2188,
+      "first": "2017-09-25",
+      "last": "2026-12-30"
+    },
+    {
+      "code": "159218",
+      "name": "卫星ETF招商",
+      "bars": 394,
+      "usableFeatureDays": 334,
+      "first": "2025-05-22",
+      "last": "2026-12-30"
+    },
+    {
+      "code": "159732",
+      "name": "消费电子ETF华夏",
+      "bars": 1298,
+      "usableFeatureDays": 1238,
+      "first": "2021-08-23",
+      "last": "2026-12-30"
+    },
+    {
+      "code": "512480",
+      "name": "半导体ETF国联安",
+      "bars": 1834,
+      "usableFeatureDays": 1774,
+      "first": "2019-06-12",
+      "last": "2026-12-30"
+    },
+    {
+      "code": "588200",
+      "name": "科创芯片ETF嘉实",
+      "bars": 1016,
+      "usableFeatureDays": 956,
+      "first": "2022-10-26",
+      "last": "2026-12-30"
+    },
+    {
+      "code": "159995",
+      "name": "芯片ETF华夏",
+      "bars": 1675,
+      "usableFeatureDays": 1615,
+      "first": "2020-02-10",
+      "last": "2026-12-30"
+    },
+    {
+      "code": "159363",
+      "name": "创业板人工智能ETF",
+      "bars": 496,
+      "usableFeatureDays": 436,
+      "first": "2024-12-16",
+      "last": "2026-12-30"
+    },
+    {
+      "code": "159967",
+      "name": "创业板成长ETF",
+      "bars": 1812,
+      "usableFeatureDays": 1752,
+      "first": "2019-07-15",
+      "last": "2026-12-30"
+    },
+    {
+      "code": "515880",
+      "name": "通信ETF国泰",
+      "bars": 1773,
+      "usableFeatureDays": 1713,
+      "first": "2019-09-06",
+      "last": "2026-12-30"
+    },
+    {
+      "code": "588110",
+      "name": "科创成长ETF广发",
+      "bars": 807,
+      "usableFeatureDays": 747,
+      "first": "2023-08-31",
+      "last": "2026-12-30"
+    },
+    {
+      "code": "159259",
+      "name": "成长ETF易方达",
+      "bars": 325,
+      "usableFeatureDays": 265,
+      "first": "2025-08-28",
+      "last": "2026-12-30"
+    }
+  ],
+  "status": "RESEARCH_ONLY"
+}
