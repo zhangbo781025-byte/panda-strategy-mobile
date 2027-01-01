@@ -1,1 +1,1 @@
-Rerun after correcting metrics aggregation; publish actual walk-forward statistics.
+Rerun ranked sector rotation validation after fixing report publish staging: reset --mixed origin/main, stage only report.
