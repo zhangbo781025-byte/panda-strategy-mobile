@@ -161,6 +161,8 @@ def main():
     defensive={x["code"] for x in pool["items"] if x["sleeve"]=="DEF"}
     assert len(tech)==50 and len(defensive)==50 and not tech&defensive
     labels10,regime_audit=rot.make_regimes(etf,10)
+    labels20,regime_audit20=rot.make_regimes(etf,20)
+    labels50,regime_audit50=rot.make_regimes(etf,50)
     benchmark=next(x for x in etf["items"] if str(x.get("code"))=="588110")
     benchmark_dates=sorted({rot.date(x["date"]) for x in benchmark["history"]})
     prepared={}; audits=[]
@@ -234,7 +236,7 @@ def main():
           "gapInterpretation":"raw tradestatus=0 sessions are removed; remaining gaps require review"})
     if len(prepared)!=100: raise RuntimeError(f"Only {len(prepared)}/100 histories passed; independent comparison blocked")
     # Build independent, point-in-time breadth consensus and ranks for each tested band.
-    breadth_audits={}; consensus_audits={}; labels_by_period={10:labels10}; consensus_ranks={}
+    breadth_audits={}; consensus_audits={}; labels_by_period={10:labels10,20:labels20,50:labels50}; consensus_ranks={}
     bands=(55,60,65); weights=(0.30,0.45,0.60); thresholds=(52,56,60)
     for band in bands:
         breadth,breadth_audits[str(band)]=rot.make_breadth_regime(prepared,70,band/100,(100-band)/100)
@@ -360,6 +362,49 @@ def main():
       "holdout30":indicator_holdout,"holdoutCostStress":indicator_stress,
       "selectionRule":"Screen filters and 108 rotation variants using discovery70 only; require positive annualized return, max drawdown >= -35%, and >=8 trades; final 30% is not used for selection"}
     base.BUY_COST,base.SELL_COST=original_costs
+
+    # Third research round: compare 588110-only regimes (MA10/MA20/MA50)
+    # against the breadth-consensus design, with the baseline and turnover-only
+    # entry filters. All selections use discovery dates; holdout is evaluation only.
+    market_regime_search={}
+    market_filter_bank=[
+      ("baseline_V20",filt),
+      ("turnover_ratio_1.1_1.6",base.FILTERS["仅换手比1.1-1.6"]),
+    ]
+    market_variants=[
+      f"ROTATION_MA{period}_NEUTRAL_CASH_RS{threshold}_W{int(weight*100)}"+("" if policy=="BASE" else "_"+policy)
+      for period in (10,20,50) for threshold in (52,56,60)
+      for weight in (0.30,0.45,0.60)
+      for policy in ("BASE","EXIT_RANK","EXIT_RANK2","EXIT_REGIME_RANK2")
+    ]
+    for period in (10,20,50):
+        period_labels={10:labels10,20:labels20,50:labels50}[period]
+        period_ranks={weight:rank_days(prepared,period_labels,weight) for weight in (0.30,0.45,0.60)}
+        period_results={}
+        for filter_name,filter_fn in market_filter_bank:
+            scored=[]
+            for variant in market_variants:
+                if f"MA{period}_" not in variant: continue
+                m=rot.run_portfolio(prepared,labels_by_period,period_ranks,consensus_ranks,filter_fn,variant,discovery_dates)
+                eligible=(m.get("annualizedReturnPct") is not None and m.get("annualizedReturnPct")>0
+                  and m.get("maxDrawdownPct",-100)>=-35 and m.get("trades",0)>=8 and m.get("sharpe") is not None)
+                if eligible: scored.append({"variant":variant,"discovery70":m})
+            scored.sort(key=lambda x:(x["discovery70"]["sharpe"],x["discovery70"]["annualizedReturnPct"],x["discovery70"]["maxDrawdownPct"]),reverse=True)
+            selected=scored[0] if scored else None
+            holdout=None; stress=[]
+            if selected:
+                holdout=rot.run_portfolio(prepared,labels_by_period,period_ranks,consensus_ranks,filter_fn,selected["variant"],holdout_dates)
+                for multiplier in (1.0,1.5,2.0):
+                    base.BUY_COST=original_costs[0]*multiplier; base.SELL_COST=original_costs[1]*multiplier
+                    stress.append({"costMultiplier":multiplier,
+                      **rot.run_portfolio(prepared,labels_by_period,period_ranks,consensus_ranks,filter_fn,selected["variant"],holdout_dates)})
+                base.BUY_COST,base.SELL_COST=original_costs
+            period_results[filter_name]={"eligibleDiscoveryVariants":len(scored),"selectedDiscovery":selected,
+              "holdout30":holdout,"holdoutCostStress":stress}
+        market_regime_search[str(period)]={"regimeSource":"588110 MA"+str(period)+" two-close regime only; no breadth confirmation",
+          "discoveryCandidatesPerFilter":len([v for v in market_variants if f"MA{period}_" in v]),
+          "filters":period_results}
+    base.BUY_COST,base.SELL_COST=original_costs
     sector_audit={}
     for item in pool["items"]:
         key=f'{item["sleeve"]}|{item.get("industryGroup","unknown")}'
@@ -387,11 +432,12 @@ def main():
       "diagnostic70_30":{"discoveryEnd":discovery_dates[-1],"holdoutStart":holdout_dates[0],"holdoutEnd":holdout_dates[-1],
         "sessions":{"discovery":len(discovery_dates),"holdout":len(holdout_dates)}},
       "multiIndicatorSearch":multi_indicator_search,
+      "marketRegimeComparison":market_regime_search,
       "parameterSearch":{"bands":[55,60,65],"rankCutoffs":[52,56,60],"momentumWeightsPct":[30,45,60],
         "exitPolicies":["BASE","EXIT_RANK","EXIT_RANK2","EXIT_REGIME_RANK2"],
         "candidateCount":len(candidate_variants),"discoveryGrid":grid,"discoverySelection":diagnostic_grid},
       "sectorClassificationAudit":sector_audit,"industryConcentrationAudit":concentration,
-      "regimeAudit":{"588110":regime_audit,"breadthByBand":breadth_audits,"consensusByBand":consensus_audits},
+      "regimeAudit":{"588110":{"MA10":regime_audit,"MA20":regime_audit20,"MA50":regime_audit50},"breadthByBand":breadth_audits,"consensusByBand":consensus_audits},
       "dataAudit":{"adjustmentRequest":{"baostockAdjustFlag":"2","label":"前复权","independentlyVerified":"cross-checked against independently re-fetched raw flag=3; see raw audit report"},
         "rawExecutionReference":{"provider":"BaoStock adjustflag=3","stocks":len(raw_by_code),
           "alignedBars":sum(len(x) for x in raw_by_code.values()),
