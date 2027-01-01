@@ -40,39 +40,39 @@ def get_json(url, referer=None):
     raise RuntimeError("行情接口连续重试失败: "+" | ".join(errors))
 
 def eastmoney(code, listing_date=None):
-    """Fetch complete adjusted history in bounded date windows to avoid API truncation."""
+    """Fetch one consistently adjusted full-history series in a single provider request."""
     market="1" if code.startswith(("5","6","9")) else "0"
     start=dt.date.fromisoformat(listing_date) if listing_date else dt.date(1990,1,1)
     today=dt.date.today()
-    windows=[]
-    cursor=start
-    while cursor<=today:
-        end=min(dt.date(cursor.year+1,12,31),today)
-        windows.append((cursor,end))
-        cursor=end+dt.timedelta(days=1)
     errors=[]
     for host in ("https://push2his.eastmoney.com","https://push2delay.eastmoney.com","https://push2.eastmoney.com"):
         try:
+            p={"secid":f"{market}.{code}","fields1":"f1,f2,f3,f4,f5,f6",
+               "fields2":"f51,f52,f53,f54,f55,f56,f57,f58,f59,f60,f61",
+               "klt":"101","fqt":"1","beg":start.strftime("%Y%m%d"),
+               "end":today.strftime("%Y%m%d"),"lmt":"10000",
+               "ut":"7eea3edcaed734bea9cbfc24409ed989"}
+            j=get_json(host+"/api/qt/stock/kline/get?"+urllib.parse.urlencode(p))
+            rows=(j.get("data") or {}).get("klines") or []
             by_date={}
-            for begin,end in windows:
-                p={"secid":f"{market}.{code}","fields1":"f1,f2,f3,f4,f5,f6","fields2":"f51,f52,f53,f54,f55,f56,f57,f58,f59,f60,f61","klt":"101","fqt":"1","beg":begin.strftime("%Y%m%d"),"end":end.strftime("%Y%m%d"),"lmt":"2000","ut":"7eea3edcaed734bea9cbfc24409ed989"}
-                j=get_json(host+"/api/qt/stock/kline/get?"+urllib.parse.urlencode(p))
-                rows=(j.get("data") or {}).get("klines") or []
-                for row in rows:
-                    x=row.split(",")
-                    if len(x)<11: raise RuntimeError("日K字段不足11列，无法核验换手率")
-                    close=float(x[2] or 0)
-                    if close<=0: continue
-                    by_date[x[0]]={"date":x[0],"open":float(x[1] or close),"close":close,"high":float(x[3] or close),"low":float(x[4] or close),"volume":float(x[5] or 0),"amount":float(x[6] or 0),"turnover":float(x[10]) if x[10] else None,"source":"东方财富分段前复权日K","adjustment":"前复权"}
+            for row in rows:
+                x=row.split(",")
+                if len(x)<11: raise RuntimeError("日K字段不足11列")
+                close=float(x[2] or 0)
+                if close<=0: continue
+                by_date[x[0]]={"date":x[0],"open":float(x[1] or close),
+                    "close":close,"high":float(x[3] or close),"low":float(x[4] or close),
+                    "volume":float(x[5] or 0),"amount":float(x[6] or 0),
+                    "turnover":float(x[10]) if x[10] else None,
+                    "source":"东方财富单次全历史前复权日K","adjustment":"前复权"}
             bars=[by_date[k] for k in sorted(by_date)]
-            if len(bars)>=60:
-                if listing_date and (bars[0]["date"]<listing_date or (dt.date.fromisoformat(bars[0]["date"])-start).days>45):
-                    raise RuntimeError("历史首根日K与上市日期不匹配")
-                return bars
-            errors.append(host+" bars="+str(len(bars)))
-        except Exception as e:
-            errors.append(host+" "+str(e))
-    raise RuntimeError("东方财富分段全历史失败: "+"; ".join(errors))
+            if len(bars)<61: raise RuntimeError("单次全历史有效日K不足61根："+str(len(bars)))
+            if bars[0]["date"]<listing_date or (dt.date.fromisoformat(bars[0]["date"])-start).days>45:
+                raise RuntimeError("单次全历史首根日K与上市日期不匹配")
+            return bars
+        except Exception as exc:
+            errors.append(host+": "+str(exc))
+    raise RuntimeError("东方财富单次全历史前复权失败："+ " | ".join(errors))
 
 def tencent(code):
     market="sh" if code.startswith(("5","6","9")) else "sz"
@@ -318,118 +318,66 @@ def sina_listing_date(code):
 
 
 def sina_akshare(code, listing_date):
-    """Independent Sina daily-history provider; retain only real OHLCV/amount/turnover fields."""
+    """Fetch one full-range Sina qfq series; avoid mixing annual adjustment bases."""
     import akshare as ak
-    symbol = ("sh" if code.startswith(("5", "6", "9")) else "sz") + code
-    start = dt.date.fromisoformat(listing_date)
-    today = dt.date.today()
-    out = {}
-    cursor = start
-    while cursor <= today:
-        end = min(dt.date(cursor.year, 12, 31), today)
-        df = ak.stock_zh_a_daily(
-            symbol=symbol,
-            start_date=cursor.strftime("%Y%m%d"),
-            end_date=end.strftime("%Y%m%d"),
-            adjust="qfq",
-        )
-        if df is not None and not df.empty:
-            aliases = {
-                "date":"date", "日期":"date",
-                "open":"open", "开盘":"open",
-                "high":"high", "最高":"high",
-                "low":"low", "最低":"low",
-                "close":"close", "收盘":"close",
-                "volume":"volume", "成交量":"volume",
-                "amount":"amount", "成交额":"amount",
-                "turnover":"turnover", "换手率":"turnover",
-            }
-            frame = df.rename(columns={k:v for k,v in aliases.items() if k in df.columns})
-            required = {"date","open","high","low","close","volume","amount","turnover"}
-            if not required.issubset(frame.columns):
-                raise RuntimeError("新浪AKShare字段不完整，缺少："+",".join(sorted(required-set(frame.columns))))
-            for row in frame.to_dict("records"):
-                day = str(row["date"])[:10]
-                close = float(row["close"] or 0)
-                volume = float(row["volume"] or 0)
-                amount = float(row["amount"] or 0)
-                turnover = row["turnover"]
-                if close <= 0 or volume <= 0 or amount <= 0 or turnover in (None, ""):
-                    continue
-                out[day] = {
-                    "date":day, "open":float(row["open"] or close),
-                    "close":close, "high":float(row["high"] or close),
-                    "low":float(row["low"] or close), "volume":volume,
-                    "amount":amount, "turnover":float(turnover),
-                    "source":"新浪AKShare分段全历史日K", "adjustment":"前复权",
-                }
-        cursor = end + dt.timedelta(days=1)
-    bars = [out[k] for k in sorted(out)]
-    if len(bars) < 61:
-        raise RuntimeError("新浪AKShare前复权全历史有效日K不足61根："+str(len(bars)))
-    if bars[0]["date"] < listing_date or (dt.date.fromisoformat(bars[0]["date"])-start).days > 45:
-        raise RuntimeError("新浪AKShare历史首根日K与上市日期不匹配：IPO="+listing_date+" first="+bars[0]["date"])
+    symbol=("sh" if code.startswith(("5","6","9")) else "sz")+code
+    start=dt.date.fromisoformat(listing_date); today=dt.date.today()
+    df=ak.stock_zh_a_daily(symbol=symbol,start_date=start.strftime("%Y%m%d"),
+                           end_date=today.strftime("%Y%m%d"),adjust="qfq")
+    if df is None or df.empty: raise RuntimeError("新浪单次全历史返回空数据")
+    aliases={"date":"date","日期":"date","open":"open","开盘":"open","high":"high","最高":"high",
+             "low":"low","最低":"low","close":"close","收盘":"close","volume":"volume",
+             "成交量":"volume","amount":"amount","成交额":"amount","turnover":"turnover","换手率":"turnover"}
+    frame=df.rename(columns={k:v for k,v in aliases.items() if k in df.columns})
+    required={"date","open","high","low","close","volume","amount","turnover"}
+    if not required.issubset(frame.columns):
+        raise RuntimeError("新浪AKShare字段不完整，缺少："+",".join(sorted(required-set(frame.columns))))
+    bars=[]
+    for row in frame.to_dict("records"):
+        day=str(row["date"])[:10]; close=float(row["close"] or 0)
+        volume=float(row["volume"] or 0); amount=float(row["amount"] or 0); turnover=row["turnover"]
+        if close<=0 or volume<=0 or amount<=0 or turnover in (None,""): continue
+        bars.append({"date":day,"open":float(row["open"] or close),"close":close,
+            "high":float(row["high"] or close),"low":float(row["low"] or close),
+            "volume":volume,"amount":amount,"turnover":float(turnover),
+            "source":"新浪AKShare单次全历史前复权日K","adjustment":"前复权"})
+    bars.sort(key=lambda x:x["date"])
+    if len(bars)<61: raise RuntimeError("新浪AKShare单次全历史有效日K不足61根")
+    if bars[0]["date"]<listing_date or (dt.date.fromisoformat(bars[0]["date"])-start).days>45:
+        raise RuntimeError("新浪AKShare历史首根日K与上市日期不匹配")
     return bars
-
 
 def tencent_akshare(code, listing_date):
-    """Tencent historical source via AKShare, queried in calendar-year windows.
-    Accept only provider-supplied volume, amount and turnover; never synthesize fields.
-    """
+    """Fetch one full-range Tencent qfq series; avoid mixing annual adjustment bases."""
     import akshare as ak
-    market = "sh" if code.startswith(("5", "6", "9")) else "sz"
-    symbol = market + code
-    start = dt.date.fromisoformat(listing_date)
-    today = dt.date.today()
-    out = {}
-    cursor = start
-    while cursor <= today:
-        end = min(dt.date(cursor.year, 12, 31), today)
-        df = ak.stock_zh_a_hist_tx(
-            symbol=symbol,
-            start_date=cursor.strftime("%Y%m%d"),
-            end_date=end.strftime("%Y%m%d"),
-            adjust="qfq",
-        )
-        if df is None or df.empty:
-            cursor = end + dt.timedelta(days=1)
-            continue
-        aliases = {
-            "日期":"date", "交易日期":"date", "date":"date",
-            "开盘":"open", "open":"open", "收盘":"close", "close":"close",
-            "最高":"high", "high":"high", "最低":"low", "low":"low",
-            "成交量":"volume", "volume":"volume",
-            "成交额":"amount", "amount":"amount",
-            "换手率":"turnover", "turnover":"turnover",
-        }
-        cols = {c: aliases[c] for c in df.columns if c in aliases}
-        frame = df.rename(columns=cols)
-        required = {"date", "open", "close", "high", "low", "volume", "amount", "turnover"}
-        if not required.issubset(set(frame.columns)):
-            raise RuntimeError("腾讯AKShare字段不完整，缺少："+",".join(sorted(required-set(frame.columns))))
-        for row in frame.to_dict("records"):
-            day = str(row["date"])[:10]
-            close = float(row["close"] or 0)
-            volume = float(row["volume"] or 0)
-            amount = float(row["amount"] or 0)
-            turnover = row["turnover"]
-            if close <= 0 or volume <= 0 or amount <= 0 or turnover in (None, ""):
-                continue
-            out[day] = {
-                "date": day, "open": float(row["open"] or close), "close": close,
-                "high": float(row["high"] or close), "low": float(row["low"] or close),
-                "volume": volume, "amount": amount, "turnover": float(turnover),
-                "source": "腾讯AKShare分段全历史日K", "adjustment": "前复权",
-            }
-        cursor = end + dt.timedelta(days=1)
-    bars = [out[k] for k in sorted(out)]
-    if len(bars) < 61:
-        raise RuntimeError("腾讯AKShare前复权全历史有效日K不足61根："+str(len(bars)))
-    if bars[0]["date"] < listing_date or (dt.date.fromisoformat(bars[0]["date"])-start).days > 45:
-        raise RuntimeError("腾讯AKShare历史首根日K与上市日期不匹配：IPO="+listing_date+" first="+bars[0]["date"])
+    market="sh" if code.startswith(("5","6","9")) else "sz"
+    symbol=market+code
+    start=dt.date.fromisoformat(listing_date); today=dt.date.today()
+    df=ak.stock_zh_a_hist_tx(symbol=symbol,start_date=start.strftime("%Y%m%d"),
+                            end_date=today.strftime("%Y%m%d"),adjust="qfq")
+    if df is None or df.empty: raise RuntimeError("腾讯单次全历史返回空数据")
+    aliases={"日期":"date","交易日期":"date","date":"date","开盘":"open","open":"open",
+             "收盘":"close","close":"close","最高":"high","high":"high","最低":"low","low":"low",
+             "成交量":"volume","volume":"volume","成交额":"amount","amount":"amount",
+             "换手率":"turnover","turnover":"turnover"}
+    frame=df.rename(columns={k:v for k,v in aliases.items() if k in df.columns})
+    required={"date","open","close","high","low","volume","amount","turnover"}
+    if not required.issubset(set(frame.columns)):
+        raise RuntimeError("腾讯AKShare字段不完整，缺少："+",".join(sorted(required-set(frame.columns))))
+    bars=[]
+    for row in frame.to_dict("records"):
+        day=str(row["date"])[:10]; close=float(row["close"] or 0)
+        volume=float(row["volume"] or 0); amount=float(row["amount"] or 0); turnover=row["turnover"]
+        if close<=0 or volume<=0 or amount<=0 or turnover in (None,""): continue
+        bars.append({"date":day,"open":float(row["open"] or close),"close":close,
+            "high":float(row["high"] or close),"low":float(row["low"] or close),
+            "volume":volume,"amount":amount,"turnover":float(turnover),
+            "source":"腾讯AKShare单次全历史前复权日K","adjustment":"前复权"})
+    bars.sort(key=lambda x:x["date"])
+    if len(bars)<61: raise RuntimeError("腾讯AKShare单次全历史有效日K不足61根")
+    if bars[0]["date"]<listing_date or (dt.date.fromisoformat(bars[0]["date"])-start).days>45:
+        raise RuntimeError("腾讯AKShare历史首根日K与上市日期不匹配")
     return bars
-
-
 
 def _akshare_history_worker(send_conn, code, listing_date, provider):
     """Run AKShare in a killable child process; its HTTP stack can otherwise hang indefinitely."""
@@ -464,6 +412,30 @@ def tencent_akshare_isolated(code, listing_date):
     )
 
 
+def validate_adjusted_price_series(bars, code, provider_name):
+    """Reject malformed OHLC and implausible adjusted close discontinuities."""
+    ordered=sorted(bars,key=lambda x:x["date"])
+    max_jump=0.0; suspicious=[]
+    for i,bar in enumerate(ordered):
+        o,h,l,close=(float(bar.get(k) or 0) for k in ("open","high","low","close"))
+        if min(o,h,l,close)<=0 or h+1e-8<max(o,close,l) or l-1e-8>min(o,close,h):
+            raise RuntimeError(provider_name+" OHLC无效 "+str(code)+" "+str(bar.get("date")))
+        if i==0: continue
+        prev=float(ordered[i-1].get("close") or 0)
+        if prev<=0: raise RuntimeError(provider_name+" 前收盘价无效 "+str(code))
+        change=close/prev-1
+        max_jump=max(max_jump,abs(change))
+        # Skip the first ten sessions, where IPO/no-limit rules can cause large moves.
+        if i>=10 and abs(change)>0.35:
+            suspicious.append({"previousDate":ordered[i-1]["date"],"date":bar["date"],
+                "previousClose":prev,"close":close,"changePct":round(change*100,3)})
+    if suspicious:
+        raise RuntimeError(provider_name+"前复权序列存在>35%单日断层 "+str(code)+" count="+str(len(suspicious))+
+            " examples="+json.dumps(suspicious[:5],ensure_ascii=False))
+    return {"bars":len(ordered),"maxAbsDailyCloseChangePct":round(max_jump*100,3),
+            "priceContinuity":"PASS","provider":provider_name}
+
+
 def fetch(item, listing_date):
     # Prefer Eastmoney's full adjusted IPO-to-current history for fast refresh;
     # use Baostock only as fallback. Never merge partial series across providers.
@@ -486,6 +458,7 @@ def fetch(item, listing_date):
                 raise RuntimeError("历史首根日K与上市日期不匹配：IPO="+listing_date+" first="+dates[0])
             if any(x.get("volume",0)<=0 or x.get("amount",0)<=0 for x in candidate):
                 raise RuntimeError("历史成交量/成交额存在空值或非正数")
+            quality=validate_adjusted_price_series(candidate,item["code"],provider.__name__)
             recent_turnover=candidate[-min(60,len(candidate)):]
             if any(x.get("turnover") is None for x in recent_turnover):
                 raise RuntimeError("最近60个有效交易日换手率存在缺失，不能认证当前信号")
@@ -495,7 +468,7 @@ def fetch(item, listing_date):
             errors.append(provider.__name__+": "+str(exc))
     if bars is None:
         raise RuntimeError("全部前复权历史数据源失败；"+"；".join(errors))
-    return dict(item,listingDate=listing_date),bars
+    return dict(item,listingDate=listing_date,priceQuality=quality),bars
 
 
 def avg(a):return sum(a)/len(a) if a else 0.0
