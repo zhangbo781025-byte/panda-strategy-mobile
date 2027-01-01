@@ -1,0 +1,167 @@
+{
+  "version": "matched-universe-comparison-v1",
+  "status": "RESEARCH_ONLY",
+  "window": {
+    "start": "2023-11-17",
+    "end": "2026-12-30",
+    "sessions": 757
+  },
+  "conditions": {
+    "engine": "stock_sector_rotation_multiround.run_portfolio",
+    "variant": "ROTATION_CONSENSUS_B60_NEUTRAL_CASH_RS56_W30",
+    "signal": "same MA10 two-close confirmation; signal close then next observed stock session open",
+    "cost": "same base BUY_COST/SELL_COST",
+    "benchmark": "same 588110 MA10 regime",
+    "breadth": "same 60/40 two-close breadth threshold, computed independently within each universe",
+    "ranking": "same 20/60-day momentum 30/70 weights and top56 percentile"
+  },
+  "legacy88": {
+    "universe": {
+      "input": 88,
+      "eligible": 88,
+      "excluded": 0,
+      "TECH": 33,
+      "DEF": 47,
+      "OTHER": 8
+    },
+    "exclusions": [],
+    "market": {
+      "588110": {
+        "bars": 808,
+        "start": "2023-08-31",
+        "end": "2026-12-31",
+        "days": {
+          "BULL": 343,
+          "BEAR": 331,
+          "SIDEWAYS": 124
+        }
+      },
+      "breadth": {
+        "basis": "share of eligible stocks closing above own MA10",
+        "bullThreshold": 0.6,
+        "bearThreshold": 0.4,
+        "minCoverage": 70,
+        "days": 1774,
+        "start": "2019-09-06",
+        "end": "2026-12-31",
+        "bull": 350,
+        "bear": 387,
+        "sideways": 1036
+      },
+      "consensus": {
+        "basis": "588110 MA10 and stock breadth must agree; disagreement maps to SIDEWAYS",
+        "days": 798,
+        "start": "2023-09-14",
+        "end": "2026-12-31",
+        "bull": 96,
+        "bear": 101,
+        "sideways": 601
+      }
+    },
+    "frozenRound12": {
+      "totalReturnPct": 124.0,
+      "annualizedReturnPct": 30.84,
+      "maxDrawdownPct": -16.97,
+      "sharpe": 1.19,
+      "trades": 112,
+      "winRatePct": 41.96,
+      "profitFactor": 2.361,
+      "portfolioSlots": 4,
+      "dateStart": "2023-11-17",
+      "dateEnd": "2026-12-30",
+      "buyFeesPctInitial": 5.9102,
+      "sellFeesPctInitial": 8.4991,
+      "totalFeesPctInitial": 14.4094
+    },
+    "V20_ALL": {
+      "totalReturnPct": 150.26,
+      "annualizedReturnPct": 35.77,
+      "maxDrawdownPct": -30.32,
+      "sharpe": 1.131,
+      "trades": 282,
+      "winRatePct": 37.59,
+      "profitFactor": 1.6,
+      "portfolioSlots": 4,
+      "dateStart": "2023-11-17",
+      "dateEnd": "2026-12-30",
+      "buyFeesPctInitial": 15.5555,
+      "sellFeesPctInitial": 22.059,
+      "totalFeesPctInitial": 37.6144
+    }
+  },
+  "independent100": {
+    "universe": {
+      "input": 100,
+      "eligible": 100,
+      "excluded": 0,
+      "TECH": 50,
+      "DEF": 50,
+      "OTHER": 0
+    },
+    "exclusions": [],
+    "market": {
+      "588110": {
+        "bars": 808,
+        "start": "2023-08-31",
+        "end": "2026-12-31",
+        "days": {
+          "BULL": 343,
+          "BEAR": 331,
+          "SIDEWAYS": 124
+        }
+      },
+      "breadth": {
+        "basis": "share of eligible stocks closing above own MA10",
+        "bullThreshold": 0.6,
+        "bearThreshold": 0.4,
+        "minCoverage": 70,
+        "days": 2175,
+        "start": "2018-01-15",
+        "end": "2026-12-31",
+        "bull": 509,
+        "bear": 729,
+        "sideways": 936
+      },
+      "consensus": {
+        "basis": "588110 MA10 and stock breadth must agree; disagreement maps to SIDEWAYS",
+        "days": 798,
+        "start": "2023-09-14",
+        "end": "2026-12-31",
+        "bull": 137,
+        "bear": 152,
+        "sideways": 509
+      }
+    },
+    "frozenRound12": {
+      "totalReturnPct": 11.32,
+      "annualizedReturnPct": 3.64,
+      "maxDrawdownPct": -23.64,
+      "sharpe": 0.268,
+      "trades": 156,
+      "winRatePct": 37.82,
+      "profitFactor": 1.168,
+      "portfolioSlots": 4,
+      "dateStart": "2023-11-17",
+      "dateEnd": "2026-12-30",
+      "buyFeesPctInitial": 5.0735,
+      "sellFeesPctInitial": 7.1282,
+      "totalFeesPctInitial": 12.2017
+    },
+    "V20_ALL": {
+      "totalReturnPct": -76.79,
+      "annualizedReturnPct": -38.54,
+      "maxDrawdownPct": -78.14,
+      "sharpe": -1.448,
+      "trades": 305,
+      "winRatePct": 30.16,
+      "profitFactor": 0.579,
+      "portfolioSlots": 4,
+      "dateStart": "2023-11-17",
+      "dateEnd": "2026-12-30",
+      "buyFeesPctInitial": 6.9329,
+      "sellFeesPctInitial": 9.5779,
+      "totalFeesPctInitial": 16.5107
+    }
+  },
+  "interpretation": "Universe-specific breadth and cross-sectional ranks intentionally recomputed within each pool; this isolates the effect of replacing the universe under the same engine and calendar, not an identical daily signal stream."
+}
