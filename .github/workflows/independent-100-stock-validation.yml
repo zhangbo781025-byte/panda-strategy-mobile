@@ -21,7 +21,7 @@ jobs:
         with:
           python-version: "3.11"
       - name: Install market data clients
-        run: python -m pip install --disable-pip-version-check akshare baostock
+        run: python -m pip install --disable-pip-version-check baostock
       - name: Build independent pool and download certified histories
         run: python scripts/build_independent_100_stock_pool.py
       - name: Validate output and publish research inputs
