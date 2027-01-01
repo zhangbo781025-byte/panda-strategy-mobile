@@ -1,0 +1,249 @@
+#!/usr/bin/env python3
+"""Cross-sectional, point-in-time sector rotation and stock selection validation."""
+import datetime as dt, json, math, statistics
+from pathlib import Path
+import research_selected_41_ma10 as base
+import research_selected_91_stoploss as study
+import research_strategy_families as engine
+import stock_stop_grid_walkforward as grid
+ROOT=Path(__file__).resolve().parents[1]
+STOCK=ROOT/"stock-pool-data.json"; POOL=ROOT/"stock-pool.json"; ETF=ROOT/"recommendations.json"
+OUT=ROOT/"stock-sector-rotation-ranked-validation.json"
+V20="V20_R01_T01_W01_S0.40"
+COSTS=(1.0,)
+# Sector sleeves; ambiguous stocks are excluded in directional regimes and retained in neutral regimes.
+TECH={"002049","300476","603019","601138","300408","002384","300394","300502","301308","688036","688017","688005","688002","688001","300604","688981","688256","688041","688012","688008","002371","603501","603296","002938","000100","000725","300433","300115","002475","002241","601869","600522","600498"}
+DEF={"600930","601868","001376","601398","601288","000723","601336","601319","601628","601601","601658","601528","601988","600015","601318","600036","601088","601939","600348","601187","000552","601699","601229","600039","600900","600740","601225","600674","601991","003816","601985","600905","600985","000983","601898","600938","600795","600011","601857","000993","300164","601825","600886","600025","600050","601728","600941"}
+THRESHOLDS=(0.25,0.40,0.60)
+def date(x): return engine.normalize_market_date(x)
+def make_regimes(etf, period=10):
+    v=next((x for x in etf["items"] if str(x.get("code"))=="588110"),None)
+    if not v or v.get("adjustment")!="前复权" or v.get("historyCoverage")!="Baostock ETF全历史": raise RuntimeError("588110全历史认证失败")
+    bars=sorted(v["history"],key=lambda x:date(x["date"]))
+    if len(bars)<260: raise RuntimeError("588110历史不足")
+    c=[float(x["close"]) for x in bars]; raw=[]
+    for i in range(len(c)):
+        if i<period: raw.append("UNKNOWN"); continue
+        ma_today=sum(c[i-period+1:i+1])/period
+        ma_prev=sum(c[i-period:i])/period
+        if c[i]>ma_today and c[i-1]>ma_prev: state="BULL"
+        elif c[i]<ma_today and c[i-1]<ma_prev: state="BEAR"
+        else: state="SIDEWAYS"
+        raw.append(state)
+    labels={}
+    for i,b in enumerate(bars):
+        if raw[i]!="UNKNOWN": labels[date(b["date"])]=raw[i]
+    return labels,{"bars":len(bars),"start":bars[0]["date"],"end":bars[-1]["date"],"days":{s:sum(v==s for v in labels.values()) for s in ("BULL","BEAR","SIDEWAYS")}}
+def med(xs):
+    xs=[x for x in xs if x is not None]
+    return round(statistics.median(xs),3) if xs else None
+def agg(rows,field):
+    # Buckets already contain the selected fold metrics (full / inSample / outOfSample).
+    # Do not index the fold a second time; that silently discarded every valid result.
+    xs=[x for x in rows if x and x.get("totalReturnPct") is not None]
+    if not xs:return {"stocks":0,"trades":0}
+    keys=("totalReturnPct","annualizedReturnPct","maxDrawdownPct","sharpe","winRatePct")
+    out={"stocks":len(xs),"trades":sum(x.get("trades",0) for x in xs)}
+    for k in keys: out["median_"+k]=med([x.get(k) for x in xs])
+    return out
+def run_portfolio(prepared, labels_by_period, ranks, filt, variant, dates):
+    period = 20 if "MA20" in variant else 50 if "MA50" in variant else 10
+    labels = labels_by_period[period]
+    cash=1.0; positions={}; pending_exit=set(); equity=[]; trade_returns=[]
+    buy_fees=0.0; sell_fees=0.0
+    for day in dates:
+        sold_today=set()
+        # Confirmed MA10 exits execute at the next session open.
+        for code in list(positions):
+            p=prepared[code]
+            if day not in p["sell"] and code not in pending_exit: continue
+            f=p["bydate"].get(day); row=f["row"] if f else None
+            if not row: pending_exit.add(code); continue
+            op=float(row["bar"].get("open") or 0)
+            prev=p["prevClose"].get(day)
+            if op<=0 or not prev: pending_exit.add(code); continue
+            limit_pct=0.195 if code.startswith(("300","688")) else 0.095
+            lower=prev*(1-limit_pct)
+            high=float(row["bar"].get("high") or row["close"])
+            low=float(row["bar"].get("low") or row["close"])
+            locked_down=(op<=lower*1.001 and high<=lower*1.001 and low>=lower*0.999)
+            if locked_down:
+                pending_exit.add(code); continue
+            pos=positions.pop(code); notional=pos["shares"]*op
+            fee=notional*base.SELL_COST; sell_fees+=fee
+            proceeds=notional-fee
+            trade_returns.append((proceeds/pos["capital"]-1)*100)
+            cash+=proceeds; pending_exit.discard(code); sold_today.add(code)
+        candidates=[]
+        for code,p in prepared.items():
+            cands=p["buy"].get(day)
+            if not cands: continue
+            signal=cands[0]; signal_day=date(signal["date"])
+            if not filt(signal): continue
+            state=labels.get(signal_day,"UNKNOWN"); sector=p["sector"]
+            neutral = state=="SIDEWAYS"
+            if variant=="V20_ALL": allowed=True
+            elif neutral and "NEUTRAL_CASH" in variant: allowed=False
+            elif neutral and "NEUTRAL_TECHDEF" in variant: allowed=sector in ("TECH","DEF")
+            else: allowed=(neutral or state=="BULL" and sector=="TECH" or state=="BEAR" and sector=="DEF")
+            rk=ranks.get((code,date(day)))
+            if not allowed: continue
+            if variant in ("ROTATION_MA10_RS40","ROTATION_MA10_RS60"):
+                threshold=0.40 if variant.endswith("RS40") else 0.60
+                if not rk or rk["rankPct"]>threshold: continue
+                candidates.append((rk["rankPct"],-(rk["score"] or -999),code,signal))
+            else:
+                strength=(signal["close"]/signal["ma10"]-1) if signal.get("ma10") else -999
+                candidates.append((-strength,0,code,signal))
+        candidates.sort()
+        for _,__,code,signal in candidates:
+            if len(positions)>=4 or cash<=1e-9: break
+            if code in positions or code in sold_today: continue
+            p=prepared[code]; f=p["bydate"].get(day); row=f["row"] if f else None
+            if not row: continue
+            op=float(row["bar"].get("open") or 0); prev=float(signal["close"])
+            if op<=0 or prev<=0: continue
+            limit_pct=0.195 if code.startswith(("300","688")) else 0.095
+            upper=prev*(1+limit_pct)
+            high=float(row["bar"].get("high") or row["close"])
+            low=float(row["bar"].get("low") or row["close"])
+            locked_up=(op>=upper*0.999 and low>=upper*0.999 and high<=upper*1.001)
+            if locked_up: continue
+            equity_open=cash+sum(x["shares"]*x["last_close"] for x in positions.values())
+            budget=min(cash,equity_open/4)
+            shares=budget/(op*(1+base.BUY_COST))
+            notional=shares*op; fee=notional*base.BUY_COST
+            buy_fees+=fee; cash-=notional+fee
+            positions[code]={"shares":shares,"capital":notional+fee,"entryDate":day,"last_close":op}
+        for code,pos in positions.items():
+            f=prepared[code]["bydate"].get(day)
+            if f: pos["last_close"]=f["row"]["close"]
+        nav=cash+sum(pos["shares"]*pos["last_close"]*(1-base.SELL_COST) for pos in positions.values())
+        equity.append(nav)
+    if equity:
+        for code,pos in list(positions.items()):
+            notional=pos["shares"]*pos["last_close"]; fee=notional*base.SELL_COST
+            sell_fees+=fee
+            trade_returns.append(((notional-fee)/pos["capital"]-1)*100)
+    stats=base.calc_stats(equity,trade_returns,len(equity)) if equity else {"totalReturnPct":None}
+    stats.update({"trades":len(trade_returns),"portfolioSlots":4,
+      "dateStart":dates[0] if dates else None,"dateEnd":dates[-1] if dates else None,
+      "buyFeesPctInitial":round(buy_fees*100,4),"sellFeesPctInitial":round(sell_fees*100,4),
+      "totalFeesPctInitial":round((buy_fees+sell_fees)*100,4)})
+    return stats
+
+def main():
+    stock=json.loads(STOCK.read_text()); pool=json.loads(POOL.read_text()); etf=json.loads(ETF.read_text())
+    items=[x for x in stock.get("items",[]) if x.get("type")=="stock" and x.get("pool")=="user"]
+    assert len(items)==88 and stock.get("ok") is True and stock.get("valid")==88 and stock.get("fresh")==88 and stock.get("cached",0)==0 and not stock.get("unavailable"),"88只股票全历史认证失败"
+    assert etf.get("ok") is True and len(etf.get("items",[]))==44 and etf.get("coverage",{}).get("valid")==44 and not etf.get("unavailable") and etf.get("asOf")==stock.get("asOf"),"44只ETF认证失败"
+    universe={str(x["code"]) for x in items}
+    if TECH&DEF or (TECH|DEF)-universe: raise RuntimeError("板块分类重复或超出正式池")
+    labels10,audit10=make_regimes(etf,10)
+    labels20,audit20=make_regimes(etf,20)
+    labels50,audit50=make_regimes(etf,50)
+    labels_by_period={10:labels10,20:labels20,50:labels50}
+    regime_audit={"ma10":audit10,"ma20":audit20,"ma50":audit50}
+    labels=labels10
+    filt=base.V20_FILTERS[V20]
+    original=(base.BUY_COST,base.SELL_COST)
+    # Build all stock rows and raw V20 entry signals before cross-sectional ranking.
+    prepared={}; candidate_scores={}; data_audit=[]
+    target=stock.get("asOf")
+    for item in items:
+        code=str(item["code"]); bars=sorted(item.get("history") or [],key=lambda x:date(x.get("date")))
+        dates0=[date(x.get("date")) for x in bars]
+        reasons=[]
+        if item.get("adjustment")!="前复权": reasons.append("not_forward_adjusted")
+        if item.get("dataStatus"): reasons.append("cached_or_degraded_data")
+        if len(bars)<260: reasons.append("history_below_260_sessions")
+        if not dates0 or dates0[-1]!=target: reasons.append("not_current_common_session")
+        if len(set(dates0))!=len(dates0) or dates0!=sorted(dates0): reasons.append("duplicate_or_unsorted_dates")
+        for bar in bars:
+            try:
+                op,hi,lo,cl=(float(bar[k]) for k in ("open","high","low","close"))
+                if min(op,hi,lo,cl)<=0 or hi<max(op,cl,lo) or lo>min(op,cl,hi):
+                    raise ValueError("invalid_ohlc")
+            except Exception:
+                reasons.append("invalid_ohlc"); break
+        if reasons:
+            data_audit.append({"code":code,"status":"EXCLUDED","bars":len(bars),"reasons":sorted(set(reasons))})
+            continue
+        rows,_,_=study.build_rows(bars); buy,sell=base.build_trade_signals(rows)
+        data_audit.append({"code":code,"status":"ELIGIBLE","bars":len(rows),"reasons":[]})
+        closes=[float(x["close"]) for x in bars]
+        bydate={}
+        for i,row in enumerate(rows):
+            d=date(row["date"])
+            r20=(closes[i]/closes[i-20]-1)*100 if i>=20 else None
+            r60=(closes[i]/closes[i-60]-1)*100 if i>=60 else None
+            # Momentum score is point-in-time and avoids future bars.
+            score=(0.45*r20+0.55*r60) if r20 is not None and r60 is not None else None
+            bydate[d]={"row":row,"score":score,"trend":bool(row.get("ma20") and row.get("ma60") and row["close"]>row["ma20"]>row["ma60"])}
+        prepared[code]={"rows":rows,"buy":buy,"sell":sell,"bydate":bydate,"sector":"TECH" if code in TECH else "DEF" if code in DEF else "OTHER"}
+        prev_close_bydate={date(rows[i]["date"]):float(rows[i-1]["close"]) if i>0 else None for i in range(len(rows))}
+        prepared[code]["prevClose"]=prev_close_bydate
+        for day,cands in buy.items():
+            d=date(day)
+            signal_day=date(cands[0]["date"])
+            state=labels.get(signal_day,"UNKNOWN")
+            feat=bydate.get(signal_day)
+            if not feat or feat["score"] is None: continue
+            sector=prepared[code]["sector"]
+            allowed=(state=="SIDEWAYS" or state=="BULL" and sector=="TECH" or state=="BEAR" and sector=="DEF")
+            if allowed:
+                candidate_scores.setdefault(d,[]).append((code,feat["score"],feat["trend"],state))
+    # Daily percentile rank among eligible, signal-triggered stocks; same-day ranks only.
+    ranks={}
+    for d,vals in candidate_scores.items():
+        ordered=sorted(vals,key=lambda x:(x[2],x[1]),reverse=True)
+        n=len(ordered)
+        for i,(code,score,trend,state) in enumerate(ordered):
+            ranks[(code,d)]={"rankPct":(i+1)/n,"score":score,"trend":trend,"state":state,"universe":n}
+    variants=["V20_ALL","ROTATION_GATE","ROTATION_MA20_GATE","ROTATION_MA50_GATE",
+      "ROTATION_MA10_RS40","ROTATION_MA10_RS60","ROTATION_MA10_NEUTRAL_CASH","ROTATION_MA10_NEUTRAL_TECHDEF"]
+    buckets={(v,c,"full"):[] for v in variants for c in COSTS}
+    audit=[]; eligible=0; errors=[]
+    for code,p in prepared.items():
+        rows=p["rows"]; buy=p["buy"]; sell=p["sell"]; filt_buy={}
+        for day,cands in buy.items():
+            signal_day=date(cands[0]["date"])
+            state=labels.get(signal_day,"UNKNOWN"); sector=p["sector"]
+            allowed=(state=="SIDEWAYS" or state=="BULL" and sector=="TECH" or state=="BEAR" and sector=="DEF")
+            if allowed and cands:
+                filt_buy[day]=cands
+        split=max(1,len(rows)-1)
+        variants_buy={"V20_ALL":buy,"ROTATION_GATE":filt_buy}
+        for name,threshold in (("ROTATION_RS_TOP25",.25),("ROTATION_RS_TOP40",.40),("ROTATION_RS_TOP60",.60),("ROTATION_RS_TREND_TOP40",.40)):
+            selected={}
+            for day,cands in filt_buy.items():
+                rk=ranks.get((code,date(day)))
+                if rk and rk["rankPct"]<=threshold and (name!="ROTATION_RS_TREND_TOP40" or rk["trend"]):
+                    selected[day]=cands
+            variants_buy[name]=selected
+        try:
+            for cost in COSTS:
+                base.BUY_COST=original[0]*cost; base.SELL_COST=original[1]*cost
+                for v in variants:
+                    res=grid.simulate(rows,code,filt,(variants_buy[v],sell),0,0,split)
+                    buckets[(v,cost,"full")].append(res.get("full"))
+            eligible+=1; audit.append({"code":code,"status":"ELIGIBLE","sector":p["sector"],"bars":len(rows)})
+        except Exception as e:
+            errors.append({"code":code,"error":str(e)}); audit.append({"code":code,"status":"ERROR","error":str(e)})
+    base.BUY_COST,base.SELL_COST=original
+    results=[]
+    for v in variants:
+        for cost in COSTS:
+            results.append({"variant":v,"costMultiplier":cost,"full":agg(buckets[(v,cost,"full")],"full")})
+    eligible_codes=set(prepared)
+    all_label_dates=set().union(*(set(x) for x in labels_by_period.values()))
+    common_dates=sorted({d for p in prepared.values() for d in p["bydate"] if d in all_label_dates})
+    portfolio_results=[{"variant":v,"portfolio":run_portfolio(prepared,labels_by_period,ranks,filt,v,common_dates)} for v in variants]
+    report={"version":"stock-sector-rotation-multiround.1","generatedAt":dt.datetime.now(dt.timezone.utc).isoformat(),"dataAsOf":stock.get("asOf"),
+      "universe":{"requested":88,"eligible":eligible,"excluded":88-eligible,"errors":len(errors),"tech":len(eligible_codes&TECH),"defensive":len(eligible_codes&DEF),"other":len(eligible_codes-TECH-DEF)},
+      "marketRegimes":regime_audit,"method":{"entry":"V20 MA10 confirmation and original exits; next-session open execution","rotation":"588110 only: compare two consecutive closes with MA10/MA20/MA50 respectively; BULL permits TECH, BEAR permits DEF; compare MA10 neutral-state variants: all sectors, cash, or TECH+DEF; signal-day close, next-session open execution","crossSectionalRank":"Among same-day V20 entry candidates allowed by the regime, rank 45% 20-day + 55% 60-day momentum; trend confirmation breaks ties; no future data","variants":variants,"thresholds":list(THRESHOLDS),"rounds":["MA10 regime baseline","MA20 regime threshold","MA50 regime threshold","MA10 plus cross-sectional momentum top40/top60","MA10 neutral all/cash/tech+defensive"],"selectionTiming":"All market state and momentum ranks use the confirmed signal-day close; next-session open execution; no future execution-day close is used","costModel":"Normal transaction cost only; buy and sell costs use the existing base configuration","aggregation":"Cross-stock median plus four-slot equal-capital portfolio on the common 588110 history window; research only","limitations":["Current selected-stock universe survivorship bias","Sector membership is fixed by current classification","Momentum ranks are within daily entry candidates, not a live investable pooled portfolio"]},
+      "results":results,"portfolioResults":portfolio_results,"errors":errors,"stockAudit":data_audit,"calculationAudit":audit,"status":"RESEARCH_ONLY"}
+    OUT.write_text(json.dumps(report,ensure_ascii=False,indent=2)+"\n")
+    print(json.dumps({"universe":report["universe"],"marketRegimes":regime_audit,"results":results,"portfolioResults":portfolio_results},ensure_ascii=False),flush=True)
+    if eligible<70 or errors: raise RuntimeError("严格OHLC认证后有效股票不足70只或存在计算错误")
+if __name__=="__main__":main()
