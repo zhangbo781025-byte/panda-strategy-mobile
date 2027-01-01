@@ -2,6 +2,7 @@ name: Independent 100-stock parameter optimization
 on:
   push:
     paths:
+      - ".github/workflows/independent-100-stock-optimization.yml"
       - "scripts/backtest_independent_100_stock.py"
       - "scripts/stock_sector_rotation_multiround.py"
   workflow_dispatch:
@@ -9,7 +10,7 @@ permissions:
   contents: write
 concurrency:
   group: panda-independent-100-stock-optimization
-  cancel-in-progress: false
+  cancel-in-progress: true
 jobs:
   optimize:
     if: github.event_name == 'workflow_dispatch' || github.event_name == 'push'
