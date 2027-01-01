@@ -1,0 +1,47 @@
+name: Independent raw stock price cross-check
+on:
+  push:
+    paths:
+      - ".github/workflows/independent-100-stock-raw-audit.yml"
+      - "scripts/audit_100_stock_raw_prices.py"
+      - "independent-100-stock-data.json"
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: panda-independent-100-stock-raw-audit
+  cancel-in-progress: false
+jobs:
+  raw-audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install data client
+        run: pip install baostock
+      - name: Fetch and compare unadjusted daily bars
+        run: |
+          python -m py_compile scripts/audit_100_stock_raw_prices.py
+          python -u scripts/audit_100_stock_raw_prices.py
+      - name: Publish independent raw audit
+        run: |
+          python - <<'PY'
+          import json
+          r=json.load(open("independent-100-stock-raw-audit.json",encoding="utf-8"))
+          assert len(r["stocks"])==100
+          assert all(x.get("rawHistory") for x in r["stocks"])
+          print(json.dumps(r["summary"],ensure_ascii=False))
+          PY
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+users.noreply.github.com"
+          git add independent-100-stock-raw-audit.json
+          git commit -m "Publish independent raw-price cross-check" || exit 0
+          for attempt in 1 2 3; do
+            if git push origin HEAD:main; then exit 0; fi
+            git fetch origin main
+            git rebase origin/main
+          done
+          exit 1
