@@ -36,7 +36,9 @@ def med(xs):
     xs=[x for x in xs if x is not None]
     return round(statistics.median(xs),3) if xs else None
 def agg(rows,field):
-    xs=[x[field] for x in rows if x and x.get(field)]
+    # Buckets already contain the selected fold metrics (full / inSample / outOfSample).
+    # Do not index the fold a second time; that silently discarded every valid result.
+    xs=[x for x in rows if x and x.get("totalReturnPct") is not None]
     if not xs:return {"stocks":0,"trades":0}
     keys=("totalReturnPct","annualizedReturnPct","maxDrawdownPct","sharpe","winRatePct")
     out={"stocks":len(xs),"trades":sum(x.get("trades",0) for x in xs)}
