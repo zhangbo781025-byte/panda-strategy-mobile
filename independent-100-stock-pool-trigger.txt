@@ -16,3 +16,4 @@ rebuild-latest-head-after-publish-race-fix-20270101
 
 fallback-to-verified-csrc-when-eastmoney-rate-limited-20270101
 retry-2027-01-01-duplicate-bank-seed-fix
+fast-retry-2027-01-01-skip-eastmoney-and-reduce-grid
