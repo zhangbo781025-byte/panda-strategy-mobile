@@ -8,7 +8,7 @@ import research_strategy_families as engine
 import stock_stop_grid_walkforward as grid
 ROOT=Path(__file__).resolve().parents[1]
 STOCK=ROOT/"stock-pool-data.json"; POOL=ROOT/"stock-pool.json"; ETF=ROOT/"recommendations.json"
-OUT=ROOT/"stock-sector-rotation-ranked-validation.json"
+OUT=ROOT/"stock-sector-rotation-multiround.json"
 V20="V20_R01_T01_W01_S0.40"
 COSTS=(1.0,)
 # Sector sleeves; ambiguous stocks are excluded in directional regimes and retained in neutral regimes.
@@ -238,7 +238,8 @@ def main():
             results.append({"variant":v,"costMultiplier":cost,"full":agg(buckets[(v,cost,"full")],"full")})
     eligible_codes=set(prepared)
     all_label_dates=set().union(*(set(x) for x in labels_by_period.values()))
-    common_dates=sorted({d for p in prepared.values() for d in p["bydate"] if d in all_label_dates})
+    shared_start=max(min(x) for x in labels_by_period.values() if x)
+    common_dates=sorted({d for p in prepared.values() for d in p["bydate"] if d in all_label_dates and d>=shared_start})
     portfolio_results=[{"variant":v,"portfolio":run_portfolio(prepared,labels_by_period,ranks,filt,v,common_dates)} for v in portfolio_variants]
     report={"version":"stock-sector-rotation-multiround.1","generatedAt":dt.datetime.now(dt.timezone.utc).isoformat(),"dataAsOf":stock.get("asOf"),
       "universe":{"requested":88,"eligible":eligible,"excluded":88-eligible,"errors":len(errors),"tech":len(eligible_codes&TECH),"defensive":len(eligible_codes&DEF),"other":len(eligible_codes-TECH-DEF)},
