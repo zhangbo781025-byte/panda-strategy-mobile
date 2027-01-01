@@ -178,6 +178,12 @@ def main():
     ]
     # Use the full benchmark trading calendar; individual suspensions remain represented as missing stock bars.
     dates=sorted(set(consensus)&set(labels10))
+    # Fair comparison: exactly match the frozen Round-12 reference date window.
+    ref_start=round12["portfolioMetrics"]["dateStart"]
+    ref_end=round12["portfolioMetrics"]["dateEnd"]
+    dates=[d for d in dates if ref_start<=d<=ref_end]
+    if not dates or dates[0]!=ref_start or dates[-1]!=ref_end:
+        raise RuntimeError(f"Cannot reproduce frozen Round-12 date window {ref_start}..{ref_end}; got {dates[0] if dates else None}..{dates[-1] if dates else None}")
     if len(dates)<260: raise RuntimeError(f"Common aligned history too short: {len(dates)}")
     filt=base.V20_FILTERS[rot.V20]
     base_result=rot.run_portfolio(prepared,labels_by_period,ranks_by_weight,consensus_ranks,filt,"V20_ALL",dates)
