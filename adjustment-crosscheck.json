@@ -1,0 +1,4756 @@
+{
+  "version": "adjustment-crosscheck-v2",
+  "status": "AUDIT_ONLY",
+  "provider": "BaoStock hfq and corporate-action factors; cached qfq/raw from independently audited datasets",
+  "checked": 100,
+  "errors": [],
+  "results": [
+    {
+      "code": "600996",
+      "name": "贵广网络",
+      "dates": {
+        "storedQfq": 2184,
+        "hfq": 1211,
+        "storedRaw": 1211,
+        "common": 1211
+      },
+      "qfqHfqRatio": {
+        "n": 1211,
+        "relativeRangePct": 0.0,
+        "median": 0.9522694,
+        "maxDeviationPct": 0.0
+      },
+      "factorEventCount": 0,
+      "qfqRawFactorChangeCount": 0,
+      "factorEventMatchedJumpCount": 0,
+      "unmatchedFactorJumps": [],
+      "factorChanges": [],
+      "invalidOHLCAcrossSeries": 0,
+      "adjustmentCrossCheck": "PASS"
+    },
+    {
+      "code": "300413",
+      "name": "芒果超媒",
+      "dates": {
+        "storedQfq": 2184,
+        "hfq": 1211,
+        "storedRaw": 1211,
+        "common": 1211
+      },
+      "qfqHfqRatio": {
+        "n": 1211,
+        "relativeRangePct": 8e-05,
+        "median": 0.55554718,
+        "maxDeviationPct": 7e-05
+      },
+      "factorEventCount": 5,
+      "qfqRawFactorChangeCount": 5,
+      "factorEventMatchedJumpCount": 5,
+      "unmatchedFactorJumps": [],
+      "factorChanges": [
+        {
+          "date": "2022-07-06",
+          "factorBefore": 0.955973,
+          "factorAfter": 0.959871,
+          "changePct": 0.4078
+        },
+        {
+          "date": "2023-07-11",
+          "factorBefore": 0.959871,
+          "factorAfter": 0.96359,
+          "changePct": 0.3874
+        },
+        {
+          "date": "2024-07-10",
+          "factorBefore": 0.96359,
+          "factorAfter": 0.972412,
+          "changePct": 0.9155
+        },
+        {
+          "date": "2025-07-16",
+          "factorBefore": 0.972412,
+          "factorAfter": 0.982527,
+          "changePct": 1.0402
+        },
+        {
+          "date": "2026-07-10",
+          "factorBefore": 0.982527,
+          "factorAfter": 1.0,
+          "changePct": 1.7784
+        }
+      ],
+      "invalidOHLCAcrossSeries": 0,
+      "adjustmentCrossCheck": "PASS"
+    },
+    {
+      "code": "002577",
+      "name": "雷柏科技",
+      "dates": {
+        "storedQfq": 2184,
+        "hfq": 1211,
+        "storedRaw": 1211,
+        "common": 1211
+      },
+      "qfqHfqRatio": {
+        "n": 1211,
+        "relativeRangePct": 0.0,
+        "median": 0.42680907,
+        "maxDeviationPct": 0.0
+      },
+      "factorEventCount": 0,
+      "qfqRawFactorChangeCount": 0,
+      "factorEventMatchedJumpCount": 0,
+      "unmatchedFactorJumps": [],
+      "factorChanges": [],
+      "invalidOHLCAcrossSeries": 0,
+      "adjustmentCrossCheck": "PASS"
+    },
+    {
+      "code": "300302",
+      "name": "同有科技",
+      "dates": {
+        "storedQfq": 2184,
+        "hfq": 1211,
+        "storedRaw": 1211,
+        "common": 1211
+      },
+      "qfqHfqRatio": {
+        "n": 1211,
+        "relativeRangePct": 0.0,
+        "median": 0.14474386,
+        "maxDeviationPct": 0.0
+      },
+      "factorEventCount": 0,
+      "qfqRawFactorChangeCount": 0,
+      "factorEventMatchedJumpCount": 0,
+      "unmatchedFactorJumps": [],
+      "factorChanges": [],
+      "invalidOHLCAcrossSeries": 0,
+      "adjustmentCrossCheck": "PASS"
+    },
+    {
+      "code": "000665",
+      "name": "湖北广电",
+      "dates": {
+        "storedQfq": 2184,
+        "hfq": 1211,
+        "storedRaw": 1211,
+        "common": 1211
+      },
+      "qfqHfqRatio": {
+        "n": 1211,
+        "relativeRangePct": 0.0,
+        "median": 0.26014798,
+        "maxDeviationPct": 0.0
+      },
+      "factorEventCount": 0,
+      "qfqRawFactorChangeCount": 0,
+      "factorEventMatchedJumpCount": 0,
+      "unmatchedFactorJumps": [],
+      "factorChanges": [],
+      "invalidOHLCAcrossSeries": 0,
+      "adjustmentCrossCheck": "PASS"
+    },
+    {
+      "code": "300987",
+      "name": "川网传媒",
+      "dates": {
+        "storedQfq": 1372,
+        "hfq": 1211,
+        "storedRaw": 1211,
+        "common": 1211
+      },
+      "qfqHfqRatio": {
+        "n": 1211,
+        "relativeRangePct": 0.00011,
+        "median": 0.73549908,
+        "maxDeviationPct": 8e-05
+      },
+      "factorEventCount": 5,
+      "qfqRawFactorChangeCount": 5,
+      "factorEventMatchedJumpCount": 5,
+      "unmatchedFactorJumps": [],
+      "factorChanges": [
+        {
+          "date": "2022-05-30",
+          "factorBefore": 0.735499,
+          "factorAfter": 0.965228,
+          "changePct": 31.2344
+        },
+        {
+          "date": "2023-05-31",
+          "factorBefore": 0.965228,
+          "factorAfter": 0.972806,
+          "changePct": 0.7851
+        },
+        {
+          "date": "2024-06-13",
+          "factorBefore": 0.972806,
+          "factorAfter": 0.98592,
+          "changePct": 1.3481
+        },
+        {
+          "date": "2025-07-08",
+          "factorBefore": 0.98592,
+          "factorAfter": 0.991947,
+          "changePct": 0.6113
+        },
+        {
+          "date": "2026-06-24",
+          "factorBefore": 0.991947,
+          "factorAfter": 1.0,
+          "changePct": 0.8118
+        }
+      ],
+      "invalidOHLCAcrossSeries": 0,
+      "adjustmentCrossCheck": "PASS"
+    },
+    {
+      "code": "600601",
+      "name": "方正科技",
+      "dates": {
+        "storedQfq": 2184,
+        "hfq": 1211,
+        "storedRaw": 1211,
+        "common": 1211
+      },
+      "qfqHfqRatio": {
+        "n": 1211,
+        "relativeRangePct": 0.0044,
+        "median": 0.00015469,
+        "maxDeviationPct": 0.0044
+      },
+      "factorEventCount": 1,
+      "qfqRawFactorChangeCount": 1,
+      "factorEventMatchedJumpCount": 1,
+      "unmatchedFactorJumps": [],
+      "factorChanges": [
+        {
+          "date": "2022-12-23",
+          "factorBefore": 0.898955,
+          "factorAfter": 1.0,
+          "changePct": 11.2403
+        }
+      ],
+      "invalidOHLCAcrossSeries": 0,
+      "adjustmentCrossCheck": "PASS"
+    },
+    {
+      "code": "000555",
+      "name": "神州信息",
+      "dates": {
+        "storedQfq": 2184,
+        "hfq": 1211,
+        "storedRaw": 1211,
+        "common": 1211
+      },
+      "qfqHfqRatio": {
+        "n": 1211,
+        "relativeRangePct": 7e-05,
+        "median": 0.44011547,
+        "maxDeviationPct": 4e-05
+      },
+      "factorEventCount": 4,
+      "qfqRawFactorChangeCount": 4,
+      "factorEventMatchedJumpCount": 4,
+      "unmatchedFactorJumps": [],
+      "factorChanges": [
+        {
+          "date": "2022-06-13",
+          "factorBefore": 0.990737,
+          "factorAfter": 0.99433,
+          "changePct": 0.3627
+        },
+        {
+          "date": "2023-06-14",
+          "factorBefore": 0.99433,
+          "factorAfter": 0.996653,
+          "changePct": 0.2336
+        },
+        {
+          "date": "2024-06-14",
+          "factorBefore": 0.996653,
+          "factorAfter": 0.999231,
+          "changePct": 0.2587
+        },
+        {
+          "date": "2026-05-22",
+          "factorBefore": 0.999231,
+          "factorAfter": 1.0,
+          "changePct": 0.077
+        }
+      ],
+      "invalidOHLCAcrossSeries": 0,
+      "adjustmentCrossCheck": "PASS"
+    },
+    {
+      "code": "600831",
+      "name": "广电网络",
+      "dates": {
+        "storedQfq": 2184,
+        "hfq": 1211,
+        "storedRaw": 1211,
+        "common": 1211
+      },
+      "qfqHfqRatio": {
+        "n": 1211,
+        "relativeRangePct": 7e-05,
+        "median": 0.18603118,
+        "maxDeviationPct": 6e-05
+      },
+      "factorEventCount": 2,
+      "qfqRawFactorChangeCount": 2,
+      "factorEventMatchedJumpCount": 2,
+      "unmatchedFactorJumps": [],
+      "factorChanges": [
+        {
+          "date": "2022-07-13",
+          "factorBefore": 0.991242,
+          "factorAfter": 0.996534,
+          "changePct": 0.5339
+        },
+        {
+          "date": "2023-07-13",
+          "factorBefore": 0.996534,
+          "factorAfter": 1.0,
+          "changePct": 0.3478
+        }
+      ],
+      "invalidOHLCAcrossSeries": 0,
+      "adjustmentCrossCheck": "PASS"
+    },
+    {
+      "code": "601360",
+      "name": "三六零",
+      "dates": {
+        "storedQfq": 2184,
+        "hfq": 1211,
+        "storedRaw": 1211,
+        "common": 1211
+      },
+      "qfqHfqRatio": {
+        "n": 1211,
+        "relativeRangePct": 0.00012,
+        "median": 0.46453215,
+        "maxDeviationPct": 8e-05
+      },
+      "factorEventCount": 6,
+      "qfqRawFactorChangeCount": 6,
+      "factorEventMatchedJumpCount": 6,
+      "unmatchedFactorJumps": [],
+      "factorChanges": [
+        {
+          "date": "2022-06-15",
+          "factorBefore": 0.942525,
+          "factorAfter": 0.954019,
+          "changePct": 1.2195
+        },
+        {
+          "date": "2024-06-06",
+          "factorBefore": 0.954019,
+          "factorAfter": 0.966064,
+          "changePct": 1.2626
+        },
+        {
+          "date": "2025-05-30",
+          "factorBefore": 0.966064,
+          "factorAfter": 0.975545,
+          "changePct": 0.9814
+        },
+        {
+          "date": "2025-09-30",
+          "factorBefore": 0.975545,
+          "factorAfter": 0.984397,
+          "changePct": 0.9074
+        },
+        {
+          "date": "2026-06-05",
+          "factorBefore": 0.984397,
+          "factorAfter": 0.994463,
+          "changePct": 1.0226
+        },
+        {
+          "date": "2026-09-22",
+          "factorBefore": 0.994463,
+          "factorAfter": 1.0,
+          "changePct": 0.5568
+        }
+      ],
+      "invalidOHLCAcrossSeries": 0,
+      "adjustmentCrossCheck": "PASS"
+    },
+    {
+      "code": "300739",
+      "name": "明阳电路",
+      "dates": {
+        "storedQfq": 2162,
+        "hfq": 1211,
+        "storedRaw": 1211,
+        "common": 1211
+      },
+      "qfqHfqRatio": {
+        "n": 1211,
+        "relativeRangePct": 6e-05,
+        "median": 0.3909476,
+        "maxDeviationPct": 3e-05
+      },
+      "factorEventCount": 5,
+      "qfqRawFactorChangeCount": 5,
+      "factorEventMatchedJumpCount": 5,
+      "unmatchedFactorJumps": [],
+      "factorChanges": [
+        {
+          "date": "2022-05-24",
+          "factorBefore": 0.928166,
+          "factorAfter": 0.945295,
+          "changePct": 1.8455
+        },
+        {
+          "date": "2023-05-09",
+          "factorBefore": 0.945295,
+          "factorAfter": 0.97059,
+          "changePct": 2.6759
+        },
+        {
+          "date": "2024-05-30",
+          "factorBefore": 0.97059,
+          "factorAfter": 0.987799,
+          "changePct": 1.773
+        },
+        {
+          "date": "2025-05-30",
+          "factorBefore": 0.987799,
+          "factorAfter": 0.997624,
+          "changePct": 0.9946
+        },
+        {
+          "date": "2026-06-08",
+          "factorBefore": 0.997624,
+          "factorAfter": 1.0,
+          "changePct": 0.2382
+        }
+      ],
+      "invalidOHLCAcrossSeries": 0,
+      "adjustmentCrossCheck": "PASS"
+    },
+    {
+      "code": "688232",
+      "name": "新点软件",
+      "dates": {
+        "storedQfq": 1244,
+        "hfq": 1211,
+        "storedRaw": 1211,
+        "common": 1211
+      },
+      "qfqHfqRatio": {
+        "n": 1211,
+        "relativeRangePct": 0.00014,
+        "median": 0.94122421,
+        "maxDeviationPct": 0.0001
+      },
+      "factorEventCount": 5,
+      "qfqRawFactorChangeCount": 5,
+      "factorEventMatchedJumpCount": 5,
+      "unmatchedFactorJumps": [],
+      "factorChanges": [
+        {
+          "date": "2022-05-31",
+          "factorBefore": 0.941224,
+          "factorAfter": 0.954407,
+          "changePct": 1.4006
+        },
+        {
+          "date": "2023-06-01",
+          "factorBefore": 0.954407,
+          "factorAfter": 0.966475,
+          "changePct": 1.2645
+        },
+        {
+          "date": "2024-06-18",
+          "factorBefore": 0.966475,
+          "factorAfter": 0.983777,
+          "changePct": 1.7902
+        },
+        {
+          "date": "2025-06-10",
+          "factorBefore": 0.983777,
+          "factorAfter": 0.995129,
+          "changePct": 1.1539
+        },
+        {
+          "date": "2026-05-28",
+          "factorBefore": 0.995129,
+          "factorAfter": 1.0,
+          "changePct": 0.4895
+        }
+      ],
+      "invalidOHLCAcrossSeries": 0,
+      "adjustmentCrossCheck": "PASS"
+    },
+    {
+      "code": "000917",
+      "name": "电广传媒",
+      "dates": {
+        "storedQfq": 2184,
+        "hfq": 1211,
+        "storedRaw": 1211,
+        "common": 1211
+      },
+      "qfqHfqRatio": {
+        "n": 1211,
+        "relativeRangePct": 4e-05,
+        "median": 0.1591329,
+        "maxDeviationPct": 3e-05
+      },
+      "factorEventCount": 5,
+      "qfqRawFactorChangeCount": 5,
+      "factorEventMatchedJumpCount": 5,
+      "unmatchedFactorJumps": [],
+      "factorChanges": [
+        {
+          "date": "2022-07-28",
+          "factorBefore": 0.982164,
+          "factorAfter": 0.986046,
+          "changePct": 0.3952
+        },
+        {
+          "date": "2023-07-18",
+          "factorBefore": 0.986046,
+          "factorAfter": 0.988793,
+          "changePct": 0.2786
+        },
+        {
+          "date": "2024-07-30",
+          "factorBefore": 0.988793,
+          "factorAfter": 0.992837,
+          "changePct": 0.409
+        },
+        {
+          "date": "2025-07-25",
+          "factorBefore": 0.992837,
+          "factorAfter": 0.995406,
+          "changePct": 0.2588
+        },
+        {
+          "date": "2026-07-07",
+          "factorBefore": 0.995406,
+          "factorAfter": 1.0,
+          "changePct": 0.4615
+        }
+      ],
+      "invalidOHLCAcrossSeries": 0,
+      "adjustmentCrossCheck": "PASS"
+    },
+    {
+      "code": "002291",
+      "name": "遥望科技",
+      "dates": {
+        "storedQfq": 2184,
+        "hfq": 1211,
+        "storedRaw": 1211,
+        "common": 1211
+      },
+      "qfqHfqRatio": {
+        "n": 1211,
+        "relativeRangePct": 0.0,
+        "median": 0.57953377,
+        "maxDeviationPct": 0.0
+      },
+      "factorEventCount": 0,
+      "qfqRawFactorChangeCount": 0,
+      "factorEventMatchedJumpCount": 0,
+      "unmatchedFactorJumps": [],
+      "factorChanges": [],
+      "invalidOHLCAcrossSeries": 0,
+      "adjustmentCrossCheck": "PASS"
+    },
+    {
+      "code": "688181",
+      "name": "八亿时空",
+      "dates": {
+        "storedQfq": 1695,
+        "hfq": 1211,
+        "storedRaw": 1211,
+        "common": 1211
+      },
+      "qfqHfqRatio": {
+        "n": 1211,
+        "relativeRangePct": 4e-05,
+        "median": 0.69335908,
+        "maxDeviationPct": 4e-05
+      },
+      "factorEventCount": 3,
+      "qfqRawFactorChangeCount": 3,
+      "factorEventMatchedJumpCount": 3,
+      "unmatchedFactorJumps": [],
+      "factorChanges": [
+        {
+          "date": "2023-06-09",
+          "factorBefore": 0.704518,
+          "factorAfter": 0.990737,
+          "changePct": 40.6262
+        },
+        {
+          "date": "2024-07-05",
+          "factorBefore": 0.990737,
+          "factorAfter": 0.995466,
+          "changePct": 0.4773
+        },
+        {
+          "date": "2026-06-05",
+          "factorBefore": 0.995466,
+          "factorAfter": 1.0,
+          "changePct": 0.4555
+        }
+      ],
+      "invalidOHLCAcrossSeries": 0,
+      "adjustmentCrossCheck": "PASS"
+    },
+    {
+      "code": "300845",
+      "name": "捷安高科",
+      "dates": {
+        "storedQfq": 1578,
+        "hfq": 1211,
+        "storedRaw": 1211,
+        "common": 1211
+      },
+      "qfqHfqRatio": {
+        "n": 1211,
+        "relativeRangePct": 0.00017,
+        "median": 0.41442644,
+        "maxDeviationPct": 0.00013
+      },
+      "factorEventCount": 5,
+      "qfqRawFactorChangeCount": 5,
+      "factorEventMatchedJumpCount": 5,
+      "unmatchedFactorJumps": [],
+      "factorChanges": [
+        {
+          "date": "2022-05-26",
+          "factorBefore": 0.424844,
+          "factorAfter": 0.519817,
+          "changePct": 22.3548
+        },
+        {
+          "date": "2023-07-12",
+          "factorBefore": 0.519817,
+          "factorAfter": 0.524702,
+          "changePct": 0.9398
+        },
+        {
+          "date": "2024-05-30",
+          "factorBefore": 0.524702,
+          "factorAfter": 0.690962,
+          "changePct": 31.6866
+        },
+        {
+          "date": "2025-05-28",
+          "factorBefore": 0.690962,
+          "factorAfter": 0.987088,
+          "changePct": 42.8571
+        },
+        {
+          "date": "2026-05-26",
+          "factorBefore": 0.987088,
+          "factorAfter": 1.0,
+          "changePct": 1.3081
+        }
+      ],
+      "invalidOHLCAcrossSeries": 0,
+      "adjustmentCrossCheck": "PASS"
+    },
+    {
+      "code": "000156",
+      "name": "华数传媒",
+      "dates": {
+        "storedQfq": 2184,
+        "hfq": 1211,
+        "storedRaw": 1211,
+        "common": 1211
+      },
+      "qfqHfqRatio": {
+        "n": 1211,
+        "relativeRangePct": 0.0001,
+        "median": 1.21919154,
+        "maxDeviationPct": 8e-05
+      },
+      "factorEventCount": 5,
+      "qfqRawFactorChangeCount": 5,
+      "factorEventMatchedJumpCount": 5,
+      "unmatchedFactorJumps": [],
+      "factorChanges": [
+        {
+          "date": "2022-08-25",
+          "factorBefore": 0.875238,
+          "factorAfter": 0.899893,
+          "changePct": 2.8169
+        },
+        {
+          "date": "2023-08-25",
+          "factorBefore": 0.899893,
+          "factorAfter": 0.923267,
+          "changePct": 2.5974
+        },
+        {
+          "date": "2024-08-26",
+          "factorBefore": 0.923267,
+          "factorAfter": 0.956674,
+          "changePct": 3.6183
+        },
+        {
+          "date": "2025-08-29",
+          "factorBefore": 0.956674,
+          "factorAfter": 0.977077,
+          "changePct": 2.1327
+        },
+        {
+          "date": "2026-08-28",
+          "factorBefore": 0.977077,
+          "factorAfter": 1.0,
+          "changePct": 2.3461
+        }
+      ],
+      "invalidOHLCAcrossSeries": 0,
+      "adjustmentCrossCheck": "PASS"
+    },
+    {
+      "code": "688158",
+      "name": "优刻得",
+      "dates": {
+        "storedQfq": 1685,
+        "hfq": 1211,
+        "storedRaw": 1211,
+        "common": 1211
+      },
+      "qfqHfqRatio": {
+        "n": 1211,
+        "relativeRangePct": 0.0,
+        "median": 0.99921062,
+        "maxDeviationPct": 0.0
+      },
+      "factorEventCount": 0,
+      "qfqRawFactorChangeCount": 0,
+      "factorEventMatchedJumpCount": 0,
+      "unmatchedFactorJumps": [],
+      "factorChanges": [],
+      "invalidOHLCAcrossSeries": 0,
+      "adjustmentCrossCheck": "PASS"
+    },
+    {
+      "code": "688800",
+      "name": "瑞可达",
+      "dates": {
+        "storedQfq": 1321,
+        "hfq": 1211,
+        "storedRaw": 1211,
+        "common": 1211
+      },
+      "qfqHfqRatio": {
+        "n": 1211,
+        "relativeRangePct": 0.00018,
+        "median": 0.38454646,
+        "maxDeviationPct": 0.00012
+      },
+      "factorEventCount": 5,
+      "qfqRawFactorChangeCount": 5,
+      "factorEventMatchedJumpCount": 5,
+      "unmatchedFactorJumps": [],
+      "factorChanges": [
+        {
+          "date": "2022-05-24",
+          "factorBefore": 0.384546,
+          "factorAfter": 0.385675,
+          "changePct": 0.2936
+        },
+        {
+          "date": "2023-05-19",
+          "factorBefore": 0.385675,
+          "factorAfter": 0.543824,
+          "changePct": 41.0058
+        },
+        {
+          "date": "2024-06-07",
+          "factorBefore": 0.543824,
+          "factorAfter": 0.545793,
+          "changePct": 0.3621
+        },
+        {
+          "date": "2025-05-30",
+          "factorBefore": 0.545793,
+          "factorAfter": 0.713506,
+          "changePct": 30.7283
+        },
+        {
+          "date": "2026-06-17",
+          "factorBefore": 0.713506,
+          "factorAfter": 1.0,
+          "changePct": 40.153
+        }
+      ],
+      "invalidOHLCAcrossSeries": 0,
+      "adjustmentCrossCheck": "PASS"
+    },
+    {
+      "code": "600850",
+      "name": "电科数字",
+      "dates": {
+        "storedQfq": 2184,
+        "hfq": 1211,
+        "storedRaw": 1211,
+        "common": 1211
+      },
+      "qfqHfqRatio": {
+        "n": 1211,
+        "relativeRangePct": 8e-05,
+        "median": 0.11233738,
+        "maxDeviationPct": 7e-05
+      },
+      "factorEventCount": 6,
+      "qfqRawFactorChangeCount": 6,
+      "factorEventMatchedJumpCount": 6,
+      "unmatchedFactorJumps": [],
+      "factorChanges": [
+        {
+          "date": "2022-06-23",
+          "factorBefore": 0.592781,
+          "factorAfter": 0.782882,
+          "changePct": 32.0693
+        },
+        {
+          "date": "2023-06-29",
+          "factorBefore": 0.782882,
+          "factorAfter": 0.792936,
+          "changePct": 1.2842
+        },
+        {
+          "date": "2024-06-21",
+          "factorBefore": 0.792936,
+          "factorAfter": 0.812488,
+          "changePct": 2.4658
+        },
+        {
+          "date": "2025-06-26",
+          "factorBefore": 0.812488,
+          "factorAfter": 0.824537,
+          "changePct": 1.483
+        },
+        {
+          "date": "2025-10-31",
+          "factorBefore": 0.824537,
+          "factorAfter": 0.826321,
+          "changePct": 0.2164
+        },
+        {
+          "date": "2026-06-26",
+          "factorBefore": 0.826321,
+          "factorAfter": 1.0,
+          "changePct": 21.0183
+        }
+      ],
+      "invalidOHLCAcrossSeries": 0,
+      "adjustmentCrossCheck": "PASS"
+    },
+    {
+      "code": "002602",
+      "name": "世纪华通",
+      "dates": {
+        "storedQfq": 2184,
+        "hfq": 1211,
+        "storedRaw": 1211,
+        "common": 1211
+      },
+      "qfqHfqRatio": {
+        "n": 1211,
+        "relativeRangePct": 2e-05,
+        "median": 0.10295661,
+        "maxDeviationPct": 1e-05
+      },
+      "factorEventCount": 2,
+      "qfqRawFactorChangeCount": 2,
+      "factorEventMatchedJumpCount": 2,
+      "unmatchedFactorJumps": [],
+      "factorChanges": [
+        {
+          "date": "2026-05-29",
+          "factorBefore": 0.990387,
+          "factorAfter": 0.994421,
+          "changePct": 0.4073
+        },
+        {
+          "date": "2026-09-24",
+          "factorBefore": 0.994421,
+          "factorAfter": 1.0,
+          "changePct": 0.561
+        }
+      ],
+      "invalidOHLCAcrossSeries": 0,
+      "adjustmentCrossCheck": "PASS"
+    },
+    {
+      "code": "300940",
+      "name": "南极光",
+      "dates": {
+        "storedQfq": 1432,
+        "hfq": 1211,
+        "storedRaw": 1211,
+        "common": 1211
+      },
+      "qfqHfqRatio": {
+        "n": 1211,
+        "relativeRangePct": 1e-05,
+        "median": 0.62123917,
+        "maxDeviationPct": 1e-05
+      },
+      "factorEventCount": 1,
+      "qfqRawFactorChangeCount": 1,
+      "factorEventMatchedJumpCount": 1,
+      "unmatchedFactorJumps": [],
+      "factorChanges": [
+        {
+          "date": "2022-05-06",
+          "factorBefore": 0.622291,
+          "factorAfter": 1.0,
+          "changePct": 60.6965
+        }
+      ],
+      "invalidOHLCAcrossSeries": 0,
+      "adjustmentCrossCheck": "PASS"
+    },
+    {
+      "code": "002230",
+      "name": "科大讯飞",
+      "dates": {
+        "storedQfq": 2184,
+        "hfq": 1211,
+        "storedRaw": 1211,
+        "common": 1211
+      },
+      "qfqHfqRatio": {
+        "n": 1211,
+        "relativeRangePct": 8e-05,
+        "median": 0.07318921,
+        "maxDeviationPct": 4e-05
+      },
+      "factorEventCount": 5,
+      "qfqRawFactorChangeCount": 5,
+      "factorEventMatchedJumpCount": 5,
+      "unmatchedFactorJumps": [],
+      "factorChanges": [
+        {
+          "date": "2022-06-13",
+          "factorBefore": 0.989036,
+          "factorAfter": 0.991653,
+          "changePct": 0.2646
+        },
+        {
+          "date": "2023-07-05",
+          "factorBefore": 0.991653,
+          "factorAfter": 0.993146,
+          "changePct": 0.1506
+        },
+        {
+          "date": "2024-07-05",
+          "factorBefore": 0.993146,
+          "factorAfter": 0.995567,
+          "changePct": 0.2438
+        },
+        {
+          "date": "2025-07-04",
+          "factorBefore": 0.995567,
+          "factorAfter": 0.997685,
+          "changePct": 0.2127
+        },
+        {
+          "date": "2026-07-13",
+          "factorBefore": 0.997685,
+          "factorAfter": 1.0,
+          "changePct": 0.232
+        }
+      ],
+      "invalidOHLCAcrossSeries": 0,
+      "adjustmentCrossCheck": "PASS"
+    },
+    {
+      "code": "000503",
+      "name": "国新健康",
+      "dates": {
+        "storedQfq": 2184,
+        "hfq": 1211,
+        "storedRaw": 1211,
+        "common": 1211
+      },
+      "qfqHfqRatio": {
+        "n": 1211,
+        "relativeRangePct": 0.0,
+        "median": 0.12206265,
+        "maxDeviationPct": 0.0
+      },
+      "factorEventCount": 0,
+      "qfqRawFactorChangeCount": 0,
+      "factorEventMatchedJumpCount": 0,
+      "unmatchedFactorJumps": [],
+      "factorChanges": [],
+      "invalidOHLCAcrossSeries": 0,
+      "adjustmentCrossCheck": "PASS"
+    },
+    {
+      "code": "000727",
+      "name": "冠捷科技",
+      "dates": {
+        "storedQfq": 2184,
+        "hfq": 1211,
+        "storedRaw": 1211,
+        "common": 1211
+      },
+      "qfqHfqRatio": {
+        "n": 1211,
+        "relativeRangePct": 0.0,
+        "median": 0.23426396,
+        "maxDeviationPct": 0.0
+      },
+      "factorEventCount": 0,
+      "qfqRawFactorChangeCount": 0,
+      "factorEventMatchedJumpCount": 0,
+      "unmatchedFactorJumps": [],
+      "factorChanges": [],
+      "invalidOHLCAcrossSeries": 0,
+      "adjustmentCrossCheck": "PASS"
+    },
+    {
+      "code": "603138",
+      "name": "海量数据",
+      "dates": {
+        "storedQfq": 2184,
+        "hfq": 1211,
+        "storedRaw": 1211,
+        "common": 1211
+      },
+      "qfqHfqRatio": {
+        "n": 1211,
+        "relativeRangePct": 3e-05,
+        "median": 0.32142548,
+        "maxDeviationPct": 3e-05
+      },
+      "factorEventCount": 1,
+      "qfqRawFactorChangeCount": 1,
+      "factorEventMatchedJumpCount": 1,
+      "unmatchedFactorJumps": [],
+      "factorChanges": [
+        {
+          "date": "2022-07-04",
+          "factorBefore": 0.997797,
+          "factorAfter": 1.0,
+          "changePct": 0.2208
+        }
+      ],
+      "invalidOHLCAcrossSeries": 0,
+      "adjustmentCrossCheck": "PASS"
+    },
+    {
+      "code": "300467",
+      "name": "迅游科技",
+      "dates": {
+        "storedQfq": 2184,
+        "hfq": 1211,
+        "storedRaw": 1211,
+        "common": 1211
+      },
+      "qfqHfqRatio": {
+        "n": 1211,
+        "relativeRangePct": 0.0,
+        "median": 0.24894113,
+        "maxDeviationPct": 0.0
+      },
+      "factorEventCount": 0,
+      "qfqRawFactorChangeCount": 0,
+      "factorEventMatchedJumpCount": 0,
+      "unmatchedFactorJumps": [],
+      "factorChanges": [],
+      "invalidOHLCAcrossSeries": 0,
+      "adjustmentCrossCheck": "PASS"
+    },
+    {
+      "code": "300127",
+      "name": "银河磁体",
+      "dates": {
+        "storedQfq": 2184,
+        "hfq": 1211,
+        "storedRaw": 1211,
+        "common": 1211
+      },
+      "qfqHfqRatio": {
+        "n": 1211,
+        "relativeRangePct": 9e-05,
+        "median": 0.36377063,
+        "maxDeviationPct": 6e-05
+      },
+      "factorEventCount": 5,
+      "qfqRawFactorChangeCount": 5,
+      "factorEventMatchedJumpCount": 5,
+      "unmatchedFactorJumps": [],
+      "factorChanges": [
+        {
+          "date": "2022-06-15",
+          "factorBefore": 0.901259,
+          "factorAfter": 0.924031,
+          "changePct": 2.5267
+        },
+        {
+          "date": "2023-06-15",
+          "factorBefore": 0.924031,
+          "factorAfter": 0.946176,
+          "changePct": 2.3966
+        },
+        {
+          "date": "2024-06-26",
+          "factorBefore": 0.946176,
+          "factorAfter": 0.972495,
+          "changePct": 2.7816
+        },
+        {
+          "date": "2025-06-10",
+          "factorBefore": 0.972495,
+          "factorAfter": 0.985497,
+          "changePct": 1.337
+        },
+        {
+          "date": "2026-06-09",
+          "factorBefore": 0.985497,
+          "factorAfter": 1.0,
+          "changePct": 1.4716
+        }
+      ],
+      "invalidOHLCAcrossSeries": 0,
+      "adjustmentCrossCheck": "PASS"
+    },
+    {
+      "code": "688296",
+      "name": "和达科技",
+      "dates": {
+        "storedQfq": 1318,
+        "hfq": 1211,
+        "storedRaw": 1211,
+        "common": 1211
+      },
+      "qfqHfqRatio": {
+        "n": 1211,
+        "relativeRangePct": 5e-05,
+        "median": 0.98059693,
+        "maxDeviationPct": 4e-05
+      },
+      "factorEventCount": 2,
+      "qfqRawFactorChangeCount": 2,
+      "factorEventMatchedJumpCount": 2,
+      "unmatchedFactorJumps": [],
+      "factorChanges": [
+        {
+          "date": "2022-05-25",
+          "factorBefore": 0.980597,
+          "factorAfter": 0.99179,
+          "changePct": 1.1414
+        },
+        {
+          "date": "2023-06-21",
+          "factorBefore": 0.99179,
+          "factorAfter": 1.0,
+          "changePct": 0.8278
+        }
+      ],
+      "invalidOHLCAcrossSeries": 0,
+      "adjustmentCrossCheck": "PASS"
+    },
+    {
+      "code": "603444",
+      "name": "吉比特",
+      "dates": {
+        "storedQfq": 2184,
+        "hfq": 1211,
+        "storedRaw": 1211,
+        "common": 1211
+      },
+      "qfqHfqRatio": {
+        "n": 1211,
+        "relativeRangePct": 0.00012,
+        "median": 0.69323271,
+        "maxDeviationPct": 7e-05
+      },
+      "factorEventCount": 13,
+      "qfqRawFactorChangeCount": 12,
+      "factorEventMatchedJumpCount": 12,
+      "unmatchedFactorJumps": [],
+      "factorChanges": [
+        {
+          "date": "2022-05-20",
+          "factorBefore": 0.774317,
+          "factorAfter": 0.81315,
+          "changePct": 5.0151
+        },
+        {
+          "date": "2022-12-29",
+          "factorBefore": 0.81315,
+          "factorAfter": 0.850661,
+          "changePct": 4.613
+        },
+        {
+          "date": "2023-05-12",
+          "factorBefore": 0.850661,
+          "factorAfter": 0.855908,
+          "changePct": 0.6168
+        },
+        {
+          "date": "2023-09-27",
+          "factorBefore": 0.855908,
+          "factorAfter": 0.87229,
+          "changePct": 1.914
+        },
+        {
+          "date": "2024-09-13",
+          "factorBefore": 0.87229,
+          "factorAfter": 0.892578,
+          "changePct": 2.3258
+        },
+        {
+          "date": "2024-11-25",
+          "factorBefore": 0.892578,
+          "factorAfter": 0.901616,
+          "changePct": 1.0126
+        },
+        {
+          "date": "2025-05-26",
+          "factorBefore": 0.901616,
+          "factorAfter": 0.914949,
+          "changePct": 1.4788
+        },
+        {
+          "date": "2025-09-19",
+          "factorBefore": 0.914949,
+          "factorAfter": 0.92597,
+          "changePct": 1.2045
+        },
+        {
+          "date": "2025-11-28",
+          "factorBefore": 0.92597,
+          "factorAfter": 0.938852,
+          "changePct": 1.3912
+        },
+        {
+          "date": "2026-05-21",
+          "factorBefore": 0.938852,
+          "factorAfter": 0.956186,
+          "changePct": 1.8463
+        },
+        {
+          "date": "2026-09-17",
+          "factorBefore": 0.956186,
+          "factorAfter": 0.982383,
+          "changePct": 2.7397
+        },
+        {
+          "date": "2026-11-13",
+          "factorBefore": 0.982383,
+          "factorAfter": 1.0,
+          "changePct": 1.7933
+        }
+      ],
+      "invalidOHLCAcrossSeries": 0,
+      "adjustmentCrossCheck": "PASS"
+    },
+    {
+      "code": "688148",
+      "name": "芳源股份",
+      "dates": {
+        "storedQfq": 1310,
+        "hfq": 1211,
+        "storedRaw": 1211,
+        "common": 1211
+      },
+      "qfqHfqRatio": {
+        "n": 1211,
+        "relativeRangePct": 4e-05,
+        "median": 0.99538638,
+        "maxDeviationPct": 4e-05
+      },
+      "factorEventCount": 1,
+      "qfqRawFactorChangeCount": 1,
+      "factorEventMatchedJumpCount": 1,
+      "unmatchedFactorJumps": [],
+      "factorChanges": [
+        {
+          "date": "2022-05-23",
+          "factorBefore": 0.995386,
+          "factorAfter": 1.0,
+          "changePct": 0.4635
+        }
+      ],
+      "invalidOHLCAcrossSeries": 0,
+      "adjustmentCrossCheck": "PASS"
+    },
+    {
+      "code": "300275",
+      "name": "梅安森",
+      "dates": {
+        "storedQfq": 2184,
+        "hfq": 1211,
+        "storedRaw": 1211,
+        "common": 1211
+      },
+      "qfqHfqRatio": {
+        "n": 1211,
+        "relativeRangePct": 0.00014,
+        "median": 0.21387757,
+        "maxDeviationPct": 9e-05
+      },
+      "factorEventCount": 5,
+      "qfqRawFactorChangeCount": 5,
+      "factorEventMatchedJumpCount": 5,
+      "unmatchedFactorJumps": [],
+      "factorChanges": [
+        {
+          "date": "2022-05-27",
+          "factorBefore": 0.618552,
+          "factorAfter": 0.619566,
+          "changePct": 0.1639
+        },
+        {
+          "date": "2023-06-13",
+          "factorBefore": 0.619566,
+          "factorAfter": 0.992856,
+          "changePct": 60.2502
+        },
+        {
+          "date": "2024-05-31",
+          "factorBefore": 0.992856,
+          "factorAfter": 0.994707,
+          "changePct": 0.1864
+        },
+        {
+          "date": "2025-05-21",
+          "factorBefore": 0.994707,
+          "factorAfter": 0.997006,
+          "changePct": 0.2311
+        },
+        {
+          "date": "2026-05-28",
+          "factorBefore": 0.997006,
+          "factorAfter": 1.0,
+          "changePct": 0.3003
+        }
+      ],
+      "invalidOHLCAcrossSeries": 0,
+      "adjustmentCrossCheck": "PASS"
+    },
+    {
+      "code": "600633",
+      "name": "浙数文化",
+      "dates": {
+        "storedQfq": 2184,
+        "hfq": 1211,
+        "storedRaw": 1211,
+        "common": 1211
+      },
+      "qfqHfqRatio": {
+        "n": 1211,
+        "relativeRangePct": 0.0001,
+        "median": 0.15522575,
+        "maxDeviationPct": 7e-05
+      },
+      "factorEventCount": 8,
+      "qfqRawFactorChangeCount": 8,
+      "factorEventMatchedJumpCount": 8,
+      "unmatchedFactorJumps": [],
+      "factorChanges": [
+        {
+          "date": "2022-06-16",
+          "factorBefore": 0.921005,
+          "factorAfter": 0.931486,
+          "changePct": 1.138
+        },
+        {
+          "date": "2023-06-08",
+          "factorBefore": 0.931486,
+          "factorAfter": 0.936989,
+          "changePct": 0.5908
+        },
+        {
+          "date": "2024-05-24",
+          "factorBefore": 0.936989,
+          "factorAfter": 0.949547,
+          "changePct": 1.3403
+        },
+        {
+          "date": "2024-09-10",
+          "factorBefore": 0.949547,
+          "factorAfter": 0.960269,
+          "changePct": 1.1292
+        },
+        {
+          "date": "2025-06-06",
+          "factorBefore": 0.960269,
+          "factorAfter": 0.971804,
+          "changePct": 1.2012
+        },
+        {
+          "date": "2025-09-26",
+          "factorBefore": 0.971804,
+          "factorAfter": 0.976794,
+          "changePct": 0.5135
+        },
+        {
+          "date": "2026-06-12",
+          "factorBefore": 0.976794,
+          "factorAfter": 0.992256,
+          "changePct": 1.5829
+        },
+        {
+          "date": "2026-09-24",
+          "factorBefore": 0.992256,
+          "factorAfter": 1.0,
+          "changePct": 0.7804
+        }
+      ],
+      "invalidOHLCAcrossSeries": 0,
+      "adjustmentCrossCheck": "PASS"
+    },
+    {
+      "code": "002766",
+      "name": "索菱股份",
+      "dates": {
+        "storedQfq": 2184,
+        "hfq": 1211,
+        "storedRaw": 1211,
+        "common": 1211
+      },
+      "qfqHfqRatio": {
+        "n": 1211,
+        "relativeRangePct": 0.0,
+        "median": 0.49592056,
+        "maxDeviationPct": 0.0
+      },
+      "factorEventCount": 0,
+      "qfqRawFactorChangeCount": 0,
+      "factorEventMatchedJumpCount": 0,
+      "unmatchedFactorJumps": [],
+      "factorChanges": [],
+      "invalidOHLCAcrossSeries": 0,
+      "adjustmentCrossCheck": "PASS"
+    },
+    {
+      "code": "300168",
+      "name": "万达信息",
+      "dates": {
+        "storedQfq": 2184,
+        "hfq": 1211,
+        "storedRaw": 1211,
+        "common": 1211
+      },
+      "qfqHfqRatio": {
+        "n": 1211,
+        "relativeRangePct": 0.0,
+        "median": 0.12210547,
+        "maxDeviationPct": 0.0
+      },
+      "factorEventCount": 0,
+      "qfqRawFactorChangeCount": 0,
+      "factorEventMatchedJumpCount": 0,
+      "unmatchedFactorJumps": [],
+      "factorChanges": [],
+      "invalidOHLCAcrossSeries": 0,
+      "adjustmentCrossCheck": "PASS"
+    },
+    {
+      "code": "300002",
+      "name": "神州泰岳",
+      "dates": {
+        "storedQfq": 2184,
+        "hfq": 1211,
+        "storedRaw": 1211,
+        "common": 1211
+      },
+      "qfqHfqRatio": {
+        "n": 1211,
+        "relativeRangePct": 5e-05,
+        "median": 0.06308401,
+        "maxDeviationPct": 3e-05
+      },
+      "factorEventCount": 5,
+      "qfqRawFactorChangeCount": 5,
+      "factorEventMatchedJumpCount": 5,
+      "unmatchedFactorJumps": [],
+      "factorChanges": [
+        {
+          "date": "2022-06-30",
+          "factorBefore": 0.970787,
+          "factorAfter": 0.975511,
+          "changePct": 0.4866
+        },
+        {
+          "date": "2023-06-28",
+          "factorBefore": 0.975511,
+          "factorAfter": 0.977693,
+          "changePct": 0.2237
+        },
+        {
+          "date": "2024-06-07",
+          "factorBefore": 0.977693,
+          "factorAfter": 0.984444,
+          "changePct": 0.6905
+        },
+        {
+          "date": "2025-07-11",
+          "factorBefore": 0.984444,
+          "factorAfter": 0.992063,
+          "changePct": 0.7739
+        },
+        {
+          "date": "2026-06-17",
+          "factorBefore": 0.992063,
+          "factorAfter": 1.0,
+          "changePct": 0.8
+        }
+      ],
+      "invalidOHLCAcrossSeries": 0,
+      "adjustmentCrossCheck": "PASS"
+    },
+    {
+      "code": "002925",
+      "name": "盈趣科技",
+      "dates": {
+        "storedQfq": 2175,
+        "hfq": 1211,
+        "storedRaw": 1211,
+        "common": 1211
+      },
+      "qfqHfqRatio": {
+        "n": 1211,
+        "relativeRangePct": 0.00012,
+        "median": 0.46942208,
+        "maxDeviationPct": 7e-05
+      },
+      "factorEventCount": 6,
+      "qfqRawFactorChangeCount": 6,
+      "factorEventMatchedJumpCount": 6,
+      "unmatchedFactorJumps": [],
+      "factorChanges": [
+        {
+          "date": "2022-05-24",
+          "factorBefore": 0.853905,
+          "factorAfter": 0.895002,
+          "changePct": 4.8128
+        },
+        {
+          "date": "2023-05-31",
+          "factorBefore": 0.895002,
+          "factorAfter": 0.929952,
+          "changePct": 3.905
+        },
+        {
+          "date": "2024-05-31",
+          "factorBefore": 0.929952,
+          "factorAfter": 0.962877,
+          "changePct": 3.5405
+        },
+        {
+          "date": "2024-10-25",
+          "factorBefore": 0.962877,
+          "factorAfter": 0.972289,
+          "changePct": 0.9775
+        },
+        {
+          "date": "2025-07-03",
+          "factorBefore": 0.972289,
+          "factorAfter": 0.988569,
+          "changePct": 1.6744
+        },
+        {
+          "date": "2026-05-22",
+          "factorBefore": 0.988569,
+          "factorAfter": 1.0,
+          "changePct": 1.1563
+        }
+      ],
+      "invalidOHLCAcrossSeries": 0,
+      "adjustmentCrossCheck": "PASS"
+    },
+    {
+      "code": "300608",
+      "name": "思特奇",
+      "dates": {
+        "storedQfq": 2184,
+        "hfq": 1211,
+        "storedRaw": 1211,
+        "common": 1211
+      },
+      "qfqHfqRatio": {
+        "n": 1211,
+        "relativeRangePct": 5e-05,
+        "median": 0.26102627,
+        "maxDeviationPct": 3e-05
+      },
+      "factorEventCount": 3,
+      "qfqRawFactorChangeCount": 3,
+      "factorEventMatchedJumpCount": 3,
+      "unmatchedFactorJumps": [],
+      "factorChanges": [
+        {
+          "date": "2022-05-18",
+          "factorBefore": 0.825543,
+          "factorAfter": 0.997985,
+          "changePct": 20.8883
+        },
+        {
+          "date": "2023-05-26",
+          "factorBefore": 0.997985,
+          "factorAfter": 0.999059,
+          "changePct": 0.1076
+        },
+        {
+          "date": "2024-05-23",
+          "factorBefore": 0.999059,
+          "factorAfter": 1.0,
+          "changePct": 0.0942
+        }
+      ],
+      "invalidOHLCAcrossSeries": 0,
+      "adjustmentCrossCheck": "PASS"
+    },
+    {
+      "code": "300113",
+      "name": "顺网科技",
+      "dates": {
+        "storedQfq": 2184,
+        "hfq": 1211,
+        "storedRaw": 1211,
+        "common": 1211
+      },
+      "qfqHfqRatio": {
+        "n": 1211,
+        "relativeRangePct": 9e-05,
+        "median": 0.08338195,
+        "maxDeviationPct": 5e-05
+      },
+      "factorEventCount": 6,
+      "qfqRawFactorChangeCount": 6,
+      "factorEventMatchedJumpCount": 6,
+      "unmatchedFactorJumps": [],
+      "factorChanges": [
+        {
+          "date": "2022-06-17",
+          "factorBefore": 0.968411,
+          "factorAfter": 0.974677,
+          "changePct": 0.647
+        },
+        {
+          "date": "2023-06-20",
+          "factorBefore": 0.974677,
+          "factorAfter": 0.978086,
+          "changePct": 0.3498
+        },
+        {
+          "date": "2024-06-20",
+          "factorBefore": 0.978086,
+          "factorAfter": 0.985454,
+          "changePct": 0.7533
+        },
+        {
+          "date": "2025-06-26",
+          "factorBefore": 0.985454,
+          "factorAfter": 0.990233,
+          "changePct": 0.485
+        },
+        {
+          "date": "2026-06-17",
+          "factorBefore": 0.990233,
+          "factorAfter": 0.996156,
+          "changePct": 0.5981
+        },
+        {
+          "date": "2026-10-16",
+          "factorBefore": 0.996156,
+          "factorAfter": 1.0,
+          "changePct": 0.3859
+        }
+      ],
+      "invalidOHLCAcrossSeries": 0,
+      "adjustmentCrossCheck": "PASS"
+    },
+    {
+      "code": "600237",
+      "name": "铜峰电子",
+      "dates": {
+        "storedQfq": 2184,
+        "hfq": 1211,
+        "storedRaw": 1211,
+        "common": 1211
+      },
+      "qfqHfqRatio": {
+        "n": 1211,
+        "relativeRangePct": 2e-05,
+        "median": 0.31160758,
+        "maxDeviationPct": 2e-05
+      },
+      "factorEventCount": 1,
+      "qfqRawFactorChangeCount": 1,
+      "factorEventMatchedJumpCount": 1,
+      "unmatchedFactorJumps": [],
+      "factorChanges": [
+        {
+          "date": "2026-06-02",
+          "factorBefore": 0.992233,
+          "factorAfter": 1.0,
+          "changePct": 0.7828
+        }
+      ],
+      "invalidOHLCAcrossSeries": 0,
+      "adjustmentCrossCheck": "PASS"
+    },
+    {
+      "code": "688589",
+      "name": "力合微",
+      "dates": {
+        "storedQfq": 1565,
+        "hfq": 1211,
+        "storedRaw": 1211,
+        "common": 1211
+      },
+      "qfqHfqRatio": {
+        "n": 1211,
+        "relativeRangePct": 7e-05,
+        "median": 0.66470004,
+        "maxDeviationPct": 4e-05
+      },
+      "factorEventCount": 5,
+      "qfqRawFactorChangeCount": 5,
+      "factorEventMatchedJumpCount": 5,
+      "unmatchedFactorJumps": [],
+      "factorChanges": [
+        {
+          "date": "2022-05-27",
+          "factorBefore": 0.667577,
+          "factorAfter": 0.671197,
+          "changePct": 0.5423
+        },
+        {
+          "date": "2023-04-28",
+          "factorBefore": 0.671197,
+          "factorAfter": 0.675069,
+          "changePct": 0.5769
+        },
+        {
+          "date": "2024-05-23",
+          "factorBefore": 0.675069,
+          "factorAfter": 0.819888,
+          "changePct": 21.4525
+        },
+        {
+          "date": "2025-06-06",
+          "factorBefore": 0.819888,
+          "factorAfter": 0.995071,
+          "changePct": 21.3667
+        },
+        {
+          "date": "2026-06-10",
+          "factorBefore": 0.995071,
+          "factorAfter": 1.0,
+          "changePct": 0.4953
+        }
+      ],
+      "invalidOHLCAcrossSeries": 0,
+      "adjustmentCrossCheck": "PASS"
+    },
+    {
+      "code": "603888",
+      "name": "新华网",
+      "dates": {
+        "storedQfq": 2184,
+        "hfq": 1211,
+        "storedRaw": 1211,
+        "common": 1211
+      },
+      "qfqHfqRatio": {
+        "n": 1211,
+        "relativeRangePct": 5e-05,
+        "median": 0.25373371,
+        "maxDeviationPct": 4e-05
+      },
+      "factorEventCount": 6,
+      "qfqRawFactorChangeCount": 5,
+      "factorEventMatchedJumpCount": 5,
+      "unmatchedFactorJumps": [],
+      "factorChanges": [
+        {
+          "date": "2022-07-13",
+          "factorBefore": 0.671539,
+          "factorAfter": 0.678027,
+          "changePct": 0.9661
+        },
+        {
+          "date": "2023-07-26",
+          "factorBefore": 0.678027,
+          "factorAfter": 0.682323,
+          "changePct": 0.6336
+        },
+        {
+          "date": "2024-07-26",
+          "factorBefore": 0.682323,
+          "factorAfter": 0.68948,
+          "changePct": 1.0489
+        },
+        {
+          "date": "2025-07-25",
+          "factorBefore": 0.68948,
+          "factorAfter": 0.901515,
+          "changePct": 30.7529
+        },
+        {
+          "date": "2026-07-23",
+          "factorBefore": 0.901515,
+          "factorAfter": 1.0,
+          "changePct": 10.9244
+        }
+      ],
+      "invalidOHLCAcrossSeries": 0,
+      "adjustmentCrossCheck": "PASS"
+    },
+    {
+      "code": "688055",
+      "name": "龙腾光电",
+      "dates": {
+        "storedQfq": 1547,
+        "hfq": 1211,
+        "storedRaw": 1211,
+        "common": 1211
+      },
+      "qfqHfqRatio": {
+        "n": 1211,
+        "relativeRangePct": 9e-05,
+        "median": 0.99042261,
+        "maxDeviationPct": 8e-05
+      },
+      "factorEventCount": 2,
+      "qfqRawFactorChangeCount": 2,
+      "factorEventMatchedJumpCount": 2,
+      "unmatchedFactorJumps": [],
+      "factorChanges": [
+        {
+          "date": "2022-07-06",
+          "factorBefore": 0.991639,
+          "factorAfter": 0.997416,
+          "changePct": 0.5826
+        },
+        {
+          "date": "2023-08-25",
+          "factorBefore": 0.997416,
+          "factorAfter": 1.0,
+          "changePct": 0.2591
+        }
+      ],
+      "invalidOHLCAcrossSeries": 0,
+      "adjustmentCrossCheck": "PASS"
+    },
+    {
+      "code": "600728",
+      "name": "佳都科技",
+      "dates": {
+        "storedQfq": 2184,
+        "hfq": 1211,
+        "storedRaw": 1211,
+        "common": 1211
+      },
+      "qfqHfqRatio": {
+        "n": 1211,
+        "relativeRangePct": 6e-05,
+        "median": 0.09338246,
+        "maxDeviationPct": 4e-05
+      },
+      "factorEventCount": 3,
+      "qfqRawFactorChangeCount": 3,
+      "factorEventMatchedJumpCount": 3,
+      "unmatchedFactorJumps": [],
+      "factorChanges": [
+        {
+          "date": "2022-06-02",
+          "factorBefore": 0.989193,
+          "factorAfter": 0.992421,
+          "changePct": 0.3263
+        },
+        {
+          "date": "2024-06-12",
+          "factorBefore": 0.992421,
+          "factorAfter": 0.99763,
+          "changePct": 0.5249
+        },
+        {
+          "date": "2026-06-30",
+          "factorBefore": 0.99763,
+          "factorAfter": 1.0,
+          "changePct": 0.2376
+        }
+      ],
+      "invalidOHLCAcrossSeries": 0,
+      "adjustmentCrossCheck": "PASS"
+    },
+    {
+      "code": "600986",
+      "name": "浙文互联",
+      "dates": {
+        "storedQfq": 2184,
+        "hfq": 1211,
+        "storedRaw": 1211,
+        "common": 1211
+      },
+      "qfqHfqRatio": {
+        "n": 1211,
+        "relativeRangePct": 5e-05,
+        "median": 0.21691171,
+        "maxDeviationPct": 5e-05
+      },
+      "factorEventCount": 1,
+      "qfqRawFactorChangeCount": 1,
+      "factorEventMatchedJumpCount": 1,
+      "unmatchedFactorJumps": [],
+      "factorChanges": [
+        {
+          "date": "2024-12-18",
+          "factorBefore": 0.993027,
+          "factorAfter": 1.0,
+          "changePct": 0.7022
+        }
+      ],
+      "invalidOHLCAcrossSeries": 0,
+      "adjustmentCrossCheck": "PASS"
+    },
+    {
+      "code": "002313",
+      "name": "日海智能",
+      "dates": {
+        "storedQfq": 2184,
+        "hfq": 1211,
+        "storedRaw": 1211,
+        "common": 1211
+      },
+      "qfqHfqRatio": {
+        "n": 1211,
+        "relativeRangePct": 0.0,
+        "median": 0.37230165,
+        "maxDeviationPct": 0.0
+      },
+      "factorEventCount": 0,
+      "qfqRawFactorChangeCount": 0,
+      "factorEventMatchedJumpCount": 0,
+      "unmatchedFactorJumps": [],
+      "factorChanges": [],
+      "invalidOHLCAcrossSeries": 0,
+      "adjustmentCrossCheck": "PASS"
+    },
+    {
+      "code": "301085",
+      "name": "亚康股份",
+      "dates": {
+        "storedQfq": 1266,
+        "hfq": 1211,
+        "storedRaw": 1211,
+        "common": 1211
+      },
+      "qfqHfqRatio": {
+        "n": 1211,
+        "relativeRangePct": 0.00018,
+        "median": 0.95481072,
+        "maxDeviationPct": 0.00012
+      },
+      "factorEventCount": 4,
+      "qfqRawFactorChangeCount": 4,
+      "factorEventMatchedJumpCount": 4,
+      "unmatchedFactorJumps": [],
+      "factorChanges": [
+        {
+          "date": "2022-05-24",
+          "factorBefore": 0.954811,
+          "factorAfter": 0.988999,
+          "changePct": 3.5806
+        },
+        {
+          "date": "2023-05-25",
+          "factorBefore": 0.988999,
+          "factorAfter": 0.991938,
+          "changePct": 0.2972
+        },
+        {
+          "date": "2024-05-21",
+          "factorBefore": 0.991938,
+          "factorAfter": 0.997935,
+          "changePct": 0.6046
+        },
+        {
+          "date": "2025-06-25",
+          "factorBefore": 0.997935,
+          "factorAfter": 1.0,
+          "changePct": 0.2069
+        }
+      ],
+      "invalidOHLCAcrossSeries": 0,
+      "adjustmentCrossCheck": "PASS"
+    },
+    {
+      "code": "300785",
+      "name": "值得买",
+      "dates": {
+        "storedQfq": 1813,
+        "hfq": 1211,
+        "storedRaw": 1211,
+        "common": 1211
+      },
+      "qfqHfqRatio": {
+        "n": 1211,
+        "relativeRangePct": 0.00011,
+        "median": 0.28442811,
+        "maxDeviationPct": 0.00011
+      },
+      "factorEventCount": 5,
+      "qfqRawFactorChangeCount": 5,
+      "factorEventMatchedJumpCount": 5,
+      "unmatchedFactorJumps": [],
+      "factorChanges": [
+        {
+          "date": "2022-05-31",
+          "factorBefore": 0.428139,
+          "factorAfter": 0.65263,
+          "changePct": 52.4341
+        },
+        {
+          "date": "2023-06-20",
+          "factorBefore": 0.65263,
+          "factorAfter": 0.983436,
+          "changePct": 50.6881
+        },
+        {
+          "date": "2024-06-06",
+          "factorBefore": 0.983436,
+          "factorAfter": 0.991255,
+          "changePct": 0.7951
+        },
+        {
+          "date": "2025-06-06",
+          "factorBefore": 0.991255,
+          "factorAfter": 0.995865,
+          "changePct": 0.4651
+        },
+        {
+          "date": "2026-05-28",
+          "factorBefore": 0.995865,
+          "factorAfter": 1.0,
+          "changePct": 0.4152
+        }
+      ],
+      "invalidOHLCAcrossSeries": 0,
+      "adjustmentCrossCheck": "PASS"
+    },
+    {
+      "code": "002841",
+      "name": "视源股份",
+      "dates": {
+        "storedQfq": 2184,
+        "hfq": 1211,
+        "storedRaw": 1211,
+        "common": 1211
+      },
+      "qfqHfqRatio": {
+        "n": 1211,
+        "relativeRangePct": 0.00015,
+        "median": 0.54265548,
+        "maxDeviationPct": 0.00011
+      },
+      "factorEventCount": 6,
+      "qfqRawFactorChangeCount": 6,
+      "factorEventMatchedJumpCount": 6,
+      "unmatchedFactorJumps": [],
+      "factorChanges": [
+        {
+          "date": "2022-05-24",
+          "factorBefore": 0.900164,
+          "factorAfter": 0.911747,
+          "changePct": 1.2868
+        },
+        {
+          "date": "2023-06-07",
+          "factorBefore": 0.911747,
+          "factorAfter": 0.92708,
+          "changePct": 1.6817
+        },
+        {
+          "date": "2024-05-29",
+          "factorBefore": 0.92708,
+          "factorAfter": 0.951446,
+          "changePct": 2.6283
+        },
+        {
+          "date": "2025-06-13",
+          "factorBefore": 0.951446,
+          "factorAfter": 0.97052,
+          "changePct": 2.0047
+        },
+        {
+          "date": "2026-04-30",
+          "factorBefore": 0.97052,
+          "factorAfter": 0.989451,
+          "changePct": 1.9506
+        },
+        {
+          "date": "2026-09-09",
+          "factorBefore": 0.989451,
+          "factorAfter": 1.0,
+          "changePct": 1.0661
+        }
+      ],
+      "invalidOHLCAcrossSeries": 0,
+      "adjustmentCrossCheck": "PASS"
+    },
+    {
+      "code": "300597",
+      "name": "吉大通信",
+      "dates": {
+        "storedQfq": 2184,
+        "hfq": 1211,
+        "storedRaw": 1211,
+        "common": 1211
+      },
+      "qfqHfqRatio": {
+        "n": 1211,
+        "relativeRangePct": 5e-05,
+        "median": 0.98766408,
+        "maxDeviationPct": 4e-05
+      },
+      "factorEventCount": 4,
+      "qfqRawFactorChangeCount": 2,
+      "factorEventMatchedJumpCount": 2,
+      "unmatchedFactorJumps": [],
+      "factorChanges": [
+        {
+          "date": "2022-06-15",
+          "factorBefore": 0.99531,
+          "factorAfter": 0.997833,
+          "changePct": 0.2535
+        },
+        {
+          "date": "2023-07-12",
+          "factorBefore": 0.997833,
+          "factorAfter": 1.0,
+          "changePct": 0.2172
+        }
+      ],
+      "invalidOHLCAcrossSeries": 0,
+      "adjustmentCrossCheck": "PASS"
+    },
+    {
+      "code": "601665",
+      "name": "齐鲁银行",
+      "dates": {
+        "storedQfq": 1345,
+        "hfq": 1211,
+        "storedRaw": 1211,
+        "common": 1211
+      },
+      "qfqHfqRatio": {
+        "n": 1211,
+        "relativeRangePct": 6e-05,
+        "median": 0.78274355,
+        "maxDeviationPct": 5e-05
+      },
+      "factorEventCount": 7,
+      "qfqRawFactorChangeCount": 7,
+      "factorEventMatchedJumpCount": 7,
+      "unmatchedFactorJumps": [],
+      "factorChanges": [
+        {
+          "date": "2022-07-06",
+          "factorBefore": 0.803494,
+          "factorAfter": 0.834266,
+          "changePct": 3.8298
+        },
+        {
+          "date": "2023-07-10",
+          "factorBefore": 0.834266,
+          "factorAfter": 0.8762,
+          "changePct": 5.0265
+        },
+        {
+          "date": "2024-07-05",
+          "factorBefore": 0.8762,
+          "factorAfter": 0.916276,
+          "changePct": 4.5738
+        },
+        {
+          "date": "2025-01-23",
+          "factorBefore": 0.916276,
+          "factorAfter": 0.938793,
+          "changePct": 2.4574
+        },
+        {
+          "date": "2025-06-12",
+          "factorBefore": 0.938793,
+          "factorAfter": 0.959013,
+          "changePct": 2.1538
+        },
+        {
+          "date": "2026-02-11",
+          "factorBefore": 0.959013,
+          "factorAfter": 0.978618,
+          "changePct": 2.0443
+        },
+        {
+          "date": "2026-07-09",
+          "factorBefore": 0.978618,
+          "factorAfter": 1.0,
+          "changePct": 2.1849
+        }
+      ],
+      "invalidOHLCAcrossSeries": 0,
+      "adjustmentCrossCheck": "PASS"
+    },
+    {
+      "code": "601077",
+      "name": "渝农商行",
+      "dates": {
+        "storedQfq": 1743,
+        "hfq": 1211,
+        "storedRaw": 1211,
+        "common": 1211
+      },
+      "qfqHfqRatio": {
+        "n": 1211,
+        "relativeRangePct": 0.00016,
+        "median": 0.675489,
+        "maxDeviationPct": 0.00011
+      },
+      "factorEventCount": 7,
+      "qfqRawFactorChangeCount": 7,
+      "factorEventMatchedJumpCount": 7,
+      "unmatchedFactorJumps": [],
+      "factorChanges": [
+        {
+          "date": "2022-06-29",
+          "factorBefore": 0.746356,
+          "factorAfter": 0.796649,
+          "changePct": 6.7385
+        },
+        {
+          "date": "2023-06-29",
+          "factorBefore": 0.796649,
+          "factorAfter": 0.857069,
+          "changePct": 7.5843
+        },
+        {
+          "date": "2024-06-28",
+          "factorBefore": 0.857069,
+          "factorAfter": 0.907282,
+          "changePct": 5.8587
+        },
+        {
+          "date": "2025-01-23",
+          "factorBefore": 0.907282,
+          "factorAfter": 0.937106,
+          "changePct": 3.2872
+        },
+        {
+          "date": "2025-06-27",
+          "factorBefore": 0.937106,
+          "factorAfter": 0.950942,
+          "changePct": 1.4765
+        },
+        {
+          "date": "2026-01-23",
+          "factorBefore": 0.950942,
+          "factorAfter": 0.982275,
+          "changePct": 3.2949
+        },
+        {
+          "date": "2026-06-16",
+          "factorBefore": 0.982275,
+          "factorAfter": 1.0,
+          "changePct": 1.8045
+        }
+      ],
+      "invalidOHLCAcrossSeries": 0,
+      "adjustmentCrossCheck": "PASS"
+    },
+    {
+      "code": "601916",
+      "name": "浙商银行",
+      "dates": {
+        "storedQfq": 1723,
+        "hfq": 1211,
+        "storedRaw": 1211,
+        "common": 1211
+      },
+      "qfqHfqRatio": {
+        "n": 1211,
+        "relativeRangePct": 0.00012,
+        "median": 0.69100123,
+        "maxDeviationPct": 7e-05
+      },
+      "factorEventCount": 5,
+      "qfqRawFactorChangeCount": 5,
+      "factorEventMatchedJumpCount": 5,
+      "unmatchedFactorJumps": [],
+      "factorChanges": [
+        {
+          "date": "2023-05-19",
+          "factorBefore": 0.757011,
+          "factorAfter": 0.809477,
+          "changePct": 6.9307
+        },
+        {
+          "date": "2023-06-27",
+          "factorBefore": 0.809477,
+          "factorAfter": 0.863023,
+          "changePct": 6.6149
+        },
+        {
+          "date": "2024-06-26",
+          "factorBefore": 0.863023,
+          "factorAfter": 0.914934,
+          "changePct": 6.015
+        },
+        {
+          "date": "2025-06-27",
+          "factorBefore": 0.914934,
+          "factorAfter": 0.956522,
+          "changePct": 4.5455
+        },
+        {
+          "date": "2026-06-26",
+          "factorBefore": 0.956522,
+          "factorAfter": 1.0,
+          "changePct": 4.5454
+        }
+      ],
+      "invalidOHLCAcrossSeries": 0,
+      "adjustmentCrossCheck": "PASS"
+    },
+    {
+      "code": "600908",
+      "name": "无锡银行",
+      "dates": {
+        "storedQfq": 2184,
+        "hfq": 1211,
+        "storedRaw": 1211,
+        "common": 1211
+      },
+      "qfqHfqRatio": {
+        "n": 1211,
+        "relativeRangePct": 9e-05,
+        "median": 0.71308831,
+        "maxDeviationPct": 5e-05
+      },
+      "factorEventCount": 7,
+      "qfqRawFactorChangeCount": 7,
+      "factorEventMatchedJumpCount": 7,
+      "unmatchedFactorJumps": [],
+      "factorChanges": [
+        {
+          "date": "2022-07-06",
+          "factorBefore": 0.815108,
+          "factorAfter": 0.84193,
+          "changePct": 3.2906
+        },
+        {
+          "date": "2023-07-06",
+          "factorBefore": 0.84193,
+          "factorAfter": 0.874882,
+          "changePct": 3.9139
+        },
+        {
+          "date": "2024-07-05",
+          "factorBefore": 0.874882,
+          "factorAfter": 0.908532,
+          "changePct": 3.8462
+        },
+        {
+          "date": "2025-07-04",
+          "factorBefore": 0.908532,
+          "factorAfter": 0.940258,
+          "changePct": 3.492
+        },
+        {
+          "date": "2025-11-25",
+          "factorBefore": 0.940258,
+          "factorAfter": 0.957612,
+          "changePct": 1.8457
+        },
+        {
+          "date": "2026-07-07",
+          "factorBefore": 0.957612,
+          "factorAfter": 0.981324,
+          "changePct": 2.4762
+        },
+        {
+          "date": "2026-11-25",
+          "factorBefore": 0.981324,
+          "factorAfter": 1.0,
+          "changePct": 1.9031
+        }
+      ],
+      "invalidOHLCAcrossSeries": 0,
+      "adjustmentCrossCheck": "PASS"
+    },
+    {
+      "code": "601169",
+      "name": "北京银行",
+      "dates": {
+        "storedQfq": 2184,
+        "hfq": 1211,
+        "storedRaw": 1211,
+        "common": 1211
+      },
+      "qfqHfqRatio": {
+        "n": 1211,
+        "relativeRangePct": 0.00013,
+        "median": 0.19182568,
+        "maxDeviationPct": 0.0001
+      },
+      "factorEventCount": 6,
+      "qfqRawFactorChangeCount": 6,
+      "factorEventMatchedJumpCount": 6,
+      "unmatchedFactorJumps": [],
+      "factorChanges": [
+        {
+          "date": "2022-07-15",
+          "factorBefore": 0.74086,
+          "factorAfter": 0.794288,
+          "changePct": 7.2116
+        },
+        {
+          "date": "2023-07-06",
+          "factorBefore": 0.794288,
+          "factorAfter": 0.851023,
+          "changePct": 7.1429
+        },
+        {
+          "date": "2024-07-10",
+          "factorBefore": 0.851023,
+          "factorAfter": 0.900718,
+          "changePct": 5.8394
+        },
+        {
+          "date": "2025-01-20",
+          "factorBefore": 0.900718,
+          "factorAfter": 0.919131,
+          "changePct": 2.0443
+        },
+        {
+          "date": "2025-07-10",
+          "factorBefore": 0.919131,
+          "factorAfter": 0.945205,
+          "changePct": 2.8368
+        },
+        {
+          "date": "2026-07-10",
+          "factorBefore": 0.945205,
+          "factorAfter": 1.0,
+          "changePct": 5.7972
+        }
+      ],
+      "invalidOHLCAcrossSeries": 0,
+      "adjustmentCrossCheck": "PASS"
+    },
+    {
+      "code": "601128",
+      "name": "常熟银行",
+      "dates": {
+        "storedQfq": 2184,
+        "hfq": 1211,
+        "storedRaw": 1211,
+        "common": 1211
+      },
+      "qfqHfqRatio": {
+        "n": 1211,
+        "relativeRangePct": 0.00011,
+        "median": 0.55536655,
+        "maxDeviationPct": 7e-05
+      },
+      "factorEventCount": 7,
+      "qfqRawFactorChangeCount": 7,
+      "factorEventMatchedJumpCount": 7,
+      "unmatchedFactorJumps": [],
+      "factorChanges": [
+        {
+          "date": "2022-06-08",
+          "factorBefore": 0.625833,
+          "factorAfter": 0.643842,
+          "changePct": 2.8776
+        },
+        {
+          "date": "2023-06-05",
+          "factorBefore": 0.643842,
+          "factorAfter": 0.667513,
+          "changePct": 3.6765
+        },
+        {
+          "date": "2024-05-29",
+          "factorBefore": 0.667513,
+          "factorAfter": 0.756113,
+          "changePct": 13.2731
+        },
+        {
+          "date": "2025-06-05",
+          "factorBefore": 0.756113,
+          "factorAfter": 0.858001,
+          "changePct": 13.4752
+        },
+        {
+          "date": "2025-09-08",
+          "factorBefore": 0.858001,
+          "factorAfter": 0.875346,
+          "changePct": 2.0216
+        },
+        {
+          "date": "2026-06-09",
+          "factorBefore": 0.875346,
+          "factorAfter": 0.979719,
+          "changePct": 11.9236
+        },
+        {
+          "date": "2026-11-13",
+          "factorBefore": 0.979719,
+          "factorAfter": 1.0,
+          "changePct": 2.0701
+        }
+      ],
+      "invalidOHLCAcrossSeries": 0,
+      "adjustmentCrossCheck": "PASS"
+    },
+    {
+      "code": "600157",
+      "name": "永泰能源",
+      "dates": {
+        "storedQfq": 2184,
+        "hfq": 1211,
+        "storedRaw": 1211,
+        "common": 1211
+      },
+      "qfqHfqRatio": {
+        "n": 1211,
+        "relativeRangePct": 2e-05,
+        "median": 0.02407895,
+        "maxDeviationPct": 2e-05
+      },
+      "factorEventCount": 2,
+      "qfqRawFactorChangeCount": 1,
+      "factorEventMatchedJumpCount": 1,
+      "unmatchedFactorJumps": [],
+      "factorChanges": [
+        {
+          "date": "2024-11-15",
+          "factorBefore": 0.993671,
+          "factorAfter": 1.0,
+          "changePct": 0.6369
+        }
+      ],
+      "invalidOHLCAcrossSeries": 0,
+      "adjustmentCrossCheck": "PASS"
+    },
+    {
+      "code": "001872",
+      "name": "招商港口",
+      "dates": {
+        "storedQfq": 2184,
+        "hfq": 1211,
+        "storedRaw": 1211,
+        "common": 1211
+      },
+      "qfqHfqRatio": {
+        "n": 1211,
+        "relativeRangePct": 9e-05,
+        "median": 0.22746808,
+        "maxDeviationPct": 5e-05
+      },
+      "factorEventCount": 6,
+      "qfqRawFactorChangeCount": 6,
+      "factorEventMatchedJumpCount": 6,
+      "unmatchedFactorJumps": [],
+      "factorChanges": [
+        {
+          "date": "2022-05-17",
+          "factorBefore": 0.849105,
+          "factorAfter": 0.873141,
+          "changePct": 2.8307
+        },
+        {
+          "date": "2023-06-28",
+          "factorBefore": 0.873141,
+          "factorAfter": 0.896377,
+          "changePct": 2.6612
+        },
+        {
+          "date": "2024-07-17",
+          "factorBefore": 0.896377,
+          "factorAfter": 0.921627,
+          "changePct": 2.8169
+        },
+        {
+          "date": "2025-06-25",
+          "factorBefore": 0.921627,
+          "factorAfter": 0.955456,
+          "changePct": 3.6706
+        },
+        {
+          "date": "2026-07-15",
+          "factorBefore": 0.955456,
+          "factorAfter": 0.992029,
+          "changePct": 3.8278
+        },
+        {
+          "date": "2026-11-06",
+          "factorBefore": 0.992029,
+          "factorAfter": 1.0,
+          "changePct": 0.8035
+        }
+      ],
+      "invalidOHLCAcrossSeries": 0,
+      "adjustmentCrossCheck": "PASS"
+    },
+    {
+      "code": "601101",
+      "name": "昊华能源",
+      "dates": {
+        "storedQfq": 2184,
+        "hfq": 1211,
+        "storedRaw": 1211,
+        "common": 1211
+      },
+      "qfqHfqRatio": {
+        "n": 1211,
+        "relativeRangePct": 0.00012,
+        "median": 0.20337441,
+        "maxDeviationPct": 7e-05
+      },
+      "factorEventCount": 6,
+      "qfqRawFactorChangeCount": 6,
+      "factorEventMatchedJumpCount": 6,
+      "unmatchedFactorJumps": [],
+      "factorChanges": [
+        {
+          "date": "2022-07-01",
+          "factorBefore": 0.655079,
+          "factorAfter": 0.829927,
+          "changePct": 26.6911
+        },
+        {
+          "date": "2023-06-19",
+          "factorBefore": 0.829927,
+          "factorAfter": 0.878662,
+          "changePct": 5.8722
+        },
+        {
+          "date": "2024-06-26",
+          "factorBefore": 0.878662,
+          "factorAfter": 0.912457,
+          "changePct": 3.8462
+        },
+        {
+          "date": "2025-07-11",
+          "factorBefore": 0.912457,
+          "factorAfter": 0.971161,
+          "changePct": 6.4336
+        },
+        {
+          "date": "2026-06-11",
+          "factorBefore": 0.971161,
+          "factorAfter": 0.990756,
+          "changePct": 2.0177
+        },
+        {
+          "date": "2026-10-16",
+          "factorBefore": 0.990756,
+          "factorAfter": 1.0,
+          "changePct": 0.933
+        }
+      ],
+      "invalidOHLCAcrossSeries": 0,
+      "adjustmentCrossCheck": "PASS"
+    },
+    {
+      "code": "002423",
+      "name": "中粮资本",
+      "dates": {
+        "storedQfq": 2184,
+        "hfq": 1211,
+        "storedRaw": 1211,
+        "common": 1211
+      },
+      "qfqHfqRatio": {
+        "n": 1211,
+        "relativeRangePct": 0.00013,
+        "median": 0.89593728,
+        "maxDeviationPct": 8e-05
+      },
+      "factorEventCount": 5,
+      "qfqRawFactorChangeCount": 5,
+      "factorEventMatchedJumpCount": 5,
+      "unmatchedFactorJumps": [],
+      "factorChanges": [
+        {
+          "date": "2022-07-11",
+          "factorBefore": 0.918808,
+          "factorAfter": 0.94441,
+          "changePct": 2.7864
+        },
+        {
+          "date": "2023-07-11",
+          "factorBefore": 0.94441,
+          "factorAfter": 0.953998,
+          "changePct": 1.0152
+        },
+        {
+          "date": "2024-07-11",
+          "factorBefore": 0.953998,
+          "factorAfter": 0.971104,
+          "changePct": 1.7931
+        },
+        {
+          "date": "2025-07-11",
+          "factorBefore": 0.971104,
+          "factorAfter": 0.982974,
+          "changePct": 1.2223
+        },
+        {
+          "date": "2026-07-10",
+          "factorBefore": 0.982974,
+          "factorAfter": 1.0,
+          "changePct": 1.7321
+        }
+      ],
+      "invalidOHLCAcrossSeries": 0,
+      "adjustmentCrossCheck": "PASS"
+    },
+    {
+      "code": "600901",
+      "name": "江苏金租",
+      "dates": {
+        "storedQfq": 2147,
+        "hfq": 1211,
+        "storedRaw": 1211,
+        "common": 1211
+      },
+      "qfqHfqRatio": {
+        "n": 1211,
+        "relativeRangePct": 0.00013,
+        "median": 0.45855426,
+        "maxDeviationPct": 7e-05
+      },
+      "factorEventCount": 7,
+      "qfqRawFactorChangeCount": 7,
+      "factorEventMatchedJumpCount": 7,
+      "unmatchedFactorJumps": [],
+      "factorChanges": [
+        {
+          "date": "2022-05-30",
+          "factorBefore": 0.528906,
+          "factorAfter": 0.567074,
+          "changePct": 7.2164
+        },
+        {
+          "date": "2023-06-29",
+          "factorBefore": 0.567074,
+          "factorAfter": 0.841687,
+          "changePct": 48.4263
+        },
+        {
+          "date": "2024-06-14",
+          "factorBefore": 0.841687,
+          "factorAfter": 0.896542,
+          "changePct": 6.5173
+        },
+        {
+          "date": "2025-06-13",
+          "factorBefore": 0.896542,
+          "factorAfter": 0.936819,
+          "changePct": 4.4925
+        },
+        {
+          "date": "2025-12-12",
+          "factorBefore": 0.936819,
+          "factorAfter": 0.957496,
+          "changePct": 2.2071
+        },
+        {
+          "date": "2026-06-15",
+          "factorBefore": 0.957496,
+          "factorAfter": 0.9825,
+          "changePct": 2.6114
+        },
+        {
+          "date": "2026-12-11",
+          "factorBefore": 0.9825,
+          "factorAfter": 1.0,
+          "changePct": 1.7812
+        }
+      ],
+      "invalidOHLCAcrossSeries": 0,
+      "adjustmentCrossCheck": "PASS"
+    },
+    {
+      "code": "600575",
+      "name": "淮河能源",
+      "dates": {
+        "storedQfq": 2184,
+        "hfq": 1211,
+        "storedRaw": 1211,
+        "common": 1211
+      },
+      "qfqHfqRatio": {
+        "n": 1211,
+        "relativeRangePct": 6e-05,
+        "median": 0.06516756,
+        "maxDeviationPct": 4e-05
+      },
+      "factorEventCount": 2,
+      "qfqRawFactorChangeCount": 2,
+      "factorEventMatchedJumpCount": 2,
+      "unmatchedFactorJumps": [],
+      "factorChanges": [
+        {
+          "date": "2024-06-18",
+          "factorBefore": 0.922459,
+          "factorAfter": 0.951899,
+          "changePct": 3.1915
+        },
+        {
+          "date": "2026-06-09",
+          "factorBefore": 0.951899,
+          "factorAfter": 1.0,
+          "changePct": 5.0532
+        }
+      ],
+      "invalidOHLCAcrossSeries": 0,
+      "adjustmentCrossCheck": "PASS"
+    },
+    {
+      "code": "601156",
+      "name": "东航物流",
+      "dates": {
+        "storedQfq": 1351,
+        "hfq": 1211,
+        "storedRaw": 1211,
+        "common": 1211
+      },
+      "qfqHfqRatio": {
+        "n": 1211,
+        "relativeRangePct": 7e-05,
+        "median": 0.86587,
+        "maxDeviationPct": 4e-05
+      },
+      "factorEventCount": 5,
+      "qfqRawFactorChangeCount": 5,
+      "factorEventMatchedJumpCount": 5,
+      "unmatchedFactorJumps": [],
+      "factorChanges": [
+        {
+          "date": "2022-05-27",
+          "factorBefore": 0.86587,
+          "factorAfter": 0.892855,
+          "changePct": 3.1165
+        },
+        {
+          "date": "2023-05-31",
+          "factorBefore": 0.892855,
+          "factorAfter": 0.915986,
+          "changePct": 2.5907
+        },
+        {
+          "date": "2024-10-25",
+          "factorBefore": 0.915986,
+          "factorAfter": 0.937506,
+          "changePct": 2.3494
+        },
+        {
+          "date": "2025-06-20",
+          "factorBefore": 0.937506,
+          "factorAfter": 0.958813,
+          "changePct": 2.2727
+        },
+        {
+          "date": "2026-07-16",
+          "factorBefore": 0.958813,
+          "factorAfter": 1.0,
+          "changePct": 4.2956
+        }
+      ],
+      "invalidOHLCAcrossSeries": 0,
+      "adjustmentCrossCheck": "PASS"
+    },
+    {
+      "code": "300072",
+      "name": "海新能科",
+      "dates": {
+        "storedQfq": 2184,
+        "hfq": 1211,
+        "storedRaw": 1211,
+        "common": 1211
+      },
+      "qfqHfqRatio": {
+        "n": 1211,
+        "relativeRangePct": 0.0,
+        "median": 0.04901275,
+        "maxDeviationPct": 0.0
+      },
+      "factorEventCount": 0,
+      "qfqRawFactorChangeCount": 0,
+      "factorEventMatchedJumpCount": 0,
+      "unmatchedFactorJumps": [],
+      "factorChanges": [],
+      "invalidOHLCAcrossSeries": 0,
+      "adjustmentCrossCheck": "PASS"
+    },
+    {
+      "code": "601860",
+      "name": "紫金银行",
+      "dates": {
+        "storedQfq": 1940,
+        "hfq": 1211,
+        "storedRaw": 1211,
+        "common": 1211
+      },
+      "qfqHfqRatio": {
+        "n": 1211,
+        "relativeRangePct": 0.0001,
+        "median": 0.76430175,
+        "maxDeviationPct": 6e-05
+      },
+      "factorEventCount": 8,
+      "qfqRawFactorChangeCount": 8,
+      "factorEventMatchedJumpCount": 8,
+      "unmatchedFactorJumps": [],
+      "factorChanges": [
+        {
+          "date": "2022-06-13",
+          "factorBefore": 0.815508,
+          "factorAfter": 0.843532,
+          "changePct": 3.4364
+        },
+        {
+          "date": "2023-06-16",
+          "factorBefore": 0.843532,
+          "factorAfter": 0.876742,
+          "changePct": 3.937
+        },
+        {
+          "date": "2024-06-06",
+          "factorBefore": 0.876742,
+          "factorAfter": 0.911396,
+          "changePct": 3.9526
+        },
+        {
+          "date": "2025-01-22",
+          "factorBefore": 0.911396,
+          "factorAfter": 0.928274,
+          "changePct": 1.8519
+        },
+        {
+          "date": "2025-06-06",
+          "factorBefore": 0.928274,
+          "factorAfter": 0.944278,
+          "changePct": 1.7241
+        },
+        {
+          "date": "2026-02-05",
+          "factorBefore": 0.944278,
+          "factorAfter": 0.961447,
+          "changePct": 1.8182
+        },
+        {
+          "date": "2026-06-09",
+          "factorBefore": 0.961447,
+          "factorAfter": 0.98008,
+          "changePct": 1.938
+        },
+        {
+          "date": "2026-12-10",
+          "factorBefore": 0.98008,
+          "factorAfter": 1.0,
+          "changePct": 2.0325
+        }
+      ],
+      "invalidOHLCAcrossSeries": 0,
+      "adjustmentCrossCheck": "PASS"
+    },
+    {
+      "code": "600995",
+      "name": "南网储能",
+      "dates": {
+        "storedQfq": 2184,
+        "hfq": 1211,
+        "storedRaw": 1211,
+        "common": 1211
+      },
+      "qfqHfqRatio": {
+        "n": 1211,
+        "relativeRangePct": 0.0001,
+        "median": 0.13887638,
+        "maxDeviationPct": 8e-05
+      },
+      "factorEventCount": 8,
+      "qfqRawFactorChangeCount": 8,
+      "factorEventMatchedJumpCount": 8,
+      "unmatchedFactorJumps": [],
+      "factorChanges": [
+        {
+          "date": "2022-06-16",
+          "factorBefore": 0.958478,
+          "factorAfter": 0.959126,
+          "changePct": 0.0676
+        },
+        {
+          "date": "2023-05-26",
+          "factorBefore": 0.959126,
+          "factorAfter": 0.962138,
+          "changePct": 0.314
+        },
+        {
+          "date": "2024-05-24",
+          "factorBefore": 0.962138,
+          "factorAfter": 0.97124,
+          "changePct": 0.946
+        },
+        {
+          "date": "2024-12-06",
+          "factorBefore": 0.97124,
+          "factorAfter": 0.974987,
+          "changePct": 0.3858
+        },
+        {
+          "date": "2025-05-22",
+          "factorBefore": 0.974987,
+          "factorAfter": 0.981922,
+          "changePct": 0.7113
+        },
+        {
+          "date": "2025-09-25",
+          "factorBefore": 0.981922,
+          "factorAfter": 0.985875,
+          "changePct": 0.4026
+        },
+        {
+          "date": "2026-05-28",
+          "factorBefore": 0.985875,
+          "factorAfter": 0.994224,
+          "changePct": 0.8469
+        },
+        {
+          "date": "2026-09-23",
+          "factorBefore": 0.994224,
+          "factorAfter": 1.0,
+          "changePct": 0.581
+        }
+      ],
+      "invalidOHLCAcrossSeries": 0,
+      "adjustmentCrossCheck": "PASS"
+    },
+    {
+      "code": "600798",
+      "name": "宁波海运",
+      "dates": {
+        "storedQfq": 2184,
+        "hfq": 1211,
+        "storedRaw": 1211,
+        "common": 1211
+      },
+      "qfqHfqRatio": {
+        "n": 1211,
+        "relativeRangePct": 8e-05,
+        "median": 0.14801953,
+        "maxDeviationPct": 4e-05
+      },
+      "factorEventCount": 5,
+      "qfqRawFactorChangeCount": 5,
+      "factorEventMatchedJumpCount": 5,
+      "unmatchedFactorJumps": [],
+      "factorChanges": [
+        {
+          "date": "2022-07-15",
+          "factorBefore": 0.950774,
+          "factorAfter": 0.970128,
+          "changePct": 2.0356
+        },
+        {
+          "date": "2023-07-13",
+          "factorBefore": 0.970128,
+          "factorAfter": 0.978515,
+          "changePct": 0.8645
+        },
+        {
+          "date": "2024-06-21",
+          "factorBefore": 0.978515,
+          "factorAfter": 0.989037,
+          "changePct": 1.0753
+        },
+        {
+          "date": "2025-07-10",
+          "factorBefore": 0.989037,
+          "factorAfter": 0.993443,
+          "changePct": 0.4455
+        },
+        {
+          "date": "2026-07-09",
+          "factorBefore": 0.993443,
+          "factorAfter": 1.0,
+          "changePct": 0.66
+        }
+      ],
+      "invalidOHLCAcrossSeries": 0,
+      "adjustmentCrossCheck": "PASS"
+    },
+    {
+      "code": "600997",
+      "name": "开滦股份",
+      "dates": {
+        "storedQfq": 2184,
+        "hfq": 1211,
+        "storedRaw": 1211,
+        "common": 1211
+      },
+      "qfqHfqRatio": {
+        "n": 1211,
+        "relativeRangePct": 0.0001,
+        "median": 0.25226611,
+        "maxDeviationPct": 7e-05
+      },
+      "factorEventCount": 5,
+      "qfqRawFactorChangeCount": 5,
+      "factorEventMatchedJumpCount": 5,
+      "unmatchedFactorJumps": [],
+      "factorChanges": [
+        {
+          "date": "2022-06-02",
+          "factorBefore": 0.792284,
+          "factorAfter": 0.839987,
+          "changePct": 6.0209
+        },
+        {
+          "date": "2023-05-18",
+          "factorBefore": 0.839987,
+          "factorAfter": 0.915056,
+          "changePct": 8.9369
+        },
+        {
+          "date": "2024-05-17",
+          "factorBefore": 0.915056,
+          "factorAfter": 0.954943,
+          "changePct": 4.359
+        },
+        {
+          "date": "2025-05-15",
+          "factorBefore": 0.954943,
+          "factorAfter": 0.996324,
+          "changePct": 4.3333
+        },
+        {
+          "date": "2026-05-21",
+          "factorBefore": 0.996324,
+          "factorAfter": 1.0,
+          "changePct": 0.369
+        }
+      ],
+      "invalidOHLCAcrossSeries": 0,
+      "adjustmentCrossCheck": "PASS"
+    },
+    {
+      "code": "601166",
+      "name": "兴业银行",
+      "dates": {
+        "storedQfq": 2184,
+        "hfq": 1211,
+        "storedRaw": 1211,
+        "common": 1211
+      },
+      "qfqHfqRatio": {
+        "n": 1211,
+        "relativeRangePct": 9e-05,
+        "median": 0.16703864,
+        "maxDeviationPct": 8e-05
+      },
+      "factorEventCount": 6,
+      "qfqRawFactorChangeCount": 6,
+      "factorEventMatchedJumpCount": 6,
+      "unmatchedFactorJumps": [],
+      "factorChanges": [
+        {
+          "date": "2022-06-16",
+          "factorBefore": 0.750116,
+          "factorAfter": 0.789355,
+          "changePct": 5.2311
+        },
+        {
+          "date": "2023-06-19",
+          "factorBefore": 0.789355,
+          "factorAfter": 0.848806,
+          "changePct": 7.5316
+        },
+        {
+          "date": "2024-07-09",
+          "factorBefore": 0.848806,
+          "factorAfter": 0.903163,
+          "changePct": 6.4039
+        },
+        {
+          "date": "2025-06-20",
+          "factorBefore": 0.903163,
+          "factorAfter": 0.945263,
+          "changePct": 4.6614
+        },
+        {
+          "date": "2026-02-06",
+          "factorBefore": 0.945263,
+          "factorAfter": 0.97339,
+          "changePct": 2.9756
+        },
+        {
+          "date": "2026-06-12",
+          "factorBefore": 0.97339,
+          "factorAfter": 1.0,
+          "changePct": 2.7337
+        }
+      ],
+      "invalidOHLCAcrossSeries": 0,
+      "adjustmentCrossCheck": "PASS"
+    },
+    {
+      "code": "600236",
+      "name": "桂冠电力",
+      "dates": {
+        "storedQfq": 2184,
+        "hfq": 1211,
+        "storedRaw": 1211,
+        "common": 1211
+      },
+      "qfqHfqRatio": {
+        "n": 1211,
+        "relativeRangePct": 0.00011,
+        "median": 0.14453741,
+        "maxDeviationPct": 7e-05
+      },
+      "factorEventCount": 10,
+      "qfqRawFactorChangeCount": 9,
+      "factorEventMatchedJumpCount": 9,
+      "unmatchedFactorJumps": [],
+      "factorChanges": [
+        {
+          "date": "2022-06-21",
+          "factorBefore": 0.848876,
+          "factorAfter": 0.869992,
+          "changePct": 2.4875
+        },
+        {
+          "date": "2023-06-20",
+          "factorBefore": 0.869992,
+          "factorAfter": 0.902214,
+          "changePct": 3.7037
+        },
+        {
+          "date": "2023-11-29",
+          "factorBefore": 0.902214,
+          "factorAfter": 0.915242,
+          "changePct": 1.444
+        },
+        {
+          "date": "2024-07-12",
+          "factorBefore": 0.915242,
+          "factorAfter": 0.928988,
+          "changePct": 1.5019
+        },
+        {
+          "date": "2024-10-22",
+          "factorBefore": 0.928988,
+          "factorAfter": 0.941151,
+          "changePct": 1.3093
+        },
+        {
+          "date": "2025-07-11",
+          "factorBefore": 0.941151,
+          "factorAfter": 0.957262,
+          "changePct": 1.7118
+        },
+        {
+          "date": "2025-10-17",
+          "factorBefore": 0.957262,
+          "factorAfter": 0.963975,
+          "changePct": 0.7013
+        },
+        {
+          "date": "2026-06-16",
+          "factorBefore": 0.963975,
+          "factorAfter": 0.98768,
+          "changePct": 2.4591
+        },
+        {
+          "date": "2026-09-21",
+          "factorBefore": 0.98768,
+          "factorAfter": 1.0,
+          "changePct": 1.2474
+        }
+      ],
+      "invalidOHLCAcrossSeries": 0,
+      "adjustmentCrossCheck": "PASS"
+    },
+    {
+      "code": "002320",
+      "name": "海峡股份",
+      "dates": {
+        "storedQfq": 2184,
+        "hfq": 1211,
+        "storedRaw": 1211,
+        "common": 1211
+      },
+      "qfqHfqRatio": {
+        "n": 1211,
+        "relativeRangePct": 7e-05,
+        "median": 0.07021311,
+        "maxDeviationPct": 4e-05
+      },
+      "factorEventCount": 5,
+      "qfqRawFactorChangeCount": 5,
+      "factorEventMatchedJumpCount": 5,
+      "unmatchedFactorJumps": [],
+      "factorChanges": [
+        {
+          "date": "2022-05-23",
+          "factorBefore": 0.944687,
+          "factorAfter": 0.962647,
+          "changePct": 1.9012
+        },
+        {
+          "date": "2023-06-12",
+          "factorBefore": 0.962647,
+          "factorAfter": 0.968808,
+          "changePct": 0.64
+        },
+        {
+          "date": "2024-06-14",
+          "factorBefore": 0.968808,
+          "factorAfter": 0.988479,
+          "changePct": 2.0304
+        },
+        {
+          "date": "2025-04-29",
+          "factorBefore": 0.988479,
+          "factorAfter": 0.995204,
+          "changePct": 0.6803
+        },
+        {
+          "date": "2026-04-29",
+          "factorBefore": 0.995204,
+          "factorAfter": 1.0,
+          "changePct": 0.4819
+        }
+      ],
+      "invalidOHLCAcrossSeries": 0,
+      "adjustmentCrossCheck": "PASS"
+    },
+    {
+      "code": "600121",
+      "name": "郑州煤电",
+      "dates": {
+        "storedQfq": 2184,
+        "hfq": 1211,
+        "storedRaw": 1211,
+        "common": 1211
+      },
+      "qfqHfqRatio": {
+        "n": 1211,
+        "relativeRangePct": 0.0,
+        "median": 0.27901646,
+        "maxDeviationPct": 0.0
+      },
+      "factorEventCount": 0,
+      "qfqRawFactorChangeCount": 0,
+      "factorEventMatchedJumpCount": 0,
+      "unmatchedFactorJumps": [],
+      "factorChanges": [],
+      "invalidOHLCAcrossSeries": 0,
+      "adjustmentCrossCheck": "PASS"
+    },
+    {
+      "code": "601838",
+      "name": "成都银行",
+      "dates": {
+        "storedQfq": 2163,
+        "hfq": 1211,
+        "storedRaw": 1211,
+        "common": 1211
+      },
+      "qfqHfqRatio": {
+        "n": 1211,
+        "relativeRangePct": 0.0001,
+        "median": 0.65425234,
+        "maxDeviationPct": 6e-05
+      },
+      "factorEventCount": 7,
+      "qfqRawFactorChangeCount": 6,
+      "factorEventMatchedJumpCount": 6,
+      "unmatchedFactorJumps": [],
+      "factorChanges": [
+        {
+          "date": "2022-06-29",
+          "factorBefore": 0.757079,
+          "factorAfter": 0.786926,
+          "changePct": 3.9424
+        },
+        {
+          "date": "2023-07-26",
+          "factorBefore": 0.786926,
+          "factorAfter": 0.834228,
+          "changePct": 6.011
+        },
+        {
+          "date": "2024-07-05",
+          "factorBefore": 0.834228,
+          "factorAfter": 0.885653,
+          "changePct": 6.1644
+        },
+        {
+          "date": "2025-07-28",
+          "factorBefore": 0.885653,
+          "factorAfter": 0.928054,
+          "changePct": 4.7875
+        },
+        {
+          "date": "2026-07-13",
+          "factorBefore": 0.928054,
+          "factorAfter": 0.975277,
+          "changePct": 5.0884
+        },
+        {
+          "date": "2026-09-18",
+          "factorBefore": 0.975277,
+          "factorAfter": 1.0,
+          "changePct": 2.535
+        }
+      ],
+      "invalidOHLCAcrossSeries": 0,
+      "adjustmentCrossCheck": "PASS"
+    },
+    {
+      "code": "600777",
+      "name": "新潮能源",
+      "dates": {
+        "storedQfq": 2184,
+        "hfq": 1211,
+        "storedRaw": 1211,
+        "common": 1211
+      },
+      "qfqHfqRatio": {
+        "n": 1211,
+        "relativeRangePct": 1e-05,
+        "median": 0.03782186,
+        "maxDeviationPct": 1e-05
+      },
+      "factorEventCount": 1,
+      "qfqRawFactorChangeCount": 1,
+      "factorEventMatchedJumpCount": 1,
+      "unmatchedFactorJumps": [],
+      "factorChanges": [
+        {
+          "date": "2026-09-30",
+          "factorBefore": 0.9975,
+          "factorAfter": 1.0,
+          "changePct": 0.2506
+        }
+      ],
+      "invalidOHLCAcrossSeries": 0,
+      "adjustmentCrossCheck": "PASS"
+    },
+    {
+      "code": "603569",
+      "name": "长久物流",
+      "dates": {
+        "storedQfq": 2184,
+        "hfq": 1211,
+        "storedRaw": 1211,
+        "common": 1211
+      },
+      "qfqHfqRatio": {
+        "n": 1211,
+        "relativeRangePct": 6e-05,
+        "median": 0.57495218,
+        "maxDeviationPct": 6e-05
+      },
+      "factorEventCount": 4,
+      "qfqRawFactorChangeCount": 4,
+      "factorEventMatchedJumpCount": 4,
+      "unmatchedFactorJumps": [],
+      "factorChanges": [
+        {
+          "date": "2024-05-31",
+          "factorBefore": 0.897908,
+          "factorAfter": 0.905874,
+          "changePct": 0.8872
+        },
+        {
+          "date": "2025-06-11",
+          "factorBefore": 0.905874,
+          "factorAfter": 0.911543,
+          "changePct": 0.6258
+        },
+        {
+          "date": "2025-10-22",
+          "factorBefore": 0.911543,
+          "factorAfter": 0.945425,
+          "changePct": 3.717
+        },
+        {
+          "date": "2026-06-15",
+          "factorBefore": 0.945425,
+          "factorAfter": 1.0,
+          "changePct": 5.7725
+        }
+      ],
+      "invalidOHLCAcrossSeries": 0,
+      "adjustmentCrossCheck": "PASS"
+    },
+    {
+      "code": "600758",
+      "name": "辽宁能源",
+      "dates": {
+        "storedQfq": 2184,
+        "hfq": 1211,
+        "storedRaw": 1211,
+        "common": 1211
+      },
+      "qfqHfqRatio": {
+        "n": 1211,
+        "relativeRangePct": 4e-05,
+        "median": 0.35733442,
+        "maxDeviationPct": 4e-05
+      },
+      "factorEventCount": 3,
+      "qfqRawFactorChangeCount": 3,
+      "factorEventMatchedJumpCount": 3,
+      "unmatchedFactorJumps": [],
+      "factorChanges": [
+        {
+          "date": "2023-08-30",
+          "factorBefore": 0.973602,
+          "factorAfter": 0.987062,
+          "changePct": 1.3825
+        },
+        {
+          "date": "2024-12-20",
+          "factorBefore": 0.987062,
+          "factorAfter": 0.9925,
+          "changePct": 0.5509
+        },
+        {
+          "date": "2025-08-07",
+          "factorBefore": 0.9925,
+          "factorAfter": 1.0,
+          "changePct": 0.7557
+        }
+      ],
+      "invalidOHLCAcrossSeries": 0,
+      "adjustmentCrossCheck": "PASS"
+    },
+    {
+      "code": "600318",
+      "name": "新力金融",
+      "dates": {
+        "storedQfq": 2184,
+        "hfq": 1211,
+        "storedRaw": 1211,
+        "common": 1211
+      },
+      "qfqHfqRatio": {
+        "n": 1211,
+        "relativeRangePct": 3e-05,
+        "median": 0.39342332,
+        "maxDeviationPct": 3e-05
+      },
+      "factorEventCount": 2,
+      "qfqRawFactorChangeCount": 2,
+      "factorEventMatchedJumpCount": 2,
+      "unmatchedFactorJumps": [],
+      "factorChanges": [
+        {
+          "date": "2025-08-08",
+          "factorBefore": 0.994822,
+          "factorAfter": 0.99686,
+          "changePct": 0.2049
+        },
+        {
+          "date": "2026-06-15",
+          "factorBefore": 0.99686,
+          "factorAfter": 1.0,
+          "changePct": 0.315
+        }
+      ],
+      "invalidOHLCAcrossSeries": 0,
+      "adjustmentCrossCheck": "PASS"
+    },
+    {
+      "code": "002256",
+      "name": "兆新股份",
+      "dates": {
+        "storedQfq": 2184,
+        "hfq": 1211,
+        "storedRaw": 1211,
+        "common": 1211
+      },
+      "qfqHfqRatio": {
+        "n": 1211,
+        "relativeRangePct": 0.0,
+        "median": 0.06567742,
+        "maxDeviationPct": 0.0
+      },
+      "factorEventCount": 0,
+      "qfqRawFactorChangeCount": 0,
+      "factorEventMatchedJumpCount": 0,
+      "unmatchedFactorJumps": [],
+      "factorChanges": [],
+      "invalidOHLCAcrossSeries": 0,
+      "adjustmentCrossCheck": "PASS"
+    },
+    {
+      "code": "000582",
+      "name": "北部湾港",
+      "dates": {
+        "storedQfq": 2184,
+        "hfq": 1211,
+        "storedRaw": 1211,
+        "common": 1211
+      },
+      "qfqHfqRatio": {
+        "n": 1211,
+        "relativeRangePct": 0.00011,
+        "median": 0.23480831,
+        "maxDeviationPct": 7e-05
+      },
+      "factorEventCount": 8,
+      "qfqRawFactorChangeCount": 8,
+      "factorEventMatchedJumpCount": 8,
+      "unmatchedFactorJumps": [],
+      "factorChanges": [
+        {
+          "date": "2022-05-20",
+          "factorBefore": 0.8869,
+          "factorAfter": 0.908271,
+          "changePct": 2.4096
+        },
+        {
+          "date": "2023-05-17",
+          "factorBefore": 0.908271,
+          "factorAfter": 0.926941,
+          "changePct": 2.0556
+        },
+        {
+          "date": "2024-06-06",
+          "factorBefore": 0.926941,
+          "factorAfter": 0.951143,
+          "changePct": 2.611
+        },
+        {
+          "date": "2024-11-22",
+          "factorBefore": 0.951143,
+          "factorAfter": 0.96972,
+          "changePct": 1.9531
+        },
+        {
+          "date": "2025-05-28",
+          "factorBefore": 0.96972,
+          "factorAfter": 0.975236,
+          "changePct": 0.5688
+        },
+        {
+          "date": "2025-10-22",
+          "factorBefore": 0.975236,
+          "factorAfter": 0.984072,
+          "changePct": 0.906
+        },
+        {
+          "date": "2026-05-27",
+          "factorBefore": 0.984072,
+          "factorAfter": 0.99005,
+          "changePct": 0.6075
+        },
+        {
+          "date": "2026-11-20",
+          "factorBefore": 0.99005,
+          "factorAfter": 1.0,
+          "changePct": 1.005
+        }
+      ],
+      "invalidOHLCAcrossSeries": 0,
+      "adjustmentCrossCheck": "PASS"
+    },
+    {
+      "code": "600688",
+      "name": "上海石化",
+      "dates": {
+        "storedQfq": 2184,
+        "hfq": 1211,
+        "storedRaw": 1211,
+        "common": 1211
+      },
+      "qfqHfqRatio": {
+        "n": 1211,
+        "relativeRangePct": 5e-05,
+        "median": 0.35259043,
+        "maxDeviationPct": 3e-05
+      },
+      "factorEventCount": 2,
+      "qfqRawFactorChangeCount": 2,
+      "factorEventMatchedJumpCount": 2,
+      "unmatchedFactorJumps": [],
+      "factorChanges": [
+        {
+          "date": "2022-07-28",
+          "factorBefore": 0.96151,
+          "factorAfter": 0.993243,
+          "changePct": 3.3003
+        },
+        {
+          "date": "2025-07-24",
+          "factorBefore": 0.993243,
+          "factorAfter": 1.0,
+          "changePct": 0.6803
+        }
+      ],
+      "invalidOHLCAcrossSeries": 0,
+      "adjustmentCrossCheck": "PASS"
+    },
+    {
+      "code": "600310",
+      "name": "广西能源",
+      "dates": {
+        "storedQfq": 2184,
+        "hfq": 1211,
+        "storedRaw": 1211,
+        "common": 1211
+      },
+      "qfqHfqRatio": {
+        "n": 1211,
+        "relativeRangePct": 5e-05,
+        "median": 0.12623253,
+        "maxDeviationPct": 3e-05
+      },
+      "factorEventCount": 4,
+      "qfqRawFactorChangeCount": 4,
+      "factorEventMatchedJumpCount": 4,
+      "unmatchedFactorJumps": [],
+      "factorChanges": [
+        {
+          "date": "2022-05-23",
+          "factorBefore": 0.812464,
+          "factorAfter": 0.979443,
+          "changePct": 20.5522
+        },
+        {
+          "date": "2024-06-17",
+          "factorBefore": 0.979443,
+          "factorAfter": 0.987196,
+          "changePct": 0.7916
+        },
+        {
+          "date": "2025-06-12",
+          "factorBefore": 0.987196,
+          "factorAfter": 0.994264,
+          "changePct": 0.716
+        },
+        {
+          "date": "2026-06-09",
+          "factorBefore": 0.994264,
+          "factorAfter": 1.0,
+          "changePct": 0.5769
+        }
+      ],
+      "invalidOHLCAcrossSeries": 0,
+      "adjustmentCrossCheck": "PASS"
+    },
+    {
+      "code": "600650",
+      "name": "锦江在线",
+      "dates": {
+        "storedQfq": 2184,
+        "hfq": 1211,
+        "storedRaw": 1211,
+        "common": 1211
+      },
+      "qfqHfqRatio": {
+        "n": 1211,
+        "relativeRangePct": 9e-05,
+        "median": 0.28307666,
+        "maxDeviationPct": 8e-05
+      },
+      "factorEventCount": 6,
+      "qfqRawFactorChangeCount": 6,
+      "factorEventMatchedJumpCount": 6,
+      "unmatchedFactorJumps": [],
+      "factorChanges": [
+        {
+          "date": "2022-08-03",
+          "factorBefore": 0.940513,
+          "factorAfter": 0.946949,
+          "changePct": 0.6843
+        },
+        {
+          "date": "2023-08-07",
+          "factorBefore": 0.946949,
+          "factorAfter": 0.975,
+          "changePct": 2.9623
+        },
+        {
+          "date": "2024-08-02",
+          "factorBefore": 0.975,
+          "factorAfter": 0.980672,
+          "changePct": 0.5817
+        },
+        {
+          "date": "2025-08-06",
+          "factorBefore": 0.980672,
+          "factorAfter": 0.987274,
+          "changePct": 0.6732
+        },
+        {
+          "date": "2026-07-24",
+          "factorBefore": 0.987274,
+          "factorAfter": 0.998037,
+          "changePct": 1.0902
+        },
+        {
+          "date": "2026-09-29",
+          "factorBefore": 0.998037,
+          "factorAfter": 1.0,
+          "changePct": 0.1967
+        }
+      ],
+      "invalidOHLCAcrossSeries": 0,
+      "adjustmentCrossCheck": "PASS"
+    },
+    {
+      "code": "601015",
+      "name": "陕西黑猫",
+      "dates": {
+        "storedQfq": 2184,
+        "hfq": 1211,
+        "storedRaw": 1211,
+        "common": 1211
+      },
+      "qfqHfqRatio": {
+        "n": 1211,
+        "relativeRangePct": 3e-05,
+        "median": 0.40580364,
+        "maxDeviationPct": 3e-05
+      },
+      "factorEventCount": 1,
+      "qfqRawFactorChangeCount": 1,
+      "factorEventMatchedJumpCount": 1,
+      "unmatchedFactorJumps": [],
+      "factorChanges": [
+        {
+          "date": "2023-06-16",
+          "factorBefore": 0.976471,
+          "factorAfter": 1.0,
+          "changePct": 2.4096
+        }
+      ],
+      "invalidOHLCAcrossSeries": 0,
+      "adjustmentCrossCheck": "PASS"
+    },
+    {
+      "code": "600021",
+      "name": "上海电力",
+      "dates": {
+        "storedQfq": 2184,
+        "hfq": 1211,
+        "storedRaw": 1211,
+        "common": 1211
+      },
+      "qfqHfqRatio": {
+        "n": 1211,
+        "relativeRangePct": 0.00013,
+        "median": 0.54616695,
+        "maxDeviationPct": 7e-05
+      },
+      "factorEventCount": 4,
+      "qfqRawFactorChangeCount": 4,
+      "factorEventMatchedJumpCount": 4,
+      "unmatchedFactorJumps": [],
+      "factorChanges": [
+        {
+          "date": "2023-05-26",
+          "factorBefore": 0.925234,
+          "factorAfter": 0.927774,
+          "changePct": 0.2745
+        },
+        {
+          "date": "2024-06-21",
+          "factorBefore": 0.927774,
+          "factorAfter": 0.947022,
+          "changePct": 2.0746
+        },
+        {
+          "date": "2025-05-30",
+          "factorBefore": 0.947022,
+          "factorAfter": 0.977019,
+          "changePct": 3.1675
+        },
+        {
+          "date": "2026-06-26",
+          "factorBefore": 0.977019,
+          "factorAfter": 1.0,
+          "changePct": 2.3522
+        }
+      ],
+      "invalidOHLCAcrossSeries": 0,
+      "adjustmentCrossCheck": "PASS"
+    },
+    {
+      "code": "600350",
+      "name": "山东高速",
+      "dates": {
+        "storedQfq": 2184,
+        "hfq": 1211,
+        "storedRaw": 1211,
+        "common": 1211
+      },
+      "qfqHfqRatio": {
+        "n": 1211,
+        "relativeRangePct": 9e-05,
+        "median": 0.40825609,
+        "maxDeviationPct": 5e-05
+      },
+      "factorEventCount": 5,
+      "qfqRawFactorChangeCount": 5,
+      "factorEventMatchedJumpCount": 5,
+      "unmatchedFactorJumps": [],
+      "factorChanges": [
+        {
+          "date": "2022-06-15",
+          "factorBefore": 0.772512,
+          "factorAfter": 0.829315,
+          "changePct": 7.353
+        },
+        {
+          "date": "2023-06-15",
+          "factorBefore": 0.829315,
+          "factorAfter": 0.880037,
+          "changePct": 6.1161
+        },
+        {
+          "date": "2024-06-25",
+          "factorBefore": 0.880037,
+          "factorAfter": 0.923116,
+          "changePct": 4.8951
+        },
+        {
+          "date": "2025-08-05",
+          "factorBefore": 0.923116,
+          "factorAfter": 0.962963,
+          "changePct": 4.3166
+        },
+        {
+          "date": "2026-06-18",
+          "factorBefore": 0.962963,
+          "factorAfter": 1.0,
+          "changePct": 3.8461
+        }
+      ],
+      "invalidOHLCAcrossSeries": 0,
+      "adjustmentCrossCheck": "PASS"
+    },
+    {
+      "code": "603798",
+      "name": "康普顿",
+      "dates": {
+        "storedQfq": 2184,
+        "hfq": 1211,
+        "storedRaw": 1211,
+        "common": 1211
+      },
+      "qfqHfqRatio": {
+        "n": 1211,
+        "relativeRangePct": 0.00012,
+        "median": 0.34979408,
+        "maxDeviationPct": 8e-05
+      },
+      "factorEventCount": 6,
+      "qfqRawFactorChangeCount": 6,
+      "factorEventMatchedJumpCount": 6,
+      "unmatchedFactorJumps": [],
+      "factorChanges": [
+        {
+          "date": "2022-06-16",
+          "factorBefore": 0.736438,
+          "factorAfter": 0.748198,
+          "changePct": 1.5969
+        },
+        {
+          "date": "2023-06-21",
+          "factorBefore": 0.748198,
+          "factorAfter": 0.975374,
+          "changePct": 30.3631
+        },
+        {
+          "date": "2024-06-21",
+          "factorBefore": 0.975374,
+          "factorAfter": 0.982291,
+          "changePct": 0.7092
+        },
+        {
+          "date": "2025-03-07",
+          "factorBefore": 0.982291,
+          "factorAfter": 0.989544,
+          "changePct": 0.7384
+        },
+        {
+          "date": "2025-06-20",
+          "factorBefore": 0.989544,
+          "factorAfter": 0.993369,
+          "changePct": 0.3865
+        },
+        {
+          "date": "2026-06-26",
+          "factorBefore": 0.993369,
+          "factorAfter": 1.0,
+          "changePct": 0.6675
+        }
+      ],
+      "invalidOHLCAcrossSeries": 0,
+      "adjustmentCrossCheck": "PASS"
+    },
+    {
+      "code": "600903",
+      "name": "贵州燃气",
+      "dates": {
+        "storedQfq": 2184,
+        "hfq": 1211,
+        "storedRaw": 1211,
+        "common": 1211
+      },
+      "qfqHfqRatio": {
+        "n": 1211,
+        "relativeRangePct": 8e-05,
+        "median": 0.6886837,
+        "maxDeviationPct": 4e-05
+      },
+      "factorEventCount": 7,
+      "qfqRawFactorChangeCount": 7,
+      "factorEventMatchedJumpCount": 7,
+      "unmatchedFactorJumps": [],
+      "factorChanges": [
+        {
+          "date": "2022-05-30",
+          "factorBefore": 0.978355,
+          "factorAfter": 0.985455,
+          "changePct": 0.7257
+        },
+        {
+          "date": "2024-06-07",
+          "factorBefore": 0.985455,
+          "factorAfter": 0.991392,
+          "changePct": 0.6025
+        },
+        {
+          "date": "2025-01-13",
+          "factorBefore": 0.991392,
+          "factorAfter": 0.992908,
+          "changePct": 0.1529
+        },
+        {
+          "date": "2025-06-16",
+          "factorBefore": 0.992908,
+          "factorAfter": 0.995765,
+          "changePct": 0.2877
+        },
+        {
+          "date": "2025-09-17",
+          "factorBefore": 0.995765,
+          "factorAfter": 0.997202,
+          "changePct": 0.1443
+        },
+        {
+          "date": "2026-06-15",
+          "factorBefore": 0.997202,
+          "factorAfter": 0.998339,
+          "changePct": 0.114
+        },
+        {
+          "date": "2026-10-23",
+          "factorBefore": 0.998339,
+          "factorAfter": 1.0,
+          "changePct": 0.1664
+        }
+      ],
+      "invalidOHLCAcrossSeries": 0,
+      "adjustmentCrossCheck": "PASS"
+    },
+    {
+      "code": "000886",
+      "name": "海南高速",
+      "dates": {
+        "storedQfq": 2184,
+        "hfq": 1211,
+        "storedRaw": 1211,
+        "common": 1211
+      },
+      "qfqHfqRatio": {
+        "n": 1211,
+        "relativeRangePct": 7e-05,
+        "median": 0.43920251,
+        "maxDeviationPct": 4e-05
+      },
+      "factorEventCount": 5,
+      "qfqRawFactorChangeCount": 4,
+      "factorEventMatchedJumpCount": 4,
+      "unmatchedFactorJumps": [],
+      "factorChanges": [
+        {
+          "date": "2022-07-13",
+          "factorBefore": 0.96511,
+          "factorAfter": 0.975763,
+          "changePct": 1.1038
+        },
+        {
+          "date": "2023-06-30",
+          "factorBefore": 0.975763,
+          "factorAfter": 0.985619,
+          "changePct": 1.0101
+        },
+        {
+          "date": "2024-06-21",
+          "factorBefore": 0.985619,
+          "factorAfter": 0.997187,
+          "changePct": 1.1737
+        },
+        {
+          "date": "2024-12-13",
+          "factorBefore": 0.997187,
+          "factorAfter": 1.0,
+          "changePct": 0.2821
+        }
+      ],
+      "invalidOHLCAcrossSeries": 0,
+      "adjustmentCrossCheck": "PASS"
+    },
+    {
+      "code": "600256",
+      "name": "广汇能源",
+      "dates": {
+        "storedQfq": 2184,
+        "hfq": 1211,
+        "storedRaw": 1211,
+        "common": 1211
+      },
+      "qfqHfqRatio": {
+        "n": 1211,
+        "relativeRangePct": 9e-05,
+        "median": 0.01972655,
+        "maxDeviationPct": 8e-05
+      },
+      "factorEventCount": 6,
+      "qfqRawFactorChangeCount": 6,
+      "factorEventMatchedJumpCount": 6,
+      "unmatchedFactorJumps": [],
+      "factorChanges": [
+        {
+          "date": "2022-06-27",
+          "factorBefore": 0.674174,
+          "factorAfter": 0.703328,
+          "changePct": 4.3244
+        },
+        {
+          "date": "2023-06-29",
+          "factorBefore": 0.703328,
+          "factorAfter": 0.786881,
+          "changePct": 11.8797
+        },
+        {
+          "date": "2024-06-27",
+          "factorBefore": 0.786881,
+          "factorAfter": 0.867318,
+          "changePct": 10.2223
+        },
+        {
+          "date": "2025-07-18",
+          "factorBefore": 0.867318,
+          "factorAfter": 0.964039,
+          "changePct": 11.1517
+        },
+        {
+          "date": "2026-07-17",
+          "factorBefore": 0.964039,
+          "factorAfter": 0.97485,
+          "changePct": 1.1214
+        },
+        {
+          "date": "2026-12-25",
+          "factorBefore": 0.97485,
+          "factorAfter": 1.0,
+          "changePct": 2.5799
+        }
+      ],
+      "invalidOHLCAcrossSeries": 0,
+      "adjustmentCrossCheck": "PASS"
+    },
+    {
+      "code": "001896",
+      "name": "豫能控股",
+      "dates": {
+        "storedQfq": 2184,
+        "hfq": 1211,
+        "storedRaw": 1211,
+        "common": 1211
+      },
+      "qfqHfqRatio": {
+        "n": 1211,
+        "relativeRangePct": 0.0,
+        "median": 0.88572547,
+        "maxDeviationPct": 0.0
+      },
+      "factorEventCount": 0,
+      "qfqRawFactorChangeCount": 0,
+      "factorEventMatchedJumpCount": 0,
+      "unmatchedFactorJumps": [],
+      "factorChanges": [],
+      "invalidOHLCAcrossSeries": 0,
+      "adjustmentCrossCheck": "PASS"
+    },
+    {
+      "code": "600035",
+      "name": "楚天高速",
+      "dates": {
+        "storedQfq": 2184,
+        "hfq": 1211,
+        "storedRaw": 1211,
+        "common": 1211
+      },
+      "qfqHfqRatio": {
+        "n": 1211,
+        "relativeRangePct": 6e-05,
+        "median": 0.34034123,
+        "maxDeviationPct": 4e-05
+      },
+      "factorEventCount": 5,
+      "qfqRawFactorChangeCount": 5,
+      "factorEventMatchedJumpCount": 5,
+      "unmatchedFactorJumps": [],
+      "factorChanges": [
+        {
+          "date": "2022-06-15",
+          "factorBefore": 0.813963,
+          "factorAfter": 0.849134,
+          "changePct": 4.321
+        },
+        {
+          "date": "2023-06-16",
+          "factorBefore": 0.849134,
+          "factorAfter": 0.879383,
+          "changePct": 3.5623
+        },
+        {
+          "date": "2024-06-07",
+          "factorBefore": 0.879383,
+          "factorAfter": 0.919451,
+          "changePct": 4.5564
+        },
+        {
+          "date": "2025-06-27",
+          "factorBefore": 0.919451,
+          "factorAfter": 0.955801,
+          "changePct": 3.9534
+        },
+        {
+          "date": "2026-06-26",
+          "factorBefore": 0.955801,
+          "factorAfter": 1.0,
+          "changePct": 4.6243
+        }
+      ],
+      "invalidOHLCAcrossSeries": 0,
+      "adjustmentCrossCheck": "PASS"
+    },
+    {
+      "code": "002778",
+      "name": "中晟高科",
+      "dates": {
+        "storedQfq": 2184,
+        "hfq": 1211,
+        "storedRaw": 1211,
+        "common": 1211
+      },
+      "qfqHfqRatio": {
+        "n": 1211,
+        "relativeRangePct": 7e-05,
+        "median": 0.69514248,
+        "maxDeviationPct": 7e-05
+      },
+      "factorEventCount": 1,
+      "qfqRawFactorChangeCount": 1,
+      "factorEventMatchedJumpCount": 1,
+      "unmatchedFactorJumps": [],
+      "factorChanges": [
+        {
+          "date": "2022-05-23",
+          "factorBefore": 0.988453,
+          "factorAfter": 1.0,
+          "changePct": 1.1682
+        }
+      ],
+      "invalidOHLCAcrossSeries": 0,
+      "adjustmentCrossCheck": "PASS"
+    },
+    {
+      "code": "603318",
+      "name": "水发燃气",
+      "dates": {
+        "storedQfq": 2184,
+        "hfq": 1211,
+        "storedRaw": 1211,
+        "common": 1211
+      },
+      "qfqHfqRatio": {
+        "n": 1211,
+        "relativeRangePct": 5e-05,
+        "median": 0.32154911,
+        "maxDeviationPct": 4e-05
+      },
+      "factorEventCount": 4,
+      "qfqRawFactorChangeCount": 4,
+      "factorEventMatchedJumpCount": 4,
+      "unmatchedFactorJumps": [],
+      "factorChanges": [
+        {
+          "date": "2022-07-26",
+          "factorBefore": 0.973188,
+          "factorAfter": 0.975658,
+          "changePct": 0.2538
+        },
+        {
+          "date": "2023-07-13",
+          "factorBefore": 0.975658,
+          "factorAfter": 0.979202,
+          "changePct": 0.3632
+        },
+        {
+          "date": "2024-07-11",
+          "factorBefore": 0.979202,
+          "factorAfter": 0.989943,
+          "changePct": 1.0969
+        },
+        {
+          "date": "2025-07-15",
+          "factorBefore": 0.989943,
+          "factorAfter": 1.0,
+          "changePct": 1.0159
+        }
+      ],
+      "invalidOHLCAcrossSeries": 0,
+      "adjustmentCrossCheck": "PASS"
+    },
+    {
+      "code": "000548",
+      "name": "湖南投资",
+      "dates": {
+        "storedQfq": 2184,
+        "hfq": 1211,
+        "storedRaw": 1211,
+        "common": 1211
+      },
+      "qfqHfqRatio": {
+        "n": 1211,
+        "relativeRangePct": 0.00011,
+        "median": 0.55240282,
+        "maxDeviationPct": 8e-05
+      },
+      "factorEventCount": 5,
+      "qfqRawFactorChangeCount": 5,
+      "factorEventMatchedJumpCount": 5,
+      "unmatchedFactorJumps": [],
+      "factorChanges": [
+        {
+          "date": "2022-07-13",
+          "factorBefore": 0.955062,
+          "factorAfter": 0.958844,
+          "changePct": 0.396
+        },
+        {
+          "date": "2023-06-14",
+          "factorBefore": 0.958844,
+          "factorAfter": 0.962742,
+          "changePct": 0.4065
+        },
+        {
+          "date": "2024-06-13",
+          "factorBefore": 0.962742,
+          "factorAfter": 0.983875,
+          "changePct": 2.1951
+        },
+        {
+          "date": "2025-06-13",
+          "factorBefore": 0.983875,
+          "factorAfter": 0.993088,
+          "changePct": 0.9364
+        },
+        {
+          "date": "2026-06-22",
+          "factorBefore": 0.993088,
+          "factorAfter": 1.0,
+          "changePct": 0.696
+        }
+      ],
+      "invalidOHLCAcrossSeries": 0,
+      "adjustmentCrossCheck": "PASS"
+    },
+    {
+      "code": "601001",
+      "name": "晋控煤业",
+      "dates": {
+        "storedQfq": 2184,
+        "hfq": 1211,
+        "storedRaw": 1211,
+        "common": 1211
+      },
+      "qfqHfqRatio": {
+        "n": 1211,
+        "relativeRangePct": 9e-05,
+        "median": 0.37239435,
+        "maxDeviationPct": 4e-05
+      },
+      "factorEventCount": 5,
+      "qfqRawFactorChangeCount": 5,
+      "factorEventMatchedJumpCount": 5,
+      "unmatchedFactorJumps": [],
+      "factorChanges": [
+        {
+          "date": "2022-07-29",
+          "factorBefore": 0.799229,
+          "factorAfter": 0.821261,
+          "changePct": 2.7567
+        },
+        {
+          "date": "2023-07-14",
+          "factorBefore": 0.821261,
+          "factorAfter": 0.878432,
+          "changePct": 6.9614
+        },
+        {
+          "date": "2024-06-27",
+          "factorBefore": 0.878432,
+          "factorAfter": 0.920338,
+          "changePct": 4.7705
+        },
+        {
+          "date": "2025-07-31",
+          "factorBefore": 0.920338,
+          "factorAfter": 0.970869,
+          "changePct": 5.4905
+        },
+        {
+          "date": "2026-07-22",
+          "factorBefore": 0.970869,
+          "factorAfter": 1.0,
+          "changePct": 3.0005
+        }
+      ],
+      "invalidOHLCAcrossSeries": 0,
+      "adjustmentCrossCheck": "PASS"
+    },
+    {
+      "code": "000958",
+      "name": "电投产融",
+      "dates": {
+        "storedQfq": 2184,
+        "hfq": 1211,
+        "storedRaw": 1211,
+        "common": 1211
+      },
+      "qfqHfqRatio": {
+        "n": 1211,
+        "relativeRangePct": 9e-05,
+        "median": 0.28054606,
+        "maxDeviationPct": 8e-05
+      },
+      "factorEventCount": 6,
+      "qfqRawFactorChangeCount": 6,
+      "factorEventMatchedJumpCount": 6,
+      "unmatchedFactorJumps": [],
+      "factorChanges": [
+        {
+          "date": "2022-11-23",
+          "factorBefore": 0.921165,
+          "factorAfter": 0.934169,
+          "changePct": 1.4117
+        },
+        {
+          "date": "2023-07-11",
+          "factorBefore": 0.934169,
+          "factorAfter": 0.947054,
+          "changePct": 1.3793
+        },
+        {
+          "date": "2024-05-27",
+          "factorBefore": 0.947054,
+          "factorAfter": 0.959852,
+          "changePct": 1.3513
+        },
+        {
+          "date": "2025-07-01",
+          "factorBefore": 0.959852,
+          "factorAfter": 0.969777,
+          "changePct": 1.034
+        },
+        {
+          "date": "2025-11-05",
+          "factorBefore": 0.969777,
+          "factorAfter": 0.985915,
+          "changePct": 1.6641
+        },
+        {
+          "date": "2026-10-30",
+          "factorBefore": 0.985915,
+          "factorAfter": 1.0,
+          "changePct": 1.4286
+        }
+      ],
+      "invalidOHLCAcrossSeries": 0,
+      "adjustmentCrossCheck": "PASS"
+    },
+    {
+      "code": "002040",
+      "name": "南京港",
+      "dates": {
+        "storedQfq": 2184,
+        "hfq": 1211,
+        "storedRaw": 1211,
+        "common": 1211
+      },
+      "qfqHfqRatio": {
+        "n": 1211,
+        "relativeRangePct": 7e-05,
+        "median": 0.404789,
+        "maxDeviationPct": 5e-05
+      },
+      "factorEventCount": 5,
+      "qfqRawFactorChangeCount": 5,
+      "factorEventMatchedJumpCount": 5,
+      "unmatchedFactorJumps": [],
+      "factorChanges": [
+        {
+          "date": "2022-07-13",
+          "factorBefore": 0.941589,
+          "factorAfter": 0.94869,
+          "changePct": 0.7542
+        },
+        {
+          "date": "2023-07-13",
+          "factorBefore": 0.94869,
+          "factorAfter": 0.958601,
+          "changePct": 1.0447
+        },
+        {
+          "date": "2024-07-01",
+          "factorBefore": 0.958601,
+          "factorAfter": 0.976486,
+          "changePct": 1.8657
+        },
+        {
+          "date": "2025-07-21",
+          "factorBefore": 0.976486,
+          "factorAfter": 0.985222,
+          "changePct": 0.8946
+        },
+        {
+          "date": "2026-07-28",
+          "factorBefore": 0.985222,
+          "factorAfter": 1.0,
+          "changePct": 1.5
+        }
+      ],
+      "invalidOHLCAcrossSeries": 0,
+      "adjustmentCrossCheck": "PASS"
+    },
+    {
+      "code": "600917",
+      "name": "重庆燃气",
+      "dates": {
+        "storedQfq": 2184,
+        "hfq": 1211,
+        "storedRaw": 1211,
+        "common": 1211
+      },
+      "qfqHfqRatio": {
+        "n": 1211,
+        "relativeRangePct": 0.0001,
+        "median": 0.84492932,
+        "maxDeviationPct": 6e-05
+      },
+      "factorEventCount": 8,
+      "qfqRawFactorChangeCount": 8,
+      "factorEventMatchedJumpCount": 8,
+      "unmatchedFactorJumps": [],
+      "factorChanges": [
+        {
+          "date": "2022-06-17",
+          "factorBefore": 0.920199,
+          "factorAfter": 0.938727,
+          "changePct": 2.0135
+        },
+        {
+          "date": "2023-06-28",
+          "factorBefore": 0.938727,
+          "factorAfter": 0.956699,
+          "changePct": 1.9145
+        },
+        {
+          "date": "2024-06-19",
+          "factorBefore": 0.956699,
+          "factorAfter": 0.974062,
+          "changePct": 1.8149
+        },
+        {
+          "date": "2024-10-25",
+          "factorBefore": 0.974062,
+          "factorAfter": 0.97568,
+          "changePct": 0.1661
+        },
+        {
+          "date": "2025-07-07",
+          "factorBefore": 0.97568,
+          "factorAfter": 0.98779,
+          "changePct": 1.2412
+        },
+        {
+          "date": "2025-10-17",
+          "factorBefore": 0.98779,
+          "factorAfter": 0.989442,
+          "changePct": 0.1672
+        },
+        {
+          "date": "2026-06-26",
+          "factorBefore": 0.989442,
+          "factorAfter": 0.997917,
+          "changePct": 0.8565
+        },
+        {
+          "date": "2026-10-16",
+          "factorBefore": 0.997917,
+          "factorAfter": 1.0,
+          "changePct": 0.2087
+        }
+      ],
+      "invalidOHLCAcrossSeries": 0,
+      "adjustmentCrossCheck": "PASS"
+    },
+    {
+      "code": "601006",
+      "name": "大秦铁路",
+      "dates": {
+        "storedQfq": 2184,
+        "hfq": 1211,
+        "storedRaw": 1211,
+        "common": 1211
+      },
+      "qfqHfqRatio": {
+        "n": 1211,
+        "relativeRangePct": 0.00012,
+        "median": 0.36142968,
+        "maxDeviationPct": 7e-05
+      },
+      "factorEventCount": 8,
+      "qfqRawFactorChangeCount": 8,
+      "factorEventMatchedJumpCount": 8,
+      "unmatchedFactorJumps": [],
+      "factorChanges": [
+        {
+          "date": "2022-07-07",
+          "factorBefore": 0.743667,
+          "factorAfter": 0.80171,
+          "changePct": 7.805
+        },
+        {
+          "date": "2023-07-13",
+          "factorBefore": 0.80171,
+          "factorAfter": 0.857,
+          "changePct": 6.8965
+        },
+        {
+          "date": "2024-07-11",
+          "factorBefore": 0.857,
+          "factorAfter": 0.905174,
+          "changePct": 5.6212
+        },
+        {
+          "date": "2024-10-24",
+          "factorBefore": 0.905174,
+          "factorAfter": 0.922817,
+          "changePct": 1.9491
+        },
+        {
+          "date": "2025-07-11",
+          "factorBefore": 0.922817,
+          "factorAfter": 0.942571,
+          "changePct": 2.1406
+        },
+        {
+          "date": "2025-10-24",
+          "factorBefore": 0.942571,
+          "factorAfter": 0.955483,
+          "changePct": 1.3699
+        },
+        {
+          "date": "2026-07-10",
+          "factorBefore": 0.955483,
+          "factorAfter": 0.984127,
+          "changePct": 2.9979
+        },
+        {
+          "date": "2026-10-19",
+          "factorBefore": 0.984127,
+          "factorAfter": 1.0,
+          "changePct": 1.6129
+        }
+      ],
+      "invalidOHLCAcrossSeries": 0,
+      "adjustmentCrossCheck": "PASS"
+    },
+    {
+      "code": "000037",
+      "name": "深南电A",
+      "dates": {
+        "storedQfq": 2184,
+        "hfq": 1211,
+        "storedRaw": 1211,
+        "common": 1211
+      },
+      "qfqHfqRatio": {
+        "n": 1211,
+        "relativeRangePct": 1e-05,
+        "median": 0.23260523,
+        "maxDeviationPct": 1e-05
+      },
+      "factorEventCount": 1,
+      "qfqRawFactorChangeCount": 1,
+      "factorEventMatchedJumpCount": 1,
+      "unmatchedFactorJumps": [],
+      "factorChanges": [
+        {
+          "date": "2026-06-22",
+          "factorBefore": 0.997107,
+          "factorAfter": 1.0,
+          "changePct": 0.2901
+        }
+      ],
+      "invalidOHLCAcrossSeries": 0,
+      "adjustmentCrossCheck": "PASS"
+    }
+  ],
+  "summary": {
+    "pass": 100,
+    "review": 0,
+    "errors": 0
+  },
+  "limitations": [
+    "This is a cross-check within BaoStock, not a second-vendor verification.",
+    "Cached qfq/raw inputs are reused to avoid redundant API downloads.",
+    "qfq/raw factor changes are flagged for corporate-action review, not automatically treated as errors.",
+    "A stable qfq/hfq ratio checks internal consistency, not every corporate-action cash/share amount."
+  ]
+}
