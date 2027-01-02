@@ -123,7 +123,7 @@ def main():
  # YYYY-M-D; normalize first so validation/test windows cannot silently vanish.
  def calendar_year(value):
   text=str(value).strip()
-  match=__import__("re").match(r"^(\\d{4})",text)
+  match=__import__("re").match(r"^(\d{4})",text)
   if not match:
    raise ValueError("Unparseable trading date: "+repr(value))
   return int(match.group(1))
